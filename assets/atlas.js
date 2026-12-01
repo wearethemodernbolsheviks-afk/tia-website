@@ -52,7 +52,7 @@
     function size() {
       var r = globe.getBoundingClientRect();
       dpr = Math.min(2, window.devicePixelRatio || 1);
-      W = r.width; H = r.width;
+      W = r.width; H = flat ? Math.round(r.width * 0.6) : r.width;
       cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
       R0 = W / 2 - 6; R = R0 * Z;
     }
@@ -62,8 +62,18 @@
       ctx.closePath(); ctx.fill();
     }
     var V = {};   // the view for this frame
-    function view() { R = R0 * Z; var p0 = phi * rad; V = { cx: W / 2, cy: H / 2, l0: lam * rad, sp0: Math.sin(p0), cp0: Math.cos(p0) }; }
+    var flat = false;   // false: the globe; true: a flat Mercator map
+    var merc = function (P) { P = Math.max(-1.43, Math.min(1.43, P)); return Math.log(Math.tan(Math.PI / 4 + P / 2)); };
+    function view() {
+      R = R0 * Z; var p0 = phi * rad;
+      V = { cx: W / 2, cy: H / 2, l0: lam * rad, sp0: Math.sin(p0), cp0: Math.cos(p0), k: W / (2 * Math.PI) * Z, m0: merc(Math.max(-60, Math.min(70, phi)) * rad) };
+    }
     function pr(L, P) {   // project: [x, y, facing]
+      if (flat) {
+        var lf = L - V.l0; lf = lf - 2 * Math.PI * Math.round(lf / (2 * Math.PI));
+        var x = V.cx + lf * V.k, y = V.cy - (merc(P) - V.m0) * V.k;
+        return [x, y, (x < -8 || x > W + 8 || y < -8 || y > H + 8) ? 0 : 1];
+      }
       var l = L - V.l0, cP = Math.cos(P);
       var cc = V.sp0 * Math.sin(P) + V.cp0 * cP * Math.cos(l);
       return [V.cx + R * cP * Math.sin(l), V.cy - R * (V.cp0 * Math.sin(P) - V.sp0 * cP * Math.cos(l)), cc];
@@ -115,7 +125,7 @@
       var end = Math.max(0, Math.min(1, (e - (REV_END - 3)) / 3));
       // the sea warms as the world turns red
       if (end > 0) {
-        ctx.fillStyle = 'rgba(255,42,42,' + (0.10 * end).toFixed(3) + ')'; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill();
+        ctx.fillStyle = 'rgba(255,42,42,' + (0.10 * end).toFixed(3) + ')'; ctx.beginPath(); if (flat) ctx.rect(0, 0, W, H); else ctx.arc(cx, cy, R, 0, 7); ctx.fill();
       }
       for (var i = 0; i < LAND.length; i++) {
         var p = pr(LAND[i][0], LAND[i][1]);
@@ -133,10 +143,10 @@
         if (k <= 0) return;
         ctx.strokeStyle = 'rgba(242,193,78,' + (0.75 - 0.35 * end).toFixed(2) + ')';
         ctx.beginPath();
-        var on = false;
+        var on = false, px0 = 0;
         for (var m = 0; m <= 40 * k; m++) {
           var g = slerpArc(a, b, m / 40), p = pr(g[0], g[1]);
-          if (p[2] > 0.02) { var lift = 1 + 0.06 * Math.sin(Math.PI * m / 40); var x = cx + (p[0] - cx) * lift, y = cy + (p[1] - cy) * lift; if (on) ctx.lineTo(x, y); else ctx.moveTo(x, y); on = true; } else on = false;
+          if (p[2] > 0.02 && !(flat && on && Math.abs(p[0] - px0) > W / 2)) { px0 = p[0]; var lift = flat ? 1 : 1 + 0.06 * Math.sin(Math.PI * m / 40); var x = cx + (p[0] - cx) * lift, y = cy + (p[1] - cy) * lift; if (on) ctx.lineTo(x, y); else ctx.moveTo(x, y); on = true; } else on = false;
         }
         ctx.stroke();
       });
@@ -150,7 +160,7 @@
         ctx.strokeStyle = 'rgba(255,244,230,' + (0.8 * (1 - ph)).toFixed(2) + ')'; ctx.lineWidth = 1.2;
         ctx.beginPath(); ctx.arc(p[0], p[1], 4 + ph * 26, 0, 7); ctx.stroke();
       });
-      if (end > 0) {
+      if (end > 0 && !flat) {
         var gl = ctx.createRadialGradient(cx, cy, R * 0.82, cx, cy, R + 5);
         gl.addColorStop(0, 'rgba(255,42,42,0)'); gl.addColorStop(1, 'rgba(255,42,42,' + (0.6 * end).toFixed(2) + ')');
         ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(cx, cy, R + 5, 0, 7); ctx.fill();
@@ -168,12 +178,21 @@
       view();
       var cx = V.cx, cy = V.cy;
       ctx.save();
+      if (flat) {
+        ctx.fillStyle = 'rgba(255,42,42,0.035)'; ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = 'rgba(255,42,42,0.12)'; ctx.lineWidth = 1; ctx.beginPath();
+        for (var gl = -180; gl <= 180; gl += 30) { var gx = pr(gl * rad, 0)[0]; ctx.moveTo(gx, 0); ctx.lineTo(gx, H); }
+        for (var gp = -60; gp <= 75; gp += 15) { var gy = pr(V.l0, gp * rad)[1]; ctx.moveTo(0, gy); ctx.lineTo(W, gy); }
+        ctx.stroke();
+        ctx.strokeStyle = 'rgba(255,42,42,0.5)'; ctx.strokeRect(0.5, 0.5, W - 1, H - 1);
+      } else {
       if (Z > 1.01) { ctx.beginPath(); ctx.arc(cx, cy, R0 + 4, 0, 7); ctx.clip(); }
       var g = ctx.createRadialGradient(cx - R * 0.3, cy - R * 0.3, R * 0.1, cx, cy, R);
       g.addColorStop(0, 'rgba(255,42,42,0.10)'); g.addColorStop(1, 'rgba(255,42,42,0.02)');
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill();
       ctx.strokeStyle = 'rgba(255,42,42,0.55)'; ctx.lineWidth = 1.2; ctx.stroke();
       ctx.beginPath(); ctx.arc(cx, cy, R + 4, 0, 7); ctx.strokeStyle = 'rgba(255,42,42,0.25)'; ctx.stroke();
+      }
       if (revShown) { drawRev(t); ctx.restore(); return; }
       var s = Math.max(1.1, R0 / 170 * Math.pow(Z, 0.55));
       var act = activeParts();
@@ -250,7 +269,7 @@
         }
       }
       ctx.restore();
-      if (Z > 1.01) { ctx.beginPath(); ctx.arc(cx, cy, R0 + 4, 0, 7); ctx.strokeStyle = 'rgba(255,42,42,0.6)'; ctx.lineWidth = 1.5; ctx.stroke(); }
+      if (Z > 1.01 && !flat) { ctx.beginPath(); ctx.arc(cx, cy, R0 + 4, 0, 7); ctx.strokeStyle = 'rgba(255,42,42,0.6)'; ctx.lineWidth = 1.5; ctx.stroke(); }
     }
     function near(x, y, r) {
       return proj.filter(function (p) { var dx = p.x - x, dy = p.y - y; return dx * dx + dy * dy < r * r; })
@@ -341,10 +360,10 @@
       if (drag) {
         var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
         drag.moved = Math.max(drag.moved, Math.abs(dx) + Math.abs(dy));
-        var nl = drag.l - dx * 0.35 * (180 / Math.PI) / R * 2.2;
+        var nl = flat ? drag.l - dx / V.k / rad : drag.l - dx * 0.35 * (180 / Math.PI) / R * 2.2;
         if (!revShown) vel = (nl - lam) * 0.4 / Z;
         lam = nl;
-        phi = Math.max(-80, Math.min(80, drag.p + dy * 0.35 * (180 / Math.PI) / R * 2.2));
+        phi = flat ? Math.max(-60, Math.min(70, drag.p + dy / V.k / rad * 0.8)) : Math.max(-80, Math.min(80, drag.p + dy * 0.35 * (180 / Math.PI) / R * 2.2));
       } else if (!revShown) {
         var n = near(e.clientX - r.left, e.clientY - r.top, 10);
         hover = n.length ? n[0].it : null;
@@ -381,6 +400,17 @@
     Array.prototype.forEach.call(box.querySelectorAll('[data-zoom-in]'), function (b) { b.addEventListener('click', function () { zoomTo(Z * 1.6); }); });
     Array.prototype.forEach.call(box.querySelectorAll('[data-zoom-out]'), function (b) { b.addEventListener('click', function () { zoomTo(Z / 1.6); }); });
     zoomTo(1);
+    var views = box.querySelectorAll('[data-view]');
+    function setView(f, keep) {
+      flat = f;
+      globe.classList.toggle('flat', f);
+      Array.prototype.forEach.call(views, function (b) { b.setAttribute('aria-pressed', (b.getAttribute('data-view') === 'map') === f ? 'true' : 'false'); });
+      if (f && Math.abs(phi) > 50) phi = 30;
+      if (!keep) { try { localStorage.setItem('tia-atlas-view', f ? 'map' : 'globe'); } catch (e) {} }
+      size();
+    }
+    Array.prototype.forEach.call(views, function (b) { b.addEventListener('click', function () { setView(b.getAttribute('data-view') === 'map'); }); });
+    if (views.length) { var sv = null; try { sv = localStorage.getItem('tia-atlas-view'); } catch (e) {} if (sv === 'map') setView(true, true); }
     // filters, the year, playing the years into the imagined future
     Array.prototype.forEach.call(box.querySelectorAll('[data-k]'), function (b) {
       b.addEventListener('click', function () {
@@ -455,8 +485,9 @@
       if (vis) {
         if (!drag) {
           lam += vel || 0;
-          var want = (revShown ? 0.32 : 0.06) / Math.sqrt(Z);
-          if (!reduce && Math.abs(vel) < want) vel += (want - vel) * 0.01;
+          var want = flat ? (revShown ? 0.08 : 0) : (revShown ? 0.32 : 0.06) / Math.sqrt(Z);
+          if (flat && !revShown) vel *= 0.92;
+          else if (!reduce && Math.abs(vel) < want) vel += (want - vel) * 0.01;
         }
         draw(t);
       }

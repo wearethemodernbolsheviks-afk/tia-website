@@ -11,7 +11,7 @@ IVORY = '#F3EDE5'          # written one step off #F2ECE4 so the old-palette rem
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
-         '<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&amp;display=swap" rel="stylesheet">')
+         '<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">')
 FONT = "Rajdhani, 'Arial Narrow', 'Roboto Condensed', sans-serif"
 
 # ---------------------------------------------------------------- the colour code
@@ -27,8 +27,8 @@ GROUP_C = {'philosophers': '#B48CFF', 'bourgeois-revolutions': '#FF8C42', 'econo
 COL_C = {'the-programme': IVORY, 'marx-and-engels': '#FF2A2A', 'second-international': '#F2C14E',
          'lenin-and-october': '#FF6B3D', 'the-german-left': '#FF4FA3', 'the-communist-left': '#4DA3FF', 'beyond-europe': '#4CC96B'}
 GAME_C = {'plan1': '#4CC96B', 'behind-jupiter': '#4DA3FF', 'red-moon': '#FF2A2A', 'wither': '#B48CFF', 'all-power': '#F2C14E'}
-NAV = [('I', 'Archive', '/archive/', RED), ('II', 'Atlas', '/atlas/', '#F2C14E'), ('III', 'Arcade', '/arcade/', '#B48CFF'),
-       ('IV', 'Watch', '/watch/', '#4DA3FF'), ('V', 'Dispatches', '/dispatches/', '#34CFB0'), ('VI', 'Shop', '/shop/', '#FF8C42')]
+NAV = [('I', 'Archive', '/archive/', RED), ('II', 'Atlas', '/atlas/', '#F2C14E'), ('III', 'Watch', '/watch/', '#4DA3FF'),
+       ('IV', 'Dispatches', '/dispatches/', '#34CFB0'), ('V', 'Arcade', '/arcade/', '#B48CFF')]
 ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII']
 
 
@@ -125,16 +125,25 @@ def header(active=None):
         return f'<a href="{href}"{cur} style="--c: {c}">{dm()}<span class="n" aria-hidden="true">{num}</span>{name}</a>'
     left = ''.join(link(*n) for n in NAV[:3])
     right = ''.join(link(*n) for n in NAV[3:])
+    search = ('<button type="button" class="dk-find" data-find aria-haspopup="dialog">'
+              '<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2"/></svg>'
+              '<span>Search</span><kbd>/</kbd></button>')
     return f"""<header class="dk-head">
   <nav aria-label="Main" class="dk-nav">
-    <div class="dk-nl">{left}<span class="tri" aria-hidden="true"></span></div>
+    <div class="dk-nl" id="dk-menu-l">{left}<span class="tri" aria-hidden="true"></span></div>
     <a class="dk-logo" href="/"><img src="/assets/logo_tia_full.webp" alt="" width="58" height="48"><span>Technical Invariance Authority</span></a>
-    <div class="dk-nr"><span class="tri" aria-hidden="true"></span>{right}</div>
+    <div class="dk-nr" id="dk-menu-r"><span class="tri" aria-hidden="true"></span>{right}{search}</div>
+    <div class="dk-mob"><button type="button" class="dk-find dk-find-m" data-find aria-label="Search"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2"/></svg></button><button type="button" class="dk-burger" aria-expanded="false" aria-controls="dk-menu-l dk-menu-r" aria-label="Menu"><i></i><i></i><i></i></button></div>
   </nav>
   {strip(button=True)}
   {key_panel(GROUPS_FOR_KEY)}
 </header>
-<div class="dk-bar" aria-hidden="true" inert><a href="/" class="dk-bar-l" tabindex="-1"><img src="/assets/emblem_globe.webp" alt="" width="40" height="21"><span>TIA</span></a><nav>{''.join(f'<a href="{h}" tabindex="-1" style="--c: {c}"{" class=on" if n == active else ""}>{n}</a>' for _, n, h, c in NAV)}</nav></div>"""
+<div class="dk-bar" aria-hidden="true" inert><a href="/" class="dk-bar-l" tabindex="-1"><img src="/assets/emblem_globe.webp" alt="" width="40" height="21"><span>TIA</span></a><nav>{''.join(f'<a href="{h}" tabindex="-1" style="--c: {c}"{" class=on" if n == active else ""}>{n}</a>' for _, n, h, c in NAV)}<button type="button" class="dk-find" data-find tabindex="-1"><span>Search</span><kbd>/</kbd></button></nav></div>
+<div class="dk-pal" id="dk-pal" role="dialog" aria-modal="true" aria-label="Search everything" hidden><div class="dk-pal-in">
+  <div class="dk-pal-q"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2"/></svg><input type="search" placeholder="Search authors, works, events, territories" aria-label="Search everything" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+  <ul class="dk-pal-r" role="listbox" aria-label="Results"></ul>
+  <p class="dk-pal-f"><span>↑ ↓ to move · Enter to open</span><a data-full href="/archive/">Search inside the full texts →</a></p>
+</div></div>"""
 
 
 def footer():
@@ -145,7 +154,7 @@ def footer():
     <img src="/assets/emblem_globe.webp" alt="" width="80" height="41">
     <p class="lb">MMXXVI · Technical Invariance Authority</p>
     <p>Texts are in the public domain or under free licences.</p>
-    <nav aria-label="Elsewhere" class="dk-foot-nav"><a href="/archive/">Archive</a><a href="/atlas/">Atlas</a><a href="/arcade/">Arcade</a><a href="/watch/">Watch</a><a href="/dispatches/">Dispatches</a><a href="/shop/">Shop</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a><a href="https://technicalinvariance.substack.com" rel="noopener">Substack ↗</a></nav>
+    <nav aria-label="Elsewhere" class="dk-foot-nav"><a href="/archive/">Archive</a><a href="/atlas/">Atlas</a><a href="/watch/">Watch</a><a href="/dispatches/">Dispatches</a><a href="/arcade/">Arcade</a><a href="/#posters">Posters</a><a href="/shop/">Shop</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a><a href="https://technicalinvariance.substack.com" rel="noopener">Substack ↗</a></nav>
   </div>
 </footer>"""
 
@@ -385,6 +394,104 @@ a.row:hover .ti { color: #FFFFFF; }
 .no-letters .cw li.l { display: none; }
 .cw-y[hidden], .cw li[hidden] { display: none; }
 
+/* ================================================================ the seeing stone: a calmer, reader-first layer
+   ivory for reading, red for signal, a faint survey grid behind everything, mono for readouts, a serif for prose */
+:root { --ink: #EDE6DC; --mute: #ABA097; --serif: 'Source Serif 4', Georgia, serif; --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace; --grid: rgba(255, 42, 42, 0.05); --line: #4A1210; }
+html { background: #070404; }
+body { background: transparent; color: var(--ink); overflow-x: clip; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse 80% 55% at 50% -8%, rgba(255, 42, 42, 0.16), transparent 70%), radial-gradient(ellipse 60% 50% at 50% 115%, rgba(255, 42, 42, 0.08), transparent 70%),
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 88px 88px, linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 88px 88px, #070404; }
+body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.7)); }
+::selection { background: #FF2A2A; color: #000; }
+p a:not([class]), li a:not([class]), .dk-lede a { color: var(--red); }
+p a:not([class]):hover, li a:not([class]):hover { color: #FFFFFF; }
+
+/* frame: hairline and glowing on wide screens, gone on phones */
+.dk-frame { border-width: 1px; border-color: rgba(255, 42, 42, 0.7); box-shadow: 0 0 0 9px #070404, inset 0 0 0 5px #070404, 0 0 24px rgba(255, 42, 42, 0.25); }
+.dk-frame::after { border-color: rgba(255, 42, 42, 0.35); }
+.fd { box-shadow: 0 0 0 4px #070404, 0 0 12px rgba(255, 42, 42, 0.8); }
+@media (max-width: 760px) { .dk-frame { display: none; } .dk-page { padding: 0 14px; } }
+
+/* type */
+.dk-h1, .dk-sh h2, .dk-sh h1, .rd-h1, .hm-h1 { color: #FFFFFF; text-shadow: 0 0 34px rgba(255, 42, 42, 0.45); }
+.dk-kick, .src, .crumbs, .dos-top, .cw-bar .cnt, .cw-y h2 span, .res-head, .rd-status, .rd-facts, .dk-sh-a { font-family: var(--mono); font-weight: 500; letter-spacing: 0.14em; }
+.dk-kick { color: var(--red); font-size: 13px; }
+.dk-lede, .dk-sh-l, .dos-body .role, .at-list p, .at-side p, .hm-note, .note, .soon-box > p.lede, .soon-item small, .wt-feat p, .wt-serial p, .dk-foot-in p { font-family: var(--serif); font-weight: 400; letter-spacing: 0; }
+.dk-lede { color: var(--mute); font-size: 21px; line-height: 1.55; }
+.dk-sh-l { color: var(--mute); }
+.dk-sh .bdg { font-family: var(--mono); font-weight: 500; font-size: 15px; }
+.lb { color: var(--mute); }
+
+/* text that used to be red */
+.row .ti, .dos-body h3, .cw li a, .cw-y h2, .hit-list q, .note, .crumbs a, .pn a, .cw-jump a, .nm-jump a, .hit-list .hw a, .dos-body ul a { color: var(--ink); }
+.row .ti small, .dos-body .yr { color: var(--mute); }
+.cw li.l a { color: var(--mute); }
+.dk-nav > div a, .dk-bar nav a { color: var(--ink); }
+.dk-nav > div a:hover, .dk-bar nav a:hover { color: #FFFFFF; }
+.dk-logo span { color: var(--ink); }
+.dk-nav > div a .n { display: none; }
+.dk-input, .cw-bar input { color: var(--ink); border-color: var(--line); background: rgba(12, 6, 6, 0.85); font-family: var(--serif); font-weight: 400; }
+.dk-input:focus, .cw-bar input:focus { border-color: var(--red); outline: none; box-shadow: 0 0 16px rgba(255, 42, 42, 0.35); }
+.dk-btn.alt, .btn.gh, .au-wk, .dsp-btn.gh { background: rgba(28, 3, 3, 0.85); color: var(--ink) !important; box-shadow: inset 0 0 0 1px var(--line); }
+.dk-btn { box-shadow: 0 0 22px rgba(255, 42, 42, 0.35); }
+.dk-panel, .dos { background-color: rgba(11, 4, 4, 0.82); }
+.cw-bar { background: rgba(7, 4, 4, 0.95); }
+
+/* header: search, and a menu on phones */
+.dk-find { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 12px; margin-left: 4px; border: 1px solid var(--line); background: rgba(12, 6, 6, 0.8); color: var(--mute); font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; }
+.dk-find:hover { color: #FFFFFF; border-color: var(--red); }
+.dk-find kbd { padding: 1px 6px; border: 1px solid var(--line); font: inherit; font-size: 11px; }
+.dk-mob { display: none; }
+.dk-burger { width: 44px; height: 44px; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; border: 1px solid var(--line); background: none; cursor: pointer; }
+.dk-burger i { display: block; width: 20px; height: 2px; background: var(--ink); transition: transform 0.2s; }
+.dk-burger[aria-expanded="true"] i:nth-child(1) { transform: translateY(7px) rotate(45deg); } .dk-burger[aria-expanded="true"] i:nth-child(2) { opacity: 0; } .dk-burger[aria-expanded="true"] i:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.dk-bar nav .dk-find { min-height: 32px; }
+@media (max-width: 760px) { .dk-bar nav { display: flex !important; } .dk-bar nav a { display: none; } }
+@media (max-width: 1180px) { .dk-nav { grid-template-columns: repeat(6, auto); } }
+@media (max-width: 760px) {
+  .dk-head { padding: 10px 0 0; }
+  .dk-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0; letter-spacing: 0.12em; font-size: 15px; }
+  .dk-logo { order: 0; flex-direction: row; gap: 12px; text-align: left; }
+  .dk-logo img { width: 42px; }
+  .dk-logo span { font-size: 11px; letter-spacing: 0.2em; max-width: 12em; line-height: 1.3; }
+  .dk-mob { display: flex; gap: 8px; order: 1; }
+  .dk-nl, .dk-nr { display: none !important; order: 2; flex-basis: 100%; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 0; }
+  .dk-nav.open .dk-nl, .dk-nav.open .dk-nr { display: flex !important; }
+  .dk-nav.open .dk-nl a, .dk-nav.open .dk-nr a { padding: 14px 4px; border-bottom: 1px solid var(--line); }
+  .dk-nr .dk-find, .dk-nav .tri { display: none; }
+  .dk-strip { margin-top: 12px; }
+}
+
+/* the command palette */
+.dk-pal { position: fixed; inset: 0; z-index: 200; display: flex; align-items: flex-start; justify-content: center; padding: 10vh 16px 16px; background: rgba(3, 1, 1, 0.78); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.dk-pal[hidden] { display: none; }
+.dk-pal-in { width: 100%; max-width: 720px; background: #0C0606; border: 1px solid var(--red); box-shadow: 0 0 0 4px #070404, 0 0 60px rgba(255, 42, 42, 0.35), 0 30px 80px #000; }
+.dk-pal-q { display: flex; align-items: center; gap: 14px; padding: 0 18px; border-bottom: 1px solid var(--line); color: var(--red); }
+.dk-pal-q input { flex: 1; min-width: 0; height: 64px; border: 0; background: none; color: #FFFFFF; font-family: var(--serif); font-size: 21px; outline: none; }
+.dk-pal-q kbd, .dk-pal-f { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; color: var(--mute); text-transform: uppercase; }
+.dk-pal-q kbd { padding: 2px 6px; border: 1px solid var(--line); }
+.dk-pal-r { list-style: none; margin: 0; padding: 6px 0; max-height: min(56vh, 520px); overflow: auto; }
+.dk-pal-r .g { padding: 12px 18px 4px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mute); }
+.dk-pal-r a { display: flex; align-items: baseline; gap: 14px; padding: 10px 18px; color: var(--ink); border-left: 3px solid transparent; }
+.dk-pal-r a[aria-selected="true"], .dk-pal-r a:hover { background: #1A0909; border-left-color: var(--c, var(--red)); color: #FFFFFF; }
+.dk-pal-r .y { flex: none; width: 52px; font-family: var(--mono); font-size: 13px; color: var(--c, var(--red)); }
+.dk-pal-r b { font-weight: 600; font-size: 18px; }
+.dk-pal-r small { margin-left: auto; padding-left: 12px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mute); white-space: nowrap; }
+.dk-pal-r .none { padding: 18px; color: var(--mute); font-family: var(--serif); }
+.dk-pal-f { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin: 0; padding: 12px 18px; border-top: 1px solid var(--line); }
+.dk-pal-f a { color: var(--red); }
+
+/* the pulsar map behind every page title */
+.dk-hero { position: relative; isolation: isolate; overflow: hidden; margin-left: -24px; margin-right: -24px; padding-left: 24px; padding-right: 24px; }
+@media (max-width: 760px) { .dk-hero { margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; } }
+.dk-hero::before { content: ""; position: absolute; left: 50%; top: 50%; z-index: -1; width: min(1500px, 150%); aspect-ratio: 2 / 1; transform: translate(-50%, -54%); background: url('/assets/pulsar.svg') center / contain no-repeat; opacity: 0.38; pointer-events: none; -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 72%); mask-image: radial-gradient(ellipse at center, #000 30%, transparent 72%); }
+
+/* footnote pop-ups (made by the reader) in the new colours */
+.fn-pop { color: var(--ink) !important; font-family: var(--serif); font-weight: 400; }
+input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+@media (max-width: 600px) { .hm-h1 span { white-space: normal !important; } .hm-t .hm-h1 { font-size: 34px !important; line-height: 1 !important; } .dk-nr { padding-top: 0 !important; } }
+
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; } }
 """
 
@@ -473,4 +580,29 @@ def pulsar_field(c=RED):
         out.append(f'<circle class="pl-p" cx="{x1:.1f}" cy="{y1:.1f}" r="9" fill="{c}" style="--r: {rates[n]}s; --d: {1.4 + n * 0.07:.2f}s"/>')
     out.append(f'<path class="pl-l" style="--d: 0.2s" d="M{cx} {cy}L{w + 200} {cy}" stroke="{c}" stroke-width="3" stroke-dasharray="1400" stroke-dashoffset="1400"/>')
     out.append('</svg>')
+    return ''.join(out)
+
+
+def pulsar_static(c=RED):
+    """A still copy of the pulsar map for page backgrounds (assets/pulsar.svg): the Sun at the centre."""
+    w, h = 1400, 700
+    cx, cy = w / 2, h / 2
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" fill="none" stroke="{c}">']
+    for ang, ln, bits in PULSAR_LINES:
+        ln = 150 + ln * 1.1
+        a = math.radians(ang)
+        dx, dy = math.cos(a), -math.sin(a)
+        x1, y1 = cx + dx * ln, cy + dy * ln
+        out.append(f'<path d="M{cx} {cy}L{x1:.1f} {y1:.1f}" stroke-width="1.4"/>')
+        nb = bits.bit_length()
+        px, py = -dy, dx
+        ticks = []
+        for k in range(nb):
+            t = 0.4 + 0.5 * (k + 0.5) / nb
+            bx, by = cx + dx * ln * t, cy + dy * ln * t
+            s = 6 if (bits >> (nb - 1 - k)) & 1 else 2.6
+            ticks.append(f'M{bx - px * s:.1f} {by - py * s:.1f}L{bx + px * s:.1f} {by + py * s:.1f}')
+        out.append(f'<path d="{" ".join(ticks)}" stroke-width="1.2"/>')
+        out.append(f'<circle cx="{x1:.1f}" cy="{y1:.1f}" r="4" fill="{c}" stroke="none"/>')
+    out.append(f'<path d="M{cx} {cy}H{w}" stroke-width="1.8"/><circle cx="{cx}" cy="{cy}" r="7" fill="{c}" stroke="none"/></svg>')
     return ''.join(out)

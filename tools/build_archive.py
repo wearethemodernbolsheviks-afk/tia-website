@@ -199,6 +199,7 @@ DSP_WAIT = '<p class="dsp-wait mn">LOADING DISPATCHES FROM SUBSTACK…</p>'
 # the archive script's address changes with its contents, so browsers never keep an old copy
 ARCHIVE_JS_V = __import__('hashlib').sha1((ROOT / 'assets' / 'archive.js').read_bytes()).hexdigest()[:8]
 (ROOT / 'assets' / 'deco.css').write_text(deco.CSS.lstrip(), encoding='utf-8')
+(ROOT / 'assets' / 'pulsar.svg').write_text(deco.pulsar_static(), encoding='utf-8')
 
 
 def _v(p):
@@ -1095,6 +1096,19 @@ def build_author(a, prev_a, next_a, byslug, cols):
     poster_dl = (f'<a class="au-cw au-wk" href="/assets/posters/tia_dossier_{a["slug"]}.jpg" download>Poster <small>A3 · 300 dpi ↓</small></a>'
                  if (ROOT / 'assets' / 'posters' / f'tia_dossier_{a["slug"]}.jpg').exists() else '')
     cw_link += poster_dl
+    keys = [w for w in allw if w.get('key')]
+    pick = sorted((sorted(keys, key=lambda w: (w['kind'] != 'hosted', year0(w['year'])))[:3] if len(keys) >= 3 else
+                   keys + [w for w in allw if w['kind'] == 'hosted' and w not in keys][:3 - len(keys)]), key=lambda w: year0(w['year']))
+    def three(w):
+        here = w['kind'] == 'hosted'
+        href = w['path'] if here else w.get('url', '#')
+        lab = 'Read here →' if here else ('At marxists.org ↗' if 'marxists.org' in href else 'Linked ↗')
+        ext = '' if here else ' target="_blank" rel="noopener"'
+        sub = w.get('subtitle') or (w.get('edition') if here else '')
+        return (f'<a class="au-3" href="{attr(href)}"{ext}><span class="y">{esc(str(w["year"]))}</span><b>{esc(w["title"])}</b>'
+                + (f'<span class="s">{esc(sub)}</span>' if sub else '') + f'<span class="go{" here" if here else ""}">{lab}</span></a>')
+    start3 = (f'<section class="dk-sec">{sec_head("I", "Start with these", "The best ways in, in the order they were written.", c)}'
+              f'<div class="au-3s">{"".join(three(w) for w in pick)}</div></section>') if pick else ''
     body = f"""<div class="dk-main au" style="--c: {c}">
   <div class="au-hero" style="--bg: url('/assets/bgp/{POSTER[a['slug']]}.webp')">
   <div style="padding-top: 30px">{crumbs(*([('Archive', '/archive/')] + ([('Other thinkers', NM_HOME)] if a.get('nm') else []) + [(a['display'], None)]))}</div>
@@ -1111,17 +1125,18 @@ def build_author(a, prev_a, next_a, byslug, cols):
     </div>
   </section>
   </div>
+  {start3}
   <section class="dk-sec">
     {note}
     {soon_box}
-    {sec_head('I', 'Key works', 'In order of writing.', c)}
+    {sec_head('II' if pick else 'I', 'Key works', 'In order of writing.', c)}
     <div>
       {rows}
       {cw_more}
       <p class="au-legend">{legend}</p>
     </div>
   </section>
-  {f'<section class="dk-sec">{sec_head("II", "Collections", "Where these works are filed.", "#F2C14E")}<div>{colrows}</div></section>' if colrows.strip() else ''}
+  {f'<section class="dk-sec">{sec_head("III" if pick else "II", "Collections", "Where these works are filed.", "#F2C14E")}<div>{colrows}</div></section>' if colrows.strip() else ''}
   {pn}
 </div>"""
     title = f'{a["display"]} · TIA Archive'
@@ -1298,6 +1313,38 @@ def home_head(t, title, desc, path):
 
 
 HOME_CSS = """
+.hm-tele { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 26px 0 0; border: 1px solid var(--line); background: rgba(11, 4, 4, 0.7); }
+.hm-tele div { display: flex; flex-direction: column; gap: 4px; padding: 14px 18px; border-left: 1px solid var(--line); }
+.hm-tele div:first-child { border-left: 0; }
+.hm-tele span { font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mute); }
+.hm-tele b { font-weight: 700; font-size: 34px; line-height: 1; color: var(--c); text-shadow: 0 0 18px color-mix(in srgb, var(--c) 50%, transparent); }
+@media (max-width: 600px) { .hm-tele b { font-size: 24px; } .hm-tele div { padding: 12px; } }
+@media (max-width: 900px) { .hm-tele { grid-template-columns: repeat(3, minmax(0, 1fr)); } .hm-tele div:nth-child(4) { border-left: 0; } .hm-tele div:nth-child(n+4) { border-top: 1px solid var(--line); } }
+.hm-paths { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.hm-path { display: flex; flex-direction: column; gap: 12px; padding: 22px 20px 18px; background: rgba(11, 4, 4, 0.82); border: 1px solid var(--line); border-top: 3px solid var(--c); box-shadow: 0 -12px 30px -18px var(--c); }
+.hm-path h3 { margin: 0; font-weight: 700; font-size: 26px; line-height: 1.05; letter-spacing: 0.04em; color: #FFFFFF; }
+.hm-path > p { margin: 0; font-family: var(--serif); font-size: 16px; line-height: 1.5; color: var(--mute); }
+.hm-path ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.hm-path li a { display: flex; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); color: var(--ink); }
+.hm-path li a:hover { color: #FFFFFF; }
+.hm-path .y { flex: none; width: 40px; font-family: var(--mono); font-size: 13px; padding-top: 3px; color: var(--c); }
+.hm-path .t { font-family: var(--serif); font-size: 16px; line-height: 1.35; }
+.hm-path .t small { display: block; font-family: var(--font); font-weight: 600; font-size: 13px; letter-spacing: 0.06em; color: var(--mute); }
+.hm-path li.done .y::before { content: "✓ "; }
+.hm-path li.done .t { color: var(--mute); text-decoration: line-through; text-decoration-color: var(--c); }
+.hm-path li.going .y::before { content: "▸ "; }
+.hm-path-f { display: flex; justify-content: space-between; gap: 10px; margin: auto 0 0; padding-top: 10px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mute); }
+.hm-path-f a { color: var(--c); }
+@media (max-width: 1100px) { .hm-paths { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .hm-paths { grid-template-columns: 1fr; } }
+.hm-more { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.hm-more a { position: relative; display: flex; flex-direction: column; gap: 6px; min-height: 170px; padding: 22px; background: rgba(11, 4, 4, 0.82); border: 1px solid var(--line); border-top: 3px solid var(--c); color: var(--ink); transition: transform 0.2s, box-shadow 0.2s; }
+.hm-more a:hover { transform: translateY(-4px); box-shadow: 0 0 30px -8px var(--c); }
+.hm-more .k { font-family: var(--mono); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--c); }
+.hm-more b { font-weight: 700; font-size: 26px; line-height: 1.05; color: #FFFFFF; }
+.hm-more a > span:last-child { margin-top: auto; font-family: var(--serif); font-size: 16px; color: var(--mute); }
+@media (max-width: 900px) { .hm-more { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
 .hm-hero { position: relative; margin: 0 calc(50% - 50vw); padding: 30px max(20px, calc(50vw - 780px)) 30px; overflow: hidden; }
 .hm-cols { position: relative; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.4fr) minmax(0, 1.2fr); align-items: center; gap: 16px; min-height: min(90vh, 880px); }
 .hm-g { position: relative; aspect-ratio: 1; width: 108%; justify-self: center; }
@@ -1306,7 +1353,7 @@ HOME_CSS = """
 .hm-g .dk-field { z-index: 0; position: absolute; left: 50%; top: 50%; width: 520%; transform: translate(-50%, -50%); overflow: visible; opacity: 0.9; pointer-events: none; filter: drop-shadow(0 0 5px rgba(255, 42, 42, 0.9)); }
 .hm-globe { z-index: 2; position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; mix-blend-mode: screen; pointer-events: none; filter: saturate(1.6) brightness(1.4) contrast(1.15); }
 .hm-t { container-type: inline-size; }
-.hm-t .hm-h1 { font-size: clamp(30px, 9.8cqw, 76px); letter-spacing: 0.04em; }
+.hm-t .hm-h1 { font-size: clamp(28px, 7.4cqw, 66px); letter-spacing: 0.04em; }
 .hm-h1 span { display: block; white-space: nowrap; }
 .hm-t { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; }
 .hm-t::before { content: ""; position: absolute; inset: -50px -40px; z-index: -1; background: radial-gradient(closest-side, #000, #000 72%, rgba(0, 0, 0, 0.7) 88%, transparent); }
@@ -1367,7 +1414,9 @@ HOME_CSS = """
 .hm-otd-l small .dm { --s: 7px; }
 .hm-legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 26px; font-weight: 600; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; }
 .hm-legend li { display: inline-flex; align-items: center; gap: 9px; color: var(--c); }
-.hm-busts { display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 40px 20px; }
+.hm-busts { display: grid; grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); gap: 40px 18px; }
+.hm-otd-l .t a, .dk-cr b { color: var(--ink); }
+.hm-otd-l .t a { font-family: var(--serif); }
 .hm-busts a { --c: var(--red); display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
 .hm-busts img { width: 100%; aspect-ratio: 3 / 4; object-fit: contain; object-position: bottom; }
 .hm-busts .n { margin-top: 4px; font-weight: 600; font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase; }
@@ -1463,17 +1512,32 @@ def build_home(authors, works, cols, nm=None):
     first = ''.join(f'<li><a class="dk-cr" href="{w["path"]}" style="--c: {TEND_C.get(from_[w["author"]]["tendency"], RED)}"><b>{esc(w["title"])}</b>'
                     f'<small>{esc(" and ".join(from_[s]["display"] for s in w["authors"]))} · {esc(w["year"])}</small><em>Read or listen →</em></a></li>' for w in start)
     manifesto = next((w['path'] for w in start if w['id'] == 'marx-engels-1848-manifesto'), '/archive/#texts')
-    stats = ''.join(f'<div class="dk-panel" style="--c: {c}"><div class="dk-flute"></div><div class="in"><b>{n}</b><span>{t}</span></div></div>'
-                    for n, t, c in [(len(marx), 'Marxists', RED), (n_other, 'Other thinkers', '#B48CFF'), (nh, 'Full texts', '#34CFB0'), (f'{nbib:,}', 'Works listed', '#F2C14E')])
+    stats = ''.join(f'<div style="--c: {c}"><span>{t}</span><b>{n}</b></div>'
+                    for n, t, c in [(len(marx), 'Marxists', RED), (n_other, 'Other thinkers', '#B48CFF'), (nh, 'Full texts', '#34CFB0'), (f'{nbib:,}', 'Works listed', '#F2C14E'),
+                                    (n_ev + n_wa, 'Events and wars', '#F2C14E'), (n_te, 'Territories', '#FF9F43')])
+    PATHS = [('The basics', RED, 'What Marxism says about history, classes and the state, in its founders\u2019 own words.',
+              ['marx-engels-1848-manifesto', 'engels-1880-socialism-utopian-scientific', 'marx-1852-eighteenth-brumaire', 'engels-1886-feuerbach', 'marx-1875-gotha']),
+             ('Political economy', '#F2C14E', 'How capital works, from the mills of Manchester to the world market.',
+              ['engels-1845-condition-working-class', 'marx-1867-capital-1', 'engels-1878-landmarks-anti-duhring', 'kautsky-1912-gold-paper-currency', 'bukharin-1915-imperialism-world-economy']),
+             ('War and revolution', '#FF6B3D', 'The collapse of the Second International and the revolutionary wave after 1917.',
+              ['trotsky-1914-bolsheviki-world-peace', 'liebknecht-1915-main-enemy', 'luxemburg-1915-junius-pamphlet', 'lenin-1918-letter-american-workingmen', 'trotsky-1920-terrorism-communism']),
+             ('Against the current', '#4DA3FF', 'Communists who broke with the official line from the left.',
+              ['gorter-1903-articles', 'hilferding-1905-parliamentarianism-general-strike', 'liebknecht-1905-party-and-unions', 'gorter-1920-open-letter', 'kollontai-1921-workers-opposition'])]
+    def path_card(title, c, blurb, ids):
+        ws = [works[i] for i in ids if i in works and works[i]['kind'] == 'hosted']
+        li = ''.join(f'<li data-u="{w["path"]}"><a href="{w["path"]}"><span class="y">{esc(str(w["year"])[:4])}</span><span class="t">{esc(w["title"])}<small>{esc(from_[w["author"]]["display"])}</small></span></a></li>' for w in ws)
+        return (f'<article class="hm-path" data-path style="--c: {c}"><h3>{esc(title)}</h3><p>{esc(blurb)}</p><ol>{li}</ol>'
+                f'<p class="hm-path-f"><span data-count>{len(ws)} texts</span><a class="go" data-go href="{ws[0]["path"]}">Begin →</a></p></article>')
+    paths = ''.join(path_card(*p) for p in PATHS)
     body = f"""<div class="dk-main">
   <section class="hm-hero">
     <div class="hm-cols">
       <div class="hm-g">{deco.pulsar_field()}<video class="hm-globe" aria-hidden="true" src="/assets/globe_red.mp4" autoplay muted loop playsinline></video></div>
       <div class="hm-t">
-        <p class="dk-kick">{dm()}Archive · Est. MMXXVI{dm()}</p>
-        <h1 class="hm-h1"><span>Archive of</span><span>world Marxism</span></h1>
-        <p class="dk-lede">Complete works of the Marxist movement in date order, with full texts where copyright allows.</p>
-        <div class="hm-act"><a class="dk-btn" href="/archive/">Open the archive</a><a class="dk-btn alt" href="{manifesto}">Read a text</a></div>
+        <p class="dk-kick">{dm()}An open archive of world Marxism{dm()}</p>
+        <h1 class="hm-h1"><span>The classics in full.</span><span>Everything else, linked.</span></h1>
+        <p class="dk-lede">Read, listen to and download the public-domain texts of the movement, in date order, from Marx and Engels to the communist left.</p>
+        <div class="hm-act"><a class="dk-btn" href="#start">Start here</a><a class="dk-btn alt" href="/archive/">Browse the Marxists</a></div>
         <form class="hm-q" role="search" action="/archive/" method="get"><label for="hm-q" class="sr">Search the archive</label><input id="hm-q" class="dk-input" name="q" type="search" autocomplete="off" placeholder="Search the archive"><button class="dk-btn alt" type="submit">Search</button></form>
       </div>
       <div class="hm-m"><div class="hm-build" role="img" aria-label="Bust of Karl Marx assembling out of red hexagons"><img src="/assets/marx_hex.webp" alt="" width="1067" height="1357" fetchpriority="high"></div><span class="hm-plinth" aria-hidden="true"></span></div>
@@ -1481,7 +1545,7 @@ def build_home(authors, works, cols, nm=None):
   </section>
   <div class="hm-tick" aria-hidden="true"><div style="animation-duration: {n_ev * 6}s">{ticker}{ticker}</div></div>
 
-  <section class="hm-stats" aria-label="The archive in numbers">{stats}</section>
+  <section class="hm-tele" aria-label="The archive in numbers">{stats}</section>
 
   <section class="hm-today" aria-label="Today">
     <div class="dk-panel" id="dk-continue" style="--c: #FF2A2A"><div class="dk-flute"></div><div class="hm-in">
@@ -1495,42 +1559,40 @@ def build_home(authors, works, cols, nm=None):
     </div></div>
   </section>
 
+  <section class="dk-sec" id="start">
+    {sec_head('I', 'Start here', 'Four short paths through the texts on this site, five texts each. What you have read is ticked off on this device.', RED)}
+    <div class="hm-paths">{paths}</div>
+  </section>
+
   <section class="dk-sec" id="index">
-    {sec_head('I', 'Index of Marxists', f'{len(marx)} Marxists in {ntend} tendencies, each with every known work listed by date.', RED, ('Full index', '/archive/'))}
+    {sec_head('II', 'The Marxists', f'{len(marx)} Marxists in {ntend} tendencies, each with every known work listed by date.', RED, ('Full index', '/archive/'))}
     <ul class="hm-legend" aria-label="Tendencies">{legend}</ul>
     <div class="hm-busts">
 {busts}
     </div>
   </section>
 
-  <section class="dk-sec" id="collections">
-    {sec_head('II', 'Collections', 'Works grouped by period and current.', '#F2C14E')}
-    <div>
-      {col_rows}
-    </div>
-  </section>
-
-  <section class="dk-sec" id="posters">
-    {sec_head('III', 'Posters', 'Seven series, from Monumental to the new Deco series, free to download and share.', '#FF4FA3')}
-      {poster_wall()}
-  </section>
-
   <section class="dk-sec" id="atlas">
-    {sec_head('IV', 'Atlas', f'{n_atlas} events, wars, parties and people, and {n_te} territories, on one globe. Drag it, tap a mark.', '#F2C14E', ('Open the atlas', '/atlas/'))}
+    {sec_head('III', 'Atlas', f'{n_atlas} events, wars, parties and people, and {n_te} territories, on a globe or a flat map.', '#F2C14E', ('Open the atlas', '/atlas/'))}
     <div class="at-home" data-atlas data-mini><div class="at-globe"></div>
       <div class="at-side"><ul class="at-keys"><li style="--c: #F2C14E"><i class="k ev"></i>Events · {n_ev}</li><li style="--c: #F3EDE5"><i class="k wa"></i>Wars · {n_wa}</li><li style="--c: #34CFB0"><i class="k pa"></i>Parties · {n_pa}</li><li style="--c: #FF2A2A"><i class="k pe"></i>People · {n_pe}</li><li style="--c: #FF9F43"><i class="k te"></i>Territories · {n_te}</li></ul>
-        <p>From the Lyon silk weavers to Shanghai, Havana, Luanda and Gwangju: the movement on every continent, and the territories ruled in its name rising and falling year by year.</p>
+        <p>From the Lyon silk weavers to Shanghai, Havana, Luanda and Gwangju: the movement on every continent, and the territories of the revolutions rising and falling year by year.</p>
         <p class="at-home-btns"><a class="dk-btn" href="/atlas/">Open the atlas</a><a class="dk-btn alt" href="/atlas/#revolution">Imagine the world revolution</a></p></div></div>
   </section>
 
-  <section class="dk-sec" id="arcade">
-    {sec_head('V', 'Arcade', 'Five browser games. Free, no account.', '#4DA3FF', ('Open the arcade', '/arcade/'))}
-    <div class="hm-games">{game_tiles()}</div>
+  <section class="dk-sec" id="posters">
+    {sec_head('IV', 'Posters', 'Seven series, free to download and share.', '#FF4FA3')}
+      {poster_wall()}
   </section>
 
-  <section class="dk-sec" id="shop">
-    {sec_head('VI', 'Shop', f'The emblem cap and five posters as A3 prints, ${SHOP_PRICE} each.', '#FF8C42', ('Open the shop', '/shop/'))}
-    <div class="sh-grid">{shop_cards(home=True)}</div>
+  <section class="dk-sec" id="more">
+    {sec_head('V', 'Also from TIA', 'Films, writing, games and prints.', '#4DA3FF')}
+    <div class="hm-more">
+      <a href="/watch/" style="--c: #4DA3FF"><span class="k">Watch</span><b>The films</b><span>History, audits and the programme, on YouTube.</span></a>
+      <a href="/dispatches/" style="--c: #34CFB0"><span class="k">Dispatches</span><b>Written pieces</b><span>Newest first. Follow by RSS or email.</span></a>
+      <a href="/arcade/" style="--c: #B48CFF"><span class="k">Arcade</span><b>Five browser games</b><span>Free, no account.</span></a>
+      <a href="/shop/" style="--c: #FF8C42"><span class="k">Shop</span><b>The cap and A3 prints</b><span>${SHOP_PRICE} each.</span></a>
+    </div>
   </section>
 </div>"""
     out = page('Technical Invariance Authority', HOME_DESC, '/', body, css=HOME_CSS + SHOP_CSS + ATLAS_CSS, script=False, active=None,
@@ -1613,6 +1675,42 @@ def build_catalogue_json(authors, byslug, works, cols, nm=None):
                            'authors': w['authors'], 'kind': w['kind'], 'url': work_href(w), 'lang': w.get('lang', 'en'), 'soon': ''}
                           for p in nm['people'] if not p.get('author') for w in p['works']]
     (ROOT / 'archive' / 'catalogue.json').write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+
+
+def build_search_index(authors, works, nm=None):
+    """assets/search.json for the search box in the header: people, works, collections, atlas marks, territories and pages."""
+    out = []
+    marx = [a for a in authors if not a.get('nm')]
+    for a in marx:
+        out.append({'t': a['display'], 's': a['tg'], 'y': re.split(r'\D', a['yr'])[0], 'u': a['url'], 'c': TEND_C.get(a['tendency'], RED), 'g': 'Marxists'})
+    for p in (nm['people'] if nm else []):
+        out.append({'t': p['name'], 's': p['grp']['title'], 'y': (p.get('years') or '')[:4], 'u': p['url'], 'c': GROUP_C.get(p['grp']['slug'], IVORY), 'g': 'Other thinkers'})
+    by = {a['slug']: a for a in authors}
+    for w in sorted(works.values(), key=lambda w: w['id']):
+        a = by.get(w['author'])
+        if not a:
+            continue
+        who = ' and '.join(by[s]['display'] for s in w.get('authors', [w['author']]) if s in by)
+        if w['kind'] == 'hosted':
+            out.append({'t': w['title'], 's': who, 'y': str(w['year'])[:4], 'u': w['path'], 'c': TEND_C.get(a.get('tendency'), RED), 'g': 'Texts here'})
+        elif w.get('url'):
+            out.append({'t': w['title'], 's': who + ' · linked', 'y': str(w['year'])[:4], 'u': w['url'], 'c': '#ABA097', 'g': 'Linked works'})
+    for p in (nm['people'] if nm else []):
+        for w in p['works']:
+            if w['kind'] == 'hosted':
+                out.append({'t': w['title'], 's': p['name'], 'y': str(w['year'])[:4], 'u': w['path'], 'c': GROUP_C.get(p['grp']['slug'], IVORY), 'g': 'Texts here'})
+    atl = json.loads((ROOT / 'archive' / 'atlas.json').read_text(encoding='utf-8'))
+    kc = {'event': '#F2C14E', 'war': IVORY, 'party': '#34CFB0'}
+    for i in atl:
+        if i['k'] in kc:
+            out.append({'t': i['t'], 's': i['p'], 'y': str(i['y']), 'u': '/atlas/#' + i['id'], 'c': kc[i['k']], 'g': 'Atlas'})
+    for r in json.loads((ROOT / 'assets' / 'atlas_regions.json').read_text(encoding='utf-8')):
+        out.append({'t': r['n'], 's': f"{r['y0']}–{'today' if r['y1'] >= 2026 else r['y1']}", 'y': str(r['y0']), 'u': '/atlas/#t-' + r['id'], 'c': r['c'], 'g': 'Territories'})
+    for t, u in [('Archive · Index of Marxists', '/archive/'), ('Atlas', '/atlas/'), ('Watch', '/watch/'), ('Dispatches', '/dispatches/'), ('Arcade', '/arcade/'),
+                 ('Shop', '/shop/'), ('Posters', '/#posters'), ('The world revolution, imagined', '/atlas/#revolution'), ('German originals of Marx and Engels', WK_URL)]:
+        out.append({'t': t, 's': '', 'y': '', 'u': u, 'c': RED, 'g': 'Pages'})
+    (ROOT / 'assets' / 'search.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    return len(out)
 
 
 def build_sitemap(authors, works, cols, ws=(), nm=None):
@@ -1716,6 +1814,17 @@ def load_bibliography(a, byslug):
 
 
 AU_CSS = """
+.au-3s { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.au-3 { display: flex; flex-direction: column; gap: 10px; min-height: 220px; padding: 24px 22px; background: rgba(11, 4, 4, 0.82); border: 1px solid var(--line); border-top: 3px solid var(--c); color: var(--ink); transition: transform 0.2s, box-shadow 0.2s; }
+.au-3:hover { transform: translateY(-4px); box-shadow: 0 0 30px -8px var(--c); color: var(--ink); }
+.au-3 .y { font-family: var(--mono); font-size: 13px; letter-spacing: 0.1em; color: var(--c); }
+.au-3 b { font-weight: 700; font-size: 26px; line-height: 1.08; letter-spacing: 0.02em; color: #FFFFFF; }
+.au-3 .s { font-family: var(--serif); font-size: 16px; line-height: 1.5; color: var(--mute); }
+.au-3 .go { margin-top: auto; font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mute); }
+.au-3 .go.here { color: var(--c); }
+@media (max-width: 900px) { .au-3s { grid-template-columns: 1fr; } }
+.au-role { font-family: var(--serif); font-weight: 400; color: var(--mute); }
+
 .au-h1 { margin: 18px 0 0; font-size: clamp(36px, 5vw, 76px); line-height: 0.95; }
 .au-role { margin: 20px 0 0; max-width: 640px; font-size: 20px; }
 .au-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
@@ -3039,6 +3148,11 @@ ATLAS_CSS = """
 @media (max-width: 760px) { .at-tl { grid-template-columns: auto 1fr; gap: 10px 16px; padding: 14px 16px; } .at-tl-rail { grid-column: 1 / -1; grid-row: 2; } .at-tl-read { border: 0; } .at-tl-read output { font-size: 28px; }
   .at-tl-scale i.mj:not(.c) em { display: none; } .at-tl-play span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .at-tl-read { min-width: 0; } .at-tl-read output { font-size: 26px; } }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.at-view { display: inline-flex; border: 1px solid var(--line); }
+.at-view button { min-height: 42px; padding: 0 16px; border: 0; background: none; color: var(--mute); font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; }
+.at-view button[aria-pressed="true"] { background: var(--ink); color: #070404; }
+.at-globe.flat { max-width: none; aspect-ratio: 5 / 3; }
+.at-page:has(.at-globe.flat) { grid-template-columns: minmax(0, 1.7fr) minmax(0, 0.75fr); }
 .at-search { position: relative; flex: 1 1 240px; max-width: 360px; margin-left: auto; }
 .at-search input { width: 100%; box-sizing: border-box; padding: 12px 14px; background: #050000; border: 1px solid var(--line); color: #FFFFFF; font-family: var(--font); font-weight: 600; font-size: 15px; letter-spacing: 0.06em; }
 .at-search input:focus { outline: none; border-color: var(--red); box-shadow: 0 0 12px rgba(255, 42, 42, 0.4); }
@@ -3141,6 +3255,7 @@ def build_atlas(items):
       <button type="button" class="chip on" data-k="party" aria-pressed="true" style="--k: #34CFB0"><i class="k pa" aria-hidden="true"></i>Parties <span>{n['party']}</span></button>
       <button type="button" class="chip on" data-k="person" aria-pressed="true" style="--k: #FF2A2A"><i class="k pe" aria-hidden="true"></i>People <span>{n['person']}</span></button>
       <button type="button" class="chip on" data-k="terr" aria-pressed="true" style="--k: #FF9F43"><i class="k te" aria-hidden="true"></i>Territories <span>{n['terr']}</span></button>
+      <div class="at-view" role="group" aria-label="View"><button type="button" data-view="globe" aria-pressed="true">Globe</button><button type="button" data-view="map" aria-pressed="false">Map</button></div>
       <div class="at-search"><label for="at-q" class="sr">Search the atlas</label><input id="at-q" type="search" placeholder="Search the atlas" autocomplete="off" data-at-search aria-controls="at-res"><ul id="at-res" class="at-res" data-at-results hidden></ul></div>
     </div>
     <div class="at-tl at-year" style="--p: {fnow:.4f}; --f: {fnow:.4f}">
@@ -3254,6 +3369,7 @@ def main():
     print(f'  complete works: {nb:,} items ' + ', '.join(f"{a['slug']} {len(a['bib']):,}" for a in authors))
     nw = build_werke(ws, byslug, works)
     print(f'  german originals: {nw:,} texts')
+    print(f'  search index: {build_search_index(authors, works, nm)} entries')
     n = build_sitemap(authors, works, cols, ws, nm)
     nh = sum(1 for w in works.values() if w['kind'] == 'hosted')
     print(f'{len(authors)} authors, {len(works)} works ({nh} full texts, {total:,} words), '

@@ -38,6 +38,99 @@
     });
   }
 
+  /* the menu on phones */
+  var burger = document.querySelector('.dk-burger'), nav = document.querySelector('.dk-nav');
+  if (burger && nav) burger.addEventListener('click', function () {
+    var open = !nav.classList.contains('open');
+    nav.classList.toggle('open', open); burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  /* the search box for everything: "/" or the Search button opens it */
+  var pal = document.getElementById('dk-pal');
+  if (pal) {
+    var pin = pal.querySelector('input'), pres = pal.querySelector('.dk-pal-r'), full = pal.querySelector('[data-full]');
+    var idx = null, hits = [], cur = 0, lastFocus = null;
+    var fold = function (t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); };
+    var ORDER = ['Pages', 'Marxists', 'Other thinkers', 'Texts here', 'Linked works', 'Territories', 'Atlas'];
+    var load = function () {
+      if (idx) return Promise.resolve(idx);
+      return fetch('/assets/search.json').then(function (r) { return r.json(); }).then(function (d) {
+        idx = d.map(function (h) { h.f = fold(h.t + ' ' + h.s + ' ' + h.y); h.ft = fold(h.t); return h; }); return idx;
+      });
+    };
+    var render = function () {
+      var v = fold(pin.value.trim());
+      full.href = '/archive/' + (v ? '?q=' + encodeURIComponent(pin.value.trim()) : '');
+      if (!idx) { pres.innerHTML = '<li class="none">Loading…</li>'; return; }
+      if (v.length < 2) {
+        hits = idx.filter(function (h) { return h.g === 'Pages' || (h.g === 'Texts here' && /manifesto|capital, volume i$|junius|socialism: utopian/i.test(h.t)); });
+      } else {
+        var ws = v.split(/\s+/);
+        hits = idx.filter(function (h) { return ws.every(function (w) { return h.f.indexOf(w) >= 0; }); })
+          .map(function (h) { h.sc = (h.ft.indexOf(ws[0]) === 0 ? 0 : h.ft.indexOf(ws[0]) > 0 ? 1 : 2) + ORDER.indexOf(h.g) * 0.1; return h; })
+          .sort(function (a, b) { return a.sc - b.sc; }).slice(0, 40);
+      }
+      var groups = {};
+      hits.forEach(function (h) { (groups[h.g] = groups[h.g] || []).push(h); });
+      hits = [];
+      var html = '';
+      ORDER.forEach(function (g) {
+        if (!groups[g]) return;
+        html += '<li class="g" role="presentation">' + esc(g) + '</li>';
+        groups[g].slice(0, g === 'Atlas' ? 6 : 8).forEach(function (h) {
+          var ext = /^https?:/.test(h.u);
+          html += '<li role="presentation"><a class="it" role="option" id="pal-' + hits.length + '" href="' + esc(h.u) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + ' style="--c: ' + esc(h.c) + '">' +
+            '<span class="y">' + esc(h.y) + '</span><b>' + esc(h.t) + (ext ? ' ↗' : '') + '</b><small>' + esc(h.s) + '</small></a></li>';
+          hits.push(h);
+        });
+      });
+      pres.innerHTML = html || '<li class="none">Nothing by that name. Try searching inside the full texts below.</li>';
+      cur = 0; mark();
+    };
+    var mark = function () {
+      Array.prototype.forEach.call(pres.querySelectorAll('[role=option]'), function (a, i) {
+        a.setAttribute('aria-selected', i === cur ? 'true' : 'false');
+        if (i === cur) { a.scrollIntoView({ block: 'nearest' }); pin.setAttribute('aria-activedescendant', a.id); }
+      });
+    };
+    var openPal = function () {
+      lastFocus = document.activeElement; pal.hidden = false; document.documentElement.style.overflow = 'hidden';
+      pin.value = ''; render(); pin.focus(); load().then(render);
+    };
+    var closePal = function () { pal.hidden = true; document.documentElement.style.overflow = ''; if (lastFocus && lastFocus.focus) lastFocus.focus(); };
+    Array.prototype.forEach.call(document.querySelectorAll('[data-find]'), function (b) { b.addEventListener('click', openPal); });
+    pin.addEventListener('input', render);
+    pin.addEventListener('keydown', function (e) {
+      var n = pres.querySelectorAll('[role=option]').length;
+      if (e.key === 'ArrowDown') { e.preventDefault(); cur = Math.min(n - 1, cur + 1); mark(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); cur = Math.max(0, cur - 1); mark(); }
+      else if (e.key === 'Enter') { e.preventDefault(); var a = pres.querySelector('[aria-selected=true]'); if (a) a.click(); else location.href = full.href; }
+    });
+    pal.addEventListener('click', function (e) { if (e.target === pal) closePal(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !pal.hidden) { closePal(); return; }
+      var t = e.target, typing = t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
+      if (!typing && pal.hidden && ((e.key === '/' && !document.querySelector('.rd-find input')) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k'))) { e.preventDefault(); openPal(); }
+    });
+  }
+
+  /* reading paths on the home page: tick off what has been read on this device */
+  var paths = document.querySelectorAll('[data-path] [data-u]');
+  if (paths.length) {
+    var pr = get('tia-prog-v1', {}) || {}, byUrl = {};
+    Object.keys(pr).forEach(function (k) { if (pr[k] && pr[k].url) byUrl[pr[k].url] = pr[k].pct || 0; });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-path]'), function (box) {
+      var items = box.querySelectorAll('[data-u]'), done = 0, next = null;
+      Array.prototype.forEach.call(items, function (li) {
+        var pct = byUrl[li.getAttribute('data-u')] || 0;
+        if (pct >= 99) { li.classList.add('done'); done++; } else if (pct >= 1) li.classList.add('going');
+        if (!next && pct < 99) next = li;
+      });
+      var c = box.querySelector('[data-count]'); if (c) c.textContent = done + '/' + items.length + ' read';
+      var go = box.querySelector('[data-go]'); if (go && next && done) { go.href = next.getAttribute('data-u'); go.textContent = 'Continue →'; }
+    });
+  }
+
   /* continue reading */
   var cont = document.getElementById('dk-continue');
   if (cont) {
