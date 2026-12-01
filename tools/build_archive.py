@@ -1682,21 +1682,6 @@ def build_home(authors, works, cols, nm=None):
       <div class="hm-m"><div class="hm-build" role="img" aria-label="Bust of Karl Marx assembling out of red hexagons"><img src="/assets/marx_hex.webp" alt="" width="1067" height="1357" fetchpriority="high"></div><span class="hm-plinth" aria-hidden="true"></span></div>
     </div>
   </section>
-  <div class="hm-tick" aria-hidden="true"><div style="animation-duration: {n_ev * 6}s">{ticker}{ticker}</div></div>
-
-  <section class="hm-tele" aria-label="The archive in numbers">{stats}</section>
-
-  <section class="hm-today" aria-label="Today">
-    <div class="dk-panel" id="dk-continue" style="--c: #FF2A2A"><div class="dk-flute"></div><div class="hm-in">
-      <p class="lb">{dm()}<span data-head>Start reading</span></p>
-      <ul class="hm-list" data-list>{first}</ul>
-      <p class="hm-note" data-empty>Your place in each text is kept on this device and shows here.</p>
-    </div></div>
-    <div class="dk-panel" id="dk-otd" style="--c: #F2C14E"><div class="dk-flute"></div><div class="hm-in">
-      <p class="lb">{dm()}On this day · <span data-day></span></p>
-      <ul class="hm-otd-l" data-list><li class="none">Loading…</li></ul>
-    </div></div>
-  </section>
 
   <section class="dk-sec" id="start">
     {sec_head('I', 'Start here', 'Four short paths through the texts on this site, five texts each. What you have read is ticked off on this device.', RED)}
@@ -1711,31 +1696,13 @@ def build_home(authors, works, cols, nm=None):
     </div>
   </section>
 
-  <section class="dk-sec" id="atlas">
-    {sec_head('III', 'Atlas', f'{n_atlas} events, wars, parties and people, and {n_te} territories, on a globe or a flat map.', '#F2C14E', ('Open the atlas', '/atlas/'))}
-    <div class="at-home" data-atlas data-mini><div class="at-globe"></div>
-      <div class="at-side"><ul class="at-keys"><li style="--c: #F2C14E"><i class="k ev"></i>Events · {n_ev}</li><li style="--c: #F3EDE5"><i class="k wa"></i>Wars · {n_wa}</li><li style="--c: #34CFB0"><i class="k pa"></i>Parties · {n_pa}</li><li style="--c: #FF2A2A"><i class="k pe"></i>People · {n_pe}</li><li style="--c: #FF9F43"><i class="k te"></i>Territories · {n_te}</li></ul>
-        <p>From the Lyon silk weavers to Shanghai, Havana, Luanda and Gwangju: the movement on every continent, and the territories of the revolutions rising and falling year by year.</p>
-        <p class="at-home-btns"><a class="dk-btn" href="/atlas/">Open the atlas</a><a class="dk-btn alt" href="/atlas/#revolution">Imagine the world revolution</a></p></div></div>
-  </section>
-
   <section class="dk-sec" id="posters">
-    {sec_head('IV', 'Posters', 'Seven series, free to download and share.', '#FF4FA3')}
+    {sec_head('III', 'Posters', 'Seven series, free to download and share.', '#FF4FA3')}
       {poster_wall()}
   </section>
 
-  <section class="dk-sec" id="more">
-    {sec_head('V', 'Also from TIA', 'Films, writing, games and prints.', '#4DA3FF')}
-    <div class="hm-more">
-      <a href="/watch/" style="--c: #4DA3FF"><span class="k">Watch</span><b>The films</b><span>History, audits and the programme, on YouTube.</span></a>
-      <a href="/dispatches/" style="--c: #34CFB0"><span class="k">Dispatches</span><b>Written pieces</b><span>Newest first. Follow by RSS or email.</span></a>
-      <a href="/arcade/" class="has-img" style="--c: #B48CFF"><img src="/assets/games/thumb_behind-jupiter.webp" alt="" loading="lazy" width="800" height="450"><span class="k">Arcade</span><b>Five browser games</b><span>Free, no account.</span></a>
-      <a href="/shop/" style="--c: #FF8C42"><span class="k">Shop</span><b>The cap and A3 prints</b><span>${SHOP_PRICE} each.</span></a>
-    </div>
-  </section>
 </div>"""
-    out = page('Technical Invariance Authority', HOME_DESC, '/', body, css=HOME_CSS + SHOP_CSS + ATLAS_CSS, script=False, active=None,
-               scripts='<script src="/assets/atlas.js?v=' + _v('assets/atlas.js') + '" defer></script>\n')
+    out = page('Technical Invariance Authority', HOME_DESC, '/', body, css=HOME_CSS, script=False, active=None)
     (ROOT / 'index.html').write_text(out, encoding='utf-8')
 
 
