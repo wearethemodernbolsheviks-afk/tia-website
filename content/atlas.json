@@ -1,80 +1,3057 @@
 {
-  "places": {
-    "STUTTGART": [48.78, 9.18], "TRIER": [49.75, 6.64], "BARMEN": [51.27, 7.2], "BRESLAU": [51.11, 17.03], "PRAGUE": [50.08, 14.44],
-    "GUDALOVKA": [52.6, 39.4], "VIENNA": [48.21, 16.37], "SIMBIRSK": [54.32, 48.4], "YANOVKA": [47.7, 32.5], "ZAMOŚĆ": [50.72, 23.25],
-    "LEIPZIG": [51.34, 12.37], "WIEDERAU": [51.06, 12.95], "MOSCOW": [55.75, 37.62], "ST PETERSBURG": [59.94, 30.31], "BUDAPEST": [47.5, 19.04],
-    "ALES": [39.77, 8.81], "WORMERVEER": [52.49, 4.79], "VAASSEN": [52.29, 5.97], "STOLP": [54.46, 17.03], "RESINA": [40.81, 14.35],
-    "MONTE SAN PIETRANGELI": [43.19, 13.58], "MUNICH": [48.14, 11.58],
-    "Amsterdam": [52.37, 4.9], "Königsberg": [54.71, 20.51], "Landshut": [48.54, 12.15], "Eisenberg": [50.97, 11.9], "Bonn": [50.74, 7.1],
-    "Kirkcaldy": [56.11, -3.16], "Surrey": [51.22, -0.4], "London": [51.51, -0.13], "Paris": [48.86, 2.35], "Newtown": [52.51, -3.31],
-    "Besançon": [47.24, 6.02], "Puget-Théniers": [43.95, 6.89], "Bayreuth": [49.94, 11.58], "Pryamukhino": [57.03, 34.36], "Moscow": [55.75, 37.62],
-    "Kovno": [54.9, 23.9], "Berlin": [52.52, 13.4], "Gori": [41.98, 44.11], "Gjirokastër": [40.08, 20.14], "Mangyongdae": [39.02, 125.66],
-    "Shaoshan": [27.92, 112.53], "Guang'an": [30.46, 106.63], "Beijing": [39.9, 116.4], "Kim Liên": [18.69, 105.53], "Birán": [20.64, -75.9],
-    "Rosario": [-32.95, -60.65], "Kumrovec": [46.08, 15.68], "Ephesus": [37.94, 27.34], "Athens": [37.98, 23.73], "Stagira": [40.53, 23.75],
-    "Samos": [37.75, 26.98], "Rome": [41.9, 12.5], "Wrington": [51.36, -2.76], "La Brède": [44.68, -0.53], "Thetford": [52.41, 0.75],
-    "Shadwell": [38.01, -78.42], "Port Conway": [38.18, -77.18], "Arras": [50.29, 2.78]
-  },
-  "events": [
-    [1847, "The Communist League is founded", "London", 51.51, -0.13, "The first congress of the League, for which Marx and Engels then wrote the Manifesto."],
-    [1848, "The Communist Manifesto is published", "London", 51.52, -0.1, "Printed in German in London in February 1848, days before revolution broke out in Paris."],
-    [1848, "The June Days", "Paris", 48.86, 2.35, "The workers of Paris rise against the closing of the National Workshops and are crushed by the army."],
-    [1864, "The International Workingmen's Association", "London", 51.51, -0.13, "The First International is founded at St Martin's Hall; Marx writes its Inaugural Address."],
-    [1871, "The Paris Commune", "Paris", 48.86, 2.35, "Paris is governed by its own elected Commune from March to May 1871, until the Bloody Week."],
-    [1875, "The Gotha Unity Congress", "Gotha", 50.95, 10.7, "The two German workers' parties unite; Marx answers their programme with his Critique."],
-    [1886, "The Haymarket affair", "Chicago", 41.88, -87.63, "A bombing at a rally for the eight-hour day is followed by the execution of four anarchists; May Day is its memorial."],
-    [1889, "The Second International is founded", "Paris", 48.87, 2.33, "The socialist parties meet in Paris on the centenary of the Revolution and found a new International."],
-    [1891, "The Erfurt Programme", "Erfurt", 50.98, 11.03, "The German Social Democrats adopt a Marxist programme drafted by Kautsky and Bernstein."],
-    [1903, "Bolsheviks and Mensheviks", "London", 51.5, -0.12, "The Second Congress of the Russian Social Democrats, begun in Brussels, splits the party in London."],
-    [1905, "The Revolution of 1905", "St Petersburg", 59.94, 30.31, "Bloody Sunday, mass strikes and the first Soviet of Workers' Deputies."],
-    [1912, "The Bread and Roses strike", "Lawrence, Massachusetts", 42.71, -71.16, "Textile workers, many of them immigrant women, strike for two months and win."],
-    [1915, "The Zimmerwald Conference", "Zimmerwald", 46.88, 7.47, "Socialists opposed to the war meet in Switzerland; Lenin leads the Zimmerwald Left."],
-    [1917, "The October Revolution", "Petrograd", 59.93, 30.33, "The Soviets take power under the Bolsheviks on 25 October (7 November) 1917."],
-    [1918, "The German Revolution", "Kiel and Berlin", 52.52, 13.4, "Sailors mutiny in Kiel, councils spread across Germany and the Kaiser abdicates."],
-    [1919, "The Spartacist uprising", "Berlin", 52.51, 13.38, "The January rising in Berlin is put down; Luxemburg and Liebknecht are murdered."],
-    [1919, "The Communist International", "Moscow", 55.75, 37.62, "The Third International is founded in the Kremlin in March 1919."],
-    [1919, "The Hungarian Soviet Republic", "Budapest", 47.5, 19.04, "A council republic rules Hungary for 133 days; Lukács is a people's commissar."],
-    [1919, "The Bavarian Soviet Republic", "Munich", 48.14, 11.58, "A council republic in Munich from April to May 1919."],
-    [1919, "The Seattle General Strike", "Seattle", 47.61, -122.33, "Some 65,000 workers stop the city for five days."],
-    [1920, "The factory occupations", "Turin", 45.07, 7.69, "The climax of the Biennio Rosso: metalworkers occupy the factories of northern Italy."],
-    [1920, "The Congress of the Peoples of the East", "Baku", 40.41, 49.87, "The Comintern calls the colonised peoples of Asia to Baku."],
-    [1921, "The Kronstadt rising", "Kronstadt", 59.99, 29.77, "The sailors of the Baltic Fleet rise against the Soviet government and are defeated."],
-    [1921, "The Communist Party of Italy is founded", "Livorno", 43.55, 10.31, "The left walks out of the Socialist congress at Livorno and founds the PCd'I, led by Bordiga."],
-    [1921, "The Communist Party of China is founded", "Shanghai", 31.23, 121.47, "Its first congress meets in Shanghai in July 1921."],
-    [1923, "The Hamburg Uprising", "Hamburg", 53.55, 9.99, "The last attempt at revolution in Germany after the war."],
-    [1926, "The British General Strike", "London", 51.5, -0.14, "Nine days in support of the miners."],
-    [1927, "The Canton Commune", "Guangzhou", 23.13, 113.26, "A communist rising in Canton is crushed after three days, months after the Shanghai massacre."],
-    [1934, "The Asturian miners' uprising", "Oviedo", 43.36, -5.85, "Miners hold Asturias for two weeks before the army retakes it."],
-    [1936, "The Spanish Revolution", "Barcelona", 41.39, 2.17, "Workers answer Franco's coup by taking over factories, transport and land in Catalonia."],
-    [1945, "The August Revolution", "Hanoi", 21.03, 105.85, "The Viet Minh take power and Ho Chi Minh declares Vietnam independent."],
-    [1949, "The People's Republic of China", "Beijing", 39.9, 116.4, "Mao proclaims the People's Republic in Tiananmen Square on 1 October."],
-    [1953, "The East German uprising", "Berlin", 52.52, 13.41, "A strike of building workers on 17 June becomes a rising across the GDR."],
-    [1956, "The Hungarian Revolution", "Budapest", 47.5, 19.05, "Workers' councils form across Hungary before Soviet tanks put the rising down."],
-    [1959, "The Cuban Revolution", "Havana", 23.11, -82.37, "Batista flees and the rebels of the 26th of July Movement enter Havana."],
-    [1968, "May 68", "Paris", 48.85, 2.34, "Student revolt and the largest general strike in French history."],
-    [1969, "The Cordobazo", "Córdoba", -31.42, -64.18, "Workers and students take the streets of Córdoba against the dictatorship."],
-    [1970, "Popular Unity", "Santiago", -33.45, -70.67, "Allende's government, ended by the coup of 11 September 1973."],
-    [1980, "The Gdańsk shipyard strike", "Gdańsk", 54.35, 18.65, "A strike at the Lenin Shipyard spreads across Poland and founds Solidarity."]
+ "places": {
+  "STUTTGART": [
+   48.78,
+   9.18
   ],
-  "parties": [
-    [1875, "Socialist Workers' Party of Germany", "Gotha", 50.95, 10.7, "Formed at Gotha; renamed the Social Democratic Party of Germany in 1890."],
-    [1898, "Russian Social Democratic Labour Party", "Minsk", 53.9, 27.56, "Founded at a small congress in Minsk; Bolsheviks and Mensheviks came out of it."],
-    [1905, "Industrial Workers of the World", "Chicago", 41.88, -87.63, "One big union for all workers, founded in Chicago."],
-    [1918, "Communist Party of Germany (KPD)", "Berlin", 52.52, 13.4, "Founded by the Spartacus League and others at the turn of 1918 and 1919."],
-    [1919, "Communist Party USA", "Chicago", 41.88, -87.62, "Founded in Chicago in 1919 out of the left wing of the Socialist Party."],
-    [1920, "Communist Workers' Party of Germany (KAPD)", "Berlin", 52.5, 13.42, "The council communists who left the KPD in 1920; Gorter wrote for them."],
-    [1920, "French Communist Party", "Tours", 47.39, 0.69, "The majority of the Socialist congress at Tours joins the Communist International."],
-    [1920, "Communist Party of Great Britain", "London", 51.51, -0.12, "Founded in London in 1920."],
-    [1921, "Communist Party of Italy", "Livorno", 43.55, 10.31, "Founded at Livorno; Bordiga led it until 1923."],
-    [1921, "Communist Party of China", "Shanghai", 31.23, 121.47, "Founded in Shanghai in July 1921."],
-    [1921, "Communist Party of South Africa", "Cape Town", -33.92, 18.42, "Founded in Cape Town in 1921."],
-    [1922, "Japanese Communist Party", "Tokyo", 35.68, 139.69, "Founded in Tokyo in 1922 and banned at once."],
-    [1922, "Communist Party of Brazil", "Rio de Janeiro", -22.91, -43.17, "Founded in 1922."],
-    [1925, "Communist Party of India", "Kanpur", 26.45, 80.33, "Founded at the Kanpur conference of December 1925."],
-    [1925, "Communist Party of Cuba", "Havana", 23.11, -82.37, "Founded in Havana in 1925."],
-    [1930, "Communist Party of Vietnam", "Hong Kong", 22.32, 114.17, "Founded in Hong Kong by Ho Chi Minh in 1930."],
-    [1935, "POUM", "Barcelona", 41.39, 2.17, "The Workers' Party of Marxist Unification, outlawed during the May Days of 1937."],
-    [1938, "The Fourth International", "Paris", 48.7, 2.1, "Trotsky's International, founded at a conference near Paris."],
-    [1943, "Internationalist Communist Party", "Northern Italy", 45.46, 9.19, "Founded by Damen and others in 1943; it split in 1952 into Battaglia Comunista and Programma Comunista."],
-    [1992, "GegenStandpunkt", "Munich", 48.14, 11.58, "The journal and publishing house that followed the Marxistische Gruppe."]
+  "TRIER": [
+   49.75,
+   6.64
+  ],
+  "BARMEN": [
+   51.27,
+   7.2
+  ],
+  "BRESLAU": [
+   51.11,
+   17.03
+  ],
+  "PRAGUE": [
+   50.08,
+   14.44
+  ],
+  "GUDALOVKA": [
+   52.6,
+   39.4
+  ],
+  "VIENNA": [
+   48.21,
+   16.37
+  ],
+  "SIMBIRSK": [
+   54.32,
+   48.4
+  ],
+  "YANOVKA": [
+   47.7,
+   32.5
+  ],
+  "ZAMOŚĆ": [
+   50.72,
+   23.25
+  ],
+  "LEIPZIG": [
+   51.34,
+   12.37
+  ],
+  "WIEDERAU": [
+   51.06,
+   12.95
+  ],
+  "MOSCOW": [
+   55.75,
+   37.62
+  ],
+  "ST PETERSBURG": [
+   59.94,
+   30.31
+  ],
+  "BUDAPEST": [
+   47.5,
+   19.04
+  ],
+  "ALES": [
+   39.77,
+   8.81
+  ],
+  "WORMERVEER": [
+   52.49,
+   4.79
+  ],
+  "VAASSEN": [
+   52.29,
+   5.97
+  ],
+  "STOLP": [
+   54.46,
+   17.03
+  ],
+  "RESINA": [
+   40.81,
+   14.35
+  ],
+  "MONTE SAN PIETRANGELI": [
+   43.19,
+   13.58
+  ],
+  "MUNICH": [
+   48.14,
+   11.58
+  ],
+  "Amsterdam": [
+   52.37,
+   4.9
+  ],
+  "Königsberg": [
+   54.71,
+   20.51
+  ],
+  "Landshut": [
+   48.54,
+   12.15
+  ],
+  "Eisenberg": [
+   50.97,
+   11.9
+  ],
+  "Bonn": [
+   50.74,
+   7.1
+  ],
+  "Kirkcaldy": [
+   56.11,
+   -3.16
+  ],
+  "Surrey": [
+   51.22,
+   -0.4
+  ],
+  "London": [
+   51.51,
+   -0.13
+  ],
+  "Paris": [
+   48.86,
+   2.35
+  ],
+  "Newtown": [
+   52.51,
+   -3.31
+  ],
+  "Besançon": [
+   47.24,
+   6.02
+  ],
+  "Puget-Théniers": [
+   43.95,
+   6.89
+  ],
+  "Bayreuth": [
+   49.94,
+   11.58
+  ],
+  "Pryamukhino": [
+   57.03,
+   34.36
+  ],
+  "Moscow": [
+   55.75,
+   37.62
+  ],
+  "Kovno": [
+   54.9,
+   23.9
+  ],
+  "Berlin": [
+   52.52,
+   13.4
+  ],
+  "Gori": [
+   41.98,
+   44.11
+  ],
+  "Gjirokastër": [
+   40.08,
+   20.14
+  ],
+  "Mangyongdae": [
+   39.02,
+   125.66
+  ],
+  "Shaoshan": [
+   27.92,
+   112.53
+  ],
+  "Guang'an": [
+   30.46,
+   106.63
+  ],
+  "Beijing": [
+   39.9,
+   116.4
+  ],
+  "Kim Liên": [
+   18.69,
+   105.53
+  ],
+  "Birán": [
+   20.64,
+   -75.9
+  ],
+  "Rosario": [
+   -32.95,
+   -60.65
+  ],
+  "Kumrovec": [
+   46.08,
+   15.68
+  ],
+  "Ephesus": [
+   37.94,
+   27.34
+  ],
+  "Athens": [
+   37.98,
+   23.73
+  ],
+  "Stagira": [
+   40.53,
+   23.75
+  ],
+  "Samos": [
+   37.75,
+   26.98
+  ],
+  "Rome": [
+   41.9,
+   12.5
+  ],
+  "Wrington": [
+   51.36,
+   -2.76
+  ],
+  "La Brède": [
+   44.68,
+   -0.53
+  ],
+  "Thetford": [
+   52.41,
+   0.75
+  ],
+  "Shadwell": [
+   38.01,
+   -78.42
+  ],
+  "Port Conway": [
+   38.18,
+   -77.18
+  ],
+  "Arras": [
+   50.29,
+   2.78
   ]
+ },
+ "events": [
+  [
+   1831,
+   "The Lyon silk weavers' revolt",
+   "Lyon",
+   45.76,
+   4.84,
+   "The canuts rise over piece rates and hold the city for several days; a second rising follows in 1834."
+  ],
+  [
+   1842,
+   "The Plug Plot general strike",
+   "Manchester",
+   53.48,
+   -2.24,
+   "Strikers in the Lancashire mills pull the plugs from the boilers; the first general strike of the industrial age, tied to the Chartist petition."
+  ],
+  [
+   1844,
+   "The Silesian weavers' revolt",
+   "Peterswaldau",
+   50.71,
+   16.58,
+   "Linen weavers attack the houses of the merchants who buy their cloth. Marx writes about it in Vorwärts!"
+  ],
+  [
+   1847,
+   "The Communist League is founded",
+   "London",
+   51.51,
+   -0.13,
+   "The first congress of the League, for which Marx and Engels then wrote the Manifesto."
+  ],
+  [
+   1848,
+   "The Communist Manifesto is published",
+   "London",
+   51.52,
+   -0.1,
+   "Printed in German in London in February 1848, days before revolution broke out in Paris."
+  ],
+  [
+   1848,
+   "The June Days",
+   "Paris",
+   48.86,
+   2.35,
+   "The workers of Paris rise against the closing of the National Workshops and are crushed by the army."
+  ],
+  [
+   1857,
+   "The Indian Rebellion",
+   "Meerut",
+   28.98,
+   77.71,
+   "Sepoys of the East India Company's army mutiny and the revolt spreads across the north. Marx and Engels follow it in the New-York Daily Tribune."
+  ],
+  [
+   1864,
+   "The International Workingmen's Association",
+   "London",
+   51.51,
+   -0.13,
+   "The First International is founded at St Martin's Hall; Marx writes its Inaugural Address."
+  ],
+  [
+   1871,
+   "The Paris Commune",
+   "Paris",
+   48.86,
+   2.35,
+   "Paris is governed by its own elected Commune from March to May 1871, until the Bloody Week."
+  ],
+  [
+   1872,
+   "The Hague Congress",
+   "The Hague",
+   52.08,
+   4.3,
+   "The International expels Bakunin and moves its General Council to New York."
+  ],
+  [
+   1875,
+   "The Gotha Unity Congress",
+   "Gotha",
+   50.95,
+   10.7,
+   "The two German workers' parties unite; Marx answers their programme with his Critique."
+  ],
+  [
+   1877,
+   "The Great Railroad Strike",
+   "Pittsburgh",
+   40.44,
+   -79.99,
+   "Railway workers strike against wage cuts across the United States; troops are sent in and dozens are killed in Pittsburgh."
+  ],
+  [
+   1883,
+   "The Emancipation of Labour group",
+   "Geneva",
+   46.2,
+   6.14,
+   "Plekhanov, Axelrod, Zasulich and others found the first Russian Marxist group in exile."
+  ],
+  [
+   1886,
+   "The Haymarket affair",
+   "Chicago",
+   41.88,
+   -87.63,
+   "A bombing at a rally for the eight-hour day is followed by the execution of four anarchists; May Day is its memorial."
+  ],
+  [
+   1889,
+   "The Second International is founded",
+   "Paris",
+   48.87,
+   2.33,
+   "The socialist parties meet in Paris on the centenary of the Revolution and found a new International."
+  ],
+  [
+   1889,
+   "The London dock strike",
+   "London",
+   51.51,
+   -0.07,
+   "Casual dockers win their 'docker's tanner' after five weeks; the start of the 'new unionism' of unskilled workers."
+  ],
+  [
+   1891,
+   "The Erfurt Programme",
+   "Erfurt",
+   50.98,
+   11.03,
+   "The German Social Democrats adopt a Marxist programme drafted by Kautsky and Bernstein."
+  ],
+  [
+   1903,
+   "Bolsheviks and Mensheviks",
+   "London",
+   51.5,
+   -0.12,
+   "The Second Congress of the Russian Social Democrats, begun in Brussels, splits the party in London."
+  ],
+  [
+   1905,
+   "The Revolution of 1905",
+   "St Petersburg",
+   59.94,
+   30.31,
+   "Bloody Sunday, mass strikes and the first Soviet of Workers' Deputies."
+  ],
+  [
+   1905,
+   "The Potemkin mutiny",
+   "Odessa",
+   46.48,
+   30.73,
+   "Sailors of the Black Sea Fleet battleship take the ship during the revolution of 1905 and sail her to Romania."
+  ],
+  [
+   1907,
+   "The Santa María School massacre",
+   "Iquique",
+   -20.21,
+   -70.15,
+   "Troops fire on striking nitrate miners and their families gathered in a school; estimates of the dead run into the hundreds and higher."
+  ],
+  [
+   1907,
+   "The Stuttgart Congress",
+   "Stuttgart",
+   48.78,
+   9.18,
+   "The Second International resolves to use a war's crisis to hasten the fall of capitalism, on an amendment by Luxemburg and Lenin."
+  ],
+  [
+   1910,
+   "The Mexican Revolution",
+   "Mexico City",
+   19.43,
+   -99.13,
+   "A revolt against Porfirio Díaz becomes ten years of civil war; Zapata's peasant armies demand land in the south."
+  ],
+  [
+   1910,
+   "The High Treason Incident",
+   "Tokyo",
+   35.68,
+   139.69,
+   "Japanese socialists and anarchists, Kōtoku Shūsui among them, are accused of plotting against the emperor; twelve are hanged in 1911."
+  ],
+  [
+   1912,
+   "The Bread and Roses strike",
+   "Lawrence, Massachusetts",
+   42.71,
+   -71.16,
+   "Textile workers, many of them immigrant women, strike for two months and win."
+  ],
+  [
+   1912,
+   "The Basel Congress",
+   "Basel",
+   47.56,
+   7.59,
+   "An emergency congress of the Second International meets in the cathedral to declare against the coming war."
+  ],
+  [
+   1913,
+   "The Dublin Lockout",
+   "Dublin",
+   53.35,
+   -6.26,
+   "Employers lock out members of Larkin's transport union; the dispute lasts five months."
+  ],
+  [
+   1915,
+   "The Zimmerwald Conference",
+   "Zimmerwald",
+   46.88,
+   7.47,
+   "Socialists opposed to the war meet in Switzerland; Lenin leads the Zimmerwald Left."
+  ],
+  [
+   1916,
+   "The Easter Rising",
+   "Dublin",
+   53.35,
+   -6.26,
+   "James Connolly's Irish Citizen Army fights alongside the Volunteers against British rule. Connolly is shot after the surrender."
+  ],
+  [
+   1916,
+   "The Kienthal Conference",
+   "Kienthal",
+   46.58,
+   7.72,
+   "The second conference of the socialists against the war; the Zimmerwald Left grows stronger."
+  ],
+  [
+   1917,
+   "The October Revolution",
+   "Petrograd",
+   59.93,
+   30.33,
+   "The Soviets take power under the Bolsheviks on 25 October (7 November) 1917."
+  ],
+  [
+   1917,
+   "The February Revolution",
+   "Petrograd",
+   59.94,
+   30.31,
+   "Women textile workers start the strikes on International Women's Day; within a week the Tsar abdicates and soviets form beside the Provisional Government."
+  ],
+  [
+   1917,
+   "The São Paulo general strike",
+   "São Paulo",
+   -23.55,
+   -46.63,
+   "A strike at the textile mills spreads into a general strike that holds the city for days."
+  ],
+  [
+   1918,
+   "The German Revolution",
+   "Kiel and Berlin",
+   52.52,
+   13.4,
+   "Sailors mutiny in Kiel, councils spread across Germany and the Kaiser abdicates."
+  ],
+  [
+   1918,
+   "The Finnish Civil War",
+   "Helsinki",
+   60.17,
+   24.94,
+   "Red Guards take Helsinki and form a workers' republic in the south; it is crushed by the Whites with German help within months."
+  ],
+  [
+   1918,
+   "The Rice Riots",
+   "Toyama",
+   36.7,
+   137.21,
+   "Protests by fishermen's wives over the price of rice spread across Japan; the cabinet falls."
+  ],
+  [
+   1919,
+   "The Spartacist uprising",
+   "Berlin",
+   52.51,
+   13.38,
+   "The January rising in Berlin is put down; Luxemburg and Liebknecht are murdered."
+  ],
+  [
+   1919,
+   "The Communist International",
+   "Moscow",
+   55.75,
+   37.62,
+   "The Third International is founded in the Kremlin in March 1919."
+  ],
+  [
+   1919,
+   "The Hungarian Soviet Republic",
+   "Budapest",
+   47.5,
+   19.04,
+   "A council republic rules Hungary for 133 days; Lukács is a people's commissar."
+  ],
+  [
+   1919,
+   "The Bavarian Soviet Republic",
+   "Munich",
+   48.14,
+   11.58,
+   "A council republic in Munich from April to May 1919."
+  ],
+  [
+   1919,
+   "The Seattle General Strike",
+   "Seattle",
+   47.61,
+   -122.33,
+   "Some 65,000 workers stop the city for five days."
+  ],
+  [
+   1919,
+   "The Tragic Week",
+   "Buenos Aires",
+   -34.6,
+   -58.38,
+   "A metalworkers' strike becomes a general strike, put down by the army and armed civilian bands."
+  ],
+  [
+   1919,
+   "The Winnipeg General Strike",
+   "Winnipeg",
+   49.9,
+   -97.14,
+   "Some 30,000 workers walk out for six weeks; it ends after police charge a crowd on Bloody Saturday."
+  ],
+  [
+   1919,
+   "The May Fourth Movement",
+   "Beijing",
+   39.9,
+   116.4,
+   "Students protest the Versailles settlement; many of the movement's leaders turn to Marxism, Li Dazhao and Chen Duxiu among them."
+  ],
+  [
+   1920,
+   "The factory occupations",
+   "Turin",
+   45.07,
+   7.69,
+   "The climax of the Biennio Rosso: metalworkers occupy the factories of northern Italy."
+  ],
+  [
+   1920,
+   "The Congress of the Peoples of the East",
+   "Baku",
+   40.41,
+   49.87,
+   "The Comintern calls the colonised peoples of Asia to Baku."
+  ],
+  [
+   1920,
+   "The Persian Socialist Soviet Republic",
+   "Rasht",
+   37.28,
+   49.58,
+   "A soviet republic is proclaimed in Gilan with Red Army support; it falls in 1921."
+  ],
+  [
+   1921,
+   "The Kronstadt rising",
+   "Kronstadt",
+   59.99,
+   29.77,
+   "The sailors of the Baltic Fleet rise against the Soviet government and are defeated."
+  ],
+  [
+   1921,
+   "The Communist Party of Italy is founded",
+   "Livorno",
+   43.55,
+   10.31,
+   "The left walks out of the Socialist congress at Livorno and founds the PCd'I, led by Bordiga."
+  ],
+  [
+   1921,
+   "The Communist Party of China is founded",
+   "Shanghai",
+   31.23,
+   121.47,
+   "Its first congress meets in Shanghai in July 1921."
+  ],
+  [
+   1921,
+   "The Patagonia Rebelde strikes",
+   "Río Gallegos",
+   -51.62,
+   -69.22,
+   "Striking sheep-farm workers in Santa Cruz are hunted down by the Argentine army; over a thousand are shot."
+  ],
+  [
+   1921,
+   "The Mongolian Revolution",
+   "Ulaanbaatar",
+   47.92,
+   106.92,
+   "The Mongolian People's Party and the Red Army take Urga; the Mongolian People's Republic follows in 1924."
+  ],
+  [
+   1922,
+   "The Soviet Union is founded",
+   "Moscow",
+   55.75,
+   37.62,
+   "The treaty of 30 December unites the Russian, Ukrainian, Byelorussian and Transcaucasian republics."
+  ],
+  [
+   1922,
+   "The Rand Revolt",
+   "Johannesburg",
+   -26.2,
+   28.05,
+   "White miners strike against the use of cheaper black labour; the state uses aircraft and artillery to end it."
+  ],
+  [
+   1923,
+   "The Hamburg Uprising",
+   "Hamburg",
+   53.55,
+   9.99,
+   "The last attempt at revolution in Germany after the war."
+  ],
+  [
+   1925,
+   "The May Thirtieth Movement",
+   "Shanghai",
+   31.23,
+   121.47,
+   "Police of the International Settlement fire on demonstrators; strikes and boycotts spread across China."
+  ],
+  [
+   1925,
+   "The Canton–Hong Kong strike",
+   "Hong Kong",
+   22.32,
+   114.17,
+   "A strike and boycott against British Hong Kong lasts sixteen months, one of the longest in history."
+  ],
+  [
+   1926,
+   "The British General Strike",
+   "London",
+   51.5,
+   -0.14,
+   "Nine days in support of the miners."
+  ],
+  [
+   1927,
+   "The Canton Commune",
+   "Guangzhou",
+   23.13,
+   113.26,
+   "A communist rising in Canton is crushed after three days, months after the Shanghai massacre."
+  ],
+  [
+   1927,
+   "The Shanghai massacre",
+   "Shanghai",
+   31.23,
+   121.47,
+   "Chiang Kai-shek turns on his communist allies; thousands of workers and party members are killed."
+  ],
+  [
+   1927,
+   "The Nanchang Uprising",
+   "Nanchang",
+   28.68,
+   115.86,
+   "Communist units of the National Revolutionary Army revolt; the date later becomes the founding day of the Red Army."
+  ],
+  [
+   1928,
+   "The Banana massacre",
+   "Ciénaga",
+   11.01,
+   -74.25,
+   "Colombian troops fire on striking United Fruit Company workers."
+  ],
+  [
+   1928,
+   "The Bombay textile strike",
+   "Bombay",
+   19.08,
+   72.88,
+   "Mill workers led by the communist Girni Kamgar union strike for six months."
+  ],
+  [
+   1929,
+   "The Meerut Conspiracy Case",
+   "Meerut",
+   28.98,
+   77.71,
+   "Communist and trade union organisers, three of them British, are tried by the colonial government for conspiracy."
+  ],
+  [
+   1930,
+   "The Nghệ-Tĩnh Soviets",
+   "Vinh",
+   18.68,
+   105.68,
+   "Peasants in Nghệ An and Hà Tĩnh set up village soviets; the French put them down with bombing and executions."
+  ],
+  [
+   1931,
+   "The Chinese Soviet Republic",
+   "Ruijin",
+   25.89,
+   116.03,
+   "A soviet state is proclaimed in the Jiangxi hills with Mao Zedong as chairman."
+  ],
+  [
+   1932,
+   "La Matanza",
+   "Izalco",
+   13.74,
+   -89.67,
+   "A peasant rising in western El Salvador, tied to Farabundo Martí's communists, ends in the killing of thousands by the army."
+  ],
+  [
+   1934,
+   "The Asturian miners' uprising",
+   "Oviedo",
+   43.36,
+   -5.85,
+   "Miners hold Asturias for two weeks before the army retakes it."
+  ],
+  [
+   1934,
+   "The Long March",
+   "Ruijin",
+   25.89,
+   116.03,
+   "The Red Army breaks out of encirclement; the survivors reach northern Shaanxi a year later."
+  ],
+  [
+   1935,
+   "The Long March ends",
+   "Wuqi",
+   36.92,
+   108.17,
+   "The Central Red Army reaches the Shaanxi soviet; Yan'an becomes the party's base until 1947."
+  ],
+  [
+   1935,
+   "The Communist uprising in Brazil",
+   "Natal",
+   -5.79,
+   -35.21,
+   "Barracks risings of the National Liberation Alliance in Natal, Recife and Rio are defeated within days."
+  ],
+  [
+   1936,
+   "The Spanish Revolution",
+   "Barcelona",
+   41.39,
+   2.17,
+   "Workers answer Franco's coup by taking over factories, transport and land in Catalonia."
+  ],
+  [
+   1937,
+   "The May Days",
+   "Barcelona",
+   41.39,
+   2.17,
+   "Fighting breaks out when Republican police try to seize the CNT-held telephone exchange; the POUM is outlawed soon after."
+  ],
+  [
+   1939,
+   "The Molotov–Ribbentrop Pact",
+   "Moscow",
+   55.75,
+   37.62,
+   "Germany and the Soviet Union sign a non-aggression pact with secret protocols dividing eastern Europe."
+  ],
+  [
+   1943,
+   "The March strikes",
+   "Turin",
+   45.07,
+   7.69,
+   "Strikes at FIAT spread through the factories of northern Italy, the first mass strikes in a fascist state."
+  ],
+  [
+   1945,
+   "The August Revolution",
+   "Hanoi",
+   21.03,
+   105.85,
+   "The Viet Minh take power and Ho Chi Minh declares Vietnam independent."
+  ],
+  [
+   1946,
+   "The Telangana rebellion",
+   "Hyderabad",
+   17.39,
+   78.49,
+   "A communist-led peasant revolt against the Nizam's landlords controls thousands of villages until 1951."
+  ],
+  [
+   1946,
+   "The Pulacayo Theses",
+   "Pulacayo",
+   -20.41,
+   -66.68,
+   "The Bolivian mineworkers' federation adopts a programme drafted by Trotskyists."
+  ],
+  [
+   1946,
+   "The Huk rebellion",
+   "San Fernando",
+   15.03,
+   120.69,
+   "The Hukbalahap, formed against the Japanese occupation, rise against the new Philippine republic."
+  ],
+  [
+   1948,
+   "The Democratic People's Republic of Korea",
+   "Pyongyang",
+   39.03,
+   125.75,
+   "Proclaimed in the Soviet zone in September 1948, a month after the Republic of Korea in the south."
+  ],
+  [
+   1948,
+   "The Jeju uprising",
+   "Jeju",
+   33.5,
+   126.53,
+   "A rising led by the Workers' Party of South Korea against separate elections; the repression kills tens of thousands of islanders."
+  ],
+  [
+   1948,
+   "The Madiun affair",
+   "Madiun",
+   -7.63,
+   111.52,
+   "A clash between the Indonesian Communist Party and the young republic's army ends with the killing of the party's leaders."
+  ],
+  [
+   1948,
+   "The Tito–Stalin split",
+   "Belgrade",
+   44.79,
+   20.45,
+   "The Cominform expels Yugoslavia; it goes its own way outside the Soviet bloc."
+  ],
+  [
+   1949,
+   "The People's Republic of China",
+   "Beijing",
+   39.9,
+   116.4,
+   "Mao proclaims the People's Republic in Tiananmen Square on 1 October."
+  ],
+  [
+   1952,
+   "The Bolivian National Revolution",
+   "La Paz",
+   -16.5,
+   -68.15,
+   "Armed miners and workers defeat the army; the tin mines are nationalised and land is redistributed."
+  ],
+  [
+   1953,
+   "The East German uprising",
+   "Berlin",
+   52.52,
+   13.41,
+   "A strike of building workers on 17 June becomes a rising across the GDR."
+  ],
+  [
+   1953,
+   "The attack on the Moncada Barracks",
+   "Santiago de Cuba",
+   20.02,
+   -75.82,
+   "Fidel Castro's group attacks the barracks and fails; the movement takes the date as its name."
+  ],
+  [
+   1954,
+   "The Guatemalan coup",
+   "Guatemala City",
+   14.63,
+   -90.51,
+   "A CIA-backed invasion overthrows Jacobo Árbenz after his land reform touches the United Fruit Company."
+  ],
+  [
+   1955,
+   "The Bandung Conference",
+   "Bandung",
+   -6.91,
+   107.61,
+   "Twenty-nine Asian and African states meet; the start of the non-aligned movement."
+  ],
+  [
+   1956,
+   "The Hungarian Revolution",
+   "Budapest",
+   47.5,
+   19.05,
+   "Workers' councils form across Hungary before Soviet tanks put the rising down."
+  ],
+  [
+   1956,
+   "The Poznań protests",
+   "Poznań",
+   52.41,
+   16.93,
+   "Workers of the Cegielski works march for bread and freedom; tanks put them down."
+  ],
+  [
+   1958,
+   "The Great Leap Forward",
+   "Beijing",
+   39.9,
+   116.4,
+   "A drive to collectivise and industrialise at speed; the famine that follows kills tens of millions by 1961."
+  ],
+  [
+   1958,
+   "The 14 July Revolution",
+   "Baghdad",
+   33.31,
+   44.36,
+   "The Iraqi monarchy is overthrown; the Iraqi Communist Party becomes a mass force before its repression in 1963."
+  ],
+  [
+   1959,
+   "The Cuban Revolution",
+   "Havana",
+   23.11,
+   -82.37,
+   "Batista flees and the rebels of the 26th of July Movement enter Havana."
+  ],
+  [
+   1961,
+   "The Bay of Pigs",
+   "Playa Girón",
+   22.07,
+   -81.03,
+   "A CIA-trained exile force lands and is defeated within three days; Castro declares the revolution socialist."
+  ],
+  [
+   1961,
+   "The Berlin Wall",
+   "Berlin",
+   52.52,
+   13.4,
+   "East Germany seals the border between the two halves of the city overnight on 13 August."
+  ],
+  [
+   1962,
+   "The Novocherkassk massacre",
+   "Novocherkassk",
+   47.42,
+   40.09,
+   "Soldiers fire on striking locomotive workers protesting price rises; the killing is kept secret for decades."
+  ],
+  [
+   1964,
+   "The Zanzibar Revolution",
+   "Zanzibar",
+   -6.16,
+   39.2,
+   "The sultanate is overthrown weeks after independence; Zanzibar then unites with Tanganyika as Tanzania."
+  ],
+  [
+   1965,
+   "The Indonesian massacres",
+   "Jakarta",
+   -6.21,
+   106.85,
+   "After a failed coup the army and its allies kill at least half a million alleged communists; the PKI is destroyed."
+  ],
+  [
+   1966,
+   "The Cultural Revolution",
+   "Beijing",
+   39.9,
+   116.4,
+   "Mao launches the Red Guards against the party apparatus; a decade of upheaval follows."
+  ],
+  [
+   1966,
+   "The Tricontinental Conference",
+   "Havana",
+   23.11,
+   -82.37,
+   "Movements from Asia, Africa and Latin America meet in Havana."
+  ],
+  [
+   1967,
+   "The Shanghai Commune",
+   "Shanghai",
+   31.23,
+   121.47,
+   "Rebel workers seize power in the city in the January Storm; within weeks the commune is renamed a revolutionary committee."
+  ],
+  [
+   1967,
+   "The Naxalbari uprising",
+   "Naxalbari",
+   26.68,
+   88.21,
+   "A peasant rising in north Bengal gives its name to India's Maoist movement."
+  ],
+  [
+   1968,
+   "May 68",
+   "Paris",
+   48.85,
+   2.34,
+   "Student revolt and the largest general strike in French history."
+  ],
+  [
+   1968,
+   "The Prague Spring",
+   "Prague",
+   50.08,
+   14.44,
+   "Dubček's reforms end when Warsaw Pact armies invade in August."
+  ],
+  [
+   1968,
+   "The Tlatelolco massacre",
+   "Mexico City",
+   19.45,
+   -99.14,
+   "Soldiers and police fire on a student rally ten days before the Olympic Games."
+  ],
+  [
+   1969,
+   "The Cordobazo",
+   "Córdoba",
+   -31.42,
+   -64.18,
+   "Workers and students take the streets of Córdoba against the dictatorship."
+  ],
+  [
+   1969,
+   "The Hot Autumn",
+   "Milan",
+   45.46,
+   9.19,
+   "A wave of strikes and factory assemblies across northern Italy, much of it outside union control."
+  ],
+  [
+   1970,
+   "Popular Unity",
+   "Santiago",
+   -33.45,
+   -70.67,
+   "Allende's government, ended by the coup of 11 September 1973."
+  ],
+  [
+   1970,
+   "The Polish coastal strikes",
+   "Szczecin",
+   53.43,
+   14.55,
+   "Strikes against price rises in Gdańsk, Gdynia and Szczecin are shot down; Gomułka falls."
+  ],
+  [
+   1973,
+   "The Chilean coup",
+   "Santiago",
+   -33.45,
+   -70.67,
+   "On 11 September the army bombs La Moneda; Allende dies and thousands of leftists are killed or disappeared."
+  ],
+  [
+   1973,
+   "The Durban strikes",
+   "Durban",
+   -29.86,
+   31.03,
+   "Black workers strike in their tens of thousands, reviving independent unions under apartheid."
+  ],
+  [
+   1974,
+   "The Carnation Revolution",
+   "Lisbon",
+   38.72,
+   -9.14,
+   "A military coup ends the dictatorship; workers' commissions and occupations follow, and the colonies win independence."
+  ],
+  [
+   1974,
+   "The Ethiopian Revolution",
+   "Addis Ababa",
+   9.03,
+   38.74,
+   "Haile Selassie is deposed; the Derg military junta declares for Marxism–Leninism."
+  ],
+  [
+   1975,
+   "The fall of Saigon",
+   "Saigon",
+   10.82,
+   106.63,
+   "North Vietnamese forces take the city on 30 April; the country is reunified the following year."
+  ],
+  [
+   1975,
+   "The independence of Angola",
+   "Luanda",
+   -8.84,
+   13.23,
+   "The MPLA declares the People's Republic as civil war begins; Cuban troops arrive to support it."
+  ],
+  [
+   1975,
+   "The independence of Mozambique",
+   "Maputo",
+   -25.97,
+   32.57,
+   "FRELIMO takes power after a decade of war against Portugal."
+  ],
+  [
+   1975,
+   "The Khmer Rouge take Phnom Penh",
+   "Phnom Penh",
+   11.56,
+   104.92,
+   "The cities are emptied; by 1979 between 1.5 and 2 million Cambodians have died."
+  ],
+  [
+   1976,
+   "The Soweto uprising",
+   "Soweto",
+   -26.27,
+   27.86,
+   "School students march against teaching in Afrikaans; police open fire and the revolt spreads."
+  ],
+  [
+   1978,
+   "The Saur Revolution",
+   "Kabul",
+   34.53,
+   69.17,
+   "The People's Democratic Party of Afghanistan takes power in a coup."
+  ],
+  [
+   1978,
+   "Reform and opening",
+   "Beijing",
+   39.9,
+   116.4,
+   "The Third Plenum turns China towards markets and foreign capital under Deng Xiaoping."
+  ],
+  [
+   1979,
+   "The Iranian Revolution",
+   "Tehran",
+   35.69,
+   51.39,
+   "Strikes in the oil fields help bring down the Shah; workers' councils (shoras) are suppressed by the new Islamic Republic."
+  ],
+  [
+   1979,
+   "The Sandinista Revolution",
+   "Managua",
+   12.11,
+   -86.24,
+   "The FSLN overthrows Somoza; the Contra war follows."
+  ],
+  [
+   1979,
+   "The Grenada Revolution",
+   "St George's",
+   12.06,
+   -61.75,
+   "The New Jewel Movement takes power; it ends in 1983 with a split, Maurice Bishop's killing and a US invasion."
+  ],
+  [
+   1980,
+   "The Gdańsk shipyard strike",
+   "Gdańsk",
+   54.35,
+   18.65,
+   "A strike at the Lenin Shipyard spreads across Poland and founds Solidarity."
+  ],
+  [
+   1980,
+   "The Gwangju uprising",
+   "Gwangju",
+   35.16,
+   126.85,
+   "Citizens take the city against martial law and run it for ten days before the army retakes it."
+  ],
+  [
+   1983,
+   "Thomas Sankara takes power",
+   "Ouagadougou",
+   12.37,
+   -1.52,
+   "Upper Volta is renamed Burkina Faso the next year; Sankara is killed in the coup of 1987."
+  ],
+  [
+   1984,
+   "The miners' strike",
+   "Sheffield",
+   53.38,
+   -1.47,
+   "A year-long strike against pit closures in Britain; the battle of Orgreave is fought nearby."
+  ],
+  [
+   1989,
+   "Tiananmen Square",
+   "Beijing",
+   39.9,
+   116.4,
+   "Students and workers occupy the square for seven weeks; the army clears it on 4 June."
+  ],
+  [
+   1989,
+   "The fall of the Berlin Wall",
+   "Berlin",
+   52.52,
+   13.4,
+   "The border opens on 9 November; the Eastern Bloc regimes fall within weeks."
+  ],
+  [
+   1989,
+   "The Romanian Revolution",
+   "Timișoara",
+   45.75,
+   21.23,
+   "Protests in Timișoara spread to Bucharest; Ceaușescu is overthrown and shot."
+  ],
+  [
+   1991,
+   "The end of the Soviet Union",
+   "Belovezha",
+   52.57,
+   23.83,
+   "The Belovezha Accords dissolve the USSR; the red flag comes down over the Kremlin on 25 December."
+  ],
+  [
+   1994,
+   "The Zapatista rising",
+   "San Cristóbal de las Casas",
+   16.74,
+   -92.64,
+   "The EZLN takes towns in Chiapas on the day NAFTA comes into force."
+  ],
+  [
+   1996,
+   "The People's War in Nepal",
+   "Rolpa",
+   28.3,
+   82.6,
+   "The Maoists begin a ten-year insurgency; the monarchy is abolished in 2008."
+  ],
+  [
+   2001,
+   "The Argentinazo",
+   "Buenos Aires",
+   -34.6,
+   -58.38,
+   "Riots and assemblies bring down the government during the debt crisis; workers occupy abandoned factories."
+  ],
+  [
+   2008,
+   "The Mahalla strike",
+   "El-Mahalla El-Kubra",
+   30.97,
+   31.17,
+   "Textile workers' strikes in the Nile Delta prefigure the uprising of 2011."
+  ],
+  [
+   2019,
+   "The Chilean social outbreak",
+   "Santiago",
+   -33.45,
+   -70.67,
+   "A fare rise sets off months of mass protest."
+  ]
+ ],
+ "parties": [
+  [
+   1875,
+   "Socialist Workers' Party of Germany",
+   "Gotha",
+   50.95,
+   10.7,
+   "Formed at Gotha; renamed the Social Democratic Party of Germany in 1890."
+  ],
+  [
+   1879,
+   "Spanish Socialist Workers' Party",
+   "Madrid",
+   40.42,
+   -3.7,
+   "Founded by Pablo Iglesias in a Madrid tavern."
+  ],
+  [
+   1889,
+   "Social Democratic Workers' Party of Austria",
+   "Hainfeld",
+   48.04,
+   15.77,
+   "United by Victor Adler at the Hainfeld congress."
+  ],
+  [
+   1891,
+   "Bulgarian Social Democratic Party",
+   "Buzludzha",
+   42.74,
+   25.39,
+   "Founded on the Buzludzha peak; its 'Narrow' wing becomes the Bulgarian Communist Party."
+  ],
+  [
+   1892,
+   "Italian Socialist Party",
+   "Genoa",
+   44.41,
+   8.93,
+   "Founded at Genoa; the communists split from it at Livorno in 1921."
+  ],
+  [
+   1898,
+   "Russian Social Democratic Labour Party",
+   "Minsk",
+   53.9,
+   27.56,
+   "Founded at a small congress in Minsk; Bolsheviks and Mensheviks came out of it."
+  ],
+  [
+   1901,
+   "Socialist Party of America",
+   "Indianapolis",
+   39.77,
+   -86.16,
+   "Eugene Debs runs five times for president on its ticket."
+  ],
+  [
+   1905,
+   "Industrial Workers of the World",
+   "Chicago",
+   41.88,
+   -87.63,
+   "One big union for all workers, founded in Chicago."
+  ],
+  [
+   1912,
+   "Socialist Workers' Party of Chile",
+   "Iquique",
+   -20.21,
+   -70.15,
+   "Founded by Luis Emilio Recabarren among the nitrate miners; it becomes the Communist Party in 1922."
+  ],
+  [
+   1918,
+   "Communist Party of Germany (KPD)",
+   "Berlin",
+   52.52,
+   13.4,
+   "Founded by the Spartacus League and others at the turn of 1918 and 1919."
+  ],
+  [
+   1918,
+   "Communist Party of Argentina",
+   "Buenos Aires",
+   -34.6,
+   -58.38,
+   "Begins as the International Socialist Party, formed by the left of the Socialist Party against the war."
+  ],
+  [
+   1918,
+   "Communist Party of Hungary",
+   "Budapest",
+   47.5,
+   19.04,
+   "Founded by Béla Kun and returned prisoners of war; it leads the Soviet Republic of 1919."
+  ],
+  [
+   1918,
+   "Communist Party of Poland",
+   "Warsaw",
+   52.23,
+   21.01,
+   "Formed from Luxemburg's SDKPiL and the Polish Socialist Party–Left; dissolved by the Comintern in 1938."
+  ],
+  [
+   1918,
+   "Communist Party of Greece",
+   "Piraeus",
+   37.94,
+   23.65,
+   "Founded as the Socialist Labour Party of Greece."
+  ],
+  [
+   1919,
+   "Communist Party USA",
+   "Chicago",
+   41.88,
+   -87.62,
+   "Founded in Chicago in 1919 out of the left wing of the Socialist Party."
+  ],
+  [
+   1919,
+   "Mexican Communist Party",
+   "Mexico City",
+   19.43,
+   -99.13,
+   "One of the first communist parties outside Europe, founded with M. N. Roy's help."
+  ],
+  [
+   1919,
+   "Communist Party of Yugoslavia",
+   "Belgrade",
+   44.79,
+   20.45,
+   "Banned in 1921; it leads the partisan war under Tito."
+  ],
+  [
+   1920,
+   "Communist Workers' Party of Germany (KAPD)",
+   "Berlin",
+   52.5,
+   13.42,
+   "The council communists who left the KPD in 1920; Gorter wrote for them."
+  ],
+  [
+   1920,
+   "French Communist Party",
+   "Tours",
+   47.39,
+   0.69,
+   "The majority of the Socialist congress at Tours joins the Communist International."
+  ],
+  [
+   1920,
+   "Communist Party of Great Britain",
+   "London",
+   51.51,
+   -0.12,
+   "Founded in London in 1920."
+  ],
+  [
+   1920,
+   "Communist Party of Indonesia (PKI)",
+   "Semarang",
+   -6.97,
+   110.42,
+   "Grows from the Indies Social Democratic Association founded by Sneevliet; the first communist party in Asia."
+  ],
+  [
+   1920,
+   "Communist Party of Turkey",
+   "Baku",
+   40.41,
+   49.87,
+   "Founded by Mustafa Suphi; he and fourteen comrades are murdered on the Black Sea in 1921."
+  ],
+  [
+   1920,
+   "Communist Party of Iran",
+   "Bandar Anzali",
+   37.47,
+   49.46,
+   "Formed from the Edalat (Justice) party during the Gilan republic."
+  ],
+  [
+   1920,
+   "Communist Party of Australia",
+   "Sydney",
+   -33.87,
+   151.21,
+   "Founded in Sydney in October 1920."
+  ],
+  [
+   1920,
+   "Communist Party of Uruguay",
+   "Montevideo",
+   -34.9,
+   -56.16,
+   "The Socialist Party votes to join the Third International."
+  ],
+  [
+   1920,
+   "Communist Party of India (in exile)",
+   "Tashkent",
+   41.3,
+   69.24,
+   "M. N. Roy and others form a party in Soviet Tashkent; there is still disagreement about whether this or Kanpur 1925 is the founding."
+  ],
+  [
+   1921,
+   "Communist Party of Italy",
+   "Livorno",
+   43.55,
+   10.31,
+   "Founded at Livorno; Bordiga led it until 1923."
+  ],
+  [
+   1921,
+   "Communist Party of China",
+   "Shanghai",
+   31.23,
+   121.47,
+   "Founded in Shanghai in July 1921."
+  ],
+  [
+   1921,
+   "Communist Party of South Africa",
+   "Cape Town",
+   -33.92,
+   18.42,
+   "Founded in Cape Town in 1921."
+  ],
+  [
+   1921,
+   "Communist Party of Czechoslovakia",
+   "Prague",
+   50.08,
+   14.44,
+   "Formed from the left of the Social Democrats; a mass party from the start."
+  ],
+  [
+   1921,
+   "Communist Party of Canada",
+   "Guelph",
+   43.55,
+   -80.25,
+   "Founded in secret in a barn near Guelph."
+  ],
+  [
+   1921,
+   "Communist Party of Romania",
+   "Bucharest",
+   44.43,
+   26.1,
+   "Founded when the Socialist Party's majority joins the Comintern."
+  ],
+  [
+   1921,
+   "Mongolian People's Party",
+   "Kyakhta",
+   50.36,
+   106.45,
+   "Founded on the Soviet border; it rules Mongolia until 1990."
+  ],
+  [
+   1922,
+   "Japanese Communist Party",
+   "Tokyo",
+   35.68,
+   139.69,
+   "Founded in Tokyo in 1922 and banned at once."
+  ],
+  [
+   1922,
+   "Communist Party of Brazil",
+   "Rio de Janeiro",
+   -22.91,
+   -43.17,
+   "Founded in 1922."
+  ],
+  [
+   1922,
+   "Communist Party of Chile",
+   "Rancagua",
+   -34.17,
+   -70.74,
+   "The Socialist Workers' Party renames itself at its Rancagua congress."
+  ],
+  [
+   1922,
+   "Communist Party of Egypt",
+   "Alexandria",
+   31.2,
+   29.92,
+   "The Egyptian Socialist Party, founded in 1921, takes the communist name; it is crushed in 1924."
+  ],
+  [
+   1923,
+   "Palestine Communist Party",
+   "Jaffa",
+   32.05,
+   34.76,
+   "Founded by Jewish socialists; it later tries to become an Arab-Jewish party."
+  ],
+  [
+   1924,
+   "Lebanese Communist Party",
+   "Beirut",
+   33.89,
+   35.5,
+   "Founded as the Syrian-Lebanese Communist Party."
+  ],
+  [
+   1925,
+   "Communist Party of India",
+   "Kanpur",
+   26.45,
+   80.33,
+   "Founded at the Kanpur conference of December 1925."
+  ],
+  [
+   1925,
+   "Communist Party of Cuba",
+   "Havana",
+   23.11,
+   -82.37,
+   "Founded in Havana in 1925."
+  ],
+  [
+   1925,
+   "Communist Party of Korea",
+   "Seoul",
+   37.57,
+   126.98,
+   "Founded under Japanese rule; broken up by arrests and dissolved in 1928."
+  ],
+  [
+   1928,
+   "Peruvian Socialist Party",
+   "Lima",
+   -12.05,
+   -77.04,
+   "Founded by José Carlos Mariátegui; renamed the Communist Party after his death."
+  ],
+  [
+   1930,
+   "Communist Party of Vietnam",
+   "Hong Kong",
+   22.32,
+   114.17,
+   "Founded in Hong Kong by Ho Chi Minh in 1930."
+  ],
+  [
+   1930,
+   "Communist Party of the Philippines",
+   "Manila",
+   14.6,
+   120.98,
+   "The PKP is founded on 7 November 1930."
+  ],
+  [
+   1934,
+   "Iraqi Communist Party",
+   "Baghdad",
+   33.31,
+   44.36,
+   "Built into a mass party by Yusuf Salman Yusuf ('Fahd'), hanged in 1949."
+  ],
+  [
+   1935,
+   "POUM",
+   "Barcelona",
+   41.39,
+   2.17,
+   "The Workers' Party of Marxist Unification, outlawed during the May Days of 1937."
+  ],
+  [
+   1935,
+   "Lanka Sama Samaja Party",
+   "Colombo",
+   6.93,
+   79.85,
+   "A Trotskyist party, for a time the main opposition in Ceylon."
+  ],
+  [
+   1938,
+   "The Fourth International",
+   "Paris",
+   48.7,
+   2.1,
+   "Trotsky's International, founded at a conference near Paris."
+  ],
+  [
+   1939,
+   "Communist Party of Burma",
+   "Yangon",
+   16.84,
+   96.17,
+   "Founded in August 1939; in armed revolt from 1948."
+  ],
+  [
+   1941,
+   "Tudeh Party",
+   "Tehran",
+   35.69,
+   51.39,
+   "Formed by the circle around Taqi Arani after the Shah's abdication; banned in 1949 and again in 1983."
+  ],
+  [
+   1941,
+   "The Viet Minh",
+   "Pác Bó",
+   22.97,
+   106.05,
+   "Ho Chi Minh forms the League for the Independence of Vietnam in a cave near the Chinese border."
+  ],
+  [
+   1941,
+   "Communist Party of Albania",
+   "Tirana",
+   41.33,
+   19.82,
+   "Founded under Italian occupation; Enver Hoxha leads it until 1985."
+  ],
+  [
+   1943,
+   "Internationalist Communist Party",
+   "Northern Italy",
+   45.46,
+   9.19,
+   "Founded by Damen and others in 1943; it split in 1952 into Battaglia Comunista and Programma Comunista."
+  ],
+  [
+   1946,
+   "Sudanese Communist Party",
+   "Khartoum",
+   15.5,
+   32.56,
+   "For decades the largest communist party in the Arab world and Africa."
+  ],
+  [
+   1949,
+   "Workers' Party of Korea",
+   "Pyongyang",
+   39.03,
+   125.75,
+   "Formed by the merger of the northern and southern workers' parties."
+  ],
+  [
+   1952,
+   "International Communist Party",
+   "Milan",
+   45.46,
+   9.19,
+   "The Programma Comunista current around Bordiga forms after the split in the Internationalist Communist Party."
+  ],
+  [
+   1955,
+   "26th of July Movement",
+   "Havana",
+   23.11,
+   -82.37,
+   "Fidel Castro's movement, founded in 1955 and organised in Mexican exile; the Granma sails from Tuxpan in 1956."
+  ],
+  [
+   1956,
+   "PAIGC",
+   "Bissau",
+   11.86,
+   -15.6,
+   "Amílcar Cabral's party for the independence of Guinea-Bissau and Cape Verde."
+  ],
+  [
+   1956,
+   "MPLA",
+   "Luanda",
+   -8.84,
+   13.23,
+   "The Popular Movement for the Liberation of Angola; in power from 1975."
+  ],
+  [
+   1960,
+   "National Liberation Front",
+   "Tây Ninh",
+   11.31,
+   106.1,
+   "The NLF of South Vietnam, called the Viet Cong by its enemies."
+  ],
+  [
+   1961,
+   "FSLN",
+   "Tegucigalpa",
+   14.07,
+   -87.19,
+   "The Sandinista National Liberation Front is founded by Carlos Fonseca and others in exile."
+  ],
+  [
+   1962,
+   "FRELIMO",
+   "Dar es Salaam",
+   -6.79,
+   39.21,
+   "The Mozambique Liberation Front unites three exile movements."
+  ],
+  [
+   1964,
+   "Communist Party of India (Marxist)",
+   "Calcutta",
+   22.57,
+   88.36,
+   "Splits from the CPI; it governs West Bengal from 1977 to 2011."
+  ],
+  [
+   1964,
+   "FARC",
+   "Marquetalia",
+   3.03,
+   -75.83,
+   "Formed from peasant self-defence groups after the army's attack on Marquetalia."
+  ],
+  [
+   1968,
+   "Communist Party of the Philippines",
+   "Alaminos",
+   16.16,
+   119.98,
+   "A Maoist party founded by José María Sison; its New People's Army forms in 1969."
+  ],
+  [
+   1969,
+   "Communist Party of India (Marxist–Leninist)",
+   "Calcutta",
+   22.57,
+   88.36,
+   "Charu Majumdar's party, formed after Naxalbari."
+  ],
+  [
+   1970,
+   "Communist Party of Peru – Shining Path",
+   "Ayacucho",
+   -13.16,
+   -74.22,
+   "Abimael Guzmán's group; it begins armed struggle in 1980."
+  ],
+  [
+   1975,
+   "International Communist Current",
+   "Paris",
+   48.86,
+   2.35,
+   "A left communist organisation formed from groups in France, Britain, Italy and elsewhere."
+  ],
+  [
+   1980,
+   "Workers' Party",
+   "São Paulo",
+   -23.55,
+   -46.63,
+   "Formed out of the ABC metalworkers' strikes; Lula is among its founders."
+  ],
+  [
+   1992,
+   "GegenStandpunkt",
+   "Munich",
+   48.14,
+   11.58,
+   "The journal and publishing house that followed the Marxistische Gruppe."
+  ],
+  [
+   1994,
+   "Communist Party of Nepal (Maoist)",
+   "Kathmandu",
+   27.71,
+   85.32,
+   "Leads the People's War from 1996 and wins the Constituent Assembly election of 2008."
+  ]
+ ],
+ "wars": [
+  [
+   1870,
+   "The Franco-Prussian War",
+   "Sedan",
+   49.7,
+   4.94,
+   "The French army surrenders at Sedan; the siege of Paris and the Commune follow."
+  ],
+  [
+   1904,
+   "The Russo-Japanese War",
+   "Port Arthur",
+   38.81,
+   121.26,
+   "Russia's defeat in Manchuria helps bring on the revolution of 1905."
+  ],
+  [
+   1914,
+   "The First World War",
+   "Sarajevo",
+   43.86,
+   18.41,
+   "The assassination of Franz Ferdinand starts the war. On 4 August the SPD votes for war credits and the Second International collapses."
+  ],
+  [
+   1916,
+   "The Battle of Verdun",
+   "Verdun",
+   49.16,
+   5.38,
+   "Ten months of fighting; around 300,000 dead."
+  ],
+  [
+   1918,
+   "The Russian Civil War",
+   "Tsaritsyn",
+   48.71,
+   44.51,
+   "Reds against Whites from 1918 to 1922, with foreign armies intervening on the White side."
+  ],
+  [
+   1918,
+   "The Allied intervention",
+   "Arkhangelsk",
+   64.54,
+   40.54,
+   "British, American and French troops land in the north; Japanese and American forces land at Vladivostok."
+  ],
+  [
+   1920,
+   "The Polish–Soviet War",
+   "Warsaw",
+   52.23,
+   21.01,
+   "The Red Army is turned back at the gates of Warsaw; hopes of carrying the revolution into Germany fade."
+  ],
+  [
+   1931,
+   "The Japanese invasion of Manchuria",
+   "Mukden",
+   41.8,
+   123.43,
+   "Japan stages the Mukden incident and occupies the north-east of China."
+  ],
+  [
+   1935,
+   "The Second Italo-Ethiopian War",
+   "Mek'ele",
+   13.5,
+   39.47,
+   "Fascist Italy invades Ethiopia, using poison gas."
+  ],
+  [
+   1936,
+   "The Spanish Civil War",
+   "Madrid",
+   40.42,
+   -3.7,
+   "Franco's rising is met by workers' militias; the war lasts until 1939. Madrid holds out until the end."
+  ],
+  [
+   1937,
+   "The Second Sino-Japanese War",
+   "Marco Polo Bridge",
+   39.85,
+   116.21,
+   "Full-scale war between Japan and China; the Nanjing massacre follows in December."
+  ],
+  [
+   1939,
+   "The Second World War",
+   "Westerplatte",
+   54.41,
+   18.67,
+   "Germany invades Poland on 1 September; the Soviet Union invades from the east on the 17th."
+  ],
+  [
+   1941,
+   "Operation Barbarossa",
+   "Brest",
+   52.1,
+   23.69,
+   "Germany invades the Soviet Union on 22 June; around 27 million Soviet citizens die in the war."
+  ],
+  [
+   1941,
+   "Pearl Harbor",
+   "Pearl Harbor",
+   21.36,
+   -157.95,
+   "Japan attacks the US fleet; the war becomes global."
+  ],
+  [
+   1942,
+   "The Battle of Stalingrad",
+   "Stalingrad",
+   48.71,
+   44.51,
+   "The German Sixth Army is encircled and surrenders in February 1943."
+  ],
+  [
+   1945,
+   "Hiroshima and Nagasaki",
+   "Hiroshima",
+   34.39,
+   132.45,
+   "The United States drops atomic bombs on two Japanese cities in August."
+  ],
+  [
+   1945,
+   "The fall of Berlin",
+   "Berlin",
+   52.52,
+   13.4,
+   "The Red Army takes the city; Germany surrenders on 8 May."
+  ],
+  [
+   1946,
+   "The Chinese Civil War",
+   "Xuzhou",
+   34.26,
+   117.18,
+   "The war resumes after Japan's defeat; the Huaihai campaign of 1948 decides it."
+  ],
+  [
+   1950,
+   "The Korean War",
+   "Seoul",
+   37.57,
+   126.98,
+   "North Korea invades the south; American and Chinese armies follow. The armistice of 1953 leaves the peninsula divided."
+  ],
+  [
+   1954,
+   "Điện Biên Phủ",
+   "Điện Biên Phủ",
+   21.39,
+   103.02,
+   "The Viet Minh defeat the French garrison; the Geneva Accords divide Vietnam."
+  ],
+  [
+   1954,
+   "The Algerian War",
+   "Algiers",
+   36.75,
+   3.06,
+   "The FLN's war for independence from France lasts until 1962."
+  ],
+  [
+   1961,
+   "The Portuguese Colonial War",
+   "Luanda",
+   -8.84,
+   13.23,
+   "Liberation wars in Angola, Guinea-Bissau and Mozambique last until 1974."
+  ],
+  [
+   1968,
+   "The Tet Offensive",
+   "Huế",
+   16.46,
+   107.59,
+   "The NLF and North Vietnamese army attack across the south; Huế is held for a month."
+  ],
+  [
+   1979,
+   "The Soviet–Afghan War",
+   "Kabul",
+   34.53,
+   69.17,
+   "Soviet troops enter Afghanistan in December; they leave in 1989."
+  ],
+  [
+   1979,
+   "The Sino-Vietnamese War",
+   "Lạng Sơn",
+   21.85,
+   106.76,
+   "China invades northern Vietnam after Vietnam overthrows the Khmer Rouge."
+  ],
+  [
+   1987,
+   "The Battle of Cuito Cuanavale",
+   "Cuito Cuanavale",
+   -15.16,
+   19.17,
+   "Angolan and Cuban forces hold off South Africa; Namibian independence follows."
+  ],
+  [
+   1991,
+   "The Yugoslav Wars",
+   "Vukovar",
+   45.35,
+   19.0,
+   "The federation breaks apart in wars that last through the decade."
+  ]
+ ],
+ "people": [
+  [
+   "Daniel De Leon",
+   1852,
+   "Curaçao",
+   12.11,
+   -68.93,
+   "Socialist Labor Party",
+   "#F2C14E",
+   "Leader of the Socialist Labor Party of America and theorist of industrial unionism."
+  ],
+  [
+   "Eugene V. Debs",
+   1855,
+   "Terre Haute",
+   39.47,
+   -87.41,
+   "Second International",
+   "#F2C14E",
+   "Railway union leader and five-time Socialist candidate for president; jailed for opposing the war."
+  ],
+  [
+   "Sen Katayama",
+   1859,
+   "Okayama",
+   34.66,
+   133.93,
+   "Third International",
+   "#FF6B3D",
+   "A founder of Japanese socialism; later on the Comintern executive, buried in the Kremlin wall."
+  ],
+  [
+   "James Connolly",
+   1868,
+   "Edinburgh",
+   55.95,
+   -3.19,
+   "Irish socialist",
+   "#F2C14E",
+   "Marxist and trade union organiser; shot after the Easter Rising of 1916."
+  ],
+  [
+   "Big Bill Haywood",
+   1869,
+   "Salt Lake City",
+   40.76,
+   -111.89,
+   "Industrial Workers of the World",
+   "#F2C14E",
+   "Miners' leader and a founder of the IWW; died in Moscow."
+  ],
+  [
+   "Leo Jogiches",
+   1867,
+   "Vilnius",
+   54.69,
+   25.28,
+   "Spartacists",
+   "#FF4FA3",
+   "Luxemburg's comrade and organiser of the Spartacus League; murdered in March 1919."
+  ],
+  [
+   "Shapurji Saklatvala",
+   1874,
+   "Bombay",
+   18.94,
+   72.83,
+   "Third International",
+   "#FF6B3D",
+   "Communist member of Parliament for Battersea North."
+  ],
+  [
+   "Luis Emilio Recabarren",
+   1876,
+   "Valparaíso",
+   -33.05,
+   -71.62,
+   "Third International",
+   "#FF6B3D",
+   "Printer and organiser of the nitrate miners; founder of Chilean communism."
+  ],
+  [
+   "Chen Duxiu",
+   1879,
+   "Anqing",
+   30.51,
+   117.05,
+   "Third International, later Trotskyist",
+   "#FF6B3D",
+   "First general secretary of the Communist Party of China; expelled in 1929."
+  ],
+  [
+   "John Maclean",
+   1879,
+   "Pollokshaws",
+   55.82,
+   -4.3,
+   "Red Clydeside",
+   "#F2C14E",
+   "Glasgow teacher and anti-war Marxist; Soviet consul in Scotland in 1918."
+  ],
+  [
+   "Joe Hill",
+   1879,
+   "Gävle",
+   60.67,
+   17.14,
+   "Industrial Workers of the World",
+   "#F2C14E",
+   "IWW songwriter executed in Utah in 1915."
+  ],
+  [
+   "Sylvia Pankhurst",
+   1882,
+   "Manchester",
+   53.48,
+   -2.24,
+   "Left communist",
+   "#4DA3FF",
+   "Ran the Workers' Dreadnought and argued against parliamentarism with Lenin."
+  ],
+  [
+   "Henk Sneevliet",
+   1883,
+   "Rotterdam",
+   51.92,
+   4.48,
+   "Third International, later left opposition",
+   "#FF6B3D",
+   "Founded the first Marxist party in the Indies; shot by the Nazis in 1942."
+  ],
+  [
+   "Mustafa Suphi",
+   1883,
+   "Giresun",
+   40.91,
+   38.39,
+   "Third International",
+   "#FF6B3D",
+   "Founder of the Communist Party of Turkey; murdered in 1921."
+  ],
+  [
+   "Béla Kun",
+   1886,
+   "Lele",
+   47.13,
+   22.92,
+   "Third International",
+   "#FF6B3D",
+   "Leader of the Hungarian Soviet Republic of 1919; killed in the purges of 1938."
+  ],
+  [
+   "M. N. Roy",
+   1887,
+   "Changripota",
+   22.42,
+   88.42,
+   "Third International",
+   "#FF6B3D",
+   "Indian revolutionary who helped found the Mexican and Indian communist parties."
+  ],
+  [
+   "Li Dazhao",
+   1889,
+   "Laoting",
+   39.43,
+   118.9,
+   "Third International",
+   "#FF6B3D",
+   "Librarian at Peking University and co-founder of the Communist Party of China; hanged in 1927."
+  ],
+  [
+   "Lamine Senghor",
+   1889,
+   "Joal",
+   14.17,
+   -16.83,
+   "Anti-colonial communist",
+   "#FF6B3D",
+   "Senegalese veteran who founded the Committee for the Defence of the Black Race in Paris."
+  ],
+  [
+   "Farabundo Martí",
+   1893,
+   "Teotepeque",
+   13.59,
+   -89.51,
+   "Third International",
+   "#FF6B3D",
+   "Salvadoran communist shot after the rising of 1932."
+  ],
+  [
+   "José Carlos Mariátegui",
+   1894,
+   "Moquegua",
+   -17.19,
+   -70.94,
+   "Third International",
+   "#FF6B3D",
+   "Wrote the Seven Interpretive Essays on Peruvian Reality and founded the Peruvian Socialist Party."
+  ],
+  [
+   "Tan Malaka",
+   1897,
+   "Pandam Gadang",
+   -0.25,
+   100.6,
+   "Third International, later independent",
+   "#FF6B3D",
+   "Indonesian revolutionary and Comintern agent; killed in 1949."
+  ],
+  [
+   "Luís Carlos Prestes",
+   1898,
+   "Porto Alegre",
+   -30.03,
+   -51.23,
+   "Third International",
+   "#FF6B3D",
+   "Led a column across Brazil in the 1920s, then the Communist Party for decades."
+  ],
+  [
+   "Zhou Enlai",
+   1898,
+   "Huai'an",
+   33.5,
+   119.15,
+   "Communist Party of China",
+   "#FF6B3D",
+   "Premier of the People's Republic from 1949 to 1976."
+  ],
+  [
+   "Harry Haywood",
+   1898,
+   "South Omaha",
+   41.21,
+   -95.96,
+   "Third International",
+   "#FF6B3D",
+   "Black American communist who argued for self-determination in the Black Belt."
+  ],
+  [
+   "Yusuf Salman Yusuf (Fahd)",
+   1901,
+   "Baghdad",
+   33.31,
+   44.36,
+   "Third International",
+   "#FF6B3D",
+   "Secretary of the Iraqi Communist Party, hanged in 1949."
+  ],
+  [
+   "C. L. R. James",
+   1901,
+   "Tunapuna",
+   10.65,
+   -61.39,
+   "Trotskyist, later independent",
+   "#FF6B3D",
+   "Trinidadian historian, author of The Black Jacobins."
+  ],
+  [
+   "George Padmore",
+   1903,
+   "Arouca",
+   10.63,
+   -61.33,
+   "Third International, later Pan-Africanist",
+   "#FF6B3D",
+   "Ran the Comintern's International Trade Union Committee of Negro Workers."
+  ],
+  [
+   "Julio Antonio Mella",
+   1903,
+   "Havana",
+   23.11,
+   -82.37,
+   "Third International",
+   "#FF6B3D",
+   "Student leader and co-founder of the Cuban Communist Party; murdered in Mexico City in 1929."
+  ],
+  [
+   "Taqi Arani",
+   1903,
+   "Tabriz",
+   38.08,
+   46.29,
+   "Marxist",
+   "#FF6B3D",
+   "Physicist whose circle of 'the Fifty-Three' founded the Tudeh; died in prison in 1940."
+  ],
+  [
+   "Moses Kotane",
+   1905,
+   "Rustenburg",
+   -25.67,
+   27.24,
+   "Communist Party of South Africa",
+   "#FF6B3D",
+   "General secretary of the South African Communist Party for four decades."
+  ],
+  [
+   "Tạ Thu Thâu",
+   1906,
+   "Long Xuyên",
+   10.38,
+   105.43,
+   "Trotskyist",
+   "#FF6B3D",
+   "Leader of the Vietnamese Trotskyists in Saigon; killed in 1945."
+  ],
+  [
+   "Claudia Jones",
+   1915,
+   "Port of Spain",
+   10.65,
+   -61.51,
+   "Communist Party USA",
+   "#FF6B3D",
+   "Deported from the US in 1955; founded the West Indian Gazette and the Notting Hill Carnival's forerunner."
+  ],
+  [
+   "Agostinho Neto",
+   1922,
+   "Ícolo e Bengo",
+   -8.98,
+   13.69,
+   "MPLA",
+   "#34CFB0",
+   "Poet and first president of Angola."
+  ],
+  [
+   "Amílcar Cabral",
+   1924,
+   "Bafatá",
+   12.17,
+   -14.66,
+   "PAIGC",
+   "#34CFB0",
+   "Agronomist and leader of the war for Guinea-Bissau; assassinated in Conakry in 1973."
+  ],
+  [
+   "Samora Machel",
+   1933,
+   "Chilembene",
+   -24.9,
+   33.2,
+   "FRELIMO",
+   "#34CFB0",
+   "First president of Mozambique; killed in a plane crash in 1986."
+  ],
+  [
+   "Chris Hani",
+   1942,
+   "Cofimvaba",
+   -32.0,
+   27.58,
+   "South African Communist Party",
+   "#34CFB0",
+   "Leader of the SACP and of Umkhonto we Sizwe; assassinated in 1993."
+  ],
+  [
+   "Thomas Sankara",
+   1949,
+   "Yako",
+   12.96,
+   -2.26,
+   "Burkinabè revolution",
+   "#34CFB0",
+   "President of Burkina Faso from 1983 until his killing in 1987."
+  ]
+ ],
+ "regions": [
+  {
+   "id": "ussr",
+   "n": "Soviet Russia and the USSR",
+   "c": "#F2C14E",
+   "parts": [
+    [
+     "RUS",
+     1917,
+     1991
+    ],
+    [
+     "UKR",
+     1919,
+     1991
+    ],
+    [
+     "BLR",
+     1919,
+     1991
+    ],
+    [
+     "ARM",
+     1920,
+     1991
+    ],
+    [
+     "AZE",
+     1920,
+     1991
+    ],
+    [
+     "GEO",
+     1921,
+     1991
+    ],
+    [
+     "KAZ",
+     1920,
+     1991
+    ],
+    [
+     "UZB",
+     1920,
+     1991
+    ],
+    [
+     "TKM",
+     1920,
+     1991
+    ],
+    [
+     "KGZ",
+     1920,
+     1991
+    ],
+    [
+     "TJK",
+     1920,
+     1991
+    ],
+    [
+     "MDA",
+     1940,
+     1991
+    ],
+    [
+     "EST",
+     1940,
+     1991
+    ],
+    [
+     "LVA",
+     1940,
+     1991
+    ],
+    [
+     "LTU",
+     1940,
+     1991
+    ]
+   ],
+   "d": "Soviet power from October 1917; the Union of Soviet Socialist Republics from 1922 until it was dissolved in December 1991. Ukraine, Belarus, the Caucasus and Central Asia came under Soviet rule during the civil war; the Baltic states and Moldova were annexed in 1940."
+  },
+  {
+   "id": "finland",
+   "n": "Finnish Socialist Workers' Republic",
+   "c": "#F3EDE5",
+   "parts": [
+    [
+     "FIN",
+     1918,
+     1918,
+     "y<62.6"
+    ]
+   ],
+   "d": "Red Finland: the south of the country under the workers' government from January to May 1918."
+  },
+  {
+   "id": "hungary19",
+   "n": "Hungarian Soviet Republic",
+   "c": "#F3EDE5",
+   "parts": [
+    [
+     "HUN",
+     1919,
+     1919
+    ]
+   ],
+   "d": "133 days in 1919 under the Revolutionary Governing Council, until Romanian troops took Budapest."
+  },
+  {
+   "id": "bavaria",
+   "n": "Bavarian Soviet Republic",
+   "c": "#F3EDE5",
+   "parts": [
+    [
+     "DEU",
+     1919,
+     1919,
+     "y<50.5 and x>9.3"
+    ]
+   ],
+   "d": "Proclaimed in Munich in April 1919 and put down by the Freikorps within a month."
+  },
+  {
+   "id": "gilan",
+   "n": "Persian Socialist Soviet Republic",
+   "c": "#F3EDE5",
+   "parts": [
+    [
+     "IRN",
+     1920,
+     1921,
+     "48.4<x<51 and 36.4<y<38.5"
+    ]
+   ],
+   "d": "The Gilan republic on the Caspian coast, 1920–21."
+  },
+  {
+   "id": "mongolia",
+   "n": "Mongolian People's Republic",
+   "c": "#F2C14E",
+   "parts": [
+    [
+     "MNG",
+     1921,
+     1990
+    ]
+   ],
+   "d": "Ruled by the Mongolian People's Party from the revolution of 1921, as a people's republic from 1924, until multi-party elections in 1990."
+  },
+  {
+   "id": "jiangxi",
+   "n": "Chinese Soviet Republic",
+   "c": "#F3EDE5",
+   "parts": [
+    [
+     "CHN",
+     1931,
+     1934,
+     "114<x<117.3 and 24.6<y<27.8"
+    ]
+   ],
+   "d": "The Jiangxi soviet, 1931–34, abandoned at the start of the Long March."
+  },
+  {
+   "id": "yanan",
+   "n": "Shaan-Gan-Ning border region",
+   "c": "#F3EDE5",
+   "parts": [
+    [
+     "CHN",
+     1935,
+     1948,
+     "106.4<x<110.6 and 35<y<38.6"
+    ]
+   ],
+   "d": "The communist base around Yan'an from the end of the Long March until the civil war turned in the party's favour."
+  },
+  {
+   "id": "bloc",
+   "n": "The Eastern Bloc",
+   "c": "#FF9F43",
+   "parts": [
+    [
+     "POL",
+     1947,
+     1989
+    ],
+    [
+     "DEU",
+     1949,
+     1989,
+     "x>10.5 and y>50.2 and not (y>53.6 and x<11)"
+    ],
+    [
+     "CZE",
+     1948,
+     1989
+    ],
+    [
+     "SVK",
+     1948,
+     1989
+    ],
+    [
+     "HUN",
+     1949,
+     1989
+    ],
+    [
+     "ROU",
+     1947,
+     1989
+    ],
+    [
+     "BGR",
+     1946,
+     1989
+    ]
+   ],
+   "d": "The people's republics of Poland, East Germany, Czechoslovakia, Hungary, Romania and Bulgaria, bound to Moscow by the Warsaw Pact and Comecon until the revolutions of 1989."
+  },
+  {
+   "id": "yugoslavia",
+   "n": "Socialist Yugoslavia",
+   "c": "#B48CFF",
+   "parts": [
+    [
+     "SRB",
+     1945,
+     1991
+    ],
+    [
+     "HRV",
+     1945,
+     1991
+    ],
+    [
+     "SVN",
+     1945,
+     1991
+    ],
+    [
+     "BIH",
+     1945,
+     1991
+    ],
+    [
+     "MNE",
+     1945,
+     1991
+    ],
+    [
+     "MKD",
+     1945,
+     1991
+    ],
+    [
+     "KOS",
+     1945,
+     1991
+    ]
+   ],
+   "d": "The federation led by Tito's League of Communists, outside the Soviet bloc after 1948, until it broke apart in 1991."
+  },
+  {
+   "id": "albania",
+   "n": "People's Socialist Republic of Albania",
+   "c": "#B48CFF",
+   "parts": [
+    [
+     "ALB",
+     1946,
+     1991
+    ]
+   ],
+   "d": "Enver Hoxha's state broke with Moscow in 1961 and with Beijing in 1978."
+  },
+  {
+   "id": "prc",
+   "n": "People's Republic of China",
+   "c": "#FF5FA2",
+   "parts": [
+    [
+     "CHN",
+     1949,
+     2026
+    ]
+   ],
+   "d": "Proclaimed on 1 October 1949 and ruled by the Communist Party of China since."
+  },
+  {
+   "id": "dprk",
+   "n": "North Korea",
+   "c": "#FF5FA2",
+   "parts": [
+    [
+     "PRK",
+     1948,
+     2026
+    ]
+   ],
+   "d": "The Democratic People's Republic of Korea, ruled by the Workers' Party of Korea since 1948."
+  },
+  {
+   "id": "vietnam",
+   "n": "Vietnam",
+   "c": "#FF5FA2",
+   "parts": [
+    [
+     "VNM",
+     1954,
+     1975,
+     "y>17"
+    ],
+    [
+     "VNM",
+     1976,
+     2026
+    ]
+   ],
+   "d": "The Democratic Republic of Vietnam in the north from 1954; the Socialist Republic of the whole country from 1976."
+  },
+  {
+   "id": "laos",
+   "n": "Lao People's Democratic Republic",
+   "c": "#FF5FA2",
+   "parts": [
+    [
+     "LAO",
+     1975,
+     2026
+    ]
+   ],
+   "d": "Ruled by the Lao People's Revolutionary Party since 1975."
+  },
+  {
+   "id": "cambodia",
+   "n": "Cambodia",
+   "c": "#FF5FA2",
+   "parts": [
+    [
+     "KHM",
+     1975,
+     1989
+    ]
+   ],
+   "d": "Democratic Kampuchea under the Khmer Rouge, 1975–79, then the Vietnamese-backed People's Republic of Kampuchea until 1989."
+  },
+  {
+   "id": "cuba",
+   "n": "Cuba",
+   "c": "#4DA3FF",
+   "parts": [
+    [
+     "CUB",
+     1959,
+     2026
+    ]
+   ],
+   "d": "Revolutionary Cuba since 1959; the Communist Party of Cuba was formed in 1965."
+  },
+  {
+   "id": "chile",
+   "n": "Popular Unity Chile",
+   "c": "#4DA3FF",
+   "parts": [
+    [
+     "CHL",
+     1970,
+     1973
+    ]
+   ],
+   "d": "Salvador Allende's elected government, 1970 until the coup of September 1973."
+  },
+  {
+   "id": "nicaragua",
+   "n": "Sandinista Nicaragua",
+   "c": "#4DA3FF",
+   "parts": [
+    [
+     "NIC",
+     1979,
+     1990
+    ]
+   ],
+   "d": "Governed by the FSLN from the revolution of 1979 until it lost the election of 1990."
+  },
+  {
+   "id": "kerala",
+   "n": "Communist government in Kerala",
+   "c": "#34CFB0",
+   "parts": [
+    [
+     "IND",
+     1957,
+     1959,
+     "74.8<x<77.4 and 8.1<y<12.8"
+    ]
+   ],
+   "d": "The first elected communist state government in India, 1957–59; the left has governed Kerala many times since."
+  },
+  {
+   "id": "wbengal",
+   "n": "Left Front West Bengal",
+   "c": "#34CFB0",
+   "parts": [
+    [
+     "IND",
+     1977,
+     2011,
+     "85.8<x<89.9 and 21.5<y<27.3"
+    ]
+   ],
+   "d": "Governed by the CPI(M)-led Left Front from 1977 to 2011."
+  },
+  {
+   "id": "syemen",
+   "n": "South Yemen",
+   "c": "#34CFB0",
+   "parts": [
+    [
+     "YEM",
+     1967,
+     1990,
+     "x>45.2 or y<13.3"
+    ]
+   ],
+   "d": "The People's Democratic Republic of Yemen, the Arab world's only Marxist state, until unification in 1990."
+  },
+  {
+   "id": "afghanistan",
+   "n": "Democratic Republic of Afghanistan",
+   "c": "#34CFB0",
+   "parts": [
+    [
+     "AFG",
+     1978,
+     1992
+    ]
+   ],
+   "d": "From the Saur Revolution of 1978 until the fall of Najibullah's government in 1992."
+  },
+  {
+   "id": "ethiopia",
+   "n": "Ethiopia under the Derg",
+   "c": "#34CFB0",
+   "parts": [
+    [
+     "ETH",
+     1974,
+     1991
+    ],
+    [
+     "ERI",
+     1974,
+     1991
+    ]
+   ],
+   "d": "The military Derg and, from 1987, the People's Democratic Republic of Ethiopia."
+  },
+  {
+   "id": "somalia",
+   "n": "Somali Democratic Republic",
+   "c": "#34CFB0",
+   "parts": [
+    [
+     "SOM",
+     1969,
+     1991
+    ],
+    [
+     "SOL",
+     1969,
+     1991
+    ]
+   ],
+   "d": "Siad Barre's regime declared for scientific socialism in 1970; it fell in 1991."
+  },
+  {
+   "id": "angola",
+   "n": "People's Republic of Angola",
+   "c": "#34CFB0",
+   "parts": [
+    [
+     "AGO",
+     1975,
+     1991
+    ]
+   ],
+   "d": "The MPLA state from independence until the move to multi-party politics in 1991."
+  },
+  {
+   "id": "mozambique",
+   "n": "People's Republic of Mozambique",
+   "c": "#34CFB0",
+   "parts": [
+    [
+     "MOZ",
+     1975,
+     1990
+    ]
+   ],
+   "d": "The FRELIMO state from independence until the new constitution of 1990."
+  },
+  {
+   "id": "congo",
+   "n": "People's Republic of the Congo",
+   "c": "#34CFB0",
+   "parts": [
+    [
+     "COG",
+     1969,
+     1991
+    ]
+   ],
+   "d": "Brazzaville under the Congolese Party of Labour, 1969–91."
+  },
+  {
+   "id": "benin",
+   "n": "People's Republic of Benin",
+   "c": "#34CFB0",
+   "parts": [
+    [
+     "BEN",
+     1975,
+     1990
+    ]
+   ],
+   "d": "Mathieu Kérékou's Marxist–Leninist state, 1975–90."
+  },
+  {
+   "id": "burkina",
+   "n": "Revolutionary Burkina Faso",
+   "c": "#34CFB0",
+   "parts": [
+    [
+     "BFA",
+     1983,
+     1987
+    ]
+   ],
+   "d": "Thomas Sankara's government, 1983–87."
+  }
+ ]
 }

@@ -1,32 +1,50 @@
-/* TIA atlas: a turning globe of red hexagon dots with the events, parties and people of the movement marked on it.
-   Drag to turn it, tap a mark to read about it. Land: Natural Earth (public domain). */
+/* TIA atlas: a turning globe of red hexagon dots with the events, wars, parties and people of the movement marked on it,
+   and the territories ruled in the movement's name shaded year by year.
+   Drag to turn it, tap a mark or a territory to read about it, play the years, or watch the imagined world revolution.
+   Land and country shapes: Natural Earth (public domain). */
 (function () {
   'use strict';
   var boxes = document.querySelectorAll('[data-atlas]');
   if (!boxes.length) return;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var CAT = { event: { n: 'Events', c: '#F2C14E' }, party: { n: 'Parties', c: '#34CFB0' }, person: { n: 'People', c: '#FF2A2A' } };
+  var CAT = { event: { n: 'Events', c: '#F2C14E' }, war: { n: 'Wars', c: '#F3EDE5' }, party: { n: 'Parties', c: '#34CFB0' }, person: { n: 'People', c: '#FF2A2A' } };
+  var NOW = 2026;
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  Promise.all([fetch('/assets/atlas_land.json').then(function (r) { return r.json(); }), fetch('/archive/atlas.json').then(function (r) { return r.json(); })])
-    .then(function (d) { Array.prototype.forEach.call(boxes, function (b) { make(b, d[0], d[1]); }); })
+  function j(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+  Promise.all([j('/assets/atlas_land.json'), j('/archive/atlas.json'), j('/assets/atlas_regions.json').catch(function () { return []; })])
+    .then(function (d) { Array.prototype.forEach.call(boxes, function (b) { make(b, d[0], d[1], d[2]); }); })
     .catch(function () { Array.prototype.forEach.call(boxes, function (b) { b.setAttribute('data-failed', ''); }); });
 
-  function make(box, land, items) {
+  /* the imagined revolution: where it starts, and when (seconds into the film) */
+  var SEEDS = [[121.5, 31.2, 1.6], [72.9, 19.1, 3.0], [-46.6, -23.5, 3.7], [28.0, -26.2, 4.4], [-83.0, 42.3, 5.0], [7.0, 51.5, 5.5],
+    [3.4, 6.5, 6.0], [106.8, -6.2, 6.4], [31.2, 30.0, 6.8], [-99.1, 19.4, 7.2], [127.0, 37.6, 7.5], [29.0, 41.0, 7.8],
+    [-58.4, -34.6, 8.1], [90.4, 23.8, 8.4], [51.4, 35.7, 8.7], [151.2, -33.9, 9.0], [37.6, 55.8, 9.3], [-118.2, 34.0, 9.6],
+    [15.3, -4.3, 10.0], [82.9, 55.0, 10.5], [-77.0, -12.0, 11.0], [-79.4, 43.7, 11.3]];
+  var LINKS = [[0, 10], [0, 7], [0, 13], [1, 13], [1, 14], [1, 8], [2, 12], [2, 20], [3, 18], [3, 6], [4, 21], [4, 17], [5, 16], [5, 11],
+    [6, 8], [7, 15], [8, 11], [9, 17], [9, 20], [11, 14], [16, 19], [19, 0], [5, 21], [6, 2], [18, 8], [12, 3], [15, 17], [10, 17]];
+  var CAPS = [[0.4, 'A strike that does not end.'], [5.2, 'It spreads along the shipping lanes, the railways and the wires.'],
+    [10.4, 'Workers’ councils take the cities.'], [15.4, 'The councils federate across every frontier.'], [20.4, 'The frontiers stop meaning anything.']];
+  var REV_END = 25;
+
+  function make(box, land, items, regions) {
     var mini = box.hasAttribute('data-mini');
+    var globe = box.querySelector('.at-globe');
     var cv = document.createElement('canvas');
     cv.className = 'at-cv';
     cv.setAttribute('role', 'img');
-    cv.setAttribute('aria-label', 'A turning globe marking ' + items.length + ' events, parties and people of the communist movement');
-    box.querySelector('.at-globe').appendChild(cv);
+    cv.setAttribute('aria-label', 'A turning globe marking ' + items.length + ' events, wars, parties and people of the communist movement, with the territories ruled in its name');
+    globe.appendChild(cv);
     var ctx = cv.getContext('2d');
-    var lam = -12, phi = 38, vel = reduce ? 0 : 0.06, drag = null, sel = null, hover = null;
-    var show = { event: true, party: true, person: true }, until = 2030;
+    var lam = -12, phi = 34, vel = reduce ? 0 : 0.06, drag = null, sel = null, selR = null, hover = null;
+    var show = { event: true, war: true, party: true, person: true, terr: true }, until = NOW;
     var R = 0, W = 0, H = 0, dpr = 1, proj = [];
     var rad = Math.PI / 180;
     var LAND = land.map(function (p) { return [p[0] * rad, p[1] * rad]; });
+    var hide = new Uint8Array(LAND.length);
     items.forEach(function (it) { it.L = it.lon * rad; it.P = it.lat * rad; });
+    regions.forEach(function (r) { r.parts.forEach(function (q) { q.P = q.p.map(function (p) { return [p[0] * rad, p[1] * rad]; }); }); });
     function size() {
-      var r = box.querySelector('.at-globe').getBoundingClientRect();
+      var r = globe.getBoundingClientRect();
       dpr = Math.min(2, window.devicePixelRatio || 1);
       W = r.width; H = r.width;
       cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
@@ -37,39 +55,190 @@
       for (var k = 0; k < 6; k++) { var a = Math.PI / 3 * k + Math.PI / 6; ctx.lineTo(x + s * Math.cos(a), y + s * Math.sin(a)); }
       ctx.closePath(); ctx.fill();
     }
+    var V = {};   // the view for this frame
+    function view() { var p0 = phi * rad; V = { cx: W / 2, cy: H / 2, l0: lam * rad, sp0: Math.sin(p0), cp0: Math.cos(p0) }; }
+    function pr(L, P) {   // project: [x, y, facing]
+      var l = L - V.l0, cP = Math.cos(P);
+      var cc = V.sp0 * Math.sin(P) + V.cp0 * cP * Math.cos(l);
+      return [V.cx + R * cP * Math.sin(l), V.cy - R * (V.cp0 * Math.sin(P) - V.sp0 * cP * Math.cos(l)), cc];
+    }
+    function activeParts() {
+      var out = [];
+      if (!show.terr) return out;
+      regions.forEach(function (r) { r.parts.forEach(function (q) { if (until >= q.y0 && until <= q.y1) out.push([r, q]); }); });
+      return out;
+    }
+
+    /* ---------- the imagined world revolution ---------- */
+    var rev = null;
+    var revEl = box.querySelector('.at-rev');
+    function seedTimes() {
+      var S = SEEDS.map(function (s) { var L = s[0] * rad, P = s[1] * rad; return [Math.cos(P) * Math.cos(L), Math.cos(P) * Math.sin(L), Math.sin(P), s[2]]; });
+      var ta = new Float32Array(LAND.length);
+      for (var i = 0; i < LAND.length; i++) {
+        var L = LAND[i][0], P = LAND[i][1], x = Math.cos(P) * Math.cos(L), y = Math.cos(P) * Math.sin(L), z = Math.sin(P), best = 99;
+        for (var k = 0; k < S.length; k++) {
+          var a = Math.acos(Math.max(-1, Math.min(1, x * S[k][0] + y * S[k][1] + z * S[k][2]))) / rad;
+          var t = S[k][3] + a / 4.2;
+          if (t < best) best = t;
+        }
+        ta[i] = Math.min(REV_END - 4, best + ((i * 7919) % 97) / 97 * 0.7);
+      }
+      return { ta: ta, S: S };
+    }
+    function startRev() {
+      if (!revEl) return;
+      var st = seedTimes();
+      rev = { t0: performance.now() - (reduce ? REV_END * 1000 + 2000 : 0), ta: st.ta, S: st.S, cap: -1 };
+      sel = null; selR = null; hover = null;
+      vel = reduce ? 0 : 0.32;
+      box.classList.add('at-revving');
+      revEl.hidden = false;
+      revEl.classList.remove('done');
+      revEl.querySelector('[data-cap]').textContent = '';
+      if (panel) panel.innerHTML = '<p class="lb at-ph" style="color: #FF2A2A">An imagining</p><p>Not a forecast and not a plan: a picture of what the movement has always hoped for, the working class taking power everywhere at once and doing away with the frontiers between nations.</p>';
+      var b = box.querySelector('[data-rev]'); if (b) b.setAttribute('aria-pressed', 'true');
+    }
+    function stopRev() {
+      rev = null; vel = reduce ? 0 : 0.06;
+      box.classList.remove('at-revving');
+      if (revEl) revEl.hidden = true;
+      if (panel) panel.innerHTML = panelHome;
+      var b = box.querySelector('[data-rev]'); if (b) b.setAttribute('aria-pressed', 'false');
+    }
+    function slerpArc(a, b, k) {
+      var d = Math.acos(Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2]))), s = Math.sin(d) || 1;
+      var u = Math.sin((1 - k) * d) / s, v = Math.sin(k * d) / s;
+      var x = u * a[0] + v * b[0], y = u * a[1] + v * b[1], z = u * a[2] + v * b[2];
+      return [Math.atan2(y, x), Math.asin(Math.max(-1, Math.min(1, z)))];
+    }
+    function drawRev(t) {
+      var e = (t - rev.t0) / 1000, s = Math.max(1.1, R / 170), cx = V.cx, cy = V.cy;
+      var end = Math.max(0, Math.min(1, (e - (REV_END - 3)) / 3));
+      // the sea warms as the world turns red
+      if (end > 0) {
+        ctx.fillStyle = 'rgba(255,42,42,' + (0.10 * end).toFixed(3) + ')'; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill();
+      }
+      for (var i = 0; i < LAND.length; i++) {
+        var p = pr(LAND[i][0], LAND[i][1]);
+        if (p[2] <= 0) continue;
+        var dt = e - rev.ta[i];
+        if (dt < 0) { ctx.fillStyle = 'rgba(255,42,42,' + (0.08 + 0.14 * p[2]).toFixed(2) + ')'; hex(p[0], p[1], s * 0.8); }
+        else if (dt < 0.7) { ctx.fillStyle = 'rgba(255,244,230,' + (0.5 + 0.5 * p[2]).toFixed(2) + ')'; hex(p[0], p[1], s * (1.5 - dt * 0.6)); }
+        else { ctx.fillStyle = 'rgba(255,' + Math.round(42 + 40 * end) + ',' + Math.round(42 + 10 * end) + ',' + (0.55 + 0.45 * p[2]).toFixed(2) + ')'; hex(p[0], p[1], s * 1.08); }
+      }
+      // links between the risen cities
+      ctx.lineWidth = 1.4;
+      LINKS.forEach(function (l, n) {
+        var a = rev.S[l[0]], b = rev.S[l[1]], st = Math.max(a[3], b[3]) + 1.2 + (n % 5) * 0.25;
+        var k = Math.max(0, Math.min(1, (e - st) / 2.4));
+        if (k <= 0) return;
+        ctx.strokeStyle = 'rgba(242,193,78,' + (0.75 - 0.35 * end).toFixed(2) + ')';
+        ctx.beginPath();
+        var on = false;
+        for (var m = 0; m <= 40 * k; m++) {
+          var g = slerpArc(a, b, m / 40), p = pr(g[0], g[1]);
+          if (p[2] > 0.02) { var lift = 1 + 0.06 * Math.sin(Math.PI * m / 40); var x = cx + (p[0] - cx) * lift, y = cy + (p[1] - cy) * lift; if (on) ctx.lineTo(x, y); else ctx.moveTo(x, y); on = true; } else on = false;
+        }
+        ctx.stroke();
+      });
+      // the first sparks
+      rev.S.forEach(function (sd) {
+        var dt = e - sd[3]; if (dt < 0) return;
+        var L = Math.atan2(sd[1], sd[0]), P = Math.asin(sd[2]), p = pr(L, P);
+        if (p[2] <= 0.05) return;
+        ctx.fillStyle = '#FFF4E6'; ctx.beginPath(); ctx.arc(p[0], p[1], 3.2, 0, 7); ctx.fill();
+        var ph = (dt % 2.2) / 2.2;
+        ctx.strokeStyle = 'rgba(255,244,230,' + (0.8 * (1 - ph)).toFixed(2) + ')'; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.arc(p[0], p[1], 4 + ph * 26, 0, 7); ctx.stroke();
+      });
+      if (end > 0) {
+        var gl = ctx.createRadialGradient(cx, cy, R * 0.82, cx, cy, R + 5);
+        gl.addColorStop(0, 'rgba(255,42,42,0)'); gl.addColorStop(1, 'rgba(255,42,42,' + (0.6 * end).toFixed(2) + ')');
+        ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(cx, cy, R + 5, 0, 7); ctx.fill();
+        ctx.strokeStyle = 'rgba(255,120,90,' + (0.9 * end).toFixed(2) + ')'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, cy, R + 1, 0, 7); ctx.stroke();
+      }
+      // captions
+      var ci = -1; CAPS.forEach(function (c, n) { if (e >= c[0]) ci = n; });
+      if (e >= REV_END) ci = 99;
+      if (ci !== rev.cap) {
+        rev.cap = ci;
+        var capEl = revEl.querySelector('[data-cap]');
+        if (ci === 99) { revEl.classList.add('done'); capEl.textContent = ''; }
+        else if (ci >= 0) { capEl.textContent = CAPS[ci][1]; capEl.style.animation = 'none'; void capEl.offsetWidth; capEl.style.animation = ''; }
+      }
+    }
+
+    /* ---------- the ordinary globe ---------- */
     function draw(t) {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, W, H);
-      var cx = W / 2, cy = H / 2, l0 = lam * rad, p0 = phi * rad, sp0 = Math.sin(p0), cp0 = Math.cos(p0);
+      view();
+      var cx = V.cx, cy = V.cy;
       var g = ctx.createRadialGradient(cx - R * 0.3, cy - R * 0.3, R * 0.1, cx, cy, R);
       g.addColorStop(0, 'rgba(255,42,42,0.10)'); g.addColorStop(1, 'rgba(255,42,42,0.02)');
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill();
       ctx.strokeStyle = 'rgba(255,42,42,0.55)'; ctx.lineWidth = 1.2; ctx.stroke();
       ctx.beginPath(); ctx.arc(cx, cy, R + 4, 0, 7); ctx.strokeStyle = 'rgba(255,42,42,0.25)'; ctx.stroke();
+      if (rev) { drawRev(t); return; }
       var s = Math.max(1.1, R / 170);
+      var act = activeParts();
+      hide.fill(0);
+      act.forEach(function (a) { a[1].b.forEach(function (i) { hide[i] = 1; }); });
       for (var i = 0; i < LAND.length; i++) {
-        var L = LAND[i][0] - l0, P = LAND[i][1], cP = Math.cos(P);
-        var cc = sp0 * Math.sin(P) + cp0 * cP * Math.cos(L);
-        if (cc <= 0) continue;
-        var x = cx + R * cP * Math.sin(L), y = cy - R * (cp0 * Math.sin(P) - sp0 * cP * Math.cos(L));
-        ctx.fillStyle = 'rgba(255,42,42,' + (0.25 + 0.75 * cc).toFixed(2) + ')';
-        hex(x, y, s * (0.75 + 0.35 * cc));
+        if (hide[i]) continue;
+        var p = pr(LAND[i][0], LAND[i][1]);
+        if (p[2] <= 0) continue;
+        ctx.fillStyle = 'rgba(255,42,42,' + (0.2 + 0.6 * p[2]).toFixed(2) + ')';
+        hex(p[0], p[1], s * (0.75 + 0.35 * p[2]));
       }
+      // territories
+      var fs = s * 0.62;
+      act.forEach(function (a) {
+        var r = a[0], on = selR === r;
+        ctx.fillStyle = r.c;
+        a[1].P.forEach(function (q) {
+          var p = pr(q[0], q[1]);
+          if (p[2] <= 0) return;
+          ctx.globalAlpha = (on ? 0.55 : 0.3) + (on ? 0.45 : 0.6) * p[2];
+          hex(p[0], p[1], fs * (0.8 + 0.3 * p[2]) * (on ? 1.15 : 1));
+        });
+      });
+      ctx.globalAlpha = 1;
+      if (!mini && act.length) {
+        ctx.font = '700 11px Rajdhani, sans-serif'; ctx.textAlign = 'center';
+        var done = {}, boxes2 = [];
+        act.map(function (a) { return a[0]; }).sort(function (a, b) { return (b === selR) - (a === selR) || b.parts[0].p.length - a.parts[0].p.length; }).forEach(function (r) {
+          if (done[r.id]) return; done[r.id] = 1;
+          var n = r.parts.reduce(function (m, q) { return m + q.p.length; }, 0);
+          if (n < 40 && selR !== r) return;
+          var p = pr(r.lon * rad, r.lat * rad); if (p[2] < 0.5) return;
+          var label = r.n.toUpperCase(), w = ctx.measureText(label).width + 10;
+          var bx = [p[0] - w / 2, p[1] - 9, w, 15];
+          if (bx[0] < 4 || bx[0] + w > W - 4) return;
+          if (boxes2.some(function (o) { return bx[0] < o[0] + o[2] && o[0] < bx[0] + bx[2] && bx[1] < o[1] + o[3] + 3 && o[1] < bx[1] + bx[3] + 3; })) return;
+          boxes2.push(bx);
+          ctx.globalAlpha = Math.min(1, (p[2] - 0.5) * 4);
+          ctx.fillStyle = 'rgba(0,0,0,0.75)'; ctx.fillRect(bx[0], bx[1], bx[2], bx[3]);
+          ctx.fillStyle = r.c; ctx.fillText(label, p[0], p[1] + 2);
+        });
+        ctx.globalAlpha = 1; ctx.textAlign = 'start';
+      }
+      // marks
       proj = [];
       var pulse = (Math.sin(t / 420) + 1) / 2;
       items.forEach(function (it) {
         if (!show[it.k] || it.y > until) return;
-        var L = it.L - l0, P = it.P, cP = Math.cos(P);
-        var cc = sp0 * Math.sin(P) + cp0 * cP * Math.cos(L);
+        var p = pr(it.L, it.P), x = p[0], y = p[1], cc = p[2];
         if (cc <= 0.02) return;
-        var x = cx + R * cP * Math.sin(L), y = cy - R * (cp0 * Math.sin(P) - sp0 * cP * Math.cos(L));
         proj.push({ x: x, y: y, it: it });
         var col = it.c || CAT[it.k].c, on = sel && sel.indexOf(it) >= 0, hv = hover === it;
         ctx.globalAlpha = 0.35 + 0.65 * cc;
         if (it.k === 'event') { ctx.fillStyle = col; ctx.save(); ctx.translate(x, y); ctx.rotate(Math.PI / 4); var z = on || hv ? 6 : 4; ctx.fillRect(-z, -z, z * 2, z * 2); ctx.restore(); }
+        else if (it.k === 'war') { var w = on || hv ? 6 : 4.5; ctx.strokeStyle = col; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(x - w, y - w); ctx.lineTo(x + w, y + w); ctx.moveTo(x + w, y - w); ctx.lineTo(x - w, y + w); ctx.stroke(); }
         else if (it.k === 'party') { ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.strokeRect(x - 4.5, y - 4.5, 9, 9); }
         else { ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, on || hv ? 5 : 3.4, 0, 7); ctx.fill(); }
-        if (on || (it.k === 'event' && !mini)) {
+        if (on || (it.k === 'event' && !mini && it.y >= until - 12)) {
           ctx.strokeStyle = col; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(x, y, 8 + pulse * (on ? 10 : 5), 0, 7);
           ctx.globalAlpha = (0.35 + 0.65 * cc) * (1 - pulse * 0.8); ctx.stroke();
         }
@@ -91,19 +260,38 @@
       return proj.filter(function (p) { var dx = p.x - x, dy = p.y - y; return dx * dx + dy * dy < r * r; })
         .sort(function (a, b) { return (a.x - x) * (a.x - x) + (a.y - y) * (a.y - y) - ((b.x - x) * (b.x - x) + (b.y - y) * (b.y - y)); });
     }
+    function regionAt(x, y) {
+      view();
+      var best = null, bd = 12 * 12;
+      activeParts().forEach(function (a) {
+        a[1].P.forEach(function (q) {
+          var p = pr(q[0], q[1]); if (p[2] <= 0) return;
+          var d = (p[0] - x) * (p[0] - x) + (p[1] - y) * (p[1] - y);
+          if (d < bd) { bd = d; best = a[0]; }
+        });
+      });
+      return best;
+    }
     var panel = box.querySelector('.at-panel');
+    var panelHome = panel ? panel.innerHTML : '';
     function card(it) {
       var tag = it.k === 'person' ? (it.tg || 'Person') : CAT[it.k].n.replace(/s$/, '');
       return '<li style="--c: ' + (it.c || CAT[it.k].c) + '"><span class="at-y">' + esc(it.y) + '</span><div><b>' + (it.u ? '<a href="' + esc(it.u) + '">' + esc(it.t) + '</a>' : esc(it.t)) + '</b>' +
         '<small>' + esc(tag) + ' · ' + esc(it.p) + '</small>' + (it.d ? '<p>' + esc(it.d) + '</p>' : '') + '</div></li>';
     }
+    function yrs(r) { return r.y0 + (r.y1 >= NOW ? '–today' : r.y1 > r.y0 ? '–' + r.y1 : ''); }
     function pick(list, place) {
-      sel = list;
+      sel = list; selR = null;
       if (!panel) { if (mini && list.length) location.href = '/atlas/#' + encodeURIComponent(list[0].id); return; }
       panel.innerHTML = '<p class="lb at-ph">' + esc(place) + ' · ' + list.length + '</p><ul class="at-list">' + list.map(card).join('') + '</ul>';
     }
-    function goTo(it) {
-      var tl = -it.lon, tp = Math.max(-60, Math.min(70, it.lat));
+    function pickRegion(r) {
+      sel = null; selR = r;
+      if (!panel) { if (mini) location.href = '/atlas/#' + encodeURIComponent('t-' + r.id); return; }
+      panel.innerHTML = '<p class="lb at-ph" style="color: ' + r.c + '">Territory · ' + esc(yrs(r)) + '</p><ul class="at-list"><li style="--c: ' + r.c + '"><span class="at-y">' + r.y0 + '</span><div><b>' + esc(r.n) + '</b><small>' + esc(yrs(r)) + '</small><p>' + esc(r.d) + '</p></div></li></ul>';
+    }
+    function turnTo(lat, lon) {
+      var tl = lon, tp = Math.max(-60, Math.min(70, lat));
       var sl = lam, sp = phi, t0 = performance.now();
       var d = ((tl - sl + 540) % 360) - 180;
       vel = 0;
@@ -112,47 +300,84 @@
         lam = sl + d * e; phi = sp + (tp - sp) * e;
         if (k < 1) requestAnimationFrame(step);
       })(t0);
+    }
+    function setYear(y) {
+      until = y;
+      if (yr) yr.value = Math.min(NOW, y);
+      if (yout) yout.textContent = y >= NOW ? 'Today' : String(y);
+    }
+    function goTo(it) {
+      if (rev) stopRev();
+      if (it.y > until) setYear(NOW);
+      turnTo(it.lat, it.lon);
       var here = items.filter(function (x) { return Math.abs(x.lat - it.lat) < 0.8 && Math.abs(x.lon - it.lon) < 0.8 && show[x.k] && x.y <= until; });
       pick(here.length ? here : [it], it.p);
     }
-    box.atlasGo = function (id) { var it = items.filter(function (x) { return x.id === id; })[0]; if (it) goTo(it); };
-    cv.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, y: e.clientY, l: lam, p: phi, moved: 0 }; cv.setPointerCapture(e.pointerId); vel = 0; });
+    function goRegion(r) {
+      if (rev) stopRev();
+      if (!(until >= r.y0 && until <= r.y1)) setYear(r.y1 >= NOW ? NOW : r.y0 + Math.floor((r.y1 - r.y0) / 2));
+      show.terr = true;
+      turnTo(r.lat, r.lon);
+      pickRegion(r);
+    }
+    box.atlasGo = function (id) {
+      if (id === 'revolution') { startRev(); return; }
+      if (id.indexOf('t-') === 0) { var r = regions.filter(function (x) { return 't-' + x.id === id; })[0]; if (r) goRegion(r); return; }
+      var it = items.filter(function (x) { return x.id === id; })[0]; if (it) goTo(it);
+    };
+    cv.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, y: e.clientY, l: lam, p: phi, moved: 0 }; cv.setPointerCapture(e.pointerId); if (!rev) vel = 0; });
     cv.addEventListener('pointermove', function (e) {
       var r = cv.getBoundingClientRect();
       if (drag) {
         var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
         drag.moved = Math.max(drag.moved, Math.abs(dx) + Math.abs(dy));
         var nl = drag.l - dx * 0.35 * (180 / Math.PI) / R * 2.2;
-        vel = (nl - lam) * 0.4; lam = nl;
+        if (!rev) vel = (nl - lam) * 0.4;
+        lam = nl;
         phi = Math.max(-70, Math.min(80, drag.p + dy * 0.35 * (180 / Math.PI) / R * 2.2));
-      } else {
+      } else if (!rev) {
         var n = near(e.clientX - r.left, e.clientY - r.top, 10);
         hover = n.length ? n[0].it : null;
         cv.style.cursor = hover ? 'pointer' : 'grab';
       }
     });
     cv.addEventListener('pointerup', function (e) {
-      var r = cv.getBoundingClientRect();
-      if (drag && drag.moved < 6) {
-        var n = near(e.clientX - r.left, e.clientY - r.top, 14);
+      var r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      if (drag && drag.moved < 6 && !rev) {
+        var n = near(x, y, 14);
         if (n.length) {
           var f = n[0].it, here = n.map(function (p) { return p.it; }).filter(function (it) { return Math.abs(it.lat - f.lat) < 1.2 && Math.abs(it.lon - f.lon) < 1.2; });
           pick(here, f.p);
+        } else {
+          var rg = regionAt(x, y);
+          if (rg) pickRegion(rg);
         }
       }
-      if (drag && reduce) vel = 0;
+      if (drag && reduce && !rev) vel = 0;
       drag = null;
     });
     cv.addEventListener('pointerleave', function () { hover = null; });
-    // filters and the year
+    // filters, the year, playing the years
     Array.prototype.forEach.call(box.querySelectorAll('[data-k]'), function (b) {
       b.addEventListener('click', function () {
         var k = b.getAttribute('data-k'); show[k] = !show[k];
         b.setAttribute('aria-pressed', show[k] ? 'true' : 'false'); b.classList.toggle('on', show[k]);
       });
     });
-    var yr = box.querySelector('.at-year input'), yout = box.querySelector('.at-year output');
-    if (yr) yr.addEventListener('input', function () { until = +yr.value; yout.textContent = until >= 2026 ? 'Today' : String(until); });
+    var yr = box.querySelector('.at-year input'), yout = box.querySelector('.at-year output'), play = box.querySelector('[data-play]'), playing = null;
+    function stopPlay() { playing = null; if (play) { play.setAttribute('aria-pressed', 'false'); play.querySelector('span').textContent = 'Play the years'; } }
+    if (yr) yr.addEventListener('input', function () { stopPlay(); setYear(+yr.value); });
+    if (play) play.addEventListener('click', function () {
+      if (playing) { stopPlay(); return; }
+      if (rev) stopRev();
+      var from = until >= NOW - 1 ? +yr.min : until;
+      playing = { t0: performance.now(), from: from };
+      play.setAttribute('aria-pressed', 'true'); play.querySelector('span').textContent = 'Pause';
+    });
+    var rb = box.querySelector('[data-rev]');
+    if (rb) rb.addEventListener('click', function () { stopPlay(); if (rev) stopRev(); else { startRev(); globe.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); } });
+    Array.prototype.forEach.call(box.querySelectorAll('[data-rev-close]'), function (b) { b.addEventListener('click', stopRev); });
+    Array.prototype.forEach.call(box.querySelectorAll('[data-rev-again]'), function (b) { b.addEventListener('click', startRev); });
     var list = box.querySelector('[data-at-list]');
     if (list) {
       list.innerHTML = items.filter(function (i) { return i.k !== 'person'; }).sort(function (a, b) { return a.y - b.y; }).map(function (it) {
@@ -160,21 +385,39 @@
       }).join('');
       list.addEventListener('click', function (e) {
         var b = e.target.closest('[data-id]'); if (!b) return;
-        box.atlasGo(b.getAttribute('data-id')); box.querySelector('.at-globe').scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+        box.atlasGo(b.getAttribute('data-id')); globe.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+      });
+    }
+    var tl = box.querySelector('[data-at-terr]');
+    if (tl) {
+      tl.innerHTML = regions.slice().sort(function (a, b) { return a.y0 - b.y0; }).map(function (r) {
+        return '<li style="--c: ' + r.c + '"><button type="button" data-id="t-' + esc(r.id) + '"><span class="at-y">' + r.y0 + '</span><span>' + esc(r.n) + '</span><small>' + esc(yrs(r)) + '</small></button></li>';
+      }).join('');
+      tl.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-id]'); if (!b) return;
+        box.atlasGo(b.getAttribute('data-id')); globe.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
       });
     }
     var vis = true;
     if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { vis = en[0].isIntersecting; }).observe(box);
     function loop(t) {
+      if (playing) {
+        var y = Math.round(playing.from + (t - playing.t0) / 1000 * 7);
+        if (y >= NOW) { setYear(NOW); stopPlay(); } else if (y !== until) setYear(y);
+      }
       if (vis) {
-        if (!drag) { lam += vel || 0; if (!reduce && Math.abs(vel) < 0.06) vel += (0.06 - vel) * 0.01; }
+        if (!drag) {
+          lam += vel || 0;
+          var want = rev ? 0.32 : 0.06;
+          if (!reduce && Math.abs(vel) < want) vel += (want - vel) * 0.01;
+        }
         draw(t);
       }
       requestAnimationFrame(loop);
     }
     size();
     addEventListener('resize', size);
-    if (location.hash && !mini) { var id = decodeURIComponent(location.hash.slice(1)); setTimeout(function () { box.atlasGo(id); }, 100); }
+    if (location.hash && !mini) { var id = decodeURIComponent(location.hash.slice(1)); setTimeout(function () { box.atlasGo(id); if (id === 'revolution') globe.scrollIntoView({ block: 'center' }); }, 150); }
     requestAnimationFrame(loop);
   }
 })();

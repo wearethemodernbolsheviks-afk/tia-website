@@ -1393,6 +1393,7 @@ def build_home(authors, works, cols, nm=None):
     marx = [a for a in authors if not a.get('nm')]
     atl = json.loads((ROOT / 'archive' / 'atlas.json').read_text(encoding='utf-8'))
     ticker = ''.join(f'<span><b>{i["y"]}</b> {esc(i["t"])} · {esc(i["p"])}</span>' for i in sorted((x for x in atl if x['k'] == 'event'), key=lambda x: x['y']))
+    n_wa, n_te = sum(1 for i in atl if i['k'] == 'war'), len(json.loads((ROOT / 'assets' / 'atlas_regions.json').read_text(encoding='utf-8')))
     n_atlas, n_ev, n_pa, n_pe = len(atl), sum(1 for i in atl if i['k'] == 'event'), sum(1 for i in atl if i['k'] == 'party'), sum(1 for i in atl if i['k'] == 'person')
     own_nm = [w for p in (nm['people'] if nm else []) if not p.get('author') for w in p['works']]
     nh = sum(1 for w in list(works.values()) + own_nm if w['kind'] == 'hosted')
@@ -1426,7 +1427,7 @@ def build_home(authors, works, cols, nm=None):
       <div class="hm-m"><div class="hm-build" role="img" aria-label="Bust of Karl Marx assembling out of red hexagons"><img src="/assets/marx_hex.webp" alt="" width="1067" height="1357" fetchpriority="high"></div><span class="hm-plinth" aria-hidden="true"></span></div>
     </div>
   </section>
-  <div class="hm-tick" aria-hidden="true"><div>{ticker}{ticker}</div></div>
+  <div class="hm-tick" aria-hidden="true"><div style="animation-duration: {n_ev * 6}s">{ticker}{ticker}</div></div>
 
   <section class="hm-stats" aria-label="The archive in numbers">{stats}</section>
 
@@ -1463,10 +1464,11 @@ def build_home(authors, works, cols, nm=None):
   </section>
 
   <section class="dk-sec" id="atlas">
-    {sec_head('IV', 'Atlas', f'{n_atlas} events, parties and people of the movement on one globe. Drag it, tap a mark.', '#F2C14E', ('Open the atlas', '/atlas/'))}
+    {sec_head('IV', 'Atlas', f'{n_atlas} events, wars, parties and people, and {n_te} territories, on one globe. Drag it, tap a mark.', '#F2C14E', ('Open the atlas', '/atlas/'))}
     <div class="at-home" data-atlas data-mini><div class="at-globe"></div>
-      <div class="at-side"><ul class="at-keys"><li style="--c: #F2C14E"><i class="k ev"></i>Events · {n_ev}</li><li style="--c: #34CFB0"><i class="k pa"></i>Parties · {n_pa}</li><li style="--c: #FF2A2A"><i class="k pe"></i>People · {n_pe}</li></ul>
-        <p>From the Communist League in London in 1847 to the Gdańsk shipyard in 1980, with the birthplace of everyone in the archive.</p><a class="dk-btn" href="/atlas/">Open the atlas</a></div></div>
+      <div class="at-side"><ul class="at-keys"><li style="--c: #F2C14E"><i class="k ev"></i>Events · {n_ev}</li><li style="--c: #F3EDE5"><i class="k wa"></i>Wars · {n_wa}</li><li style="--c: #34CFB0"><i class="k pa"></i>Parties · {n_pa}</li><li style="--c: #FF2A2A"><i class="k pe"></i>People · {n_pe}</li><li style="--c: #FF9F43"><i class="k te"></i>Territories · {n_te}</li></ul>
+        <p>From the Lyon silk weavers to Shanghai, Havana, Luanda and Gwangju: the movement on every continent, and the territories ruled in its name rising and falling year by year.</p>
+        <p class="at-home-btns"><a class="dk-btn" href="/atlas/">Open the atlas</a><a class="dk-btn alt" href="/atlas/#revolution">Imagine the world revolution</a></p></div></div>
   </section>
 
   <section class="dk-sec" id="arcade">
@@ -2920,6 +2922,7 @@ ATLAS_CSS = """
 .at-side { display: flex; flex-direction: column; gap: 18px; }
 .at-side p { margin: 0; font-size: 19px; }
 .at-side .dk-btn { align-self: flex-start; }
+.at-home-btns { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
 .at-keys { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 24px; font-weight: 600; font-size: 14px; letter-spacing: 0.18em; text-transform: uppercase; }
 .at-keys li { display: inline-flex; align-items: center; gap: 10px; color: var(--c); }
 .k.ev { width: 10px; height: 10px; background: var(--c); transform: rotate(45deg); }
@@ -2946,6 +2949,37 @@ ATLAS_CSS = """
 .at-all button:hover { color: #FFFFFF; }
 .at-all button span:nth-child(2) { flex: 1; }
 .at-all small { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); }
+.k.wa { width: 11px; height: 11px; background: linear-gradient(45deg, transparent 42%, var(--c) 42% 58%, transparent 58%), linear-gradient(-45deg, transparent 42%, var(--c) 42% 58%, transparent 58%); }
+.k.te { width: 12px; height: 10px; background: var(--c); clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
+.at-play { padding: 10px 18px; font-size: 13px; }
+.at-play i { font-style: normal; margin-right: 10px; }
+.at-play[aria-pressed="true"] i { opacity: 0.4; }
+.at-fam { list-style: none; margin: 0 0 18px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 20px; font-weight: 600; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); }
+.at-fam li { display: inline-flex; align-items: center; gap: 8px; }
+.at-fam i { width: 10px; height: 9px; background: var(--c); clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
+.at-side2 { display: flex; flex-direction: column; gap: 18px; }
+.at-revbtn { display: flex; flex-direction: column; gap: 6px; padding: 20px 22px; text-align: left; cursor: pointer; font-family: var(--font); color: var(--red); background: linear-gradient(135deg, rgba(255, 42, 42, 0.16), rgba(242, 193, 78, 0.06)); border: 1px solid var(--red); box-shadow: inset 0 0 0 4px #000, inset 0 0 0 5px var(--line); transition: background 0.2s; }
+.at-revbtn:hover, .at-revbtn[aria-pressed="true"] { background: linear-gradient(135deg, rgba(255, 42, 42, 0.32), rgba(242, 193, 78, 0.12)); }
+.at-revbtn .lb { color: #F2C14E; }
+.at-revbtn b { font-weight: 700; font-size: 26px; letter-spacing: 0.06em; text-transform: uppercase; color: #FFFFFF; }
+.at-revbtn small { font-size: 16px; line-height: 1.4; }
+.at-rev[hidden] { display: none; }
+.at-rev { position: absolute; inset: 0; z-index: 2; pointer-events: none; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 4% 6%; text-align: center; }
+.at-rev-k { margin: 0; font-weight: 700; font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: #F2C14E; background: rgba(0, 0, 0, 0.7); padding: 4px 10px; }
+.at-rev-cap { margin: 0; max-width: 30ch; font-weight: 700; font-size: clamp(18px, 2.2vw, 26px); line-height: 1.25; letter-spacing: 0.04em; color: #FFF4E6; text-shadow: 0 0 12px #000, 0 0 4px #000; animation: at-cap 0.9s ease both; }
+@keyframes at-cap { from { opacity: 0; transform: translateY(10px); letter-spacing: 0.2em; } to { opacity: 1; transform: none; } }
+.at-rev-end { display: none; position: absolute; inset: 0; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: radial-gradient(closest-side, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.45) 70%, transparent); pointer-events: auto; }
+.at-rev.done .at-rev-end { display: flex; animation: at-end 1.4s ease both; }
+.at-rev.done .at-rev-cap { display: none; }
+@keyframes at-end { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: none; } }
+.at-rev-end h2 { margin: 0; font-weight: 700; font-size: clamp(22px, 3.2vw, 44px); line-height: 1.04; letter-spacing: 0.06em; text-transform: uppercase; color: #FFFFFF; text-shadow: 0 0 24px rgba(255, 42, 42, 0.9), 0 0 2px #FF2A2A; }
+.at-rev-pre { margin: 0; font-weight: 700; font-size: 13px; letter-spacing: 0.4em; text-transform: uppercase; color: #F2C14E; }
+.at-rev-sub { margin: 4px 0 8px; font-weight: 600; font-size: clamp(14px, 1.6vw, 19px); letter-spacing: 0.18em; text-transform: uppercase; color: #FF2A2A; }
+.at-rev-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 0; }
+.at-rev.done .at-rev-k { display: none; }
+@media (max-width: 600px) { .at-rev-end { gap: 6px; } .at-rev-end h2 { font-size: 21px; } .at-rev-sub { font-size: 11px; letter-spacing: 0.12em; } .at-rev-pre { font-size: 10px; }
+  .at-rev-btns .dk-btn { padding: 8px 14px; font-size: 11px; } .at-rev-k { font-size: 10px; letter-spacing: 0.2em; } .at-rev-cap { font-size: 16px; } }
+.at-revving .at-tools, .at-revving .at-fam { opacity: 0.35; pointer-events: none; }
 @media (max-width: 900px) { .at-home, .at-page { grid-template-columns: 1fr; } }
 """
 
@@ -2954,7 +2988,7 @@ def build_atlas_json(authors, byslug, nm):
     d = json.loads((CONTENT / 'atlas.json').read_text(encoding='utf-8'))
     pl = d['places']
     items = []
-    for k, rows in (('event', d['events']), ('party', d['parties'])):
+    for k, rows in (('event', d['events']), ('party', d['parties']), ('war', d.get('wars', []))):
         for y, t, place, lat, lon, desc in rows:
             items.append({'id': f'{k[0]}-{y}-' + re.sub(r'[^a-z0-9]+', '-', t.lower()).strip('-')[:40], 'k': k, 'y': y, 't': t, 'p': place, 'lat': lat, 'lon': lon, 'd': desc})
     def strip(h):
@@ -2979,32 +3013,63 @@ def build_atlas_json(authors, byslug, nm):
         y = year0(p['years'].split('—')[0].split('–')[0].strip()) if p.get('years') else 0
         items.append({'id': p['slug'], 'k': 'person', 'y': y, 't': p['name'], 'p': p['place'].replace('→', 'to'),
                       'lat': pl[place][0], 'lon': pl[place][1], 'c': GROUP_C.get(p['grp']['slug'], IVORY), 'u': p['url'], 'tg': p['grp']['title'], 'd': p['role']})
+    for name, y, place, lat, lon, tg, c, desc in d.get('people', []):
+        items.append({'id': 'x-' + re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-'), 'k': 'person', 'y': y, 't': name, 'p': place,
+                      'lat': lat, 'lon': lon, 'c': c, 'tg': tg, 'd': desc})
     (ROOT / 'archive' / 'atlas.json').write_text(json.dumps(items, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     return items
 
 
 def build_atlas(items):
-    n = {k: sum(1 for i in items if i['k'] == k) for k in ('event', 'party', 'person')}
-    y0 = min(i['y'] for i in items if i['y'])
+    n = {k: sum(1 for i in items if i['k'] == k) for k in ('event', 'war', 'party', 'person')}
+    regs = json.loads((ROOT / 'assets' / 'atlas_regions.json').read_text(encoding='utf-8'))
+    n['terr'] = len(regs)
+    y0 = min(i['y'] for i in items if i['y'] and i['k'] != 'person')
+    fam = [('#F2C14E', 'USSR and Mongolia'), ('#FF9F43', 'Eastern Bloc'), ('#B48CFF', 'Yugoslavia and Albania'), ('#FF5FA2', 'East Asia'),
+           ('#4DA3FF', 'The Americas'), ('#34CFB0', 'Africa, Arabia and South Asia'), ('#F3EDE5', 'Short-lived soviet republics')]
     body = f"""<div class="dk-main">
   <section class="dk-hero">
     <p class="dk-kick" style="color: #F2C14E">{dm('#F2C14E')}II · Atlas{dm('#F2C14E')}</p>
     <h1 class="dk-h1">Atlas</h1>
-    <p class="dk-lede">The movement on one globe: {n['event']} events, {n['party']} parties and the birthplaces of {n['person']} people in the archive.</p>
+    <p class="dk-lede">The movement on one globe: {n['event']} events, {n['war']} wars, {n['party']} parties, {n['person']} people and {n['terr']} territories ruled in its name, on every continent.</p>
   </section>
   <section class="dk-sec" data-atlas>
     <div class="at-tools">
       <button type="button" class="chip on" data-k="event" aria-pressed="true" style="--k: #F2C14E"><i class="k ev" aria-hidden="true"></i>Events <span>{n['event']}</span></button>
+      <button type="button" class="chip on" data-k="war" aria-pressed="true" style="--k: #F3EDE5"><i class="k wa" aria-hidden="true"></i>Wars <span>{n['war']}</span></button>
       <button type="button" class="chip on" data-k="party" aria-pressed="true" style="--k: #34CFB0"><i class="k pa" aria-hidden="true"></i>Parties <span>{n['party']}</span></button>
       <button type="button" class="chip on" data-k="person" aria-pressed="true" style="--k: #FF2A2A"><i class="k pe" aria-hidden="true"></i>People <span>{n['person']}</span></button>
-      <label class="at-year">Up to <input type="range" min="{max(y0, 1600) if y0 > 0 else 1600}" max="2026" value="2026" step="1" aria-label="Show what had happened by this year"><output>Today</output></label>
+      <button type="button" class="chip on" data-k="terr" aria-pressed="true" style="--k: #FF9F43"><i class="k te" aria-hidden="true"></i>Territories <span>{n['terr']}</span></button>
     </div>
+    <div class="at-tools">
+      <button type="button" class="dk-btn alt at-play" data-play aria-pressed="false"><i aria-hidden="true">▶</i><span>Play the years</span></button>
+      <label class="at-year">Year <input type="range" min="{max(y0, 1820)}" max="{2026}" value="2026" step="1" aria-label="Show the movement as it stood in this year"><output>Today</output></label>
+    </div>
+    <ul class="at-fam" aria-label="Territory colours">{''.join(f'<li style="--c: {c}"><i aria-hidden="true"></i>{esc(t)}</li>' for c, t in fam)}</ul>
     <div class="at-page">
-      <div class="at-globe"></div>
-      <div class="dk-panel at-panel" style="--c: #F2C14E" aria-live="polite"><p class="lb at-ph">Tap a mark on the globe</p><p>Or choose from the list below. Drag the globe to turn it; slide the year to see the movement grow.</p></div>
+      <div class="at-globe">
+        <div class="at-rev" hidden aria-live="polite">
+          <p class="at-rev-k">An imagining · not a forecast</p>
+          <p class="at-rev-cap" data-cap></p>
+          <div class="at-rev-end">
+            <p class="at-rev-pre">Year one</p>
+            <h2>The International<br>Proletarian Republic</h2>
+            <p class="at-rev-sub">Workers of all countries, unite!</p>
+            <p class="at-rev-btns"><button type="button" class="dk-btn" data-rev-again>Watch again</button><button type="button" class="dk-btn alt" data-rev-close>Back to history</button></p>
+          </div>
+        </div>
+      </div>
+      <div class="at-side2">
+        <div class="dk-panel at-panel" style="--c: #F2C14E" aria-live="polite"><p class="lb at-ph">Tap a mark or a territory</p><p>Or choose from the lists below. Drag the globe to turn it. Slide the year, or play it, to watch the territories rise and fall and the marks build up.</p></div>
+        <button type="button" class="at-revbtn" data-rev aria-pressed="false"><span class="lb">An imagining</span><b>The world revolution</b><small>Watch the councils spread across the Earth and found the International Proletarian Republic →</small></button>
+      </div>
     </div>
     <div style="margin-top: 56px">
-      {sec_head('I', 'Events and parties', 'In order of date. Choose one to find it on the globe.', '#F2C14E')}
+      {sec_head('I', 'Territories', 'States and short-lived republics ruled in the movement\'s name. Choose one to see it.', '#FF9F43')}
+      <ul class="at-all" data-at-terr style="margin-top: 26px"></ul>
+    </div>
+    <div style="margin-top: 56px">
+      {sec_head('II', 'Events, wars and parties', 'In order of date. Choose one to find it on the globe.', '#F2C14E')}
       <ul class="at-all" data-at-list style="margin-top: 26px"></ul>
     </div>
   </section>
