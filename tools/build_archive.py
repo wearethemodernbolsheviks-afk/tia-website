@@ -3029,14 +3029,14 @@ def build_atlas(items):
     regs = json.loads((ROOT / 'assets' / 'atlas_regions.json').read_text(encoding='utf-8'))
     n['terr'] = len(regs)
     y0 = min(i['y'] for i in items if i['y'] and i['k'] != 'person')
-    ymin = max(y0, 1820)
-    fam = [('#F2C14E', 'USSR and Mongolia'), ('#FF9F43', 'Eastern Bloc'), ('#B48CFF', 'Yugoslavia and Albania'), ('#FF5FA2', 'East Asia'),
+    ymin = max(y0, 1770)
+    fam = [('#9AD0EC', 'The bourgeois revolutions'), ('#F2C14E', 'USSR and Mongolia'), ('#FF9F43', 'Eastern Bloc'), ('#B48CFF', 'Yugoslavia and Albania'), ('#FF5FA2', 'East Asia'),
            ('#4DA3FF', 'The Americas'), ('#34CFB0', 'Africa, Arabia and South Asia'), ('#F3EDE5', 'Short-lived soviet republics')]
     body = f"""<div class="dk-main">
   <section class="dk-hero">
     <p class="dk-kick" style="color: #F2C14E">{dm('#F2C14E')}II · Atlas{dm('#F2C14E')}</p>
     <h1 class="dk-h1">Atlas</h1>
-    <p class="dk-lede">The movement on one globe: {n['event']} events, {n['war']} wars, {n['party']} parties, {n['person']} people and {n['terr']} territories ruled in its name, on every continent.</p>
+    <p class="dk-lede">The movement on one globe: {n['event']} events, {n['war']} wars, {n['party']} parties, {n['person']} people and {n['terr']} territories, from the bourgeois revolutions of 1776 and 1789 to the states ruled in the movement's name, on every continent.</p>
   </section>
   <section class="dk-sec" data-atlas>
     <div class="at-tools">
@@ -3069,7 +3069,7 @@ def build_atlas(items):
       </div>
     </div>
     <div style="margin-top: 56px">
-      {sec_head('I', 'Territories', 'States and short-lived republics ruled in the movement\'s name. Choose one to see it.', '#FF9F43')}
+      {sec_head('I', 'Territories', 'The bourgeois republics of 1776 and 1789, then the states and short-lived republics ruled in the movement\'s name. Choose one to see it.', '#FF9F43')}
       <ul class="at-all" data-at-terr style="margin-top: 26px"></ul>
     </div>
     <div style="margin-top: 56px">

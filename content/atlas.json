@@ -243,6 +243,54 @@
  },
  "events": [
   [
+   1776,
+   "The Declaration of Independence",
+   "Philadelphia",
+   39.95,
+   -75.17,
+   "The thirteen colonies declare themselves free of the British crown; the war is won in 1783."
+  ],
+  [
+   1787,
+   "The United States Constitution",
+   "Philadelphia",
+   39.95,
+   -75.17,
+   "The first written constitution of a modern republic, ratified in 1788."
+  ],
+  [
+   1789,
+   "The storming of the Bastille",
+   "Paris",
+   48.85,
+   2.37,
+   "The people of Paris take the royal fortress on 14 July; the Declaration of the Rights of Man follows in August."
+  ],
+  [
+   1791,
+   "The Haitian Revolution",
+   "Cap-Français",
+   19.76,
+   -72.2,
+   "The enslaved of Saint-Domingue rise; France abolishes slavery in 1794 and Haiti becomes independent in 1804."
+  ],
+  [
+   1792,
+   "The First French Republic",
+   "Paris",
+   48.86,
+   2.35,
+   "The monarchy is abolished after the rising of 10 August; the king is executed in January 1793."
+  ],
+  [
+   1796,
+   "The Conspiracy of Equals",
+   "Paris",
+   48.86,
+   2.35,
+   "Gracchus Babeuf's plot for a republic of common ownership is betrayed; Babeuf is guillotined in 1797."
+  ],
+  [
    1831,
    "The Lyon silk weavers' revolt",
    "Lyon",
@@ -305,6 +353,14 @@
    51.51,
    -0.13,
    "The First International is founded at St Martin's Hall; Marx writes its Inaugural Address."
+  ],
+  [
+   1865,
+   "The abolition of slavery in the United States",
+   "Washington",
+   38.9,
+   -77.04,
+   "The Thirteenth Amendment ends slavery after the Union's victory in the Civil War."
   ],
   [
    1871,
@@ -2508,6 +2564,76 @@
   ]
  ],
  "regions": [
+  {
+   "id": "usa",
+   "n": "The United States",
+   "c": "#9AD0EC",
+   "parts": [
+    [
+     "USA",
+     1776,
+     1782,
+     "x>-84 and y>=31 and y<50"
+    ],
+    [
+     "USA",
+     1783,
+     2026,
+     "x>-89.6 and y>=31 and y<50"
+    ],
+    [
+     "USA",
+     1819,
+     2026,
+     "x>-89.6 and y<31"
+    ],
+    [
+     "USA",
+     1803,
+     2026,
+     "-104<x<=-89.6 and y<49.5 and not (x<-94 and y<34)"
+    ],
+    [
+     "USA",
+     1845,
+     2026,
+     "-106.7<x<=-94 and y<34"
+    ],
+    [
+     "USA",
+     1848,
+     2026,
+     "-125<x<=-104 and y<49.5 and not (x>-106.7 and y<34)"
+    ],
+    [
+     "USA",
+     1867,
+     2026,
+     "y>=50"
+    ],
+    [
+     "USA",
+     1898,
+     2026,
+     "x<-150 and y<25"
+    ]
+   ],
+   "d": "The first modern republic, won in a revolution against the British crown in 1776 and growing across the continent through the nineteenth century. Slavery lasted until the Civil War; Marx drafted the International's address congratulating Lincoln on his re-election in 1864."
+  },
+  {
+   "id": "france",
+   "n": "Revolutionary France",
+   "c": "#9AD0EC",
+   "parts": [
+    [
+     "FRA",
+     1789,
+     1799,
+     "x>-6 and y>41"
+    ]
+   ],
+   "d": "From the storming of the Bastille in 1789 through the First Republic of 1792 to Bonaparte's coup in 1799: for Marx and Engels the classic bourgeois revolution, and in Babeuf's Conspiracy of Equals the first stirrings of communism."
+  },
   {
    "id": "ussr",
    "n": "Soviet Russia and the USSR",
