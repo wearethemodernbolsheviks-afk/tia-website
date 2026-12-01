@@ -1601,10 +1601,11 @@ HOME_CSS = """
 .hm-t .dk-lede { max-width: 30em; font-size: 21px; text-align: left; }
 .hm-act { justify-content: flex-start !important; }
 .hm-q { max-width: 520px; }
-.hm-g { width: 84% !important; justify-self: start; }
+.hm-g { width: 78% !important; justify-self: start; align-self: start; }
 .hm-g::before { box-shadow: none !important; animation: none !important; background: #000000 !important; }
 .hm-g .dk-field { opacity: 0.55 !important; filter: none !important; }
-.hm-m { position: absolute !important; right: -3%; bottom: 0; width: 25% !important; z-index: 3 !important; }
+.hm-m { position: absolute !important; right: -4%; bottom: 0; width: 40% !important; z-index: 3 !important; }
+.hm-g { margin-top: -6%; }
 .hm-m::before { content: none !important; }
 .hm-build { filter: drop-shadow(-18px 0 30px #000000); }
 .hm-plinth { display: none !important; }

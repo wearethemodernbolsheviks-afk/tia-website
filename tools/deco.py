@@ -622,6 +622,9 @@ html, body, .dk-bar, .cw-bar, .hm-g::before { background: #000000 !important; }
 :root { --panel: #0D0D0D; --slab: #141414; --line: #262626; --faint: #1A1A1A; }
 .hm-build { filter: drop-shadow(-18px 0 30px #000000) !important; }
 
+@media (min-width: 761px) { .dk-nav > .dk-nl, .dk-nav > .dk-nr { display: flex !important; flex-wrap: nowrap !important; } .dk-nav > .dk-mob { display: none !important; } .dk-nav { flex-wrap: nowrap !important; } }
+@media (min-width: 761px) and (max-width: 1100px) { .dk-nav { gap: 18px !important; font-size: 15px; } .dk-nl, .dk-nr { gap: 16px !important; } .dk-logo span { font-size: 15px; } .dk-nr .dk-find span { display: none; } }
+
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; } }
 """
 
