@@ -2578,47 +2578,41 @@
     [
      "USA",
      1783,
-     2026,
+     1897,
      "x>-89.6 and y>=31 and y<50"
     ],
     [
      "USA",
      1819,
-     2026,
+     1897,
      "x>-89.6 and y<31"
     ],
     [
      "USA",
      1803,
-     2026,
+     1897,
      "-104<x<=-89.6 and y<49.5 and not (x<-94 and y<34)"
     ],
     [
      "USA",
      1845,
-     2026,
+     1897,
      "-106.7<x<=-94 and y<34"
     ],
     [
      "USA",
      1848,
-     2026,
+     1897,
      "-125<x<=-104 and y<49.5 and not (x>-106.7 and y<34)"
     ],
     [
      "USA",
      1867,
-     2026,
+     1897,
      "y>=50"
-    ],
-    [
-     "USA",
-     1898,
-     2026,
-     "x<-150 and y<25"
     ]
    ],
-   "d": "The first modern republic, won in a revolution against the British crown in 1776 and growing across the continent through the nineteenth century. Slavery lasted until the Civil War; Marx drafted the International's address congratulating Lincoln on his re-election in 1864."
+   "d": "The first modern republic, won in a revolution against the British crown in 1776, which grew across the continent and abolished slavery after the Civil War; Marx drafted the International's address to Lincoln in 1864. Shown until the war with Spain in 1898, which Lenin counted among the first wars of the imperialist epoch."
   },
   {
    "id": "france",

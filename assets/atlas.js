@@ -22,8 +22,6 @@
     [15.3, -4.3, 10.0], [82.9, 55.0, 10.5], [-77.0, -12.0, 11.0], [-79.4, 43.7, 11.3]];
   var LINKS = [[0, 10], [0, 7], [0, 13], [1, 13], [1, 14], [1, 8], [2, 12], [2, 20], [3, 18], [3, 6], [4, 21], [4, 17], [5, 16], [5, 11],
     [6, 8], [7, 15], [8, 11], [9, 17], [9, 20], [11, 14], [16, 19], [19, 0], [5, 21], [6, 2], [18, 8], [12, 3], [15, 17], [10, 17]];
-  var CAPS = [[0.4, 'A strike that does not end.'], [5.2, 'It spreads along the shipping lanes, the railways and the wires.'],
-    [10.4, 'Workers’ councils take the cities.'], [15.4, 'The councils federate across every frontier.'], [20.4, 'The frontiers stop meaning anything.']];
   var REV_END = 25, FUT = 44, REV_K = (REV_END + 2) / FUT;   // the future part of the timeline: FUT steps after today, REV_K seconds of film per step
 
   function make(box, land, items, regions) {
@@ -89,12 +87,12 @@
     var revShown = false;
     function revSync() {
       var on = !!revEl && until > NOW;
-      if (on && !rev) { var st = seedTimes(); rev = { ta: st.ta, S: st.S, cap: -1, e: 0 }; }
+      if (on && !rev) { var st = seedTimes(); rev = { ta: st.ta, S: st.S, fin: null, e: 0 }; }
       if (on !== revShown) {
         revShown = on;
         revEl.hidden = !on;
         box.classList.toggle('at-revving', on);
-        if (on) { sel = null; selR = null; hover = null; rev.cap = -1; revEl.classList.remove('done'); revEl.querySelector('[data-cap]').textContent = ''; }
+        if (on) { sel = null; selR = null; hover = null; rev.fin = null; revEl.classList.remove('done'); }
       }
       if (rev) rev.e = Math.max(0, (until - NOW) * REV_K - 0.3);
     }
@@ -150,17 +148,9 @@
         ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(cx, cy, R + 5, 0, 7); ctx.fill();
         ctx.strokeStyle = 'rgba(255,120,90,' + (0.9 * end).toFixed(2) + ')'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, cy, R + 1, 0, 7); ctx.stroke();
       }
-      // captions
-      var ci = -1; CAPS.forEach(function (c, n) { if (e >= c[0]) ci = n; });
-      if (e >= REV_END) ci = 99;
-      if (ci !== rev.cap) {
-        rev.cap = ci;
-        var capEl = revEl.querySelector('[data-cap]');
-        if (ci === 99) { revEl.classList.add('done'); capEl.textContent = ''; }
-        else revEl.classList.remove('done');
-        if (ci === -1) capEl.textContent = '';
-        else if (ci >= 0 && ci < 99) { capEl.textContent = CAPS[ci][1]; capEl.style.animation = 'none'; void capEl.offsetWidth; capEl.style.animation = ''; }
-      }
+      // the closing title
+      var fin = e >= REV_END;
+      if (fin !== rev.fin) { rev.fin = fin; revEl.classList.toggle('done', fin); }
     }
 
     /* ---------- the ordinary globe ---------- */
@@ -301,7 +291,7 @@
     }
     function setYear(y) {
       until = y;
-      if (yr) yr.value = Math.round(y);
+      if (yr) { yr.value = Math.round(y); var tlb = yr.closest('.at-year'); if (tlb) tlb.style.setProperty('--p', ((y - +yr.min) / (+yr.max - +yr.min)).toFixed(4)); }
       if (yout) {
         var e = (y - NOW) * REV_K;
         yout.textContent = y <= NOW - 0.5 ? String(Math.floor(y)) : y <= NOW ? 'Today' : e < REV_END ? 'Tomorrow' : 'Year I';

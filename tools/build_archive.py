@@ -2932,9 +2932,6 @@ ATLAS_CSS = """
 .at-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-bottom: 14px; }
 .at-tools .chip { --c: var(--k); }
 .at-tools .chip:not(.on) { opacity: 0.6; }
-.at-year { display: flex; align-items: center; gap: 12px; flex: 1 1 260px; font-weight: 600; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; }
-.at-year input { flex: 1; accent-color: #FF2A2A; }
-.at-year output { min-width: 52px; font-weight: 700; font-size: 18px; color: #FFFFFF; }
 .at-panel { padding: 22px 24px; min-height: 280px; max-height: 70vh; overflow: auto; }
 .at-ph { margin: 0 0 12px; color: #F2C14E; }
 .at-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
@@ -2951,9 +2948,44 @@ ATLAS_CSS = """
 .at-all small { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); }
 .k.wa { width: 11px; height: 11px; background: linear-gradient(45deg, transparent 42%, var(--c) 42% 58%, transparent 58%), linear-gradient(-45deg, transparent 42%, var(--c) 42% 58%, transparent 58%); }
 .k.te { width: 12px; height: 10px; background: var(--c); clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
-.at-play { padding: 10px 18px; font-size: 13px; }
-.at-play i { font-style: normal; margin-right: 10px; }
-.at-play[aria-pressed="true"] i { opacity: 0.4; }
+.at-tl { --g: 9px; position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 26px; margin: 6px 0 20px; padding: 18px 24px 16px; background: linear-gradient(180deg, rgba(255, 42, 42, 0.07), rgba(10, 0, 0, 0.9)); border: 1px solid var(--line); clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px); }
+.at-tl::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(255, 42, 42, 0.05) 0 1px, transparent 1px 4px); }
+.at-tl::after { content: ""; position: absolute; left: 24px; right: 24px; top: 0; height: 1px; background: linear-gradient(90deg, transparent, #FF2A2A 20%, #F2C14E 80%, transparent); opacity: 0.7; }
+.at-tl-play { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 12px; padding: 0 16px 0 0; border: 0; background: none; color: var(--red); font-family: var(--font); font-weight: 700; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; }
+.at-tl-play i { flex: none; display: grid; place-items: center; width: 48px; height: 48px; font-style: normal; font-size: 16px; color: #000; background: #FF2A2A; clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); box-shadow: 0 0 18px rgba(255, 42, 42, 0.6); transition: background 0.2s; }
+.at-tl-play:hover i { background: #FFFFFF; }
+.at-tl-play[aria-pressed="true"] i { background: #F2C14E; animation: tl-beat 1s ease-in-out infinite; }
+@keyframes tl-beat { 50% { filter: brightness(1.4); } }
+.at-tl-play span { min-width: 10.5em; text-align: left; white-space: nowrap; }
+.at-tl-rail { position: relative; z-index: 1; height: 64px; }
+.at-tl-bar { position: absolute; left: var(--g); right: var(--g); top: 22px; height: 8px; }
+.at-tl-bar b { position: absolute; top: 0; bottom: 0; }
+.at-tl-bar .past { left: 0; width: calc(var(--f) * 100%); background: rgba(255, 42, 42, 0.12); box-shadow: inset 0 0 0 1px var(--line); }
+.at-tl-bar .fill { left: 0; width: calc(var(--p) * 100%); background: linear-gradient(90deg, #3A0808, #FF2A2A); box-shadow: 0 0 14px rgba(255, 42, 42, 0.7); }
+.at-tl-bar .fut { left: calc(var(--f) * 100%); right: 0; background: repeating-linear-gradient(-45deg, rgba(242, 193, 78, 0.55) 0 3px, transparent 3px 8px); background-size: 22px 22px; box-shadow: inset 0 0 0 1px rgba(242, 193, 78, 0.6), 0 0 14px rgba(242, 193, 78, 0.25); animation: tl-flow 1.6s linear infinite; }
+@keyframes tl-flow { to { background-position: 22px 0; } }
+.at-tl-scale i { position: absolute; left: calc(var(--g) + (100% - 2 * var(--g)) * var(--x)); top: 34px; width: 1px; height: 5px; background: var(--dim); opacity: 0.6; }
+.at-tl-scale i.mj { height: 10px; opacity: 1; }
+.at-tl-scale em { position: absolute; top: 12px; left: 0; transform: translateX(-50%); font-style: normal; font-weight: 600; font-size: 11px; letter-spacing: 0.12em; color: var(--dim); white-space: nowrap; }
+.at-tl-scale i.now { top: 12px; height: 28px; width: 2px; margin-left: -1px; background: #F3EDE5; box-shadow: 0 0 8px #F3EDE5; }
+.at-tl-scale i.now em, .at-tl-scale i.yi em { top: auto; bottom: 100%; margin-bottom: 2px; transform: translateX(-100%); padding-right: 6px; font-weight: 700; font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: #F3EDE5; }
+.at-tl-scale i.yi { top: 12px; height: 28px; width: 2px; margin-left: -1px; background: #F2C14E; }
+.at-tl-scale i.yi em { color: #F2C14E; transform: none; padding: 0 0 0 0; right: 0; left: auto; }
+.at-tl-head { position: absolute; left: calc(var(--g) + (100% - 2 * var(--g)) * var(--p)); top: 8px; width: 2px; height: 36px; margin-left: -1px; background: #FFF4E6; box-shadow: 0 0 10px #FF2A2A, 0 0 2px #FFF; pointer-events: none; }
+.at-tl-head::before { content: ""; position: absolute; left: 50%; top: -6px; width: 12px; height: 12px; background: #FFF4E6; transform: translateX(-50%) rotate(45deg); box-shadow: 0 0 12px #FF2A2A; }
+.at-revving .at-tl-head, .at-revving .at-tl-head::before { background: #F2C14E; box-shadow: 0 0 12px #F2C14E; }
+.at-tl input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; background: transparent; -webkit-appearance: none; appearance: none; cursor: pointer; }
+.at-tl input::-webkit-slider-runnable-track { height: 100%; background: transparent; }
+.at-tl input::-webkit-slider-thumb { -webkit-appearance: none; width: calc(var(--g) * 2); height: 64px; background: transparent; border: 0; }
+.at-tl input::-moz-range-track { background: transparent; }
+.at-tl input::-moz-range-thumb { width: calc(var(--g) * 2); height: 64px; background: transparent; border: 0; }
+.at-tl input:focus-visible { outline: 1px dashed #F3EDE5; outline-offset: 2px; }
+.at-tl-read { position: relative; z-index: 1; min-width: 150px; padding: 6px 14px; text-align: right; border-left: 1px solid var(--line); }
+.at-tl-read small { display: block; font-weight: 600; font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--dim); }
+.at-tl-read output { display: block; font-weight: 700; font-size: 36px; line-height: 1; letter-spacing: 0.06em; font-variant-numeric: tabular-nums; color: #FFFFFF; text-shadow: 0 0 14px rgba(255, 42, 42, 0.8); text-transform: uppercase; }
+.at-revving .at-tl-read output { color: #F2C14E; text-shadow: 0 0 14px rgba(242, 193, 78, 0.8); }
+@media (max-width: 760px) { .at-tl { grid-template-columns: auto 1fr; gap: 10px 16px; padding: 14px 16px; } .at-tl-rail { grid-column: 1 / -1; grid-row: 2; } .at-tl-read { border: 0; } .at-tl-read output { font-size: 28px; }
+  .at-tl-scale i.mj:not(.c) em { display: none; } .at-tl-play span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .at-tl-read { min-width: 0; } .at-tl-read output { font-size: 26px; } }
 .at-fam { list-style: none; margin: 0 0 18px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 20px; font-weight: 600; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); }
 .at-fam li { display: inline-flex; align-items: center; gap: 8px; }
 .at-fam i { width: 10px; height: 9px; background: var(--c); clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
@@ -2975,10 +3007,6 @@ ATLAS_CSS = """
 @media (max-width: 600px) { .at-rev-end { gap: 6px; } .at-rev-end h2 { font-size: 21px; } .at-rev-sub { font-size: 11px; letter-spacing: 0.12em; } .at-rev-pre { font-size: 10px; }
   .at-rev-btns .dk-btn { padding: 8px 14px; font-size: 11px; } .at-rev-k { font-size: 10px; letter-spacing: 0.2em; } .at-rev-cap { font-size: 16px; } }
 .at-revving [data-k], .at-revving .at-fam { opacity: 0.3; pointer-events: none; }
-.at-range { position: relative; flex: 1; display: flex; align-items: center; }
-.at-range input { flex: 1; width: 100%; }
-.at-now { position: absolute; left: calc(8px + (100% - 16px) * var(--f)); top: -9px; bottom: -9px; width: 2px; margin-left: -1px; background: #F3EDE5; pointer-events: none; }
-.at-now::after { content: "Today"; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 3px; font-size: 10px; letter-spacing: 0.2em; color: #F3EDE5; }
 .at-zoom { position: absolute; right: 2%; bottom: 4%; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .at-zoom button { width: 38px; height: 38px; border: 1px solid var(--red); background: rgba(0, 0, 0, 0.8); color: var(--red); font-family: var(--font); font-weight: 700; font-size: 22px; line-height: 1; cursor: pointer; }
 .at-zoom button:hover { background: var(--red); color: #000; }
@@ -3030,6 +3058,12 @@ def build_atlas(items):
     n['terr'] = len(regs)
     y0 = min(i['y'] for i in items if i['y'] and i['k'] != 'person')
     ymin = max(y0, 1770)
+    ymax = 2026 + 44
+    fx = lambda y: (y - ymin) / (ymax - ymin)
+    fnow = fx(2026)
+    ticks = ''.join(f'<i class="{"mj" if y % 50 == 0 else "mn"}{" c" if y % 100 == 0 else ""}" style="--x: {fx(y):.4f}">' + (f'<em>{y}</em>' if y % 50 == 0 else '') + '</i>'
+                    for y in range((ymin + 9) // 10 * 10, 2026, 10))
+    ticks += f'<i class="now" style="--x: {fnow:.4f}"><em>Today</em></i><i class="yi" style="--x: 1"><em>Year I</em></i>'
     fam = [('#9AD0EC', 'The bourgeois revolutions'), ('#F2C14E', 'USSR and Mongolia'), ('#FF9F43', 'Eastern Bloc'), ('#B48CFF', 'Yugoslavia and Albania'), ('#FF5FA2', 'East Asia'),
            ('#4DA3FF', 'The Americas'), ('#34CFB0', 'Africa, Arabia and South Asia'), ('#F3EDE5', 'Short-lived soviet republics')]
     body = f"""<div class="dk-main">
@@ -3046,16 +3080,21 @@ def build_atlas(items):
       <button type="button" class="chip on" data-k="person" aria-pressed="true" style="--k: #FF2A2A"><i class="k pe" aria-hidden="true"></i>People <span>{n['person']}</span></button>
       <button type="button" class="chip on" data-k="terr" aria-pressed="true" style="--k: #FF9F43"><i class="k te" aria-hidden="true"></i>Territories <span>{n['terr']}</span></button>
     </div>
-    <div class="at-tools">
-      <button type="button" class="dk-btn alt at-play" data-play aria-pressed="false"><i aria-hidden="true">▶</i><span>Play the years</span></button>
-      <label class="at-year">Year <span class="at-range"><input type="range" min="{ymin}" max="{2026 + 44}" value="2026" step="1" aria-label="Show the movement as it stood in this year, or play on past today"><i class="at-now" style="--f: {(2026 - ymin) / (44 + 2026 - ymin):.4f}" aria-hidden="true"></i></span><output>Today</output></label>
+    <div class="at-tl at-year" style="--p: {fnow:.4f}; --f: {fnow:.4f}">
+      <button type="button" class="at-tl-play" data-play aria-pressed="false"><i aria-hidden="true">▶</i><span>Play the years</span></button>
+      <div class="at-tl-rail">
+        <div class="at-tl-bar" aria-hidden="true"><b class="past"></b><b class="fill"></b><b class="fut"></b></div>
+        <div class="at-tl-scale" aria-hidden="true">{ticks}</div>
+        <div class="at-tl-head" aria-hidden="true"></div>
+        <input type="range" min="{ymin}" max="{ymax}" value="2026" step="1" aria-label="Show the movement as it stood in this year, or play on past today">
+      </div>
+      <div class="at-tl-read"><small>Year</small><output>Today</output></div>
     </div>
     <ul class="at-fam" aria-label="Territory colours">{''.join(f'<li style="--c: {c}"><i aria-hidden="true"></i>{esc(t)}</li>' for c, t in fam)}</ul>
     <div class="at-page">
       <div class="at-globe">
         <div class="at-zoom"><button type="button" data-zoom-in aria-label="Zoom in">+</button><span data-zoom-level aria-live="polite">1.0×</span><button type="button" data-zoom-out aria-label="Zoom out">−</button></div>
         <div class="at-rev" hidden aria-live="polite">
-          <p class="at-rev-cap" data-cap></p>
           <div class="at-rev-end">
             <p class="at-rev-pre">Year one</p>
             <h2>The International<br>Proletarian Republic</h2>
