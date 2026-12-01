@@ -2958,11 +2958,6 @@ ATLAS_CSS = """
 .at-fam li { display: inline-flex; align-items: center; gap: 8px; }
 .at-fam i { width: 10px; height: 9px; background: var(--c); clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
 .at-side2 { display: flex; flex-direction: column; gap: 18px; }
-.at-revbtn { display: flex; flex-direction: column; gap: 6px; padding: 20px 22px; text-align: left; cursor: pointer; font-family: var(--font); color: var(--red); background: linear-gradient(135deg, rgba(255, 42, 42, 0.16), rgba(242, 193, 78, 0.06)); border: 1px solid var(--red); box-shadow: inset 0 0 0 4px #000, inset 0 0 0 5px var(--line); transition: background 0.2s; }
-.at-revbtn:hover, .at-revbtn[aria-pressed="true"] { background: linear-gradient(135deg, rgba(255, 42, 42, 0.32), rgba(242, 193, 78, 0.12)); }
-.at-revbtn .lb { color: #F2C14E; }
-.at-revbtn b { font-weight: 700; font-size: 26px; letter-spacing: 0.06em; text-transform: uppercase; color: #FFFFFF; }
-.at-revbtn small { font-size: 16px; line-height: 1.4; }
 .at-rev[hidden] { display: none; }
 .at-rev { position: absolute; inset: 0; z-index: 2; pointer-events: none; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 4% 6%; text-align: center; }
 .at-rev-k { margin: 0; font-weight: 700; font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: #F2C14E; background: rgba(0, 0, 0, 0.7); padding: 4px 10px; }
@@ -2979,7 +2974,16 @@ ATLAS_CSS = """
 .at-rev.done .at-rev-k { display: none; }
 @media (max-width: 600px) { .at-rev-end { gap: 6px; } .at-rev-end h2 { font-size: 21px; } .at-rev-sub { font-size: 11px; letter-spacing: 0.12em; } .at-rev-pre { font-size: 10px; }
   .at-rev-btns .dk-btn { padding: 8px 14px; font-size: 11px; } .at-rev-k { font-size: 10px; letter-spacing: 0.2em; } .at-rev-cap { font-size: 16px; } }
-.at-revving .at-tools, .at-revving .at-fam { opacity: 0.35; pointer-events: none; }
+.at-revving [data-k], .at-revving .at-fam { opacity: 0.3; pointer-events: none; }
+.at-range { position: relative; flex: 1; display: flex; align-items: center; }
+.at-range input { flex: 1; width: 100%; }
+.at-now { position: absolute; left: calc(8px + (100% - 16px) * var(--f)); top: -9px; bottom: -9px; width: 2px; margin-left: -1px; background: #F3EDE5; pointer-events: none; }
+.at-now::after { content: "Today"; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 3px; font-size: 10px; letter-spacing: 0.2em; color: #F3EDE5; }
+.at-zoom { position: absolute; right: 2%; bottom: 4%; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.at-zoom button { width: 38px; height: 38px; border: 1px solid var(--red); background: rgba(0, 0, 0, 0.8); color: var(--red); font-family: var(--font); font-weight: 700; font-size: 22px; line-height: 1; cursor: pointer; }
+.at-zoom button:hover { background: var(--red); color: #000; }
+.at-zoom button:disabled { opacity: 0.35; cursor: default; background: rgba(0, 0, 0, 0.8); color: var(--red); }
+.at-zoom span { font-weight: 700; font-size: 11px; letter-spacing: 0.1em; color: var(--dim); }
 @media (max-width: 900px) { .at-home, .at-page { grid-template-columns: 1fr; } }
 """
 
@@ -3025,6 +3029,7 @@ def build_atlas(items):
     regs = json.loads((ROOT / 'assets' / 'atlas_regions.json').read_text(encoding='utf-8'))
     n['terr'] = len(regs)
     y0 = min(i['y'] for i in items if i['y'] and i['k'] != 'person')
+    ymin = max(y0, 1820)
     fam = [('#F2C14E', 'USSR and Mongolia'), ('#FF9F43', 'Eastern Bloc'), ('#B48CFF', 'Yugoslavia and Albania'), ('#FF5FA2', 'East Asia'),
            ('#4DA3FF', 'The Americas'), ('#34CFB0', 'Africa, Arabia and South Asia'), ('#F3EDE5', 'Short-lived soviet republics')]
     body = f"""<div class="dk-main">
@@ -3043,13 +3048,13 @@ def build_atlas(items):
     </div>
     <div class="at-tools">
       <button type="button" class="dk-btn alt at-play" data-play aria-pressed="false"><i aria-hidden="true">▶</i><span>Play the years</span></button>
-      <label class="at-year">Year <input type="range" min="{max(y0, 1820)}" max="{2026}" value="2026" step="1" aria-label="Show the movement as it stood in this year"><output>Today</output></label>
+      <label class="at-year">Year <span class="at-range"><input type="range" min="{ymin}" max="{2026 + 44}" value="2026" step="1" aria-label="Show the movement as it stood in this year, or play on past today"><i class="at-now" style="--f: {(2026 - ymin) / (44 + 2026 - ymin):.4f}" aria-hidden="true"></i></span><output>Today</output></label>
     </div>
     <ul class="at-fam" aria-label="Territory colours">{''.join(f'<li style="--c: {c}"><i aria-hidden="true"></i>{esc(t)}</li>' for c, t in fam)}</ul>
     <div class="at-page">
       <div class="at-globe">
+        <div class="at-zoom"><button type="button" data-zoom-in aria-label="Zoom in">+</button><span data-zoom-level aria-live="polite">1.0×</span><button type="button" data-zoom-out aria-label="Zoom out">−</button></div>
         <div class="at-rev" hidden aria-live="polite">
-          <p class="at-rev-k">An imagining · not a forecast</p>
           <p class="at-rev-cap" data-cap></p>
           <div class="at-rev-end">
             <p class="at-rev-pre">Year one</p>
@@ -3060,8 +3065,7 @@ def build_atlas(items):
         </div>
       </div>
       <div class="at-side2">
-        <div class="dk-panel at-panel" style="--c: #F2C14E" aria-live="polite"><p class="lb at-ph">Tap a mark or a territory</p><p>Or choose from the lists below. Drag the globe to turn it. Slide the year, or play it, to watch the territories rise and fall and the marks build up.</p></div>
-        <button type="button" class="at-revbtn" data-rev aria-pressed="false"><span class="lb">An imagining</span><b>The world revolution</b><small>Watch the councils spread across the Earth and found the International Proletarian Republic →</small></button>
+        <div class="dk-panel at-panel" style="--c: #F2C14E" aria-live="polite"><p class="lb at-ph">Tap a mark or a territory</p><p>Or choose from the lists below. Drag the globe to turn it; scroll, pinch or use the buttons to zoom. Slide the year, or play it, to watch the territories rise and fall, and keep going past today.</p></div>
       </div>
     </div>
     <div style="margin-top: 56px">

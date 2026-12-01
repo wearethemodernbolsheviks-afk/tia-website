@@ -24,7 +24,7 @@
     [6, 8], [7, 15], [8, 11], [9, 17], [9, 20], [11, 14], [16, 19], [19, 0], [5, 21], [6, 2], [18, 8], [12, 3], [15, 17], [10, 17]];
   var CAPS = [[0.4, 'A strike that does not end.'], [5.2, 'It spreads along the shipping lanes, the railways and the wires.'],
     [10.4, 'Workers’ councils take the cities.'], [15.4, 'The councils federate across every frontier.'], [20.4, 'The frontiers stop meaning anything.']];
-  var REV_END = 25;
+  var REV_END = 25, FUT = 44, REV_K = (REV_END + 2) / FUT;   // the future part of the timeline: FUT steps after today, REV_K seconds of film per step
 
   function make(box, land, items, regions) {
     var mini = box.hasAttribute('data-mini');
@@ -37,7 +37,7 @@
     var ctx = cv.getContext('2d');
     var lam = -12, phi = 34, vel = reduce ? 0 : 0.06, drag = null, sel = null, selR = null, hover = null;
     var show = { event: true, war: true, party: true, person: true, terr: true }, until = NOW;
-    var R = 0, W = 0, H = 0, dpr = 1, proj = [];
+    var R = 0, R0 = 0, Z = 1, W = 0, H = 0, dpr = 1, proj = [], pts = {};
     var rad = Math.PI / 180;
     var LAND = land.map(function (p) { return [p[0] * rad, p[1] * rad]; });
     var hide = new Uint8Array(LAND.length);
@@ -48,7 +48,7 @@
       dpr = Math.min(2, window.devicePixelRatio || 1);
       W = r.width; H = r.width;
       cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
-      R = W / 2 - 6;
+      R0 = W / 2 - 6; R = R0 * Z;
     }
     function hex(x, y, s) {
       ctx.beginPath();
@@ -56,7 +56,7 @@
       ctx.closePath(); ctx.fill();
     }
     var V = {};   // the view for this frame
-    function view() { var p0 = phi * rad; V = { cx: W / 2, cy: H / 2, l0: lam * rad, sp0: Math.sin(p0), cp0: Math.cos(p0) }; }
+    function view() { R = R0 * Z; var p0 = phi * rad; V = { cx: W / 2, cy: H / 2, l0: lam * rad, sp0: Math.sin(p0), cp0: Math.cos(p0) }; }
     function pr(L, P) {   // project: [x, y, facing]
       var l = L - V.l0, cP = Math.cos(P);
       var cc = V.sp0 * Math.sin(P) + V.cp0 * cP * Math.cos(l);
@@ -86,25 +86,17 @@
       }
       return { ta: ta, S: S };
     }
-    function startRev() {
-      if (!revEl) return;
-      var st = seedTimes();
-      rev = { t0: performance.now() - (reduce ? REV_END * 1000 + 2000 : 0), ta: st.ta, S: st.S, cap: -1 };
-      sel = null; selR = null; hover = null;
-      vel = reduce ? 0 : 0.32;
-      box.classList.add('at-revving');
-      revEl.hidden = false;
-      revEl.classList.remove('done');
-      revEl.querySelector('[data-cap]').textContent = '';
-      if (panel) panel.innerHTML = '<p class="lb at-ph" style="color: #FF2A2A">An imagining</p><p>Not a forecast and not a plan: a picture of what the movement has always hoped for, the working class taking power everywhere at once and doing away with the frontiers between nations.</p>';
-      var b = box.querySelector('[data-rev]'); if (b) b.setAttribute('aria-pressed', 'true');
-    }
-    function stopRev() {
-      rev = null; vel = reduce ? 0 : 0.06;
-      box.classList.remove('at-revving');
-      if (revEl) revEl.hidden = true;
-      if (panel) panel.innerHTML = panelHome;
-      var b = box.querySelector('[data-rev]'); if (b) b.setAttribute('aria-pressed', 'false');
+    var revShown = false;
+    function revSync() {
+      var on = !!revEl && until > NOW;
+      if (on && !rev) { var st = seedTimes(); rev = { ta: st.ta, S: st.S, cap: -1, e: 0 }; }
+      if (on !== revShown) {
+        revShown = on;
+        revEl.hidden = !on;
+        box.classList.toggle('at-revving', on);
+        if (on) { sel = null; selR = null; hover = null; rev.cap = -1; revEl.classList.remove('done'); revEl.querySelector('[data-cap]').textContent = ''; }
+      }
+      if (rev) rev.e = Math.max(0, (until - NOW) * REV_K - 0.3);
     }
     function slerpArc(a, b, k) {
       var d = Math.acos(Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2]))), s = Math.sin(d) || 1;
@@ -113,7 +105,7 @@
       return [Math.atan2(y, x), Math.asin(Math.max(-1, Math.min(1, z)))];
     }
     function drawRev(t) {
-      var e = (t - rev.t0) / 1000, s = Math.max(1.1, R / 170), cx = V.cx, cy = V.cy;
+      var e = rev.e, s = Math.max(1.1, R0 / 170 * Math.pow(Z, 0.55)), cx = V.cx, cy = V.cy;
       var end = Math.max(0, Math.min(1, (e - (REV_END - 3)) / 3));
       // the sea warms as the world turns red
       if (end > 0) {
@@ -165,7 +157,9 @@
         rev.cap = ci;
         var capEl = revEl.querySelector('[data-cap]');
         if (ci === 99) { revEl.classList.add('done'); capEl.textContent = ''; }
-        else if (ci >= 0) { capEl.textContent = CAPS[ci][1]; capEl.style.animation = 'none'; void capEl.offsetWidth; capEl.style.animation = ''; }
+        else revEl.classList.remove('done');
+        if (ci === -1) capEl.textContent = '';
+        else if (ci >= 0 && ci < 99) { capEl.textContent = CAPS[ci][1]; capEl.style.animation = 'none'; void capEl.offsetWidth; capEl.style.animation = ''; }
       }
     }
 
@@ -175,13 +169,15 @@
       ctx.clearRect(0, 0, W, H);
       view();
       var cx = V.cx, cy = V.cy;
+      ctx.save();
+      if (Z > 1.01) { ctx.beginPath(); ctx.arc(cx, cy, R0 + 4, 0, 7); ctx.clip(); }
       var g = ctx.createRadialGradient(cx - R * 0.3, cy - R * 0.3, R * 0.1, cx, cy, R);
       g.addColorStop(0, 'rgba(255,42,42,0.10)'); g.addColorStop(1, 'rgba(255,42,42,0.02)');
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill();
       ctx.strokeStyle = 'rgba(255,42,42,0.55)'; ctx.lineWidth = 1.2; ctx.stroke();
       ctx.beginPath(); ctx.arc(cx, cy, R + 4, 0, 7); ctx.strokeStyle = 'rgba(255,42,42,0.25)'; ctx.stroke();
-      if (rev) { drawRev(t); return; }
-      var s = Math.max(1.1, R / 170);
+      if (revShown) { drawRev(t); ctx.restore(); return; }
+      var s = Math.max(1.1, R0 / 170 * Math.pow(Z, 0.55));
       var act = activeParts();
       hide.fill(0);
       act.forEach(function (a) { a[1].b.forEach(function (i) { hide[i] = 1; }); });
@@ -255,6 +251,8 @@
           ctx.fillStyle = '#FF2A2A'; ctx.fillText(label, lx + 8, ly + 15);
         }
       }
+      ctx.restore();
+      if (Z > 1.01) { ctx.beginPath(); ctx.arc(cx, cy, R0 + 4, 0, 7); ctx.strokeStyle = 'rgba(255,42,42,0.6)'; ctx.lineWidth = 1.5; ctx.stroke(); }
     }
     function near(x, y, r) {
       return proj.filter(function (p) { var dx = p.x - x, dy = p.y - y; return dx * dx + dy * dy < r * r; })
@@ -303,47 +301,67 @@
     }
     function setYear(y) {
       until = y;
-      if (yr) yr.value = Math.min(NOW, y);
-      if (yout) yout.textContent = y >= NOW ? 'Today' : String(y);
+      if (yr) yr.value = Math.round(y);
+      if (yout) {
+        var e = (y - NOW) * REV_K;
+        yout.textContent = y <= NOW - 0.5 ? String(Math.floor(y)) : y <= NOW ? 'Today' : e < REV_END ? 'Tomorrow' : 'Year I';
+      }
+      revSync();
     }
     function goTo(it) {
-      if (rev) stopRev();
-      if (it.y > until) setYear(NOW);
+      if (revShown || it.y > until) setYear(NOW);
       turnTo(it.lat, it.lon);
       var here = items.filter(function (x) { return Math.abs(x.lat - it.lat) < 0.8 && Math.abs(x.lon - it.lon) < 0.8 && show[x.k] && x.y <= until; });
       pick(here.length ? here : [it], it.p);
     }
     function goRegion(r) {
-      if (rev) stopRev();
       if (!(until >= r.y0 && until <= r.y1)) setYear(r.y1 >= NOW ? NOW : r.y0 + Math.floor((r.y1 - r.y0) / 2));
       show.terr = true;
       turnTo(r.lat, r.lon);
       pickRegion(r);
     }
+    function startRev() { setYear(NOW); startPlay(NOW); }
     box.atlasGo = function (id) {
       if (id === 'revolution') { startRev(); return; }
       if (id.indexOf('t-') === 0) { var r = regions.filter(function (x) { return 't-' + x.id === id; })[0]; if (r) goRegion(r); return; }
       var it = items.filter(function (x) { return x.id === id; })[0]; if (it) goTo(it);
     };
-    cv.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, y: e.clientY, l: lam, p: phi, moved: 0 }; cv.setPointerCapture(e.pointerId); if (!rev) vel = 0; });
+    /* turning, zooming (wheel, pinch or the buttons) and tapping */
+    function zoomTo(z) { Z = Math.max(1, Math.min(6, z)); var zo = box.querySelector('[data-zoom-out]'); if (zo) zo.disabled = Z <= 1.01; var zl = box.querySelector('[data-zoom-level]'); if (zl) zl.textContent = Z.toFixed(1) + '×'; }
+    function pinchDist() { var a = Object.keys(pts).map(function (k) { return pts[k]; }); return a.length < 2 ? 0 : Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y); }
+    cv.addEventListener('pointerdown', function (e) {
+      pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+      cv.setPointerCapture(e.pointerId);
+      if (Object.keys(pts).length === 2 && !mini) { drag = null; pinch = { d: pinchDist(), z: Z }; return; }
+      drag = { x: e.clientX, y: e.clientY, l: lam, p: phi, moved: 0 }; if (!revShown) vel = 0;
+    });
+    var pinch = null;
     cv.addEventListener('pointermove', function (e) {
       var r = cv.getBoundingClientRect();
+      if (pts[e.pointerId]) pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+      if (pinch) { var d = pinchDist(); if (d && pinch.d) zoomTo(pinch.z * d / pinch.d); return; }
       if (drag) {
         var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
         drag.moved = Math.max(drag.moved, Math.abs(dx) + Math.abs(dy));
         var nl = drag.l - dx * 0.35 * (180 / Math.PI) / R * 2.2;
-        if (!rev) vel = (nl - lam) * 0.4;
+        if (!revShown) vel = (nl - lam) * 0.4 / Z;
         lam = nl;
-        phi = Math.max(-70, Math.min(80, drag.p + dy * 0.35 * (180 / Math.PI) / R * 2.2));
-      } else if (!rev) {
+        phi = Math.max(-80, Math.min(80, drag.p + dy * 0.35 * (180 / Math.PI) / R * 2.2));
+      } else if (!revShown) {
         var n = near(e.clientX - r.left, e.clientY - r.top, 10);
         hover = n.length ? n[0].it : null;
         cv.style.cursor = hover ? 'pointer' : 'grab';
       }
     });
+    function lift(e) {
+      delete pts[e.pointerId];
+      if (pinch) { if (Object.keys(pts).length < 2) pinch = null; drag = null; return true; }
+      return false;
+    }
     cv.addEventListener('pointerup', function (e) {
+      if (lift(e)) return;
       var r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-      if (drag && drag.moved < 6 && !rev) {
+      if (drag && drag.moved < 6 && !revShown) {
         var n = near(x, y, 14);
         if (n.length) {
           var f = n[0].it, here = n.map(function (p) { return p.it; }).filter(function (it) { return Math.abs(it.lat - f.lat) < 1.2 && Math.abs(it.lon - f.lon) < 1.2; });
@@ -353,11 +371,19 @@
           if (rg) pickRegion(rg);
         }
       }
-      if (drag && reduce && !rev) vel = 0;
+      if (drag && reduce) vel = 0;
       drag = null;
     });
+    cv.addEventListener('pointercancel', function (e) { lift(e); drag = null; });
     cv.addEventListener('pointerleave', function () { hover = null; });
-    // filters, the year, playing the years
+    if (!mini) {
+      cv.addEventListener('wheel', function (e) { e.preventDefault(); zoomTo(Z * Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0018))); }, { passive: false });
+      cv.addEventListener('dblclick', function () { zoomTo(Z < 2 ? 3 : 1); });
+    }
+    Array.prototype.forEach.call(box.querySelectorAll('[data-zoom-in]'), function (b) { b.addEventListener('click', function () { zoomTo(Z * 1.6); }); });
+    Array.prototype.forEach.call(box.querySelectorAll('[data-zoom-out]'), function (b) { b.addEventListener('click', function () { zoomTo(Z / 1.6); }); });
+    zoomTo(1);
+    // filters, the year, playing the years into the imagined future
     Array.prototype.forEach.call(box.querySelectorAll('[data-k]'), function (b) {
       b.addEventListener('click', function () {
         var k = b.getAttribute('data-k'); show[k] = !show[k];
@@ -365,18 +391,19 @@
       });
     });
     var yr = box.querySelector('.at-year input'), yout = box.querySelector('.at-year output'), play = box.querySelector('[data-play]'), playing = null;
+    var MAXY = yr ? +yr.max : NOW;
     function stopPlay() { playing = null; if (play) { play.setAttribute('aria-pressed', 'false'); play.querySelector('span').textContent = 'Play the years'; } }
+    function startPlay(from) {
+      setYear(from);
+      playing = { last: performance.now() };
+      if (play) { play.setAttribute('aria-pressed', 'true'); play.querySelector('span').textContent = 'Pause'; }
+    }
     if (yr) yr.addEventListener('input', function () { stopPlay(); setYear(+yr.value); });
     if (play) play.addEventListener('click', function () {
       if (playing) { stopPlay(); return; }
-      if (rev) stopRev();
-      var from = until >= NOW - 1 ? +yr.min : until;
-      playing = { t0: performance.now(), from: from };
-      play.setAttribute('aria-pressed', 'true'); play.querySelector('span').textContent = 'Pause';
+      startPlay(until >= MAXY - 0.5 ? +yr.min : until);
     });
-    var rb = box.querySelector('[data-rev]');
-    if (rb) rb.addEventListener('click', function () { stopPlay(); if (rev) stopRev(); else { startRev(); globe.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); } });
-    Array.prototype.forEach.call(box.querySelectorAll('[data-rev-close]'), function (b) { b.addEventListener('click', stopRev); });
+    Array.prototype.forEach.call(box.querySelectorAll('[data-rev-close]'), function (b) { b.addEventListener('click', function () { stopPlay(); setYear(NOW); }); });
     Array.prototype.forEach.call(box.querySelectorAll('[data-rev-again]'), function (b) { b.addEventListener('click', startRev); });
     var list = box.querySelector('[data-at-list]');
     if (list) {
@@ -402,13 +429,15 @@
     if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { vis = en[0].isIntersecting; }).observe(box);
     function loop(t) {
       if (playing) {
-        var y = Math.round(playing.from + (t - playing.t0) / 1000 * 7);
-        if (y >= NOW) { setYear(NOW); stopPlay(); } else if (y !== until) setYear(y);
+        var dt = Math.min(0.1, (t - playing.last) / 1000); playing.last = t;
+        var y = until + dt * (until < NOW ? 7 : until < NOW + 0.6 ? 0.5 : 1 / REV_K);
+        if (reduce && y > NOW) y = MAXY;
+        if (y >= MAXY) { setYear(MAXY); stopPlay(); } else setYear(y);
       }
       if (vis) {
         if (!drag) {
           lam += vel || 0;
-          var want = rev ? 0.32 : 0.06;
+          var want = (revShown ? 0.32 : 0.06) / Math.sqrt(Z);
           if (!reduce && Math.abs(vel) < want) vel += (want - vel) * 0.01;
         }
         draw(t);
