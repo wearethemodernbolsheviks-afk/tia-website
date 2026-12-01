@@ -1249,21 +1249,37 @@ def home_head(t, title, desc, path):
 
 
 HOME_CSS = """
-.hm-pul { position: relative; width: 100%; max-width: 1240px; aspect-ratio: 1400 / 700; }
-.hm-pul .dk-pulsar { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; opacity: 0.8; }
-.dk-pulsar .pl-l { animation: pl-draw 1.6s cubic-bezier(.2, .7, .2, 1) var(--d) forwards; }
-.dk-pulsar .pl-t { opacity: 0; animation: pl-in 0.6s ease var(--d) forwards, pl-blink 3.2s ease-in-out calc(var(--d) + 1s) infinite; }
-.dk-pulsar .pl-here { opacity: 0; animation: pl-in 0.8s ease 2.2s forwards; }
-@keyframes pl-draw { to { stroke-dashoffset: 0; } }
-@keyframes pl-in { to { opacity: 1; } }
-@keyframes pl-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-.hm-globe { position: absolute; left: 26%; top: 50%; width: 36%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; object-fit: cover; mix-blend-mode: screen; pointer-events: none; }
-.hm-build { position: absolute; right: 7.5%; bottom: 3.6%; width: 37%; transform: scaleX(-1); aspect-ratio: 533 / 678; background: url('/assets/marx_hex_build.png') 0 100% / 100% 1400% no-repeat; animation: hm-build 1.6s steps(13) 0.35s both; }
+.hm-hero { position: relative; margin: 0 calc(50% - 50vw); padding: 40px max(24px, calc(50vw - 660px)) 30px; overflow: hidden; }
+.hm-cols { position: relative; display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.5fr) minmax(0, 0.95fr); align-items: center; gap: 24px; min-height: min(82vh, 760px); }
+.hm-g { position: relative; aspect-ratio: 1; }
+.hm-g .dk-field { position: absolute; left: 50%; top: 50%; width: 520%; transform: translate(-50%, -50%); overflow: visible; opacity: 0.42; pointer-events: none; }
+.hm-globe { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; mix-blend-mode: screen; pointer-events: none; }
+.hm-t .hm-h1 { font-size: clamp(40px, 4.6vw, 74px); }
+.hm-t { position: relative; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; }
+.hm-t::before { content: ""; position: absolute; inset: -40px -30px; z-index: -1; background: radial-gradient(closest-side, rgba(0, 0, 0, 0.92), rgba(0, 0, 0, 0.6) 70%, transparent); }
+.hm-m { position: relative; display: flex; flex-direction: column; align-items: center; }
+.hm-build { position: relative; width: 100%; aspect-ratio: 533 / 678; transform: scaleX(-1); background: url('/assets/marx_hex_build.png') 0 100% / 100% 1400% no-repeat; animation: hm-build 1.6s steps(13) 0.35s both; }
 .hm-build img { width: 100%; height: 100%; animation: pl-in 0.4s ease 2s both; opacity: 0; }
 @keyframes hm-build { from { background-position: 0 0%; } to { background-position: 0 100%; } }
-.hm-plinth { position: absolute; left: 74%; bottom: 0; width: 44%; height: 3.4%; transform: translateX(-50%);
-  background: linear-gradient(var(--red), var(--red)) center 0/60% 28% no-repeat, linear-gradient(var(--red), var(--red)) center 50%/80% 28% no-repeat, linear-gradient(var(--red), var(--red)) center 100%/100% 28% no-repeat; }
-@media (prefers-reduced-motion: reduce) { .dk-pulsar .pl-l { stroke-dashoffset: 0; animation: none; } .dk-pulsar .pl-t, .dk-pulsar .pl-here, .hm-build img { opacity: 1; animation: none; } .hm-build { animation: none; } }
+.hm-plinth { display: block; width: 118%; height: 26px; margin-top: 8px;
+  background: linear-gradient(var(--red), var(--red)) center 0/60% 6px no-repeat, linear-gradient(var(--red), var(--red)) center 10px/80% 6px no-repeat, linear-gradient(var(--red), var(--red)) center 20px/100% 6px no-repeat; }
+.dk-field .pl-l { animation: pl-draw 1.8s cubic-bezier(.2, .7, .2, 1) var(--d) forwards; }
+.dk-field .pl-t { opacity: 0; animation: pl-in 0.6s ease var(--d) forwards; }
+.dk-field .pl-p { opacity: 0; animation: pl-in 0.3s ease var(--d) forwards, pl-pulse var(--r) steps(1) calc(var(--d) + 0.3s) infinite; }
+@keyframes pl-draw { to { stroke-dashoffset: 0; } }
+@keyframes pl-in { to { opacity: 1; } }
+@keyframes pl-pulse { 0% { opacity: 1; r: 9px; } 18% { opacity: 0.15; r: 5px; } 100% { opacity: 0.15; r: 5px; } }
+.hm-tick { margin: 0 calc(50% - 50vw); overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #050000; }
+.hm-tick > div { display: flex; width: max-content; animation: hm-pw 160s linear infinite; }
+.hm-tick span { padding: 12px 34px; white-space: nowrap; font-weight: 600; font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase; border-right: 1px solid var(--faint); }
+.hm-tick b { color: #F2C14E; margin-right: 8px; }
+@media (max-width: 980px) {
+  .hm-cols { grid-template-columns: 1fr 1fr; min-height: 0; }
+  .hm-t { grid-column: 1 / -1; order: 3; }
+  .hm-g { width: 82%; justify-self: center; }
+  .hm-m { width: 70%; justify-self: center; }
+}
+@media (prefers-reduced-motion: reduce) { .dk-field .pl-l { stroke-dashoffset: 0; animation: none; } .dk-field .pl-t, .dk-field .pl-p, .hm-build img { opacity: 1; animation: none; } .hm-build { animation: none; } .hm-tick > div { animation: none; } }
 .hm-h1 { margin: 6px 0 0; font-weight: 700; font-size: clamp(44px, 7.4vw, 96px); line-height: 0.9; letter-spacing: 0.06em; text-transform: uppercase; }
 .hm-act { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .hm-q { display: flex; gap: 10px; width: 100%; max-width: 560px; }
@@ -1374,6 +1390,7 @@ def game_tiles(tag='div'):
 def build_home(authors, works, cols, nm=None):
     marx = [a for a in authors if not a.get('nm')]
     atl = json.loads((ROOT / 'archive' / 'atlas.json').read_text(encoding='utf-8'))
+    ticker = ''.join(f'<span><b>{i["y"]}</b> {esc(i["t"])} · {esc(i["p"])}</span>' for i in sorted((x for x in atl if x['k'] == 'event'), key=lambda x: x['y']))
     n_atlas, n_ev, n_pa, n_pe = len(atl), sum(1 for i in atl if i['k'] == 'event'), sum(1 for i in atl if i['k'] == 'party'), sum(1 for i in atl if i['k'] == 'person')
     own_nm = [w for p in (nm['people'] if nm else []) if not p.get('author') for w in p['works']]
     nh = sum(1 for w in list(works.values()) + own_nm if w['kind'] == 'hosted')
@@ -1394,19 +1411,20 @@ def build_home(authors, works, cols, nm=None):
     stats = ''.join(f'<div class="dk-panel" style="--c: {c}"><div class="dk-flute"></div><div class="in"><b>{n}</b><span>{t}</span></div></div>'
                     for n, t, c in [(len(marx), 'Marxists', RED), (n_other, 'Other thinkers', '#B48CFF'), (nh, 'Full texts', '#34CFB0'), (f'{nbib:,}', 'Works listed', '#F2C14E')])
     body = f"""<div class="dk-main">
-  <section class="dk-hero">
-    <p class="dk-kick">{dm()}Archive · Est. MMXXVI{dm()}</p>
-    <div class="hm-pul">
-      {deco.pulsar_svg()}
-      <video class="hm-globe" aria-hidden="true" src="/assets/globe_red.mp4" autoplay muted loop playsinline></video>
-      <div class="hm-build" role="img" aria-label="Bust of Karl Marx assembling out of red hexagons"><img src="/assets/marx_hex.webp" alt="" width="1067" height="1357" fetchpriority="high"></div>
-      <span class="hm-plinth" aria-hidden="true"></span>
+  <section class="hm-hero">
+    <div class="hm-cols">
+      <div class="hm-g">{deco.pulsar_field()}<video class="hm-globe" aria-hidden="true" src="/assets/globe_red.mp4" autoplay muted loop playsinline></video></div>
+      <div class="hm-t">
+        <p class="dk-kick">{dm()}Archive · Est. MMXXVI{dm()}</p>
+        <h1 class="hm-h1">Archive of<br>world Marxism</h1>
+        <p class="dk-lede">Complete works of the Marxist movement in date order, with full texts where copyright allows.</p>
+        <div class="hm-act"><a class="dk-btn" href="/archive/">Open the archive</a><a class="dk-btn alt" href="{manifesto}">Read a text</a></div>
+        <form class="hm-q" role="search" action="/archive/" method="get"><label for="hm-q" class="sr">Search the archive</label><input id="hm-q" class="dk-input" name="q" type="search" autocomplete="off" placeholder="Search the archive"><button class="dk-btn alt" type="submit">Search</button></form>
+      </div>
+      <div class="hm-m"><div class="hm-build" role="img" aria-label="Bust of Karl Marx assembling out of red hexagons"><img src="/assets/marx_hex.webp" alt="" width="1067" height="1357" fetchpriority="high"></div><span class="hm-plinth" aria-hidden="true"></span></div>
     </div>
-    <h1 class="hm-h1">Archive of<br>world Marxism</h1>
-    <p class="dk-lede">Complete works of the Marxist movement in date order, with full texts where copyright allows.</p>
-    <div class="hm-act"><a class="dk-btn" href="/archive/">Open the archive</a><a class="dk-btn alt" href="{manifesto}">Read a text</a></div>
-    <form class="hm-q" role="search" action="/archive/" method="get"><label for="hm-q" class="sr">Search the archive</label><input id="hm-q" class="dk-input" name="q" type="search" autocomplete="off" placeholder="Search the archive"><button class="dk-btn alt" type="submit">Search</button></form>
   </section>
+  <div class="hm-tick" aria-hidden="true"><div>{ticker}{ticker}</div></div>
 
   <section class="hm-stats" aria-label="The archive in numbers">{stats}</section>
 

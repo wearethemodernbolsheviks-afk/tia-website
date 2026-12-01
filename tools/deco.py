@@ -444,7 +444,33 @@ def pulsar_svg(cx=364, cy=350, w=1400, h=700, c=RED):
                 s = 6 if (bits >> (nb - 1 - k)) & 1 else 2.6
                 ticks.append(f'M{bx - px * s:.1f} {by - py * s:.1f}L{bx + px * s:.1f} {by + py * s:.1f}')
             out.append(f'<path class="pl-t" style="--d: {0.6 + n * 0.08:.2f}s" d="{" ".join(ticks)}" stroke="{c}" stroke-width="1"/>')
-    out.append(f'<g class="pl-here"><path d="M{cx + 210} {cy - 300}L{cx + 150} {cy - 205}" stroke="{IVORY}" stroke-width="1.5"/><path d="M{cx + 150} {cy - 205}l11 -6l-10 -6z" fill="{IVORY}" transform="rotate(-30 {cx + 150} {cy - 205})"/>'
-               f'<text x="{cx + 120}" y="{cy - 312}" fill="{IVORY}" font-family="Rajdhani, sans-serif" font-weight="700" font-size="24" letter-spacing="3">YOU ARE HERE</text></g>')
+    out.append('</svg>')
+    return ''.join(out)
+
+
+def pulsar_field(c=RED):
+    """The pulsar map as a wide field round the Earth: lines out to the edges of the page, a dot at the end of each
+    that flashes at its own rate, like the pulsar it stands for."""
+    w, h = 2400, 1400
+    cx, cy = w / 2, h / 2
+    rates = [1.34, 0.71, 2.2, 1.1, 0.53, 1.71, 0.89, 2.6, 1.25, 0.64, 1.96, 0.42, 1.48, 0.97]
+    out = [f'<svg class="dk-field" aria-hidden="true" viewBox="0 0 {w} {h}">']
+    for n, (ang, ln, bits) in enumerate(PULSAR_LINES):
+        ln = 330 + ln * 2.1
+        a = math.radians(ang)
+        dx, dy = math.cos(a), -math.sin(a)
+        x1, y1 = cx + dx * ln, cy + dy * ln
+        out.append(f'<path class="pl-l" style="--d: {n * 0.07:.2f}s" d="M{cx} {cy}L{x1:.1f} {y1:.1f}" stroke="{c}" stroke-width="1.4" stroke-dasharray="{ln:.0f}" stroke-dashoffset="{ln:.0f}"/>')
+        nb = bits.bit_length()
+        px, py = -dy, dx
+        ticks = []
+        for k in range(nb):
+            t = 0.36 + 0.5 * (k + 0.5) / nb
+            bx, by = cx + dx * ln * t, cy + dy * ln * t
+            s = 9 if (bits >> (nb - 1 - k)) & 1 else 4
+            ticks.append(f'M{bx - px * s:.1f} {by - py * s:.1f}L{bx + px * s:.1f} {by + py * s:.1f}')
+        out.append(f'<path class="pl-t" style="--d: {0.6 + n * 0.07:.2f}s" d="{" ".join(ticks)}" stroke="{c}" stroke-width="1.4"/>')
+        out.append(f'<circle class="pl-p" cx="{x1:.1f}" cy="{y1:.1f}" r="6" fill="{c}" style="--r: {rates[n]}s; --d: {1.4 + n * 0.07:.2f}s"/>')
+    out.append(f'<path class="pl-l" style="--d: 0.2s" d="M{cx} {cy}L{w + 200} {cy}" stroke="{c}" stroke-width="2" stroke-dasharray="1400" stroke-dashoffset="1400"/>')
     out.append('</svg>')
     return ''.join(out)
