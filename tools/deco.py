@@ -425,15 +425,15 @@ PULSAR_LINES = [(58, 300, 0b1100010110010110), (50, 250, 0b1011000111010001), (7
                 (306, 190, 0b1001011100101), (338, 175, 0b1101010011011)]
 
 
-def pulsar_svg(cx=500, cy=330, w=1000, h=640, c=RED):
+def pulsar_svg(cx=1000, cy=350, w=1400, h=700, c=RED):
     out = [f'<svg class="dk-pulsar" aria-hidden="true" viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMid meet">']
-    lines = PULSAR_LINES + [(0, 470, 0)]
+    lines = PULSAR_LINES + [(180, 980, 0)]
     for n, (ang, ln, bits) in enumerate(lines):
-        ln = ln if ang == 0 else 190 + ln * 0.95
+        ln = ln if ang == 180 and not bits else 280 + ln * 1.05
         a = math.radians(ang)
         dx, dy = math.cos(a), -math.sin(a)
         x1, y1 = cx + dx * ln, cy + dy * ln
-        out.append(f'<path class="pl-l" style="--d: {n * 0.08:.2f}s" d="M{cx} {cy}L{x1:.1f} {y1:.1f}" stroke="{c}" stroke-width="{1.8 if ang == 0 else 1.4}" stroke-dasharray="{ln}" stroke-dashoffset="{ln}"/>')
+        out.append(f'<path class="pl-l" style="--d: {n * 0.08:.2f}s" d="M{cx} {cy}L{x1:.1f} {y1:.1f}" stroke="{c}" stroke-width="{1.8 if not bits else 1.3}" stroke-dasharray="{ln}" stroke-dashoffset="{ln}"/>')
         if bits:
             nb = bits.bit_length()
             px, py = -dy, dx
@@ -444,7 +444,7 @@ def pulsar_svg(cx=500, cy=330, w=1000, h=640, c=RED):
                 s = 6 if (bits >> (nb - 1 - k)) & 1 else 2.6
                 ticks.append(f'M{bx - px * s:.1f} {by - py * s:.1f}L{bx + px * s:.1f} {by + py * s:.1f}')
             out.append(f'<path class="pl-t" style="--d: {0.6 + n * 0.08:.2f}s" d="{" ".join(ticks)}" stroke="{c}" stroke-width="1"/>')
-    out.append(f'<g class="pl-here"><path d="M{cx + 250} {cy - 190}L{cx + 128} {cy - 112}" stroke="{IVORY}" stroke-width="1.5"/><path d="M{cx + 128} {cy - 112}l13 -1l-6 -9z" fill="{IVORY}"/>'
-               f'<text x="{cx + 258}" y="{cy - 194}" fill="{IVORY}" font-family="Rajdhani, sans-serif" font-weight="700" font-size="24" letter-spacing="3">YOU ARE HERE</text></g>')
+    out.append(f'<g class="pl-here"><path d="M{cx + 210} {cy - 300}L{cx + 150} {cy - 205}" stroke="{IVORY}" stroke-width="1.5"/><path d="M{cx + 150} {cy - 205}l11 -6l-10 -6z" fill="{IVORY}" transform="rotate(-30 {cx + 150} {cy - 205})"/>'
+               f'<text x="{cx + 120}" y="{cy - 312}" fill="{IVORY}" font-family="Rajdhani, sans-serif" font-weight="700" font-size="24" letter-spacing="3">YOU ARE HERE</text></g>')
     out.append('</svg>')
     return ''.join(out)

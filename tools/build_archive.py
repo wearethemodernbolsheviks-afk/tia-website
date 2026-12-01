@@ -1249,19 +1249,19 @@ def home_head(t, title, desc, path):
 
 
 HOME_CSS = """
-.hm-pul { position: relative; width: 100%; max-width: 1100px; aspect-ratio: 1000 / 640; }
-.hm-pul .dk-pulsar { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.hm-pul { position: relative; width: 100%; max-width: 1240px; aspect-ratio: 1400 / 700; }
+.hm-pul .dk-pulsar { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; opacity: 0.8; }
 .dk-pulsar .pl-l { animation: pl-draw 1.6s cubic-bezier(.2, .7, .2, 1) var(--d) forwards; }
 .dk-pulsar .pl-t { opacity: 0; animation: pl-in 0.6s ease var(--d) forwards, pl-blink 3.2s ease-in-out calc(var(--d) + 1s) infinite; }
 .dk-pulsar .pl-here { opacity: 0; animation: pl-in 0.8s ease 2.2s forwards; }
 @keyframes pl-draw { to { stroke-dashoffset: 0; } }
 @keyframes pl-in { to { opacity: 1; } }
 @keyframes pl-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-.hm-globe { position: absolute; left: 50%; top: 51.5%; width: 34%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; object-fit: cover; mix-blend-mode: screen; opacity: 0.85; pointer-events: none; }
-.hm-build { position: absolute; left: 50%; bottom: 4%; width: 28%; aspect-ratio: 533 / 678; transform: translateX(-50%); background: url('/assets/marx_hex_build.png') 0 100% / 100% 1400% no-repeat; animation: hm-build 1.6s steps(13) 0.35s both; }
+.hm-globe { position: absolute; left: 71.43%; top: 50%; width: 36%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; object-fit: cover; mix-blend-mode: screen; pointer-events: none; }
+.hm-build { position: absolute; left: 3%; bottom: 3.6%; width: 37%; aspect-ratio: 533 / 678; background: url('/assets/marx_hex_build.png') 0 100% / 100% 1400% no-repeat; animation: hm-build 1.6s steps(13) 0.35s both; }
 .hm-build img { width: 100%; height: 100%; animation: pl-in 0.4s ease 2s both; opacity: 0; }
 @keyframes hm-build { from { background-position: 0 0%; } to { background-position: 0 100%; } }
-.hm-plinth { position: absolute; left: 50%; bottom: 0; width: 46%; height: 3.4%; transform: translateX(-50%);
+.hm-plinth { position: absolute; left: 21.5%; bottom: 0; width: 44%; height: 3.4%; transform: translateX(-50%);
   background: linear-gradient(var(--red), var(--red)) center 0/60% 28% no-repeat, linear-gradient(var(--red), var(--red)) center 50%/80% 28% no-repeat, linear-gradient(var(--red), var(--red)) center 100%/100% 28% no-repeat; }
 @media (prefers-reduced-motion: reduce) { .dk-pulsar .pl-l { stroke-dashoffset: 0; animation: none; } .dk-pulsar .pl-t, .dk-pulsar .pl-here, .hm-build img { opacity: 1; animation: none; } .hm-build { animation: none; } }
 .hm-h1 { margin: 6px 0 0; font-weight: 700; font-size: clamp(44px, 7.4vw, 96px); line-height: 0.9; letter-spacing: 0.06em; text-transform: uppercase; }
