@@ -19,8 +19,14 @@ Standard library only. Run from anywhere:  python3 tools/build_archive.py
 import html
 import json
 import re
+import hashlib
 import shutil
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import deco  # noqa: E402
+from deco import remap, sec_head, dm, TEND_C, GROUP_C, COL_C, GAME_C, RED, IVORY  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / 'content'
@@ -192,6 +198,14 @@ DSP_WAIT = '<p class="dsp-wait mn">LOADING DISPATCHES FROM SUBSTACK…</p>'
 
 # the archive script's address changes with its contents, so browsers never keep an old copy
 ARCHIVE_JS_V = __import__('hashlib').sha1((ROOT / 'assets' / 'archive.js').read_bytes()).hexdigest()[:8]
+(ROOT / 'assets' / 'deco.css').write_text(deco.CSS.lstrip(), encoding='utf-8')
+
+
+def _v(p):
+    return hashlib.sha1((ROOT / p).read_bytes()).hexdigest()[:8]
+
+
+DECO_CSS_V, READER_CSS_V, DECO_JS_V, READER_JS_V = _v('assets/deco.css'), _v('assets/reader.css'), _v('assets/deco.js'), _v('assets/tia-reader.js')
 BASE_CSS = re.search(r'<style>\n(.*?)</style>', ARCH_TPL, re.S).group(1)
 OVERLAYS = re.search(r'(<div aria-hidden="true">\n  <div class="ov-lines">.*?\n</div>\n)', ARCH_TPL, re.S).group(1)
 HEADER = re.search(r'(<header class="tbar">.*?</header>)', ARCH_TPL, re.S).group(1)
@@ -404,22 +418,17 @@ html.paper .text .flash { animation-name: rd-flash-p; }
 """
 
 
-def page(title, desc, path, body, css='', ticker=None, current_label=None, foot_label=None, script=True, bg=None):
-    """Wrap body markup in the shared archive chrome."""
+def page(title, desc, path, body, css='', ticker=None, current_label=None, foot_label=None, script=True, bg=None,
+         active='Archive', reader=False, wrap=False, head='', scripts=''):
+    """Wrap body markup in the shared chrome: the frame, the header with its colour key, the footer."""
     canon = SITE + path
-    header = HEADER
-    if current_label:
-        header = header.replace('TERMINAL 01 · /ARCHIVE', f'TERMINAL 01 · {esc(current_label)}')
-    footer = FOOTER.replace('<span>INVARIANCETECH.INFO/ARCHIVE</span>', '<span style="overflow-wrap: anywhere; min-width: 0">INVARIANCETECH.INFO/ARCHIVE</span>')
-    footer = footer.replace('INVARIANCETECH.INFO/ARCHIVE', esc(foot_label or ('INVARIANCETECH.INFO' + path.rstrip('/').upper())))
-    tick = ''
-    if ticker:
-        t = esc(ticker)
-        tick = ('<div aria-hidden="true" class="mn" style="overflow: hidden; border-bottom: 1px solid #2B1B1D; background: #100A0B; font-size: 13px; letter-spacing: 0.16em; color: #A89C95; padding: 8px 0">\n'
-                '  <div class="it-ticker">\n'
-                f'    <span style="padding-right: 56px; white-space: nowrap">{t}</span>\n'
-                f'    <span style="padding-right: 56px; white-space: nowrap">{t}</span>\n'
-                '  </div>\n</div>\n')
+    links = f'<link rel="stylesheet" href="/assets/deco.css?v={DECO_CSS_V}">'
+    if reader:
+        links += f'\n<link rel="stylesheet" href="/assets/reader.css?v={READER_CSS_V}">'
+    style = f'<style>\n{remap(css)}</style>\n' if css.strip() else ''
+    js = f'<script src="/assets/archive.js?v={ARCHIVE_JS_V}" defer></script>\n' if script else ''
+    js += f'<script src="/assets/deco.js?v={DECO_JS_V}" defer></script>\n' + scripts
+    main_cls = ' class="dk-main"' if wrap else ''
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -428,7 +437,7 @@ def page(title, desc, path, body, css='', ticker=None, current_label=None, foot_
 <title>{esc(title)}</title>
 <meta name="description" content="{attr(desc)}">
 <link rel="canonical" href="{canon}">
-<meta name="theme-color" content="#090506">
+<meta name="theme-color" content="#000000">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon_32.png?v=3">
 <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon_512.png?v=3">
 <link rel="apple-touch-icon" href="/assets/favicon_180.png?v=3">
@@ -442,24 +451,20 @@ def page(title, desc, path, body, css='', ticker=None, current_label=None, foot_
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@Invariance_Tech">
-{FONTS}
-<style>
-{BASE_CSS}{EXTRA_CSS}{css}</style>
-</head>
+{deco.FONTS}
+{links}
+{style}{head}</head>
 <body>
-{page_bg(bg)}<div style="position: relative; color: #F2ECE4; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.55">
-
-{OVERLAYS}
-{header}
-
-{tick}{body}
-
-{footer}
-
+<a class="skip" href="#main">Skip to the content</a>
+{deco.FRAME}
+<div class="dk-page">
+{deco.header(active)}
+<main id="main"{main_cls}>
+{remap(body)}
+</main>
+{deco.footer()}
 </div>
-{f'<script src="/assets/archive.js?v={ARCHIVE_JS_V}" defer></script>' if script else ''}
-<script src="/assets/tia-media.js" defer></script>
-</body>
+{js}</body>
 </html>
 """
 
@@ -768,12 +773,18 @@ def render_text(items, lang):
             continue
         else:
             rendered[i] = sup(i, inline(v, lang))
+    roman = False                    # once chapters are numbered I, II, III, headings numbered 1., 2. are their sections
     for i, (k, v) in enumerate(items):
         if k == 'hr':
             parts.append('<hr>')
             continue
         pid = pid_of[i]
         n = int(pid[1:])
+        if k == 'h' and re.match(r'[IVXLC]+\.\s', plain(v[0], lang)):
+            roman = True
+        elif k == 'h' and roman and len(v) == 1 and re.match(r'\d{1,2}\.\s', plain(v[0], lang)):
+            k = 'h3'
+            v = v[0]
         if k == 'h':
             label = ' · '.join(plain(x, lang).rstrip('.') for x in v)
             parts.append(f'<h2 id="{pid}">{rendered[i]}</h2>')
@@ -800,7 +811,7 @@ def render_text(items, lang):
             c = f' class="{cls}"' if cls else ''
             parts.append(f'<p id="{pid}"{c}>{body}</p>')
             index.append([n, plain(v, lang)])
-    return '\n'.join(parts), toc, index
+    return '\n'.join(parts), toc, index, parts
 
 # ---------------------------------------------------------------- page parts
 
@@ -819,23 +830,22 @@ def bust_img(a, alt=''):
 
 def dossier_card(a, i):
     hosted = [w for w in a['works'] if w['kind'] == 'hosted']
-    linked = [w for w in a['works'] if w['kind'] == 'link']
     key = [w for w in a['works'] if w.get('key')][:4]
     lis = []
     for w in key:
         mark = '<span class="h">TXT</span>' if w['kind'] == 'hosted' else ''
         lis.append(f'<li><a {work_link_attrs(w)}>{esc(w["title"])}</a> ({esc(w["year"])}){mark}</li>')
-    delay = f'; animation-delay: {i * 0.5:g}s' if i else ''
-    return f"""      <article class="dos it-rv" id="{a['slug']}" data-t="{a['tendency']}">
-        <div class="dos-top mn"><span>SUBJECT {a['num']}</span><span class="tg">{a['tg']}</span></div>
-        <a href="{a['url']}" class="dos-img" tabindex="-1" aria-hidden="true">{bust_img(a)}<span class="hc tl"></span><span class="hc tr"></span><span class="hc bl"></span><span class="hc br"></span>{f'<span class="co r" style="top: 26%; right: 10px"><b>{a["hex"]}</b><i></i></span>' if a['img'] else ''}<span class="it-bscan" style="position: absolute; left: 0; right: 0; height: 2px; background: #FF5A60; box-shadow: 0 0 10px rgba(232, 34, 42, 0.8){delay}"></span></a>
+    c = TEND_C.get(a['tendency'], RED)
+    return f"""      <article class="dos" id="{a['slug']}" data-t="{a['tendency']}" style="--c: {c}">
+        <div class="dos-top"><span>No. {a['num']}</span><span class="tg">{a['tg']}</span></div>
+        <a href="{a['url']}" class="dos-img" tabindex="-1" aria-hidden="true">{bust_img(a)}<span class="dk-plinth"></span></a>
         <div class="dos-body">
           <h3><a href="{a['url']}">{a['name']}</a></h3>
           <p class="yr">{a['yr']}</p>
           <p class="role">{a['role']}</p>
           <ul>{''.join(lis)}</ul>
-          <p class="cnt">{f'<b>{len(hosted)} FULL TEXT{"S" if len(hosted) != 1 else ""}</b>' if hosted else ('LINKED WORKS' if a.get('links_only') else 'NO FULL TEXTS YET')} · <a href="{a['url']}works/" style="color: inherit; border-bottom: 1px dotted #4A2B2E">{len(a.get('bib', [])):,} ITEMS FILED</a></p>
-          <a href="{a['url']}" class="open">OPEN DOSSIER →</a>
+          <p class="cnt">{f'<b>{len(hosted)} FULL TEXT{"S" if len(hosted) != 1 else ""}</b>' if hosted else ('LINKED WORKS' if a.get('links_only') else 'NO FULL TEXTS YET')} · <a href="{a['url']}works/" style="color: inherit">{len(a.get('bib', [])):,} ITEMS FILED</a></p>
+          <a href="{a['url']}" class="open">Open the dossier →</a>
         </div>
       </article>"""
 
@@ -884,20 +894,23 @@ def work_row(w, byslug, show_author=False, me=None):
     st = ('<span class="st sn">[SOON]</span>' if w.get('soon') and w['kind'] != 'hosted' else
           '<span class="st ok">[READ →]</span>' if w['kind'] == 'hosted' else
           '<span class="st ln">[MIA ↗]</span>' if 'marxists.org' in w.get('url', '') else '<span class="st ln">[LINK ↗]</span>')
-    return (f'<a {work_link_attrs(w)} class="row wk"><span class="y">{esc(w["year"])}</span>'
+    c = colour_of(w['authors'][0], byslug)
+    return (f'<a {work_link_attrs(w)} class="row wk" style="--c: {c}"><span class="y">{esc(w["year"])}</span>'
             f'<span class="ti">{title}{sm}</span><span class="ld"></span>{by}{st}</a>')
 
 
 def collection_row(c):
     n = len(c['works'])
+    cc = COL_C.get(c['slug'], RED)
+    sw = f'<span class="sw" aria-hidden="true" style="background: {deco.col_swatch(c["slug"])}"></span>'
+    rn = deco.ROMAN[int(c['code'].split('-')[1]) - 1]
+    lead = f'{sw}<span class="y" style="min-width: 44px">{rn}</span><span class="ti">{c["title"]}</span><span class="ld"></span><span>{c["span"]}</span>'
     if c.get('status') == 'compiling':
-        return (f'<div class="row"><span style="color: #A89C95">{c["code"]}</span><span>{c["title"]}</span>'
-                f'<span class="ld"></span><span style="color: #FF5A60">{c["span"]}</span><span class="st wait">[COMPILING]</span></div>')
+        return f'<div class="row col" style="--c: {cc}">{lead}<span class="st wait">[IN PREPARATION]</span></div>'
     ext = c['url'].startswith('http')
     tgt = ' target="_blank" rel="noopener"' if ext else ''
     label = '[YOUTUBE ↗]' if ext else f'[{n} WORKS]'
-    return (f'<a href="{c["url"]}"{tgt} class="row"><span style="color: #A89C95">{c["code"]}</span><span>{c["title"]}</span>'
-            f'<span class="ld"></span><span style="color: #FF5A60">{c["span"]}</span><span style="color: #39D98A">{label}</span></a>')
+    return f'<a href="{c["url"]}"{tgt} class="row col" style="--c: {cc}">{lead}<span class="st" style="color: {cc}">{label}</span></a>'
 
 
 def crumbs(*items):
@@ -936,12 +949,9 @@ def build_reader(a, w, byslug, others):
     raw = (CONTENT / 'texts' / f'{w["id"]}.txt').read_text(encoding='utf-8')
     text = prep(raw, lang)
     items = parse(text, lang)
-    body_html, toc, index = render_text(items, lang)
+    body_html, toc, index, parts = render_text(items, lang)
     nwords = len(re.findall(r'\w+', text))
-    mins = round(nwords / 230)
-    rt = f'{mins // 60} H {mins % 60:02d} MIN' if mins >= 60 else f'{mins} MIN'
     folder = ROOT / w['path'].strip('/')
-    poster = a.get('poster') or POSTER[a['slug']]
     folder.mkdir(parents=True, exist_ok=True)
 
     by = byline(w, byslug)
@@ -960,76 +970,39 @@ def build_reader(a, w, byslug, others):
     (ROOT / 'archive' / 'text').mkdir(parents=True, exist_ok=True)
     (ROOT / 'archive' / 'text' / f'{w["id"]}.json').write_text(
         json.dumps({'id': w['id'], 'p': index}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
-
-    toc_items = ''.join(f'<li><a href="#{pid}">{esc(label)}</a></li>' for pid, label in toc)
-    if toc:
-        aside = f'<aside class="toc mn" aria-label="Contents"><p>CONTENTS · {len(toc)}</p><ol>{toc_items}</ol></aside>'
-        mobile = f'<details class="toc-m mn"><summary>CONTENTS · {len(toc)} SECTIONS</summary><ol>{toc_items}</ol></details>'
-        layout = 'rd-layout'
-    else:
-        aside, mobile, layout = '', '', 'rd-layout solo'
+    epub = build_epub(w, by, [byslug[s]['display'] for s in w['authors']], lang, parts, toc, folder)
 
     hosted = [x for x in a['works'] if x['kind'] == 'hosted']
     k = hosted.index(w)
     prv = hosted[k - 1] if k > 0 else None
     nxt = hosted[k + 1] if k + 1 < len(hosted) else None
-    pn = '<div class="pn mn">'
-    pn += f'<a href="{prv["path"]}">← {esc(prv["title"].upper())}</a>' if prv else f'<a href="{a["url"]}">← {a["short"]} DOSSIER</a>'
-    pn += (f'<a href="{nxt["path"]}">{esc(nxt["title"].upper())} →</a>' if nxt else
-           f'<a href="{NM_HOME}">INDEX OF NON-MARXISTS →</a>' if a.get('nm') else '<a href="/archive/">INDEX OF MARXISTS →</a>')
+    pn = '<div class="pn">'
+    pn += f'<a href="{prv["path"]}">← {esc(prv["title"])}</a>' if prv else f'<a href="{a["url"]}">← {esc(a["display"])}</a>'
+    pn += (f'<a href="{nxt["path"]}">{esc(nxt["title"])} →</a>' if nxt else
+           f'<a href="{NM_HOME}">Other thinkers →</a>' if a.get('nm') else '<a href="/archive/">Index of Marxists →</a>')
     pn += '</div>'
-
-    sub = f'<p class="rd-sub">{esc(w["subtitle"])}</p>' if w.get('subtitle') else ''
-    body = f"""<script>try {{ if (localStorage.getItem('tia-read') === 'paper') document.documentElement.classList.add('paper'); }} catch (e) {{}}</script>
-<div class="rd-prog" aria-hidden="true"></div>
-<div class="rd-poster" aria-hidden="true" style="--ar: {poster_ar(poster)}; background-image: url('/assets/bgp/{poster}-1x.webp'); background-image: image-set(url('/assets/bgp/{poster}-1x.webp') 1x, url('/assets/bgp/{poster}.webp') 2x)"></div>
-<section style="position: relative; border-bottom: 1px solid #2B1B1D">
-  <div class="wrap rd-hero-wrap" style="padding-top: 26px; padding-bottom: clamp(32px, 4vw, 52px)">
-    {crumbs(*([('ARCHIVE', '/archive/')] + ([('NON-MARXISTS', NM_HOME)] if a.get('nm') else []) + [(a['short'], a['url']), (w['title'].upper(), None)]))}
-    <div class="rd-head">
-      <a href="{a['url']}" class="bust" aria-label="{attr(a['display'])} dossier">{bust_img(a)}<span class="hc tl"></span><span class="hc tr"></span><span class="hc bl"></span><span class="hc br"></span><span class="it-bscan" aria-hidden="true" style="position: absolute; left: 0; right: 0; height: 2px; background: #FF5A60; box-shadow: 0 0 10px rgba(232, 34, 42, 0.8)"></span></a>
-      <div style="flex: 1 1 520px; min-width: 0">
-        <span class="tag">FULL TEXT · {a['short']} · {esc(w['year'])}</span>
-        <h1 class="rd-h1 it-glitch">{esc(w['title'])}</h1>
-        {sub}
-        <p class="src">{esc(by.upper())} · {esc(w['year'])} · {words(nwords)} WORDS · {rt} · {'ENGLISH' if lang == 'en' else 'DEUTSCH'}</p>
-        <p class="rd-ed">{esc(w['edition'])} {rights_html(w)}</p>
-        <div class="rd-act"><a class="btn" href="#p1">Start reading</a>{f'<a class="btn gh" href="{WK_URL}{w["de"]}/">DEUTSCHES ORIGINAL</a>' if w.get('de') else ''}<a class="btn gh" href="{w['slug']}.txt" download>DOWNLOAD .TXT</a><button type="button" class="btn gh rd-paper-t" data-paper aria-pressed="false"><i aria-hidden="true"></i><span>PAPER MODE</span></button><a class="btn gh" href="{a['url']}">{a['short']} DOSSIER</a></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="rd-body" style="background: rgba(12, 7, 8, 0.6)">
-  <div class="wrap {layout}">
-    {aside}
-    <div style="min-width: 0">
-      {mobile}
-      <article class="text" lang="{lang}">
-{body_html}
-      </article>
-      <p class="rd-end mn">END OF TEXT · {esc(w['title'].upper())} · {esc(by.upper())}</p>
-      {pn}
-    </div>
-  </div>
-</section>
-<button type="button" class="rd-paper-t rd-paper-f mn" data-paper aria-pressed="false"><i aria-hidden="true"></i><span>PAPER MODE</span></button>
-<script>
-(function () {{
-  var root = document.documentElement, btns = document.querySelectorAll('[data-paper]');
-  function show(on) {{ btns.forEach(function (b) {{ b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.querySelector('span').textContent = on ? 'DARK MODE' : 'PAPER MODE'; }}); }}
-  show(root.classList.contains('paper'));
-  btns.forEach(function (b) {{ b.addEventListener('click', function () {{
-    var on = !root.classList.contains('paper');
-    root.classList.toggle('paper', on); show(on);
-    try {{ localStorage.setItem('tia-read', on ? 'paper' : 'dark'); }} catch (e) {{}}
-  }}); }});
-}})();
-</script>"""
+    c = colour_of(a['slug'], byslug)
+    kick = (esc(a['grp']['title']) if a.get('grp') else esc(a['tg'].title())) + ' · Full text'
+    nnotes = sum(1 for kk, v in items if kk == 'p' and NOTE_RE.match(v))
+    nh2 = sum(1 for _, l in toc if not l[:1] in ' \xa0')
+    facts = [f'{nwords:,} words', f'{nh2} chapters' if nh2 > 1 else '', f'{rd_minutes(round(nwords / 230))} reading',
+             f'{rd_minutes(round(nwords / 160))} listening', f'{nnotes:,} notes' if nnotes else '', 'English' if lang == 'en' else 'Deutsch']
+    de = f'<a class="dk-btn alt" href="{WK_URL}{w["de"]}/">German original</a>' if w.get('de') else ''
+    actions = (f'<a class="dk-btn" href="#p1" data-rd-start>Start reading</a><button type="button" class="dk-btn alt" data-rd-listen>▶ Listen</button>'
+               f'<a class="dk-btn alt" href="{epub}" download>EPUB</a><button type="button" class="dk-btn alt" data-rd-print>PDF</button>'
+               f'<a class="dk-btn alt" href="{w["slug"]}.txt" download>Text file</a>{de}')
+    bust = (f'<a class="rd-bust" href="{a["url"]}" aria-label="{attr(a["display"])}">{bust_img(a)}<span class="dk-plinth"></span></a>' if a.get('img') else '')
+    body = reader_page(
+        crumbs_html=crumbs(*([('Archive', '/archive/')] + ([('Other thinkers', NM_HOME)] if a.get('nm') else []) + [(a['display'], a['url']), (w['title'], None)])),
+        colour=c, kick=kick, title=w['title'], sub=f'<p class="rd-sub">{esc(w["subtitle"])}</p>' if w.get('subtitle') else '',
+        by_line=f'{esc(by)} · {esc(w["year"])}', ed_html=f'{esc(w["edition"])} {rights_html(w)}', facts=facts, actions=actions,
+        toc=toc, body_html=body_html, lang=lang, tid=w['id'],
+        meta={'id': w['id'], 'title': w['title'], 'by': by, 'url': w['path'], 'c': c, 'year': w['year'], 'passages': find_passages(w['id'], index)},
+        pn=pn, end=f'End of text · {esc(w["title"])} · {esc(by)}', bust=bust)
     title = f'{w["title"]} · {by} · TIA Archive'
-    desc = f'Full text of {w["title"]} ({w["year"]}) by {by}. {w["edition"]} Free to read and download.'
-    out = page(title, desc, w['path'], body, css=READER_CSS, current_label=f'/ARCHIVE/{a["short"]}',
-               foot_label='INVARIANCETECH.INFO' + w['path'].rstrip('/').upper())
+    desc = f'Full text of {w["title"]} ({w["year"]}) by {by}. {w["edition"]} Free to read, listen to and download.'
+    out = page(title, desc, w['path'], body, reader=True, head=READ_PREFS,
+               scripts=f'<script src="/assets/tia-reader.js?v={READER_JS_V}" defer></script>\n')
     (folder / 'index.html').write_text(out, encoding='utf-8')
     return nwords
 
@@ -1041,7 +1014,6 @@ def build_author(a, prev_a, next_a, byslug, cols):
     shared = [w for o in byslug.values() if o['slug'] != a['slug'] for w in o['works'] if a['slug'] in w.get('with', []) + w.get('see', [])]
     allw = sorted(a['works'] + shared, key=lambda w: (year0(w['year']), w['title']))
     nh = len(hosted) + sum(1 for w in shared if w['kind'] == 'hosted')
-    nl = len(linked) + sum(1 for w in shared if w['kind'] == 'link')
     years = [year0(w['year']) for w in allw]
     mycols = [c for c in cols if any(a['slug'] in w['authors'] for w in c['works'])]
     note = f'<p class="note"><b>COPYRIGHT</b>{esc(a["note"])}</p>' if a.get('note') else ''
@@ -1050,54 +1022,57 @@ def build_author(a, prev_a, next_a, byslug, cols):
     soon_box = ''
     for d in sorted({w['soon'] for w in soon}):
         mine = [w for w in soon if w['soon'] == d]
-        soon_box += (f'<div class="soon-box it-rv"><p class="mn sec-h">ARRIVING {soon_label(d).upper()} <span data-until="{d}"></span></p>'
+        soon_box += (f'<div class="soon-box"><p class="sec-h">Arriving {soon_label(d)} <span data-until="{d}"></span></p>'
                      + (f'<p class="lede">{esc(SOON_NOTE[d])}</p>' if d in SOON_NOTE else '')
                      + ''.join(soon_item(w, byslug, a['slug']) for w in mine) + '</div>')
     colrows = '\n      '.join(collection_row(c) for c in mycols)
     bib_years = [i['y'] for i in a['bib']] or years
     bib_y0, bib_y1 = min(bib_years + years), max(bib_years + years)
-    cw_link = (f'<a class="au-cw" href="{a["url"]}works/">Complete works <small>{len(a["bib"]):,} ITEMS →</small></a>' if a['bib'] else '')
+    cw_link = (f'<a class="au-cw" href="{a["url"]}works/">Complete works <small>{len(a["bib"]):,} items →</small></a>' if a['bib'] else '')
     if a.get('wk'):
-        cw_link += (f'<a class="au-cw au-wk" href="{WK_URL}">In German <small>{a["wk"]:,} ORIGINAL TEXTS →</small></a>')
-    cw_more = (f'<a class="row" href="{a["url"]}works/" style="color: #FF5A60"><span>ALL {len(a["bib"]):,} {"WORKS AND LETTERS" if any(i["k"] == "letter" for i in a["bib"]) else "ITEMS"}, BY DATE</span><span class="ld"></span><span>[COMPLETE WORKS →]</span></a>' if a['bib'] else '')
-    body = f"""<section style="position: relative; overflow: hidden; border-bottom: 1px solid #2B1B1D">
-  <div class="wrap" style="padding-top: 26px; padding-bottom: clamp(40px, 5vw, 64px)">
-    {crumbs(*([('ARCHIVE', '/archive/')] + ([('NON-MARXISTS', NM_HOME)] if a.get('nm') else []) + [(a['short'], None)]))}
-    <div class="au-grid">
-      <div class="dos-img au-img">{bust_img(a, a['alt'])}<span class="hc tl"></span><span class="hc tr"></span><span class="hc bl"></span><span class="hc br"></span>{f'<span class="co r" aria-hidden="true" style="top: 22%; right: 10px"><b>{a["hex"]}</b><i></i></span>' if a['img'] else ''}<span class="it-bscan" aria-hidden="true" style="position: absolute; left: 0; right: 0; height: 2px; background: #FF5A60; box-shadow: 0 0 10px rgba(232, 34, 42, 0.8)"></span></div>
-      <div style="min-width: 0">
-        <span class="tag">{f"{a['group']} · {esc(a['grp']['title'].upper())}" if a.get('nm') else f"SUBJECT {a['num']} · {a['tg']}"}</span>
-        <h1 class="dh it-glitch shade" style="margin: 18px 0 0; font-size: clamp(36px, 5vw, 78px); line-height: 0.98; color: #F2ECE4">{a['name']}</h1>
-        <p class="src shade">{a['yr']}</p>
-        <p class="shade" style="margin: 20px 0 0; max-width: 640px; font-size: 19px; color: #ECE4DC">{a['role']}</p>
-        <div class="stats"><div><b>{len(a['bib']):,}</b><span>ITEMS FILED</span></div><div><b>{nh}</b><span>FULL TEXTS HERE</span></div><div><b>{bib_y0}</b><span>FIRST ITEM</span></div><div><b>{bib_y1}</b><span>LAST ITEM</span></div></div>
-        {cw_link}
-        <p class="mn" style="margin: 16px 0 0; font-size: 14px; letter-spacing: 0.12em"><a href="{attr(a['mia'])}" target="_blank" rel="noopener" style="color: #FF5A60">{f"{a['short']} ON MARXISTS.ORG" if 'marxists.org' in a['mia'] else re.sub(r'^https?://(www[.])?', '', a['mia']).strip('/').upper()} ↗</a></p>
-      </div>
+        cw_link += f'<a class="au-cw au-wk" href="{WK_URL}">In German <small>{a["wk"]:,} original texts →</small></a>'
+    cw_more = (f'<a class="row" href="{a["url"]}works/"><span>All {len(a["bib"]):,} {"works and letters" if any(i["k"] == "letter" for i in a["bib"]) else "items"}, by date</span><span class="ld"></span><span>[COMPLETE WORKS →]</span></a>' if a['bib'] else '')
+    c = colour_of(a['slug'], byslug)
+    tag = f"{a['group']} · {esc(a['grp']['title'])}" if a.get('nm') else f"No. {a['num']} · {a['tg'].title()}"
+    mia = f"{a['display']} on marxists.org" if 'marxists.org' in a['mia'] else re.sub(r'^https?://(www[.])?', '', a['mia']).strip('/')
+    legend = ' · '.join(x for x in [
+        '<span style="color: #34CFB0">[READ →]</span> full text on this site' if any(w['kind'] == 'hosted' for w in allw) else '',
+        '[MIA ↗] opens the Marxists Internet Archive' if any('marxists.org' in w.get('url', '') for w in allw if w['kind'] == 'link') else '',
+        '[LINK ↗] opens another site' if any('marxists.org' not in w.get('url', 'marxists.org') for w in allw if w['kind'] == 'link') else ''] if x)
+    if soon:
+        legend += ' · <span style="color: #F2C14E">[SOON]</span> full text here from ' + soon_label(soon[0]['soon'])
+    pn = (f'<div class="pn"><a href="{prev_a["url"]}">← {esc(prev_a["display"])}</a><a href="{NM_HOME}">All other thinkers</a><a href="{next_a["url"]}">{esc(next_a["display"])} →</a></div>' if a.get('nm') else
+          f'<div class="pn"><a href="{prev_a["url"]}">← No. {prev_a["num"]} · {esc(prev_a["display"])}</a><a href="/archive/">Index</a><a href="{next_a["url"]}">No. {next_a["num"]} · {esc(next_a["display"])} →</a></div>')
+    body = f"""<div class="dk-main au" style="--c: {c}">
+  <div style="padding-top: 30px">{crumbs(*([('Archive', '/archive/')] + ([('Other thinkers', NM_HOME)] if a.get('nm') else []) + [(a['display'], None)]))}</div>
+  <section class="au-grid">
+    <div class="au-img">{bust_img(a, a['alt'])}<span class="dk-plinth"></span></div>
+    <div style="min-width: 0">
+      <span class="tag">{tag}</span>
+      <h1 class="dh au-h1">{a['name']}</h1>
+      <p class="src">{a['yr']}</p>
+      <p class="au-role">{a['role']}</p>
+      <div class="stats"><div><b>{len(a['bib']):,}</b><span>Items filed</span></div><div><b>{nh}</b><span>Full texts here</span></div><div><b>{bib_y0}</b><span>First item</span></div><div><b>{bib_y1}</b><span>Last item</span></div></div>
+      <div class="au-links">{cw_link}</div>
+      <p class="au-mia"><a href="{attr(a['mia'])}" target="_blank" rel="noopener">{esc(mia)} ↗</a></p>
     </div>
-  </div>
-</section>
-
-<section class="grid-bg" style="position: relative; overflow: hidden; background-color: rgba(12, 7, 8, 0.84)">
-  <div class="wrap" style="padding-top: 44px; padding-bottom: clamp(56px, 7vw, 96px)">
+  </section>
+  <section class="dk-sec">
     {note}
     {soon_box}
-    <div class="it-rv">
-      <p class="mn sec-h">KEY WORKS · IN ORDER</p>
+    {sec_head('I', 'Key works', 'In order of writing.', c)}
+    <div>
       {rows}
       {cw_more}
-      <p class="mn" style="margin: 14px 0 0; font-size: 13px; letter-spacing: 0.1em; color: #A89C95">{' · '.join(x for x in ['<span style="color: #39D98A">[READ →]</span> FULL TEXT ON THIS SITE' if any(w['kind'] == 'hosted' for w in allw) else '', '<span>[MIA ↗]</span> OPENS THE MARXISTS INTERNET ARCHIVE' if any('marxists.org' in w.get('url', '') for w in allw if w['kind'] == 'link') else '', '<span>[LINK ↗]</span> OPENS ANOTHER SITE' if any('marxists.org' not in w.get('url', 'marxists.org') for w in allw if w['kind'] == 'link') else ''] if x)}{' · <span style="color: #F5B83D">[SOON]</span> FULL TEXT HERE FROM ' + soon_label(soon[0]['soon']).upper() if soon else ''}</p>
+      <p class="au-legend">{legend}</p>
     </div>
-    {f'<div class="it-rv" style="margin-top: 48px"><p class="mn sec-h">FILED IN COLLECTIONS</p>{colrows}</div>' if colrows.strip() else ''}
-    {f'<div class="pn mn"><a href="{prev_a["url"]}">← {esc(prev_a["short"])}</a><a href="{NM_HOME}">ALL NON-MARXISTS</a><a href="{next_a["url"]}">{esc(next_a["short"])} →</a></div>' if a.get('nm') else
-     f'<div class="pn mn"><a href="{prev_a["url"]}">← SUBJECT {prev_a["num"]} · {prev_a["short"]}</a><a href="/archive/">INDEX</a><a href="{next_a["url"]}">SUBJECT {next_a["num"]} · {next_a["short"]} →</a></div>'}
-  </div>
-</section>"""
-    ticker = (f"{a['group']} /// NON-MARXISTS · {a['grp']['title'].upper()}" if a.get('nm') else f"DOSSIER {a['num']}") + \
-        f" /// {html.unescape(a['name'])} /// {html.unescape(a['yr'])} /// {len(a['bib']):,} ITEMS FILED /// {nh} FULL TEXTS ///" + ('' if a.get('nm') else f" {a['tg']} ///")
+  </section>
+  {f'<section class="dk-sec">{sec_head("II", "Collections", "Where these works are filed.", "#F2C14E")}<div>{colrows}</div></section>' if colrows.strip() else ''}
+  {pn}
+</div>"""
     title = f'{a["display"]} · TIA Archive'
     desc = f'{html.unescape(a["role"])} Works by {a["display"]} in order, with full texts and sources.'
-    out = page(title, desc, a['url'], body, css=CW_CSS, ticker=ticker, current_label=f'/ARCHIVE/{a["short"]}', bg=POSTER[a['slug']])
+    out = page(title, desc, a['url'], body, css=AU_CSS)
     d = ROOT / 'archive' / a['slug']
     d.mkdir(parents=True, exist_ok=True)
     (d / 'index.html').write_text(out, encoding='utf-8')
@@ -1137,45 +1112,72 @@ def build_collection(c, byslug, cols):
     (d / 'index.html').write_text(out, encoding='utf-8')
 
 
+INDEX_CSS = """
+.ar-form { display: flex; flex-wrap: wrap; gap: 12px; width: 100%; max-width: 780px; margin-top: 4px; }
+.ar-note { margin: -6px 0 0; color: var(--dim); font-size: 12px; }
+.ar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 20px; }
+.ar-block[hidden] { display: none; }
+.nm-g { --c: var(--red); display: flex; flex-direction: column; gap: 18px; margin-top: 30px; }
+.nm-g > h3 { display: flex; align-items: center; gap: 14px; margin: 0; color: var(--c); font-weight: 700; font-size: 22px; letter-spacing: 0.14em; text-transform: uppercase; }
+.nm-g > h3 .n { font-size: 14px; letter-spacing: 0.16em; opacity: 0.8; }
+.nm-g > h3::after { content: ""; flex: 1; height: 9px; background: linear-gradient(var(--c), var(--c)) 0 0/100% 1px no-repeat, linear-gradient(var(--c), var(--c)) 0 4px/100% 1px no-repeat, linear-gradient(var(--c), var(--c)) 0 8px/100% 1px no-repeat; }
+.nm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 18px; }
+.nm-dos .dos-img { height: 220px; }
+.nm-dos .dos-body h3 { font-size: 21px; }
+.tl-fig { margin: 0; padding: 18px 18px 10px; background: var(--panel); border: 1px solid var(--line); overflow-x: auto; }
+.tl-p a:hover text, .tl-p a:focus text { fill: #FFFFFF; }
+#ar-results { padding-top: 40px; scroll-margin-top: 30px; }
+#ar-results[hidden] { display: none; }
+"""
+
+
 def build_index(authors, byslug, works, cols, nm=None):
     every = authors
     authors = [a for a in every if not a.get('nm')]            # the Index of Marxists proper
     nm_people = nm['people'] if nm else []                      # with the dossiers filed among them
-    nm_works = [w for p in nm_people for w in p['works']]
     own_nm = [w for p in nm_people if not p.get('author') for w in p['works']]
     hosted = sorted([w for w in list(works.values()) + own_nm if w['kind'] == 'hosted'], key=lambda w: (year0(w['year']), w['title']))
     nh = len(hosted)
-    mworks = {k: w for k, w in works.items() if not byslug[w['author']].get('nm')}
-    nworks = len(works) + len(own_nm)
-    mh = sum(1 for w in mworks.values() if w['kind'] == 'hosted')
-    nmh = sum(1 for w in nm_works if w['kind'] == 'hosted')
-    t = ARCH_TPL
-    # hero: counts and a real search form
-    t = t.replace('SRC: TIA ARCHIVE · 12 SUBJECTS · 7 TENDENCIES · 1770 — 1971',
-                  f'SRC: TIA ARCHIVE · {len(authors)} MARXISTS · {len(mworks)} WORKS · {mh} FULL TEXTS · {len({a["tendency"] for a in authors})} TENDENCIES')
-    t = t.replace('/// 1770 — 1971 ///', f'/// {len(mworks)} WORKS /// {mh} FULL TEXTS /// {len(nm_people)} NON-MARXISTS ///')
-    for a in every:
-        if a.get('nm'):
-            t = re.sub(r'(INDEX OF MARXISTS ///[^<]*?) · ' + re.escape(a['short']) + r'(?= ·)', r'\1', t)
-            t = re.sub(r'(INDEX OF MARXISTS ///[^<]*?/// )' + re.escape(a['short']) + r' · ', r'\1', t)
-    t = t.replace('/// 12 SUBJECTS ///', f'/// {len(authors)} SUBJECTS ///')
-    t = t.replace('/// 7 TENDENCIES ///', f'/// {len({a["tendency"] for a in authors})} TENDENCIES ///')
-    t = t.replace('Every major thinker, filed by tendency. Open a dossier to read their works in order, from the first article to the last letter.',
-                  'Every major Marxist, filed by tendency. Open a dossier for their works in order. Texts in the public domain, and a few public-domain originals in freely licensed translations, are here in full and searchable; the rest link to the Marxists Internet Archive.')
-    search = f"""<form role="search" id="ar-form" action="/archive/" method="get" style="flex: 1 1 360px; min-width: 0; padding: 20px; background: rgba(9, 5, 6, 0.82); border: 1px solid #3A2326">
-      <label for="ar-q" class="mn" style="display: block; font-size: 14px; letter-spacing: 0.14em; color: #A89C95">&gt; QUERY THE ARCHIVE</label>
-      <div style="display: flex; gap: 10px; margin-top: 12px">
-        <input id="ar-q" name="q" type="search" autocomplete="off" placeholder="Name, work, year or phrase" style="flex: 1; min-width: 0; min-height: 52px; box-sizing: border-box; padding: 0 14px; background: #090506; border: 2px solid #3A2326; color: #F2ECE4; font-family: Inter, sans-serif; font-size: 17px">
-        <button type="submit" style="min-height: 52px; padding: 0 20px; border: 0; background: #C81D25; color: #FFFFFF; font-family: Inter, sans-serif; font-weight: 800; font-size: 16px; cursor: pointer">Search</button>
-      </div>
-      <p class="mn" style="margin: 12px 0 0; font-size: 12px; letter-spacing: 0.1em; color: #A89C95">SEARCHES {sum(len(a['bib']) for a in every):,} TITLES AND THE FULL TEXT OF {nh} WORKS</p>
-    </form>"""
-    t = re.sub(r'<div role="search".*?</button>\n      </div>\n    </div>', lambda m: search, t, count=1, flags=re.S)
-    results = """
-<section id="ar-results" hidden style="background: #0C0708; border-bottom: 1px solid #2B1B1D">
-  <div class="wrap" style="padding-top: 32px; padding-bottom: 40px">
+    ntend = len({a['tendency'] for a in authors})
+    groups = [g for g in (nm['groups'] if nm else []) if g['people']]
+    counts = {k: sum(1 for a in authors if a['tendency'] == k) for k, _ in CHIPS}
+
+    def chip(k, label, n, c):
+        on = k == 'all'
+        return (f'<button type="button" class="chip{" on" if on else ""}" data-f="{k}" aria-pressed="{"true" if on else "false"}" style="--c: {c}">'
+                f'{dm() if k != "all" else ""}{label}<span>{n}</span></button>')
+    chips = [chip('all', 'All', len(authors) + len(nm_people), RED)]
+    chips += [chip(k, label, counts[k], TEND_C.get(k, RED)) for k, label in CHIPS if k != 'all' and counts.get(k)]
+    if nm:
+        chips += ['<span class="chip-br" aria-hidden="true"></span>', chip('nm', 'Other thinkers', len(nm_people), IVORY)]
+        chips += [chip(g['slug'], g['title'].replace('The ', ''), len(g['people']), GROUP_C.get(g['slug'], IVORY)) for g in groups]
+    cards = '\n'.join(dossier_card(a, i) for i, a in enumerate(authors))
+    gsec = '\n'.join(f"""      <div class="ar-block nm-g" id="g-{g['slug']}" style="--c: {GROUP_C.get(g['slug'], IVORY)}">
+        <h3>{esc(g['title'])} <span class="n">· {len(g['people'])}</span></h3>
+        <div class="nm-grid">
+{chr(10).join(nm_card(p, i) for i, p in enumerate(g['people']))}
+        </div>
+      </div>""" for g in groups)
+    text_rows = '\n      '.join(work_row(w, byslug, show_author=True) for w in hosted)
+    col_rows = '\n      '.join(collection_row(c) for c in cols)
+    ntitles = sum(len(a['bib']) for a in every)
+    body = f"""<div class="dk-main">
+  <section class="dk-hero">
+    <p class="dk-kick">{dm()}I · Archive{dm()}</p>
+    <h1 class="dk-h1">Archive</h1>
+    <p class="dk-lede">Every writer's works listed by date, with the full text wherever copyright allows.</p>
+    <form role="search" id="ar-form" class="ar-form" action="/archive/" method="get">
+      <label for="ar-q" class="sr">Search the archive</label>
+      <input id="ar-q" name="q" type="search" class="dk-input" autocomplete="off" placeholder="Name, work, year or phrase">
+      <button type="submit" class="dk-btn">Search</button>
+    </form>
+    <p class="lb ar-note">Searches {ntitles:,} titles and the full text of {nh} works</p>
+    <div class="dk-chips" role="group" aria-label="Filter by tendency">{''.join(chips)}</div>
+  </section>
+
+  <section id="ar-results" hidden>
     <div class="res-box" aria-live="polite">
-      <div class="res-head mn"><span id="ar-status">SEARCHING</span><button type="button" id="ar-clear" class="chip">CLEAR ×</button></div>
+      <div class="res-head"><span id="ar-status">SEARCHING</span><button type="button" id="ar-clear" class="chip">Clear ×</button></div>
       <div class="scan-bar" aria-hidden="true"><i id="ar-bar"></i></div>
       <div id="ar-cat"></div>
       <div id="ar-bib"></div>
@@ -1183,77 +1185,43 @@ def build_index(authors, byslug, works, cols, nm=None):
       <div id="ar-full"></div>
       <div id="ar-defull"></div>
     </div>
-  </div>
-</section>
-"""
-    t = t.replace('<div aria-hidden="true" class="sec-bg" style="background-image: url(\'/assets/bg_archivepage.webp\')"></div>',
-                  '', 1)
-    t = t.replace('<h1 class="dh it-glitch" style="margin: 18px 0 0; font-size: clamp(38px, 5.4vw, 86px)', '<h1 class="dh it-glitch shade" style="margin: 18px 0 0; font-size: clamp(38px, 5.4vw, 86px)', 1)
-    t = t.replace('<p style="margin: 22px 0 0; max-width: 620px; font-size: 19px; color: #DCD2CA">', '<p style="margin: 22px 0 0; max-width: 620px; padding: 14px 16px; background: rgba(9, 5, 6, 0.72); border-left: 2px solid #E8222A; font-size: 19px; color: #ECE4DC">', 1)
-    hero_end = t.index('</section>', t.index('id="ar-form"')) + len('</section>')
-    t = t[:hero_end] + '\n' + results + t[hero_end:]
+  </section>
 
-    # main section: filters, timeline, dossiers, texts, collections
-    counts = {k: sum(1 for a in authors if a['tendency'] == k) for k, _ in CHIPS}
-    counts['all'] = len(authors) + len(nm_people)
-    chip = lambda k, label, n, cls='': (f'<button type="button" class="chip{cls}{" on" if k == "all" else ""}" data-f="{k}" '
-                                         f'aria-pressed="{"true" if k == "all" else "false"}">{label}<span>{n}</span></button>')
-    chips = '\n      '.join(chip(k, label, counts[k]) for k, label in CHIPS if counts[k])
-    if nm:
-        chips += ('\n      <span class="chip-br" aria-hidden="true"></span>\n      ' + chip('nm', 'NON-MARXISTS', len(nm_people), ' nmc') + '\n      ' +
-                  '\n      '.join(chip(g['slug'], g['title'].upper().replace('THE ', ''), len(g['people']), ' nmc') for g in nm['groups'] if g['people']))
-    cards = '\n\n'.join(dossier_card(a, i) for i, a in enumerate(authors))
-    nm_cards = '\n\n'.join(nm_card(p, i % 4) for i, p in enumerate(nm_people))
-    text_rows = '\n      '.join(work_row(w, byslug, show_author=True) for w in hosted)
-    col_rows = '\n      '.join(collection_row(c) for c in cols)
-    main = f"""<section class="grid-bg" style="position: relative; overflow: hidden; background-color: rgba(12, 7, 8, 0.84)">
-  <div class="wrap" style="padding-top: 36px; padding-bottom: clamp(56px, 7vw, 96px)">
-    {build_timeline(authors, nm)}
-
-    <div class="ar-block" id="marxists">
-      <header class="ar-bh"><h2 class="mn">THE MARXISTS · {len(authors)} DOSSIERS</h2><p>The Index proper, filed by tendency.</p></header>
-      <div id="ar-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 20px; margin-top: 22px">
-
+  <section class="dk-sec ar-block" id="marxists">
+    {sec_head('II', 'Index of Marxists', f'{len(authors)} Marxists in {ntend} tendencies; the colour of each card is its tendency.')}
+    <div id="ar-grid" class="ar-grid">
 {cards}
-      </div>
     </div>
-{f'''
-    <div class="ar-block" id="non-marxists">
-      <header class="nm-hero">
-        <span class="tag nm-tag">FILE 01-B · OUTSIDE THE INDEX</span>
-        <h2 class="dh">INDEX OF NON-MARXISTS</h2>
-        <p class="src">SRC: TIA ARCHIVE · {len(nm_people)} NON-MARXISTS · {len(nm_works)} WORKS · {nmh} FULL TEXTS · {sum(1 for g in nm['groups'] if g['people'])} GROUPS</p>
-        <p class="nm-lede">{esc(nm['intro'])} Open a file for their works in order; texts in the public domain are here in full and searchable, the rest link to the Marxists Internet Archive or the published text.</p>
-      </header>
-      <div class="nm-grid" style="grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 20px">
+  </section>
 
-{nm_cards}
-      </div>
-    </div>''' if nm else ''}
+  <section class="dk-sec" id="lifespans">
+    {sec_head('III', 'Lifespans', 'Everyone in the archive, grouped by current. The Marxists carry their tendency colours.', '#B48CFF')}
+    {build_timeline(authors, nm)}
+  </section>
 
-    <div class="it-rv" id="texts" style="margin-top: 56px">
-      <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px; border-bottom: 1px solid #3A2326; padding-bottom: 10px">
-        <p class="mn" style="margin: 0; font-size: 18px; letter-spacing: 0.1em">READING ROOM · {nh} FULL TEXTS</p>
-        <span class="mn" style="font-size: 13px; letter-spacing: 0.1em; color: #A89C95">PUBLIC DOMAIN OR CC BY-SA · FREE TO READ AND DOWNLOAD</span>
-      </div>
+  <section class="dk-sec ar-block" id="non-marxists">
+    {sec_head('IV', 'Other thinkers', f'{len(nm_people)} writers and leaders filed outside the Index of Marxists, in {len(groups)} groups.', '#FF8C42')}
+{gsec}
+  </section>
+
+  <section class="dk-sec" id="texts">
+    {sec_head('V', 'Reading room', f'{nh} full texts, free to read, listen to and download.', '#34CFB0')}
+    <div>
       {text_rows}
     </div>
+  </section>
 
-    <div class="it-rv" id="collections" style="margin-top: 56px">
-      <p class="mn sec-h">COLLECTIONS</p>
+  <section class="dk-sec" id="collections">
+    {sec_head('VI', 'Collections', 'Works grouped by period and current.', '#F2C14E')}
+    <div>
       {col_rows}
     </div>
-  </div>
-</section>"""
-    start = t.index('<section class="grid-bg" style="background-color: #0C0708">')
-    end = t.index('</section>', t.index('COL-08')) + len('</section>')
-    t = t[:start] + main + t[end:]
-    t = t.replace('</style>', EXTRA_CSS + NM_CSS + AR_CSS + '</style>', 1)
-    t = t.replace('<body>\n<div style="position: relative; background: #090506;', '<body>\n' + page_bg(INDEX_POSTER) + '<div style="position: relative;', 1)
-    assert 'class="page-bg"' in t
-    t = t.replace(re.search(r'<link href="https://fonts.googleapis.com/css2[^>]*>', t).group(), FONTS.split('\n')[1])
-    t = t.replace('</body>', f'<script src="/assets/archive.js?v={ARCHIVE_JS_V}" defer></script>\n<script src="/assets/tia-media.js" defer></script>\n</body>')
-    (ROOT / 'archive' / 'index.html').write_text(t, encoding='utf-8')
+  </section>
+</div>"""
+    out = page('Index of Marxists · TIA Archive',
+               'Every major Marxist, filed by tendency, with complete works by date, full texts to read, hear and download, and a timeline of everyone in the archive.',
+               '/archive/', body, css=INDEX_CSS)
+    (ROOT / 'archive' / 'index.html').write_text(out, encoding='utf-8')
 
 
 HOME_DESC = ('An open archive of world Marxism: the classics in full, the complete works of each writer by date, '
@@ -1275,74 +1243,229 @@ def home_head(t, title, desc, path):
     return t
 
 
+HOME_CSS = """
+.hm-arch { position: relative; width: 100%; max-width: 900px; aspect-ratio: 900 / 592; }
+.hm-arch .dk-arch { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hm-arch img { position: absolute; left: 50%; bottom: 5.4%; width: 31%; height: auto; transform: translateX(-50%); }
+.hm-h1 { margin: 6px 0 0; font-weight: 700; font-size: clamp(44px, 7.4vw, 96px); line-height: 0.9; letter-spacing: 0.06em; text-transform: uppercase; }
+.hm-act { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.hm-q { display: flex; gap: 10px; width: 100%; max-width: 560px; }
+.hm-q .dk-input { min-height: 46px; font-size: 17px; }
+.hm-q .dk-btn { min-height: 46px; padding: 0 20px; font-size: 14px; }
+.hm-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; padding-top: 40px; }
+.hm-stats > div { text-align: center; }
+.hm-stats .in { padding: 20px 22px 24px; }
+.hm-stats b { display: block; font-weight: 700; font-size: 56px; line-height: 0.9; color: var(--c); }
+.hm-stats span { display: block; margin-top: 10px; font-weight: 600; font-size: 14px; letter-spacing: 0.22em; text-transform: uppercase; }
+.hm-today { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 18px; padding-top: 18px; }
+.hm-in { padding: 20px 24px 24px; }
+.hm-in > .lb { margin: 0 0 12px; display: flex; align-items: center; gap: 10px; color: var(--c); }
+.hm-list, .hm-otd-l { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.dk-cr { display: flex; flex-direction: column; gap: 6px; padding: 10px 14px; border-left: 3px solid var(--c); }
+.dk-cr:hover { background: var(--slab); }
+.dk-cr b { font-weight: 700; font-size: 18px; line-height: 1.15; letter-spacing: 0.04em; text-transform: uppercase; }
+.dk-cr small { font-size: 15px; color: var(--dim); }
+.dk-cr em { font-style: normal; font-weight: 600; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--c); }
+.mini-bar { position: relative; display: block; height: 9px; background: repeating-linear-gradient(90deg, var(--c) 0 2px, transparent 2px 6px); }
+.mini-bar i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--c); }
+.mini-bar u { position: absolute; top: -2px; bottom: -2px; width: 2px; background: #000000; }
+.hm-note { margin: 12px 0 0; font-size: 15px; color: var(--dim); }
+.hm-note[hidden] { display: none; }
+.hm-otd-l li { display: flex; gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--faint); }
+.hm-otd-l li.none { color: var(--dim); border: 0; }
+.hm-otd-l .y { flex: none; width: 46px; font-weight: 700; color: var(--c, var(--red)); }
+.hm-otd-l .t { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.hm-otd-l .t a { font-size: 17px; line-height: 1.3; }
+.hm-otd-l small { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--c, var(--dim)); }
+.hm-otd-l small .dm { --s: 7px; }
+.hm-legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 26px; font-weight: 600; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; }
+.hm-legend li { display: inline-flex; align-items: center; gap: 9px; color: var(--c); }
+.hm-busts { display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 40px 20px; }
+.hm-busts a { --c: var(--red); display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.hm-busts img { width: 100%; aspect-ratio: 3 / 4; object-fit: contain; object-position: bottom; }
+.hm-busts .n { margin-top: 4px; font-weight: 600; font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase; }
+.hm-busts .tg { font-weight: 600; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c); }
+.hm-busts a:hover .n { color: #FFFFFF; }
+.hm-wall { margin: 0 -24px; overflow: hidden; display: flex; flex-direction: column; gap: 20px; }
+@keyframes hm-pw { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.hm-pw { display: flex; width: max-content; animation: hm-pw 90s linear infinite; }
+.hm-pw.rev { animation-duration: 105s; animation-direction: reverse; }
+.hm-wall:hover .hm-pw, .hm-wall:focus-within .hm-pw { animation-play-state: paused; }
+.hm-pw img { flex: none; width: 210px; height: 263px; object-fit: cover; margin-right: 20px; padding: 6px; background: #000000; border: 1px solid var(--c); box-sizing: content-box; }
+.hm-series { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 26px; font-weight: 600; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; }
+.hm-series span { display: inline-flex; align-items: center; gap: 9px; color: var(--c); }
+.hm-games { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; }
+.hm-games a { display: flex; flex-direction: column; }
+.hm-games .in { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 20px 22px 24px; }
+.hm-games .rn { font-weight: 700; font-size: 44px; line-height: 0.85; color: transparent; -webkit-text-stroke: 1.5px var(--c); }
+.hm-games b { font-weight: 700; font-size: 23px; line-height: 1.05; letter-spacing: 0.06em; text-transform: uppercase; }
+.hm-games p { margin: 0; font-size: 17px; line-height: 1.4; }
+.hm-games em { margin-top: auto; padding-top: 10px; font-style: normal; font-weight: 600; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--c); }
+.hm-games a:hover b { color: #FFFFFF; }
+@media (max-width: 700px) { .hm-wall { margin: 0 -6px; } .hm-pw img { width: 150px; height: 188px; margin-right: 14px; } .hm-stats b { font-size: 46px; } }
+@media (prefers-reduced-motion: reduce) { .hm-pw { animation: none; } .hm-wall { overflow-x: auto; } }
+"""
+SERIES = {'mon': ('Monumental', '#FF2A2A'), 'hp': ('Historically progressive', '#F2C14E'), 'rom': ('Romantic', '#FF4FA3'),
+          'audit': ('The Audit', '#4DA3FF'), 's3': ('Series 03', '#34CFB0'), 'min': ('Dossiers', IVORY)}
+WALL = [[('p_mon_lenin_head', 'mon', 'Monumental, giant Lenin head'), ('p_hp_napoleon', 'hp', 'Historically progressive, Napoleon at Arcole'),
+         ('p_rom_come_back', 'rom', 'Come back to me'), ('p_mon_worker_kolkhoz', 'mon', 'Monumental, Worker and Kolkhoz Woman'),
+         ('p_nine_days', 's3', 'Nine days'), ('p_share_the_land', 's3', 'Share the land'), ('p_mon_tiananmen', 'mon', 'Monumental, Tiananmen fireworks'),
+         ('p_rom_romantics', 'rom', 'Make more Romantics'), ('p_audit_no_country', 'audit', 'The Audit, 195 borders, 1 class'),
+         ('p_mon_motherland_flags', 'mon', 'Monumental, the Motherland Calls between red flags'), ('p_min_marx', 'min', 'Karl Marx, a red bust on black'),
+         ('p_min_luxemburg', 'min', 'Rosa Luxemburg, a red bust on black'), ('p_min_bukharin', 'min', 'Nikolai Bukharin, a red bust on black')],
+        [('p_mon_marx_chemnitz', 'mon', 'Monumental, the Marx head in Chemnitz'), ('p_hp_marianne', 'hp', 'Historically progressive, Marianne'),
+         ('p_rom_five_year', 'rom', 'Our five-year plan'), ('p_mon_moon', 'mon', 'Monumental, Lenin moon over the city'),
+         ('p_mon_magnitogorsk', 'mon', 'Monumental, Magnitogorsk monument'), ('p_raise_it_higher', 's3', 'Raise it higher'),
+         ('p_mon_towers', 'mon', 'Monumental, towers lit with the hammer and sickle'), ('p_mon_motherland_sunset', 'mon', 'Monumental, the Motherland Calls at sunset'),
+         ('p_mon_motherland_bw', 'mon', 'Monumental, Mamayev Kurgan in black and white')]]
+GAMES_LIST = [('plan1', 'I', 'Plan/1', 'Run an economy without money for five years.', 'Three minutes'),
+              ('behind-jupiter', 'II', 'Behind Jupiter', 'An arcade shooter set in the world of USSR 2089.', 'Four minutes'),
+              ('red-moon', 'III', 'Red Moon Terminal', 'Decode seven packets and recover the missing log.', 'Saved on your device'),
+              ('wither', 'IV', 'Wither', 'Make the state wither away in twelve terms.', 'One decree a term'),
+              ('all-power', 'V', 'All Power', 'Collect sunlight, from one rooftop panel to the whole universe.', 'Incremental')]
+
+
+def poster_wall():
+    def row(items, rev):
+        imgs = ''.join(f'<img src="/assets/{k}.webp" alt="Poster: {attr(a)}" style="--c: {SERIES[s][1]}" loading="lazy" decoding="async" width="210" height="263">' for k, s, a in items)
+        dup = ''.join(f'<img src="/assets/{k}.webp" alt="" aria-hidden="true" style="--c: {SERIES[s][1]}" loading="lazy" decoding="async" width="210" height="263">' for k, s, a in items)
+        return f'<div class="hm-pw{" rev" if rev else ""}">{imgs}{dup}</div>'
+    leg = ''.join(f'<span style="--c: {c}">{dm()}{n}</span>' for n, c in SERIES.values())
+    return f'<div class="hm-wall">{row(WALL[0], False)}{row(WALL[1], True)}</div>\n      <div class="hm-series">{leg}</div>'
+
+
+def game_tiles(tag='div'):
+    return ''.join(f'<a class="dk-panel" href="/arcade/{s}/" style="--c: {GAME_C[s]}"><div class="dk-flute"></div><div class="in"><span class="rn" aria-hidden="true">{rn}</span>'
+                   f'<b>{n}</b><p>{line}</p><em>{meta} · Play →</em></div></a>' for s, rn, n, line, meta in GAMES_LIST)
+
+
 def build_home(authors, works, cols, nm=None):
-    t = home_head(HOME_TPL, 'Technical Invariance Authority', HOME_DESC, '/')
-    nh = sum(1 for w in works.values() if w['kind'] == 'hosted')
-    nh += sum(1 for p in (nm['people'] if nm else []) if not p.get('author') for w in p['works'] if w['kind'] == 'hosted')
-    for a in authors:
-        t = t.replace(f'<a href="/archive/" style="display: block; text-align: center"><div style="position: relative; overflow: hidden"><img src="/assets/hex_{a["slug"]}.png"',
-                      f'<a href="{a["url"]}" style="display: block; text-align: center"><div style="position: relative; overflow: hidden"><img src="/assets/hex_{a["slug"]}.png"')
-    for c in cols:
-        old = re.search(rf'<a href="[^"]*" class="row"><span style="color: #A89C95">{c["code"]}</span>.*?</a>', t)
-        if old:
-            t = t.replace(old.group(), collection_row(c))
-    # the home page is the hero and the archive; the arcade, films, shop and the rest keep their own pages
-    i, j = t.index('<section id="arcade"'), t.index('<footer')
-    t = t[:i] + t[j:]
-    hero = [
-        ('TIA // ARCHIVE · LABS · ARCADE · WATCH', 'TIA // THE ARCHIVE OF WORLD MARXISM'),
-        ('The Technical Invariance Authority is an open archive of world Marxism and a workshop that builds communist technology: free, open-source tools for planning, organising and reading.',
-         'The Technical Invariance Authority is an open archive of world Marxism: the classics in full, every writer\'s complete works by date, and Marx and Engels in their own German.'),
-    ]
-    for a, b in hero:
-        assert a in t, a
-        t = t.replace(a, b)
-    t = re.sub(r'\s*<a href="/arcade/plan1/" style="display: inline-flex.*?Play PLAN/1\s*</a>', '', t, count=1, flags=re.S)
-    t = re.sub(r'\s*<span style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid #3A2326; background: rgba\(9, 5, 6, 0.7\); color: #A89C95"><span class="dot red" style="animation-delay: 0.8s"></span>LABS: BUILDING</span>', '', t, count=1)
-    assert 'PLAN/1' not in t and 'LABS: BUILDING' not in t and 'communist technology' not in t.lower()
-    t = t.replace('<a href="#watch" class="row">', '<a href="/watch/" class="row">')
-    t = t.replace('<a href="#about" style="color: #FF5A60">SEND IT IN</a>', '<a href="https://x.com/Invariance_Tech" target="_blank" rel="noopener" style="color: #FF5A60">SEND IT IN</a>')
-    t = t.replace('</style>', ROOM_CSS + '</style>', 1)
-    t = t.replace('</body>', '<script src="/assets/tia-media.js" defer></script>\n</body>', 1)
-    nmarx = sum(1 for a in authors if not a.get('nm'))
-    t = t.replace('SRC: TIA ARCHIVE · 12 SUBJECTS · 7 COLLECTIONS', f'SRC: TIA ARCHIVE · {nmarx} SUBJECTS · {nh} FULL TEXTS · 7 COLLECTIONS')
-    t = t.replace('INDEX OF MARXISTS: 12 SUBJECTS', f'INDEX OF MARXISTS: {nmarx} SUBJECTS')
-    # the busts are the Index of Marxists; dossiers filed among the non-Marxists leave the row
-    for a in authors:
-        if a.get('nm'):
-            t, k = re.subn(r'\n\s*<a href="[^"]*" style="display: block; text-align: center"><div style="position: relative; overflow: hidden">'
-                           r'<img [^>]*src="/assets/hex_' + a['slug'] + r'\.png".*?</a>', '', t, count=1)
-            assert k == 1 or f"hex_{a['slug']}.png" not in t, a['slug']
-    t = re.sub(r'<div role="search" class="panel" style="padding: 22px">(.*?)</p>\n        </div>',
-               lambda m: '<form role="search" class="panel" action="/archive/" method="get" style="padding: 22px">' + m.group(1) + '</p>\n        </form>',
-               t, count=1, flags=re.S)
-    t = t.replace('<input id="it-q" type="search"', '<input id="it-q" name="q" type="search" autocomplete="off"')
-    t = re.sub(r'(<input id="it-q".*?\n\s*)<button type="button"', r'\1<button type="submit"', t, count=1, flags=re.S)
-    t = t.replace('</style>', '.row .st.wait { color: #E8A33A; }\n</style>', 1)
-    # the same pictures in lossless WebP: nothing changes on screen, the page downloads less
-    t = re.sub(r'src="(/assets/hex_[\w-]+\.png)"', lambda m: f'src="{lossless(m.group(1))}"', t)
-    for old, new in (("url('/assets/marx_hex_build.png')", "url('/assets/marx_hex_build.webp')"), ('src="/assets/marx_hex.png"', 'src="/assets/marx_hex.webp"')):
-        assert old in t, old
-        t = t.replace(old, new)
-    assert '<form role="search" class="panel"' in t and 'name="q"' in t and '#watch' not in t and '#about' not in t
-    (ROOT / 'index.html').write_text(t, encoding='utf-8')
+    marx = [a for a in authors if not a.get('nm')]
+    own_nm = [w for p in (nm['people'] if nm else []) if not p.get('author') for w in p['works']]
+    nh = sum(1 for w in list(works.values()) + own_nm if w['kind'] == 'hosted')
+    n_other = len(nm['people']) if nm else 0
+    nbib = sum(len(a.get('bib', [])) for a in authors)
+    ntend = len({a['tendency'] for a in marx})
+    legend = ''.join(f'<li style="--c: {TEND_C[k]}">{dm()}{n} · {sum(1 for a in marx if a["tendency"] == k)}</li>'
+                     for k, n in deco.TEND_ORDER if any(a['tendency'] == k for a in marx))
+    busts = '\n'.join(f'        <a href="{a["url"]}" style="--c: {TEND_C.get(a["tendency"], RED)}">{bust_img(a, a["alt"])}<span class="dk-plinth"></span>'
+                      f'<span class="n">{esc(a["display"].split()[-1])}</span><span class="tg">{a["tg"]}</span></a>' for a in marx)
+    col_rows = '\n      '.join(collection_row(c) for c in cols)
+    start = [w for w in works.values() if w['kind'] == 'hosted' and w['id'] in ('marx-engels-1848-manifesto', 'engels-1880-socialism-utopian-scientific', 'luxemburg-1915-junius-pamphlet')]
+    start.sort(key=lambda w: ['marx-engels-1848-manifesto', 'engels-1880-socialism-utopian-scientific', 'luxemburg-1915-junius-pamphlet'].index(w['id']))
+    from_ = {a['slug']: a for a in authors}
+    first = ''.join(f'<li><a class="dk-cr" href="{w["path"]}" style="--c: {TEND_C.get(from_[w["author"]]["tendency"], RED)}"><b>{esc(w["title"])}</b>'
+                    f'<small>{esc(" and ".join(from_[s]["display"] for s in w["authors"]))} · {esc(w["year"])}</small><em>Read or listen →</em></a></li>' for w in start)
+    manifesto = next((w['path'] for w in start if w['id'] == 'marx-engels-1848-manifesto'), '/archive/#texts')
+    stats = ''.join(f'<div class="dk-panel" style="--c: {c}"><div class="dk-flute"></div><div class="in"><b>{n}</b><span>{t}</span></div></div>'
+                    for n, t, c in [(len(marx), 'Marxists', RED), (n_other, 'Other thinkers', '#B48CFF'), (nh, 'Full texts', '#34CFB0'), (f'{nbib:,}', 'Works listed', '#F2C14E')])
+    body = f"""<div class="dk-main">
+  <section class="dk-hero">
+    <p class="dk-kick">{dm()}Archive · Est. MMXXVI{dm()}</p>
+    <div class="hm-arch">{deco.arches_svg()}<img src="/assets/marx_hex.webp" alt="Hexagon bust of Karl Marx" width="1067" height="1357" fetchpriority="high"></div>
+    <h1 class="hm-h1">Archive of<br>world Marxism</h1>
+    <p class="dk-lede">Complete works of the Marxist movement in date order, with full texts where copyright allows.</p>
+    <div class="hm-act"><a class="dk-btn" href="/archive/">Open the archive</a><a class="dk-btn alt" href="{manifesto}">Read a text</a></div>
+    <form class="hm-q" role="search" action="/archive/" method="get"><label for="hm-q" class="sr">Search the archive</label><input id="hm-q" class="dk-input" name="q" type="search" autocomplete="off" placeholder="Search the archive"><button class="dk-btn alt" type="submit">Search</button></form>
+  </section>
+
+  <section class="hm-stats" aria-label="The archive in numbers">{stats}</section>
+
+  <section class="hm-today" aria-label="Today">
+    <div class="dk-panel" id="dk-continue" style="--c: #FF2A2A"><div class="dk-flute"></div><div class="hm-in">
+      <p class="lb">{dm()}<span data-head>Start reading</span></p>
+      <ul class="hm-list" data-list>{first}</ul>
+      <p class="hm-note" data-empty>Your place in each text is kept on this device and shows here.</p>
+    </div></div>
+    <div class="dk-panel" id="dk-otd" style="--c: #F2C14E"><div class="dk-flute"></div><div class="hm-in">
+      <p class="lb">{dm()}On this day · <span data-day></span></p>
+      <ul class="hm-otd-l" data-list><li class="none">Loading…</li></ul>
+    </div></div>
+  </section>
+
+  <section class="dk-sec" id="index">
+    {sec_head('I', 'Index of Marxists', f'{len(marx)} Marxists in {ntend} tendencies, each with every known work listed by date.', RED, ('Full index', '/archive/'))}
+    <ul class="hm-legend" aria-label="Tendencies">{legend}</ul>
+    <div class="hm-busts">
+{busts}
+    </div>
+  </section>
+
+  <section class="dk-sec" id="collections">
+    {sec_head('II', 'Collections', 'Works grouped by period and current.', '#F2C14E')}
+    <div>
+      {col_rows}
+    </div>
+  </section>
+
+  <section class="dk-sec" id="posters">
+    {sec_head('III', 'Posters', 'Six series, from Monumental to the Dossiers, free to download and share.', '#FF4FA3')}
+      {poster_wall()}
+  </section>
+
+  <section class="dk-sec" id="arcade">
+    {sec_head('IV', 'Arcade', 'Five browser games. Free, no account.', '#4DA3FF', ('Open the arcade', '/arcade/'))}
+    <div class="hm-games">{game_tiles()}</div>
+  </section>
+</div>"""
+    out = page('Technical Invariance Authority', HOME_DESC, '/', body, css=HOME_CSS, script=False, active=None)
+    (ROOT / 'index.html').write_text(out, encoding='utf-8')
+
+
+WATCH_CSS = """
+.wt-feat { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 36px; align-items: center; }
+.wt-feat img, .wt-grid img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.wt-feat h3, .wt-serial h3 { margin: 0; font-weight: 700; font-size: clamp(32px, 4vw, 52px); line-height: 0.95; letter-spacing: 0.06em; text-transform: uppercase; }
+.wt-feat p, .wt-serial p { margin: 14px 0 0; font-size: 19px; }
+.wt-frame { display: block; padding: 8px; border: 1px solid var(--c, var(--red)); }
+.wt-serial { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; }
+.wt-serial .in { padding: 24px 26px 28px; }
+.wt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 26px 20px; }
+.wt-grid a { display: flex; flex-direction: column; gap: 10px; }
+.wt-grid .k { font-weight: 600; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--c); }
+.wt-grid b { font-weight: 700; font-size: 20px; line-height: 1.2; letter-spacing: 0.04em; }
+@media (max-width: 860px) { .wt-feat, .wt-serial { grid-template-columns: 1fr; } }
+"""
 
 
 def build_watch():
-    """The films, which used to sit on the home page, on a page of their own."""
-    t = home_head(HOME_TPL, 'Watch · Technical Invariance Authority',
-                  'Edits, essays and the USSR 2089 serial from the Technical Invariance Authority, on YouTube.', '/watch/')
-    t = t.replace('<a href="#top" style="display: flex; align-items: center; gap: 14px">', '<a href="/" style="display: flex; align-items: center; gap: 14px">', 1)
-    i = t.index('<section class="grid-bg" style="position: relative; overflow: hidden">')
-    w0 = t.index('<section id="watch"')
-    w1 = t.index('</section>', w0) + len('</section>')
-    f0 = t.index('<footer')
-    t = t[:i] + t[w0:w1] + '\n\n' + t[f0:]
-    t = t.replace('</body>', '<script src="/assets/tia-media.js" defer></script>\n</body>', 1)
-    assert 'communist technology' not in t.lower()
+    """The films, on a page of their own."""
+    yt = 'https://www.youtube.com/@Invariance_Tech'
+    eps = [('I', 'The divergence'), ('II', 'The party of forty'), ('III', 'Administration of things'), ('IV', 'Behind Jupiter'), ('·', "Oppie's America, 1985")]
+    ep_rows = ''.join(f'<a class="row" href="{yt}" style="--c: #4DA3FF"><span class="y" style="min-width: 44px">{n}</span><span class="ti">{t}</span><span class="ld"></span><span class="st" style="color: #4DA3FF">[PLAY ↗]</span></a>' for n, t in eps)
+    more = [('thumb_audit_crisis.jpg', 'File', 'The Audit: Crisis', '#4DA3FF'), ('thumb_mamdani.jpg', 'Essay', 'The Three Betrayals of Zohran Mamdani', '#F2C14E'),
+            ('thumb_remember.jpg', 'Edit', 'Remember, Remember', '#FF4FA3'), ('thumb_hearing.jpg', 'File', 'The Hearing', '#4DA3FF')]
+    grid = ''.join(f'<a href="{yt}" style="--c: {c}"><span class="wt-frame"><img loading="lazy" decoding="async" src="/assets/{img}" alt=""></span><span class="k">{k}</span><b>{t}</b></a>' for img, k, t, c in more)
+    body = f"""<div class="dk-main">
+  <section class="dk-hero">
+    <p class="dk-kick" style="color: #4DA3FF">{dm('#4DA3FF')}III · Watch{dm('#4DA3FF')}</p>
+    <h1 class="dk-h1">Watch</h1>
+    <p class="dk-lede">Edits, essays and a serial, published on YouTube.</p>
+    <a class="dk-btn" href="{yt}" style="background: #4DA3FF">Subscribe on YouTube</a>
+  </section>
+  <section class="dk-sec">
+    {sec_head('I', 'Fear and Delight', 'The proletariat and the revolution, told as a love story, cut to the beat.', '#FF4FA3')}
+    <div class="wt-feat" style="--c: #FF4FA3"><a class="wt-frame" href="{yt}"><img loading="lazy" decoding="async" src="/assets/thumb_fear_delight.jpg" alt="Fear and Delight, video thumbnail"></a>
+      <div><h3>Fear &amp; Delight</h3><p>A history edit from the barricades to the stars. Three minutes sixteen.</p><p><a class="dk-btn" href="{yt}" style="background: #FF4FA3">Watch now</a></p></div></div>
+  </section>
+  <section class="dk-sec">
+    {sec_head('II', "Bukharin's USSR 2089", 'A serial set in a Soviet Union where Bukharin survived 1938.', '#4DA3FF')}
+    <div class="wt-serial">
+      <div class="dk-panel" style="--c: #4DA3FF"><div class="dk-flute"></div><div class="in"><h3>USSR 2089</h3><p>In our world, Stalin won and Bukharin was shot in 1938. In another world, he lived. In 2119, a physicist in Pasadena opened a channel between the worlds and received their history.</p><p><a class="dk-btn" href="{yt}" style="background: #4DA3FF">Watch the serial</a></p></div></div>
+      <div><a class="wt-frame" href="{yt}" style="--c: #4DA3FF"><img loading="lazy" decoding="async" src="/assets/thumb_ussr_trailer.jpg" alt="USSR 2089 trailer thumbnail" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover"></a><div style="margin-top: 14px">{ep_rows}</div></div>
+    </div>
+  </section>
+  <section class="dk-sec">
+    {sec_head('III', 'More films', 'Files, essays and edits.', '#F2C14E')}
+    <div class="wt-grid">{grid}</div>
+  </section>
+</div>"""
+    out = page('Watch · Technical Invariance Authority',
+               'Edits, essays and the USSR 2089 serial from the Technical Invariance Authority, on YouTube.', '/watch/', body,
+               css=WATCH_CSS, script=False, active='Watch')
     d = ROOT / 'watch'
     d.mkdir(exist_ok=True)
-    (d / 'index.html').write_text(t, encoding='utf-8')
+    (d / 'index.html').write_text(out, encoding='utf-8')
 
 
 def build_catalogue_json(authors, byslug, works, cols, nm=None):
@@ -1465,7 +1588,16 @@ def load_bibliography(a, byslug):
     return items
 
 
-CW_CSS = """
+AU_CSS = """
+.au-h1 { margin: 18px 0 0; font-size: clamp(36px, 5vw, 76px); line-height: 0.95; }
+.au-role { margin: 20px 0 0; max-width: 640px; font-size: 20px; }
+.au-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.au-links .au-wk { margin-left: 0; }
+.au-mia { margin: 16px 0 0; font-weight: 600; font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase; }
+.au-legend { margin: 14px 0 0; font-weight: 600; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); }
+.au .sec-h { --c: inherit; }
+"""
+CW_OLD_CSS = """
 .cw-bar { position: sticky; top: 68px; z-index: 5; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 14px 0; background: rgba(12, 7, 8, 0.96); border-bottom: 1px solid #3A2326; }
 .cw-bar input { flex: 1 1 280px; min-width: 0; min-height: 48px; box-sizing: border-box; padding: 0 14px; background: #090506; border: 2px solid #3A2326; color: #F2ECE4; font-family: Inter, sans-serif; font-size: 17px; }
 .cw-bar .cnt { font-size: 13px; letter-spacing: 0.12em; color: #A89C95; }
@@ -1539,7 +1671,7 @@ def build_complete_works(a, byslug):
 </section>"""
     title = f'{a["display"]}: Complete Works · TIA Archive'
     desc = f'All {len(items):,} works and letters by {a["display"]}, {years[0]}–{years[-1]}, listed by date with links to every text.'
-    out = page(title, desc, a['url'] + 'works/', body, css=CW_CSS, current_label=f'/ARCHIVE/{a["short"]}/WORKS',
+    out = page(title, desc, a['url'] + 'works/', body, current_label=f'/ARCHIVE/{a["short"]}/WORKS',
                bg=POSTER[a['slug']])
     d = ROOT / 'archive' / a['slug'] / 'works'
     d.mkdir(parents=True, exist_ok=True)
@@ -1561,30 +1693,23 @@ def build_bibliography_json(authors):
 
 
 def build_dispatches():
-    body = f"""<section style="position: relative; border-bottom: 1px solid #2B1B1D">
-  <div class="wrap" style="position: relative; z-index: 1; padding-top: 26px; padding-bottom: clamp(40px, 5vw, 64px)">
-    {crumbs(('HOME', '/'), ('DISPATCHES', None))}
-    <span class="tag" style="margin-top: 22px">FILE 03 · SUBSTACK</span>
-    <h1 class="dh it-glitch shade" style="margin: 18px 0 0; font-size: clamp(38px, 5.2vw, 84px); line-height: 0.98; color: #F2ECE4">DISPATCHES</h1>
-    <p class="src shade" data-dispatches-count>TECHNICAL INVARIANCE AUTHORITY ON SUBSTACK</p>
-    <p class="shade" style="margin: 20px 0 0; max-width: 680px; padding: 14px 16px; background: rgba(9, 5, 6, 0.72); border-left: 2px solid #E8222A; font-size: 19px; color: #ECE4DC">Written dispatches from the Authority: analysis, history and the programme. Every post goes out by email first and is listed here, newest first.</p>
-    <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px"><a class="dsp-btn" href="{SUBSTACK}/subscribe" target="_blank" rel="noopener">Subscribe by email</a><a class="dsp-btn gh" href="{SUBSTACK}/" target="_blank" rel="noopener">Open on Substack ↗</a></div>
-  </div>
-</section>
-
-<section class="room">
-  <div class="wrap" style="padding-top: clamp(28px, 4vw, 48px); padding-bottom: clamp(56px, 7vw, 96px)">
-    <p class="rbar mn"><span>DISPATCH FILE · NEWEST FIRST</span><span>TIA / SUBSTACK</span></p>
-    <div class="dsp-grid" data-dispatches aria-busy="true" style="margin-top: 22px">{DSP_WAIT}</div>
-  </div>
-</section>"""
+    body = f"""<div class="dk-main">
+  <section class="dk-hero">
+    <p class="dk-kick" style="color: #34CFB0">{dm('#34CFB0')}IV · Dispatches{dm('#34CFB0')}</p>
+    <h1 class="dk-h1">Dispatches</h1>
+    <p class="dk-lede">Written dispatches on Substack, newest first.</p>
+    <p class="src" data-dispatches-count style="margin: 0">Technical Invariance Authority on Substack</p>
+    <div class="hm-act" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px"><a class="dk-btn" href="{SUBSTACK}/subscribe" target="_blank" rel="noopener" style="background: #34CFB0">Subscribe by email</a><a class="dk-btn alt" href="{SUBSTACK}/" target="_blank" rel="noopener">Open on Substack ↗</a></div>
+  </section>
+  <section class="dk-sec">
+    {sec_head('I', 'The file', 'Every post, newest first.', '#34CFB0')}
+    <div class="dsp-grid" data-dispatches aria-busy="true">{DSP_WAIT}</div>
+  </section>
+</div>"""
     out = page('Dispatches · Technical Invariance Authority',
                'Written dispatches from the Technical Invariance Authority on Substack: analysis, history and the programme, newest first.',
-               '/dispatches/', body, css=DSP_CSS + ROOM_CSS, ticker='DISPATCHES /// TIA ON SUBSTACK /// ANALYSIS · HISTORY · THE PROGRAMME /// SUBSCRIBE BY EMAIL ///',
-               current_label='/DISPATCHES', bg=DISPATCH_POSTER, script=False)
-    out = out.replace('aria-current="page" style="color: #FF5A60; border-bottom: 2px solid #E8222A">ARCHIVE</a>', '>ARCHIVE</a>', 1)
-    out = out.replace('<a href="/dispatches/">DISPATCHES</a>', '<a href="/dispatches/" aria-current="page" style="color: #FF5A60; border-bottom: 2px solid #E8222A">DISPATCHES</a>', 1)
-    out = out.replace('</body>', '<script src="/assets/dispatches.js" defer></script>\n</body>', 1)
+               '/dispatches/', body, css=DSP_CSS, script=False, active='Dispatches',
+               scripts='<script src="/assets/dispatches.js" defer></script>\n')
     d = ROOT / 'dispatches'
     d.mkdir(exist_ok=True)
     (d / 'index.html').write_text(out, encoding='utf-8')
@@ -1745,8 +1870,6 @@ def wk_by(w, byslug):
 def build_werk(w, prv, nxt, byslug, english):
     body_html, toc, plain_txt, index = wk_body(w)
     nwords = w['words']
-    mins = max(1, round(nwords / 230))
-    rt = f'{mins // 60} H {mins % 60:02d} MIN' if mins >= 60 else f'{mins} MIN'
     a = byslug[w['authors'][0]]
     by = wk_by(w, byslug)
     pages = f', S. {w["pages"][0]}–{w["pages"][1]}' if w.get('pages') else ''
@@ -1763,74 +1886,34 @@ def build_werk(w, prv, nxt, byslug, english):
     head = '\n'.join([w['title'].upper(), '', by, str(w['year']), '', edition,
                       'Public domain. Prepared for the TIA archive: ' + SITE + w['path'], '-' * 60])
     (folder / txt_name).write_text(head + '\n\n' + plain_txt.strip() + '\n', encoding='utf-8')
-
-    toc_items = ''.join(f'<li><a href="#{pid}">{esc(label)}</a></li>' for pid, label in toc)
-    if len(toc) >= 2:
-        aside = f'<aside class="toc mn" aria-label="Inhalt"><p>INHALT · {len(toc)}</p><ol>{toc_items}</ol></aside>'
-        mobile = f'<details class="toc-m mn"><summary>INHALT · {len(toc)} ABSCHNITTE</summary><ol>{toc_items}</ol></details>'
-        layout = 'rd-layout'
-    else:
-        aside, mobile, layout = '', '', 'rd-layout solo'
-    pn = '<div class="pn mn">'
-    pn += f'<a href="{prv["path"]}">← {esc(prv["title"].upper())}</a>' if prv else f'<a href="{WK_URL}">← ALL GERMAN TEXTS</a>'
-    pn += f'<a href="{nxt["path"]}">{esc(nxt["title"].upper())} →</a>' if nxt else f'<a href="{WK_URL}">ALL GERMAN TEXTS →</a>'
+    pn = '<div class="pn">'
+    pn += f'<a href="{prv["path"]}" lang="de">← {esc(prv["title"])}</a>' if prv else f'<a href="{WK_URL}">← All German texts</a>'
+    pn += f'<a href="{nxt["path"]}" lang="de">{esc(nxt["title"])} →</a>' if nxt else f'<a href="{WK_URL}">All German texts →</a>'
     pn += '</div>'
     en = english.get(w['id'])
     if en and en['kind'] == 'hosted':
-        en_btn = f'<a class="btn gh" href="{en["path"]}">ENGLISH TRANSLATION</a>'
+        en_btn = f'<a class="dk-btn alt" href="{en["path"]}">English translation</a>'
     elif en:
-        en_btn = f'<a class="btn gh" href="{byslug[en["author"]]["url"]}">ENGLISH HERE {soon_label(en["soon"], short=True)}</a>'
+        en_btn = f'<a class="dk-btn alt" href="{byslug[en["author"]]["url"]}">English here {soon_label(en["soon"], short=True)}</a>'
     else:
         en_btn = ''
-    body = f"""<script>try {{ if (localStorage.getItem('tia-read') === 'paper') document.documentElement.classList.add('paper'); }} catch (e) {{}}</script>
-<div class="rd-prog" aria-hidden="true"></div>
-<div class="rd-poster" aria-hidden="true" style="--ar: {poster_ar(POSTER[a['slug']])}; background-image: url('/assets/bgp/{POSTER[a['slug']]}-1x.webp'); background-image: image-set(url('/assets/bgp/{POSTER[a['slug']]}-1x.webp') 1x, url('/assets/bgp/{POSTER[a['slug']]}.webp') 2x)"></div>
-<section style="position: relative; border-bottom: 1px solid #2B1B1D">
-  <div class="wrap rd-hero-wrap" style="padding-top: 26px; padding-bottom: clamp(32px, 4vw, 52px)">
-    {crumbs(('ARCHIVE', '/archive/'), ('IN GERMAN', WK_URL), (w['title'].upper(), None))}
-    <div class="rd-head">
-      <a href="{a['url']}" class="bust" aria-label="{attr(a['display'])} dossier">{bust_img(a)}<span class="hc tl"></span><span class="hc tr"></span><span class="hc bl"></span><span class="hc br"></span><span class="it-bscan" aria-hidden="true" style="position: absolute; left: 0; right: 0; height: 2px; background: #FF5A60; box-shadow: 0 0 10px rgba(232, 34, 42, 0.8)"></span></a>
-      <div style="flex: 1 1 520px; min-width: 0">
-        <span class="tag">ORIGINAL · MEW {w['band']} · {w['year']}</span>
-        <h1 class="rd-h1 it-glitch" lang="de">{esc(w['title'])}</h1>
-        <p class="src">{esc(by.upper())} · {w['year']} · {words(nwords)} WORDS · {rt} · DEUTSCH</p>
-        <p class="rd-ed" lang="de">{esc(edition)} <span lang="en">Public domain.</span></p>
-        <div class="rd-act"><a class="btn" href="#p1">Start reading</a>{en_btn}<a class="btn gh" href="{txt_name}" download>DOWNLOAD .TXT</a><button type="button" class="btn gh rd-paper-t" data-paper aria-pressed="false"><i aria-hidden="true"></i><span>PAPER MODE</span></button><a class="btn gh" href="{WK_URL}">ALL GERMAN TEXTS</a></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="rd-body" style="background: rgba(12, 7, 8, 0.6)">
-  <div class="wrap {layout}">
-    {aside}
-    <div style="min-width: 0">
-      {mobile}
-      <article class="text" lang="de">
-{body_html}
-      </article>
-      <p class="rd-end mn">ENDE · {esc(w['title'].upper())} · {esc(by.upper())}</p>
-      {pn}
-    </div>
-  </div>
-</section>
-<button type="button" class="rd-paper-t rd-paper-f mn" data-paper aria-pressed="false"><i aria-hidden="true"></i><span>PAPER MODE</span></button>
-<script>
-(function () {{
-  var root = document.documentElement, btns = document.querySelectorAll('[data-paper]');
-  function show(on) {{ btns.forEach(function (b) {{ b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.querySelector('span').textContent = on ? 'DARK MODE' : 'PAPER MODE'; }}); }}
-  show(root.classList.contains('paper'));
-  btns.forEach(function (b) {{ b.addEventListener('click', function () {{
-    var on = !root.classList.contains('paper');
-    root.classList.toggle('paper', on); show(on);
-    try {{ localStorage.setItem('tia-read', on ? 'paper' : 'dark'); }} catch (e) {{}}
-  }}); }});
-}})();
-</script>"""
+    c = colour_of(a['slug'], byslug)
+    toc = toc if len(toc) >= 2 else []
+    facts = [f'{nwords:,} Wörter', f'MEW {w["band"]}', f'{rd_minutes(round(nwords / 230))} reading', f'{rd_minutes(round(nwords / 160))} listening', 'Deutsch']
+    actions = (f'<a class="dk-btn" href="#p1" data-rd-start>Start reading</a><button type="button" class="dk-btn alt" data-rd-listen>▶ Listen</button>'
+               f'{en_btn}<button type="button" class="dk-btn alt" data-rd-print>PDF</button><a class="dk-btn alt" href="{txt_name}" download>Text file</a>')
+    bust = f'<a class="rd-bust" href="{a["url"]}" aria-label="{attr(a["display"])}">{bust_img(a)}<span class="dk-plinth"></span></a>' if a.get('img') else ''
+    body = reader_page(
+        crumbs_html=crumbs(('Archive', '/archive/'), ('In German', WK_URL), (w['title'], None)),
+        colour=c, kick=f'Original · MEW {w["band"]} · {w["year"]}', title=w['title'], sub='',
+        by_line=f'{esc(by)} · {w["year"]}', ed_html=f'<span lang="de">{esc(edition)}</span> Public domain.', facts=facts, actions=actions,
+        toc=toc, body_html=body_html, lang='de', tid=f'mew-{w["id"]}',
+        meta={'id': f'mew-{w["id"]}', 'title': w['title'], 'by': by, 'url': w['path'], 'c': c, 'year': str(w['year']), 'passages': []},
+        pn=pn, end=f'Ende · {esc(w["title"])} · {esc(by)}', bust=bust)
     title = f'{w["title"]} · {by} · TIA Archive'
     desc = f'{w["title"]} ({w["year"]}) by {by}, the German original from the Marx-Engels-Werke, Band {w["band"]}. Free to read and download.'
-    out = page(title, desc, w['path'], body, css=READER_CSS + WK_CSS, current_label='/ARCHIVE/WERKE',
-               foot_label=f'INVARIANCETECH.INFO/ARCHIVE/WERKE/{w["id"]}')
+    out = page(title, desc, w['path'], body, css=WK_CSS, reader=True, head=READ_PREFS,
+               scripts=f'<script src="/assets/tia-reader.js?v={READER_JS_V}" defer></script>\n')
     (folder / 'index.html').write_text(out, encoding='utf-8')
     return index
 
@@ -1868,7 +1951,7 @@ def build_werke_index(ws, byslug):
     total = sum(w['words'] for w in ws)
     nm = sum(1 for w in ws if 'marx' in w['authors'])
     ne = sum(1 for w in ws if 'engels' in w['authors'])
-    css = CW_CSS + ('.wk-ft { margin-top: 22px; max-width: 760px; padding: 16px; background: rgba(9, 5, 6, 0.82); border: 1px solid #3A2326; }\n'
+    css = ('.wk-ft { margin-top: 22px; max-width: 760px; padding: 16px; background: rgba(9, 5, 6, 0.82); border: 1px solid #3A2326; }\n'
                     '.wk-ft label { display: block; font-size: 13px; letter-spacing: 0.14em; color: #A89C95; }\n'
                     '.wk-ft div { display: flex; gap: 10px; margin-top: 10px; }\n'
                     '.wk-ft input { flex: 1; min-width: 0; min-height: 50px; box-sizing: border-box; padding: 0 14px; background: #090506; border: 2px solid #3A2326; color: #F2ECE4; font-family: Inter, sans-serif; font-size: 17px; }\n'
@@ -1933,12 +2016,12 @@ def build_werke(ws, byslug, works):
 TL_EVENTS = [(1789, 'FRENCH REVOLUTION'), (1848, 'MANIFESTO'), (1871, 'PARIS COMMUNE'), (1917, 'OCTOBER REVOLUTION'),
              (1991, 'USSR DISSOLVED')]
 TL_MAJOR = {y for y, _ in TL_EVENTS}
-TL_RED, TL_WHITE = '#E8222A', '#F2ECE4'
+TL_RED, TL_WHITE = '#FF2A2A', '#F3EDE5'
 # one colour per band of the timeline; black lines get a grey edge so they show on the dark ground
 TL_COLOUR = {'marxists': TL_RED, 'philosophers': '#B48CFF', 'economists': '#4DA3FF', 'utopians': '#34CFB0',
              'anarchists': '#000000', 'revisionists': '#F2C14E', 'stalinist-line': '#C9824A', 'chinese-line': '#FF6FB5',
              'national-liberation': '#4CC96B', 'orthodox-centre': TL_WHITE, 'bourgeois-revolutions': '#FF8C42'}
-TL_EDGE = '#9A908A'
+TL_EDGE = '#B5ADA8'
 
 
 def life(s):
@@ -1951,11 +2034,11 @@ def life(s):
 
 def build_timeline(authors, nm):
     """Everyone in the archive on one time axis, in bands of people who stood close to each other."""
-    def person(name, yrs, red, url):
+    def person(name, yrs, red, url, c=None):
         b, d = life(yrs)
-        return {'n': name, 'b': b, 'd': d, 'm': red, 'url': url}
+        return {'n': name, 'b': b, 'd': d, 'm': red, 'url': url, 'c': c}
     marxists = {'title': 'THE MARXISTS', 'm': True, 'slug': 'marxists',
-                'people': [person(a['short'], a['yr'], True, a['url']) for a in authors]}
+                'people': [person(a['short'], a['yr'], True, a['url'], TEND_C.get(a['tendency'])) for a in authors]}
     bands = []
     for g in (nm['groups'] if nm else []):
         ps = [person(p['short'], p['years'], False, p['url']) for p in nm['people'] if p['group'] == g['code']]
@@ -2038,7 +2121,10 @@ def build_timeline(authors, nm):
         if n:
             seps.append(f'M{X0} {band["top"] - pad / 2:.0f}H{X1}')
         names.append(f'<text x="{X0}" y="{band["top"] + 10}" fill="{tc}">{esc(band["title"])}</text>')
+        band_c, band_tc = c, tc
         for pp in band['people']:
+            c = pp.get('c') or band_c
+            tc = c if pp.get('c') else band_tc
             yy = band['top'] + 16 + step * pp['row']
             x0, x1 = X(pp['b']), X(pp['d'] or now)
             under = f'<path d="M{x0:.1f} {yy}H{x1:.1f}" stroke="{TL_EDGE}" stroke-width="4.4"></path>' if dark else ''
@@ -2064,20 +2150,19 @@ def build_timeline(authors, nm):
                      for b in bands) +
             ' Markers at ' + ', '.join(f'{y} ({t.lower()})' for y, t in TL_EVENTS) + '.')
     nn = sum(1 for x in people if not x['m'])
-    return f"""<figure class="it-rv" style="margin: 32px 0 0; padding: 18px 18px 10px; background: rgba(9, 5, 6, 0.85); border: 1px solid #3A2326; overflow-x: auto">
+    return f"""<figure class="tl-fig">
       <svg viewBox="0 0 1200 {H}" width="100%" role="img" aria-label="{attr(aria)}" style="display: block; min-width: 980px">
         <g stroke="#E8222A" stroke-width="1" stroke-dasharray="4 4" opacity="0.8">{ev}</g>
-        <g font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" letter-spacing="1" fill="#FF5A60" text-anchor="middle">{evt}</g>
+        <g font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="600" letter-spacing="0.6" fill="#FF5A60" text-anchor="middle">{evt}</g>
         <path d="{''.join(seps)}" stroke="#3A2326" stroke-width="1"></path>
-        <g font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" letter-spacing="1.5">{''.join(names)}</g>
-        <g class="tl-p" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" letter-spacing="1">{''.join(lines)}</g>
+        <g font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" letter-spacing="1.4">{''.join(names)}</g>
+        <g class="tl-p" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="600" letter-spacing="0.6">{''.join(lines)}</g>
         <g>{''.join(dots)}</g>
         {axis}
         <g stroke="#A89C95" stroke-width="1"><path d="{tk}"></path></g>
-        <g font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" fill="#A89C95" text-anchor="middle">{tkt}</g>
-        <g class="it-sweep"><path d="M{X0} {top - 10}V{bottom - 6}" stroke="#FF5A60" stroke-width="1.5" opacity="0.7"></path><path d="M{X0 - 6} {bottom - 6}L{X0} {bottom - 14}L{X0 + 6} {bottom - 6}Z" fill="#FF5A60"></path></g>
+        <g font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="600" fill="#A89C95" text-anchor="middle">{tkt}</g>
       </svg>
-      <figcaption class="mn" style="display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 8px; font-size: 13px; letter-spacing: 0.14em; color: #A89C95"><span>FIG. 01 · LIFESPANS IN THE ARCHIVE, {yfmt(people[0]['b'])} — TODAY</span><span><b style="color: {TL_RED}; font-weight: 400">━━ MARXISTS · {len(authors)}</b></span><span>{nn} NON-MARXISTS, ONE COLOUR PER GROUP</span></figcaption>
+      <figcaption class="lb" style="display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 10px; font-size: 12px; color: #D9605A"><span>{yfmt(people[0]['b'])} — today</span><span>{len(authors)} Marxists in their tendency colours</span><span>{nn} others, one colour per group</span></figcaption>
     </figure>"""
 
 
@@ -2166,20 +2251,20 @@ def nm_card(p, i):
     txt = '<span class="h">TXT</span>'
     lis = ''.join(f'<li><a {work_link_attrs(w)}>{esc(w["title"])}</a> ({esc(w["year"])})'
                   f'{txt if w["kind"] == "hosted" else ""}</li>' for w in ([w for w in p['works'] if w.get('key')] or p['works'])[:3])
-    img = bust_img(p)
-    delay = f'; animation-delay: {i * 0.4:g}s' if i else ''
-    return f"""      <article class="dos it-rv nm-dos" id="{p['slug']}" data-t="nm {p['grp']['slug']}">
-        <div class="dos-top mn"><span>FILE {p['n']:02d}</span><span class="tg">{esc(p['grp']['title'].upper())}</span></div>
-        <a href="{p['url']}" class="dos-img" tabindex="-1" aria-hidden="true">{img}<span class="hc tl"></span><span class="hc tr"></span><span class="hc bl"></span><span class="hc br"></span><span class="it-bscan" style="position: absolute; left: 0; right: 0; height: 2px; background: #FF5A60; box-shadow: 0 0 10px rgba(232, 34, 42, 0.8){delay}"></span></a>
-        <div class="dos-body">
-          <h3><a href="{p['url']}">{esc(p['name'])}</a></h3>
-          <p class="yr">{esc(p['years'])} · {esc(p['place'].upper())}</p>
-          <p class="role">{esc(p['role'])}</p>
-          <ul>{lis}</ul>
-          <p class="cnt">{f'<b>{len(hosted)} FULL TEXT{"S" if len(hosted) != 1 else ""}</b>' if hosted else 'LINKED WORKS'} · {f'<a href="{p["url"]}works/" style="color: inherit; border-bottom: 1px dotted #4A4442">{len(p["author"]["bib"]):,} ITEMS FILED</a>' if p.get('author') and p['author'].get('bib') else f'{len(p["works"])} WORK{"S" if len(p["works"]) != 1 else ""}'}</p>
-          <a href="{p['url']}" class="open">OPEN FILE →</a>
-        </div>
-      </article>"""
+    c = GROUP_C.get(p['grp']['slug'], IVORY)
+    count = (f'<a href="{p["url"]}works/" style="color: inherit">{len(p["author"]["bib"]):,} ITEMS FILED</a>' if p.get('author') and p['author'].get('bib')
+             else f'{len(p["works"])} WORK{"S" if len(p["works"]) != 1 else ""}')
+    return f"""        <article class="dos nm-dos" id="{p['slug']}" data-t="nm {p['grp']['slug']}" style="--c: {c}">
+          <a href="{p['url']}" class="dos-img" tabindex="-1" aria-hidden="true">{bust_img(p)}<span class="dk-plinth"></span></a>
+          <div class="dos-body">
+            <h3><a href="{p['url']}">{esc(p['name'])}</a></h3>
+            <p class="yr">{esc(p['years'])} · {esc(p['place'].upper())}</p>
+            <p class="role">{esc(p['role'])}</p>
+            <ul>{lis}</ul>
+            <p class="cnt">{f'<b>{len(hosted)} FULL TEXT{"S" if len(hosted) != 1 else ""}</b>' if hosted else 'LINKED WORKS'} · {count}</p>
+            <a href="{p['url']}" class="open">Open the file →</a>
+          </div>
+        </article>"""
 
 
 def redirect_stub(old, new, title):
@@ -2189,7 +2274,7 @@ def redirect_stub(old, new, title):
     (d / 'index.html').write_text(f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)} · TIA Archive</title><link rel="canonical" href="{SITE}{new}"><meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url={new}"><style>body {{ margin: 0; background: #090506; color: #F2ECE4; font: 17px/1.5 Inter, system-ui, sans-serif; }} a {{ color: #FF5A60; }} p {{ margin: 40px 16px; }}</style></head>
+<meta http-equiv="refresh" content="0; url={new}"><style>body {{ margin: 0; background: #000000; color: #FF2A2A; font: 500 19px/1.5 Rajdhani, 'Arial Narrow', sans-serif; }} a {{ color: #FF2A2A; }} p {{ margin: 40px 24px; }}</style></head>
 <body><p>{esc(title)} has moved: <a href="{new}">{SITE}{new}</a></p><script>location.replace({json.dumps(new)} + location.hash.replace(/^#$/, ''));</script></body></html>
 """, encoding='utf-8')
 
@@ -2209,47 +2294,41 @@ def build_nm_redirects(d):
 def build_nm_person(p, prev_p, next_p, byslug):
     hosted = [w for w in p['works'] if w['kind'] == 'hosted']
     rows = '\n      '.join(work_row(w, byslug, me=p['slug']) for w in p['works'])
-    img = (f'<img src="{p["img"]}" alt="Statue portrait of {attr(p["name"])} in red hexagons">' if p['img'] else
-           '<span class="mn" style="align-self: center; font-size: 13px; letter-spacing: 0.14em; color: #6E5A55">NO PORTRAIT ON FILE</span>')
     note = f'<p class="note"><b>COPYRIGHT</b>{esc(p["note"])}</p>' if p.get('note') else ''
-    mia = (f'<p class="mn" style="margin: 16px 0 0; font-size: 14px; letter-spacing: 0.12em"><a href="{attr(p["mia"])}" target="_blank" rel="noopener" style="color: #FF5A60">{esc(p["short"])} ON MARXISTS.ORG ↗</a></p>'
-           if p.get('mia') else '')
+    mia = (f'<p class="au-mia"><a href="{attr(p["mia"])}" target="_blank" rel="noopener">{esc(p["name"])} on marxists.org ↗</a></p>' if p.get('mia') else '')
     years = [year0(w['year']) for w in p['works']]
     links = [w for w in p['works'] if w['kind'] == 'link']
     legend = ' · '.join(x for x in [
-        '<span style="color: #39D98A">[READ →]</span> FULL TEXT ON THIS SITE' if hosted else '',
-        '<span>[MIA ↗]</span> OPENS THE MARXISTS INTERNET ARCHIVE' if any('marxists.org' in w['url'] for w in links) else '',
-        '<span>[LINK ↗]</span> OPENS THE PUBLISHED TEXT ON ANOTHER SITE' if any('marxists.org' not in w['url'] for w in links) else ''] if x)
-    body = f"""<section style="position: relative; overflow: hidden; border-bottom: 1px solid #2B1B1D">
-  <div class="wrap" style="padding-top: 26px; padding-bottom: clamp(40px, 5vw, 64px)">
-    {crumbs(('ARCHIVE', '/archive/'), ('NON-MARXISTS', NM_HOME), (p['short'], None))}
-    <div class="au-grid">
-      <div class="dos-img au-img">{img}<span class="hc tl"></span><span class="hc tr"></span><span class="hc bl"></span><span class="hc br"></span><span class="it-bscan" aria-hidden="true" style="position: absolute; left: 0; right: 0; height: 2px; background: #FF5A60; box-shadow: 0 0 10px rgba(232, 34, 42, 0.8)"></span></div>
-      <div style="min-width: 0">
-        <span class="tag">{p['group']} · {esc(p['grp']['title'].upper())}</span>
-        <h1 class="dh it-glitch shade" style="margin: 18px 0 0; font-size: clamp(36px, 5vw, 78px); line-height: 0.98; color: #F2ECE4">{esc(p['name'].upper())}</h1>
-        <p class="src shade">{esc(p['years'])} · {esc(p['place'].upper())}</p>
-        <p class="shade" style="margin: 20px 0 0; max-width: 640px; font-size: 19px; color: #ECE4DC">{esc(p['role'])}</p>
-        <div class="stats"><div><b>{len(p['works'])}</b><span>WORKS FILED</span></div><div><b>{len(hosted)}</b><span>FULL TEXTS HERE</span></div><div><b>{yfmt(min(years)) if years else '—'}</b><span>FIRST WORK</span></div><div><b>{yfmt(max(years)) if years else '—'}</b><span>LAST WORK</span></div></div>
-        {mia}
-      </div>
+        '<span style="color: #34CFB0">[READ →]</span> full text on this site' if hosted else '',
+        '[MIA ↗] opens the Marxists Internet Archive' if any('marxists.org' in w['url'] for w in links) else '',
+        '[LINK ↗] opens the published text on another site' if any('marxists.org' not in w['url'] for w in links) else ''] if x)
+    c = GROUP_C.get(p['grp']['slug'], IVORY)
+    img = bust_img(p, f'Statue portrait of {p["name"]} in red hexagons') if p['img'] else bust_img(p)
+    body = f"""<div class="dk-main au" style="--c: {c}">
+  <div style="padding-top: 30px">{crumbs(('Archive', '/archive/'), ('Other thinkers', NM_HOME), (p['name'], None))}</div>
+  <section class="au-grid">
+    <div class="au-img">{img}<span class="dk-plinth"></span></div>
+    <div style="min-width: 0">
+      <span class="tag">{p['group']} · {esc(p['grp']['title'])}</span>
+      <h1 class="dh au-h1">{esc(p['name'].upper())}</h1>
+      <p class="src">{esc(p['years'])} · {esc(p['place'].upper())}</p>
+      <p class="au-role">{esc(p['role'])}</p>
+      <div class="stats"><div><b>{len(p['works'])}</b><span>Works filed</span></div><div><b>{len(hosted)}</b><span>Full texts here</span></div><div><b>{yfmt(min(years)) if years else '—'}</b><span>First work</span></div><div><b>{yfmt(max(years)) if years else '—'}</b><span>Last work</span></div></div>
+      {mia}
     </div>
-  </div>
-</section>
-
-<section class="grid-bg" style="position: relative; overflow: hidden; background-color: rgba(12, 7, 8, 0.84)">
-  <div class="wrap" style="padding-top: 44px; padding-bottom: clamp(56px, 7vw, 96px)">
+  </section>
+  <section class="dk-sec">
     {note}
-    <div class="it-rv">
-      <p class="mn sec-h">WORKS · IN ORDER</p>
+    {sec_head('I', 'Works', 'In order of writing.', c)}
+    <div>
       {rows}
-      <p class="mn" style="margin: 14px 0 0; font-size: 13px; letter-spacing: 0.1em; color: #A89C95">{legend}</p>
+      <p class="au-legend">{legend}</p>
     </div>
-    <div class="pn mn"><a href="{prev_p['url']}">← {esc(prev_p['short'])}</a><a href="{NM_HOME}">ALL NON-MARXISTS</a><a href="{next_p['url']}">{esc(next_p['short'])} →</a></div>
-  </div>
-</section>"""
-    out = page(f'{p["name"]} · Non-Marxists · TIA Archive', f'{p["role"]} Works by {p["name"]}, with full texts and sources.',
-               p['url'], body, css=CW_CSS, current_label=f'/ARCHIVE/{p["short"]}', bg=p['poster'])
+  </section>
+  <div class="pn"><a href="{prev_p['url']}">← {esc(prev_p['name'])}</a><a href="{NM_HOME}">All other thinkers</a><a href="{next_p['url']}">{esc(next_p['name'])} →</a></div>
+</div>"""
+    out = page(f'{p["name"]} · Other thinkers · TIA Archive', f'{p["role"]} Works by {p["name"]}, with full texts and sources.',
+               p['url'], body, css=AU_CSS)
     dd = ROOT / p['url'].strip('/')
     dd.mkdir(parents=True, exist_ok=True)
     (dd / 'index.html').write_text(out, encoding='utf-8')
@@ -2295,6 +2374,358 @@ def build_nm(d, byslug):
     return sum(1 for p in people if not p.get('author')), total
 
 
+def colour_of(slug, byslug):
+    """The colour of a writer: their tendency's, or their group's for those filed outside the Index of Marxists."""
+    a = byslug.get(slug) or {}
+    if a.get('grp'):
+        return GROUP_C.get(a['grp']['slug'], RED)
+    return TEND_C.get(a.get('tendency'), RED)
+
+
+# well-known lines, marked on a text's timeline; each is looked for in the text itself
+PASSAGES = {
+    'marx-engels-1848-manifesto': [('A spectre is haunting Europe', 'A spectre is haunting Europe'),
+                                   ('history of all hitherto existing societ', 'The history of all hitherto existing societies'),
+                                   ('All that is solid melts into air', 'All that is solid melts into air'),
+                                   ('abolition of private property', 'Abolition of private property'),
+                                   ('working men have no country', 'The working men have no country'),
+                                   ('WORKING MEN OF ALL COUNTRIES, UNITE', 'Working men of all countries, unite!')],
+    'marx-1852-eighteenth-brumaire': [('Man makes his own history', 'Man makes his own history'),
+                                      ('Once as tragedy, and again as farce', 'Once as tragedy, and again as farce')],
+    'marx-1875-gotha': [('narrow horizon of bourgeois right', 'The narrow horizon of bourgeois right'),
+                        ('to each according to his needs', 'From each according to his abilities'),
+                        ('revolutionary dictatorship of the proletariat', 'The revolutionary dictatorship of the proletariat')],
+    'marx-1867-capital-1': [('THE FETISHISM OF COMMODITIES AND THE SECRET THEREOF', 'The fetishism of commodities'),
+                            ('Capital is dead labour, that, vampire-like', 'Capital is dead labour'),
+                            ('Accumulate, accumulate!', 'Accumulate, accumulate!'),
+                            ('dripping from head to foot', 'Dripping from head to foot'),
+                            ('The expropriators are expropriated', 'The expropriators are expropriated')],
+    'engels-1880-socialism-utopian-scientific': [('government of persons is replaced by the administration of things', 'The administration of things'),
+                                                 ('It dies out', 'The State is not abolished. It dies out'),
+                                                 ('kingdom of necessity to the kingdom of freedom', 'From the kingdom of necessity to freedom')],
+    'engels-1886-feuerbach': [('Philosophers have only interpreted the world', 'Philosophers have only interpreted the world')],
+    'engels-1845-condition-working-class': [('social murder', 'Social murder')],
+    'luxemburg-1915-junius-pamphlet': [('Shamed, dishonored, wading in blood', 'Shamed, dishonored, wading in blood'),
+                                       ('reversion to barbarism', 'Socialism or barbarism')],
+    'paine-1776-common-sense': [('Society in every state is a blessing', 'Society in every state is a blessing')],
+    'jefferson-1776-declaration': [('We hold these truths to be self-evident', 'We hold these truths to be self-evident'),
+                                   ('our sacred Honor', 'Our sacred Honor')],
+    'plato-republic': [('Until philosophers are kings', 'Until philosophers are kings'),
+                       ('human beings living in a underground den', 'The cave')],
+    'madison-1788-federalist': [('mischiefs of faction', 'The mischiefs of faction'),
+                                ('Ambition must be made to counteract ambition', 'Ambition must counteract ambition'),
+                                ('If men were angels', 'If men were angels')],
+    'locke-1690-second-treatise': [('mixed his labour with', 'He hath mixed his labour with it')],
+    'voltaire-1759-candide': [('we must cultivate our garden', 'We must cultivate our garden')],
+    'aristotle-politics': [('naturally a political animal', 'Man is naturally a political animal')],
+}
+
+
+def find_passages(wid, index):
+    out = []
+    for needle, label in PASSAGES.get(wid, []):
+        n = ' '.join(needle.split()).lower()
+        hits = [i for i, t in index if n in ' '.join(t.split()).lower()]
+        body = [i for i in hits if i > 5] or hits          # the first few paragraphs are the title and the editor's note
+        if body:
+            out.append([f'p{body[-1] if "cultivate" in n else body[0]}', label])
+        else:
+            print(f'  warning: {wid}: passage not found: {needle}')
+    return out
+
+
+EPUB_TIME = '2026-12-01T00:00:00Z'
+EPUB_CSS = """body { margin: 0 4%; font-family: Georgia, 'Times New Roman', serif; line-height: 1.5; }
+h1, h2, h3 { font-family: 'Helvetica Neue', Arial, sans-serif; color: #B3121B; letter-spacing: 0.04em; line-height: 1.25; }
+h1 { font-size: 1.8em; } h2 { font-size: 1.25em; margin: 2em 0 1em; } h3 { font-size: 1.05em; }
+p { margin: 0 0 0.9em; text-align: left; }
+.tp { margin-top: 18%; text-align: center; } .tp .by { font-size: 1.2em; } .tp .ed { font-size: 0.85em; color: #555; }
+.cap, .ctr { text-align: center; } .ctr, .lb { white-space: pre-line; } .sig { text-align: right; }
+.q { margin-left: 1.6em; } .fn { font-size: 0.88em; } .tn { font-size: 0.85em; border: 1px dashed #999; padding: 0.5em; }
+pre { white-space: pre-wrap; font-size: 0.8em; } img { max-width: 100%; } sup.fr { font-size: 0.7em; }
+.stk { display: inline-block; font-size: 0.7em; line-height: 1; vertical-align: middle; }
+nav ol { list-style: none; padding-left: 0; } nav li.sub { padding-left: 1.2em; }
+"""
+IMG_TYPES = {'.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.svg': 'image/svg+xml', '.webp': 'image/webp'}
+
+
+def xhtml(s):
+    s = s.replace(' loading="lazy"', '')
+    return re.sub(r'<(br|hr|img)\b([^>]*?)\s*/?>', r'<\1\2/>', s)
+
+
+def build_epub(w, by, names, lang, parts, toc, folder):
+    """An EPUB 3 of a hosted text, split at its chapters, written the same way on every build."""
+    import uuid
+    import zipfile
+    chunks, cur, size = [], [], 0
+    for p in parts:
+        if p.startswith('<h2') and cur and size > 24000:
+            chunks.append(cur)
+            cur, size = [], 0
+        cur.append(p)
+        size += len(p)
+    if cur:
+        chunks.append(cur)
+    where = {}
+    for k, ch in enumerate(chunks):
+        for p in ch:
+            for m in re.finditer(r'\bid="([^"]+)"', p):
+                where[m.group(1)] = k
+    fix = lambda p: re.sub(r'href="#([^"]+)"', lambda m: f'href="c{where.get(m.group(1), 0):03d}.xhtml#{m.group(1)}"', p)
+
+    def doc(title, body):
+        return ('<?xml version="1.0" encoding="utf-8"?>\n<!DOCTYPE html>\n'
+                f'<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="{lang}" xml:lang="{lang}">'
+                f'<head><meta charset="utf-8"/><title>{esc(title)}</title><link rel="stylesheet" type="text/css" href="style.css"/></head>'
+                f'<body>{body}</body></html>')
+    files = {}
+    tp = (f'<section class="tp" epub:type="titlepage"><h1>{esc(w["title"])}</h1>' +
+          (f'<p class="sub">{esc(w["subtitle"])}</p>' if w.get('subtitle') else '') +
+          f'<p class="by">{esc(by)}</p><p>{esc(w["year"])}</p><p class="ed">{esc(w["edition"])}</p><p class="ed">{rights_html(w)}</p>'
+          f'<p class="ed">Technical Invariance Authority · {SITE}{w["path"]}</p></section>')
+    files['title.xhtml'] = doc(w['title'], xhtml(tp))
+    for k, ch in enumerate(chunks):
+        files[f'c{k:03d}.xhtml'] = doc(w['title'], '<section>' + xhtml('\n'.join(fix(p) for p in ch)) + '</section>')
+    lis = ''.join(f'<li{" class=\"sub\"" if label[:1] in " \xa0" else ""}><a href="c{where.get(pid, 0):03d}.xhtml#{pid}">{esc(label.strip())}</a></li>'
+                  for pid, label in toc) or '<li><a href="c000.xhtml">Text</a></li>'
+    files['nav.xhtml'] = doc('Contents', f'<nav epub:type="toc" id="toc"><h1>Contents</h1><ol><li><a href="title.xhtml">{esc(w["title"])}</a></li>{lis}</ol></nav>')
+    imgs = sorted((folder / 'img').iterdir()) if (folder / 'img').is_dir() else []
+    uid = 'urn:uuid:' + str(uuid.uuid5(uuid.NAMESPACE_URL, SITE + w['path']))
+    yr = re.search(r'\d{4}', w['year'])
+    man = ['<item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>',
+           '<item id="css" href="style.css" media-type="text/css"/>',
+           '<item id="title" href="title.xhtml" media-type="application/xhtml+xml"/>']
+    man += [f'<item id="c{k:03d}" href="c{k:03d}.xhtml" media-type="application/xhtml+xml"/>' for k in range(len(chunks))]
+    man += [f'<item id="i{k}" href="img/{attr(f.name)}" media-type="{IMG_TYPES.get(f.suffix.lower(), "image/png")}"/>' for k, f in enumerate(imgs)]
+    spine = '<itemref idref="title"/>' + ''.join(f'<itemref idref="c{k:03d}"/>' for k in range(len(chunks)))
+    opf = ('<?xml version="1.0" encoding="utf-8"?>\n'
+           f'<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="uid" xml:lang="{lang}">'
+           '<metadata xmlns:dc="http://purl.org/dc/elements/1.1/">'
+           f'<dc:identifier id="uid">{uid}</dc:identifier><dc:title>{esc(w["title"])}</dc:title>'
+           + ''.join(f'<dc:creator>{esc(n)}</dc:creator>' for n in names) +
+           f'<dc:language>{lang}</dc:language>' + (f'<dc:date>{yr.group()}</dc:date>' if yr else '') +
+           f'<dc:publisher>Technical Invariance Authority</dc:publisher><dc:rights>{esc(rights_txt(w))}</dc:rights>'
+           f'<dc:source>{SITE}{w["path"]}</dc:source><meta property="dcterms:modified">{EPUB_TIME}</meta></metadata>'
+           f'<manifest>{"".join(man)}</manifest><spine>{spine}</spine></package>')
+    container = ('<?xml version="1.0" encoding="utf-8"?>\n<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container">'
+                 '<rootfiles><rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/></rootfiles></container>')
+    name = f'{w["slug"]}.epub'
+    stamp = (2026, 12, 1, 0, 0, 0)
+
+    def put(z, path, data, store=False):
+        zi = zipfile.ZipInfo(path, stamp)
+        zi.compress_type = zipfile.ZIP_STORED if store else zipfile.ZIP_DEFLATED
+        zi.external_attr = 0o644 << 16
+        z.writestr(zi, data)
+    with zipfile.ZipFile(folder / name, 'w') as z:
+        put(z, 'mimetype', 'application/epub+zip', store=True)
+        put(z, 'META-INF/container.xml', container)
+        put(z, 'OEBPS/content.opf', opf)
+        put(z, 'OEBPS/style.css', EPUB_CSS)
+        for fn in ['nav.xhtml', 'title.xhtml'] + [f'c{k:03d}.xhtml' for k in range(len(chunks))]:
+            put(z, f'OEBPS/{fn}', files[fn])
+        for f in imgs:
+            put(z, f'OEBPS/img/{f.name}', f.read_bytes())
+    return name
+
+
+RD_ICON = {'pch': 'M5 4h2.5v16H5zM20 4v16L9 12z', 'prev': 'M18 5v14L8 12zM6 5h2v14H6z', 'play': 'M7 4v16l13-8z',
+           'next': 'M6 5v14l10-7zM16 5h2v14h-2z', 'nch': 'M4 4v16l11-8zM16.5 4H19v16h-2.5z', 'bm': 'M6 3h12v18l-6-4.5L6 21z',
+           'up': 'M12 6l7 8H5z', 'down': 'M12 18l-7-8h14z'}
+READ_PREFS = ("<script>try{var r=localStorage.getItem('tia-read');if(r==='paper'||r==='ivory')document.documentElement.setAttribute('data-read',r);"
+              "var z=parseInt(localStorage.getItem('tia-size'),10);if(z>=15&&z<=29)document.documentElement.style.setProperty('--rd-size',z+'px')}catch(e){}</script>\n")
+
+
+def rd_icon(k):
+    return f'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="{RD_ICON[k]}"/></svg>'
+
+
+def rd_minutes(m):
+    return f'{m // 60} h {m % 60:02d} min' if m >= 60 else f'{max(1, m)} min'
+
+
+def reader_page(*, crumbs_html, colour, kick, title, sub, by_line, ed_html, facts, actions, toc, body_html, lang, tid, meta, pn, end, bust):
+    """The reading room page shared by the hosted texts and the German originals."""
+    nh2 = sum(1 for _, l in toc if not l[:1] in ' \xa0')
+    toc_items = ''.join(f'<li{" class=\"sub\"" if label[:1] in " \xa0" else ""}><a href="#{pid}"><i class="k" aria-hidden="true"></i>'
+                        f'<span class="x">{esc(label.strip())}</span><span class="t"></span></a></li>' for pid, label in toc)
+    mine = f'<nav class="rd-mine" id="rd-mine" aria-label="Your texts" hidden><p class="lb">{dm()}Your texts</p><ul></ul></nav>'
+    if toc:
+        aside = f'<aside class="rd-side"><nav class="toc" aria-label="Contents"><p class="lb">{dm()}Contents · {nh2 or len(toc)}</p><ol>{toc_items}</ol></nav>{mine}</aside>'
+        mobile = f'<details class="toc-m"><summary>Contents · {len(toc)}</summary><ol>{toc_items}</ol></details>'
+        layout = 'rd-layout'
+    else:
+        aside, mobile, layout = f'<aside class="rd-side">{mine}</aside>', '', 'rd-layout'
+    panel = f"""  <section id="rd-panel" class="rd-panel dk-panel" style="--c: {colour}" aria-label="Progress, search and read aloud" hidden>
+    <div class="dk-flute"></div>
+    <div class="rd-pi">
+      <div class="rd-status"><span id="rd-here"></span><span id="rd-pct"></span></div>
+      <div class="rd-tl" id="rd-tl"></div>
+      <div class="rd-ctl">
+        <div class="rd-btns">
+          <button type="button" class="rd-ib" data-a="pch" aria-label="Previous chapter">{rd_icon('pch')}</button>
+          <button type="button" class="rd-ib" data-a="prev" aria-label="Previous paragraph">{rd_icon('prev')}</button>
+          <button type="button" class="rd-ib big" data-a="play" aria-label="Read aloud">{rd_icon('play')}</button>
+          <button type="button" class="rd-ib" data-a="next" aria-label="Next paragraph">{rd_icon('next')}</button>
+          <button type="button" class="rd-ib" data-a="nch" aria-label="Next chapter">{rd_icon('nch')}</button>
+        </div>
+        <span class="rd-time" id="rd-time"></span>
+        <div class="rd-grp" id="rd-rate" role="group" aria-label="Speed"></div>
+        <label class="rd-lab">Voice <select id="rd-voice"></select></label>
+        <div class="rd-right"><button type="button" class="dk-btn alt" data-a="here">Read from here</button><button type="button" class="rd-ib" data-a="bm" aria-pressed="false" aria-label="Bookmark this paragraph">{rd_icon('bm')}</button></div>
+      </div>
+      <div class="rd-tools">
+        <div class="rd-find" role="search"><label for="rd-q" class="sr">Search this text</label><input id="rd-q" type="search" placeholder="Search this text" autocomplete="off" enterkeyhint="search"><span class="n" id="rd-n" aria-live="polite"></span><button type="button" class="rd-ib" data-a="fprev" aria-label="Previous match">{rd_icon('up')}</button><button type="button" class="rd-ib" data-a="fnext" aria-label="Next match">{rd_icon('down')}</button></div>
+        <div class="rd-grp" role="group" aria-label="Text size"><button type="button" data-a="smaller" aria-label="Smaller text">A−</button><button type="button" data-a="bigger" aria-label="Larger text">A+</button></div>
+        <div class="rd-grp" id="rd-mode" role="group" aria-label="Reading colours"><button type="button" data-m="red" aria-pressed="true">Red</button><button type="button" data-m="ivory" aria-pressed="false">Ivory</button><button type="button" data-m="paper" aria-pressed="false">Paper</button></div>
+      </div>
+      <div class="rd-legend" id="rd-legend"></div>
+    </div>
+  </section>
+  <div class="rd-mini" id="rd-mini" hidden><button type="button" class="rd-ib" data-a="play" aria-label="Read aloud">{rd_icon('play')}</button><span class="rd-mini-l"></span><div class="rd-mini-bar" aria-hidden="true"></div><span class="rd-mini-p"></span></div>"""
+    lis = ''.join(f'<li>{f}</li>' for f in facts if f)
+    meta_json = json.dumps(meta, ensure_ascii=False).replace('</', '<\\/')
+    return f"""<div class="dk-main rd">
+  {crumbs_html}
+  <header class="rd-top" style="--c: {colour}">
+    {bust}
+    <p class="dk-kick rd-kick">{dm()}{kick}{dm()}</p>
+    <h1 class="rd-h1{' long' if len(title) > 64 else ''}"{' lang="de"' if lang == 'de' else ''}>{esc(title)}</h1>
+    {sub}
+    <p class="rd-by">{by_line}</p>
+    <p class="rd-ed">{ed_html}</p>
+    <ul class="rd-facts">{lis}</ul>
+    <div class="rd-act">{actions}</div>
+  </header>
+{panel}
+  <div class="{layout}">
+    {aside}
+    <div class="rd-col">
+      {mobile}
+      <article class="text" lang="{lang}" data-id="{attr(tid)}">
+{body_html}
+      </article>
+      <p class="rd-end">{end}</p>
+      {pn}
+    </div>
+  </div>
+</div>
+<script type="application/json" id="rd-meta">{meta_json}</script>"""
+
+
+ARCADE_CSS = """
+.ac-list { border-top: 1px solid var(--line); }
+.ac-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 30px; padding: 26px 0; border-bottom: 1px solid var(--line); }
+.ac-rn { flex: none; width: 64px; height: 64px; display: flex; align-items: center; justify-content: center; background: var(--c); color: #000000; font-weight: 700; font-size: 26px; clip-path: var(--step); }
+.ac-row .in { flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.ac-row h2 { margin: 0; font-weight: 700; font-size: 32px; line-height: 1; letter-spacing: 0.06em; text-transform: uppercase; }
+.ac-row p { margin: 0; }
+.ac-row .m { font-weight: 600; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--c); }
+.ac-row .dk-btn { color: var(--c) !important; }
+"""
+ARCADE_LONG = {
+    'plan1': ("Run an economy with no money. Every sector eats the output of the others; move workers where they're needed and keep every stockpile above zero for five years.", 'Mouse, keys 1–6 or touch · three minutes a run'),
+    'behind-jupiter': ('An arcade shooter from the world of USSR 2089. Carry the last box through the belt and past Helios-Orbital to the fleet.', 'Keyboard or touch · about four minutes'),
+    'red-moon': ('The Red Moon files, playable. Decode the packets from Entry 4471, unlock the crew logs and find what Helios-Orbital redacted.', 'A terminal · progress saved on your device'),
+    'wither': ('Chair a planning committee and make the state wither away in twelve terms, one decree at a time.', 'Mouse or touch · one decree a term'),
+    'all-power': ("An incremental game from Oppie's America: start with one rooftop panel in Berkeley, 1985, and collect sunlight until you have all of it.", 'Incremental · one second is an hour of grid time'),
+}
+
+
+def build_arcade():
+    rows = ''.join(f"""      <div class="ac-row" style="--c: {GAME_C[s]}">
+        <span class="ac-rn" aria-hidden="true">{rn}</span>
+        <div class="in"><h2>{n}</h2><p>{esc(ARCADE_LONG[s][0])}</p><p class="m">{esc(ARCADE_LONG[s][1])}</p></div>
+        <a class="dk-btn alt" href="/arcade/{s}/">Play <span class="sr">{n}</span></a>
+      </div>""" for s, rn, n, _, _ in GAMES_LIST)
+    body = f"""<div class="dk-main">
+  <section class="dk-hero">
+    <p class="dk-kick" style="color: #F2C14E">{dm('#F2C14E')}II · Arcade{dm('#F2C14E')}</p>
+    <h1 class="dk-h1">Arcade</h1>
+    <p class="dk-lede">Five browser games. Free, no account; your best scores stay on your device.</p>
+  </section>
+  <section class="dk-sec">
+    {sec_head('I', 'The games', 'Each opens in this window.', '#F2C14E')}
+    <div class="ac-list">
+{rows}
+    </div>
+  </section>
+</div>"""
+    out = page('Arcade · Technical Invariance Authority',
+               'Five browser games from the Technical Invariance Authority: PLAN/1, Behind Jupiter, Red Moon Terminal, Wither and All Power. Free, no account.',
+               '/arcade/', body, css=ARCADE_CSS, script=False, active='Arcade')
+    (ROOT / 'arcade' / 'index.html').write_text(out, encoding='utf-8')
+
+
+def build_404():
+    body = f"""<div class="dk-main">
+  <section class="dk-hero" style="padding-bottom: 40px">
+    <p class="dk-kick">{dm()}Error 404{dm()}</p>
+    <h1 class="dk-h1">Not in<br>the archive</h1>
+    <p class="dk-lede">The page you asked for doesn't exist, or it has moved.</p>
+    <div class="hm-act" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px"><a class="dk-btn" href="/">Home</a><a class="dk-btn alt" href="/archive/">The archive</a></div>
+  </section>
+</div>"""
+    out = page('Not found · Technical Invariance Authority', 'This page is not in the archive.', '/404', body, script=False, active=None)
+    out = out.replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"', 1)
+    (ROOT / '404.html').write_text(out, encoding='utf-8')
+
+
+OTD_A = re.compile(r'\b(January|February|March|April|May|June|July|August|September|October|November|December) (\d{1,2}), (\d{4})\b')
+OTD_B = re.compile(r'\b(\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December) (\d{4})\b')
+
+
+def build_onthisday(authors, byslug):
+    """For each day of the year, a handful of works and letters from the complete works dated to it; one small file a month."""
+    have = [a for a in authors if a.get('bib')]
+    ai = {a['slug']: i for i, a in enumerate(have)}
+    days = {}
+    for a in have:
+        for it in a['bib']:
+            t = it['t']
+            if re.search(r'\bbetween\b|\bnot later than\b|\bafter\b|\bbefore\b', t, re.I):
+                continue
+            m, d, y = None, None, None
+            ma, mb = OTD_A.search(t), OTD_B.search(t)
+            if ma:
+                m, d, y = MONTH_NAMES.index(ma.group(1)) + 1, int(ma.group(2)), int(ma.group(3))
+            elif mb:
+                d, m, y = int(mb.group(1)), MONTH_NAMES.index(mb.group(2)) + 1, int(mb.group(3))
+            elif it.get('d') and len(it['d'].split()) == 2:
+                dd, mn = it['d'].split()
+                if dd.isdigit() and mn in MON_NAME:
+                    d, m, y = int(dd), MON_NAME.index(mn), it['y']
+            if not m or not d or d > 31 or abs(y - it['y']) > 1:
+                continue
+            letter = 1 if it['k'] == 'letter' else 0
+            days.setdefault((m, d), []).append(((0 if it['h'] else 1, letter, y), [y, t, ai[a['slug']], it['u'], letter]))
+    out = ROOT / 'archive' / 'onthisday'
+    shutil.rmtree(out, ignore_errors=True)
+    out.mkdir(parents=True)
+    alist = [[a['display'], colour_of(a['slug'], byslug)] for a in have]
+    total = 0
+    for month in range(1, 13):
+        dd = {}
+        for (m, d), rows in sorted(days.items()):
+            if m != month:
+                continue
+            rows.sort(key=lambda r: r[0])
+            pick, seen = [], set()
+            for r in rows:                     # one per writer first, works before letters
+                if r[1][2] not in seen:
+                    pick.append(r); seen.add(r[1][2])
+            for r in rows:
+                if len(pick) >= 6:
+                    break
+                if r not in pick:
+                    pick.append(r)
+            dd[f'{d:02d}'] = [r[1] for r in sorted(pick[:6], key=lambda r: r[1][0])]
+            total += len(dd[f'{d:02d}'])
+        (out / f'{month:02d}.json').write_text(json.dumps({'a': alist, 'd': dd}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    return total
+
+
 def main():
     authors, byslug, works, cols = load()
     # clear old generated output so removed works disappear
@@ -2313,6 +2744,15 @@ def main():
             del w['de']
     for a in authors:
         a['wk'] = sum(1 for w in ws if a['slug'] in w['authors']) if a['slug'] in ('marx', 'engels') else 0
+    marxist_slugs = set(byslug)
+    nm = nm_load(byslug)
+    if nm:
+        taken = marxist_slugs | {'werke', 'text', 'collections', 'non-marxists', 'img', 'onthisday'}
+        clash = [p['slug'] for p in nm['people'] if p['slug'] in taken]
+        assert not clash, f'non-Marxist slugs clash with archive folders: {clash}'
+        for p in nm['people']:
+            shutil.rmtree(ROOT / 'archive' / p['slug'], ignore_errors=True)
+        nm_file_dossiers(nm, authors)
     total = 0
     for a in authors:
         for w in a['works']:
@@ -2320,15 +2760,6 @@ def main():
                 n = build_reader(a, w, byslug, authors)
                 total += n
                 print(f'  text  {w["path"]:<58} {n:>8,} words')
-    marxist_slugs = set(byslug)
-    nm = nm_load(byslug)
-    if nm:
-        taken = marxist_slugs | {'werke', 'text', 'collections', 'non-marxists', 'img'}
-        clash = [p['slug'] for p in nm['people'] if p['slug'] in taken]
-        assert not clash, f'non-Marxist slugs clash with archive folders: {clash}'
-        for p in nm['people']:
-            shutil.rmtree(ROOT / 'archive' / p['slug'], ignore_errors=True)
-        nm_file_dossiers(nm, authors)
     n_nm, nm_words = build_nm(nm, byslug)
     print(f'  non-marxists: {n_nm} files, {nm_words:,} words of full text')
     marx = [a for a in authors if not a.get('nm')]
@@ -2350,6 +2781,9 @@ def main():
     build_home(authors, works, cols, nm)
     build_watch()
     build_dispatches()
+    build_arcade()
+    build_404()
+    print(f'  on this day: {build_onthisday(authors, byslug):,} dated items')
     build_catalogue_json(authors, byslug, works, cols, nm)
     nb = build_bibliography_json(authors)
     print(f'  complete works: {nb:,} items ' + ', '.join(f"{a['slug']} {len(a['bib']):,}" for a in authors))

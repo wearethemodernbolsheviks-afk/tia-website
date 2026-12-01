@@ -52,7 +52,7 @@ SHELL = """<!doctype html>
 <title>{title_txt} · TIA Arcade</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{site}/arcade/{slug}/">
-<meta name="theme-color" content="#090506">
+<meta name="theme-color" content="#000000">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon_32.png?v=3">
 <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon_512.png?v=3">
 <link rel="apple-touch-icon" href="/assets/favicon_180.png?v=3">
@@ -64,12 +64,12 @@ SHELL = """<!doctype html>
 <meta property="og:image" content="{site}/assets/og_tia.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Rajdhani:wght@500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/games/game.css">
 <link rel="stylesheet" href="/assets/games/{js}.css">
 </head>
 <body>
-<header class="g-top">
+<header class="g-top" style="--c: {colour}">
   <a href="/" aria-label="Technical Invariance Authority home"><img src="/assets/logo_tia_full.webp" alt=""></a>
   <a class="g-back" href="/arcade/">← ARCADE</a>
   <span class="g-title"><b>{sim}</b> · {title_txt}</span>
@@ -91,7 +91,8 @@ def main():
     for g in GAMES:
         pre = ''.join(f'<script src="/assets/games/{p}.js" defer></script>\n' for p in g.get('pre', []))
         out = SHELL.format(site=SITE, slug=g['slug'], js=g.get('js', g['slug']), pre=pre, sim=g['sim'], title_txt=html.escape(g['title']),
-                           desc=html.escape(g['desc'], quote=True), body=g['body'], help=g['help'])
+                           desc=html.escape(g['desc'], quote=True), body=g['body'], help=g['help'],
+                           colour={'plan1': '#4CC96B', 'behind-jupiter': '#4DA3FF', 'red-moon': '#FF2A2A', 'wither': '#B48CFF', 'all-power': '#F2C14E'}[g['slug']])
         d = ROOT / 'arcade' / g['slug']
         d.mkdir(parents=True, exist_ok=True)
         (d / 'index.html').write_text(out, encoding='utf-8')

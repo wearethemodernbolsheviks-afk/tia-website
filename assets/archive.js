@@ -108,17 +108,17 @@
         }
         if (!hits.length) { bibBox.innerHTML = ''; return; }
         var names = catalogue ? catalogue.byAuthor : {};
-        var h = '<div style="margin-top: 22px"><p class="mn" style="margin: 0; padding-bottom: 8px; border-bottom: 1px solid #3A2326; font-size: 14px; letter-spacing: 0.1em">IN THE COMPLETE WORKS <span style="color: #A89C95">· ' + hits.length + ' TITLE' + (hits.length === 1 ? '' : 'S') + '</span></p><ul class="hit-list">';
+        var h = '<div style="margin-top: 22px"><p class="mn" style="margin: 0; padding-bottom: 8px; border-bottom: 1px solid #5C0D0D; font-size: 14px; letter-spacing: 0.1em">IN THE COMPLETE WORKS <span style="color: #D9605A">· ' + hits.length + ' TITLE' + (hits.length === 1 ? '' : 'S') + '</span></p><ul class="hit-list">';
         hits.slice(0, 40).forEach(function (row) {
           var slug = b.a[row[0]], a = names[slug];
           var url = row[3].charAt(0) === '~' ? 'https://www.marxists.org/' + row[3].slice(1) : row[3];
           var ext = url.indexOf('http') === 0;
           h += '<li style="padding: 10px 0"><span class="hw">' + row[1] + ' · <a href="/archive/' + slug + '/works/#y' + row[1] + '">' + escHTML(a ? a.short : slug.toUpperCase()) + '</a> · ' +
-            '<a href="' + escHTML(url) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + ' style="color: #F2ECE4">' + markAll(row[2], tokens.length === 1 ? tokens[0] : '') + (ext ? ' ↗' : ' [READ →]') + '</a>' +
-            (row[4] ? ' <span style="color: #8A7B75">LETTER</span>' : '') + '</span></li>';
+            '<a href="' + escHTML(url) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + ' style="color: #FF2A2A">' + markAll(row[2], tokens.length === 1 ? tokens[0] : '') + (ext ? ' ↗' : ' [READ →]') + '</a>' +
+            (row[4] ? ' <span style="color: #D9605A">LETTER</span>' : '') + '</span></li>';
         });
         h += '</ul>';
-        if (hits.length > 40) h += '<p class="mn" style="margin: 10px 0 0; font-size: 13px; letter-spacing: 0.1em; color: #A89C95">+ ' + (hits.length - 40) + ' MORE · ADD A WORD OR A YEAR TO NARROW IT DOWN</p>';
+        if (hits.length > 40) h += '<p class="mn" style="margin: 10px 0 0; font-size: 13px; letter-spacing: 0.1em; color: #D9605A">+ ' + (hits.length - 40) + ' MORE · ADD A WORD OR A YEAR TO NARROW IT DOWN</p>';
         h += '</div>';
         bibBox.innerHTML = h;
       }).catch(function () {});
@@ -145,7 +145,7 @@
       });
     };
     var head = function (label, extra) {
-      return '<p class="mn" style="margin: 0; padding-bottom: 8px; border-bottom: 1px solid #3A2326; font-size: 14px; letter-spacing: 0.1em">' + label + ' <span style="color: #A89C95">· ' + extra + '</span></p>';
+      return '<p class="mn" style="margin: 0; padding-bottom: 8px; border-bottom: 1px solid #5C0D0D; font-size: 14px; letter-spacing: 0.1em">' + label + ' <span style="color: #D9605A">· ' + extra + '</span></p>';
     };
     var searchWerke = function (my, tokens) {
       if (!deBox) return;
@@ -158,27 +158,27 @@
           if (ok) hits.push(t.w[i]);
         }
         if (!hits.length) { deBox.innerHTML = ''; return; }
-        var h = '<div style="margin-top: 22px">' + head('<a href="/archive/werke/" style="color: #F2ECE4">IN GERMAN</a>', hits.length + ' TITLE' + (hits.length === 1 ? '' : 'S') + ' FROM THE MARX-ENGELS-WERKE') + '<ul class="hit-list">';
+        var h = '<div style="margin-top: 22px">' + head('<a href="/archive/werke/" style="color: #FF2A2A">IN GERMAN</a>', hits.length + ' TITLE' + (hits.length === 1 ? '' : 'S') + ' FROM THE MARX-ENGELS-WERKE') + '<ul class="hit-list">';
         hits.slice(0, 40).forEach(function (row) {
           h += '<li style="padding: 10px 0"><span class="hw">' + row[1] + ' · MEW ' + row[2] + ' · ' + row[4].map(function (a) { return WHO[a] || a.toUpperCase(); }).join(' & ') + ' · ' +
-            '<a href="/archive/werke/' + row[0] + '/" lang="de" style="color: #F2ECE4">' + markAll(row[3], tokens.length === 1 ? tokens[0] : '') + ' [READ →]</a></span></li>';
+            '<a href="/archive/werke/' + row[0] + '/" lang="de" style="color: #FF2A2A">' + markAll(row[3], tokens.length === 1 ? tokens[0] : '') + ' [READ →]</a></span></li>';
         });
         h += '</ul>';
-        if (hits.length > 40) h += '<p class="mn" style="margin: 10px 0 0; font-size: 13px; letter-spacing: 0.1em; color: #A89C95">+ ' + (hits.length - 40) + ' MORE · <a href="/archive/werke/" style="color: #FF5A60">ALL GERMAN TEXTS →</a></p>';
+        if (hits.length > 40) h += '<p class="mn" style="margin: 10px 0 0; font-size: 13px; letter-spacing: 0.1em; color: #D9605A">+ ' + (hits.length - 40) + ' MORE · <a href="/archive/werke/" style="color: #FF2A2A">ALL GERMAN TEXTS →</a></p>';
         deBox.innerHTML = h + '</div>';
       }).catch(function () {});
     };
     var offerDe = function (my, needles) {
       if (!deFull) return;
       if (autoDe) { scanDe(my, needles); return; }
-      deFull.innerHTML = '<div style="margin-top: 28px; padding: 16px; border: 1px dashed #3A2326"><p class="mn" style="margin: 0 0 12px; font-size: 14px; letter-spacing: 0.1em; color: #CFC4BC">THE GERMAN ORIGINALS · ' +
+      deFull.innerHTML = '<div style="margin-top: 28px; padding: 16px; border: 1px dashed #5C0D0D"><p class="mn" style="margin: 0 0 12px; font-size: 14px; letter-spacing: 0.1em; color: #D9605A">THE GERMAN ORIGINALS · ' +
         (werke ? werke.w.length : 739) + ' TEXTS BY MARX AND ENGELS</p><button type="button" class="chip" id="ar-de-go">SEARCH INSIDE THEM TOO →</button></div>';
       $('#ar-de-go').addEventListener('click', function () { autoDe = true; scanDe(my, needles); });
     };
     var scanDe = function (my, needles) {
       getWerke().then(function (t) {
         if (my !== run) return;
-        deFull.innerHTML = '<div style="margin-top: 28px"><p class="mn" id="ar-de-st" style="margin: 0; font-size: 14px; letter-spacing: 0.1em; color: #CFC4BC">SCANNING THE GERMAN TEXTS</p><div class="scan-bar" aria-hidden="true" style="margin-top: 10px"><i id="ar-de-bar" style="width: 3%"></i></div><div id="ar-de-res"></div></div>';
+        deFull.innerHTML = '<div style="margin-top: 28px"><p class="mn" id="ar-de-st" style="margin: 0; font-size: 14px; letter-spacing: 0.1em; color: #D9605A">SCANNING THE GERMAN TEXTS</p><div class="scan-bar" aria-hidden="true" style="margin-top: 10px"><i id="ar-de-bar" style="width: 3%"></i></div><div id="ar-de-res"></div></div>';
         var st = $('#ar-de-st'), dbar = $('#ar-de-bar'), res = $('#ar-de-res');
         var done = 0, hits = 0, nworks = 0, shown = 0, MAX = 60;
         var chain = Promise.resolve();
@@ -206,14 +206,14 @@
                 shown++;
                 var row = t.w.filter(function (r) { return r[0] === wid; })[0];
                 var f0 = found[wid], url = '/archive/werke/' + wid + '/';
-                var h = '<div style="margin-top: 22px">' + head('<a href="' + url + '" lang="de" style="color: #F2ECE4">' + escHTML(row[3].toUpperCase()) + '</a>',
+                var h = '<div style="margin-top: 22px">' + head('<a href="' + url + '" lang="de" style="color: #FF2A2A">' + escHTML(row[3].toUpperCase()) + '</a>',
                   row[4].map(function (a) { return WHO[a] || a.toUpperCase(); }).join(' & ') + ' · ' + row[1] + ' · MEW ' + row[2] + ' · ' + f0.length + ' PASSAGE' + (f0.length === 1 ? '' : 'S')) + '<ul class="hit-list">';
                 f0.slice(0, 3).forEach(function (f) {
                   var sn = snippet(f[1], f[2], f[3].length);
                   h += '<li><span class="hw"><a href="' + url + '?hl=' + encodeURIComponent(f[3]) + '#p' + f[0] + '">¶ ' + f[0] + ' →</a></span><q lang="de">' + markAll(sn.s, f[3]) + '</q></li>';
                 });
                 h += '</ul>';
-                if (f0.length > 3) h += '<p class="mn" style="margin: 10px 0 0; font-size: 13px; letter-spacing: 0.1em; color: #A89C95">+ ' + (f0.length - 3) + ' MORE · <a href="' + url + '?hl=' + encodeURIComponent(f0[3][3]) + '#p' + f0[3][0] + '" style="color: #FF5A60">CONTINUE IN THE TEXT →</a></p>';
+                if (f0.length > 3) h += '<p class="mn" style="margin: 10px 0 0; font-size: 13px; letter-spacing: 0.1em; color: #D9605A">+ ' + (f0.length - 3) + ' MORE · <a href="' + url + '?hl=' + encodeURIComponent(f0[3][3]) + '#p' + f0[3][0] + '" style="color: #FF2A2A">CONTINUE IN THE TEXT →</a></p>';
                 var div = document.createElement('div');
                 div.innerHTML = h + '</div>';
                 res.appendChild(div);
@@ -228,7 +228,7 @@
           if (my !== run) return;
           st.innerHTML = 'IN GERMAN · <b>' + hits + '</b> PASSAGE' + (hits === 1 ? '' : 'S') + ' IN ' + nworks + ' TEXT' + (nworks === 1 ? '' : 'S') +
             (nworks > shown ? ' · SHOWING THE FIRST ' + shown + ' · ADD A WORD TO NARROW IT DOWN' : '');
-          if (!nworks) res.innerHTML = '<p style="margin: 12px 0 0; color: #CFC4BC">No German passage has that. German spells many words differently: try the German word.</p>';
+          if (!nworks) res.innerHTML = '<p style="margin: 12px 0 0; color: #D9605A">No German passage has that. German spells many words differently: try the German word.</p>';
         }).catch(function () { if (my === run) st.textContent = 'GERMAN INDEX UNAVAILABLE · TRY AGAIN'; });
       }).catch(function () {});
     };
@@ -277,7 +277,7 @@
           html += '<ul class="hit-list" style="margin-top: 12px">';
           authors.forEach(function (a) {
             html += '<li><span class="hw">SUBJECT · <a href="' + a.url + '">' + escHTML(a.name.toUpperCase()) + ' →</a></span>' +
-              '<q style="font-family: Inter, sans-serif; font-size: 15px">' + escHTML(a.years) + '. ' + escHTML(a.role) + '</q></li>';
+              '<q style="font-family: var(--font); font-size: 15px">' + escHTML(a.years) + '. ' + escHTML(a.role) + '</q></li>';
           });
           works.forEach(function (w) {
             var ext = w.kind !== 'hosted';
@@ -321,17 +321,17 @@
               inTexts++;
               var section = document.createElement('div');
               section.style.marginTop = '22px';
-              var h = '<p class="mn" style="margin: 0; padding-bottom: 8px; border-bottom: 1px solid #3A2326; font-size: 14px; letter-spacing: 0.1em">' +
-                '<a href="' + w.url + '" style="color: #F2ECE4">' + escHTML(w.title.toUpperCase()) + '</a>' +
-                ' <span style="color: #A89C95">· ' + escHTML(w.names.toUpperCase()) + ' · ' + escHTML(w.year) + ' · ' + found.length + ' PASSAGE' + (found.length === 1 ? '' : 'S') + '</span></p><ul class="hit-list">';
+              var h = '<p class="mn" style="margin: 0; padding-bottom: 8px; border-bottom: 1px solid #5C0D0D; font-size: 14px; letter-spacing: 0.1em">' +
+                '<a href="' + w.url + '" style="color: #FF2A2A">' + escHTML(w.title.toUpperCase()) + '</a>' +
+                ' <span style="color: #D9605A">· ' + escHTML(w.names.toUpperCase()) + ' · ' + escHTML(w.year) + ' · ' + found.length + ' PASSAGE' + (found.length === 1 ? '' : 'S') + '</span></p><ul class="hit-list">';
               found.slice(0, 5).forEach(function (f) {
                 var sn = snippet(f[1], f[2], f[3].length);
                 h += '<li><span class="hw"><a href="' + w.url + '?hl=' + encodeURIComponent(f[3]) + '#p' + f[0] + '">¶ ' + f[0] + ' →</a></span><q>' + markAll(sn.s, f[3]) + '</q></li>';
               });
               h += '</ul>';
               if (found.length > 5) {
-                h += '<p class="mn" style="margin: 10px 0 0; font-size: 13px; letter-spacing: 0.1em; color: #A89C95">+ ' + (found.length - 5) +
-                  ' MORE · <a href="' + w.url + '?hl=' + encodeURIComponent(found[5][3]) + '#p' + found[5][0] + '" style="color: #FF5A60">CONTINUE IN THE TEXT →</a></p>';
+                h += '<p class="mn" style="margin: 10px 0 0; font-size: 13px; letter-spacing: 0.1em; color: #D9605A">+ ' + (found.length - 5) +
+                  ' MORE · <a href="' + w.url + '?hl=' + encodeURIComponent(found[5][3]) + '#p' + found[5][0] + '" style="color: #FF2A2A">CONTINUE IN THE TEXT →</a></p>';
               }
               section.innerHTML = h;
               fullBox.appendChild(section);
@@ -350,7 +350,7 @@
       if (fold(q.trim()).length >= 3) parts.push('<b>' + hits + '</b> PASSAGES IN ' + inTexts + ' FULL TEXT' + (inTexts === 1 ? '' : 'S'));
       status.innerHTML = '“' + escHTML(q.trim()) + '” · ' + parts.join(' · ');
       if (!nCat && !hits && !(bibBox && bibBox.innerHTML) && !(deBox && deBox.innerHTML)) {
-        catBox.innerHTML = '<p style="margin: 16px 0 0; color: #CFC4BC">Nothing filed under that yet. Try a surname, a year or a phrase from the text, or browse the dossiers below.</p>';
+        catBox.innerHTML = '<p style="margin: 16px 0 0; color: #D9605A">Nothing filed under that yet. Try a surname, a year or a phrase from the text, or browse the dossiers below.</p>';
       }
     };
 
@@ -460,8 +460,8 @@
   }
 })();
 
-/* note markers: on touch screens, where there is no hover, a tap opens the note in a box over the text,
-   as Wikipedia's mobile pages do; "go to the note" still jumps there */
+/* note markers: a click or tap opens the note in a box over the text, as Wikipedia's mobile pages do;
+   "go to the note" still jumps there */
 (function () {
   'use strict';
   if (!document.querySelector('.text sup.fr a')) return;
@@ -499,7 +499,7 @@
   document.addEventListener('click', function (e) {
     var a = e.target.closest ? e.target.closest('.text sup.fr a') : null;
     if (a) {
-      if (touch && open(a)) e.preventDefault();
+      if (open(a)) e.preventDefault();
       return;
     }
     if (box && !box.contains(e.target)) close();

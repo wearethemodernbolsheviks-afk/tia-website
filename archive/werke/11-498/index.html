@@ -6,7 +6,7 @@
 <title>Über die Ereignisse auf den Kriegsschauplätzen · Karl Marx · TIA Archive</title>
 <meta name="description" content="Über die Ereignisse auf den Kriegsschauplätzen (1855) by Karl Marx, the German original from the Marx-Engels-Werke, Band 11. Free to read and download.">
 <link rel="canonical" href="https://invariancetech.info/archive/werke/11-498/">
-<meta name="theme-color" content="#090506">
+<meta name="theme-color" content="#000000">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon_32.png?v=3">
 <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon_512.png?v=3">
 <link rel="apple-touch-icon" href="/assets/favicon_180.png?v=3">
@@ -21,366 +21,86 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@Invariance_Tech">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&amp;family=Lora:ital,wght@0,400;0,600;1,400&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/deco.css?v=c28e450f">
+<link rel="stylesheet" href="/assets/reader.css?v=87041fe2">
 <style>
-body { margin: 0; background: #090506; font-synthesis: none; }
-a { color: #F2ECE4; text-decoration: none; }
-a:hover { color: #FF5A60; }
-a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid #FF5A60; outline-offset: 3px; }
-img { display: block; max-width: 100%; }
-.mn { font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 400; }
-.dh { font-family: Inter, system-ui, sans-serif; font-weight: 900; letter-spacing: -0.012em; text-transform: uppercase; }
-.wrap { max-width: 1360px; margin: 0 auto; padding-left: clamp(16px, 4vw, 60px); padding-right: clamp(16px, 4vw, 60px); box-sizing: border-box; }
-.grid-bg { background-image: linear-gradient(rgba(242, 236, 228, 0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(242, 236, 228, 0.045) 1px, transparent 1px); background-size: 48px 48px; }
-.glow-r { text-shadow: 0 0 12px rgba(232, 34, 42, 0.65); }
-.glow-w { text-shadow: 0 0 16px rgba(242, 236, 228, 0.2); }
-.tag { display: inline-flex; align-items: center; gap: 8px; padding: 5px 10px; border: 1px solid #4A2B2E; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; letter-spacing: 0.14em; color: #B8ABA4; }
-.src { margin: 12px 0 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.1em; color: #A89C95; }
-.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #39D98A; box-shadow: 0 0 8px rgba(57, 217, 138, 0.8); animation: it-blink 2.4s ease-in-out infinite; }
-.hc { position: absolute; width: 18px; height: 18px; border: 0 solid #E8222A; }
-.hc.tl { top: 8px; left: 8px; border-top-width: 2px; border-left-width: 2px; }
-.hc.tr { top: 8px; right: 8px; border-top-width: 2px; border-right-width: 2px; }
-.hc.bl { bottom: 8px; left: 8px; border-bottom-width: 2px; border-left-width: 2px; }
-.hc.br { bottom: 8px; right: 8px; border-bottom-width: 2px; border-right-width: 2px; }
-.co { position: absolute; display: flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.1em; color: #F2ECE4; white-space: nowrap; z-index: 2; }
-.co b { font-weight: 400; padding: 2px 6px; background: rgba(9, 5, 6, 0.85); }
-.co i { position: relative; display: block; height: 1px; width: 40px; background: #F2ECE4; }
-.co i::after { content: ""; position: absolute; top: -3px; right: -1px; border-left: 6px solid #F2ECE4; border-top: 3.5px solid transparent; border-bottom: 3.5px solid transparent; }
-.co.r { flex-direction: row-reverse; }
-.co.r i::after { right: auto; left: -1px; border-left: 0; border-right: 6px solid #F2ECE4; }
-.row { display: flex; align-items: baseline; gap: 14px; padding: 12px 0; border-bottom: 1px solid #241618; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 16px; letter-spacing: 0.06em; }
-.row .ld { flex: 1; min-width: 20px; border-bottom: 1px dotted #4A2B2E; transform: translateY(-4px); }
-.row:hover .ld { border-bottom-color: #E8222A; }
-.chip { min-height: 42px; padding: 0 14px; border: 1px solid #3A2326; background: rgba(9, 5, 6, 0.7); color: #F2ECE4; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.1em; cursor: pointer; }
-.chip span { color: #A89C95; margin-left: 6px; }
-.chip.on { background: #E8222A; border-color: #E8222A; color: #FFFFFF; }
-.chip.on span { color: #FFD9DA; }
-.dos { display: flex; flex-direction: column; background: #0F0A0B; border: 1px solid #3A2326; transition: border-color 200ms ease; }
-.dos:hover { border-color: #E8222A; }
-.dos-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid #3A2326; font-size: 12px; letter-spacing: 0.12em; color: #A89C95; }
-.dos-top .tg { color: #FF5A60; }
-.dos-img { position: relative; overflow: hidden; height: 300px; display: flex; align-items: flex-end; justify-content: center; background-color: #090506; background-image: linear-gradient(rgba(242, 236, 228, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(242, 236, 228, 0.04) 1px, transparent 1px); background-size: 24px 24px; border-bottom: 1px solid #3A2326; }
-.dos-img img { height: 92%; width: auto; max-width: 92%; object-fit: contain; }
-.dos-body { padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-.dos-body h3 { margin: 0; font-family: Inter, system-ui, sans-serif; font-weight: 900; letter-spacing: -0.005em; font-size: 25px; line-height: 1.05; color: #F2ECE4; text-shadow: 0 0 14px rgba(242, 236, 228, 0.18); }
-.dos-body .yr { margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.1em; color: #FF5A60; }
-.dos-body .role { margin: 4px 0 0; font-size: 15px; line-height: 1.5; color: #CFC4BC; }
-.dos-body ul { list-style: none; margin: 8px 0 0; padding: 10px 0 0; border-top: 1px dashed #3A2326; display: flex; flex-direction: column; gap: 4px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.04em; color: #DCD2CA; }
-.dos-body ul li::before { content: "> "; color: #E8222A; }
-.dos-body .open { margin-top: auto; padding-top: 14px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; letter-spacing: 0.12em; color: #FF5A60; }
-.sec-bg { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0.32; animation: it-kb 28s ease-in-out infinite alternate; pointer-events: none; }
-.sec-bg ~ .wrap { position: relative; z-index: 1; }
-.tbar { position: sticky; top: 0; z-index: 55; background: rgba(9, 5, 6, 0.94); border-bottom: 1px solid #2B1B1D; }
-
-.ov-lines { position: fixed; inset: 0; pointer-events: none; z-index: 60; background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0.26) 3px, rgba(0, 0, 0, 0) 4px); animation: it-flk 0.18s steps(2) infinite; }
-.ov-grain { position: fixed; inset: -160px; pointer-events: none; z-index: 59; background-image: url('/assets/grain.png'); opacity: 0.55; animation: it-grain 0.5s steps(1, end) infinite; }
-.ov-band { position: fixed; left: 0; right: 0; top: 0; height: 180px; pointer-events: none; z-index: 58; background: linear-gradient(to bottom, rgba(232, 34, 42, 0), rgba(232, 34, 42, 0.06) 50%, rgba(232, 34, 42, 0)); animation: it-band 9s linear infinite; }
-.inst { position: fixed; pointer-events: none; z-index: 57; }
-.inst-ruler { top: 0; bottom: 0; left: 0; width: 22px; border-right: 1px solid #2B1B1D; background-image: repeating-linear-gradient(to bottom, #4A2B2E 0px, #4A2B2E 1px, transparent 1px, transparent 10px), repeating-linear-gradient(to bottom, #9A4A4E 0px, #9A4A4E 1px, transparent 1px, transparent 100px); background-size: 8px 100%, 16px 100%; background-repeat: repeat-y; background-position: right top, right top; }
-.inst-ruler i { position: absolute; right: 0; border-right: 7px solid #E8222A; border-top: 5px solid transparent; border-bottom: 5px solid transparent; animation: it-mark 7s ease-in-out infinite alternate; }
-.inst-hex { top: 0; bottom: 0; right: 0; width: 46px; overflow: hidden; border-left: 1px solid #2B1B1D; font-size: 10px; line-height: 18px; color: #7A4246; text-align: center; }
-.inst-hex > div { animation: it-hexup 36s linear infinite; }
-.inst-x { left: 0; top: 0; width: 72px; height: 72px; margin: -36px 0 0 -36px; opacity: 0.28; animation: it-drift 40s ease-in-out infinite; }
-.inst-x::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: #FF5A60; }
-.inst-x::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: #FF5A60; }
-.inst-x i { position: absolute; inset: 18px; border: 1px solid #FF5A60; border-radius: 50%; }
-
-@keyframes it-flk { 0% { opacity: 0.85; } 100% { opacity: 1; } }
-@keyframes it-grain { 0% { transform: translate(0, 0); } 20% { transform: translate(-40px, 30px); } 40% { transform: translate(30px, -50px); } 60% { transform: translate(-60px, -20px); } 80% { transform: translate(20px, 60px); } 100% { transform: translate(0, 0); } }
-@keyframes it-band { from { transform: translateY(-180px); } to { transform: translateY(100vh); } }
-@keyframes it-mark { from { top: 15%; } to { top: 85%; } }
-@keyframes it-hexup { from { transform: translateY(0); } to { transform: translateY(-50%); } }
-@keyframes it-drift { 0% { transform: translate(22vw, 30vh); } 25% { transform: translate(72vw, 22vh); } 50% { transform: translate(64vw, 74vh); } 75% { transform: translate(28vw, 62vh); } 100% { transform: translate(22vw, 30vh); } }
-@keyframes it-ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-.it-ticker { display: flex; width: max-content; animation: it-ticker 70s linear infinite; }
-@keyframes it-blink { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
-@keyframes it-kb { from { transform: scale(1); } to { transform: scale(1.08) translateX(-1.5%); } }
-@keyframes it-glitch { 0% { opacity: 0; } 12% { opacity: 1; text-shadow: 4px 0 rgba(232, 34, 42, 0.9), -4px 0 rgba(79, 209, 232, 0.8); } 24% { opacity: 0.55; text-shadow: -3px 0 rgba(232, 34, 42, 0.9), 3px 0 rgba(79, 209, 232, 0.8); } 40% { opacity: 1; text-shadow: 1px 0 rgba(232, 34, 42, 0.5), -1px 0 rgba(79, 209, 232, 0.4); } 100% { opacity: 1; text-shadow: 0 0 16px rgba(242, 236, 228, 0.2); } }
-.it-glitch { animation: it-glitch 0.9s steps(1, end) 0.15s both; }
-@keyframes it-bscan { 0% { top: -4%; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
-.it-bscan { animation: it-bscan 4s linear infinite; }
-@keyframes it-sweep { from { transform: translateX(0); } to { transform: translateX(1100px); } }
-.it-sweep { animation: it-sweep 14s linear infinite; }
-@supports (animation-timeline: view()) {
-  @keyframes it-rv { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
-  .it-rv { animation: it-rv linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
-}
-@media (max-width: 760px) { .inst { display: none; } }
-@media (prefers-reduced-motion: reduce) {
-  .ov-lines, .ov-grain, .ov-band, .inst-ruler i, .inst-hex > div, .inst-x, .it-ticker, .dot, .sec-bg, .it-glitch, .it-bscan, .it-sweep, .it-rv { animation: none !important; }
-  .ov-band, .inst-x, .it-bscan, .it-sweep { display: none; }
-}
-
-/* no scan lines: the CRT line overlay, the rolling band and the red bars across the portraits are off */
-.ov-lines, .ov-grain, .ov-band, .it-bscan { display: none !important; }
-
-@media (max-width: 1500px) { .tbar .wrap > span.mn:last-child { display: none; } }
-/* the whole poster, shown no bigger than the sharp 2x copy allows, set against the dark page on the right */
-.page-bg { position: fixed; top: 0; right: 0; width: min(58vw, calc(100vh * var(--ar, 0.8)), 1440px); aspect-ratio: var(--ar, 0.8); max-height: 100vh; z-index: -1; pointer-events: none; background-image: var(--p1); background-image: image-set(var(--p1) 1x, var(--p2) 2x); background-size: cover; background-position: center top; -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.55) 22%, #000 48%), linear-gradient(to bottom, #000 70%, transparent); mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.55) 22%, #000 48%), linear-gradient(to bottom, #000 70%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; }
-.page-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(9, 5, 6, 0.25), rgba(9, 5, 6, 0.1) 40%, rgba(9, 5, 6, 0.55)); }
-@media (max-width: 760px) { .page-bg { left: 0; width: 100%; max-height: none; -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent); mask-image: linear-gradient(to bottom, #000 30%, transparent); opacity: 0.5; } }
-.wall { position: absolute; inset: 0; overflow: hidden; pointer-events: none; opacity: var(--o, 0.2); -webkit-mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent); }
-.wall-in { position: absolute; left: 0; right: 0; top: -19.444vw; bottom: 0; background-repeat: repeat-y; background-size: 25% auto; background-position: 0 0, 33.333% 41%, 66.667% 17%, 100% 63%; animation: it-wall 150s linear infinite; }
-@keyframes it-wall { from { transform: translateY(0); } to { transform: translateY(19.444vw); } }
-@keyframes it-wall-m { from { transform: translateY(0); } to { transform: translateY(38.889vw); } }
-.wall ~ .wrap, .side-poster ~ .wrap { position: relative; z-index: 1; }
-.side-poster { position: absolute; top: 0; bottom: 0; right: 0; width: min(54%, 720px); background-size: cover; background-position: center top; opacity: 0.62; -webkit-mask-image: linear-gradient(to right, transparent, #000 62%); mask-image: linear-gradient(to right, transparent, #000 62%); pointer-events: none; }
-.shade { text-shadow: 0 2px 18px rgba(9, 5, 6, 0.95), 0 0 2px rgba(9, 5, 6, 0.9); }
-.dos-bg { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0.22; transition: opacity 300ms ease; }
-.dos:hover .dos-bg { opacity: 0.42; }
-.dos-img img { position: relative; z-index: 1; }
-@media (max-width: 760px) {
-  .wall-in { top: -38.889vw; background-size: 50% auto; background-position: 0 0, 100% 45%, 0 0, 100% 45%; animation-name: it-wall-m; }
-  .side-poster { width: 100%; opacity: 0.28; -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent); mask-image: linear-gradient(to bottom, #000 30%, transparent); }
-}
-@media (prefers-reduced-motion: reduce) { .wall-in, .side-poster { animation: none !important; } }
-.dos[hidden] { display: none; }
-.dos-body ul a { color: #DCD2CA; border-bottom: 1px dotted #4A2B2E; }
-.dos-body ul a:hover { color: #FF5A60; border-bottom-color: #E8222A; }
-.dos-body ul .h { color: #39D98A; font-size: 11px; letter-spacing: 0.12em; margin-left: 6px; }
-.dos-body .cnt { margin: 6px 0 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.12em; color: #A89C95; }
-.dos-body .cnt b { font-weight: 400; color: #39D98A; }
-.dos h3 a { color: inherit; }
-.crumbs { font-size: 13px; letter-spacing: 0.14em; color: #A89C95; }
-.crumbs a { color: #A89C95; border-bottom: 1px solid #3A2326; }
-.crumbs a:hover { color: #FF5A60; }
-.sec-h { margin: 0; font-size: 18px; letter-spacing: 0.1em; border-bottom: 1px solid #3A2326; padding-bottom: 10px; }
-.row.wk { align-items: flex-start; }
-.row .y { flex: 0 0 auto; min-width: 92px; color: #FF5A60; }
-.row .ti { min-width: 0; flex: 0 1 auto; color: #F2ECE4; }
-.row .ti small { display: block; margin-top: 3px; font-family: Inter, system-ui, sans-serif; font-size: 14px; letter-spacing: 0; color: #A89C95; }
-.row .by { flex: 0 0 auto; color: #A89C95; }
-.row .st { flex: 0 0 auto; white-space: nowrap; }
-.row .st.ok { color: #39D98A; }
-.row .st.ln { color: #A89C95; }
-.row .st.sn { color: #F5B83D; }
-.soon-box { margin: 0 0 44px; padding: 18px 18px 8px; border: 1px solid #5A4520; background: rgba(40, 28, 8, 0.55); }
-.soon-box .sec-h { color: #F5B83D; }
-.soon-box .sec-h span { color: #CFC4BC; }
-.soon-box > p.lede { margin: 0 0 10px; max-width: 760px; font-size: 16px; color: #ECE4DC; }
-.soon-item { display: flex; gap: 16px; padding: 14px 0; border-top: 1px solid #5A4520; color: #F2ECE4; }
-.soon-item .y { flex: 0 0 64px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 15px; color: #F5B83D; padding-top: 2px; }
-.soon-item .t { min-width: 0; }
-.soon-item b { display: block; font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 400; font-size: 18px; line-height: 1.3; letter-spacing: 0.02em; }
-.soon-item small { display: block; margin-top: 4px; font-size: 14px; line-height: 1.45; color: #B3A79F; }
-.soon-item i { display: block; margin-top: 6px; font-style: normal; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.1em; color: #A89C95; }
-.soon-item:hover b, .soon-item:hover i { color: #F5B83D; }
-.row .st.wait { color: #E8A33A; }
-.row.wk .ld { align-self: center; transform: none; }
-a.row:hover .ti { color: #FF5A60; }
-.note { margin: 0 0 32px; padding: 16px 18px; border: 1px solid #E8A33A; background: rgba(232, 163, 58, 0.07); font-size: 16px; color: #EADFCB; }
-.note b { font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 400; letter-spacing: 0.12em; color: #E8A33A; margin-right: 8px; }
-.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; box-sizing: border-box; background: #C81D25; color: #FFFFFF; font-family: Inter, sans-serif; font-weight: 800; font-size: 16px; }
-.btn:hover { background: #E8222A; color: #FFFFFF; }
-.btn.gh { background: transparent; border: 1px solid #3A2326; color: #F2ECE4; font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 400; font-size: 14px; letter-spacing: 0.1em; }
-.btn.gh:hover { border-color: #E8222A; color: #FF5A60; }
-.pn { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 48px; padding-top: 18px; border-top: 1px solid #3A2326; font-size: 14px; letter-spacing: 0.12em; }
-.pn a { color: #FF5A60; }
-.stats { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
-.stats div { min-width: 120px; padding: 12px 14px; border: 1px solid #3A2326; background: rgba(9, 5, 6, 0.8); }
-.stats b { display: block; font-family: Inter, sans-serif; font-weight: 900; font-size: 34px; line-height: 1; color: #F2ECE4; }
-.stats span { display: block; margin-top: 6px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.12em; color: #A89C95; }
-.au-grid { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 40px; align-items: end; margin-top: 22px; }
-.au-img { height: 440px; border: 1px solid #3A2326; }
-@media (max-width: 860px) { .au-grid { grid-template-columns: 1fr; } .au-img { height: 340px; } }
-#ar-results { scroll-margin-top: 90px; }
-.res-box { padding: 18px; border: 1px solid #3A2326; background: rgba(9, 5, 6, 0.85); }
-.res-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; letter-spacing: 0.12em; color: #A89C95; }
-.res-head b { font-weight: 400; color: #F2ECE4; }
-.hit-list { list-style: none; margin: 0; padding: 0; }
-.hit-list li { padding: 14px 0; border-bottom: 1px solid #241618; }
-.hit-list .hw { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.1em; color: #A89C95; }
-.hit-list .hw a { color: #FF5A60; }
-.hit-list q { display: block; margin-top: 6px; quotes: none; font-family: Lora, Georgia, serif; font-size: 17px; line-height: 1.6; color: #DCD2CA; }
-.hit-list q::before { content: "… "; color: #7A4246; }
-.hit-list q::after { content: " …"; color: #7A4246; }
-mark { background: rgba(232, 34, 42, 0.42); color: #FFFFFF; padding: 0 2px; }
-.scan-bar { height: 2px; margin-top: 10px; background: #241618; overflow: hidden; }
-.scan-bar i { display: block; height: 100%; width: 0; background: #E8222A; box-shadow: 0 0 8px rgba(232, 34, 42, 0.8); transition: width 160ms linear; }
-
-.rd-poster { position: fixed; top: 0; right: 0; width: min(40vw, calc(100vh * var(--ar, 0.8))); aspect-ratio: var(--ar, 0.8); max-height: 100vh; z-index: 0; pointer-events: none; background-size: cover; background-position: center top; opacity: 0.34; -webkit-mask-image: linear-gradient(to right, transparent, #000 72%), linear-gradient(to bottom, #000 65%, transparent); mask-image: linear-gradient(to right, transparent, #000 72%), linear-gradient(to bottom, #000 65%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; }
-.rd-hero-wrap, .rd-layout { position: relative; z-index: 1; }
-@media (max-width: 1000px) { .rd-poster { width: 100%; opacity: 0.1; -webkit-mask-image: none; mask-image: none; } }
-.ov-lines { opacity: 0.4; }
-.ov-grain { opacity: 0.22; }
-.rd-prog { display: none; }
-@supports (animation-timeline: scroll()) {
-  @keyframes rd-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-  .rd-prog { display: block; position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 70; background: #E8222A; box-shadow: 0 0 10px rgba(232, 34, 42, 0.9); transform-origin: 0 50%; animation: rd-grow linear both; animation-timeline: scroll(root); }
-}
-.rd-head { display: flex; flex-wrap: wrap; gap: 28px 40px; align-items: flex-end; margin-top: 22px; }
-.rd-head .bust { flex: 0 0 150px; height: 190px; position: relative; overflow: hidden; border: 1px solid #3A2326; background: #090506; display: flex; align-items: flex-end; justify-content: center; }
-.rd-head .bust img { height: 94%; width: auto; }
-.rd-h1 { margin: 16px 0 0; font-family: Inter, system-ui, sans-serif; font-weight: 900; letter-spacing: -0.012em; font-size: clamp(30px, 3.8vw, 54px); line-height: 1.02; color: #F2ECE4; text-transform: uppercase; }
-.rd-sub { margin: 12px 0 0; max-width: 760px; font-size: 18px; color: #CFC4BC; }
-.rd-ed { margin: 14px 0 0; max-width: 760px; font-size: 15px; color: #A89C95; }
-.rd-ed a, .text a { color: #FF8A8E; border-bottom: 1px dotted #6E3A3D; overflow-wrap: anywhere; }
-.rd-ed a:hover, .text a:hover { color: #FF5A60; }
-.rd-act { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-.rd-layout { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 56px; padding-top: 40px; padding-bottom: 80px; }
-.rd-layout.solo { grid-template-columns: minmax(0, 880px); justify-content: center; }
-.toc { position: sticky; top: 96px; align-self: start; max-height: calc(100vh - 120px); overflow: auto; padding-right: 6px; scrollbar-width: thin; scrollbar-color: #3A2326 transparent; }
-.toc p, .toc-m summary { margin: 0 0 10px; font-size: 13px; letter-spacing: 0.14em; color: #A89C95; }
-.toc ol, .toc-m ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid #3A2326; }
-.toc li a, .toc-m li a { display: block; padding: 6px 0 6px 14px; margin-left: -1px; border-left: 2px solid transparent; font-size: 12px; line-height: 1.35; letter-spacing: 0.08em; color: #CFC4BC; }
-.toc li a:hover, .toc li a.on { color: #FF5A60; border-left-color: #E8222A; }
-.toc-m { display: none; margin-bottom: 28px; padding: 14px 16px; border: 1px solid #3A2326; background: #0F0A0B; }
-.toc-m summary { margin: 0; cursor: pointer; color: #F2ECE4; }
-.toc-m ol { margin-top: 12px; max-height: 60vh; overflow: auto; }
-@media (max-width: 1000px) { .rd-layout { grid-template-columns: minmax(0, 1fr); gap: 0; } .toc { display: none; } .toc-m { display: block; } }
-.text { counter-reset: pp; max-width: 70ch; font-family: Lora, Georgia, serif; font-size: 19px; line-height: 1.75; color: #E6DDD3; padding-left: 64px; }
-.text:lang(de) { hyphens: auto; }
-.text > * { overflow-wrap: break-word; }
-.text > * { position: relative; margin: 0 0 1.05em; scroll-margin-top: 96px; }
-.text > [id] { counter-increment: pp; }
-.text > [id]::before { content: counter(pp); position: absolute; left: -64px; top: 0.45em; width: 46px; text-align: right; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; line-height: 1; letter-spacing: 0.06em; color: #4A2B2E; }
-.text > [id]:hover::before { color: #E8222A; }
-.text h2 { margin: 2.2em 0 1em; padding-top: 18px; border-top: 1px solid #3A2326; font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 400; font-size: 21px; line-height: 1.35; letter-spacing: 0.08em; color: #FF5A60; }
-.text h2::before { top: 1.6em !important; }
-.text .cap { text-align: center; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 15px; line-height: 1.5; letter-spacing: 0.1em; color: #A89C95; margin-bottom: 0.6em; }
-.text .sig { text-align: right; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 15px; letter-spacing: 0.1em; color: #A89C95; }
-.text .lb { white-space: pre-line; }
-.text .ctr { white-space: pre-line; text-align: center; color: #CFC4BC; }
-.text .q { padding-left: 22px; border-left: 2px solid #4A2B2E; color: #D3C9BF; }
-.text .q::before { left: -64px; }
-.text .fn { font-size: 16px; color: #BFB3AA; }
-.text .tn { padding: 12px 16px; border: 1px dashed #3A2326; font-family: Inter, system-ui, sans-serif; font-size: 14px; color: #A89C95; }
-.text pre { overflow-x: auto; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; line-height: 1.5; color: #CFC4BC; white-space: pre; }
-.text hr { border: 0; height: auto; text-align: center; margin: 2em 0; }
-.text hr::after { content: "*   *   *"; font-family: 'JetBrains Mono', ui-monospace, monospace; color: #7A4246; }
-.text em { font-style: italic; color: #F2ECE4; }
-.text img { max-width: 100%; height: auto; vertical-align: middle; background: #F2ECE4; }
-.text a.tx-img { border-bottom: 0; }
-.text p > a.tx-img:only-child { display: block; }
-.text p > a.tx-img:only-child img { display: block; margin: 0 auto; padding: 8px; box-sizing: border-box; }
-.text .stk { display: inline-flex; flex-direction: column; vertical-align: middle; margin: 0 2px 0 1px; padding-left: 3px; border-left: 1px solid currentColor; border-radius: 4px 0 0 4px; font-size: 0.62em; line-height: 1.05; text-align: left; }
-.text .flash { animation: rd-flash 3s ease-out 1; }
-@keyframes rd-flash { 0%, 30% { background: rgba(232, 34, 42, 0.16); box-shadow: 0 0 0 10px rgba(232, 34, 42, 0.16); } 100% { background: transparent; box-shadow: 0 0 0 10px transparent; } }
-@media (max-width: 700px) { .text { padding-left: 0; font-size: 18px; } .text > [id]::before { display: none; } }
-.rd-end { margin-top: 56px; padding-top: 18px; border-top: 1px solid #3A2326; font-size: 14px; letter-spacing: 0.12em; color: #A89C95; }
-@media (max-width: 760px) { .tbar { position: static; } .text > * { scroll-margin-top: 16px; } .toc-m { position: sticky; top: 0; z-index: 5; } }
-@media (prefers-reduced-motion: reduce) { .rd-prog, .text .flash { animation: none !important; } }
-/* paper reading mode: the text section turns to cream paper with dark ink; the CRT overlays step aside */
-.rd-paper-t { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
-.rd-paper-f { position: fixed; right: 64px; bottom: 18px; z-index: 66; min-height: 40px; padding: 0 12px; border: 1px solid #3A2326; background: rgba(9, 5, 6, 0.92); color: #F2ECE4; font-size: 12px; letter-spacing: 0.12em; }
-.rd-paper-f:hover { border-color: #E8222A; color: #FF5A60; }
-html.paper .rd-paper-f { background: #FBF6F3; border-color: #C9B1A8; color: #3A0A0D; }
-html.paper .rd-paper-f:hover { border-color: #CE121E; color: #CE121E; }
-@media (max-width: 760px) { .rd-paper-f { right: 12px; bottom: 12px; } }
-.rd-paper-t i { display: inline-block; width: 14px; height: 14px; border: 1px solid currentColor; background: linear-gradient(135deg, #F4ECE6 50%, #090506 50%); }
-html.paper .rd-body { background: #F4ECE6 !important; border-top: 3px solid #CE121E; }
-html.paper .rd-body .text { color: #2B1A17; }
-html.paper .rd-body .text em { color: #1E100E; }
-html.paper .rd-body .text h2 { color: #B3121B; border-top-color: #D8C3BB; }
-html.paper .rd-body .text > [id]::before { color: #C9B1A8; }
-html.paper .rd-body .text > [id]:hover::before { color: #CE121E; }
-html.paper .rd-body .text .cap, html.paper .rd-body .text .sig, html.paper .rd-body .text .tn { color: #7A4A47; }
-html.paper .rd-body .text .ctr { color: #4A2F2B; }
-html.paper .rd-body .text .q { color: #3A2622; border-left-color: #D8B5AD; }
-html.paper .rd-body .text .fn { color: #5A403B; }
-html.paper .rd-body .text pre { color: #3A2622; }
-html.paper .rd-body .text hr::after { color: #C08A84; }
-html.paper .rd-body .text a { color: #B3121B; border-bottom-color: #D8A9A3; }
-html.paper .rd-body .toc p, html.paper .rd-body .toc-m summary { color: #7A4A47; }
-html.paper .rd-body .toc ol, html.paper .rd-body .toc-m ol { border-left-color: #D8C3BB; }
-html.paper .rd-body .toc li a, html.paper .rd-body .toc-m li a { color: #4A2F2B; }
-html.paper .rd-body .toc li a:hover, html.paper .rd-body .toc li a.on { color: #CE121E; border-left-color: #CE121E; }
-html.paper .rd-body .toc-m { background: #FBF6F3; border-color: #D8C3BB; }
-html.paper .rd-body .rd-end { color: #7A4A47; border-top-color: #D8C3BB; }
-html.paper .rd-body .pn a { color: #B3121B; }
-html.paper .rd-body .hit, html.paper .rd-body mark { background: #F7D6D2; color: #1E100E; }
-html.paper .ov-lines, html.paper .ov-grain, html.paper .ov-band, html.paper .rd-poster, html.paper .inst-x { display: none; }
-/* note markers, as on Wikipedia: superscript links to the note, and the note's number links back */
-.text sup.fr { font-size: 0.68em; line-height: 0; vertical-align: super; margin-left: 1px; scroll-margin-top: 120px; }
-.text sup.fr a { border-bottom: 0; color: #FF8A8E; text-decoration: none; }
-.text sup.fr a:hover { color: #FF5A60; text-decoration: underline; }
-.text sup.fr:target a, .text > p.fn:target { background: rgba(232, 34, 42, 0.2); }
-.text .fn a.fb { border-bottom: 0; color: #FF8A8E; font-weight: 600; }
-.text .fn a.fb:hover { color: #FF5A60; text-decoration: underline; }
-html.paper .rd-body .text sup.fr a, html.paper .rd-body .text .fn a.fb { color: #B3121B; }
-html.paper .rd-body .text sup.fr:target a, html.paper .rd-body .text > p.fn:target { background: #F7D6D2; }
-/* a tapped note marker opens its note in a box at the foot of the screen */
-.fn-pop { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 80; max-width: 760px; margin: 0 auto; max-height: 55vh; overflow: auto; padding: 16px 18px 14px; background: #120B0C; border: 1px solid #E8222A; box-shadow: 0 12px 44px rgba(0, 0, 0, 0.65); color: #E6DDD3; font-family: Lora, Georgia, serif; font-size: 17px; line-height: 1.6; }
-.fn-pop-t { margin: 0 34px 10px 0; }
-.fn-pop-t b { font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 600; color: #FF8A8E; }
-.fn-pop-t a { color: #FF8A8E; }
-.fn-pop-x { position: absolute; top: 4px; right: 6px; width: 44px; height: 44px; border: 0; background: none; color: #F2ECE4; font-size: 28px; line-height: 1; cursor: pointer; }
-.fn-pop-go { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.12em; color: #FF8A8E; }
-html.paper .fn-pop { background: #FBF6F3; border-color: #CE121E; color: #2B1A17; box-shadow: 0 12px 44px rgba(58, 10, 13, 0.25); }
-html.paper .fn-pop-t b, html.paper .fn-pop-t a, html.paper .fn-pop-go { color: #B3121B; }
-html.paper .fn-pop-x { color: #3A0A0D; }
-html.paper .text .flash { animation-name: rd-flash-p; }
-@keyframes rd-flash-p { 0%, 30% { background: rgba(206, 18, 30, 0.12); box-shadow: 0 0 0 10px rgba(206, 18, 30, 0.12); } 100% { background: transparent; box-shadow: 0 0 0 10px transparent; } }
 
 .rd-h1 { hyphens: auto; overflow-wrap: break-word; }
 .text > p { overflow-wrap: break-word; }
-.text .pg::before { content: attr(data-p); display: inline-block; margin: 0 4px; padding: 0 4px; border: 1px solid #3A2326; font-family: 'JetBrains Mono', ui-monospace, monospace; font-style: normal; font-weight: 400; font-size: 11px; line-height: 1.5; letter-spacing: 0.04em; color: #8A7B75; vertical-align: 2px; }
-.text .wk-src { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; line-height: 1.5; letter-spacing: 0.04em; color: #A89C95; }
+.text .pg::before { content: attr(data-p); display: inline-block; margin: 0 4px; padding: 0 4px; border: 1px solid #5C0D0D; font-family: Rajdhani, 'Arial Narrow', 'Roboto Condensed', sans-serif; font-style: normal; font-weight: 500; font-size: 11px; line-height: 1.5; letter-spacing: 0.04em; color: #D9605A; vertical-align: 2px; }
+.text .wk-src { font-family: Rajdhani, 'Arial Narrow', 'Roboto Condensed', sans-serif; font-size: 13px; line-height: 1.5; letter-spacing: 0.04em; color: #D9605A; }
 .text .wk-tab { overflow-x: auto; }
 .text .wk-tab table { border-collapse: collapse; font-size: 16px; line-height: 1.45; }
-.text .wk-tab td { padding: 4px 12px 4px 0; vertical-align: top; border-bottom: 1px solid #2B1B1D; }
-.text img { max-width: 100%; height: auto; vertical-align: middle; background: #F2ECE4; }
+.text .wk-tab td { padding: 4px 12px 4px 0; vertical-align: top; border-bottom: 1px solid #3A0808; }
+.text img { max-width: 100%; height: auto; vertical-align: middle; background: #FF2A2A; }
 .text sup { font-size: 0.7em; line-height: 0; }
 .text a[href^="#t"], .text a[href^="#Anm"], .text a[href^="#Z"] { border-bottom: 0; }
 html.paper .rd-body .text .pg::before { color: #8A6A64; border-color: #D8C3BB; }
 html.paper .rd-body .text .wk-src { color: #7A4A47; }
 html.paper .rd-body .text .wk-tab td { border-bottom-color: #E2D2CB; }
 </style>
+<script>try{var r=localStorage.getItem('tia-read');if(r==='paper'||r==='ivory')document.documentElement.setAttribute('data-read',r);var z=parseInt(localStorage.getItem('tia-size'),10);if(z>=15&&z<=29)document.documentElement.style.setProperty('--rd-size',z+'px')}catch(e){}</script>
 </head>
 <body>
-<div style="position: relative; color: #F2ECE4; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.55">
-
-<div aria-hidden="true">
-  <div class="ov-lines"></div>
-  <div class="ov-grain"></div>
-  <div class="ov-band"></div>
-  <div class="inst inst-ruler"><i></i></div>
-  <div class="inst inst-hex mn"><div>1770<br>1831<br>1818<br>1883<br>1820<br>1895<br>1854<br>1938<br>1870<br>1924<br>1871<br>1919<br>1879<br>1940<br>1888<br>1938<br>1889<br>1970<br>A3E1<br>5D07<br>C0DE<br>77F1<br>0B2E<br>9A4C<br>1770<br>1831<br>1818<br>1883<br>1820<br>1895<br>1854<br>1938<br>1870<br>1924<br>1871<br>1919<br>1879<br>1940<br>1888<br>1938<br>1889<br>1970<br>A3E1<br>5D07<br>C0DE<br>77F1<br>0B2E<br>9A4C</div></div>
-  <div class="inst inst-x"><i></i></div>
-</div>
-
-<header class="tbar">
-  <div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; padding-top: 12px; padding-bottom: 12px">
-    <a href="/" style="display: flex; align-items: center; gap: 14px">
-      <img src="/assets/logo_tia_full.webp" alt="TIA logo" style="width: 54px; height: auto">
-      <span class="mn" style="font-size: 17px; line-height: 1.15; letter-spacing: 0.06em">TECHNICAL INVARIANCE<br>AUTHORITY</span>
-    </a>
-    <nav aria-label="Main" class="mn" style="display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 15px; letter-spacing: 0.1em">
-      <a href="/archive/" aria-current="page" style="color: #FF5A60; border-bottom: 2px solid #E8222A">ARCHIVE</a>
-      <a href="/arcade/">ARCADE</a>
-      <a href="/watch/">WATCH</a>
-      <a href="/dispatches/">DISPATCHES</a>
-      <a href="/shop/">SHOP</a>
-    </nav>
-    <span class="mn" style="display: inline-flex; align-items: center; gap: 10px; font-size: 13px; letter-spacing: 0.12em; color: #A89C95"><span class="dot"></span>TERMINAL 01 · /ARCHIVE/WERKE</span>
-  </div>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="dk-frame" aria-hidden="true"><svg class="dk-c tl" aria-hidden="true" viewBox="0 0 90 90"><path d="M0 0H34V6H6V34H0Z" fill="#FF2A2A"/><path d="M13 90V31H22V22H31V13H90" fill="none" stroke="#FF2A2A" stroke-width="1.5"/><rect x="36" y="36" width="9" height="9" transform="rotate(45 40.5 40.5)" fill="#FF2A2A"/></svg><svg class="dk-c tr" aria-hidden="true" viewBox="0 0 90 90"><path d="M0 0H34V6H6V34H0Z" fill="#FF2A2A"/><path d="M13 90V31H22V22H31V13H90" fill="none" stroke="#FF2A2A" stroke-width="1.5"/><rect x="36" y="36" width="9" height="9" transform="rotate(45 40.5 40.5)" fill="#FF2A2A"/></svg><svg class="dk-c bl" aria-hidden="true" viewBox="0 0 90 90"><path d="M0 0H34V6H6V34H0Z" fill="#FF2A2A"/><path d="M13 90V31H22V22H31V13H90" fill="none" stroke="#FF2A2A" stroke-width="1.5"/><rect x="36" y="36" width="9" height="9" transform="rotate(45 40.5 40.5)" fill="#FF2A2A"/></svg><svg class="dk-c br" aria-hidden="true" viewBox="0 0 90 90"><path d="M0 0H34V6H6V34H0Z" fill="#FF2A2A"/><path d="M13 90V31H22V22H31V13H90" fill="none" stroke="#FF2A2A" stroke-width="1.5"/><rect x="36" y="36" width="9" height="9" transform="rotate(45 40.5 40.5)" fill="#FF2A2A"/></svg><i class="fd l"></i><i class="fd r"></i><i class="fd t"></i><i class="fd b"></i></div>
+<div class="dk-page">
+<header class="dk-head">
+  <nav aria-label="Main" class="dk-nav">
+    <div class="dk-nl"><a href="/archive/" aria-current="page" style="--c: #FF2A2A"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">I</span>Archive</a><a href="/arcade/" style="--c: #F2C14E"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">II</span>Arcade</a><span class="tri" aria-hidden="true"></span></div>
+    <a class="dk-logo" href="/"><img src="/assets/logo_tia_full.webp" alt="" width="58" height="48"><span>Technical Invariance Authority</span></a>
+    <div class="dk-nr"><span class="tri" aria-hidden="true"></span><a href="/watch/" style="--c: #4DA3FF"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">III</span>Watch</a><a href="/dispatches/" style="--c: #34CFB0"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">IV</span>Dispatches</a></div>
+  </nav>
+  <button type="button" class="dk-strip" aria-expanded="false" aria-controls="dk-key" title="What the colours mean"><span style="background: #FF2A2A"></span><span style="background: #F2C14E"></span><span style="background: #FF6B3D"></span><span style="background: #FF4FA3"></span><span style="background: #B48CFF"></span><span style="background: #34CFB0"></span><span style="background: #4DA3FF"></span><span style="background: #F3EDE5"></span><b class="sr">What the colours mean</b></button>
+  <div id="dk-key" class="dk-key" hidden><div class="dk-key-in"><p class="lb">The colours</p><p>Each Marxist tendency has its own colour, on its cards, plinths, chips and timeline bars.</p><ul><li style="--c: #FF2A2A"><i class="dm" aria-hidden="true"></i>Founders</li><li style="--c: #F2C14E"><i class="dm" aria-hidden="true"></i>Second International</li><li style="--c: #FF6B3D"><i class="dm" aria-hidden="true"></i>Bolsheviks</li><li style="--c: #FF4FA3"><i class="dm" aria-hidden="true"></i>Spartacists</li><li style="--c: #B48CFF"><i class="dm" aria-hidden="true"></i>Western Marxism</li><li style="--c: #34CFB0"><i class="dm" aria-hidden="true"></i>Council communism</li><li style="--c: #4DA3FF"><i class="dm" aria-hidden="true"></i>Communist left</li><li style="--c: #F3EDE5"><i class="dm" aria-hidden="true"></i>Marxistische Gruppe</li></ul><p class="lb" style="margin-top: 14px">Other thinkers, by group</p><ul><li style="--c: #B48CFF"><i class="dm" aria-hidden="true"></i>Philosophers</li><li style="--c: #FF8C42"><i class="dm" aria-hidden="true"></i>Bourgeois revolutions</li><li style="--c: #4DA3FF"><i class="dm" aria-hidden="true"></i>Economists</li><li style="--c: #34CFB0"><i class="dm" aria-hidden="true"></i>Early socialists</li><li style="--c: #B5ADA8"><i class="dm" aria-hidden="true"></i>Anarchists</li><li style="--c: #F2C14E"><i class="dm" aria-hidden="true"></i>Revisionists</li><li style="--c: #F3EDE5"><i class="dm" aria-hidden="true"></i>Orthodox centre</li><li style="--c: #C9824A"><i class="dm" aria-hidden="true"></i>Stalinist line</li><li style="--c: #FF6FB5"><i class="dm" aria-hidden="true"></i>Chinese line</li><li style="--c: #4CC96B"><i class="dm" aria-hidden="true"></i>National liberation</li></ul><button type="button" class="dk-key-x" aria-label="Close">×</button></div></div>
 </header>
-
-<script>try { if (localStorage.getItem('tia-read') === 'paper') document.documentElement.classList.add('paper'); } catch (e) {}</script>
-<div class="rd-prog" aria-hidden="true"></div>
-<div class="rd-poster" aria-hidden="true" style="--ar: 1.0390; background-image: url('/assets/bgp/p_mon_marx_chemnitz-1x.webp'); background-image: image-set(url('/assets/bgp/p_mon_marx_chemnitz-1x.webp') 1x, url('/assets/bgp/p_mon_marx_chemnitz.webp') 2x)"></div>
-<section style="position: relative; border-bottom: 1px solid #2B1B1D">
-  <div class="wrap rd-hero-wrap" style="padding-top: 26px; padding-bottom: clamp(32px, 4vw, 52px)">
-    <nav class="crumbs mn" aria-label="Breadcrumb"><a href="/archive/">ARCHIVE</a> / <a href="/archive/werke/">IN GERMAN</a> / <span style="color: #F2ECE4">ÜBER DIE EREIGNISSE AUF DEN KRIEGSSCHAUPLÄTZEN</span></nav>
-    <div class="rd-head">
-      <a href="/archive/marx/" class="bust" aria-label="Karl Marx dossier"><img src="/assets/hexl/marx.webp" alt="" loading="lazy" decoding="async"><span class="hc tl"></span><span class="hc tr"></span><span class="hc bl"></span><span class="hc br"></span><span class="it-bscan" aria-hidden="true" style="position: absolute; left: 0; right: 0; height: 2px; background: #FF5A60; box-shadow: 0 0 10px rgba(232, 34, 42, 0.8)"></span></a>
-      <div style="flex: 1 1 520px; min-width: 0">
-        <span class="tag">ORIGINAL · MEW 11 · 1855</span>
-        <h1 class="rd-h1 it-glitch" lang="de">Über die Ereignisse auf den Kriegsschauplätzen</h1>
-        <p class="src">KARL MARX · 1855 · 833 WORDS · 4 MIN · DEUTSCH</p>
-        <p class="rd-ed" lang="de">Text: Marx-Engels-Werke, Band 11, S. 498–500. Page numbers of the MEW are shown in the text. <span lang="en">Public domain.</span></p>
-        <div class="rd-act"><a class="btn" href="#p1">Start reading</a><a class="btn gh" href="mew-11-498.txt" download>DOWNLOAD .TXT</a><button type="button" class="btn gh rd-paper-t" data-paper aria-pressed="false"><i aria-hidden="true"></i><span>PAPER MODE</span></button><a class="btn gh" href="/archive/werke/">ALL GERMAN TEXTS</a></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="rd-body" style="background: rgba(12, 7, 8, 0.6)">
-  <div class="wrap rd-layout solo">
+<main id="main">
+<div class="dk-main rd">
+  <nav class="crumbs mn" aria-label="Breadcrumb"><a href="/archive/">Archive</a> / <a href="/archive/werke/">In German</a> / <span style="color: #FF2A2A">Über die Ereignisse auf den Kriegsschauplätzen</span></nav>
+  <header class="rd-top" style="--c: #FF2A2A">
+    <a class="rd-bust" href="/archive/marx/" aria-label="Karl Marx"><img src="/assets/hexl/marx.webp" alt="" loading="lazy" decoding="async"><span class="dk-plinth"></span></a>
+    <p class="dk-kick rd-kick"><i class="dm" aria-hidden="true"></i>Original · MEW 11 · 1855<i class="dm" aria-hidden="true"></i></p>
+    <h1 class="rd-h1" lang="de">Über die Ereignisse auf den Kriegsschauplätzen</h1>
     
-    <div style="min-width: 0">
+    <p class="rd-by">Karl Marx · 1855</p>
+    <p class="rd-ed"><span lang="de">Text: Marx-Engels-Werke, Band 11, S. 498–500. Page numbers of the MEW are shown in the text.</span> Public domain.</p>
+    <ul class="rd-facts"><li>833 Wörter</li><li>MEW 11</li><li>4 min reading</li><li>5 min listening</li><li>Deutsch</li></ul>
+    <div class="rd-act"><a class="dk-btn" href="#p1" data-rd-start>Start reading</a><button type="button" class="dk-btn alt" data-rd-listen>▶ Listen</button><button type="button" class="dk-btn alt" data-rd-print>PDF</button><a class="dk-btn alt" href="mew-11-498.txt" download>Text file</a></div>
+  </header>
+  <section id="rd-panel" class="rd-panel dk-panel" style="--c: #FF2A2A" aria-label="Progress, search and read aloud" hidden>
+    <div class="dk-flute"></div>
+    <div class="rd-pi">
+      <div class="rd-status"><span id="rd-here"></span><span id="rd-pct"></span></div>
+      <div class="rd-tl" id="rd-tl"></div>
+      <div class="rd-ctl">
+        <div class="rd-btns">
+          <button type="button" class="rd-ib" data-a="pch" aria-label="Previous chapter"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h2.5v16H5zM20 4v16L9 12z"/></svg></button>
+          <button type="button" class="rd-ib" data-a="prev" aria-label="Previous paragraph"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 5v14L8 12zM6 5h2v14H6z"/></svg></button>
+          <button type="button" class="rd-ib big" data-a="play" aria-label="Read aloud"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></button>
+          <button type="button" class="rd-ib" data-a="next" aria-label="Next paragraph"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 5v14l10-7zM16 5h2v14h-2z"/></svg></button>
+          <button type="button" class="rd-ib" data-a="nch" aria-label="Next chapter"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4v16l11-8zM16.5 4H19v16h-2.5z"/></svg></button>
+        </div>
+        <span class="rd-time" id="rd-time"></span>
+        <div class="rd-grp" id="rd-rate" role="group" aria-label="Speed"></div>
+        <label class="rd-lab">Voice <select id="rd-voice"></select></label>
+        <div class="rd-right"><button type="button" class="dk-btn alt" data-a="here">Read from here</button><button type="button" class="rd-ib" data-a="bm" aria-pressed="false" aria-label="Bookmark this paragraph"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button></div>
+      </div>
+      <div class="rd-tools">
+        <div class="rd-find" role="search"><label for="rd-q" class="sr">Search this text</label><input id="rd-q" type="search" placeholder="Search this text" autocomplete="off" enterkeyhint="search"><span class="n" id="rd-n" aria-live="polite"></span><button type="button" class="rd-ib" data-a="fprev" aria-label="Previous match"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6l7 8H5z"/></svg></button><button type="button" class="rd-ib" data-a="fnext" aria-label="Next match"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 18l-7-8h14z"/></svg></button></div>
+        <div class="rd-grp" role="group" aria-label="Text size"><button type="button" data-a="smaller" aria-label="Smaller text">A−</button><button type="button" data-a="bigger" aria-label="Larger text">A+</button></div>
+        <div class="rd-grp" id="rd-mode" role="group" aria-label="Reading colours"><button type="button" data-m="red" aria-pressed="true">Red</button><button type="button" data-m="ivory" aria-pressed="false">Ivory</button><button type="button" data-m="paper" aria-pressed="false">Paper</button></div>
+      </div>
+      <div class="rd-legend" id="rd-legend"></div>
+    </div>
+  </section>
+  <div class="rd-mini" id="rd-mini" hidden><button type="button" class="rd-ib" data-a="play" aria-label="Read aloud"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></button><span class="rd-mini-l"></span><div class="rd-mini-bar" aria-hidden="true"></div><span class="rd-mini-p"></span></div>
+  <div class="rd-layout">
+    <aside class="rd-side"><nav class="rd-mine" id="rd-mine" aria-label="Your texts" hidden><p class="lb"><i class="dm" aria-hidden="true"></i>Your texts</p><ul></ul></nav></aside>
+    <div class="rd-col">
       
-      <article class="text" lang="de">
+      <article class="text" lang="de" data-id="mew-11-498">
 <p id="p1" class="wk-src">["Neue Oder-Zeitung" Nr. 395 vom 25. August 1855]</p>
 <p id="p2"><b><span class="pg" data-p="498" id="s498"></span></b> <i>London</i>, 22. August. Die Berichte der Admirale Penaud und Dundas bestätigen das Urteil, das wir über die "glorreiche Zerstörung Sweaborgs, des Gibraltar des Nordens" ("Times"-Terminologie) gefällt haben. Heute lesen wir denn auch in einem Londoner Tagesblatt:</p>
 <p id="p3" class="q">"Derart ist das große Bombardement von Sweaborg beschaffen, daß nur davon gesagt werden kann, daß dem Feinde in der Ausbreitung des Brandes möglicherweise bedeutender Schaden erwachsen ist. Es scheint indes nicht, daß wir viel gewonnen haben. Der Erfolg war weder brillant noch solid. Nach wie vor bleibt alles zu tun in der Ostsee übrig."</p>
@@ -392,34 +112,26 @@ html.paper .rd-body .text .wk-tab td { border-bottom-color: #E2D2CB; }
 <p id="p9" class="q">"Die Wintersterblichkeit hat einen ganz andern Charakter als die Sommersterblichkeit. Kaum eine der Ursachen - nämlich schlechte Nahrung. Mangel an Ruhe, Überarbeit, Mangel an Kleidung und Obdach, Unbeschütztheit gegen die Elemente, die fast in der ganzen Armee scorbutis hervorriefen - existiert jetzt. Damals waren alle Krankheitsfälle skorbutisch und daher die greuliche Sterblichkeit in den Spitälern zu Skutari; es war nur zu vergleichen mit der Hungerpest in Irland; jetzt dagegen haben wir Fieber und Cholera, deren Intensivität in unserem Lager zweifelsohne durch große Sorgfalt für die Soldaten gemildert worden ist."</p>
 <p id="p10">Der Gesundheitszustand der belagerten Armee ist in diesem Augenblick unstreitig schlechter als der der Belagerer. Dr. Sutherlands Brief kann indes um so weniger unbedingtes Vertrauen beanspruchen, als ein neulicher Vor- <span class="pg" data-p="500" id="s500"></span> fall beweist, daß die Kritik im englischen Leger <i>bestraft </i>wird. Ungefähr vor sechs Wochen brachte die "Times" nämlich ein anonymes Schreiben, worin die unverzeihliche Behandlung der Verwundeten, nach dem blutigen Gemetzel vom 18. Juni, denunziert war. Das Kriegsdepartement verlangte, den Namen des Korrespondenten von der "Times" zu erhalten. Die Forderung ward abgeschlagen, es sei denn, daß Herr Friedrich Peel ausdrücklich verspreche, den Korrespondenten wegen seiner Enthüllungen nicht heimzusuchen. Peel ging auf diese Bedingung nicht ein, denunzierte aber die Weigerung der "Times" im Parlament. Herr Bakewell (Assistent-Surgeon), der Verfasser des fraglichen Briefes, war unterdes krankheitshalber nach Skutari beurlaubt worden. Dies geschah Mitte Juli. Die Behörden im Lager entdeckten durch ein oder das andere Mittel seine Autorschaft. Hinter seinem Rücken und <i>während seiner Abwesenheit </i>wurde aus den höheren Medizinalbeamten, großenteils selbst durch Bakewells Brief kompromittiert, ein Untersuchungsgericht niedergesetzt, das ihn verurteilte, ohne Gelegenheit zur Selbstverteidigung oder zum Beweis seiner Anklage gewährt zu haben. Am 3. August ward seine Absetzung in einer allgemeinen Ordre du Jour der Armee bekanntgemacht. An diesem Vorfall ist die Glaubwürdigkeit der englischen offiziellen oder halboffiziellen Berichte über den Gesundheitszustand der Armee, Pflege der Verwundeten usw. zu messen.</p>
       </article>
-      <p class="rd-end mn">ENDE · ÜBER DIE EREIGNISSE AUF DEN KRIEGSSCHAUPLÄTZEN · KARL MARX</p>
-      <div class="pn mn"><a href="/archive/werke/11-493/">← DER ENGLISCH-FRANZÖSISCHE KRIEG GEGEN RUSSLAND</a><a href="/archive/werke/11-501/">EIN BRIEF NAPIERS →</a></div>
+      <p class="rd-end">Ende · Über die Ereignisse auf den Kriegsschauplätzen · Karl Marx</p>
+      <div class="pn"><a href="/archive/werke/11-493/" lang="de">← Der englisch-französische Krieg gegen Rußland</a><a href="/archive/werke/11-501/" lang="de">Ein Brief Napiers →</a></div>
     </div>
   </div>
-</section>
-<button type="button" class="rd-paper-t rd-paper-f mn" data-paper aria-pressed="false"><i aria-hidden="true"></i><span>PAPER MODE</span></button>
-<script>
-(function () {
-  var root = document.documentElement, btns = document.querySelectorAll('[data-paper]');
-  function show(on) { btns.forEach(function (b) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.querySelector('span').textContent = on ? 'DARK MODE' : 'PAPER MODE'; }); }
-  show(root.classList.contains('paper'));
-  btns.forEach(function (b) { b.addEventListener('click', function () {
-    var on = !root.classList.contains('paper');
-    root.classList.toggle('paper', on); show(on);
-    try { localStorage.setItem('tia-read', on ? 'paper' : 'dark'); } catch (e) {}
-  }); });
-})();
-</script>
-
-<footer style="border-top: 1px solid #2B1B1D; background: #090506">
-  <div class="wrap mn" style="padding-top: 28px; padding-bottom: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; font-size: 14px; letter-spacing: 0.1em; color: #A89C95">
-    <span style="display: flex; align-items: center; gap: 12px"><img src="/assets/emblem_globe.webp" alt="" aria-hidden="true" style="width: 48px; height: auto">© 2026 TECHNICAL INVARIANCE AUTHORITY</span>
-    <span style="overflow-wrap: anywhere; min-width: 0">INVARIANCETECH.INFO/ARCHIVE/WERKE/11-498</span>
+</div>
+<script type="application/json" id="rd-meta">{"id": "mew-11-498", "title": "Über die Ereignisse auf den Kriegsschauplätzen", "by": "Karl Marx", "url": "/archive/werke/11-498/", "c": "#FF2A2A", "year": "1855", "passages": []}</script>
+</main>
+<footer class="dk-foot">
+  <div class="dk-strip" aria-hidden="true"><span style="background: #FF2A2A"></span><span style="background: #F2C14E"></span><span style="background: #FF6B3D"></span><span style="background: #FF4FA3"></span><span style="background: #B48CFF"></span><span style="background: #34CFB0"></span><span style="background: #4DA3FF"></span><span style="background: #F3EDE5"></span></div>
+  <div class="dk-foot-in">
+    <svg aria-hidden="true" width="150" height="65" viewBox="0 0 150 65"><path d="M75.0 64.0L13.0 64.0 M75.0 64.0L31.0 56.2 M75.0 64.0L16.7 42.8 M75.0 64.0L36.3 41.7 M75.0 64.0L27.5 24.1 M75.0 64.0L46.3 29.8 M75.0 64.0L44.0 10.3 M75.0 64.0L59.7 22.1 M75.0 64.0L64.2 2.9 M75.0 64.0L75.0 19.4 M75.0 64.0L85.8 2.9 M75.0 64.0L90.3 22.1 M75.0 64.0L106.0 10.3 M75.0 64.0L103.7 29.8 M75.0 64.0L122.5 24.1 M75.0 64.0L113.7 41.7 M75.0 64.0L133.3 42.8 M75.0 64.0L119.0 56.2 M75.0 64.0L137.0 64.0" stroke="#FF2A2A" stroke-width="1.5"/><path d="M5.0 64.0A70 70 0 0 1 145.0 64.0" fill="none" stroke="#FF2A2A" stroke-width="1.5"/><circle cx="75.0" cy="64" r="9" fill="#FF2A2A"/></svg>
+    <img src="/assets/emblem_globe.webp" alt="" width="80" height="41">
+    <p class="lb">MMXXVI · Technical Invariance Authority</p>
+    <p>Texts are in the public domain or under free licences.</p>
+    <nav aria-label="Elsewhere" class="dk-foot-nav"><a href="/archive/">Archive</a><a href="/arcade/">Arcade</a><a href="/watch/">Watch</a><a href="/dispatches/">Dispatches</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a><a href="https://technicalinvariance.substack.com" rel="noopener">Substack ↗</a></nav>
   </div>
 </footer>
-
 </div>
-<script src="/assets/archive.js?v=50232b05" defer></script>
-<script src="/assets/tia-media.js" defer></script>
+<script src="/assets/archive.js?v=72f0db19" defer></script>
+<script src="/assets/deco.js?v=2cf538e5" defer></script>
+<script src="/assets/tia-reader.js?v=94d4ebea" defer></script>
 </body>
 </html>

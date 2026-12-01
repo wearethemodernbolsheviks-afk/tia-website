@@ -6,7 +6,7 @@
 <title>Technical Invariance Authority</title>
 <meta name="description" content="An open archive of world Marxism: the classics in full, the complete works of each writer by date, and the German originals of Marx and Engels.">
 <link rel="canonical" href="https://invariancetech.info/">
-<meta name="theme-color" content="#090506">
+<meta name="theme-color" content="#000000">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon_32.png?v=3">
 <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon_512.png?v=3">
 <link rel="apple-touch-icon" href="/assets/favicon_180.png?v=3">
@@ -21,325 +21,170 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@Invariance_Tech">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Lora:ital,wght@1,600&amp;display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/deco.css?v=c28e450f">
 <style>
-body { margin: 0; background: #090506; font-synthesis: none; }
-a { color: #F2ECE4; text-decoration: none; }
-a:hover { color: #FF5A60; }
-a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid #FF5A60; outline-offset: 3px; }
-img, video { display: block; max-width: 100%; }
-.mn { font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 400; }
-.dh { font-family: Inter, system-ui, sans-serif; font-weight: 900; letter-spacing: -0.012em; text-transform: uppercase; }
-.wrap { max-width: 1360px; margin: 0 auto; padding-left: clamp(16px, 4vw, 60px); padding-right: clamp(16px, 4vw, 60px); box-sizing: border-box; }
-.grid-bg { background-image: linear-gradient(rgba(242, 236, 228, 0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(242, 236, 228, 0.045) 1px, transparent 1px); background-size: 48px 48px; }
-.glow-r { text-shadow: 0 0 12px rgba(232, 34, 42, 0.65); }
-.glow-w { text-shadow: 0 0 16px rgba(242, 236, 228, 0.2); }
-.tag { display: inline-flex; align-items: center; gap: 8px; padding: 5px 10px; border: 1px solid #4A2B2E; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; letter-spacing: 0.14em; color: #B8ABA4; }
-.src { margin: 12px 0 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.1em; color: #A89C95; }
-.h2 { margin: 16px 0 0; font-family: Inter, system-ui, sans-serif; font-weight: 900; letter-spacing: -0.012em; font-size: clamp(32px, 4.2vw, 62px); line-height: 1; color: #F2ECE4; text-shadow: 0 0 16px rgba(242, 236, 228, 0.2); }
-.panel { background: #0F0A0B; border: 1px solid #3A2326; transition: border-color 200ms ease; }
-a.panel:hover { border-color: #E8222A; }
-.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #39D98A; box-shadow: 0 0 8px rgba(57, 217, 138, 0.8); animation: it-blink 2.4s ease-in-out infinite; }
-.dot.red { background: #E8222A; box-shadow: 0 0 8px rgba(232, 34, 42, 0.8); }
-.hc { position: absolute; width: 22px; height: 22px; border: 0 solid #E8222A; }
-.hc.tl { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
-.hc.tr { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; }
-.hc.bl { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; }
-.hc.br { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
-.co { position: absolute; display: flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.1em; color: #F2ECE4; white-space: nowrap; z-index: 2; }
-.co b { font-weight: 400; padding: 2px 6px; background: rgba(9, 5, 6, 0.85); }
-.co i { position: relative; display: block; height: 1px; width: 54px; background: #F2ECE4; }
-.co i::after { content: ""; position: absolute; top: -3px; right: -1px; border-left: 6px solid #F2ECE4; border-top: 3.5px solid transparent; border-bottom: 3.5px solid transparent; }
-.co.r { flex-direction: row-reverse; }
-.co.r i::after { right: auto; left: -1px; border-left: 0; border-right: 6px solid #F2ECE4; }
-.row { display: flex; align-items: baseline; gap: 14px; padding: 12px 0; border-bottom: 1px solid #241618; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 16px; letter-spacing: 0.06em; }
-.row .ld { flex: 1; min-width: 20px; border-bottom: 1px dotted #4A2B2E; transform: translateY(-4px); }
-.row .rn { flex: 0 1 auto; min-width: 0; text-align: right; font-size: 13px; letter-spacing: 0.1em; }
-.row > span:first-child { white-space: nowrap; }
-.row .tt { min-width: 0; }
-.row .tt small { display: block; margin-top: 3px; font-family: Inter, system-ui, sans-serif; font-size: 14px; letter-spacing: 0; color: #A89C95; }
-.row:hover .tt { color: #FF5A60; }
-@media (max-width: 640px) { .row .rn { display: none; } }
-.row:hover .ld { border-bottom-color: #E8222A; }
-.spec { background-color: #E3DED6; background-image: linear-gradient(rgba(11, 7, 8, 0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(11, 7, 8, 0.07) 1px, transparent 1px); background-size: 24px 24px; }
-.sec { position: relative; overflow: hidden; }
-.sec > .wrap { position: relative; z-index: 1; }
-.pw { overflow: hidden; }
-.pw-track { display: flex; gap: 16px; width: max-content; animation: it-ticker 80s linear infinite; }
-.pw-track.rev { animation-direction: reverse; animation-duration: 95s; }
-.pw:hover .pw-track { animation-play-state: paused; }
-.pw-track img { width: 210px; height: 263px; object-fit: cover; border: 1px solid #3A2326; flex: none; }
-/* posters keep their own colours and hang like prints: white mat, thin frame, soft shadow */
-.room .pw-track { gap: 26px; padding: 6px 0 14px; }
-.room .pw-track img { box-sizing: content-box; padding: 11px; background: #FFFFFF; border: 1px solid #D9C9C3; box-shadow: 0 10px 22px -12px rgba(58, 10, 13, 0.45), 0 1px 2px rgba(58, 10, 13, 0.12); }
-.it-card img { transition: transform 300ms ease; }
-.it-card:hover img { transform: scale(1.03); }
-.sec-bg { position: absolute; left: 0; right: 0; top: 0; height: min(640px, 100%); background-size: cover; background-position: center; opacity: 0.34; -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 40%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0%, #000 40%, transparent 100%); animation: it-kb 28s ease-in-out infinite alternate; pointer-events: none; }
-.sec-bg.full { height: 100%; -webkit-mask-image: none; mask-image: none; opacity: 0.3; }
-.sec-bg ~ .wrap { position: relative; z-index: 1; }
-/* never blow the 1440px section images up: on wider screens show them at their own size and fade the sides */
-.sec-bg { animation: none !important; }
-@media (min-width: 1441px) {
-  .sec-bg { background-size: 1440px auto; background-repeat: no-repeat; background-position: center top;
-    -webkit-mask-image: linear-gradient(to right, transparent calc(50% - 720px), #000 calc(50% - 520px), #000 calc(50% + 520px), transparent calc(50% + 720px)), linear-gradient(to bottom, #000 0, #000 380px, transparent 720px);
-    mask-image: linear-gradient(to right, transparent calc(50% - 720px), #000 calc(50% - 520px), #000 calc(50% + 520px), transparent calc(50% + 720px)), linear-gradient(to bottom, #000 0, #000 380px, transparent 720px);
-    -webkit-mask-composite: source-in; mask-composite: intersect; }
-}
 
-@keyframes it-kb { from { transform: scale(1); } to { transform: scale(1.08) translateX(-1.5%); } }
-
-.ov-lines { position: fixed; inset: 0; pointer-events: none; z-index: 60; background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0.26) 3px, rgba(0, 0, 0, 0) 4px); animation: it-flk 0.18s steps(2) infinite; }
-.ov-grain { position: fixed; inset: -160px; pointer-events: none; z-index: 59; background-image: url('/assets/grain.png'); opacity: 0.55; animation: it-grain 0.5s steps(1, end) infinite; }
-.ov-band { position: fixed; left: 0; right: 0; top: 0; height: 180px; pointer-events: none; z-index: 58; background: linear-gradient(to bottom, rgba(232, 34, 42, 0), rgba(232, 34, 42, 0.06) 50%, rgba(232, 34, 42, 0)); animation: it-band 9s linear infinite; }
-.inst { position: fixed; pointer-events: none; z-index: 57; }
-.inst-ruler { top: 0; bottom: 0; left: 0; width: 22px; border-right: 1px solid #2B1B1D; background-image: repeating-linear-gradient(to bottom, #4A2B2E 0px, #4A2B2E 1px, transparent 1px, transparent 10px), repeating-linear-gradient(to bottom, #9A4A4E 0px, #9A4A4E 1px, transparent 1px, transparent 100px); background-size: 8px 100%, 16px 100%; background-repeat: repeat-y; background-position: right top, right top; }
-.inst-ruler i { position: absolute; right: 0; border-right: 7px solid #E8222A; border-top: 5px solid transparent; border-bottom: 5px solid transparent; animation: it-mark 7s ease-in-out infinite alternate; }
-.inst-hex { top: 0; bottom: 0; right: 0; width: 46px; overflow: hidden; border-left: 1px solid #2B1B1D; font-size: 10px; line-height: 18px; color: #7A4246; text-align: center; letter-spacing: 0.04em; }
-.inst-hex > div { animation: it-hexup 36s linear infinite; }
-.inst-wave { left: 34px; bottom: 14px; width: 220px; height: 36px; overflow: hidden; }
-.inst-wave svg { display: block; animation: it-wave 2.2s linear infinite; }
-.inst-read { right: 60px; bottom: 16px; font-size: 12px; letter-spacing: 0.12em; color: #A89C95; }
-.inst-x { left: 0; top: 0; width: 72px; height: 72px; margin: -36px 0 0 -36px; opacity: 0.28; animation: it-drift 40s ease-in-out infinite; }
-.inst-x::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: #FF5A60; }
-.inst-x::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: #FF5A60; }
-.inst-x i { position: absolute; inset: 18px; border: 1px solid #FF5A60; border-radius: 50%; }
-.roll { display: inline-block; height: 1.2em; line-height: 1.2em; overflow: hidden; vertical-align: bottom; }
-.roll > span { display: block; animation: it-roll10 1s steps(10) infinite; }
-.roll.slow > span { animation-duration: 10s; }
-.roll > span > span { display: block; height: 1.2em; }
-.tbar { position: sticky; top: 0; z-index: 55; background: rgba(9, 5, 6, 0.94); border-bottom: 1px solid #2B1B1D; }
-
-@keyframes it-flk { 0% { opacity: 0.85; } 100% { opacity: 1; } }
-@keyframes it-grain { 0% { transform: translate(0, 0); } 20% { transform: translate(-40px, 30px); } 40% { transform: translate(30px, -50px); } 60% { transform: translate(-60px, -20px); } 80% { transform: translate(20px, 60px); } 100% { transform: translate(0, 0); } }
-@keyframes it-band { from { transform: translateY(-180px); } to { transform: translateY(100vh); } }
-@keyframes it-mark { from { top: 15%; } to { top: 85%; } }
-@keyframes it-hexup { from { transform: translateY(0); } to { transform: translateY(-50%); } }
-@keyframes it-wave { to { transform: translateX(-220px); } }
-@keyframes it-drift { 0% { transform: translate(22vw, 30vh); } 25% { transform: translate(72vw, 22vh); } 50% { transform: translate(64vw, 74vh); } 75% { transform: translate(28vw, 62vh); } 100% { transform: translate(22vw, 30vh); } }
-@keyframes it-roll10 { from { transform: translateY(0); } to { transform: translateY(-100%); } }
-@keyframes it-ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-.it-ticker { display: flex; width: max-content; animation: it-ticker 70s linear infinite; }
-@keyframes it-blink { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
-.it-led { animation: it-blink 2.4s ease-in-out infinite; }
-@keyframes it-build { from { background-position: 0 0%; } to { background-position: 0 100%; } }
-.it-build { background-image: url('/assets/marx_hex_build.webp'); background-repeat: no-repeat; background-size: 100% 1400%; background-position: 0 100%; animation: it-build 1.6s steps(13) 0.35s both; }
-@keyframes it-fadein { from { opacity: 0; } to { opacity: 1; } }
-.it-crisp { animation: it-fadein 0.4s ease 2s both; }
-@keyframes it-scan { 0% { top: 100%; opacity: 0; } 8% { opacity: 1; } 80% { opacity: 1; } 100% { top: 0%; opacity: 0; } }
-.it-scan { animation: it-scan 1.7s ease-in-out 0.3s both, it-scan 5s ease-in-out 4s infinite; }
-@keyframes it-spin { to { transform: rotate(360deg); } }
-.it-radar { animation: it-spin 9s linear infinite; }
-@keyframes it-glitch { 0% { opacity: 0; } 12% { opacity: 1; text-shadow: 4px 0 rgba(232, 34, 42, 0.9), -4px 0 rgba(79, 209, 232, 0.8); } 24% { opacity: 0.55; text-shadow: -3px 0 rgba(232, 34, 42, 0.9), 3px 0 rgba(79, 209, 232, 0.8); } 36% { opacity: 1; text-shadow: 2px 0 rgba(232, 34, 42, 0.7), -2px 0 rgba(79, 209, 232, 0.6); } 60% { opacity: 1; text-shadow: 1px 0 rgba(232, 34, 42, 0.4), -1px 0 rgba(79, 209, 232, 0.3); } 100% { opacity: 1; text-shadow: 0 0 16px rgba(242, 236, 228, 0.2); } }
-.it-glitch { animation: it-glitch 0.9s steps(1, end) 0.15s both; }
-@keyframes it-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-.it-type { animation: it-type 1.1s steps(38) 0.1s both; }
-@keyframes it-roll { from { transform: translateY(0); } to { transform: translateY(-90%); } }
-.it-roller { display: inline-block; height: 1.25em; line-height: 1.25em; overflow: hidden; vertical-align: bottom; }
-.it-roller > span { display: block; animation: it-roll 1.5s steps(9) 1.2s both; }
-.it-roller > span > span { display: block; height: 1.25em; }
-@keyframes it-flow { to { stroke-dashoffset: -24; } }
-.it-flow { stroke-dasharray: 4 8; animation: it-flow 1.1s linear infinite; }
-.it-flow.rev { animation-direction: reverse; }
-.it-ring { transform-box: view-box; transform-origin: 380px 220px; animation: it-spin 30s linear infinite; }
-@keyframes it-flame { from { transform: scaleY(0.82); opacity: 0.75; } to { transform: scaleY(1.05); opacity: 1; } }
-.it-flame { transform-box: fill-box; transform-origin: 50% 0%; animation: it-flame 0.35s ease-in-out infinite alternate; }
-@keyframes it-bar { 0%, 100% { height: var(--h1); } 50% { height: var(--h2); } }
-.it-bar { animation: it-bar 3.2s ease-in-out infinite; }
-@keyframes it-bscan { 0% { top: -4%; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
-.it-bscan { animation: it-bscan 4s linear infinite; }
-
-@supports (animation-timeline: view()) {
-  @keyframes it-rv { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
-  .it-rv { animation: it-rv linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
-}
-@media (max-width: 760px) { .inst { display: none; } .co.opt { display: none; } }
-@media (prefers-reduced-motion: reduce) {
-  .ov-lines, .ov-grain, .ov-band, .inst-ruler i, .inst-hex > div, .inst-wave svg, .roll > span, .inst-x, .it-ticker, .it-led, .dot, .it-build, .it-crisp, .it-scan, .it-radar, .it-glitch, .it-type, .it-roller > span, .it-flow, .it-ring, .it-flame, .it-bar, .it-bscan, .it-rv, .pw-track { animation: none !important; }
-  .ov-band, .inst-x, .it-scan, .it-bscan { display: none; }
-  .sec-bg { animation: none !important; }
-  .it-build { background-position: 0 100%; }
-  .it-roller > span { transform: translateY(-90%); }
-}
-
-/* no scan lines: the CRT line overlay, the rolling band and the red bars across the portraits are off */
-.ov-lines, .ov-grain, .ov-band, .it-bscan { display: none !important; }
-.busts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
-@media (min-width: 700px) { .busts { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 14px 10px; } }
-
-/* the household-terminal room: cream paper and red ink, as in Oppie's America and ALL POWER */
-.room { --pi: #3A0A0D; --pd: #7A4A47; --pr: #CE121E; --pl: #E2C8C2; --pp: #FBF6F3; position: relative; color: var(--pi); background-color: #F4ECE6; background-image: linear-gradient(rgba(110, 8, 14, 0.055) 1px, transparent 1px), linear-gradient(90deg, rgba(110, 8, 14, 0.055) 1px, transparent 1px); background-size: 48px 48px; border-top: 3px solid #CE121E; border-bottom: 3px solid #CE121E; }
-.room a { color: var(--pi); }
-.room a:hover { color: var(--pr); }
-.room .tag { border-color: var(--pr); color: var(--pr); background: var(--pp); }
-.room .h2, .room h2 { color: var(--pi) !important; text-shadow: none !important; }
-.room .src { color: var(--pd); }
-.room .lede { color: #5A3431; }
-.room .rbar { display: flex; justify-content: space-between; gap: 12px; margin: 0; padding: 7px 12px; background: var(--pr); color: #F6EEEA; font-size: 13px; letter-spacing: 0.14em; }
-.room .dsp-card { background: var(--pp); border-color: var(--pl); color: var(--pi); box-shadow: 0 1px 0 rgba(58, 10, 13, 0.06); }
-.room .dsp-card:hover { border-color: var(--pr); color: var(--pi); }
-.room .dsp-img { background-color: #EADBD5; background-image: linear-gradient(rgba(110, 8, 14, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(110, 8, 14, 0.06) 1px, transparent 1px); border-bottom-color: var(--pl); }
-.room .dsp-no { background: var(--pr); color: #F6EEEA; }
-.room .dsp-d { color: var(--pd); }
-.room .dsp-s { color: #5A3431; }
-.room .dsp-go { color: var(--pr); }
-.room .dsp-empty { border-color: var(--pl); background: var(--pp); }
-.room .dsp-empty p { color: var(--pi); }
-.room .dsp-empty a, .room .dsp-wait { color: var(--pr); }
-.room .dsp-btn { color: #FFFFFF; }
-.room .dsp-btn:hover { background: #A80E18; color: #FFFFFF; }
-.room .dsp-btn.gh { background: transparent; border-color: var(--pi); color: var(--pi); }
-.room .dsp-btn.gh:hover { border-color: var(--pr); color: var(--pr); }
-.room .btn-s { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border: 2px solid var(--pi); color: var(--pi); font-weight: 800; }
-.room .btn-s:hover { border-color: var(--pr); color: var(--pr); }
-.room .btn-p { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; background: var(--pr); color: #FFFFFF; font-weight: 800; }
-.room .btn-p:hover { background: #A80E18; color: #FFFFFF; }
-.row .st.wait { color: #E8A33A; }
+.hm-arch { position: relative; width: 100%; max-width: 900px; aspect-ratio: 900 / 592; }
+.hm-arch .dk-arch { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hm-arch img { position: absolute; left: 50%; bottom: 5.4%; width: 31%; height: auto; transform: translateX(-50%); }
+.hm-h1 { margin: 6px 0 0; font-weight: 700; font-size: clamp(44px, 7.4vw, 96px); line-height: 0.9; letter-spacing: 0.06em; text-transform: uppercase; }
+.hm-act { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.hm-q { display: flex; gap: 10px; width: 100%; max-width: 560px; }
+.hm-q .dk-input { min-height: 46px; font-size: 17px; }
+.hm-q .dk-btn { min-height: 46px; padding: 0 20px; font-size: 14px; }
+.hm-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; padding-top: 40px; }
+.hm-stats > div { text-align: center; }
+.hm-stats .in { padding: 20px 22px 24px; }
+.hm-stats b { display: block; font-weight: 700; font-size: 56px; line-height: 0.9; color: var(--c); }
+.hm-stats span { display: block; margin-top: 10px; font-weight: 600; font-size: 14px; letter-spacing: 0.22em; text-transform: uppercase; }
+.hm-today { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 18px; padding-top: 18px; }
+.hm-in { padding: 20px 24px 24px; }
+.hm-in > .lb { margin: 0 0 12px; display: flex; align-items: center; gap: 10px; color: var(--c); }
+.hm-list, .hm-otd-l { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.dk-cr { display: flex; flex-direction: column; gap: 6px; padding: 10px 14px; border-left: 3px solid var(--c); }
+.dk-cr:hover { background: var(--slab); }
+.dk-cr b { font-weight: 700; font-size: 18px; line-height: 1.15; letter-spacing: 0.04em; text-transform: uppercase; }
+.dk-cr small { font-size: 15px; color: var(--dim); }
+.dk-cr em { font-style: normal; font-weight: 600; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--c); }
+.mini-bar { position: relative; display: block; height: 9px; background: repeating-linear-gradient(90deg, var(--c) 0 2px, transparent 2px 6px); }
+.mini-bar i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--c); }
+.mini-bar u { position: absolute; top: -2px; bottom: -2px; width: 2px; background: #000000; }
+.hm-note { margin: 12px 0 0; font-size: 15px; color: var(--dim); }
+.hm-note[hidden] { display: none; }
+.hm-otd-l li { display: flex; gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--faint); }
+.hm-otd-l li.none { color: var(--dim); border: 0; }
+.hm-otd-l .y { flex: none; width: 46px; font-weight: 700; color: var(--c, var(--red)); }
+.hm-otd-l .t { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.hm-otd-l .t a { font-size: 17px; line-height: 1.3; }
+.hm-otd-l small { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--c, var(--dim)); }
+.hm-otd-l small .dm { --s: 7px; }
+.hm-legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 26px; font-weight: 600; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; }
+.hm-legend li { display: inline-flex; align-items: center; gap: 9px; color: var(--c); }
+.hm-busts { display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 40px 20px; }
+.hm-busts a { --c: var(--red); display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.hm-busts img { width: 100%; aspect-ratio: 3 / 4; object-fit: contain; object-position: bottom; }
+.hm-busts .n { margin-top: 4px; font-weight: 600; font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase; }
+.hm-busts .tg { font-weight: 600; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c); }
+.hm-busts a:hover .n { color: #FFFFFF; }
+.hm-wall { margin: 0 -24px; overflow: hidden; display: flex; flex-direction: column; gap: 20px; }
+@keyframes hm-pw { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.hm-pw { display: flex; width: max-content; animation: hm-pw 90s linear infinite; }
+.hm-pw.rev { animation-duration: 105s; animation-direction: reverse; }
+.hm-wall:hover .hm-pw, .hm-wall:focus-within .hm-pw { animation-play-state: paused; }
+.hm-pw img { flex: none; width: 210px; height: 263px; object-fit: cover; margin-right: 20px; padding: 6px; background: #000000; border: 1px solid var(--c); box-sizing: content-box; }
+.hm-series { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 26px; font-weight: 600; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; }
+.hm-series span { display: inline-flex; align-items: center; gap: 9px; color: var(--c); }
+.hm-games { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; }
+.hm-games a { display: flex; flex-direction: column; }
+.hm-games .in { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 20px 22px 24px; }
+.hm-games .rn { font-weight: 700; font-size: 44px; line-height: 0.85; color: transparent; -webkit-text-stroke: 1.5px var(--c); }
+.hm-games b { font-weight: 700; font-size: 23px; line-height: 1.05; letter-spacing: 0.06em; text-transform: uppercase; }
+.hm-games p { margin: 0; font-size: 17px; line-height: 1.4; }
+.hm-games em { margin-top: auto; padding-top: 10px; font-style: normal; font-weight: 600; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--c); }
+.hm-games a:hover b { color: #FFFFFF; }
+@media (max-width: 700px) { .hm-wall { margin: 0 -6px; } .hm-pw img { width: 150px; height: 188px; margin-right: 14px; } .hm-stats b { font-size: 46px; } }
+@media (prefers-reduced-motion: reduce) { .hm-pw { animation: none; } .hm-wall { overflow-x: auto; } }
 </style>
 </head>
 <body>
-<div id="top" style="position: relative; background: #090506; color: #F2ECE4; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.55">
-
-<div aria-hidden="true">
-  <div class="ov-lines"></div>
-  <div class="ov-grain"></div>
-  <div class="ov-band"></div>
-  <div class="inst inst-ruler"><i></i></div>
-  <div class="inst inst-hex mn"><div>7F3A<br>09C2<br>1848<br>0000<br>A3E1<br>5D07<br>C0DE<br>77F1<br>0B2E<br>9A4C<br>E4D1<br>3F08<br>5A90<br>C6B2<br>1917<br>0001<br>2D7F<br>E3A0<br>9C41<br>0B5E<br>F00D<br>4A2C<br>63B8<br>D11E<br>2089<br>0002<br>B7C2<br>1A6F<br>4F1D<br>8E0B<br>D3A7<br>6B19<br>7F3A<br>09C2<br>1848<br>0000<br>A3E1<br>5D07<br>C0DE<br>77F1<br>0B2E<br>9A4C<br>E4D1<br>3F08<br>5A90<br>C6B2<br>1917<br>0001<br>2D7F<br>E3A0<br>9C41<br>0B5E<br>F00D<br>4A2C<br>63B8<br>D11E<br>2089<br>0002<br>B7C2<br>1A6F<br>4F1D<br>8E0B<br>D3A7<br>6B19</div></div>
-  <div class="inst inst-wave"><svg width="440" height="36" viewBox="0 0 440 36"><path d="M0 18 Q27.5 2 55 18 T110 18 T165 18 T220 18 T275 18 T330 18 T385 18 T440 18" fill="none" stroke="#E8222A" stroke-width="1.5"></path><path d="M0 18 Q13.75 30 27.5 18 T55 18 T82.5 18 T110 18 T137.5 18 T165 18 T192.5 18 T220 18 T247.5 18 T275 18 T302.5 18 T330 18 T357.5 18 T385 18 T412.5 18 T440 18" fill="none" stroke="#7A4246" stroke-width="1"></path></svg></div>
-  <div class="inst inst-read mn">SIG 98.<span class="roll"><span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span>% · FRM <span class="roll slow"><span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="roll"><span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span> · PKT 0x3F2A</div>
-  <div class="inst inst-x"><i></i></div>
-</div>
-
-<header class="tbar">
-  <div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; padding-top: 12px; padding-bottom: 12px">
-    <a href="#top" style="display: flex; align-items: center; gap: 14px">
-      <img src="/assets/logo_tia_full.webp" alt="TIA logo" style="width: 54px; height: auto">
-      <span class="mn" style="font-size: 17px; line-height: 1.15; letter-spacing: 0.06em">TECHNICAL INVARIANCE<br>AUTHORITY</span>
-    </a>
-    <nav aria-label="Main" class="mn" style="display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 15px; letter-spacing: 0.1em">
-      <a href="/archive/">ARCHIVE</a>
-      <a href="/arcade/">ARCADE</a>
-      <a href="/watch/">WATCH</a>
-      <a href="/dispatches/">DISPATCHES</a>
-      <a href="/shop/">SHOP</a>
-    </nav>
-    <span class="mn" style="display: inline-flex; align-items: center; gap: 10px; font-size: 13px; letter-spacing: 0.12em; color: #A89C95"><span class="dot"></span>TERMINAL 01 · LINK STABLE</span>
-  </div>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="dk-frame" aria-hidden="true"><svg class="dk-c tl" aria-hidden="true" viewBox="0 0 90 90"><path d="M0 0H34V6H6V34H0Z" fill="#FF2A2A"/><path d="M13 90V31H22V22H31V13H90" fill="none" stroke="#FF2A2A" stroke-width="1.5"/><rect x="36" y="36" width="9" height="9" transform="rotate(45 40.5 40.5)" fill="#FF2A2A"/></svg><svg class="dk-c tr" aria-hidden="true" viewBox="0 0 90 90"><path d="M0 0H34V6H6V34H0Z" fill="#FF2A2A"/><path d="M13 90V31H22V22H31V13H90" fill="none" stroke="#FF2A2A" stroke-width="1.5"/><rect x="36" y="36" width="9" height="9" transform="rotate(45 40.5 40.5)" fill="#FF2A2A"/></svg><svg class="dk-c bl" aria-hidden="true" viewBox="0 0 90 90"><path d="M0 0H34V6H6V34H0Z" fill="#FF2A2A"/><path d="M13 90V31H22V22H31V13H90" fill="none" stroke="#FF2A2A" stroke-width="1.5"/><rect x="36" y="36" width="9" height="9" transform="rotate(45 40.5 40.5)" fill="#FF2A2A"/></svg><svg class="dk-c br" aria-hidden="true" viewBox="0 0 90 90"><path d="M0 0H34V6H6V34H0Z" fill="#FF2A2A"/><path d="M13 90V31H22V22H31V13H90" fill="none" stroke="#FF2A2A" stroke-width="1.5"/><rect x="36" y="36" width="9" height="9" transform="rotate(45 40.5 40.5)" fill="#FF2A2A"/></svg><i class="fd l"></i><i class="fd r"></i><i class="fd t"></i><i class="fd b"></i></div>
+<div class="dk-page">
+<header class="dk-head">
+  <nav aria-label="Main" class="dk-nav">
+    <div class="dk-nl"><a href="/archive/" style="--c: #FF2A2A"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">I</span>Archive</a><a href="/arcade/" style="--c: #F2C14E"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">II</span>Arcade</a><span class="tri" aria-hidden="true"></span></div>
+    <a class="dk-logo" href="/"><img src="/assets/logo_tia_full.webp" alt="" width="58" height="48"><span>Technical Invariance Authority</span></a>
+    <div class="dk-nr"><span class="tri" aria-hidden="true"></span><a href="/watch/" style="--c: #4DA3FF"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">III</span>Watch</a><a href="/dispatches/" style="--c: #34CFB0"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">IV</span>Dispatches</a></div>
+  </nav>
+  <button type="button" class="dk-strip" aria-expanded="false" aria-controls="dk-key" title="What the colours mean"><span style="background: #FF2A2A"></span><span style="background: #F2C14E"></span><span style="background: #FF6B3D"></span><span style="background: #FF4FA3"></span><span style="background: #B48CFF"></span><span style="background: #34CFB0"></span><span style="background: #4DA3FF"></span><span style="background: #F3EDE5"></span><b class="sr">What the colours mean</b></button>
+  <div id="dk-key" class="dk-key" hidden><div class="dk-key-in"><p class="lb">The colours</p><p>Each Marxist tendency has its own colour, on its cards, plinths, chips and timeline bars.</p><ul><li style="--c: #FF2A2A"><i class="dm" aria-hidden="true"></i>Founders</li><li style="--c: #F2C14E"><i class="dm" aria-hidden="true"></i>Second International</li><li style="--c: #FF6B3D"><i class="dm" aria-hidden="true"></i>Bolsheviks</li><li style="--c: #FF4FA3"><i class="dm" aria-hidden="true"></i>Spartacists</li><li style="--c: #B48CFF"><i class="dm" aria-hidden="true"></i>Western Marxism</li><li style="--c: #34CFB0"><i class="dm" aria-hidden="true"></i>Council communism</li><li style="--c: #4DA3FF"><i class="dm" aria-hidden="true"></i>Communist left</li><li style="--c: #F3EDE5"><i class="dm" aria-hidden="true"></i>Marxistische Gruppe</li></ul><p class="lb" style="margin-top: 14px">Other thinkers, by group</p><ul><li style="--c: #B48CFF"><i class="dm" aria-hidden="true"></i>Philosophers</li><li style="--c: #FF8C42"><i class="dm" aria-hidden="true"></i>Bourgeois revolutions</li><li style="--c: #4DA3FF"><i class="dm" aria-hidden="true"></i>Economists</li><li style="--c: #34CFB0"><i class="dm" aria-hidden="true"></i>Early socialists</li><li style="--c: #B5ADA8"><i class="dm" aria-hidden="true"></i>Anarchists</li><li style="--c: #F2C14E"><i class="dm" aria-hidden="true"></i>Revisionists</li><li style="--c: #F3EDE5"><i class="dm" aria-hidden="true"></i>Orthodox centre</li><li style="--c: #C9824A"><i class="dm" aria-hidden="true"></i>Stalinist line</li><li style="--c: #FF6FB5"><i class="dm" aria-hidden="true"></i>Chinese line</li><li style="--c: #4CC96B"><i class="dm" aria-hidden="true"></i>National liberation</li></ul><button type="button" class="dk-key-x" aria-label="Close">×</button></div></div>
 </header>
+<main id="main">
+<div class="dk-main">
+  <section class="dk-hero">
+    <p class="dk-kick"><i class="dm" aria-hidden="true"></i>Archive · Est. MMXXVI<i class="dm" aria-hidden="true"></i></p>
+    <div class="hm-arch"><svg class="dk-arch" aria-hidden="true" viewBox="0 0 900 592" preserveAspectRatio="xMidYMax meet"><path d="M10 560A440 440 0 0 1 890 560" fill="none" stroke="#FF2A2A" stroke-width="5"/><path d="M22 560A428 428 0 0 1 878 560" fill="none" stroke="#F2C14E" stroke-width="5"/><path d="M34 560A416 416 0 0 1 866 560" fill="none" stroke="#FF6B3D" stroke-width="5"/><path d="M46 560A404 404 0 0 1 854 560" fill="none" stroke="#FF4FA3" stroke-width="5"/><path d="M58 560A392 392 0 0 1 842 560" fill="none" stroke="#B48CFF" stroke-width="5"/><path d="M70 560A380 380 0 0 1 830 560" fill="none" stroke="#34CFB0" stroke-width="5"/><path d="M82 560A368 368 0 0 1 818 560" fill="none" stroke="#4DA3FF" stroke-width="5"/><path d="M94 560A356 356 0 0 1 806 560" fill="none" stroke="#F3EDE5" stroke-width="5"/><path d="M104 560A346 346 0 0 1 796 560Z" fill="#000000"/><path d="M330.7 547.5L113.9 524.7 M332.6 535.1L176.1 501.8 M335.9 522.9L128.5 455.6 M340.4 511.2L194.2 446.1 M346.1 500.0L157.3 391.0 M352.9 489.5L223.5 395.4 M360.8 479.7L198.8 333.8 M369.7 470.8L262.6 351.9 M379.5 462.9L251.3 286.6 M390.0 456.1L310.0 317.5 M401.2 450.4L312.5 251.2 M412.9 445.9L363.5 293.7 M425.1 442.6L379.7 229.4 M437.5 440.7L420.7 281.5 M450.0 440.0L450.0 222.0 M462.5 440.7L479.3 281.5 M474.9 442.6L520.3 229.4 M487.1 445.9L536.5 293.7 M498.8 450.4L587.5 251.2 M510.0 456.1L590.0 317.5 M520.5 462.9L648.7 286.6 M530.3 470.8L637.4 351.9 M539.2 479.7L701.2 333.8 M547.1 489.5L676.5 395.4 M553.9 500.0L742.7 391.0 M559.6 511.2L705.8 446.1 M564.1 522.9L771.5 455.6 M567.4 535.1L723.9 501.8 M569.3 547.5L786.1 524.7" stroke="#FF2A2A" stroke-opacity="0.45" stroke-width="2"/><rect x="70" y="564" width="760" height="6" fill="#FF2A2A"/><rect x="40" y="574" width="820" height="6" fill="#FF2A2A"/><rect x="10" y="584" width="880" height="6" fill="#FF2A2A"/></svg><img src="/assets/marx_hex.webp" alt="Hexagon bust of Karl Marx" width="1067" height="1357" fetchpriority="high"></div>
+    <h1 class="hm-h1">Archive of<br>world Marxism</h1>
+    <p class="dk-lede">Complete works of the Marxist movement in date order, with full texts where copyright allows.</p>
+    <div class="hm-act"><a class="dk-btn" href="/archive/">Open the archive</a><a class="dk-btn alt" href="/archive/marx/communist-manifesto/">Read a text</a></div>
+    <form class="hm-q" role="search" action="/archive/" method="get"><label for="hm-q" class="sr">Search the archive</label><input id="hm-q" class="dk-input" name="q" type="search" autocomplete="off" placeholder="Search the archive"><button class="dk-btn alt" type="submit">Search</button></form>
+  </section>
 
-<div aria-hidden="true" class="mn" style="overflow: hidden; border-bottom: 1px solid #2B1B1D; background: #100A0B; font-size: 13px; letter-spacing: 0.16em; color: #A89C95; padding: 8px 0">
-  <div class="it-ticker">
-    <span style="padding-right: 56px; white-space: nowrap">TIA // THE PROGRAMME HAS NOT CHANGED SINCE 1848 /// ARCHIVE OF WORLD MARXISM /// INDEX OF MARXISTS: 16 SUBJECTS /// DROP 01: STORM HEAVEN /// REVISIONS SINCE 1848: 0 ///</span>
-    <span style="padding-right: 56px; white-space: nowrap">TIA // THE PROGRAMME HAS NOT CHANGED SINCE 1848 /// ARCHIVE OF WORLD MARXISM /// INDEX OF MARXISTS: 16 SUBJECTS /// DROP 01: STORM HEAVEN /// REVISIONS SINCE 1848: 0 ///</span>
-  </div>
+  <section class="hm-stats" aria-label="The archive in numbers"><div class="dk-panel" style="--c: #FF2A2A"><div class="dk-flute"></div><div class="in"><b>16</b><span>Marxists</span></div></div><div class="dk-panel" style="--c: #B48CFF"><div class="dk-flute"></div><div class="in"><b>45</b><span>Other thinkers</span></div></div><div class="dk-panel" style="--c: #34CFB0"><div class="dk-flute"></div><div class="in"><b>83</b><span>Full texts</span></div></div><div class="dk-panel" style="--c: #F2C14E"><div class="dk-flute"></div><div class="in"><b>11,609</b><span>Works listed</span></div></div></section>
+
+  <section class="hm-today" aria-label="Today">
+    <div class="dk-panel" id="dk-continue" style="--c: #FF2A2A"><div class="dk-flute"></div><div class="hm-in">
+      <p class="lb"><i class="dm" aria-hidden="true"></i><span data-head>Start reading</span></p>
+      <ul class="hm-list" data-list><li><a class="dk-cr" href="/archive/marx/communist-manifesto/" style="--c: #FF2A2A"><b>Manifesto of the Communist Party</b><small>Karl Marx and Friedrich Engels · 1848</small><em>Read or listen →</em></a></li><li><a class="dk-cr" href="/archive/engels/socialism-utopian-and-scientific/" style="--c: #FF2A2A"><b>Socialism: Utopian and Scientific</b><small>Friedrich Engels · 1880</small><em>Read or listen →</em></a></li><li><a class="dk-cr" href="/archive/luxemburg/junius-pamphlet/" style="--c: #FF4FA3"><b>The Crisis in the German Social-Democracy</b><small>Rosa Luxemburg · 1915</small><em>Read or listen →</em></a></li></ul>
+      <p class="hm-note" data-empty>Your place in each text is kept on this device and shows here.</p>
+    </div></div>
+    <div class="dk-panel" id="dk-otd" style="--c: #F2C14E"><div class="dk-flute"></div><div class="hm-in">
+      <p class="lb"><i class="dm" aria-hidden="true"></i>On this day · <span data-day></span></p>
+      <ul class="hm-otd-l" data-list><li class="none">Loading…</li></ul>
+    </div></div>
+  </section>
+
+  <section class="dk-sec" id="index">
+    <div class="dk-sh" style="--c: #FF2A2A"><div class="dk-sh-r" aria-hidden="true"><span class="tri"></span><i class="dm" aria-hidden="true"></i><span class="bdg">I</span><i class="dm" aria-hidden="true"></i><span class="tri"></span></div><h2>Index of Marxists</h2><p class="dk-sh-l">16 Marxists in 8 tendencies, each with every known work listed by date.</p><a class="dk-sh-a" href="/archive/">Full index →</a></div>
+    <ul class="hm-legend" aria-label="Tendencies"><li style="--c: #FF2A2A"><i class="dm" aria-hidden="true"></i>Founders · 2</li><li style="--c: #F2C14E"><i class="dm" aria-hidden="true"></i>Second International · 1</li><li style="--c: #FF6B3D"><i class="dm" aria-hidden="true"></i>Bolsheviks · 4</li><li style="--c: #FF4FA3"><i class="dm" aria-hidden="true"></i>Spartacists · 3</li><li style="--c: #B48CFF"><i class="dm" aria-hidden="true"></i>Western Marxism · 1</li><li style="--c: #34CFB0"><i class="dm" aria-hidden="true"></i>Council communism · 3</li><li style="--c: #4DA3FF"><i class="dm" aria-hidden="true"></i>Communist left · 1</li><li style="--c: #F3EDE5"><i class="dm" aria-hidden="true"></i>Marxistische Gruppe · 1</li></ul>
+    <div class="hm-busts">
+        <a href="/archive/marx/" style="--c: #FF2A2A"><img src="/assets/hexl/marx.webp" alt="Hex-pixel bust of Marx" loading="lazy" decoding="async"><span class="dk-plinth"></span><span class="n">Marx</span><span class="tg">FOUNDER</span></a>
+        <a href="/archive/engels/" style="--c: #FF2A2A"><img src="/assets/hexl/engels.webp" alt="Hex-pixel bust of Engels" loading="lazy" decoding="async"><span class="dk-plinth"></span><span class="n">Engels</span><span class="tg">FOUNDER</span></a>
+        <a href="/archive/hilferding/" style="--c: #F2C14E"><img src="/assets/hexl/hilferding.webp" alt="Hex-pixel bust of Hilferding" loading="lazy" decoding="async"><span class="dk-plinth"></span><span class="n">Hilferding</span><span class="tg">SECOND INTERNATIONAL</span></a>
+        <a href="/archive/lenin/" style="--c: #FF6B3D"><img src="/assets/hexl/lenin.webp" alt="Hex-pixel bust of Lenin" loading="lazy" decoding="async"><span class="dk-plinth"></span><span class="n">Lenin</span><span class="tg">BOLSHEVIK</span></a>
+        <a href="/archive/trotsky/" style="--c: #FF6B3D"><img src="/assets/hexl/trotsky.webp" alt="Hex-pixel bust of Trotsky" loading="lazy" decoding="async"><span class="dk-plinth"></span><span class="n">Trotsky</span><span class="tg">BOLSHEVIK</span></a>
+        <a href="/archive/luxemburg/" style="--c: #FF4FA3"><img src="/assets/hexl/luxemburg.webp" alt="Hex-pixel bust of Rosa Luxemburg" loading="lazy" decoding="async"><span class="dk-plinth"></span><span class="n">Luxemburg</span><span class="tg">SPARTACIST</span></a>
+        <a href="/archive/liebknecht/" style="--c: #FF4FA3"><img src="/assets/hexl/liebknecht.webp" alt="Hex-pixel bust of Karl Liebknecht" loading="lazy" decoding="async"><span class="dk-plinth"></span><span class="n">Liebknecht</span><span class="tg">SPARTACIST</span></a>
+        <a href="/archive/zetkin/" style="--c: #FF4FA3"><img src="/assets/hexl/zetkin.webp" alt="Hex-pixel bust of Clara Zetkin" loading="lazy" decoding="async"><span class="dk-plinth"></span><span class="n">Zetkin</span><span class="tg">SPARTACIST</span></a>
+        <a href="/archive/bukharin/" style="--c: #FF6B3D"><img src="/assets/hexl/bukharin.webp" alt="Hex-pixel bust of Bukharin" loading="lazy" decoding="async"><span class="dk-plinth"></span><span class="n">Bukharin</span><span class="tg">BOLSHEVIK</span></a>
+        <a href="/archive/kollontai/" style="--c: #FF6B3D"><img src="/assets/hexl/kollontai.webp" alt="Hex-pixel bust of Alexandra Kollontai" loading="lazy" decoding="async"><span class="dk-plinth"></span><span class="n">Kollontai</span><span class="tg">BOLSHEVIK</span></a>
+        <a href="/archive/lukacs/" style="--c: #B48CFF"><img src="/assets/hexl/lukacs.webp" alt="Hex-pixel bust of Georg Lukács" loading="lazy" decoding="async"><span class="dk-plinth"></span><span class="n">Lukács</span><span class="tg">WESTERN MARXISM</span></a>
+        <a href="/archive/gorter/" style="--c: #34CFB0"><img src="/assets/hexl/gorter.webp" alt="Hex-pixel bust of Herman Gorter" loading="lazy" decoding="async"><span class="dk-plinth"></span><span class="n">Gorter</span><span class="tg">COUNCIL COMMUNISM</span></a>
+        <a href="/archive/pannekoek/" style="--c: #34CFB0"><img src="/assets/hexl/pannekoek.webp" alt="Hex-pixel bust of Anton Pannekoek" loading="lazy" decoding="async"><span class="dk-plinth"></span><span class="n">Pannekoek</span><span class="tg">COUNCIL COMMUNISM</span></a>
+        <a href="/archive/mattick/" style="--c: #34CFB0"><img src="/assets/hexl/mattick.webp" alt="Hex-pixel bust of Paul Mattick" loading="lazy" decoding="async"><span class="dk-plinth"></span><span class="n">Mattick</span><span class="tg">COUNCIL COMMUNISM</span></a>
+        <a href="/archive/bordiga/" style="--c: #4DA3FF"><img src="/assets/hexl/bordiga.webp" alt="Hex-pixel bust of Bordiga" loading="lazy" decoding="async"><span class="dk-plinth"></span><span class="n">Bordiga</span><span class="tg">COMMUNIST LEFT</span></a>
+        <a href="/archive/gegenstandpunkt/" style="--c: #F3EDE5"><img src="/assets/hexl/gegenstandpunkt.webp" alt="The GegenStandpunkt Verlag mark in red hexagons" loading="lazy" decoding="async"><span class="dk-plinth"></span><span class="n">GegenStandpunkt</span><span class="tg">MARXISTISCHE GRUPPE</span></a>
+    </div>
+  </section>
+
+  <section class="dk-sec" id="collections">
+    <div class="dk-sh" style="--c: #F2C14E"><div class="dk-sh-r" aria-hidden="true"><span class="tri"></span><i class="dm" aria-hidden="true"></i><span class="bdg">II</span><i class="dm" aria-hidden="true"></i><span class="tri"></span></div><h2>Collections</h2><p class="dk-sh-l">Works grouped by period and current.</p></div>
+    <div>
+      <a href="/archive/collections/the-programme/" class="row col" style="--c: #F3EDE5"><span class="sw" aria-hidden="true" style="background: linear-gradient(90deg, #FF2A2A 0.0% 12.5%, #F2C14E 12.5% 25.0%, #FF6B3D 25.0% 37.5%, #FF4FA3 37.5% 50.0%, #B48CFF 50.0% 62.5%, #34CFB0 62.5% 75.0%, #4DA3FF 75.0% 87.5%, #F3EDE5 87.5% 100.0%)"></span><span class="y" style="min-width: 44px">I</span><span class="ti">THE PROGRAMME</span><span class="ld"></span><span>1848 —</span><span class="st" style="color: #F3EDE5">[11 WORKS]</span></a>
+      <a href="/archive/collections/marx-and-engels/" class="row col" style="--c: #FF2A2A"><span class="sw" aria-hidden="true" style="background: #FF2A2A"></span><span class="y" style="min-width: 44px">II</span><span class="ti">MARX AND ENGELS</span><span class="ld"></span><span>1843 — 1895</span><span class="st" style="color: #FF2A2A">[16 WORKS]</span></a>
+      <a href="/archive/collections/second-international/" class="row col" style="--c: #F2C14E"><span class="sw" aria-hidden="true" style="background: #F2C14E"></span><span class="y" style="min-width: 44px">III</span><span class="ti">SECOND INTERNATIONAL</span><span class="ld"></span><span>1889 — 1914</span><span class="st" style="color: #F2C14E">[20 WORKS]</span></a>
+      <a href="/archive/collections/lenin-and-october/" class="row col" style="--c: #FF6B3D"><span class="sw" aria-hidden="true" style="background: #FF6B3D"></span><span class="y" style="min-width: 44px">IV</span><span class="ti">LENIN AND OCTOBER</span><span class="ld"></span><span>1894 — 1924</span><span class="st" style="color: #FF6B3D">[15 WORKS]</span></a>
+      <a href="/archive/collections/the-german-left/" class="row col" style="--c: #FF4FA3"><span class="sw" aria-hidden="true" style="background: #FF4FA3"></span><span class="y" style="min-width: 44px">V</span><span class="ti">THE GERMAN LEFT</span><span class="ld"></span><span>1898 — 1919</span><span class="st" style="color: #FF4FA3">[12 WORKS]</span></a>
+      <a href="/archive/collections/the-communist-left/" class="row col" style="--c: #4DA3FF"><span class="sw" aria-hidden="true" style="background: #4DA3FF"></span><span class="y" style="min-width: 44px">VI</span><span class="ti">THE COMMUNIST LEFT</span><span class="ld"></span><span>1912 — 1970</span><span class="st" style="color: #4DA3FF">[19 WORKS]</span></a>
+      <div class="row col" style="--c: #4CC96B"><span class="sw" aria-hidden="true" style="background: #4CC96B"></span><span class="y" style="min-width: 44px">VII</span><span class="ti">BEYOND EUROPE</span><span class="ld"></span><span>1919 —</span><span class="st wait">[IN PREPARATION]</span></div>
+    </div>
+  </section>
+
+  <section class="dk-sec" id="posters">
+    <div class="dk-sh" style="--c: #FF4FA3"><div class="dk-sh-r" aria-hidden="true"><span class="tri"></span><i class="dm" aria-hidden="true"></i><span class="bdg">III</span><i class="dm" aria-hidden="true"></i><span class="tri"></span></div><h2>Posters</h2><p class="dk-sh-l">Six series, from Monumental to the Dossiers, free to download and share.</p></div>
+      <div class="hm-wall"><div class="hm-pw"><img src="/assets/p_mon_lenin_head.webp" alt="Poster: Monumental, giant Lenin head" style="--c: #FF2A2A" loading="lazy" decoding="async" width="210" height="263"><img src="/assets/p_hp_napoleon.webp" alt="Poster: Historically progressive, Napoleon at Arcole" style="--c: #F2C14E" loading="lazy" decoding="async" width="210" height="263"><img src="/assets/p_rom_come_back.webp" alt="Poster: Come back to me" style="--c: #FF4FA3" loading="lazy" decoding="async" width="210" height="263"><img src="/assets/p_mon_worker_kolkhoz.webp" alt="Poster: Monumental, Worker and Kolkhoz Woman" style="--c: #FF2A2A" loading="lazy" decoding="async" width="210" height="263"><img src="/assets/p_nine_days.webp" alt="Poster: Nine days" style="--c: #34CFB0" loading="lazy" decoding="async" width="210" height="263"><img src="/assets/p_share_the_land.webp" alt="Poster: Share the land" style="--c: #34CFB0" loading="lazy" decoding="async" width="210" height="263"><img src="/assets/p_mon_tiananmen.webp" alt="Poster: Monumental, Tiananmen fireworks" style="--c: #FF2A2A" loading="lazy" decoding="async" width="210" height="263"><img src="/assets/p_rom_romantics.webp" alt="Poster: Make more Romantics" style="--c: #FF4FA3" loading="lazy" decoding="async" width="210" height="263"><img src="/assets/p_audit_no_country.webp" alt="Poster: The Audit, 195 borders, 1 class" style="--c: #4DA3FF" loading="lazy" decoding="async" width="210" height="263"><img src="/assets/p_mon_motherland_flags.webp" alt="Poster: Monumental, the Motherland Calls between red flags" style="--c: #FF2A2A" loading="lazy" decoding="async" width="210" height="263"><img src="/assets/p_min_marx.webp" alt="Poster: Karl Marx, a red bust on black" style="--c: #F3EDE5" loading="lazy" decoding="async" width="210" height="263"><img src="/assets/p_min_luxemburg.webp" alt="Poster: Rosa Luxemburg, a red bust on black" style="--c: #F3EDE5" loading="lazy" decoding="async" width="210" height="263"><img src="/assets/p_min_bukharin.webp" alt="Poster: Nikolai Bukharin, a red bust on black" style="--c: #F3EDE5" loading="lazy" decoding="async" width="210" height="263"><img src="/assets/p_mon_lenin_head.webp" alt="" aria-hidden="true" style="--c: #FF2A2A" loading="lazy" decoding="async" width="210" height="263"><img src="/assets/p_hp_napoleon.webp" alt="" aria-hidden="true" style="--c: #F2C14E" loading="lazy" decoding="async" width="210" height="263"><img src="/assets/p_rom_come_back.webp" alt="" aria-hidden="true" style="--c: #FF4FA3" loading="lazy" decoding="async" width="210" height="263"><img src="/assets/p_mon_worker_kolkhoz.webp" alt="" aria-hidden="true" style="--c: #FF2A2A" loading="lazy" decoding="async" width="210" height="263"><img src="/assets/p_nine_days.webp" alt="" aria-hidden="true" style="--c: #34CFB0" loading="lazy" decoding="async" width="210" height="263"><img src="/assets/p_share_the_land.webp" alt="" aria-hidden="true" style="--c: #34CFB0" loading="lazy" decoding="async" width="210" height="263"><img src="/assets/p_mon_tiananmen.webp" alt="" aria-hidden="true" style="--c: #FF2A2A" loading="lazy" decoding="async" width="210" height="263"><img src="/assets/p_rom_romantics.webp" alt="" aria-hidden="true" style="--c: #FF4FA3" loading="lazy" decoding="async" width="210" height="263"><img src="/assets/p_audit_no_country.webp" alt="" aria-hidden="true" style="--c: #4DA3FF" loading="lazy" decoding="async" width="210" height="263"><img src="/assets/p_mon_motherland_flags.webp" alt="" aria-hidden="true" style="--c: #FF2A2A" loading="lazy" decoding="async" width="210" height="263"><img src="/assets/p_min_marx.webp" alt="" aria-hidden="true" style="--c: #F3EDE5" loading="lazy" decoding="async" width="210" height="263"><img src="/assets/p_min_luxemburg.webp" alt="" aria-hidden="true" style="--c: #F3EDE5" loading="lazy" decoding="async" width="210" height="263"><img src="/assets/p_min_bukharin.webp" alt="" aria-hidden="true" style="--c: #F3EDE5" loading="lazy" decoding="async" width="210" height="263"></div><div class="hm-pw rev"><img src="/assets/p_mon_marx_chemnitz.webp" alt="Poster: Monumental, the Marx head in Chemnitz" style="--c: #FF2A2A" loading="lazy" decoding="async" width="210" height="263"><img src="/assets/p_hp_marianne.webp" alt="Poster: Historically progressive, Marianne" style="--c: #F2C14E" loading="lazy" decoding="async" width="210" height="263"><img src="/assets/p_rom_five_year.webp" alt="Poster: Our five-year plan" style="--c: #FF4FA3" loading="lazy" decoding="async" width="210" height="263"><img src="/assets/p_mon_moon.webp" alt="Poster: Monumental, Lenin moon over the city" style="--c: #FF2A2A" loading="lazy" decoding="async" width="210" height="263"><img src="/assets/p_mon_magnitogorsk.webp" alt="Poster: Monumental, Magnitogorsk monument" style="--c: #FF2A2A" loading="lazy" decoding="async" width="210" height="263"><img src="/assets/p_raise_it_higher.webp" alt="Poster: Raise it higher" style="--c: #34CFB0" loading="lazy" decoding="async" width="210" height="263"><img src="/assets/p_mon_towers.webp" alt="Poster: Monumental, towers lit with the hammer and sickle" style="--c: #FF2A2A" loading="lazy" decoding="async" width="210" height="263"><img src="/assets/p_mon_motherland_sunset.webp" alt="Poster: Monumental, the Motherland Calls at sunset" style="--c: #FF2A2A" loading="lazy" decoding="async" width="210" height="263"><img src="/assets/p_mon_motherland_bw.webp" alt="Poster: Monumental, Mamayev Kurgan in black and white" style="--c: #FF2A2A" loading="lazy" decoding="async" width="210" height="263"><img src="/assets/p_mon_marx_chemnitz.webp" alt="" aria-hidden="true" style="--c: #FF2A2A" loading="lazy" decoding="async" width="210" height="263"><img src="/assets/p_hp_marianne.webp" alt="" aria-hidden="true" style="--c: #F2C14E" loading="lazy" decoding="async" width="210" height="263"><img src="/assets/p_rom_five_year.webp" alt="" aria-hidden="true" style="--c: #FF4FA3" loading="lazy" decoding="async" width="210" height="263"><img src="/assets/p_mon_moon.webp" alt="" aria-hidden="true" style="--c: #FF2A2A" loading="lazy" decoding="async" width="210" height="263"><img src="/assets/p_mon_magnitogorsk.webp" alt="" aria-hidden="true" style="--c: #FF2A2A" loading="lazy" decoding="async" width="210" height="263"><img src="/assets/p_raise_it_higher.webp" alt="" aria-hidden="true" style="--c: #34CFB0" loading="lazy" decoding="async" width="210" height="263"><img src="/assets/p_mon_towers.webp" alt="" aria-hidden="true" style="--c: #FF2A2A" loading="lazy" decoding="async" width="210" height="263"><img src="/assets/p_mon_motherland_sunset.webp" alt="" aria-hidden="true" style="--c: #FF2A2A" loading="lazy" decoding="async" width="210" height="263"><img src="/assets/p_mon_motherland_bw.webp" alt="" aria-hidden="true" style="--c: #FF2A2A" loading="lazy" decoding="async" width="210" height="263"></div></div>
+      <div class="hm-series"><span style="--c: #FF2A2A"><i class="dm" aria-hidden="true"></i>Monumental</span><span style="--c: #F2C14E"><i class="dm" aria-hidden="true"></i>Historically progressive</span><span style="--c: #FF4FA3"><i class="dm" aria-hidden="true"></i>Romantic</span><span style="--c: #4DA3FF"><i class="dm" aria-hidden="true"></i>The Audit</span><span style="--c: #34CFB0"><i class="dm" aria-hidden="true"></i>Series 03</span><span style="--c: #F3EDE5"><i class="dm" aria-hidden="true"></i>Dossiers</span></div>
+  </section>
+
+  <section class="dk-sec" id="arcade">
+    <div class="dk-sh" style="--c: #4DA3FF"><div class="dk-sh-r" aria-hidden="true"><span class="tri"></span><i class="dm" aria-hidden="true"></i><span class="bdg">IV</span><i class="dm" aria-hidden="true"></i><span class="tri"></span></div><h2>Arcade</h2><p class="dk-sh-l">Five browser games. Free, no account.</p><a class="dk-sh-a" href="/arcade/">Open the arcade →</a></div>
+    <div class="hm-games"><a class="dk-panel" href="/arcade/plan1/" style="--c: #4CC96B"><div class="dk-flute"></div><div class="in"><span class="rn" aria-hidden="true">I</span><b>Plan/1</b><p>Run an economy without money for five years.</p><em>Three minutes · Play →</em></div></a><a class="dk-panel" href="/arcade/behind-jupiter/" style="--c: #4DA3FF"><div class="dk-flute"></div><div class="in"><span class="rn" aria-hidden="true">II</span><b>Behind Jupiter</b><p>An arcade shooter set in the world of USSR 2089.</p><em>Four minutes · Play →</em></div></a><a class="dk-panel" href="/arcade/red-moon/" style="--c: #FF2A2A"><div class="dk-flute"></div><div class="in"><span class="rn" aria-hidden="true">III</span><b>Red Moon Terminal</b><p>Decode seven packets and recover the missing log.</p><em>Saved on your device · Play →</em></div></a><a class="dk-panel" href="/arcade/wither/" style="--c: #B48CFF"><div class="dk-flute"></div><div class="in"><span class="rn" aria-hidden="true">IV</span><b>Wither</b><p>Make the state wither away in twelve terms.</p><em>One decree a term · Play →</em></div></a><a class="dk-panel" href="/arcade/all-power/" style="--c: #F2C14E"><div class="dk-flute"></div><div class="in"><span class="rn" aria-hidden="true">V</span><b>All Power</b><p>Collect sunlight, from one rooftop panel to the whole universe.</p><em>Incremental · Play →</em></div></a></div>
+  </section>
 </div>
-
-<section class="grid-bg" style="position: relative; overflow: hidden">
-  <div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(ellipse 50% 70% at 80% 55%, rgba(120, 18, 26, 0.55) 0%, rgba(40, 10, 12, 0.4) 45%, rgba(9, 5, 6, 0) 78%)"></div>
-  <div class="wrap" style="position: relative; padding-top: clamp(48px, 7vw, 100px); padding-bottom: clamp(40px, 6vw, 88px); display: flex; flex-wrap: wrap; align-items: center; gap: 40px">
-    <div style="position: relative; flex: 1 1 560px; min-width: 0">
-      <video aria-hidden="true" src="/assets/globe_red.mp4" autoplay muted loop playsinline style="position: absolute; left: 50%; top: 50%; width: min(760px, 125%); height: auto; transform: translate(-56%, -50%); opacity: 0.5; mix-blend-mode: screen; pointer-events: none"></video>
-      <div style="position: relative">
-        <p class="mn it-type glow-r" style="margin: 0 0 22px; font-size: 15px; letter-spacing: 0.16em; color: #FF5A60">TIA // THE ARCHIVE OF WORLD MARXISM</p>
-        <h1 class="dh it-glitch" style="margin: 0; font-size: clamp(36px, 4.6vw, 72px); line-height: 1.02; color: #F2ECE4">THE THEORY IS FROM <span class="glow-r" style="color: #E8222A">1848.</span> THE MACHINES ARE NEW.</h1>
-        <p style="margin: 28px 0 0; max-width: 580px; font-size: 20px; line-height: 1.55; color: #DCD2CA">The Technical Invariance Authority is an open archive of world Marxism: the classics in full, every writer's complete works by date, and Marx and Engels in their own German.</p>
-        <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px">
-          <a href="/archive/" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; background: #C81D25; color: #FFFFFF; font-weight: 800; font-size: 16px; box-shadow: 0 0 18px rgba(232, 34, 42, 0.45)">Enter the archive</a>
-        </div>
-        <div class="mn" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 40px; font-size: 14px; letter-spacing: 0.1em">
-          <span style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid #3A2326; background: rgba(9, 5, 6, 0.7); color: #A89C95"><span class="dot"></span>ARCHIVE: OPEN</span>
-          <span style="padding: 8px 12px; border: 1px solid #3A2326; background: rgba(9, 5, 6, 0.7); color: #A89C95">THEORY v1848</span>
-          <span style="padding: 8px 12px; border: 1px solid #3A2326; background: rgba(9, 5, 6, 0.7); color: #A89C95">REVISIONS: <span class="it-roller" style="color: #E8222A"><span><span>9</span><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span><span>0</span></span></span></span>
-        </div>
-      </div>
-    </div>
-
-    <div style="flex: 1 1 420px; min-width: 0; display: flex; justify-content: center">
-      <div style="position: relative; width: min(100%, 520px); box-sizing: border-box; padding: 34px 26px 30px">
-        <div aria-hidden="true" class="it-radar" style="position: absolute; left: 50%; top: 50%; width: 96%; aspect-ratio: 1; margin-left: -48%; margin-top: -48%; border-radius: 50%; background: conic-gradient(from 0deg, rgba(232, 34, 42, 0.22), rgba(232, 34, 42, 0) 70deg, rgba(232, 34, 42, 0) 360deg)"></div>
-        <div aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 96%; aspect-ratio: 1; margin-left: -48%; margin-top: -48%; border-radius: 50%; background: repeating-radial-gradient(circle, rgba(232, 34, 42, 0) 0px, rgba(232, 34, 42, 0) 54px, rgba(232, 34, 42, 0.16) 55px, rgba(232, 34, 42, 0) 56px)"></div>
-        <span class="hc tl"></span><span class="hc tr"></span><span class="hc bl"></span><span class="hc br"></span>
-        <div class="it-build" role="img" aria-label="Bust of Karl Marx assembling out of red hexagonal pixels" style="position: relative; width: 100%; aspect-ratio: 533 / 678">
-          <img class="it-crisp" src="/assets/marx_hex.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%">
-          <div aria-hidden="true" class="it-scan" style="position: absolute; left: -6%; right: -6%; height: 2px; background: #FF5A60; box-shadow: 0 0 14px 3px rgba(232, 34, 42, 0.7)"></div>
-        </div>
-        <span class="co" aria-hidden="true" style="top: 15%; left: -4px"><b>SUBJECT 01 · K. MARX</b><i></i></span>
-        <span class="co r opt" aria-hidden="true" style="top: 38%; right: -4px"><b>HEX MATRIX · 5,180 CELLS</b><i></i></span>
-        <span class="co opt" aria-hidden="true" style="top: 66%; left: -4px"><b>THEORY v1848</b><i></i></span>
-        <span class="co r" aria-hidden="true" style="top: 86%; right: -4px"><b>REVISIONS · 0</b><i></i></span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="archive" style="position: relative; overflow: hidden; background: #0C0708; border-top: 1px solid #2B1B1D">
-  <div aria-hidden="true" class="sec-bg" style="background-image: url('/assets/bg_archive.webp')"></div>
-  <div class="wrap" style="padding-top: clamp(56px, 7vw, 100px); padding-bottom: clamp(56px, 7vw, 100px)">
-    <div class="it-rv" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 48px">
-      <div style="flex: 1 1 560px; min-width: 0">
-        <span class="tag">FILE 01</span>
-        <h2 class="h2">THE ARCHIVE OF WORLD MARXISM</h2>
-        <p class="src">SRC: TIA ARCHIVE · 16 SUBJECTS · 83 FULL TEXTS · 7 COLLECTIONS</p>
-      </div>
-      <p style="flex: 1 1 380px; min-width: 0; margin: 0; font-size: 19px; color: #CFC4BC">Every text from the Manifesto on. Free, searchable and in order. Read the sources, not someone's summary of them.</p>
-    </div>
-
-    <div class="it-rv" style="margin-top: 44px">
-      <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 1px solid #3A2326; padding-bottom: 10px">
-        <p class="mn" style="margin: 0; font-size: 18px; letter-spacing: 0.1em">INDEX OF MARXISTS</p>
-        <a href="/archive/" class="mn" style="font-size: 14px; letter-spacing: 0.12em; color: #FF5A60">OPEN THE FULL INDEX →</a>
-      </div>
-      <div class="busts">
-        <a href="/archive/" style="display: block; text-align: center"><div style="position: relative; overflow: hidden"><img loading="lazy" decoding="async" src="/assets/hexl/marx.webp" alt="Hex bust of Marx" style="width: 100%; aspect-ratio: 3 / 4; object-fit: contain"><span class="it-bscan" aria-hidden="true" style="position: absolute; left: 0; right: 0; height: 2px; background: #FF5A60; box-shadow: 0 0 10px rgba(232, 34, 42, 0.8); animation-delay: 0.5s"></span></div><span class="mn" style="display: block; margin-top: 6px; font-size: 13px; letter-spacing: 0.08em">MARX</span></a>
-        <a href="/archive/" style="display: block; text-align: center"><div style="position: relative; overflow: hidden"><img loading="lazy" decoding="async" src="/assets/hexl/engels.webp" alt="Hex bust of Engels" style="width: 100%; aspect-ratio: 3 / 4; object-fit: contain"><span class="it-bscan" aria-hidden="true" style="position: absolute; left: 0; right: 0; height: 2px; background: #FF5A60; box-shadow: 0 0 10px rgba(232, 34, 42, 0.8); animation-delay: 1s"></span></div><span class="mn" style="display: block; margin-top: 6px; font-size: 13px; letter-spacing: 0.08em">ENGELS</span></a>
-        <a href="/archive/" style="display: block; text-align: center"><div style="position: relative; overflow: hidden"><img loading="lazy" decoding="async" src="/assets/hexl/hilferding.webp" alt="Hex bust of Hilferding" style="width: 100%; aspect-ratio: 3 / 4; object-fit: contain"><span class="it-bscan" aria-hidden="true" style="position: absolute; left: 0; right: 0; height: 2px; background: #FF5A60; box-shadow: 0 0 10px rgba(232, 34, 42, 0.8); animation-delay: 1.5s"></span></div><span class="mn" style="display: block; margin-top: 6px; font-size: 13px; letter-spacing: 0.08em">HILFERDING</span></a>
-        <a href="/archive/" style="display: block; text-align: center"><div style="position: relative; overflow: hidden"><img loading="lazy" decoding="async" src="/assets/hexl/lenin.webp" alt="Hex bust of Lenin" style="width: 100%; aspect-ratio: 3 / 4; object-fit: contain"><span class="it-bscan" aria-hidden="true" style="position: absolute; left: 0; right: 0; height: 2px; background: #FF5A60; box-shadow: 0 0 10px rgba(232, 34, 42, 0.8); animation-delay: 2s"></span></div><span class="mn" style="display: block; margin-top: 6px; font-size: 13px; letter-spacing: 0.08em">LENIN</span></a>
-        <a href="/archive/" style="display: block; text-align: center"><div style="position: relative; overflow: hidden"><img loading="lazy" decoding="async" src="/assets/hexl/luxemburg.webp" alt="Hex bust of Rosa Luxemburg" style="width: 100%; aspect-ratio: 3 / 4; object-fit: contain"><span class="it-bscan" aria-hidden="true" style="position: absolute; left: 0; right: 0; height: 2px; background: #FF5A60; box-shadow: 0 0 10px rgba(232, 34, 42, 0.8); animation-delay: 2.5s"></span></div><span class="mn" style="display: block; margin-top: 6px; font-size: 13px; letter-spacing: 0.08em">LUXEMBURG</span></a>
-        <a href="/archive/" style="display: block; text-align: center"><div style="position: relative; overflow: hidden"><img loading="lazy" decoding="async" src="/assets/hexl/liebknecht.webp" alt="Hex bust of Karl Liebknecht" style="width: 100%; aspect-ratio: 3 / 4; object-fit: contain"><span class="it-bscan" aria-hidden="true" style="position: absolute; left: 0; right: 0; height: 2px; background: #FF5A60; box-shadow: 0 0 10px rgba(232, 34, 42, 0.8); animation-delay: 2.5s"></span></div><span class="mn" style="display: block; margin-top: 6px; font-size: 13px; letter-spacing: 0.08em">LIEBKNECHT</span></a>
-        <a href="/archive/" style="display: block; text-align: center"><div style="position: relative; overflow: hidden"><img loading="lazy" decoding="async" src="/assets/hexl/zetkin.webp" alt="Hex bust of Clara Zetkin" style="width: 100%; aspect-ratio: 3 / 4; object-fit: contain"><span class="it-bscan" aria-hidden="true" style="position: absolute; left: 0; right: 0; height: 2px; background: #FF5A60; box-shadow: 0 0 10px rgba(232, 34, 42, 0.8); animation-delay: 2.5s"></span></div><span class="mn" style="display: block; margin-top: 6px; font-size: 13px; letter-spacing: 0.08em">ZETKIN</span></a>
-        <a href="/archive/" style="display: block; text-align: center"><div style="position: relative; overflow: hidden"><img loading="lazy" decoding="async" src="/assets/hexl/trotsky.webp" alt="Hex bust of Trotsky" style="width: 100%; aspect-ratio: 3 / 4; object-fit: contain"><span class="it-bscan" aria-hidden="true" style="position: absolute; left: 0; right: 0; height: 2px; background: #FF5A60; box-shadow: 0 0 10px rgba(232, 34, 42, 0.8); animation-delay: 3s"></span></div><span class="mn" style="display: block; margin-top: 6px; font-size: 13px; letter-spacing: 0.08em">TROTSKY</span></a>
-        <a href="/archive/" style="display: block; text-align: center"><div style="position: relative; overflow: hidden"><img loading="lazy" decoding="async" src="/assets/hexl/bukharin.webp" alt="Hex bust of Bukharin" style="width: 100%; aspect-ratio: 3 / 4; object-fit: contain"><span class="it-bscan" aria-hidden="true" style="position: absolute; left: 0; right: 0; height: 2px; background: #FF5A60; box-shadow: 0 0 10px rgba(232, 34, 42, 0.8); animation-delay: 3.5s"></span></div><span class="mn" style="display: block; margin-top: 6px; font-size: 13px; letter-spacing: 0.08em">BUKHARIN</span></a>
-        <a href="/archive/" style="display: block; text-align: center"><div style="position: relative; overflow: hidden"><img loading="lazy" decoding="async" src="/assets/hexl/kollontai.webp" alt="Hex bust of Alexandra Kollontai" style="width: 100%; aspect-ratio: 3 / 4; object-fit: contain"><span class="it-bscan" aria-hidden="true" style="position: absolute; left: 0; right: 0; height: 2px; background: #FF5A60; box-shadow: 0 0 10px rgba(232, 34, 42, 0.8); animation-delay: 3.5s"></span></div><span class="mn" style="display: block; margin-top: 6px; font-size: 13px; letter-spacing: 0.08em">KOLLONTAI</span></a>
-        <a href="/archive/" style="display: block; text-align: center"><div style="position: relative; overflow: hidden"><img loading="lazy" decoding="async" src="/assets/hexl/lukacs.webp" alt="Hex bust of Lukács" style="width: 100%; aspect-ratio: 3 / 4; object-fit: contain"><span class="it-bscan" aria-hidden="true" style="position: absolute; left: 0; right: 0; height: 2px; background: #FF5A60; box-shadow: 0 0 10px rgba(232, 34, 42, 0.8); animation-delay: 4s"></span></div><span class="mn" style="display: block; margin-top: 6px; font-size: 13px; letter-spacing: 0.08em">LUKÁCS</span></a>
-        <a href="/archive/" style="display: block; text-align: center"><div style="position: relative; overflow: hidden"><img loading="lazy" decoding="async" src="/assets/hexl/gorter.webp" alt="Hex bust of Herman Gorter" style="width: 100%; aspect-ratio: 3 / 4; object-fit: contain"><span class="it-bscan" aria-hidden="true" style="position: absolute; left: 0; right: 0; height: 2px; background: #FF5A60; box-shadow: 0 0 10px rgba(232, 34, 42, 0.8); animation-delay: 4s"></span></div><span class="mn" style="display: block; margin-top: 6px; font-size: 13px; letter-spacing: 0.08em">GORTER</span></a>
-        <a href="/archive/" style="display: block; text-align: center"><div style="position: relative; overflow: hidden"><img loading="lazy" decoding="async" src="/assets/hexl/pannekoek.webp" alt="Hex bust of Anton Pannekoek" style="width: 100%; aspect-ratio: 3 / 4; object-fit: contain"><span class="it-bscan" aria-hidden="true" style="position: absolute; left: 0; right: 0; height: 2px; background: #FF5A60; box-shadow: 0 0 10px rgba(232, 34, 42, 0.8); animation-delay: 4s"></span></div><span class="mn" style="display: block; margin-top: 6px; font-size: 13px; letter-spacing: 0.08em">PANNEKOEK</span></a>
-        <a href="/archive/" style="display: block; text-align: center"><div style="position: relative; overflow: hidden"><img loading="lazy" decoding="async" src="/assets/hexl/mattick.webp" alt="Hex bust of Paul Mattick" style="width: 100%; aspect-ratio: 3 / 4; object-fit: contain"><span class="it-bscan" aria-hidden="true" style="position: absolute; left: 0; right: 0; height: 2px; background: #FF5A60; box-shadow: 0 0 10px rgba(232, 34, 42, 0.8); animation-delay: 4s"></span></div><span class="mn" style="display: block; margin-top: 6px; font-size: 13px; letter-spacing: 0.08em">MATTICK</span></a>
-        <a href="/archive/" style="display: block; text-align: center"><div style="position: relative; overflow: hidden"><img loading="lazy" decoding="async" src="/assets/hexl/bordiga.webp" alt="Hex bust of Bordiga" style="width: 100%; aspect-ratio: 3 / 4; object-fit: contain"><span class="it-bscan" aria-hidden="true" style="position: absolute; left: 0; right: 0; height: 2px; background: #FF5A60; box-shadow: 0 0 10px rgba(232, 34, 42, 0.8); animation-delay: 4s"></span></div><span class="mn" style="display: block; margin-top: 6px; font-size: 13px; letter-spacing: 0.08em">BORDIGA</span></a>
-        <a href="/archive/" style="display: block; text-align: center"><div style="position: relative; overflow: hidden"><img loading="lazy" decoding="async" src="/assets/hexl/gegenstandpunkt.webp" alt="GegenStandpunkt Verlag mark" style="width: 100%; aspect-ratio: 3 / 4; object-fit: contain"><span class="it-bscan" aria-hidden="true" style="position: absolute; left: 0; right: 0; height: 2px; background: #FF5A60; box-shadow: 0 0 10px rgba(232, 34, 42, 0.8); animation-delay: 4s"></span></div><span class="mn" style="display: block; margin-top: 6px; font-size: 13px; letter-spacing: 0.08em">GEGENSTAND&shy;PUNKT</span></a>
-      </div>
-    </div>
-
-    <div class="it-rv" style="display: flex; flex-wrap: wrap; gap: 32px 56px; margin-top: 56px">
-      <div style="flex: 1 1 520px; min-width: 0">
-        <p class="mn" style="margin: 0; font-size: 18px; letter-spacing: 0.1em; border-bottom: 1px solid #3A2326; padding-bottom: 10px">COLLECTIONS</p>
-        <a href="/archive/collections/the-programme/" class="row"><span style="color: #A89C95">COL-01</span><span>THE PROGRAMME</span><span class="ld"></span><span style="color: #FF5A60">1848 —</span><span style="color: #39D98A">[11 WORKS]</span></a>
-        <a href="/archive/collections/marx-and-engels/" class="row"><span style="color: #A89C95">COL-02</span><span>MARX AND ENGELS</span><span class="ld"></span><span style="color: #FF5A60">1843 — 1895</span><span style="color: #39D98A">[16 WORKS]</span></a>
-        <a href="/archive/collections/second-international/" class="row"><span style="color: #A89C95">COL-03</span><span>SECOND INTERNATIONAL</span><span class="ld"></span><span style="color: #FF5A60">1889 — 1914</span><span style="color: #39D98A">[20 WORKS]</span></a>
-        <a href="/archive/collections/lenin-and-october/" class="row"><span style="color: #A89C95">COL-04</span><span>LENIN AND OCTOBER</span><span class="ld"></span><span style="color: #FF5A60">1894 — 1924</span><span style="color: #39D98A">[15 WORKS]</span></a>
-        <a href="/archive/collections/the-german-left/" class="row"><span style="color: #A89C95">COL-05</span><span>THE GERMAN LEFT</span><span class="ld"></span><span style="color: #FF5A60">1898 — 1919</span><span style="color: #39D98A">[12 WORKS]</span></a>
-        <a href="/archive/collections/the-communist-left/" class="row"><span style="color: #A89C95">COL-06</span><span>THE COMMUNIST LEFT</span><span class="ld"></span><span style="color: #FF5A60">1912 — 1970</span><span style="color: #39D98A">[19 WORKS]</span></a>
-        <div class="row"><span style="color: #A89C95">COL-07</span><span>BEYOND EUROPE</span><span class="ld"></span><span style="color: #FF5A60">1919 —</span><span class="st wait">[COMPILING]</span></div>
-      </div>
-      <div style="flex: 1 1 380px; min-width: 0">
-        <form role="search" class="panel" action="/archive/" method="get" style="padding: 22px">
-          <label for="it-q" class="mn" style="display: block; font-size: 14px; letter-spacing: 0.14em; color: #A89C95">&gt; QUERY THE ARCHIVE</label>
-          <input id="it-q" name="q" type="search" autocomplete="off" placeholder="Author, work, year or phrase" style="width: 100%; margin-top: 12px; min-height: 56px; box-sizing: border-box; padding: 0 16px; background: #090506; border: 2px solid #3A2326; color: #F2ECE4; font-family: Inter, sans-serif; font-size: 18px">
-          <button type="submit" style="width: 100%; margin-top: 12px; min-height: 52px; border: 0; background: #C81D25; color: #FFFFFF; font-family: Inter, sans-serif; font-weight: 800; font-size: 17px; cursor: pointer">Search</button>
-          <p class="mn" style="margin: 16px 0 0; font-size: 13px; letter-spacing: 0.1em; color: #A89C95">HAVE A SCAN OR A TRANSLATION? <a href="https://x.com/Invariance_Tech" target="_blank" rel="noopener" style="color: #FF5A60">SEND IT IN</a></p>
-        </form>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer style="border-top: 1px solid #2B1B1D; background: #090506">
-  <div class="wrap mn" style="padding-top: 28px; padding-bottom: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; font-size: 14px; letter-spacing: 0.1em; color: #A89C95">
-    <span style="display: flex; align-items: center; gap: 12px"><img loading="lazy" decoding="async" src="/assets/emblem_globe.webp" alt="" aria-hidden="true" style="width: 48px; height: auto">© 2026 TECHNICAL INVARIANCE AUTHORITY</span>
-    <span>INVARIANCETECH.INFO · REVISIONS SINCE 1848: 0</span>
+</main>
+<footer class="dk-foot">
+  <div class="dk-strip" aria-hidden="true"><span style="background: #FF2A2A"></span><span style="background: #F2C14E"></span><span style="background: #FF6B3D"></span><span style="background: #FF4FA3"></span><span style="background: #B48CFF"></span><span style="background: #34CFB0"></span><span style="background: #4DA3FF"></span><span style="background: #F3EDE5"></span></div>
+  <div class="dk-foot-in">
+    <svg aria-hidden="true" width="150" height="65" viewBox="0 0 150 65"><path d="M75.0 64.0L13.0 64.0 M75.0 64.0L31.0 56.2 M75.0 64.0L16.7 42.8 M75.0 64.0L36.3 41.7 M75.0 64.0L27.5 24.1 M75.0 64.0L46.3 29.8 M75.0 64.0L44.0 10.3 M75.0 64.0L59.7 22.1 M75.0 64.0L64.2 2.9 M75.0 64.0L75.0 19.4 M75.0 64.0L85.8 2.9 M75.0 64.0L90.3 22.1 M75.0 64.0L106.0 10.3 M75.0 64.0L103.7 29.8 M75.0 64.0L122.5 24.1 M75.0 64.0L113.7 41.7 M75.0 64.0L133.3 42.8 M75.0 64.0L119.0 56.2 M75.0 64.0L137.0 64.0" stroke="#FF2A2A" stroke-width="1.5"/><path d="M5.0 64.0A70 70 0 0 1 145.0 64.0" fill="none" stroke="#FF2A2A" stroke-width="1.5"/><circle cx="75.0" cy="64" r="9" fill="#FF2A2A"/></svg>
+    <img src="/assets/emblem_globe.webp" alt="" width="80" height="41">
+    <p class="lb">MMXXVI · Technical Invariance Authority</p>
+    <p>Texts are in the public domain or under free licences.</p>
+    <nav aria-label="Elsewhere" class="dk-foot-nav"><a href="/archive/">Archive</a><a href="/arcade/">Arcade</a><a href="/watch/">Watch</a><a href="/dispatches/">Dispatches</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a><a href="https://technicalinvariance.substack.com" rel="noopener">Substack ↗</a></nav>
   </div>
 </footer>
-
 </div>
-<script src="/assets/tia-media.js" defer></script>
+<script src="/assets/deco.js?v=2cf538e5" defer></script>
 </body>
 </html>
