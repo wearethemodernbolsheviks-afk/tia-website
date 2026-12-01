@@ -3096,14 +3096,37 @@ def build_onthisday(authors, byslug):
     return total
 
 
-SHOP_ITEMS = [('cap', 'cap', 'cap_emblem.webp', 'Washed black cap with the red embroidered emblem', 'Headwear · embroidered', 'Emblem Cap', '#FF2A2A', True),
-              ('print-05', 'print', 'p_mon_lenin_head.webp', 'Poster: Monumental, a giant red Lenin head with a father and children', 'Monumental · A3 print', 'The Head', '#FF2A2A', False),
-              ('print-03', 'print', 'p_mon_motherland_flags.webp', 'Poster: Monumental, the Motherland Calls between rows of red flags', 'Monumental · A3 print', 'The Motherland Calls', '#FF2A2A', False),
-              ('print-15', 'print', 'p_rom_romantics.webp', 'Poster: Make more Romantics, a red flag among bougainvillea', 'Romantic · A3 print', 'Make More Romantics', '#FF4FA3', False),
-              ('print-16', 'print', 'p_audit_no_country.webp', 'Poster: The Audit, 195 borders, 1 class, over a red world map', 'The Audit · A3 print', '195 Borders. 1 Class.', '#4DA3FF', False),
-              ('print-18', 'print', 'p_raise_it_higher.webp', 'Poster: Raise it higher, two workers raising a red flag', 'Series 03 · A3 print', 'Raise It Higher', '#34CFB0', False)]
+# (sku, type, image, alt, name, from-price, size prices) — tee prices and sizes as on the Fourthwall shop
+SHOP_TEES = [('tee-02', 'tee_storm_serpent.webp', 'Storm Heaven tee: a statue wrestling a serpent under the emblem', 'Storm Heaven!', 24.40, '{"S":24.4,"M":24.4,"L":24.4,"XL":24.4,"2XL":26.4,"3XL":28.4,"4XL":30.4}'),
+             ('tee-03', 'tee_forge.webp', 'Builder of the Future tee: a statue carving itself with a hammer under the emblem', 'Builder of the Future.', 24.40, '{"S":24.4,"M":24.4,"L":24.4,"XL":24.4,"2XL":26.4,"3XL":28.4,"4XL":30.4}'),
+             ('tee-04', 'tee_red_earth.webp', 'The Spectre of Communism tee: a stone head rising behind a red planet', 'The Spectre of Communism', 28.45, '{"S":28.45,"M":28.45,"L":28.45,"XL":28.45,"2XL":30.45,"3XL":32.45,"4XL":34.45}'),
+             ('tee-05', 'tee_lenin_moon.webp', 'Lenin, the red Moon in the Sky tee: a Lenin head rising like the moon over apartment blocks', 'Lenin, the red Moon in the Sky', 24.40, '{"S":24.4,"M":24.4,"L":24.4,"XL":24.4,"2XL":26.4,"3XL":28.4,"4XL":30.4}')]
+SHOP_CAP = ('cap', 'cap_emblem.webp', 'Washed black cap with the red embroidered emblem', 'Emblem Cap')
+SHOP_PRINTS = [('print-05', 'p_mon_lenin_head.webp', 'Monumental: a giant red Lenin head with a father and children', 'The Head'),
+               ('print-03', 'p_mon_motherland_flags.webp', 'Monumental: the Motherland Calls between rows of red flags', 'The Motherland Calls'),
+               ('print-01', 'p_mon_moon.webp', 'Monumental: a Lenin moon over the city', 'Lenin Moon'),
+               ('print-07', 'p_mon_worker_kolkhoz.webp', 'Monumental: Worker and Kolkhoz Woman', 'Worker and Kolkhoz Woman'),
+               ('print-15', 'p_rom_romantics.webp', 'Make more Romantics: a red flag among bougainvillea', 'Make More Romantics'),
+               ('print-16', 'p_audit_no_country.webp', 'The Audit: 195 borders, 1 class, over a red world map', '195 Borders. 1 Class.'),
+               ('print-18', 'p_raise_it_higher.webp', 'Raise it higher: two workers raising a red flag', 'Raise It Higher'),
+               ('print-11', 'p_hp_napoleon.webp', 'Historically progressive: Napoleon at Arcole', 'Arcole'),
+               ('print-20', 'p_min_marx.webp', 'Karl Marx, a red bust on black', 'Karl Marx'),
+               ('print-21', 'p_min_luxemburg.webp', 'Rosa Luxemburg, a red bust on black', 'Rosa Luxemburg')]
 SHOP_PRICE = 15
 SHOP_CSS = """
+.sh-all { display: flex; flex-direction: column; gap: 18px; }
+.sh-h { margin: 26px 0 0; font-family: var(--mono); font-weight: 500; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mute); }
+.prod.fw { background: none; border: 0; gap: 0; }
+.prod.fw .ph { margin: 0; aspect-ratio: 1; border: 0; border-radius: 4px; background: #F2F2F2; }
+.prod.fw .ph img { object-fit: cover; }
+.prod.fw.fit .ph img { object-fit: contain; padding: 6%; box-sizing: border-box; background: none; }
+.prod.fw[data-sku="cap"] .ph { background: #050505; }
+.prod.fw[data-type="print"] .ph { aspect-ratio: 4 / 5; }
+.prod.fw[data-type="print"] .ph img { object-fit: contain; padding: 7%; box-sizing: border-box; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35)); }
+.prod.fw .bd { padding: 14px 2px 6px; gap: 2px; }
+.prod.fw .nm { font-family: var(--font); font-weight: 600; font-size: 19px; letter-spacing: 0.01em; text-transform: none; color: #FFFFFF; }
+.prod.fw .pr { margin-top: 2px; padding-top: 0; font-family: var(--mono); font-weight: 500; font-size: 15px; color: var(--mute); }
+.prod.fw .add { clip-path: none; border-radius: 3px; }
 .sh-bar { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 22px; }
 #shop-status { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #F2C14E; }
 #shop-status .dot { display: inline-block; width: 8px; height: 8px; background: currentColor; transform: rotate(45deg); }
@@ -3163,17 +3186,19 @@ SHOP_CSS = """
 """
 
 
+def shop_card(sku, typ, img, alt, name, price, prices=None, contain=False):
+    pr = f'From ${price:.2f}' if prices else f'${price:.0f}'
+    dp = f" data-prices='{prices}'" if prices else ''
+    btn = 'Choose size' if typ == 'tee' else 'Add to cart'
+    return (f'<div class="prod fw{" fit" if contain else ""}" data-sku="{sku}" data-type="{typ}"{dp}>'
+            f'<div class="ph"><img loading="lazy" decoding="async" src="/assets/{img}" alt="{attr(alt)}"></div>'
+            f'<div class="bd"><span class="nm">{esc(name)}</span><span class="pr">{pr}</span><button type="button" class="add">{btn}</button></div></div>')
+
+
 def shop_cards(home=False):
-    out = []
-    for i, (sku, typ, img, alt, cat, name, c, cap) in enumerate(SHOP_ITEMS):
-        if home:
-            out.append(f'<a class="dk-panel prod{" capi" if cap else ""}" href="/shop/" style="--c: {c}"><div class="dk-flute"></div><div class="ph"><img loading="lazy" decoding="async" src="/assets/{img}" alt="{attr(alt)}"></div>'
-                       f'<div class="bd"><span class="cat">{cat}</span><span class="nm">{esc(name)}</span><span class="pr">${SHOP_PRICE}</span></div></a>')
-        else:
-            out.append(f'<div class="dk-panel prod{" capi" if cap else ""}" data-sku="{sku}" data-type="{typ}" style="--c: {c}"><div class="dk-flute"></div>'
-                       f'<div class="ph"><img loading="lazy" decoding="async" src="/assets/{img}" alt="{attr(alt)}"><span class="pid">No. {i + 1:02d}</span></div>'
-                       f'<div class="bd"><span class="cat">{cat}</span><span class="nm">{esc(name)}</span><span class="pr">${SHOP_PRICE}</span><button type="button" class="add">Add to cart</button></div></div>')
-    return '\n'.join(out)
+    return ('<h3 class="sh-h">T-shirts</h3><div class="sh-grid">' + ''.join(shop_card(k, 'tee', i, a, n, p, ps, True) for k, i, a, n, p, ps in SHOP_TEES) + '</div>'
+            '<h3 class="sh-h">Prints · A3</h3><div class="sh-grid">' + ''.join(shop_card(k, 'print', i, a, n, SHOP_PRICE) for k, i, a, n in SHOP_PRINTS) + '</div>'
+            '<h3 class="sh-h">Headwear</h3><div class="sh-grid">' + shop_card(SHOP_CAP[0], 'cap', SHOP_CAP[1], SHOP_CAP[2], SHOP_CAP[3], SHOP_PRICE, contain=True) + '</div>')
 
 
 def build_shop():
@@ -3181,18 +3206,18 @@ def build_shop():
   <section class="dk-hero">
     <p class="dk-kick" style="color: #FF8C42">{dm('#FF8C42')}VI · Shop{dm('#FF8C42')}</p>
     <h1 class="dk-h1">Shop</h1>
-    <p class="dk-lede">The emblem cap and five posters as A3 prints, ${SHOP_PRICE} each, printed to order.</p>
+    <p class="dk-lede">Four T-shirts, ten posters as A3 prints and the emblem cap, made to order by Fourthwall.</p>
     <div class="sh-bar"><span id="shop-status"><span class="dot"></span>Store opening soon</span><a href="#cart" id="cart-btn" aria-haspopup="dialog">Cart · <span class="cart-count">0</span></a></div>
   </section>
   <section class="dk-sec">
-    {sec_head('I', 'The cap and the prints', 'Checkout, shipping and tax are handled by Fourthwall.', '#FF8C42')}
-    <div class="sh-grid">
+    {sec_head('I', 'The collection', 'Checkout, shipping and tax are handled by Fourthwall.', '#FF8C42')}
+    <div class="sh-all">
 {shop_cards()}
     </div>
   </section>
 </div>"""
     out = page('Shop · Technical Invariance Authority',
-               f'The TIA emblem cap and five posters as A3 prints, ${SHOP_PRICE} each, printed to order.',
+               'Four T-shirts, ten posters as A3 prints and the emblem cap from the Technical Invariance Authority, made to order.',
                '/shop/', body, css=SHOP_CSS, script=False, active='Shop',
                scripts=f'<script src="/assets/shop.js?v={_v("assets/shop.js")}" defer></script>\n')
     (ROOT / 'shop' / 'index.html').write_text(out, encoding='utf-8')

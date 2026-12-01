@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shop · Technical Invariance Authority</title>
-<meta name="description" content="The TIA emblem cap and five posters as A3 prints, $15 each, printed to order.">
+<meta name="description" content="Four T-shirts, ten posters as A3 prints and the emblem cap from the Technical Invariance Authority, made to order.">
 <link rel="canonical" href="https://invariancetech.info/shop/">
 <meta name="theme-color" content="#000000">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon_32.png?v=3">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Technical Invariance Authority">
 <meta property="og:title" content="Shop · Technical Invariance Authority">
-<meta property="og:description" content="The TIA emblem cap and five posters as A3 prints, $15 each, printed to order.">
+<meta property="og:description" content="Four T-shirts, ten posters as A3 prints and the emblem cap from the Technical Invariance Authority, made to order.">
 <meta property="og:url" content="https://invariancetech.info/shop/">
 <meta property="og:image" content="https://invariancetech.info/assets/og_tia.png">
 <link rel="alternate" type="application/rss+xml" title="TIA Dispatches" href="https://technicalinvariance.substack.com/feed">
@@ -27,6 +27,19 @@
 <link rel="stylesheet" href="/assets/deco.css?v=076d7a24">
 <style>
 
+.sh-all { display: flex; flex-direction: column; gap: 18px; }
+.sh-h { margin: 26px 0 0; font-family: var(--mono); font-weight: 500; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mute); }
+.prod.fw { background: none; border: 0; gap: 0; }
+.prod.fw .ph { margin: 0; aspect-ratio: 1; border: 0; border-radius: 4px; background: #F2F2F2; }
+.prod.fw .ph img { object-fit: cover; }
+.prod.fw.fit .ph img { object-fit: contain; padding: 6%; box-sizing: border-box; background: none; }
+.prod.fw[data-sku="cap"] .ph { background: #050505; }
+.prod.fw[data-type="print"] .ph { aspect-ratio: 4 / 5; }
+.prod.fw[data-type="print"] .ph img { object-fit: contain; padding: 7%; box-sizing: border-box; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35)); }
+.prod.fw .bd { padding: 14px 2px 6px; gap: 2px; }
+.prod.fw .nm { font-family: var(--font); font-weight: 600; font-size: 19px; letter-spacing: 0.01em; text-transform: none; color: #FFFFFF; }
+.prod.fw .pr { margin-top: 2px; padding-top: 0; font-family: var(--mono); font-weight: 500; font-size: 15px; color: var(--mute); }
+.prod.fw .add { clip-path: none; border-radius: 3px; }
 .sh-bar { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 22px; }
 #shop-status { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #F2C14E; }
 #shop-status .dot { display: inline-block; width: 8px; height: 8px; background: currentColor; transform: rotate(45deg); }
@@ -110,18 +123,13 @@
   <section class="dk-hero">
     <p class="dk-kick" style="color: #FF8C42"><i class="dm" aria-hidden="true" style="--c: #FF8C42"></i>VI · Shop<i class="dm" aria-hidden="true" style="--c: #FF8C42"></i></p>
     <h1 class="dk-h1">Shop</h1>
-    <p class="dk-lede">The emblem cap and five posters as A3 prints, $15 each, printed to order.</p>
+    <p class="dk-lede">Four T-shirts, ten posters as A3 prints and the emblem cap, made to order by Fourthwall.</p>
     <div class="sh-bar"><span id="shop-status"><span class="dot"></span>Store opening soon</span><a href="#cart" id="cart-btn" aria-haspopup="dialog">Cart · <span class="cart-count">0</span></a></div>
   </section>
   <section class="dk-sec">
-    <div class="dk-sh" style="--c: #FF8C42"><div class="dk-sh-r" aria-hidden="true"><span class="tri"></span><i class="dm" aria-hidden="true"></i><span class="bdg">I</span><i class="dm" aria-hidden="true"></i><span class="tri"></span></div><h2>The cap and the prints</h2><p class="dk-sh-l">Checkout, shipping and tax are handled by Fourthwall.</p></div>
-    <div class="sh-grid">
-<div class="dk-panel prod capi" data-sku="cap" data-type="cap" style="--c: #FF2A2A"><div class="dk-flute"></div><div class="ph"><img loading="lazy" decoding="async" src="/assets/cap_emblem.webp" alt="Washed black cap with the red embroidered emblem"><span class="pid">No. 01</span></div><div class="bd"><span class="cat">Headwear · embroidered</span><span class="nm">Emblem Cap</span><span class="pr">$15</span><button type="button" class="add">Add to cart</button></div></div>
-<div class="dk-panel prod" data-sku="print-05" data-type="print" style="--c: #FF2A2A"><div class="dk-flute"></div><div class="ph"><img loading="lazy" decoding="async" src="/assets/p_mon_lenin_head.webp" alt="Poster: Monumental, a giant red Lenin head with a father and children"><span class="pid">No. 02</span></div><div class="bd"><span class="cat">Monumental · A3 print</span><span class="nm">The Head</span><span class="pr">$15</span><button type="button" class="add">Add to cart</button></div></div>
-<div class="dk-panel prod" data-sku="print-03" data-type="print" style="--c: #FF2A2A"><div class="dk-flute"></div><div class="ph"><img loading="lazy" decoding="async" src="/assets/p_mon_motherland_flags.webp" alt="Poster: Monumental, the Motherland Calls between rows of red flags"><span class="pid">No. 03</span></div><div class="bd"><span class="cat">Monumental · A3 print</span><span class="nm">The Motherland Calls</span><span class="pr">$15</span><button type="button" class="add">Add to cart</button></div></div>
-<div class="dk-panel prod" data-sku="print-15" data-type="print" style="--c: #FF4FA3"><div class="dk-flute"></div><div class="ph"><img loading="lazy" decoding="async" src="/assets/p_rom_romantics.webp" alt="Poster: Make more Romantics, a red flag among bougainvillea"><span class="pid">No. 04</span></div><div class="bd"><span class="cat">Romantic · A3 print</span><span class="nm">Make More Romantics</span><span class="pr">$15</span><button type="button" class="add">Add to cart</button></div></div>
-<div class="dk-panel prod" data-sku="print-16" data-type="print" style="--c: #4DA3FF"><div class="dk-flute"></div><div class="ph"><img loading="lazy" decoding="async" src="/assets/p_audit_no_country.webp" alt="Poster: The Audit, 195 borders, 1 class, over a red world map"><span class="pid">No. 05</span></div><div class="bd"><span class="cat">The Audit · A3 print</span><span class="nm">195 Borders. 1 Class.</span><span class="pr">$15</span><button type="button" class="add">Add to cart</button></div></div>
-<div class="dk-panel prod" data-sku="print-18" data-type="print" style="--c: #34CFB0"><div class="dk-flute"></div><div class="ph"><img loading="lazy" decoding="async" src="/assets/p_raise_it_higher.webp" alt="Poster: Raise it higher, two workers raising a red flag"><span class="pid">No. 06</span></div><div class="bd"><span class="cat">Series 03 · A3 print</span><span class="nm">Raise It Higher</span><span class="pr">$15</span><button type="button" class="add">Add to cart</button></div></div>
+    <div class="dk-sh" style="--c: #FF8C42"><div class="dk-sh-r" aria-hidden="true"><span class="tri"></span><i class="dm" aria-hidden="true"></i><span class="bdg">I</span><i class="dm" aria-hidden="true"></i><span class="tri"></span></div><h2>The collection</h2><p class="dk-sh-l">Checkout, shipping and tax are handled by Fourthwall.</p></div>
+    <div class="sh-all">
+<h3 class="sh-h">T-shirts</h3><div class="sh-grid"><div class="prod fw fit" data-sku="tee-02" data-type="tee" data-prices='{"S":24.4,"M":24.4,"L":24.4,"XL":24.4,"2XL":26.4,"3XL":28.4,"4XL":30.4}'><div class="ph"><img loading="lazy" decoding="async" src="/assets/tee_storm_serpent.webp" alt="Storm Heaven tee: a statue wrestling a serpent under the emblem"></div><div class="bd"><span class="nm">Storm Heaven!</span><span class="pr">From $24.40</span><button type="button" class="add">Choose size</button></div></div><div class="prod fw fit" data-sku="tee-03" data-type="tee" data-prices='{"S":24.4,"M":24.4,"L":24.4,"XL":24.4,"2XL":26.4,"3XL":28.4,"4XL":30.4}'><div class="ph"><img loading="lazy" decoding="async" src="/assets/tee_forge.webp" alt="Builder of the Future tee: a statue carving itself with a hammer under the emblem"></div><div class="bd"><span class="nm">Builder of the Future.</span><span class="pr">From $24.40</span><button type="button" class="add">Choose size</button></div></div><div class="prod fw fit" data-sku="tee-04" data-type="tee" data-prices='{"S":28.45,"M":28.45,"L":28.45,"XL":28.45,"2XL":30.45,"3XL":32.45,"4XL":34.45}'><div class="ph"><img loading="lazy" decoding="async" src="/assets/tee_red_earth.webp" alt="The Spectre of Communism tee: a stone head rising behind a red planet"></div><div class="bd"><span class="nm">The Spectre of Communism</span><span class="pr">From $28.45</span><button type="button" class="add">Choose size</button></div></div><div class="prod fw fit" data-sku="tee-05" data-type="tee" data-prices='{"S":24.4,"M":24.4,"L":24.4,"XL":24.4,"2XL":26.4,"3XL":28.4,"4XL":30.4}'><div class="ph"><img loading="lazy" decoding="async" src="/assets/tee_lenin_moon.webp" alt="Lenin, the red Moon in the Sky tee: a Lenin head rising like the moon over apartment blocks"></div><div class="bd"><span class="nm">Lenin, the red Moon in the Sky</span><span class="pr">From $24.40</span><button type="button" class="add">Choose size</button></div></div></div><h3 class="sh-h">Prints · A3</h3><div class="sh-grid"><div class="prod fw" data-sku="print-05" data-type="print"><div class="ph"><img loading="lazy" decoding="async" src="/assets/p_mon_lenin_head.webp" alt="Monumental: a giant red Lenin head with a father and children"></div><div class="bd"><span class="nm">The Head</span><span class="pr">$15</span><button type="button" class="add">Add to cart</button></div></div><div class="prod fw" data-sku="print-03" data-type="print"><div class="ph"><img loading="lazy" decoding="async" src="/assets/p_mon_motherland_flags.webp" alt="Monumental: the Motherland Calls between rows of red flags"></div><div class="bd"><span class="nm">The Motherland Calls</span><span class="pr">$15</span><button type="button" class="add">Add to cart</button></div></div><div class="prod fw" data-sku="print-01" data-type="print"><div class="ph"><img loading="lazy" decoding="async" src="/assets/p_mon_moon.webp" alt="Monumental: a Lenin moon over the city"></div><div class="bd"><span class="nm">Lenin Moon</span><span class="pr">$15</span><button type="button" class="add">Add to cart</button></div></div><div class="prod fw" data-sku="print-07" data-type="print"><div class="ph"><img loading="lazy" decoding="async" src="/assets/p_mon_worker_kolkhoz.webp" alt="Monumental: Worker and Kolkhoz Woman"></div><div class="bd"><span class="nm">Worker and Kolkhoz Woman</span><span class="pr">$15</span><button type="button" class="add">Add to cart</button></div></div><div class="prod fw" data-sku="print-15" data-type="print"><div class="ph"><img loading="lazy" decoding="async" src="/assets/p_rom_romantics.webp" alt="Make more Romantics: a red flag among bougainvillea"></div><div class="bd"><span class="nm">Make More Romantics</span><span class="pr">$15</span><button type="button" class="add">Add to cart</button></div></div><div class="prod fw" data-sku="print-16" data-type="print"><div class="ph"><img loading="lazy" decoding="async" src="/assets/p_audit_no_country.webp" alt="The Audit: 195 borders, 1 class, over a red world map"></div><div class="bd"><span class="nm">195 Borders. 1 Class.</span><span class="pr">$15</span><button type="button" class="add">Add to cart</button></div></div><div class="prod fw" data-sku="print-18" data-type="print"><div class="ph"><img loading="lazy" decoding="async" src="/assets/p_raise_it_higher.webp" alt="Raise it higher: two workers raising a red flag"></div><div class="bd"><span class="nm">Raise It Higher</span><span class="pr">$15</span><button type="button" class="add">Add to cart</button></div></div><div class="prod fw" data-sku="print-11" data-type="print"><div class="ph"><img loading="lazy" decoding="async" src="/assets/p_hp_napoleon.webp" alt="Historically progressive: Napoleon at Arcole"></div><div class="bd"><span class="nm">Arcole</span><span class="pr">$15</span><button type="button" class="add">Add to cart</button></div></div><div class="prod fw" data-sku="print-20" data-type="print"><div class="ph"><img loading="lazy" decoding="async" src="/assets/p_min_marx.webp" alt="Karl Marx, a red bust on black"></div><div class="bd"><span class="nm">Karl Marx</span><span class="pr">$15</span><button type="button" class="add">Add to cart</button></div></div><div class="prod fw" data-sku="print-21" data-type="print"><div class="ph"><img loading="lazy" decoding="async" src="/assets/p_min_luxemburg.webp" alt="Rosa Luxemburg, a red bust on black"></div><div class="bd"><span class="nm">Rosa Luxemburg</span><span class="pr">$15</span><button type="button" class="add">Add to cart</button></div></div></div><h3 class="sh-h">Headwear</h3><div class="sh-grid"><div class="prod fw fit" data-sku="cap" data-type="cap"><div class="ph"><img loading="lazy" decoding="async" src="/assets/cap_emblem.webp" alt="Washed black cap with the red embroidered emblem"></div><div class="bd"><span class="nm">Emblem Cap</span><span class="pr">$15</span><button type="button" class="add">Add to cart</button></div></div></div>
     </div>
   </section>
 </div>
@@ -137,7 +145,7 @@
   </div>
 </footer>
 </div>
-<script src="/assets/deco.js?v=a356a441" defer></script>
+<script src="/assets/deco.js?v=d21f8840" defer></script>
 <script src="/assets/shop.js?v=73e50e98" defer></script>
 </body>
 </html>

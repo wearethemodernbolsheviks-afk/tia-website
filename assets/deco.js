@@ -38,6 +38,11 @@
     });
   }
 
+  /* count the visit: no cookies, nothing stored on this device (see worker/index.js) */
+  if (/invariancetech\.info$/.test(location.hostname) && navigator.sendBeacon && !/bot|crawl|spider|headless/i.test(navigator.userAgent)) {
+    try { navigator.sendBeacon('/api/hit', JSON.stringify({ p: location.pathname, r: document.referrer })); } catch (e) {}
+  }
+
   /* the menu on phones */
   var burger = document.querySelector('.dk-burger'), nav = document.querySelector('.dk-nav');
   if (burger && nav) burger.addEventListener('click', function () {
