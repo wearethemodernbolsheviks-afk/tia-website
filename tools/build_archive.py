@@ -111,8 +111,15 @@ def attr(s):
 
 
 def year0(y):
+    if re.search(r'\bBC\b', y):          # the Greeks and Romans: "c. 375 BC" sorts as -375
+        m = re.search(r'\d{1,4}', y)
+        return -int(m.group()) if m else 0
     m = re.search(r'\d{4}', y)
     return int(m.group()) if m else 0
+
+
+def yfmt(y):
+    return f'{-y} BC' if y < 0 else str(y)
 
 
 def words(n):
@@ -1930,12 +1937,15 @@ TL_RED, TL_WHITE = '#E8222A', '#F2ECE4'
 # one colour per band of the timeline; black lines get a grey edge so they show on the dark ground
 TL_COLOUR = {'marxists': TL_RED, 'philosophers': '#B48CFF', 'economists': '#4DA3FF', 'utopians': '#34CFB0',
              'anarchists': '#000000', 'revisionists': '#F2C14E', 'stalinist-line': '#C9824A', 'chinese-line': '#FF6FB5',
-             'national-liberation': '#4CC96B', 'orthodox-centre': TL_WHITE}
+             'national-liberation': '#4CC96B', 'orthodox-centre': TL_WHITE, 'bourgeois-revolutions': '#FF8C42'}
 TL_EDGE = '#9A908A'
 
 
 def life(s):
-    ys = [int(y) for y in re.findall(r'\b(1[6-9]\d\d|20\d\d)\b', s)]
+    if re.search(r'\bBC\b', s):
+        ys = [-int(y) for y in re.findall(r'\b(\d{1,4})\b', s)]
+    else:
+        ys = [int(y) for y in re.findall(r'\b(1[6-9]\d\d|20\d\d)\b', s)]
     return ys[0], (ys[1] if len(ys) > 1 else None)
 
 
@@ -1970,18 +1980,24 @@ def build_timeline(authors, nm):
         reach = max(reach or 0, pp['d'] or now)
     BRK = 28 if ga else 0
     k = (X1 - X0 - BRK) / ((y1 - y0) - ((gb - ga) if ga else 0))
+    kA = k
+    if ga is not None and ga - y0 > 200:
+        # the ancient world before the break gets a narrow strip of its own scale, so the centuries
+        # of the Greeks do not squeeze the modern half of the chart
+        kA = 200 / (ga - y0)
+        k = (X1 - X0 - BRK - 200) / (y1 - gb)
     def X(y):
         if not ga or y <= ga:
-            return X0 + (y - y0) * k
+            return X0 + (y - y0) * kA
         if y < gb:
-            return X0 + (ga - y0) * k + BRK * (y - ga) / (gb - ga)
-        return X0 + (ga - y0) * k + BRK + (y - gb) * k
+            return X0 + (ga - y0) * kA + BRK * (y - ga) / (gb - ga)
+        return X0 + (ga - y0) * kA + BRK + (y - gb) * k
     CH = 7.0                     # width of one character of the 10px label, with its letter-spacing
     for band in bands:
         rows = [X0 + len(band['title']) * CH + 22]     # the band's name takes the left of its first row
         for pp in sorted(band['people'], key=lambda x: (x['b'], x['n'])):
             d = pp['d'] or now
-            pp['label'] = f"{pp['n']} {pp['b']}–{pp['d'] or ''}"
+            pp['label'] = (f"{pp['n']} {-pp['b']}–{-pp['d']} BC" if pp['b'] < 0 else f"{pp['n']} {pp['b']}–{pp['d'] or ''}")
             x0, x1 = X(pp['b']), X(d)
             w = len(pp['label']) * CH
             pp['lx'] = x0 if x0 + w <= 1192 else 1192 - w      # a label that would run off the right edge ends there
@@ -2032,6 +2048,8 @@ def build_timeline(authors, nm):
             dots.append(f'<circle cx="{x1:.1f}" cy="{yy}" r="3" fill="{c}"{edge}></circle>' if pp['d'] else
                         f'<path d="M{x1:.1f} {yy - 4}L{x1 + 7:.1f} {yy}L{x1:.1f} {yy + 4}Z" fill="{c}"{edge}></path>')
     ticks = [t for t in range(y0, 2031, 20) if not ga or not ga < t < gb]
+    if kA != k:
+        ticks = [t for t in range(-(-y0 // 100) * 100, ga, 200)] + [t for t in ticks if t >= gb]
     tk = ''.join(f'M{X(t):.1f} {bottom}V{bottom + 6}' for t in ticks)
     if ga:
         bx = X(ga) + BRK / 2
@@ -2039,10 +2057,10 @@ def build_timeline(authors, nm):
                 f'<path d="M{bx - 11:.1f} {bottom + 6}L{bx - 3:.1f} {bottom - 6}M{bx + 3:.1f} {bottom + 6}L{bx + 11:.1f} {bottom - 6}" stroke="#A89C95" stroke-width="1.5"></path>')
     else:
         axis = f'<path d="M{X0} {bottom}H{X1}" stroke="#A89C95" stroke-width="1"></path>'
-    tkt = ''.join(f'<text x="{X(t):.1f}" y="{bottom + 22}">{t}</text>' for t in ticks if t != ga)
-    aria = (f'Timeline of lifespans from {people[0]["b"]} to today, in groups. ' +
+    tkt = ''.join(f'<text x="{X(t):.1f}" y="{bottom + 22}">{yfmt(t)}</text>' for t in ticks if t != ga)
+    aria = (f'Timeline of lifespans from {yfmt(people[0]["b"])} to today, in groups. ' +
             ' '.join(f"{b['title'].title()}{' (Marxists, in red)' if b['m'] else ''}: " +
-                     ', '.join(f"{x['n'].title()} {x['b']} to {x['d'] or 'now'}" for x in sorted(b['people'], key=lambda x: x['b'])) + '.'
+                     ', '.join(f"{x['n'].title()} {yfmt(x['b'])} to {yfmt(x['d']) if x['d'] else 'now'}" for x in sorted(b['people'], key=lambda x: x['b'])) + '.'
                      for b in bands) +
             ' Markers at ' + ', '.join(f'{y} ({t.lower()})' for y, t in TL_EVENTS) + '.')
     nn = sum(1 for x in people if not x['m'])
@@ -2059,7 +2077,7 @@ def build_timeline(authors, nm):
         <g font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" fill="#A89C95" text-anchor="middle">{tkt}</g>
         <g class="it-sweep"><path d="M{X0} {top - 10}V{bottom - 6}" stroke="#FF5A60" stroke-width="1.5" opacity="0.7"></path><path d="M{X0 - 6} {bottom - 6}L{X0} {bottom - 14}L{X0 + 6} {bottom - 6}Z" fill="#FF5A60"></path></g>
       </svg>
-      <figcaption class="mn" style="display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 8px; font-size: 13px; letter-spacing: 0.14em; color: #A89C95"><span>FIG. 01 · LIFESPANS IN THE ARCHIVE, {people[0]['b']} — TODAY</span><span><b style="color: {TL_RED}; font-weight: 400">━━ MARXISTS · {len(authors)}</b></span><span>{nn} NON-MARXISTS, ONE COLOUR PER GROUP</span></figcaption>
+      <figcaption class="mn" style="display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 8px; font-size: 13px; letter-spacing: 0.14em; color: #A89C95"><span>FIG. 01 · LIFESPANS IN THE ARCHIVE, {yfmt(people[0]['b'])} — TODAY</span><span><b style="color: {TL_RED}; font-weight: 400">━━ MARXISTS · {len(authors)}</b></span><span>{nn} NON-MARXISTS, ONE COLOUR PER GROUP</span></figcaption>
     </figure>"""
 
 
@@ -2089,9 +2107,9 @@ AR_CSS = """
 .nm-dos .dos-body .yr { color: #CFC4BC; }
 .tl-p a:hover text, .tl-p a:focus text { fill: #FF5A60; }
 """
-NM_POSTER = {'NM-01': 'p_mon_moon', 'NM-02': 'p_mon_towers', 'NM-03': 'p_rom_five_year', 'NM-04': 'p_hp_marianne',
-             'NM-05': 'p_share_the_land', 'NM-06': 'p_mon_motherland_bw', 'NM-07': 'p_mon_worker_kolkhoz',
-             'NM-08': 'p_mon_tiananmen', 'NM-09': 'p_raise_it_higher'}
+NM_POSTER = {'NM-01': 'p_mon_moon', 'NM-02': 'p_hp_napoleon', 'NM-03': 'p_mon_towers', 'NM-04': 'p_rom_five_year',
+             'NM-05': 'p_hp_marianne', 'NM-06': 'p_share_the_land', 'NM-07': 'p_mon_motherland_bw',
+             'NM-08': 'p_mon_worker_kolkhoz', 'NM-09': 'p_mon_tiananmen', 'NM-10': 'p_raise_it_higher'}
 NM_INDEX_POSTER = 'p_mon_motherland_sunset'
 NM_CSS = """
 .nm-grp { margin-top: 52px; scroll-margin-top: 90px; }
@@ -2212,7 +2230,7 @@ def build_nm_person(p, prev_p, next_p, byslug):
         <h1 class="dh it-glitch shade" style="margin: 18px 0 0; font-size: clamp(36px, 5vw, 78px); line-height: 0.98; color: #F2ECE4">{esc(p['name'].upper())}</h1>
         <p class="src shade">{esc(p['years'])} · {esc(p['place'].upper())}</p>
         <p class="shade" style="margin: 20px 0 0; max-width: 640px; font-size: 19px; color: #ECE4DC">{esc(p['role'])}</p>
-        <div class="stats"><div><b>{len(p['works'])}</b><span>WORKS FILED</span></div><div><b>{len(hosted)}</b><span>FULL TEXTS HERE</span></div><div><b>{min(years) if years else '—'}</b><span>FIRST WORK</span></div><div><b>{max(years) if years else '—'}</b><span>LAST WORK</span></div></div>
+        <div class="stats"><div><b>{len(p['works'])}</b><span>WORKS FILED</span></div><div><b>{len(hosted)}</b><span>FULL TEXTS HERE</span></div><div><b>{yfmt(min(years)) if years else '—'}</b><span>FIRST WORK</span></div><div><b>{yfmt(max(years)) if years else '—'}</b><span>LAST WORK</span></div></div>
         {mia}
       </div>
     </div>

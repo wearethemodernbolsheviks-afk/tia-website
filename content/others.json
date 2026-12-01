@@ -1,57 +1,63 @@
 {
  "_about": "The Non-Marxists section of the archive: thinkers and leaders filed outside the Index of Marxists. Works are 'hosted' (a text in content/texts/<id>.txt, in the public domain) or 'link' (the Marxists Internet Archive or another site). Each person needs a group code from 'groups'.",
- "intro": "Filed outside the Index of Marxists: the philosophers and economists Marx worked from, the utopians and anarchists he argued with, the revisionists and the orthodox centre of the Second International, and the leaders who governed in Lenin's name after him. Read them to know what Marxism answered.",
+ "intro": "Filed outside the Index of Marxists: the philosophers from the Greeks to Hegel, the thinkers and leaders of the bourgeois revolutions, the economists Marx worked from, the utopians and anarchists he argued with, the revisionists and the orthodox centre of the Second International, and the leaders who governed in Lenin's name after him. Read them to know what Marxism answered.",
  "groups": [
   {
    "code": "NM-01",
    "slug": "philosophers",
    "title": "The Philosophers",
-   "blurb": "Spinoza, Kant, Hegel and the Young Hegelians: the philosophy Marx came out of and broke with."
+   "blurb": "From Heraclitus, Plato and Aristotle to Spinoza, Kant, Hegel and the Young Hegelians: the philosophy Marx came out of and broke with."
   },
   {
    "code": "NM-02",
+   "slug": "bourgeois-revolutions",
+   "title": "The Bourgeois Revolutions",
+   "blurb": "Thinkers and leaders of the bourgeois revolutions in England, America and France: Locke, Montesquieu, Voltaire, Paine, Jefferson, Madison and Robespierre."
+  },
+  {
+   "code": "NM-03",
    "slug": "economists",
    "title": "The Economists",
    "blurb": "Classical political economy, the science Marx set out to criticise."
   },
   {
-   "code": "NM-03",
+   "code": "NM-04",
    "slug": "utopians",
    "title": "The Early Socialists",
    "blurb": "The socialists and revolutionaries before scientific socialism: the utopians Engels honoured and answered, and the insurrections of Blanqui."
   },
   {
-   "code": "NM-04",
+   "code": "NM-05",
    "slug": "anarchists",
    "title": "The Anarchists",
    "blurb": "Marx's rivals in the First International and their successors."
   },
   {
-   "code": "NM-05",
+   "code": "NM-06",
    "slug": "revisionists",
    "title": "The Revisionists",
    "blurb": "Socialism by gradual reform: Lassalle's workers' cooperatives backed by the state, and Bernstein's revision of Marx inside the Second International."
   },
   {
-   "code": "NM-06",
+   "code": "NM-07",
    "slug": "orthodox-centre",
    "title": "The Orthodox Centre",
    "blurb": "The orthodox Marxists of the Second International, who defended Marx's theory against Bernstein's revision: Plekhanov and Kautsky. In 1914 Plekhanov backed Russia's war and Kautsky looked for a middle course; both opposed the October revolution."
   },
   {
-   "code": "NM-07",
+   "code": "NM-08",
    "slug": "stalinist-line",
    "title": "The Stalinist Line",
    "blurb": "Stalin; Antonio Gramsci, who led the Communist Party of Italy within the Comintern from 1924; and the two leaders who kept Stalin's model of party and state longest after Moscow turned from it in 1956, Enver Hoxha in Albania and Kim Il-sung in North Korea."
   },
   {
-   "code": "NM-08",
+   "code": "NM-09",
    "slug": "chinese-line",
    "title": "The Chinese Line",
    "blurb": "Mao Zedong, who led the Chinese revolution to power in 1949, and the leaders of the party after him, from Deng Xiaoping's reform and opening to Xi Jinping."
   },
   {
-   "code": "NM-09",
+   "code": "NM-10",
    "slug": "national-liberation",
    "title": "National Liberation",
    "blurb": "Leaders of anti-colonial and partisan revolutions who took up Lenin's name: Ho Chi Minh in Vietnam, Tito in Yugoslavia, Fidel Castro and Che Guevara in Cuba."
@@ -227,7 +233,7 @@
    "name": "Adam Smith",
    "years": "1723 — 1790",
    "place": "Kirkcaldy → Edinburgh",
-   "group": "NM-02",
+   "group": "NM-03",
    "role": "Scottish moral philosopher whose Wealth of Nations founded classical political economy, the starting point of Marx's critique.",
    "mia": "https://www.marxists.org/reference/archive/smith-adam/index.htm",
    "works": [
@@ -255,7 +261,7 @@
    "name": "Thomas Malthus",
    "years": "1766 — 1834",
    "place": "Surrey → Bath",
-   "group": "NM-02",
+   "group": "NM-03",
    "role": "Clergyman and economist whose law of population Marx attacked as an apology for poverty.",
    "mia": "https://www.marxists.org/reference/subject/economics/malthus/index.htm",
    "works": [
@@ -276,7 +282,7 @@
    "name": "David Ricardo",
    "years": "1772 — 1823",
    "place": "London → Gatcombe",
-   "group": "NM-02",
+   "group": "NM-03",
    "role": "Stockbroker and economist who carried the labour theory of value further than anyone before Marx.",
    "mia": "https://www.marxists.org/reference/subject/economics/ricardo/tax/index.htm",
    "works": [
@@ -297,7 +303,7 @@
    "name": "Henri de Saint-Simon",
    "years": "1760 — 1825",
    "place": "Paris",
-   "group": "NM-03",
+   "group": "NM-04",
    "role": "French aristocrat who imagined a society run by industrialists and scientists. Engels counted him among the three great utopians.",
    "mia": "https://www.marxists.org/reference/subject/philosophy/works/fr/st-simon.htm",
    "works": [
@@ -315,7 +321,7 @@
    "name": "Robert Owen",
    "years": "1771 — 1858",
    "place": "Newtown → Newtown",
-   "group": "NM-03",
+   "group": "NM-04",
    "role": "Welsh mill-owner who ran New Lanark as a model factory town and founded communities in Britain and America.",
    "mia": "https://www.marxists.org/reference/subject/economics/owen/index.htm",
    "works": [
@@ -340,7 +346,7 @@
    "name": "Charles Fourier",
    "years": "1772 — 1837",
    "place": "Besançon → Paris",
-   "group": "NM-03",
+   "group": "NM-04",
    "role": "French critic of commerce and of 'civilisation' who planned cooperative communities, the phalansteries.",
    "mia": "https://www.marxists.org/reference/archive/fourier/index.htm",
    "works": [
@@ -358,7 +364,7 @@
    "name": "Auguste Blanqui",
    "years": "1805 — 1881",
    "place": "Puget-Théniers → Paris",
-   "group": "NM-03",
+   "group": "NM-04",
    "role": "French revolutionary who spent more than thirty years in prison for his conspiracies and insurrections; his followers fought in the Paris Commune.",
    "mia": "https://www.marxists.org/reference/archive/blanqui/index.htm",
    "works": [
@@ -404,7 +410,7 @@
    "name": "Max Stirner",
    "years": "1806 — 1856",
    "place": "Bayreuth → Berlin",
-   "group": "NM-04",
+   "group": "NM-05",
    "role": "Young Hegelian whose The Ego and Its Own set the individual above every cause. Marx and Engels answered him at great length in The German Ideology.",
    "mia": "https://www.marxists.org/reference/archive/stirner/index.htm",
    "works": [
@@ -426,7 +432,7 @@
    "name": "Pierre-Joseph Proudhon",
    "years": "1809 — 1865",
    "place": "Besançon → Passy",
-   "group": "NM-04",
+   "group": "NM-05",
    "role": "French printer who declared that property is theft and was the first to call himself an anarchist. Marx answered his System of Economic Contradictions with The Poverty of Philosophy.",
    "mia": "https://www.marxists.org/reference/subject/economics/proudhon/index.htm",
    "works": [
@@ -458,7 +464,7 @@
    "name": "Mikhail Bakunin",
    "years": "1814 — 1876",
    "place": "Pryamukhino → Bern",
-   "group": "NM-04",
+   "group": "NM-05",
    "role": "Russian revolutionary who fought Marx for the First International and was expelled from it at the Hague Congress of 1872.",
    "mia": "https://www.marxists.org/reference/archive/bakunin/index.htm",
    "works": [
@@ -500,7 +506,7 @@
    "name": "Peter Kropotkin",
    "years": "1842 — 1921",
    "place": "Moscow → Dmitrov",
-   "group": "NM-04",
+   "group": "NM-05",
    "role": "Russian prince and geographer, the leading theorist of anarchist communism.",
    "works": [
     {
@@ -530,7 +536,7 @@
    "name": "Emma Goldman",
    "years": "1869 — 1940",
    "place": "Kovno → Toronto",
-   "group": "NM-04",
+   "group": "NM-05",
    "role": "Lithuanian-born American anarchist, deported to Soviet Russia in 1919, who wrote of her disillusionment there.",
    "mia": "https://www.marxists.org/reference/archive/goldman/index.htm",
    "works": [
@@ -565,7 +571,7 @@
    "name": "Eduard Bernstein",
    "years": "1850 — 1932",
    "place": "Berlin",
-   "group": "NM-05",
+   "group": "NM-06",
    "role": "Engels's literary executor, who argued from 1896 that socialism would come by gradual reform. His party rejected the revision, and Luxemburg answered it in Reform or Revolution.",
    "mia": "https://www.marxists.org/reference/archive/bernstein/index.htm",
    "works": [
@@ -591,7 +597,7 @@
    "name": "Joseph Stalin",
    "years": "1878 — 1953",
    "place": "Gori → Moscow",
-   "group": "NM-07",
+   "group": "NM-08",
    "role": "General Secretary of the Soviet Communist Party from 1922 and ruler of the USSR until his death in 1953; author of the doctrine of socialism in one country.",
    "mia": "https://www.marxists.org/reference/archive/stalin/index.htm",
    "note": "Linked, not hosted: the English translations here are not clearly in the public domain everywhere.",
@@ -652,7 +658,7 @@
    "name": "Enver Hoxha",
    "years": "1908 — 1985",
    "place": "Gjirokastër → Tirana",
-   "group": "NM-07",
+   "group": "NM-08",
    "role": "Leader of Albania from 1944 until his death in 1985, who broke in turn with Yugoslavia, the Soviet Union and China.",
    "mia": "https://www.marxists.org/reference/archive/hoxha/index.htm",
    "note": "In copyright: these links open the Marxists Internet Archive.",
@@ -685,7 +691,7 @@
    "name": "Kim Il-sung",
    "years": "1912 — 1994",
    "place": "Mangyongdae → Pyongyang",
-   "group": "NM-07",
+   "group": "NM-08",
    "role": "Leader of North Korea from its founding in 1948 until his death in 1994, and author of its state doctrine of Juche.",
    "mia": "https://www.marxists.org/archive/kim-il-sung/index.htm",
    "note": "In copyright: these links open the Marxists Internet Archive.",
@@ -725,7 +731,7 @@
    "name": "Mao Zedong",
    "years": "1893 — 1976",
    "place": "Shaoshan → Beijing",
-   "group": "NM-08",
+   "group": "NM-09",
    "role": "Chairman of the Chinese Communist Party, who led it to power in 1949 and ruled the People's Republic of China until his death in 1976.",
    "mia": "https://www.marxists.org/reference/archive/mao/index.htm",
    "note": "In copyright: these links open the Marxists Internet Archive.",
@@ -772,7 +778,7 @@
    "name": "Deng Xiaoping",
    "years": "1904 — 1997",
    "place": "Guang'an → Beijing",
-   "group": "NM-08",
+   "group": "NM-09",
    "role": "Leader of China from 1978 into the 1990s, who opened its economy to the market under the name of socialism with Chinese characteristics.",
    "mia": "https://www.marxists.org/reference/archive/deng-xiaoping/index.htm",
    "note": "In copyright: these links open the Marxists Internet Archive.",
@@ -819,7 +825,7 @@
    "name": "Xi Jinping",
    "years": "1953 —",
    "place": "Beijing",
-   "group": "NM-08",
+   "group": "NM-09",
    "role": "General Secretary of the Chinese Communist Party since 2012 and President of China since 2013. His doctrine is written into the party constitution as Xi Jinping Thought on Socialism with Chinese Characteristics for a New Era.",
    "note": "In copyright: these links open the published English texts on other sites.",
    "works": [
@@ -844,7 +850,7 @@
    "name": "Ho Chi Minh",
    "years": "1890 — 1969",
    "place": "Kim Liên → Hanoi",
-   "group": "NM-09",
+   "group": "NM-10",
    "role": "Founder of the Indochinese Communist Party in 1930, who declared Vietnam's independence in 1945 and led North Vietnam until his death in 1969.",
    "mia": "https://www.marxists.org/reference/archive/ho-chi-minh/index.htm",
    "note": "In copyright: these links open the Marxists Internet Archive.",
@@ -884,7 +890,7 @@
    "name": "Fidel Castro",
    "years": "1926 — 2016",
    "place": "Birán → Havana",
-   "group": "NM-09",
+   "group": "NM-10",
    "role": "Lawyer who led the Cuban revolution of 1959, declared it socialist in 1961 and governed Cuba until 2008.",
    "mia": "https://www.marxists.org/history/cuba/archive/castro/index.htm",
    "note": "In copyright: these links open the Marxists Internet Archive.",
@@ -924,7 +930,7 @@
    "name": "Che Guevara",
    "years": "1928 — 1967",
    "place": "Rosario → La Higuera",
-   "group": "NM-09",
+   "group": "NM-10",
    "role": "Argentine doctor who fought in the Cuban revolution, ran Cuba's national bank and its ministry of industry, and was killed in Bolivia in 1967 while leading a guerrilla campaign.",
    "mia": "https://www.marxists.org/archive/guevara/index.htm",
    "note": "In copyright: these links open the Marxists Internet Archive.",
@@ -957,7 +963,7 @@
    "name": "Josip Broz Tito",
    "years": "1892 — 1980",
    "place": "Kumrovec → Ljubljana",
-   "group": "NM-09",
+   "group": "NM-10",
    "role": "Leader of the Yugoslav partisans in the Second World War and of Yugoslavia from 1945 until his death; he broke with Stalin in 1948 and helped found the Non-Aligned Movement.",
    "mia": "https://www.marxists.org/archive/tito/index.htm",
    "note": "In copyright: these links open the Marxists Internet Archive.",
@@ -989,6 +995,336 @@
      "year": "1957",
      "kind": "link",
      "url": "https://www.marxists.org/archive/tito/1957/06/25.htm"
+    }
+   ]
+  },
+  {
+   "slug": "heraclitus",
+   "name": "Heraclitus",
+   "years": "c. 535 — c. 475 BC",
+   "place": "Ephesus",
+   "group": "NM-01",
+   "role": "Philosopher of Ephesus who taught that everything flows, that the world is an ever-living fire and that strife is the father of all things. Hegel said he had taken every one of Heraclitus's propositions into his Logic, and Lassalle wrote a two-volume study of him.",
+   "works": [
+    {
+     "id": "heraclitus-fragments",
+     "slug": "fragments",
+     "title": "Fragments",
+     "year": "c. 500 BC",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "Translated by John Burnet, in Early Greek Philosophy, second edition. London, A. and C. Black, 1908.",
+     "pg": 67097
+    }
+   ]
+  },
+  {
+   "slug": "plato",
+   "name": "Plato",
+   "years": "c. 428 — 348 BC",
+   "place": "Athens",
+   "group": "NM-01",
+   "role": "Athenian philosopher, pupil of Socrates and teacher of Aristotle. His Republic imagines a city ruled by philosophers whose guardians own nothing; Marx called its division of labour an Athenian idealisation of the Egyptian caste system.",
+   "works": [
+    {
+     "id": "plato-apology",
+     "slug": "apology",
+     "title": "Apology",
+     "subtitle": "The defence of Socrates",
+     "year": "c. 399 BC",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "Translated by Benjamin Jowett, from his Dialogues of Plato.",
+     "pg": 1656
+    },
+    {
+     "id": "plato-symposium",
+     "slug": "symposium",
+     "title": "Symposium",
+     "year": "c. 385 BC",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "Translated by Benjamin Jowett, from his Dialogues of Plato.",
+     "pg": 1600
+    },
+    {
+     "id": "plato-phaedo",
+     "slug": "phaedo",
+     "title": "Phaedo",
+     "year": "c. 380 BC",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "Translated by Benjamin Jowett, from his Dialogues of Plato.",
+     "pg": 1658
+    },
+    {
+     "id": "plato-republic",
+     "slug": "the-republic",
+     "title": "The Republic",
+     "year": "c. 375 BC",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "Translated by Benjamin Jowett, from his Dialogues of Plato.",
+     "pg": 1497
+    }
+   ]
+  },
+  {
+   "slug": "aristotle",
+   "name": "Aristotle",
+   "years": "384 — 322 BC",
+   "place": "Stagira → Chalcis",
+   "group": "NM-01",
+   "role": "Pupil of Plato and tutor of Alexander the Great. Marx called him the first to analyse the form of value, and took from his Politics the line between running a household and making money for its own sake.",
+   "works": [
+    {
+     "id": "aristotle-ethics",
+     "slug": "nicomachean-ethics",
+     "title": "The Nicomachean Ethics",
+     "year": "c. 335–323 BC",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "Translated by D. P. Chase (1847). London, J. M. Dent, Everyman's Library.",
+     "pg": 8438
+    },
+    {
+     "id": "aristotle-politics",
+     "slug": "politics",
+     "title": "Politics",
+     "subtitle": "A Treatise on Government",
+     "year": "c. 335–323 BC",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "Translated by William Ellis (1776). London, J. M. Dent, Everyman's Library, 1912.",
+     "pg": 6762
+    }
+   ]
+  },
+  {
+   "slug": "epicurus",
+   "name": "Epicurus",
+   "years": "341 — 270 BC",
+   "place": "Samos → Athens",
+   "group": "NM-01",
+   "role": "Founded the school of the Garden in Athens: the world is atoms and void, and the aim of life is a calm pleasure free of fear. Marx wrote his doctoral thesis on the difference between the philosophies of nature of Democritus and Epicurus, and took Epicurus's side.",
+   "works": [
+    {
+     "id": "epicurus-letters",
+     "slug": "letters-and-principal-doctrines",
+     "title": "Letters and Principal Doctrines",
+     "year": "c. 300 BC",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "From Book X of Diogenes Laërtius, The Lives and Opinions of Eminent Philosophers, translated by C. D. Yonge. London, Bohn's Classical Library, 1853.",
+     "pg": 57342
+    }
+   ]
+  },
+  {
+   "slug": "lucretius",
+   "name": "Lucretius",
+   "years": "c. 99 — c. 55 BC",
+   "place": "Rome",
+   "group": "NM-01",
+   "role": "Roman poet whose On the Nature of Things set out the philosophy of Epicurus in six books of verse, the fullest account of it that survives. Marx quoted him throughout his doctoral thesis.",
+   "works": [
+    {
+     "id": "lucretius-nature-of-things",
+     "slug": "of-the-nature-of-things",
+     "title": "Of the Nature of Things",
+     "subtitle": "De Rerum Natura",
+     "year": "c. 55 BC",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "A metrical translation by William Ellery Leonard. New York, E. P. Dutton, 1916.",
+     "pg": 785
+    }
+   ]
+  },
+  {
+   "slug": "locke",
+   "name": "John Locke",
+   "years": "1632 — 1704",
+   "place": "Wrington → High Laver",
+   "group": "NM-02",
+   "role": "English philosopher of the revolution of 1688. His Second Treatise grounds property in labour and government in the consent of the governed, the classic statement of liberal political theory; Marx saw in him the spokesman of the new bourgeoisie.",
+   "works": [
+    {
+     "id": "locke-1690-second-treatise",
+     "slug": "second-treatise-of-government",
+     "title": "Second Treatise of Government",
+     "year": "1690",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "The text of the first edition, London, 1690.",
+     "pg": 7370
+    }
+   ]
+  },
+  {
+   "slug": "montesquieu",
+   "name": "Montesquieu",
+   "years": "1689 — 1755",
+   "place": "La Brède → Paris",
+   "group": "NM-02",
+   "role": "French magistrate and philosopher whose Spirit of the Laws traced laws to climate, custom and commerce and argued for separating the legislative, executive and judicial powers, an idea the American constitution took up.",
+   "works": [
+    {
+     "id": "montesquieu-1748-spirit-of-laws",
+     "title": "The Spirit of Laws",
+     "subtitle": "Translated by Thomas Nugent",
+     "year": "1748",
+     "kind": "link",
+     "url": "https://en.wikisource.org/wiki/The_Spirit_of_Laws_(1758)"
+    }
+   ]
+  },
+  {
+   "slug": "voltaire",
+   "name": "Voltaire",
+   "years": "1694 — 1778",
+   "place": "Paris → Paris",
+   "group": "NM-02",
+   "role": "The leading writer of the French Enlightenment. Twice held in the Bastille and then an exile in England, he spent his life attacking the Church, religious persecution and the abuses of the old regime.",
+   "works": [
+    {
+     "id": "voltaire-1733-letters-on-england",
+     "slug": "letters-on-england",
+     "title": "Letters on England",
+     "subtitle": "Philosophical Letters",
+     "year": "1733",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "Edited by Henry Morley. London, Cassell, 1894.",
+     "pg": 2445
+    },
+    {
+     "id": "voltaire-1759-candide",
+     "slug": "candide",
+     "title": "Candide",
+     "subtitle": "or, Optimism",
+     "year": "1759",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "The anonymous English translation. New York, Boni and Liveright, 1918.",
+     "pg": 19942
+    }
+   ]
+  },
+  {
+   "slug": "paine",
+   "name": "Thomas Paine",
+   "years": "1737 — 1809",
+   "place": "Thetford → New York",
+   "group": "NM-02",
+   "role": "English staymaker whose Common Sense rallied the American colonies to independence. He then defended the French Revolution in Rights of Man, sat in the National Convention and was jailed under the Terror.",
+   "works": [
+    {
+     "id": "paine-1776-common-sense",
+     "slug": "common-sense",
+     "title": "Common Sense",
+     "year": "1776",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "The enlarged edition with the appendix and the address to the Quakers.",
+     "pg": 147
+    },
+    {
+     "id": "paine-1791-rights-of-man",
+     "slug": "rights-of-man",
+     "title": "Rights of Man",
+     "year": "1791–1792",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "From The Writings of Thomas Paine, edited by Moncure Daniel Conway. New York, Putnam, 1894.",
+     "pg": 3742
+    }
+   ]
+  },
+  {
+   "slug": "jefferson",
+   "name": "Thomas Jefferson",
+   "years": "1743 — 1826",
+   "place": "Shadwell → Monticello",
+   "group": "NM-02",
+   "role": "Virginia planter who drafted the Declaration of Independence and became the third President of the United States. He wrote that all men are created equal while holding some six hundred people in slavery over his life.",
+   "works": [
+    {
+     "id": "jefferson-1776-declaration",
+     "slug": "the-declaration-of-independence",
+     "title": "The Declaration of Independence",
+     "year": "1776",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "As adopted by the Continental Congress, 4 July 1776.",
+     "pg": 1
+    }
+   ]
+  },
+  {
+   "slug": "madison",
+   "name": "James Madison",
+   "years": "1751 — 1836",
+   "place": "Port Conway → Montpelier",
+   "group": "NM-02",
+   "role": "Chief architect of the United States Constitution and the Bill of Rights, co-author of The Federalist and fourth President. His Federalist No. 10 traces faction to the unequal distribution of property and argues that a large republic can hold it in check.",
+   "works": [
+    {
+     "id": "madison-1788-federalist",
+     "slug": "the-federalist",
+     "title": "The Federalist",
+     "subtitle": "with Alexander Hamilton and John Jay",
+     "year": "1787–1788",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "The essays of Publius, by Madison, Alexander Hamilton and John Jay, each marked with its author.",
+     "pg": 1404
+    }
+   ]
+  },
+  {
+   "slug": "robespierre",
+   "name": "Maximilien Robespierre",
+   "years": "1758 — 1794",
+   "place": "Arras → Paris",
+   "group": "NM-02",
+   "role": "Jacobin leader of the French Revolution. He spoke against the death penalty in 1791 and for the execution of the king in 1792, and led the Committee of Public Safety through the Terror until he was overthrown and guillotined in July 1794.",
+   "works": [
+    {
+     "id": "robespierre-1791-death-penalty",
+     "title": "On the Death Penalty",
+     "year": "1791",
+     "kind": "link",
+     "url": "https://www.marxists.org/history/france/revolution/robespierre/1791/death-penalty.htm"
+    },
+    {
+     "id": "robespierre-1792-subsistence",
+     "title": "On Subsistence Goods",
+     "year": "1792",
+     "kind": "link",
+     "url": "https://www.marxists.org/history/france/revolution/robespierre/1792/subsistence-goods.htm"
+    },
+    {
+     "id": "robespierre-1794-political-morality",
+     "title": "On the Principles of Political Morality",
+     "year": "1794",
+     "kind": "link",
+     "url": "https://www.marxists.org/history/france/revolution/robespierre/1794/political-morality.htm"
+    },
+    {
+     "id": "robespierre-1794-enemies",
+     "title": "On the Enemies of the Nation",
+     "year": "1794",
+     "kind": "link",
+     "url": "https://www.marxists.org/history/france/revolution/robespierre/1794/enemies.htm"
+    },
+    {
+     "id": "robespierre-1927-speeches",
+     "title": "Speeches of Maximilien Robespierre",
+     "subtitle": "Voices of Revolt, vol. I. New York, International Publishers, 1927 (PDF)",
+     "year": "1927",
+     "kind": "link",
+     "url": "https://www.marxists.org/history/usa/parties/cpusa/voices-of-revolt/01-Maximilien-Robespierre-VOR-ocr.pdf"
     }
    ]
   }
