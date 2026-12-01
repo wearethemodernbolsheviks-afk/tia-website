@@ -1495,6 +1495,9 @@ HOME_CSS = """
 .hm-g::before { content: ""; position: absolute; inset: 1%; z-index: 1; border-radius: 50%; background: #000; box-shadow: 0 0 60px 8px rgba(255, 42, 42, 0.55), 0 0 140px 30px rgba(255, 42, 42, 0.22); pointer-events: none; animation: hm-glow 4s ease-in-out infinite; }
 @keyframes hm-glow { 50% { box-shadow: 0 0 80px 14px rgba(255, 60, 50, 0.75), 0 0 180px 40px rgba(255, 42, 42, 0.3); } }
 .hm-g .dk-field { z-index: 0; position: absolute; left: 50%; top: 50%; width: 520%; transform: translate(-50%, -50%); overflow: visible; opacity: 0.9; pointer-events: none; filter: drop-shadow(0 0 5px rgba(255, 42, 42, 0.9)); }
+.hm-g .at-globe.hm-rev { position: absolute; inset: 0; z-index: 2; max-width: none; margin: 0; }
+.hm-rev .at-cv { display: block; cursor: grab; touch-action: pan-y; }
+.at-rev-dummy { display: none; }
 .hm-globe { z-index: 2; position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; mix-blend-mode: screen; pointer-events: none; filter: saturate(1.6) brightness(1.4) contrast(1.15); }
 .hm-t { container-type: inline-size; }
 .hm-t .hm-h1 { font-size: clamp(28px, 9cqw, 72px); letter-spacing: 0.04em; }
@@ -1676,7 +1679,7 @@ def build_home(authors, works, cols, nm=None):
     body = f"""<div class="dk-main">
   <section class="hm-hero">
     <div class="hm-cols">
-      <div class="hm-g">{deco.pulsar_field()}<video class="hm-globe" aria-hidden="true" src="/assets/globe_red.mp4" autoplay muted loop playsinline></video></div>
+      <div class="hm-g" data-atlas data-hero>{deco.pulsar_field()}<div class="at-globe hm-rev" role="img" aria-label="A globe on which the workers of the world rise city by city until the whole Earth is red: the imagined world revolution"></div></div>
       <div class="hm-t">
         <h1 class="hm-h1"><span>An open archive</span><span>of world Marxism</span></h1>
         <p class="dk-lede">Read, listen to and download the public-domain texts of the movement, in date order, from Marx and Engels to the communist left.</p>
@@ -1706,7 +1709,8 @@ def build_home(authors, works, cols, nm=None):
   </section>
 
 </div>"""
-    out = page('Technical Invariance Authority', HOME_DESC, '/', body, css=HOME_CSS, script=False, active=None)
+    out = page('Technical Invariance Authority', HOME_DESC, '/', body, css=HOME_CSS, script=False, active=None,
+               scripts='<script src="/assets/atlas.js?v=' + _v('assets/atlas.js') + '" defer></script>\n')
     (ROOT / 'index.html').write_text(out, encoding='utf-8')
 
 

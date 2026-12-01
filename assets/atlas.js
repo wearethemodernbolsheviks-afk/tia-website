@@ -33,7 +33,8 @@
   var REV_END = 25, FUT = 44, REV_K = (REV_END + 2) / FUT;   // the future part of the timeline: FUT steps after today, REV_K seconds of film per step
 
   function make(box, land, items, regions, tours) {
-    var mini = box.hasAttribute('data-mini');
+    var hero = box.hasAttribute('data-hero');   // the home page: the imagined world revolution, playing on a loop
+    var mini = box.hasAttribute('data-mini') || hero;
     var globe = box.querySelector('.at-globe');
     var cv = document.createElement('canvas');
     cv.className = 'at-cv';
@@ -87,7 +88,7 @@
 
     /* ---------- the imagined world revolution ---------- */
     var rev = null;
-    var revEl = box.querySelector('.at-rev');
+    var revEl = box.querySelector('.at-rev') || (hero ? box.appendChild(Object.assign(document.createElement('div'), { hidden: true, className: 'at-rev-dummy' })) : null);
     function seedTimes() {
       var S = SEEDS.map(function (s) { var L = s[0] * rad, P = s[1] * rad; return [Math.cos(P) * Math.cos(L), Math.cos(P) * Math.sin(L), Math.sin(P), s[2]]; });
       var ta = new Float32Array(LAND.length);
@@ -131,7 +132,7 @@
         var p = pr(LAND[i][0], LAND[i][1]);
         if (p[2] <= 0) continue;
         var dt = e - rev.ta[i];
-        if (dt < 0) { ctx.fillStyle = 'rgba(255,42,42,' + (0.08 + 0.14 * p[2]).toFixed(2) + ')'; hex(p[0], p[1], s * 0.8); }
+        if (dt < 0) { ctx.fillStyle = 'rgba(255,42,42,' + (hero ? 0.22 + 0.4 * p[2] : 0.08 + 0.14 * p[2]).toFixed(2) + ')'; hex(p[0], p[1], s * 0.8); }
         else if (dt < 0.7) { ctx.fillStyle = 'rgba(255,244,230,' + (0.5 + 0.5 * p[2]).toFixed(2) + ')'; hex(p[0], p[1], s * (1.5 - dt * 0.6)); }
         else { ctx.fillStyle = 'rgba(255,' + Math.round(42 + 40 * end) + ',' + Math.round(42 + 10 * end) + ',' + (0.55 + 0.45 * p[2]).toFixed(2) + ')'; hex(p[0], p[1], s * 1.08); }
       }
@@ -547,7 +548,10 @@
     } else if (tb) tb.parentNode.hidden = true;
     var vis = true;
     if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { vis = en[0].isIntersecting; }).observe(box);
+    var heroT0 = performance.now() - 1200, HERO_LOOP = REV_END + 7;
+    if (hero) { lam = 100; phi = 22; }
     function loop(t) {
+      if (hero && vis) { var he = ((t - heroT0) / 1000) % HERO_LOOP; if (!reduce) setYear(NOW + 0.02 + Math.min(he, REV_END + 2) / REV_K); else if (until <= NOW) setYear(NOW + 44); }
       if (playing) {
         var dt = Math.min(0.1, (t - playing.last) / 1000); playing.last = t;
         var y = until + dt * (until < NOW ? 7 : until < NOW + 0.6 ? 0.5 : 1 / REV_K);
