@@ -11,9 +11,17 @@
   var NOW = 2026;
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function j(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
-  Promise.all([j('/assets/atlas_land.json'), j('/archive/atlas.json'), j('/assets/atlas_regions.json').catch(function () { return []; })])
-    .then(function (d) { Array.prototype.forEach.call(boxes, function (b) { make(b, d[0], d[1], d[2]); }); })
-    .catch(function () { Array.prototype.forEach.call(boxes, function (b) { b.setAttribute('data-failed', ''); }); });
+  function load() {
+    Promise.all([j('/assets/atlas_land.json'), j('/archive/atlas.json'), j('/assets/atlas_regions.json').catch(function () { return []; })])
+      .then(function (d) { Array.prototype.forEach.call(boxes, function (b) { make(b, d[0], d[1], d[2]); }); })
+      .catch(function () { Array.prototype.forEach.call(boxes, function (b) { b.setAttribute('data-failed', ''); }); });
+  }
+  /* the small globe on the home page loads only when it is about to come into view */
+  var allMini = Array.prototype.every.call(boxes, function (b) { return b.hasAttribute('data-mini'); });
+  if (allMini && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (en) { if (en.some(function (e) { return e.isIntersecting; })) { io.disconnect(); load(); } }, { rootMargin: '600px 0px' });
+    Array.prototype.forEach.call(boxes, function (b) { io.observe(b); });
+  } else load();
 
   /* the imagined revolution: where it starts, and when (seconds into the film) */
   var SEEDS = [[121.5, 31.2, 1.6], [72.9, 19.1, 3.0], [-46.6, -23.5, 3.7], [28.0, -26.2, 4.4], [-83.0, 42.3, 5.0], [7.0, 51.5, 5.5],
@@ -414,6 +422,26 @@
         var b = e.target.closest('[data-id]'); if (!b) return;
         box.atlasGo(b.getAttribute('data-id')); globe.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
       });
+    }
+    var q = box.querySelector('[data-at-search]'), res = box.querySelector('[data-at-results]');
+    if (q && res) {
+      var fold = function (t) { return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); };
+      var pool = items.map(function (it) { return { id: it.id, y: it.y, t: it.t, s: fold(it.t + ' ' + it.p + ' ' + (it.tg || '') + ' ' + it.y), c: it.c || CAT[it.k].c, tag: it.k === 'person' ? 'Person' : CAT[it.k].n.replace(/s$/, '') }; })
+        .concat(regions.map(function (r) { return { id: 't-' + r.id, y: r.y0, t: r.n, s: fold(r.n + ' ' + r.y0 + ' ' + r.d), c: r.c, tag: 'Territory' }; }));
+      var run = function () {
+        var v = fold(q.value.trim());
+        if (v.length < 2) { res.hidden = true; return; }
+        var words = v.split(/\s+/);
+        var hits = pool.filter(function (h) { return words.every(function (w) { return h.s.indexOf(w) >= 0; }); })
+          .sort(function (a, b) { return (fold(b.t).indexOf(words[0]) === 0) - (fold(a.t).indexOf(words[0]) === 0) || a.y - b.y; }).slice(0, 30);
+        res.innerHTML = hits.length ? hits.map(function (h) { return '<li><button type="button" data-id="' + esc(h.id) + '" style="--c: ' + h.c + '"><span class="at-y">' + h.y + '</span><span>' + esc(h.t) + '</span><small>' + h.tag + '</small></button></li>'; }).join('') : '<li class="none">Nothing found</li>';
+        res.hidden = false;
+      };
+      q.addEventListener('input', run);
+      q.addEventListener('focus', run);
+      q.addEventListener('keydown', function (e) { if (e.key === 'Escape') { res.hidden = true; } if (e.key === 'Enter') { var f = res.querySelector('[data-id]'); if (f) f.click(); } });
+      res.addEventListener('click', function (e) { var b = e.target.closest('[data-id]'); if (!b) return; res.hidden = true; box.atlasGo(b.getAttribute('data-id')); globe.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); });
+      document.addEventListener('click', function (e) { if (!e.target.closest('.at-search')) res.hidden = true; });
     }
     var vis = true;
     if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { vis = en[0].isIntersecting; }).observe(box);

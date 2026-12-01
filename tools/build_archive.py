@@ -419,7 +419,7 @@ html.paper .text .flash { animation-name: rd-flash-p; }
 
 
 def page(title, desc, path, body, css='', ticker=None, current_label=None, foot_label=None, script=True, bg=None,
-         active='Archive', reader=False, wrap=False, head='', scripts=''):
+         active='Archive', reader=False, wrap=False, head='', scripts='', og=None):
     """Wrap body markup in the shared chrome: the frame, the header with its colour key, the footer."""
     canon = SITE + path
     links = f'<link rel="stylesheet" href="/assets/deco.css?v={DECO_CSS_V}">'
@@ -446,7 +446,8 @@ def page(title, desc, path, body, css='', ticker=None, current_label=None, foot_
 <meta property="og:title" content="{attr(title)}">
 <meta property="og:description" content="{attr(desc)}">
 <meta property="og:url" content="{canon}">
-<meta property="og:image" content="{SITE}/assets/og_tia.png">
+<meta property="og:image" content="{SITE}{og or '/assets/og_tia.png'}">
+<link rel="alternate" type="application/rss+xml" title="TIA Dispatches" href="{SUBSTACK}/feed">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -1007,6 +1008,54 @@ def build_reader(a, w, byslug, others):
     return nwords
 
 
+def make_og(a):
+    """A 1200x630 sharing card for a biography, cut from its A3 dossier poster. Made once; delete the PNG to remake it."""
+    src = ROOT / 'assets' / 'posters' / f'tia_dossier_{a["slug"]}.jpg'
+    if not src.exists():
+        return None
+    out = ROOT / 'assets' / 'og' / f'{a["slug"]}.png'
+    if not out.exists() or out.stat().st_mtime < src.stat().st_mtime:
+        from PIL import Image, ImageDraw, ImageFont
+        F = Path(__file__).resolve().parent / 'fonts'
+        bold = lambda n: ImageFont.truetype(str(F / 'Rajdhani-Bold.ttf'), n)
+        semi = lambda n: ImageFont.truetype(str(F / 'Rajdhani-SemiBold.ttf'), n)
+        W, H = 1200, 630
+        im = Image.new('RGB', (W, H), (0, 0, 0))
+        po = Image.open(src).convert('RGB')
+        bust = po.crop((420, 640, 2060, 2600))
+        bust = bust.resize((int(bust.width * 600 / bust.height), 600), Image.LANCZOS)
+        im.paste(bust, (W - bust.width - 30, 15))
+        d = ImageDraw.Draw(im)
+        red, dim, ivory = (255, 42, 42), (217, 96, 90), (243, 237, 229)
+        d.rectangle((14, 14, W - 15, H - 15), outline=(92, 13, 13), width=2)
+        for x, y, sx, sy in ((14, 14, 1, 1), (W - 15, 14, -1, 1), (14, H - 15, 1, -1), (W - 15, H - 15, -1, -1)):
+            d.line((x, y, x + 46 * sx, y), fill=red, width=5); d.line((x, y, x, y + 46 * sy), fill=red, width=5)
+        tg = (a.get('grp') or {}).get('title') or a.get('tg', '')
+        d.text((70, 92), f'TIA ARCHIVE  ·  {tg}'.upper(), font=semi(26), fill=red, spacing=4)
+        name = a['display'].upper()
+        size = 104
+        while size > 50 and d.textlength(name, font=bold(size)) > 620:
+            size -= 4
+        words, lines, cur = name.split(), [], ''
+        for w in words:
+            t = (cur + ' ' + w).strip()
+            if d.textlength(t, font=bold(size)) > 620 and cur:
+                lines.append(cur); cur = w
+            else:
+                cur = t
+        lines.append(cur)
+        y = 150
+        for ln in lines[:3]:
+            d.text((66, y), ln, font=bold(size), fill=ivory); y += int(size * 0.98)
+        yrs = re.split(r'\s*·\s*', a['yr'])[0]
+        d.text((70, y + 14), yrs, font=bold(54), fill=red)
+        d.line((70, H - 120, 640, H - 120), fill=red, width=2)
+        d.text((70, H - 104), 'COMPLETE WORKS BY DATE  ·  INVARIANCETECH.INFO', font=semi(24), fill=dim)
+        out.parent.mkdir(exist_ok=True)
+        im.save(out, optimize=True)
+    return f'/assets/og/{a["slug"]}.png?v={hashlib.md5(out.read_bytes()).hexdigest()[:8]}'
+
+
 def build_author(a, prev_a, next_a, byslug, cols):
     hosted = [w for w in a['works'] if w['kind'] == 'hosted']
     linked = [w for w in a['works'] if w['kind'] == 'link']
@@ -1077,7 +1126,7 @@ def build_author(a, prev_a, next_a, byslug, cols):
 </div>"""
     title = f'{a["display"]} · TIA Archive'
     desc = f'{html.unescape(a["role"])} Works by {a["display"]} in order, with full texts and sources.'
-    out = page(title, desc, a['url'], body, css=AU_CSS)
+    out = page(title, desc, a['url'], body, css=AU_CSS, og=make_og(a))
     d = ROOT / 'archive' / a['slug']
     d.mkdir(parents=True, exist_ok=True)
     (d / 'index.html').write_text(out, encoding='utf-8')
@@ -1255,12 +1304,14 @@ HOME_CSS = """
 .hm-g::before { content: ""; position: absolute; inset: -2%; z-index: 1; border-radius: 50%; background: radial-gradient(closest-side, #000 92%, transparent); pointer-events: none; }
 .hm-g .dk-field { z-index: 0; position: absolute; left: 50%; top: 50%; width: 520%; transform: translate(-50%, -50%); overflow: visible; opacity: 0.42; pointer-events: none; }
 .hm-globe { z-index: 2; position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; mix-blend-mode: screen; pointer-events: none; }
-.hm-t .hm-h1 { font-size: clamp(40px, 4.6vw, 74px); }
+.hm-t { container-type: inline-size; }
+.hm-t .hm-h1 { font-size: clamp(30px, 9.6cqw, 76px); letter-spacing: 0.04em; }
+.hm-h1 span { display: block; white-space: nowrap; }
 .hm-t { position: relative; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; }
 .hm-t::before { content: ""; position: absolute; inset: -40px -30px; z-index: -1; background: radial-gradient(closest-side, rgba(0, 0, 0, 0.92), rgba(0, 0, 0, 0.6) 70%, transparent); }
 .hm-m { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; }
 .hm-m::before { content: ""; position: absolute; left: -12%; right: -12%; top: -6%; bottom: -4%; z-index: -1; background: radial-gradient(closest-side, #000 72%, rgba(0, 0, 0, 0.85) 86%, transparent); pointer-events: none; }
-.hm-build { position: relative; width: 100%; aspect-ratio: 533 / 678; transform: scaleX(-1); background: url('/assets/marx_hex_build.png') 0 100% / 100% 1400% no-repeat; animation: hm-build 1.6s steps(13) 0.35s both; }
+.hm-build { position: relative; width: 100%; aspect-ratio: 533 / 678; transform: scaleX(-1); background: url('/assets/marx_hex_build.webp') 0 100% / 100% 1400% no-repeat; animation: hm-build 1.6s steps(13) 0.35s both; }
 .hm-build img { width: 100%; height: 100%; animation: pl-in 0.4s ease 2s both; opacity: 0; }
 @keyframes hm-build { from { background-position: 0 0%; } to { background-position: 0 100%; } }
 .hm-plinth { display: block; width: 118%; height: 26px; margin-top: 8px;
@@ -1419,7 +1470,7 @@ def build_home(authors, works, cols, nm=None):
       <div class="hm-g">{deco.pulsar_field()}<video class="hm-globe" aria-hidden="true" src="/assets/globe_red.mp4" autoplay muted loop playsinline></video></div>
       <div class="hm-t">
         <p class="dk-kick">{dm()}Archive · Est. MMXXVI{dm()}</p>
-        <h1 class="hm-h1">Archive of<br>world Marxism</h1>
+        <h1 class="hm-h1"><span>Archive of</span><span>world Marxism</span></h1>
         <p class="dk-lede">Complete works of the Marxist movement in date order, with full texts where copyright allows.</p>
         <div class="hm-act"><a class="dk-btn" href="/archive/">Open the archive</a><a class="dk-btn alt" href="{manifesto}">Read a text</a></div>
         <form class="hm-q" role="search" action="/archive/" method="get"><label for="hm-q" class="sr">Search the archive</label><input id="hm-q" class="dk-input" name="q" type="search" autocomplete="off" placeholder="Search the archive"><button class="dk-btn alt" type="submit">Search</button></form>
@@ -1564,7 +1615,7 @@ def build_catalogue_json(authors, byslug, works, cols, nm=None):
 
 
 def build_sitemap(authors, works, cols, ws=(), nm=None):
-    urls = ['/', '/archive/', '/watch/', '/dispatches/', '/arcade/', '/arcade/plan1/', '/arcade/behind-jupiter/', '/arcade/red-moon/', '/arcade/wither/', '/arcade/all-power/', '/shop/']
+    urls = ['/', '/archive/', '/atlas/', '/watch/', '/dispatches/', '/arcade/', '/arcade/plan1/', '/arcade/behind-jupiter/', '/arcade/red-moon/', '/arcade/wither/', '/arcade/all-power/', '/shop/']
     urls += [a['url'] for a in authors]
     urls += [a['url'] + 'works/' for a in authors if a.get('bib')]
     urls += [w['path'] for w in sorted(works.values(), key=lambda w: w['id']) if w['kind'] == 'hosted']
@@ -2986,6 +3037,16 @@ ATLAS_CSS = """
 .at-revving .at-tl-read output { color: #F2C14E; text-shadow: 0 0 14px rgba(242, 193, 78, 0.8); }
 @media (max-width: 760px) { .at-tl { grid-template-columns: auto 1fr; gap: 10px 16px; padding: 14px 16px; } .at-tl-rail { grid-column: 1 / -1; grid-row: 2; } .at-tl-read { border: 0; } .at-tl-read output { font-size: 28px; }
   .at-tl-scale i.mj:not(.c) em { display: none; } .at-tl-play span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .at-tl-read { min-width: 0; } .at-tl-read output { font-size: 26px; } }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.at-search { position: relative; flex: 1 1 240px; max-width: 360px; margin-left: auto; }
+.at-search input { width: 100%; box-sizing: border-box; padding: 12px 14px; background: #050000; border: 1px solid var(--line); color: #FFFFFF; font-family: var(--font); font-weight: 600; font-size: 15px; letter-spacing: 0.06em; }
+.at-search input:focus { outline: none; border-color: var(--red); box-shadow: 0 0 12px rgba(255, 42, 42, 0.4); }
+.at-res { position: absolute; z-index: 20; left: 0; right: 0; top: 100%; margin: 4px 0 0; padding: 0; list-style: none; max-height: 340px; overflow: auto; background: #070000; border: 1px solid var(--red); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8); }
+.at-res button { display: flex; gap: 10px; align-items: baseline; width: 100%; padding: 10px 12px; border: 0; border-bottom: 1px solid var(--faint); background: none; color: var(--red); font-family: var(--font); font-weight: 600; font-size: 15px; text-align: left; cursor: pointer; }
+.at-res button:hover, .at-res button:focus { background: #1C0303; color: #FFFFFF; outline: none; }
+.at-res .at-y { width: 40px; }
+.at-res small { margin-left: auto; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c); white-space: nowrap; }
+.at-res .none { padding: 10px 12px; color: var(--dim); }
 .at-fam { list-style: none; margin: 0 0 18px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 20px; font-weight: 600; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); }
 .at-fam li { display: inline-flex; align-items: center; gap: 8px; }
 .at-fam i { width: 10px; height: 9px; background: var(--c); clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
@@ -3079,6 +3140,7 @@ def build_atlas(items):
       <button type="button" class="chip on" data-k="party" aria-pressed="true" style="--k: #34CFB0"><i class="k pa" aria-hidden="true"></i>Parties <span>{n['party']}</span></button>
       <button type="button" class="chip on" data-k="person" aria-pressed="true" style="--k: #FF2A2A"><i class="k pe" aria-hidden="true"></i>People <span>{n['person']}</span></button>
       <button type="button" class="chip on" data-k="terr" aria-pressed="true" style="--k: #FF9F43"><i class="k te" aria-hidden="true"></i>Territories <span>{n['terr']}</span></button>
+      <div class="at-search"><label for="at-q" class="sr">Search the atlas</label><input id="at-q" type="search" placeholder="Search the atlas" autocomplete="off" data-at-search aria-controls="at-res"><ul id="at-res" class="at-res" data-at-results hidden></ul></div>
     </div>
     <div class="at-tl at-year" style="--p: {fnow:.4f}; --f: {fnow:.4f}">
       <button type="button" class="at-tl-play" data-play aria-pressed="false"><i aria-hidden="true">▶</i><span>Play the years</span></button>
@@ -3118,8 +3180,8 @@ def build_atlas(items):
   </section>
 </div>"""
     out = page('Atlas · Technical Invariance Authority',
-               'A turning globe of the communist movement: its events, parties and the birthplaces of the people in the TIA archive.',
-               '/atlas/', body, css=ATLAS_CSS, script=False, active='Atlas',
+               'A turning globe of the movement on every continent: events, wars, parties, people and the territories of the revolutions, year by year from 1776, with an imagined world revolution at the end.',
+               '/atlas/', body, css=ATLAS_CSS, script=False, active='Atlas', og='/assets/og/atlas.png',
                scripts='<script src="/assets/atlas.js?v=' + _v('assets/atlas.js') + '" defer></script>\\n')
     d = ROOT / 'atlas'
     d.mkdir(exist_ok=True)

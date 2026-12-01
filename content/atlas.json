@@ -435,6 +435,14 @@
    "The German Social Democrats adopt a Marxist programme drafted by Kautsky and Bernstein."
   ],
   [
+   1891,
+   "The shearers' strike",
+   "Barcaldine",
+   -23.55,
+   145.29,
+   "Striking Queensland shearers meet under the Tree of Knowledge; their defeat leads to the founding of the Labor Party."
+  ],
+  [
    1903,
    "Bolsheviks and Mensheviks",
    "London",
@@ -513,6 +521,14 @@
    53.35,
    -6.26,
    "Employers lock out members of Larkin's transport union; the dispute lasts five months."
+  ],
+  [
+   1913,
+   "The Great Strike",
+   "Wellington",
+   -41.29,
+   174.78,
+   "Watersiders and miners strike across New Zealand; mounted special constables break the strike."
   ],
   [
    1915,
@@ -971,6 +987,14 @@
    "Mao proclaims the People's Republic in Tiananmen Square on 1 October."
   ],
   [
+   1951,
+   "The waterfront dispute",
+   "Auckland",
+   -36.85,
+   174.76,
+   "A 151-day lockout of New Zealand's watersiders under emergency regulations."
+  ],
+  [
    1952,
    "The Bolivian National Revolution",
    "La Paz",
@@ -1177,6 +1201,14 @@
    53.43,
    14.55,
    "Strikes against price rises in Gdańsk, Gdynia and Szczecin are shot down; Gomułka falls."
+  ],
+  [
+   1971,
+   "The green bans",
+   "Sydney",
+   -33.87,
+   151.21,
+   "The communist-led Builders Labourers' Federation under Jack Mundey refuses to work on projects that would destroy housing and parkland."
   ],
   [
    1973,
@@ -1659,6 +1691,14 @@
    50.36,
    106.45,
    "Founded on the Soviet border; it rules Mongolia until 1990."
+  ],
+  [
+   1921,
+   "Communist Party of New Zealand",
+   "Wellington",
+   -41.29,
+   174.78,
+   "Founded in March 1921; it splits along Sino-Soviet lines in the 1960s."
   ],
   [
    1922,
@@ -2627,6 +2667,19 @@
     ]
    ],
    "d": "From the storming of the Bastille in 1789 through the First Republic of 1792 to Bonaparte's coup in 1799: for Marx and Engels the classic bourgeois revolution, and in Babeuf's Conspiracy of Equals the first stirrings of communism."
+  },
+  {
+   "id": "haiti",
+   "n": "Haiti",
+   "c": "#9AD0EC",
+   "parts": [
+    [
+     "HTI",
+     1804,
+     1914
+    ]
+   ],
+   "d": "The first state founded by a successful rising of the enslaved, declared independent in 1804 after the revolution of 1791. Shown until the United States occupied it in 1915."
   },
   {
    "id": "ussr",

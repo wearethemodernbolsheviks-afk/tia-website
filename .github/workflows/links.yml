@@ -1,0 +1,43 @@
+# Once a month, check every link on the built site (pages are committed, so no build is needed).
+# Broken links open, or update, an issue titled "Broken links". Run it by hand from the Actions tab too.
+name: Link check
+
+on:
+  schedule:
+    - cron: "17 4 3 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check links
+        id: lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --root-dir ${{ github.workspace }}
+            --max-concurrency 4
+            --accept 200..=299,403,429
+            --exclude-path assets
+            --exclude "^https://invariancetech\.info"
+            --exclude "^https?://(www\.)?(x|twitter)\.com"
+            --exclude "fonts\.(googleapis|gstatic)\.com"
+            --no-progress
+            "./**/*.html"
+          output: ./lychee/out.md
+          fail: false
+
+      - name: Open an issue for broken links
+        if: steps.lychee.outputs.exit_code != 0
+        uses: peter-evans/create-issue-from-file@v5
+        with:
+          title: Broken links
+          content-filepath: ./lychee/out.md
+          labels: links
