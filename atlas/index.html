@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/deco.css?v=076d7a24">
+<link rel="stylesheet" href="/assets/deco.css?v=457a0683">
 <style>
 
 .at-home { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 40px; align-items: center; }
@@ -96,9 +96,23 @@
 .at-tl-read small { display: block; font-weight: 600; font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--dim); }
 .at-tl-read output { display: block; font-weight: 700; font-size: 36px; line-height: 1; letter-spacing: 0.06em; font-variant-numeric: tabular-nums; color: #FFFFFF; text-shadow: none; text-transform: uppercase; }
 .at-revving .at-tl-read output { color: #F2C14E; text-shadow: none; }
-@media (max-width: 760px) { .at-tl { grid-template-columns: auto 1fr; gap: 10px 16px; padding: 14px 16px; } .at-tl-rail { grid-column: 1 / -1; grid-row: 2; } .at-tl-read { border: 0; } .at-tl-read output { font-size: 28px; }
+@media (max-width: 760px) { .at-tl-scale i.yi em { display: none; }
+  .at-tl { grid-template-columns: auto 1fr; gap: 10px 16px; padding: 14px 16px; } .at-tl-rail { grid-column: 1 / -1; grid-row: 2; } .at-tl-read { border: 0; } .at-tl-read output { font-size: 28px; }
   .at-tl-scale i.mj:not(.c) em { display: none; } .at-tl-play span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .at-tl-read { min-width: 0; } .at-tl-read output { font-size: 26px; } }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.at-tours { margin-bottom: 16px; }
+.at-tours .lb { margin: 0 0 8px; font-family: var(--mono); font-size: 12px; }
+.at-tours ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.at-tours button { display: flex; justify-content: space-between; gap: 10px; width: 100%; padding: 10px 14px; border: 1px solid var(--line); background: rgba(11, 4, 4, 0.82); color: var(--ink); font-family: var(--font); font-weight: 600; font-size: 16px; text-align: left; cursor: pointer; }
+.at-tours button:hover, .at-tours button[aria-pressed="true"] { border-color: #F2C14E; color: #FFFFFF; }
+.at-tours button span { font-family: var(--mono); font-size: 12px; color: var(--mute); }
+.at-tour-h { margin: 0 0 4px; font-weight: 700; font-size: 24px; line-height: 1.1; color: #FFFFFF; }
+.at-tour-i { margin: 0 0 12px; font-family: var(--serif); color: var(--mute); }
+.at-tour-dots { display: flex; gap: 5px; margin: 14px 0; } .at-tour-dots i { flex: 1; height: 4px; background: var(--line); } .at-tour-dots i.on { background: #F2C14E; }
+.at-tour-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.at-tour-nav button { min-height: 42px; padding: 0 14px; border: 1px solid var(--line); background: none; color: var(--ink); font-family: var(--font); font-weight: 600; font-size: 15px; cursor: pointer; }
+.at-tour-nav button.next { background: #F2C14E; border-color: #F2C14E; color: #000; }
+.at-tour-nav button:disabled { opacity: 0.4; cursor: default; }
 .at-view { display: inline-flex; border: 1px solid var(--line); }
 .at-view button { min-height: 42px; padding: 0 16px; border: 0; background: none; color: var(--mute); font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; }
 .at-view button[aria-pressed="true"] { background: var(--ink); color: #070404; }
@@ -203,6 +217,7 @@
         </div>
       </div>
       <div class="at-side2">
+        <div class="at-tours" data-tours><p class="lb">Guided tours</p><ul></ul></div>
         <div class="dk-panel at-panel" style="--c: #F2C14E" aria-live="polite"><p class="lb at-ph">Tap a mark or a territory</p><p>Or choose from the lists below. Drag the globe to turn it; scroll, pinch or use the buttons to zoom. Slide the year, or play it, to watch the territories rise and fall, and keep going past today.</p></div>
       </div>
     </div>
@@ -228,6 +243,6 @@
   </div>
 </footer>
 </div>
-<script src="/assets/deco.js?v=d21f8840" defer></script>
-<script src="/assets/atlas.js?v=11e8a49d" defer></script>\n</body>
+<script src="/assets/deco.js?v=f78a4453" defer></script>
+<script src="/assets/atlas.js?v=665e9edf" defer></script>\n</body>
 </html>

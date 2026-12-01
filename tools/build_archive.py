@@ -461,7 +461,7 @@ def page(title, desc, path, body, css='', ticker=None, current_label=None, foot_
 <a class="skip" href="#main">Skip to the content</a>
 {deco.FRAME}
 <div class="dk-page">
-{deco.header(active)}
+{NEWS[0]}{deco.header(active)}
 <main id="main"{main_cls}>
 {remap(body)}
 </main>
@@ -1141,6 +1141,10 @@ def build_reader(a, w, byslug, others):
         pn=pn, end=f'End of text · {esc(w["title"])} · {esc(by)}', bust=bust)
     title = f'{w["title"]} · {by} · TIA Archive'
     desc = f'Full text of {w["title"]} ({w["year"]}) by {by}. {w["edition"]} Free to read, listen to and download.'
+    ent_side, ent_mob = entity_panel(body_html)
+    if ent_side:
+        body = body.replace('</aside>', ent_side + '</aside>', 1) if '<aside class="rd-side">' in body else body
+        body = body.replace('<details class="toc-m">', ent_mob + '<details class="toc-m">', 1) if '<details class="toc-m">' in body else body
     out = page(title, desc, w['path'], body, reader=True, head=READ_PREFS,
                scripts=f'<script src="/assets/tia-reader.js?v={READER_JS_V}" defer></script>\n')
     (folder / 'index.html').write_text(out, encoding='utf-8')
@@ -1925,7 +1929,7 @@ AU_CSS = """
 .au-3:hover { transform: translateY(-4px); box-shadow: 0 0 30px -8px var(--c); color: var(--ink); }
 .au-3 { position: relative; padding-left: 150px !important; }
 .au-3 .cv3 { position: absolute; left: 20px; top: 24px; width: 110px; height: auto; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 0 1px var(--line); }
-@media (max-width: 500px) { .au-3 { padding-left: 22px !important; } .au-3 .cv3 { position: static; width: 120px; } }
+@media (max-width: 500px) { .au-3 { min-height: 0; padding-left: 112px !important; } .au-3 .cv3 { left: 16px; top: 20px; width: 80px; } .au-3 b { font-size: 21px; } }
 .au-3 .y { font-family: var(--mono); font-size: 13px; letter-spacing: 0.1em; color: var(--c); }
 .au-3 b { font-weight: 700; font-size: 26px; line-height: 1.08; letter-spacing: 0.02em; color: #FFFFFF; }
 .au-3 .s { font-family: var(--serif); font-size: 16px; line-height: 1.5; color: var(--mute); }
@@ -3115,6 +3119,7 @@ SHOP_PRINTS = [('print-05', 'p_mon_lenin_head.webp', 'Monumental: a giant red Le
 SHOP_PRICE = 15
 SHOP_CSS = """
 .sh-all { display: flex; flex-direction: column; gap: 18px; }
+@media (max-width: 640px) { .sh-all .sh-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } .prod.fw .nm { font-size: 16px; } .prod.fw .pr { font-size: 13px; } .prod.fw .add { min-height: 40px; font-size: 12px; letter-spacing: 0.1em; } }
 .sh-h { margin: 26px 0 0; font-family: var(--mono); font-weight: 500; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mute); }
 .prod.fw { background: none; border: 0; gap: 0; }
 .prod.fw .ph { margin: 0; aspect-ratio: 1; border: 0; border-radius: 4px; background: #F2F2F2; }
@@ -3293,9 +3298,23 @@ ATLAS_CSS = """
 .at-tl-read small { display: block; font-weight: 600; font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--dim); }
 .at-tl-read output { display: block; font-weight: 700; font-size: 36px; line-height: 1; letter-spacing: 0.06em; font-variant-numeric: tabular-nums; color: #FFFFFF; text-shadow: 0 0 14px rgba(255, 42, 42, 0.8); text-transform: uppercase; }
 .at-revving .at-tl-read output { color: #F2C14E; text-shadow: 0 0 14px rgba(242, 193, 78, 0.8); }
-@media (max-width: 760px) { .at-tl { grid-template-columns: auto 1fr; gap: 10px 16px; padding: 14px 16px; } .at-tl-rail { grid-column: 1 / -1; grid-row: 2; } .at-tl-read { border: 0; } .at-tl-read output { font-size: 28px; }
+@media (max-width: 760px) { .at-tl-scale i.yi em { display: none; }
+  .at-tl { grid-template-columns: auto 1fr; gap: 10px 16px; padding: 14px 16px; } .at-tl-rail { grid-column: 1 / -1; grid-row: 2; } .at-tl-read { border: 0; } .at-tl-read output { font-size: 28px; }
   .at-tl-scale i.mj:not(.c) em { display: none; } .at-tl-play span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .at-tl-read { min-width: 0; } .at-tl-read output { font-size: 26px; } }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.at-tours { margin-bottom: 16px; }
+.at-tours .lb { margin: 0 0 8px; font-family: var(--mono); font-size: 12px; }
+.at-tours ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.at-tours button { display: flex; justify-content: space-between; gap: 10px; width: 100%; padding: 10px 14px; border: 1px solid var(--line); background: rgba(11, 4, 4, 0.82); color: var(--ink); font-family: var(--font); font-weight: 600; font-size: 16px; text-align: left; cursor: pointer; }
+.at-tours button:hover, .at-tours button[aria-pressed="true"] { border-color: #F2C14E; color: #FFFFFF; }
+.at-tours button span { font-family: var(--mono); font-size: 12px; color: var(--mute); }
+.at-tour-h { margin: 0 0 4px; font-weight: 700; font-size: 24px; line-height: 1.1; color: #FFFFFF; }
+.at-tour-i { margin: 0 0 12px; font-family: var(--serif); color: var(--mute); }
+.at-tour-dots { display: flex; gap: 5px; margin: 14px 0; } .at-tour-dots i { flex: 1; height: 4px; background: var(--line); } .at-tour-dots i.on { background: #F2C14E; }
+.at-tour-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.at-tour-nav button { min-height: 42px; padding: 0 14px; border: 1px solid var(--line); background: none; color: var(--ink); font-family: var(--font); font-weight: 600; font-size: 15px; cursor: pointer; }
+.at-tour-nav button.next { background: #F2C14E; border-color: #F2C14E; color: #000; }
+.at-tour-nav button:disabled { opacity: 0.4; cursor: default; }
 .at-view { display: inline-flex; border: 1px solid var(--line); }
 .at-view button { min-height: 42px; padding: 0 16px; border: 0; background: none; color: var(--mute); font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; }
 .at-view button[aria-pressed="true"] { background: var(--ink); color: #070404; }
@@ -3373,6 +3392,13 @@ def build_atlas_json(authors, byslug, nm):
         items.append({'id': 'x-' + re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-'), 'k': 'person', 'y': y, 't': name, 'p': place,
                       'lat': lat, 'lon': lon, 'c': c, 'tg': tg, 'd': desc})
     (ROOT / 'archive' / 'atlas.json').write_text(json.dumps(items, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    ids = {i['id'] for i in items}
+    tours = [dict(t, stops=[x for x in t['stops'] if x in ids]) for t in d.get('tours', [])]
+    for t in d.get('tours', []):
+        miss = [x for x in t['stops'] if x not in ids]
+        if miss:
+            print('  atlas tour', t['id'], 'missing', miss)
+    (ROOT / 'assets' / 'atlas_tours.json').write_text(json.dumps(tours, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     return items
 
 
@@ -3430,6 +3456,7 @@ def build_atlas(items):
         </div>
       </div>
       <div class="at-side2">
+        <div class="at-tours" data-tours><p class="lb">Guided tours</p><ul></ul></div>
         <div class="dk-panel at-panel" style="--c: #F2C14E" aria-live="polite"><p class="lb at-ph">Tap a mark or a territory</p><p>Or choose from the lists below. Drag the globe to turn it; scroll, pinch or use the buttons to zoom. Slide the year, or play it, to watch the territories rise and fall, and keep going past today.</p></div>
       </div>
     </div>
@@ -3452,8 +3479,92 @@ def build_atlas(items):
     (d / 'index.html').write_text(out, encoding='utf-8')
 
 
+ENTS = []     # (regex, name, url, kind, colour) for the "In this text" panel, set in main()
+ENT_SKIP = {'Smith', 'Owen', 'Madison', 'Bauer', 'Paine', 'Hess', 'Tito', 'Deng', 'Goldman', 'Arras', 'Ales', 'Surrey', 'Rosario', 'Newtown', 'Samos'}
+
+
+def load_entities(authors, nm):
+    """Names to look for in the texts: the people in the archive (by surname, with a few full names),
+    and the places on the atlas (each linked to its first mark there)."""
+    ents, seen = [], set()
+    def add(pat, name, url, kind, c):
+        if pat in seen:
+            return
+        seen.add(pat)
+        ents.append((re.compile(r'(?<![\w-])' + pat + r'(?![\w-])'), name, url, kind, c))
+    for a in authors:
+        last = a['display'].split()[-1]
+        c = TEND_C.get(a.get('tendency'), RED) if not a.get('nm') else IVORY
+        add(re.escape(last) + ("(?:'s)?" if True else ''), a['display'], a['url'], 'Person', c)
+    for p_ in (nm['people'] if nm else []):
+        last = p_['name'].split()[-1]
+        if last in ENT_SKIP or len(last) < 4:
+            add(re.escape(p_['name']), p_['name'], p_['url'], 'Person', GROUP_C.get(p_['grp']['slug'], IVORY))
+        else:
+            add(re.escape(last), p_['name'], p_['url'], 'Person', GROUP_C.get(p_['grp']['slug'], IVORY))
+    atl = json.loads((ROOT / 'archive' / 'atlas.json').read_text(encoding='utf-8'))
+    places = {}
+    for i in sorted(atl, key=lambda x: x['y']):
+        if i['k'] == 'person':
+            continue
+        for pl in re.split(r'\s+and\s+|,\s*', i['p']):
+            pl = pl.strip()
+            if re.fullmatch(r"[A-ZÀ-Ž][\w'À-ž.-]+(?: [A-ZÀ-Ž][\w'À-ž.-]+)?", pl) and len(pl) >= 4 and pl not in ENT_SKIP and pl not in places:
+                places[pl] = '/atlas/#' + i['id']
+    for pl, u in places.items():
+        add(re.escape(pl), pl, u, 'Place', '#F2C14E')
+    return ents
+
+
+def entity_panel(body_html):
+    """Count the people and places a text names, paragraph by paragraph, and list them with links and a jump button."""
+    if not ENTS:
+        return '', ''
+    hits = {}
+    for m in re.finditer(r'<(p|h2|h3|blockquote|div|li)\b[^>]*\bid="(p\d+)"[^>]*>(.*?)</\1>', body_html, re.S):
+        t = html.unescape(re.sub(r'<[^>]+>', ' ', m.group(3)))
+        for i, (rx, name, url, kind, c) in enumerate(ENTS):
+            n = len(rx.findall(t))
+            if n:
+                h = hits.setdefault(i, [0, []])
+                h[0] += n
+                if len(h[1]) < 200:
+                    h[1].append(m.group(2))
+    if not hits:
+        return '', ''
+    def block(kind, k):
+        rows = sorted((i for i in hits if ENTS[i][3] == kind), key=lambda i: -hits[i][0])[:k]
+        if not rows:
+            return ''
+        li = ''.join(f'<li style="--c: {ENTS[i][4]}"><a href="{ENTS[i][2]}">{esc(ENTS[i][1])}</a><button type="button" class="ent-j" data-at="{" ".join(hits[i][1])}" '
+                     f'aria-label="Find {attr(ENTS[i][1])} in the text">{hits[i][0]}</button></li>' for i in rows)
+        return f'<p class="ent-k">{"People" if kind == "Person" else "Places"}</p><ul>{li}</ul>'
+    inner = block('Person', 14) + block('Place', 10)
+    side = f'<nav class="ent" aria-label="In this text"><p class="lb">{dm()}In this text</p>{inner}<p class="ent-n">Tap a number to step through the passages.</p></nav>'
+    mob = f'<details class="toc-m ent-m"><summary>In this text</summary><div class="ent">{inner}</div></details>'
+    return side, mob
+
+
+NEWS = ['']   # a banner across the top of every page, set in main()
+
+
+def news_banner(works):
+    """From New Year's Day 2027, once the scheduled task has published them, a banner for Capital II and III and the Origin.
+    It hides itself after 15 February 2027, and a reader can close it."""
+    ids = ['marx-1885-capital-2', 'marx-1894-capital-3', 'engels-1884-origin-family']
+    up = [works[i] for i in ids if i in works and works[i]['kind'] == 'hosted']
+    if not up:
+        return ''
+    links = ' · '.join(f'<a href="{w["path"]}">{esc(w["title"])}</a>' for w in up)
+    lead = 'Capital is now complete here' if any('capital' in w['id'] for w in up) else 'New in the archive'
+    return (f'<aside class="dk-news" data-until="2027-02-15" hidden><span class="k">New · 1 January 2027</span>'
+            f'<b>{lead}.</b> <span>Free to read, hear and download: {links}.</span>'
+            '<button type="button" aria-label="Close">×</button></aside>')
+
+
 def main():
     authors, byslug, works, cols = load()
+    NEWS[0] = news_banner(works)
     # clear old generated output so removed works disappear
     for a in authors:
         shutil.rmtree(ROOT / 'archive' / a['slug'], ignore_errors=True)
@@ -3472,6 +3583,7 @@ def main():
         a['wk'] = sum(1 for w in ws if a['slug'] in w['authors']) if a['slug'] in ('marx', 'engels') else 0
     marxist_slugs = set(byslug)
     nm = nm_load(byslug)
+    ENTS[:] = load_entities(authors, nm)
     if nm:
         taken = marxist_slugs | {'werke', 'text', 'collections', 'non-marxists', 'img', 'onthisday'}
         clash = [p['slug'] for p in nm['people'] if p['slug'] in taken]

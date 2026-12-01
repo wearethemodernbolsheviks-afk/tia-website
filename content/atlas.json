@@ -3226,5 +3226,78 @@
    ],
    "d": "Thomas Sankara's government, 1983–87."
   }
+ ],
+ "tours": [
+  {
+   "id": "wave",
+   "n": "The revolutionary wave, 1917–1923",
+   "intro": "From the February days in Petrograd to the last rising in Hamburg: the years when revolution spread west from Russia.",
+   "stops": [
+    "e-1917-the-february-revolution",
+    "e-1917-the-october-revolution",
+    "e-1918-the-finnish-civil-war",
+    "e-1918-the-german-revolution",
+    "e-1919-the-spartacist-uprising",
+    "e-1919-the-communist-international",
+    "e-1919-the-hungarian-soviet-republic",
+    "e-1919-the-bavarian-soviet-republic",
+    "e-1920-the-factory-occupations",
+    "e-1923-the-hamburg-uprising"
+   ]
+  },
+  {
+   "id": "bourgeois",
+   "n": "The bourgeois revolutions, 1776–1871",
+   "intro": "The revolutions that made the modern republics, and the first workers’ risings that grew out of them.",
+   "stops": [
+    "e-1776-the-declaration-of-independence",
+    "e-1789-the-storming-of-the-bastille",
+    "e-1791-the-haitian-revolution",
+    "e-1792-the-first-french-republic",
+    "e-1796-the-conspiracy-of-equals",
+    "e-1848-the-june-days",
+    "e-1871-the-paris-commune"
+   ]
+  },
+  {
+   "id": "decol",
+   "n": "Decolonisation, 1945–1975",
+   "intro": "Thirty years in which the colonial empires came apart, often under communist or socialist leadership.",
+   "stops": [
+    "e-1945-the-august-revolution",
+    "e-1949-the-people-s-republic-of-china",
+    "w-1954-i-n-bi-n-ph",
+    "w-1954-the-algerian-war",
+    "e-1955-the-bandung-conference",
+    "e-1959-the-cuban-revolution",
+    "e-1975-the-independence-of-angola",
+    "e-1975-the-fall-of-saigon"
+   ]
+  },
+  {
+   "id": "1968",
+   "n": "1968 around the world",
+   "intro": "One year of offensives, strikes and student revolts on three continents.",
+   "stops": [
+    "w-1968-the-tet-offensive",
+    "e-1968-the-prague-spring",
+    "e-1968-may-68",
+    "e-1968-the-tlatelolco-massacre",
+    "e-1969-the-hot-autumn",
+    "e-1969-the-cordobazo"
+   ]
+  },
+  {
+   "id": "fall",
+   "n": "The fall of the Eastern Bloc, 1980–1991",
+   "intro": "From the Gdańsk shipyard to the end of the Soviet Union.",
+   "stops": [
+    "e-1980-the-gda-sk-shipyard-strike",
+    "e-1989-tiananmen-square",
+    "e-1989-the-fall-of-the-berlin-wall",
+    "e-1989-the-romanian-revolution",
+    "e-1991-the-end-of-the-soviet-union"
+   ]
+  }
  ]
 }

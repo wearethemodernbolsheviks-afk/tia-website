@@ -246,3 +246,19 @@ html[data-read="paper"] .toc-m { background: #FBF6F3; border-color: #D8C3BB; col
 .rd-ed { font-family: var(--serif, Georgia, serif); font-weight: 400; color: var(--mute, #ABA097); }
 .rd-ib { color: var(--ink, #EDE6DC); }
 .rd-find input, .rd-lab select { color: var(--ink, #EDE6DC); border-color: var(--line); }
+
+/* in this text: the people and places a text names */
+.ent .lb { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font-size: 13px; }
+.ent-k { margin: 12px 0 4px; font-family: var(--mono, monospace); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mute, #ABA097); }
+.ent ul { list-style: none; margin: 0; padding: 0; }
+.ent li { display: flex; align-items: center; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--faint); }
+.ent li::before { content: ""; flex: none; width: 7px; height: 7px; background: var(--c); }
+.ent li a { flex: 1; min-width: 0; color: var(--ink, #EDE6DC); font-weight: 600; font-size: 15px; letter-spacing: 0.02em; }
+.ent li a:hover { color: #FFFFFF; }
+.ent-j { flex: none; min-width: 34px; height: 26px; padding: 0 8px; border: 1px solid var(--line); background: none; color: var(--c); font-family: var(--mono, monospace); font-size: 12px; cursor: pointer; }
+.ent-j:hover, .ent-j.on { background: var(--c); color: #000; }
+.ent-n { margin: 10px 0 0; font-size: 13px; color: var(--mute, #ABA097); }
+.ent-m { margin-top: 10px; } .ent-m .ent { padding: 6px 4px 10px; }
+.text .ent-flash { animation: ent-flash 1.6s ease; }
+@keyframes ent-flash { 0%, 40% { background: rgba(242, 193, 78, 0.18); box-shadow: -14px 0 0 rgba(242, 193, 78, 0.18), 14px 0 0 rgba(242, 193, 78, 0.18); } 100% { background: transparent; box-shadow: none; } }
+@media (max-width: 600px) { :root { --rd-size: 18px; } .text { line-height: 1.66; } }

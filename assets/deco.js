@@ -43,6 +43,14 @@
     try { navigator.sendBeacon('/api/hit', JSON.stringify({ p: location.pathname, r: document.referrer })); } catch (e) {}
   }
 
+  /* the news banner: shown until its date, unless closed on this device */
+  var news = document.querySelector('.dk-news');
+  if (news) {
+    var closed = get('tia-news-closed', '');
+    if (new Date().toISOString().slice(0, 10) < news.getAttribute('data-until') && closed !== news.getAttribute('data-until')) news.hidden = false;
+    news.querySelector('button').addEventListener('click', function () { news.hidden = true; try { localStorage.setItem('tia-news-closed', JSON.stringify(news.getAttribute('data-until'))); } catch (e) {} });
+  }
+
   /* the menu on phones */
   var burger = document.querySelector('.dk-burger'), nav = document.querySelector('.dk-nav');
   if (burger && nav) burger.addEventListener('click', function () {
@@ -118,6 +126,24 @@
       if (!typing && pal.hidden && ((e.key === '/' && !document.querySelector('.rd-find input')) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k'))) { e.preventDefault(); openPal(); }
     });
   }
+
+  /* "In this text": step through the passages that name a person or place */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.ent-j');
+    if (!b) return;
+    var ids = (b.getAttribute('data-at') || '').split(' ').filter(Boolean);
+    if (!ids.length) return;
+    var n = (+b.getAttribute('data-i') || 0) % ids.length;
+    b.setAttribute('data-i', n + 1);
+    Array.prototype.forEach.call(document.querySelectorAll('.ent-j.on'), function (x) { if (x !== b) x.classList.remove('on'); });
+    b.classList.add('on');
+    b.title = (n + 1) + ' of ' + ids.length;
+    var el = document.getElementById(ids[n]);
+    if (!el) return;
+    el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    el.classList.remove('ent-flash'); void el.offsetWidth; el.classList.add('ent-flash');
+    var dm = b.closest('details'); if (dm && innerWidth < 1000) dm.open = false;
+  });
 
   /* reading paths on the home page: tick off what has been read on this device */
   var paths = document.querySelectorAll('[data-path] [data-u]');

@@ -12,8 +12,8 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function j(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
   function load() {
-    Promise.all([j('/assets/atlas_land.json'), j('/archive/atlas.json'), j('/assets/atlas_regions.json').catch(function () { return []; })])
-      .then(function (d) { Array.prototype.forEach.call(boxes, function (b) { make(b, d[0], d[1], d[2]); }); })
+    Promise.all([j('/assets/atlas_land.json'), j('/archive/atlas.json'), j('/assets/atlas_regions.json').catch(function () { return []; }), j('/assets/atlas_tours.json').catch(function () { return []; })])
+      .then(function (d) { Array.prototype.forEach.call(boxes, function (b) { make(b, d[0], d[1], d[2], d[3]); }); })
       .catch(function () { Array.prototype.forEach.call(boxes, function (b) { b.setAttribute('data-failed', ''); }); });
   }
   /* the small globe on the home page loads only when it is about to come into view */
@@ -32,7 +32,7 @@
     [6, 8], [7, 15], [8, 11], [9, 17], [9, 20], [11, 14], [16, 19], [19, 0], [5, 21], [6, 2], [18, 8], [12, 3], [15, 17], [10, 17]];
   var REV_END = 25, FUT = 44, REV_K = (REV_END + 2) / FUT;   // the future part of the timeline: FUT steps after today, REV_K seconds of film per step
 
-  function make(box, land, items, regions) {
+  function make(box, land, items, regions, tours) {
     var mini = box.hasAttribute('data-mini');
     var globe = box.querySelector('.at-globe');
     var cv = document.createElement('canvas');
@@ -43,7 +43,7 @@
     var ctx = cv.getContext('2d');
     var lam = -12, phi = 34, vel = reduce ? 0 : 0.06, drag = null, sel = null, selR = null, hover = null;
     var show = { event: true, war: true, party: true, person: true, terr: true }, until = NOW;
-    var R = 0, R0 = 0, Z = 1, W = 0, H = 0, dpr = 1, proj = [], pts = {};
+    var R = 0, R0 = 0, Z = 1, W = 0, H = 0, dpr = 1, proj = [], pts = {}, clusters = [];
     var rad = Math.PI / 180;
     var LAND = land.map(function (p) { return [p[0] * rad, p[1] * rad]; });
     var hide = new Uint8Array(LAND.length);
@@ -237,13 +237,40 @@
         });
         ctx.globalAlpha = 1; ctx.textAlign = 'start';
       }
-      // marks
-      proj = [];
-      var pulse = (Math.sin(t / 420) + 1) / 2;
+      // marks, gathered into numbered clusters where they crowd together
+      proj = []; clusters = [];
+      var pulse = (Math.sin(t / 420) + 1) / 2, visible = [];
       items.forEach(function (it) {
         if (!show[it.k] || it.y > until) return;
-        var p = pr(it.L, it.P), x = p[0], y = p[1], cc = p[2];
-        if (cc <= 0.02) return;
+        var p = pr(it.L, it.P);
+        if (p[2] <= 0.02) return;
+        visible.push({ x: p[0], y: p[1], cc: p[2], it: it });
+      });
+      var cell = 30, grid = {}, single = visible;
+      if (!mini && Z < 5.5) {
+        visible.forEach(function (v) { var k = Math.floor(v.x / cell) + ',' + Math.floor(v.y / cell); (grid[k] = grid[k] || []).push(v); });
+        single = [];
+        Object.keys(grid).forEach(function (k) {
+          var g = grid[k], spread = g.some(function (v) { return Math.abs(v.it.lat - g[0].it.lat) > 1.2 || Math.abs(v.it.lon - g[0].it.lon) > 1.2; });
+          if (g.length >= 5 && spread && !g.some(function (v) { return sel && sel.indexOf(v.it) >= 0; })) {
+            var cx2 = 0, cy2 = 0, la = 0, lo = 0, cc2 = 0;
+            g.forEach(function (v) { cx2 += v.x; cy2 += v.y; la += v.it.lat; lo += v.it.lon; cc2 += v.cc; });
+            clusters.push({ x: cx2 / g.length, y: cy2 / g.length, lat: la / g.length, lon: lo / g.length, cc: cc2 / g.length, items: g.map(function (v) { return v.it; }) });
+          } else single = single.concat(g);
+        });
+      }
+      clusters.forEach(function (c) {
+        var r = 11 + Math.min(12, Math.sqrt(c.items.length) * 2.2);
+        ctx.globalAlpha = 0.45 + 0.55 * c.cc;
+        ctx.fillStyle = 'rgba(10,4,4,0.88)'; ctx.beginPath(); ctx.arc(c.x, c.y, r, 0, 7); ctx.fill();
+        ctx.strokeStyle = '#F2C14E'; ctx.lineWidth = 2; ctx.stroke();
+        ctx.strokeStyle = 'rgba(242,193,78,' + (0.5 * (1 - pulse)).toFixed(2) + ')'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(c.x, c.y, r + 3 + pulse * 6, 0, 7); ctx.stroke();
+        ctx.fillStyle = '#FFFFFF'; ctx.font = '700 13px Rajdhani, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(String(c.items.length), c.x, c.y + 1); ctx.textAlign = 'start'; ctx.textBaseline = 'alphabetic';
+        ctx.globalAlpha = 1;
+      });
+      single.forEach(function (v) {
+        var it = v.it, x = v.x, y = v.y, cc = v.cc;
         proj.push({ x: x, y: y, it: it });
         var col = it.c || CAT[it.k].c, on = sel && sel.indexOf(it) >= 0, hv = hover === it;
         ctx.globalAlpha = 0.35 + 0.65 * cc;
@@ -340,6 +367,7 @@
     function startRev() { setYear(NOW); startPlay(NOW); }
     box.atlasGo = function (id) {
       if (id === 'revolution') { startRev(); return; }
+      if (id.indexOf('tour-') === 0) { var tt = (tours || []).filter(function (x) { return 'tour-' + x.id === id; })[0]; if (tt) { setTimeout(function () { startTour(tt); }, 0); } return; }
       if (id.indexOf('t-') === 0) { var r = regions.filter(function (x) { return 't-' + x.id === id; })[0]; if (r) goRegion(r); return; }
       var it = items.filter(function (x) { return x.id === id; })[0]; if (it) goTo(it);
     };
@@ -379,6 +407,12 @@
       if (lift(e)) return;
       var r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
       if (drag && drag.moved < 6 && !revShown) {
+        var cl = clusters.filter(function (c) { return (c.x - x) * (c.x - x) + (c.y - y) * (c.y - y) < 26 * 26; })[0];
+        if (cl) {
+          if (Z >= 4.5) pick(cl.items, cl.items.length + ' marks');
+          else { turnTo(cl.lat, cl.lon); zoomTo(Math.min(6, Z * 2.4)); hover = null; }
+          drag = null; return;
+        }
         var n = near(x, y, 14);
         if (n.length) {
           var f = n[0].it, here = n.map(function (p) { return p.it; }).filter(function (it) { return Math.abs(it.lat - f.lat) < 1.2 && Math.abs(it.lon - f.lon) < 1.2; });
@@ -473,6 +507,44 @@
       res.addEventListener('click', function (e) { var b = e.target.closest('[data-id]'); if (!b) return; res.hidden = true; box.atlasGo(b.getAttribute('data-id')); globe.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); });
       document.addEventListener('click', function (e) { if (!e.target.closest('.at-search')) res.hidden = true; });
     }
+    /* guided tours: each stop sets the year, turns the globe and opens the mark */
+    var tb = box.querySelector('[data-tours] ul'), tour = null;
+    function tourStop(k) {
+      tour.k = k;
+      var it = items.filter(function (x) { return x.id === tour.t.stops[k]; })[0];
+      if (!it) return;
+      if (revShown) setYear(NOW);
+      setYear(it.y); show[it.k] = true; sel = [it]; selR = null;
+      turnTo(it.lat, it.lon); zoomTo(Math.max(Z, 1.8));
+      if (!panel) return;
+      var dots = tour.t.stops.map(function (_, i) { return '<i class="' + (i <= k ? 'on' : '') + '"></i>'; }).join('');
+      panel.innerHTML = '<p class="lb at-ph">Guided tour · stop ' + (k + 1) + ' of ' + tour.t.stops.length + '</p>' +
+        '<p class="at-tour-h">' + esc(tour.t.n) + '</p>' + (k === 0 ? '<p class="at-tour-i">' + esc(tour.t.intro) + '</p>' : '') +
+        '<ul class="at-list">' + card(it) + '</ul><div class="at-tour-dots">' + dots + '</div>' +
+        '<div class="at-tour-nav"><button type="button" data-tp' + (k ? '' : ' disabled') + '>← Back</button>' +
+        (k < tour.t.stops.length - 1 ? '<button type="button" class="next" data-tn>Next stop →</button>' : '<button type="button" data-tx>End the tour</button>') + '</div>';
+    }
+    function startTour(t) {
+      tour = { t: t, k: 0 }; vel = 0;
+      Array.prototype.forEach.call(tb.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-tour') === t.id ? 'true' : 'false'); });
+      tourStop(0);
+    }
+    if (tb && tours && tours.length) {
+      tb.innerHTML = tours.map(function (t) { return '<li><button type="button" data-tour="' + esc(t.id) + '" aria-pressed="false">' + esc(t.n) + '<span>' + t.stops.length + ' stops</span></button></li>'; }).join('') +
+        '<li><button type="button" data-rev-tour>The world revolution, imagined<span>→ Year I</span></button></li>';
+      tb.addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b) return;
+        if (b.hasAttribute('data-rev-tour')) { startRev(); globe.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); return; }
+        var t = tours.filter(function (x) { return x.id === b.getAttribute('data-tour'); })[0];
+        if (t) { startTour(t); globe.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); }
+      });
+      if (panel) panel.addEventListener('click', function (e) {
+        if (!tour) return;
+        if (e.target.closest('[data-tn]')) tourStop(tour.k + 1);
+        else if (e.target.closest('[data-tp]')) tourStop(Math.max(0, tour.k - 1));
+        else if (e.target.closest('[data-tx]')) { tour = null; sel = null; panel.innerHTML = panelHome; Array.prototype.forEach.call(tb.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', 'false'); }); }
+      });
+    } else if (tb) tb.parentNode.hidden = true;
     var vis = true;
     if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { vis = en[0].isIntersecting; }).observe(box);
     function loop(t) {
