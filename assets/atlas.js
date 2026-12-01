@@ -189,7 +189,7 @@
       } else {
       if (Z > 1.01) { ctx.beginPath(); ctx.arc(cx, cy, R0 + 4, 0, 7); ctx.clip(); }
       var g = ctx.createRadialGradient(cx - R * 0.3, cy - R * 0.3, R * 0.1, cx, cy, R);
-      g.addColorStop(0, 'rgba(255,42,42,0.10)'); g.addColorStop(1, 'rgba(255,42,42,0.02)');
+      g.addColorStop(0, hero ? 'rgba(255,42,42,0.05)' : 'rgba(255,42,42,0.10)'); g.addColorStop(1, 'rgba(255,42,42,0.01)');
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill();
       ctx.strokeStyle = 'rgba(255,42,42,0.55)'; ctx.lineWidth = 1.2; ctx.stroke();
       ctx.beginPath(); ctx.arc(cx, cy, R + 4, 0, 7); ctx.strokeStyle = 'rgba(255,42,42,0.25)'; ctx.stroke();
@@ -220,7 +220,7 @@
       });
       ctx.globalAlpha = 1;
       if (!mini && act.length) {
-        ctx.font = '700 11px Rajdhani, sans-serif'; ctx.textAlign = 'center';
+        ctx.font = '700 11px Archivo, sans-serif'; ctx.textAlign = 'center';
         var done = {}, boxes2 = [];
         act.map(function (a) { return a[0]; }).sort(function (a, b) { return (b === selR) - (a === selR) || b.parts[0].p.length - a.parts[0].p.length; }).forEach(function (r) {
           if (done[r.id]) return; done[r.id] = 1;
@@ -266,7 +266,7 @@
         ctx.fillStyle = 'rgba(10,4,4,0.88)'; ctx.beginPath(); ctx.arc(c.x, c.y, r, 0, 7); ctx.fill();
         ctx.strokeStyle = '#F2C14E'; ctx.lineWidth = 2; ctx.stroke();
         ctx.strokeStyle = 'rgba(242,193,78,' + (0.5 * (1 - pulse)).toFixed(2) + ')'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(c.x, c.y, r + 3 + pulse * 6, 0, 7); ctx.stroke();
-        ctx.fillStyle = '#FFFFFF'; ctx.font = '700 13px Rajdhani, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#FFFFFF'; ctx.font = '700 13px Archivo, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         ctx.fillText(String(c.items.length), c.x, c.y + 1); ctx.textAlign = 'start'; ctx.textBaseline = 'alphabetic';
         ctx.globalAlpha = 1;
       });
@@ -289,7 +289,7 @@
         var hp = proj.filter(function (p) { return p.it === hover; })[0];
         if (hp) {
           var label = hover.y + ' · ' + hover.t;
-          ctx.font = '600 13px Rajdhani, sans-serif';
+          ctx.font = '600 13px Archivo, sans-serif';
           var w = ctx.measureText(label).width + 16, lx = Math.min(W - w - 4, Math.max(4, hp.x + 12)), ly = Math.max(4, hp.y - 30);
           ctx.fillStyle = 'rgba(0,0,0,0.9)'; ctx.fillRect(lx, ly, w, 22);
           ctx.strokeStyle = hover.c || CAT[hover.k].c; ctx.strokeRect(lx + 0.5, ly + 0.5, w - 1, 21);

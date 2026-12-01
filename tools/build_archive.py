@@ -459,7 +459,6 @@ def page(title, desc, path, body, css='', ticker=None, current_label=None, foot_
 {style}{head}</head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
-{deco.FRAME}
 <div class="dk-page">
 {NEWS[0]}{deco.header(active)}
 <main id="main"{main_cls}>
@@ -1592,6 +1591,29 @@ HOME_CSS = """
 .hm-games a:hover b { color: #FFFFFF; }
 @media (max-width: 700px) { .hm-wall { margin: 0 -6px; } .hm-pw img { width: 150px; height: 188px; margin-right: 14px; } .hm-stats b { font-size: 46px; } }
 @media (prefers-reduced-motion: reduce) { .hm-pw { animation: none; } .hm-wall { overflow-x: auto; } }
+.hm-hero { padding: 40px max(24px, calc(50vw - 660px)) 20px !important; border-bottom: 1px solid var(--line); }
+.hm-cols { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) !important; gap: 30px !important; min-height: min(84vh, 820px) !important; position: relative; }
+.hm-t { order: -1; align-items: flex-start !important; text-align: left !important; gap: 26px !important; container-type: normal !important; }
+.hm-t::before { content: none !important; }
+.hm-t .hm-h1, .hm-h1 { font-size: clamp(52px, 6.6vw, 112px) !important; line-height: 0.84 !important; font-stretch: 68%; font-weight: 800; letter-spacing: -0.03em !important; }
+.hm-h1 span { display: block; white-space: normal !important; }
+.hm-h1 .r { color: var(--red); }
+.hm-t .dk-lede { max-width: 30em; font-size: 21px; text-align: left; }
+.hm-act { justify-content: flex-start !important; }
+.hm-q { max-width: 520px; }
+.hm-g { width: 100% !important; justify-self: end; }
+.hm-g::before { box-shadow: none !important; animation: none !important; background: #000000 !important; }
+.hm-g .dk-field { opacity: 0.55 !important; filter: none !important; }
+.hm-m { position: absolute !important; right: -2%; bottom: -24px; width: 30% !important; z-index: 3 !important; }
+.hm-m::before { content: none !important; }
+.hm-build { filter: drop-shadow(-18px 0 30px #000000); }
+.hm-plinth { display: none !important; }
+@media (max-width: 980px) {
+  .hm-cols { grid-template-columns: 1fr !important; min-height: 0 !important; }
+  .hm-t { order: 2; } .hm-g { order: 1; width: 86% !important; justify-self: start; }
+  .hm-m { width: 44% !important; right: 0; top: 18%; bottom: auto; }
+}
+@media (max-width: 600px) { .hm-t .hm-h1, .hm-h1 { font-size: 58px !important; } .hm-h1 span { white-space: normal !important; } }
 """
 SERIES = {'mon': ('Monumental', '#FF2A2A'), 'hp': ('Historically progressive', '#F2C14E'), 'rom': ('Romantic', '#FF4FA3'),
           'audit': ('The Audit', '#4DA3FF'), 's3': ('Series 03', '#34CFB0'), 'min': ('Dossiers', IVORY), 'deco': ('Deco', '#B48CFF')}
@@ -1681,7 +1703,7 @@ def build_home(authors, works, cols, nm=None):
     <div class="hm-cols">
       <div class="hm-g" data-atlas data-hero>{deco.pulsar_field()}<div class="at-globe hm-rev" role="img" aria-label="A globe on which the workers of the world rise city by city until the whole Earth is red: the imagined world revolution"></div></div>
       <div class="hm-t">
-        <h1 class="hm-h1"><span>An open archive</span><span>of world Marxism</span></h1>
+        <h1 class="hm-h1"><span>An open</span><span>archive of</span><span class="r">world Marxism</span></h1>
         <p class="dk-lede">Read, listen to and download the public-domain texts of the movement, in date order, from Marx and Engels to the communist left.</p>
         <div class="hm-act"><a class="dk-btn" href="#start">Start here</a><a class="dk-btn alt" href="/archive/">Browse the Marxists</a></div>
         <form class="hm-q" role="search" action="/archive/" method="get"><label for="hm-q" class="sr">Search the archive</label><input id="hm-q" class="dk-input" name="q" type="search" autocomplete="off" placeholder="Search the archive"><button class="dk-btn alt" type="submit">Search</button></form>
