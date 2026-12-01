@@ -1252,12 +1252,14 @@ HOME_CSS = """
 .hm-hero { position: relative; margin: 0 calc(50% - 50vw); padding: 40px max(24px, calc(50vw - 660px)) 30px; overflow: hidden; }
 .hm-cols { position: relative; display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.5fr) minmax(0, 0.95fr); align-items: center; gap: 24px; min-height: min(82vh, 760px); }
 .hm-g { position: relative; aspect-ratio: 1; }
-.hm-g .dk-field { position: absolute; left: 50%; top: 50%; width: 520%; transform: translate(-50%, -50%); overflow: visible; opacity: 0.42; pointer-events: none; }
-.hm-globe { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; mix-blend-mode: screen; pointer-events: none; }
+.hm-g::before { content: ""; position: absolute; inset: -2%; z-index: 1; border-radius: 50%; background: radial-gradient(closest-side, #000 92%, transparent); pointer-events: none; }
+.hm-g .dk-field { z-index: 0; position: absolute; left: 50%; top: 50%; width: 520%; transform: translate(-50%, -50%); overflow: visible; opacity: 0.42; pointer-events: none; }
+.hm-globe { z-index: 2; position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; mix-blend-mode: screen; pointer-events: none; }
 .hm-t .hm-h1 { font-size: clamp(40px, 4.6vw, 74px); }
 .hm-t { position: relative; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; }
 .hm-t::before { content: ""; position: absolute; inset: -40px -30px; z-index: -1; background: radial-gradient(closest-side, rgba(0, 0, 0, 0.92), rgba(0, 0, 0, 0.6) 70%, transparent); }
-.hm-m { position: relative; display: flex; flex-direction: column; align-items: center; }
+.hm-m { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; }
+.hm-m::before { content: ""; position: absolute; left: -12%; right: -12%; top: -6%; bottom: -4%; z-index: -1; background: radial-gradient(closest-side, #000 72%, rgba(0, 0, 0, 0.85) 86%, transparent); pointer-events: none; }
 .hm-build { position: relative; width: 100%; aspect-ratio: 533 / 678; transform: scaleX(-1); background: url('/assets/marx_hex_build.png') 0 100% / 100% 1400% no-repeat; animation: hm-build 1.6s steps(13) 0.35s both; }
 .hm-build img { width: 100%; height: 100%; animation: pl-in 0.4s ease 2s both; opacity: 0; }
 @keyframes hm-build { from { background-position: 0 0%; } to { background-position: 0 100%; } }
