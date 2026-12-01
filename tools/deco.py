@@ -28,7 +28,7 @@ COL_C = {'the-programme': IVORY, 'marx-and-engels': '#FF2A2A', 'second-internati
          'lenin-and-october': '#FF6B3D', 'the-german-left': '#FF4FA3', 'the-communist-left': '#4DA3FF', 'beyond-europe': '#4CC96B'}
 GAME_C = {'plan1': '#4CC96B', 'behind-jupiter': '#4DA3FF', 'red-moon': '#FF2A2A', 'wither': '#B48CFF', 'all-power': '#F2C14E'}
 NAV = [('I', 'Archive', '/archive/', RED), ('II', 'Arcade', '/arcade/', '#F2C14E'),
-       ('III', 'Watch', '/watch/', '#4DA3FF'), ('IV', 'Dispatches', '/dispatches/', '#34CFB0')]
+       ('III', 'Watch', '/watch/', '#4DA3FF'), ('IV', 'Dispatches', '/dispatches/', '#34CFB0'), ('V', 'Shop', '/shop/', '#FF8C42')]
 ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII']
 
 
@@ -144,7 +144,7 @@ def footer():
     <img src="/assets/emblem_globe.webp" alt="" width="80" height="41">
     <p class="lb">MMXXVI · Technical Invariance Authority</p>
     <p>Texts are in the public domain or under free licences.</p>
-    <nav aria-label="Elsewhere" class="dk-foot-nav"><a href="/archive/">Archive</a><a href="/arcade/">Arcade</a><a href="/watch/">Watch</a><a href="/dispatches/">Dispatches</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a><a href="https://technicalinvariance.substack.com" rel="noopener">Substack ↗</a></nav>
+    <nav aria-label="Elsewhere" class="dk-foot-nav"><a href="/archive/">Archive</a><a href="/arcade/">Arcade</a><a href="/watch/">Watch</a><a href="/dispatches/">Dispatches</a><a href="/shop/">Shop</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a><a href="https://technicalinvariance.substack.com" rel="noopener">Substack ↗</a></nav>
   </div>
 </footer>"""
 
@@ -187,8 +187,8 @@ button, input, select { font-family: var(--font); }
 
 /* header */
 .dk-head { position: relative; z-index: 20; max-width: 1360px; margin: 0 auto; padding: 18px 24px 0; }
-.dk-nav { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 26px; font-weight: 600; font-size: 15px; letter-spacing: 0.22em; text-transform: uppercase; }
-.dk-nl, .dk-nr { display: flex; align-items: center; gap: 28px; }
+.dk-nav { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 22px; font-weight: 600; font-size: 15px; letter-spacing: 0.18em; text-transform: uppercase; }
+.dk-nl, .dk-nr { display: flex; align-items: center; gap: 22px; }
 .dk-nav > div a { display: inline-flex; align-items: center; gap: 10px; padding: 10px 0; white-space: nowrap; }
 .dk-nav > div a .dm { --s: 8px; }
 .dk-nav > div a .n { opacity: 0.6; }
@@ -206,16 +206,16 @@ button.dk-strip:hover span, button.dk-strip[aria-expanded="true"] span { transfo
 .dk-key li { display: inline-flex; align-items: center; gap: 9px; color: var(--c); }
 .dk-key p { margin: 0; } .dk-key p + p { margin-top: 6px; }
 .dk-key-x { position: absolute; top: 6px; right: 8px; width: 44px; height: 44px; border: 0; background: none; color: var(--red); font-size: 28px; cursor: pointer; }
-@media (max-width: 900px) {
+@media (max-width: 1180px) {
   .dk-nav { grid-template-columns: 1fr; gap: 6px; justify-items: center; }
   .dk-logo { order: -1; }
   .dk-nl, .dk-nr { gap: 20px; justify-content: center; flex-wrap: wrap; }
   .dk-nav .tri { display: none; }
   .dk-nav > div { display: contents; }
-  .dk-nav { grid-template-columns: repeat(2, auto); justify-content: center; column-gap: 22px; }
+  .dk-nav { grid-template-columns: repeat(5, auto); justify-content: center; column-gap: 26px; }
   .dk-logo { grid-column: 1 / -1; }
 }
-@media (max-width: 700px) { .dk-head { padding: 12px 6px 0; } .dk-nav { font-size: 13px; letter-spacing: 0.16em; } }
+@media (max-width: 700px) { .dk-head { padding: 12px 6px 0; } .dk-nav { font-size: 13px; letter-spacing: 0.14em; grid-template-columns: repeat(2, auto); column-gap: 22px; } .dk-nr a:last-child { grid-column: 1 / -1; justify-self: center; } }
 
 /* footer */
 .dk-foot { max-width: 1360px; margin: 0 auto; padding: 96px 24px 40px; }

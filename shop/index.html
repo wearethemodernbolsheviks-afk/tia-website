@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TIA Supply Depot</title>
-<meta name="description" content="Drop 01, Storm Heaven: four tees, the emblem cap and twenty-two poster prints, printed to order.">
+<title>Shop · Technical Invariance Authority</title>
+<meta name="description" content="The TIA emblem cap and five posters as A3 prints, $15 each, printed to order.">
 <link rel="canonical" href="https://invariancetech.info/shop/">
-<meta name="theme-color" content="#090506">
+<meta name="theme-color" content="#000000">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon_32.png?v=3">
 <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon_512.png?v=3">
 <link rel="apple-touch-icon" href="/assets/favicon_180.png?v=3">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Technical Invariance Authority">
-<meta property="og:title" content="TIA Supply Depot">
-<meta property="og:description" content="Drop 01, Storm Heaven: four tees, the emblem cap and twenty-two poster prints, printed to order.">
+<meta property="og:title" content="Shop · Technical Invariance Authority">
+<meta property="og:description" content="The TIA emblem cap and five posters as A3 prints, $15 each, printed to order.">
 <meta property="og:url" content="https://invariancetech.info/shop/">
 <meta property="og:image" content="https://invariancetech.info/assets/og_tia.png">
 <meta property="og:image:width" content="1200">
@@ -21,301 +21,115 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@Invariance_Tech">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/deco.css?v=8614b126">
 <style>
-body { margin: 0; background: #090506; font-synthesis: none; }
-a { color: #F2ECE4; text-decoration: none; }
-a:hover { color: #FF5A60; }
-a:focus-visible, button:focus-visible { outline: 2px solid #FF5A60; outline-offset: 3px; }
-img { display: block; max-width: 100%; }
-.mn { font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 400; }
-.dh { font-family: Inter, system-ui, sans-serif; font-weight: 900; letter-spacing: -0.012em; text-transform: uppercase; }
-.wrap { max-width: 1360px; margin: 0 auto; padding-left: clamp(16px, 4vw, 60px); padding-right: clamp(16px, 4vw, 60px); box-sizing: border-box; }
-.grid-bg { background-image: linear-gradient(rgba(242, 236, 228, 0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(242, 236, 228, 0.045) 1px, transparent 1px); background-size: 48px 48px; }
-.glow-r { text-shadow: 0 0 12px rgba(232, 34, 42, 0.65); }
-.glow-w { text-shadow: 0 0 16px rgba(242, 236, 228, 0.2); }
-.tag { display: inline-flex; align-items: center; gap: 8px; padding: 5px 10px; border: 1px solid #4A2B2E; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; letter-spacing: 0.14em; color: #B8ABA4; }
-.src { margin: 12px 0 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.1em; color: #A89C95; }
-.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #39D98A; box-shadow: 0 0 8px rgba(57, 217, 138, 0.8); animation: it-blink 2.4s ease-in-out infinite; }
-.chip { min-height: 42px; padding: 0 14px; border: 1px solid #3A2326; background: rgba(9, 5, 6, 0.7); color: #F2ECE4; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.1em; cursor: pointer; }
-.chip span { color: #A89C95; margin-left: 6px; }
-.chip.on { background: #E8222A; border-color: #E8222A; color: #FFFFFF; }
-.chip.on span { color: #FFD9DA; }
-.spec { background-color: #E3DED6; background-image: linear-gradient(rgba(11, 7, 8, 0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(11, 7, 8, 0.07) 1px, transparent 1px); background-size: 24px 24px; }
-.g5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
-@media (max-width: 1100px) { .g5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.prod { display: flex; flex-direction: column; background: #0F0A0B; border: 1px solid #3A2326; transition: border-color 200ms ease; }
-.prod:hover { border-color: #E8222A; }
-.ph { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-bottom: 1px solid #3A2326; }
-.ph img { width: 100%; height: 100%; transition: transform 300ms ease; }
-.ph.spec img { object-fit: contain; padding: 7%; box-sizing: border-box; }
-.ph.photo img { object-fit: cover; }
-.prod:hover .ph img { transform: scale(1.04); }
-.pid { position: absolute; top: 8px; left: 10px; font-size: 11px; letter-spacing: 0.12em; color: #5A4A44; }
-.ph.photo .pid { color: #F2ECE4; padding: 2px 6px; background: rgba(9, 5, 6, 0.8); }
-.bd { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
-.cat { font-size: 12px; letter-spacing: 0.12em; color: #FF5A60; }
-.nm { font-weight: 800; font-size: 17px; line-height: 1.3; }
-.pr { margin-top: auto; padding-top: 6px; font-size: 17px; color: #F2ECE4; }
-.add { margin-top: 10px; min-height: 44px; border: 2px solid #F2ECE4; background: transparent; color: #F2ECE4; font-family: Inter, sans-serif; font-weight: 800; font-size: 15px; cursor: pointer; }
-.add:hover { background: #F2ECE4; color: #090506; }
-.sec-bg { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0.34; animation: it-kb 28s ease-in-out infinite alternate; pointer-events: none; }
-.sec-bg ~ .wrap { position: relative; z-index: 1; }
-/* never blow the 1440px section images up: on wider screens show them at their own size and fade the sides */
-.sec-bg { animation: none !important; }
-@media (min-width: 1441px) {
-  .sec-bg { background-size: 1440px auto; background-repeat: no-repeat; background-position: center top;
-    -webkit-mask-image: linear-gradient(to right, transparent calc(50% - 720px), #000 calc(50% - 520px), #000 calc(50% + 520px), transparent calc(50% + 720px)), linear-gradient(to bottom, #000 0, #000 380px, transparent 720px);
-    mask-image: linear-gradient(to right, transparent calc(50% - 720px), #000 calc(50% - 520px), #000 calc(50% + 520px), transparent calc(50% + 720px)), linear-gradient(to bottom, #000 0, #000 380px, transparent 720px);
-    -webkit-mask-composite: source-in; mask-composite: intersect; }
-}
 
-.tbar { position: sticky; top: 0; z-index: 55; background: rgba(9, 5, 6, 0.94); border-bottom: 1px solid #2B1B1D; }
-
-.ov-lines { position: fixed; inset: 0; pointer-events: none; z-index: 60; background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0.26) 3px, rgba(0, 0, 0, 0) 4px); animation: it-flk 0.18s steps(2) infinite; }
-.ov-grain { position: fixed; inset: -160px; pointer-events: none; z-index: 59; background-image: url('/assets/grain.png'); opacity: 0.55; animation: it-grain 0.5s steps(1, end) infinite; }
-.ov-band { position: fixed; left: 0; right: 0; top: 0; height: 180px; pointer-events: none; z-index: 58; background: linear-gradient(to bottom, rgba(232, 34, 42, 0), rgba(232, 34, 42, 0.06) 50%, rgba(232, 34, 42, 0)); animation: it-band 9s linear infinite; }
-.inst { position: fixed; pointer-events: none; z-index: 57; }
-.inst-ruler { top: 0; bottom: 0; left: 0; width: 22px; border-right: 1px solid #2B1B1D; background-image: repeating-linear-gradient(to bottom, #4A2B2E 0px, #4A2B2E 1px, transparent 1px, transparent 10px), repeating-linear-gradient(to bottom, #9A4A4E 0px, #9A4A4E 1px, transparent 1px, transparent 100px); background-size: 8px 100%, 16px 100%; background-repeat: repeat-y; background-position: right top, right top; }
-.inst-ruler i { position: absolute; right: 0; border-right: 7px solid #E8222A; border-top: 5px solid transparent; border-bottom: 5px solid transparent; animation: it-mark 7s ease-in-out infinite alternate; }
-.inst-hex { top: 0; bottom: 0; right: 0; width: 46px; overflow: hidden; border-left: 1px solid #2B1B1D; font-size: 10px; line-height: 18px; color: #7A4246; text-align: center; }
-.inst-hex > div { animation: it-hexup 36s linear infinite; }
-.inst-x { left: 0; top: 0; width: 72px; height: 72px; margin: -36px 0 0 -36px; opacity: 0.28; animation: it-drift 40s ease-in-out infinite; }
-.inst-x::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: #FF5A60; }
-.inst-x::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: #FF5A60; }
-.inst-x i { position: absolute; inset: 18px; border: 1px solid #FF5A60; border-radius: 50%; }
-
-@keyframes it-flk { 0% { opacity: 0.85; } 100% { opacity: 1; } }
-@keyframes it-grain { 0% { transform: translate(0, 0); } 20% { transform: translate(-40px, 30px); } 40% { transform: translate(30px, -50px); } 60% { transform: translate(-60px, -20px); } 80% { transform: translate(20px, 60px); } 100% { transform: translate(0, 0); } }
-@keyframes it-band { from { transform: translateY(-180px); } to { transform: translateY(100vh); } }
-@keyframes it-mark { from { top: 15%; } to { top: 85%; } }
-@keyframes it-hexup { from { transform: translateY(0); } to { transform: translateY(-50%); } }
-@keyframes it-drift { 0% { transform: translate(22vw, 30vh); } 25% { transform: translate(72vw, 22vh); } 50% { transform: translate(64vw, 74vh); } 75% { transform: translate(28vw, 62vh); } 100% { transform: translate(22vw, 30vh); } }
-@keyframes it-ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-.it-ticker { display: flex; width: max-content; animation: it-ticker 70s linear infinite; }
-@keyframes it-blink { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
-@keyframes it-kb { from { transform: scale(1); } to { transform: scale(1.08) translateX(-1.5%); } }
-@keyframes it-glitch { 0% { opacity: 0; } 12% { opacity: 1; text-shadow: 4px 0 rgba(232, 34, 42, 0.9), -4px 0 rgba(79, 209, 232, 0.8); } 24% { opacity: 0.55; text-shadow: -3px 0 rgba(232, 34, 42, 0.9), 3px 0 rgba(79, 209, 232, 0.8); } 40% { opacity: 1; text-shadow: 1px 0 rgba(232, 34, 42, 0.5), -1px 0 rgba(79, 209, 232, 0.4); } 100% { opacity: 1; text-shadow: 0 0 16px rgba(242, 236, 228, 0.2); } }
-.it-glitch { animation: it-glitch 0.9s steps(1, end) 0.15s both; }
-@supports (animation-timeline: view()) {
-  @keyframes it-rv { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
-  .it-rv { animation: it-rv linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
-}
-@media (max-width: 760px) { .inst { display: none; } }
-@media (prefers-reduced-motion: reduce) {
-  .ov-lines, .ov-grain, .ov-band, .inst-ruler i, .inst-hex > div, .inst-x, .it-ticker, .dot, .sec-bg, .it-glitch, .it-rv { animation: none !important; }
-  .ov-band, .inst-x { display: none; }
-}
-.prod[hidden], .shop-grp[hidden] { display: none; }
+.sh-bar { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 22px; }
+#shop-status { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #F2C14E; }
+#shop-status .dot { display: inline-block; width: 8px; height: 8px; background: currentColor; transform: rotate(45deg); }
+#cart-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 20px; border: 1px solid var(--red); font-weight: 600; font-size: 14px; letter-spacing: 0.18em; text-transform: uppercase; }
+.sh-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 20px; }
+.prod { display: flex; flex-direction: column; }
+.prod[hidden] { display: none; }
+.prod .ph { position: relative; aspect-ratio: 4 / 5; overflow: hidden; margin: 18px 18px 0; border: 1px solid var(--c); }
+.prod .ph img { width: 100%; height: 100%; object-fit: cover; transition: transform 300ms ease; }
+.prod.capi .ph img { object-fit: contain; padding: 8%; box-sizing: border-box; background: #120404; }
+.prod:hover .ph img { transform: scale(1.03); }
+.pid { position: absolute; top: 8px; left: 8px; padding: 2px 8px; background: #000000; font-weight: 600; font-size: 11px; letter-spacing: 0.14em; color: var(--c); }
+.bd { padding: 14px 18px 20px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.cat { font-weight: 600; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--c); }
+.nm { font-weight: 700; font-size: 21px; line-height: 1.15; letter-spacing: 0.04em; text-transform: uppercase; }
+.pr { margin-top: auto; padding-top: 6px; font-weight: 700; font-size: 22px; }
+.add { margin-top: 10px; min-height: 46px; border: 0; background: var(--red); color: #000000; font-family: var(--font); font-weight: 700; font-size: 14px; letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer; clip-path: var(--step); }
+.add:hover { background: #FFFFFF; }
+.add.ok { background: #34CFB0; }
+.add.soon, .add:disabled { background: var(--slab); color: var(--dim); cursor: default; }
 .sizes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .sizes[hidden] { display: none; }
-.sz { flex: 1 0 auto; min-height: 40px; padding: 0 10px; border: 1px solid #3A2326; background: #090506; color: #F2ECE4; font-size: 13px; letter-spacing: 0.08em; cursor: pointer; }
-.sz:hover, .sz:focus-visible { border-color: #E8222A; color: #FF5A60; }
-.add.ok { background: #39D98A; border-color: #39D98A; color: #090506; }
-.cart-count { color: #FF5A60; }
-.cart-ov { position: fixed; inset: 0; z-index: 80; background: rgba(9, 5, 6, 0.62); opacity: 0; transition: opacity 200ms ease; }
+.sz { flex: 1 0 auto; min-height: 40px; padding: 0 10px; border: 1px solid var(--line); background: #000000; color: var(--red); font-family: var(--font); font-weight: 600; font-size: 13px; letter-spacing: 0.1em; cursor: pointer; }
+.cart-count { color: #FFFFFF; }
+.cart-ov { position: fixed; inset: 0; z-index: 96; background: rgba(0, 0, 0, 0.7); opacity: 0; transition: opacity 200ms ease; }
 .cart-ov.in { opacity: 1; }
-.cart-dr { position: fixed; top: 0; right: 0; bottom: 0; z-index: 81; width: min(440px, 100vw); box-sizing: border-box; display: flex; flex-direction: column; background: #0F0A0B; color: #F2ECE4; border-left: 1px solid #5A1E22; box-shadow: -20px 0 60px rgba(0, 0, 0, 0.5); transform: translateX(100%); transition: transform 220ms ease; font-family: Inter, system-ui, sans-serif; }
+.cart-dr { position: fixed; top: 0; right: 0; bottom: 0; z-index: 97; width: min(440px, 100vw); box-sizing: border-box; display: flex; flex-direction: column; background: var(--panel); color: var(--red); border-left: 2px solid var(--red); box-shadow: -20px 0 60px #000000; transform: translateX(100%); transition: transform 220ms ease; font-family: var(--font); }
 .cart-dr.in { transform: none; }
 .cart-dr[hidden], .cart-ov[hidden] { display: none; }
-.cart-h { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid #3A2326; font-size: 16px; letter-spacing: 0.12em; }
-.cart-h b { font-weight: 400; color: #FF5A60; }
-.cart-x { width: 44px; height: 44px; border: 1px solid #3A2326; background: transparent; color: #F2ECE4; font-size: 24px; line-height: 1; cursor: pointer; }
+.cart-h { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--line); font-weight: 700; font-size: 16px; letter-spacing: 0.18em; }
+.cart-h b { color: #FFFFFF; }
+.cart-x { width: 44px; height: 44px; border: 1px solid var(--line); background: transparent; color: var(--red); font-size: 24px; line-height: 1; cursor: pointer; }
 .cart-l { list-style: none; margin: 0; padding: 0 20px; overflow-y: auto; flex: 1; }
-.cart-l li { display: flex; gap: 12px; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid #241618; }
-.cart-l img { flex: 0 0 64px; width: 64px; height: 64px; object-fit: cover; background: #E3DED6; }
+.cart-l li { display: flex; gap: 12px; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid var(--faint); }
+.cart-l img { flex: 0 0 64px; width: 64px; height: 64px; object-fit: cover; }
+.cart-l li > b { font-size: 16px; }
+.cart-l li.cart-empty { display: block; padding: 28px 0; color: var(--dim); border: 0; }
 .ci { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-.cn { font-weight: 800; font-size: 15px; line-height: 1.3; }
-.cs { font-size: 12px; letter-spacing: 0.1em; color: #A89C95; }
-.cq { display: flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 14px; }
-.cq button { min-width: 34px; height: 34px; border: 1px solid #3A2326; background: #090506; color: #F2ECE4; font-size: 16px; cursor: pointer; }
-.cq .rm { margin-left: auto; min-width: 0; border: 0; background: none; color: #A89C95; font-size: 11px; letter-spacing: 0.12em; }
-.cq .rm:hover { color: #FF5A60; }
-.cart-l li > b { font-weight: 400; font-size: 15px; }
-.cart-l li.cart-empty { display: block; padding: 28px 0; color: #A89C95; border: 0; }
-.cart-f { padding: 18px 20px 22px; border-top: 1px solid #3A2326; }
-.cart-t { display: flex; justify-content: space-between; align-items: baseline; font-size: 15px; letter-spacing: 0.1em; }
-.cart-t b { font-weight: 400; font-size: 22px; }
-.cart-note { margin: 8px 0 0; font-size: 13px; color: #A89C95; }
-.cart-go { width: 100%; margin-top: 14px; min-height: 52px; border: 0; background: #C81D25; color: #FFFFFF; font-family: Inter, sans-serif; font-weight: 800; font-size: 17px; cursor: pointer; }
-.cart-go:hover { background: #E8222A; }
+.cn { font-weight: 700; font-size: 16px; line-height: 1.25; text-transform: uppercase; letter-spacing: 0.04em; }
+.cs { font-size: 13px; letter-spacing: 0.1em; color: var(--dim); }
+.cq { display: flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 15px; }
+.cq button { min-width: 34px; height: 34px; border: 1px solid var(--line); background: #000000; color: var(--red); font-size: 16px; cursor: pointer; }
+.cq .rm { margin-left: auto; min-width: 0; border: 0; background: none; color: var(--dim); font-size: 12px; letter-spacing: 0.14em; }
+.cart-f { padding: 18px 20px 22px; border-top: 1px solid var(--line); }
+.cart-t { display: flex; justify-content: space-between; align-items: baseline; font-weight: 600; font-size: 15px; letter-spacing: 0.16em; }
+.cart-t b { font-size: 24px; }
+.cart-note { margin: 8px 0 0; font-size: 14px; color: var(--dim); }
+.cart-go { width: 100%; margin-top: 14px; min-height: 52px; border: 0; background: var(--red); color: #000000; font-family: var(--font); font-weight: 700; font-size: 16px; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; clip-path: var(--step); }
+.cart-go:hover { background: #FFFFFF; }
 .cart-go:disabled { opacity: 0.45; cursor: default; }
-.cart-msg { margin: 10px 0 0; min-height: 1em; font-size: 14px; line-height: 1.5; color: #E8A33A; }
-.cart-msg a { color: #FF5A60; }
-.cart-toast { position: fixed; left: 50%; bottom: 24px; z-index: 82; max-width: calc(100vw - 32px); box-sizing: border-box; display: flex; gap: 14px; align-items: center; padding: 12px 16px; background: #0F0A0B; border: 1px solid #39D98A; font-size: 13px; letter-spacing: 0.08em; color: #F2ECE4; transform: translate(-50%, 160%); transition: transform 250ms ease; }
+.cart-msg { margin: 10px 0 0; min-height: 1em; font-size: 15px; line-height: 1.5; color: #F2C14E; }
+.cart-msg a { color: var(--red); }
+.cart-toast { position: fixed; left: 50%; bottom: 28px; z-index: 98; max-width: calc(100vw - 40px); box-sizing: border-box; display: flex; gap: 14px; align-items: center; padding: 12px 18px; background: var(--panel); border: 1px solid #34CFB0; font-weight: 600; font-size: 14px; letter-spacing: 0.12em; color: var(--red); transform: translate(-50%, 180%); transition: transform 250ms ease; }
 .cart-toast.in { transform: translate(-50%, 0); }
-.cart-toast button { border: 0; background: none; color: #39D98A; font: inherit; letter-spacing: 0.12em; white-space: nowrap; cursor: pointer; }
+.cart-toast button { border: 0; background: none; color: #34CFB0; font: inherit; letter-spacing: 0.14em; white-space: nowrap; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .cart-dr, .cart-ov, .cart-toast { transition: none; } }
-/* the product room: cream paper and red ink, as in Oppie's America and ALL POWER */
-.room { --pi: #3A0A0D; --pd: #7A4A47; --pr: #CE121E; --pl: #E2C8C2; --pp: #FBF6F3; position: relative; color: var(--pi); background-color: #F4ECE6; background-image: linear-gradient(rgba(110, 8, 14, 0.055) 1px, transparent 1px), linear-gradient(90deg, rgba(110, 8, 14, 0.055) 1px, transparent 1px); background-size: 48px 48px; border-top: 3px solid #CE121E; border-bottom: 3px solid #CE121E; }
-.room a { color: var(--pi); }
-.room a:hover { color: var(--pr); }
-.room .chip { background: var(--pp); border-color: var(--pl); color: var(--pi); }
-.room .chip span { color: var(--pd); }
-.room .chip.on { background: var(--pr); border-color: var(--pr); color: #FFFFFF; }
-.room .chip.on span { color: #FFE3E4; }
-.room .prod { background: var(--pp); border-color: var(--pl); color: var(--pi); }
-.room .prod:hover { border-color: var(--pr); }
-.room .ph { border-bottom-color: var(--pl); }
-/* prints keep their own colours and sit in a white mat, like prints on a wall */
-.room .ph.photo { background: #FFFFFF; padding: 12px; box-sizing: border-box; }
-.room .ph.photo img { outline: 1px solid #D9C9C3; box-shadow: 0 8px 18px -10px rgba(58, 10, 13, 0.5); }
-.room .ph.photo .pid { top: 16px; left: 18px; background: var(--pr); color: #FFFFFF; }
-.room .prod:hover .ph.photo img { transform: none; }
-.room .cat { color: var(--pr); }
-.room .pr { color: var(--pi); }
-.room .add { border-color: var(--pi); color: var(--pi); }
-.room .add:hover { background: var(--pi); color: var(--pp); }
-.add:disabled, .room .add:disabled { opacity: 0.45; cursor: not-allowed; }
-.add:disabled:hover { background: transparent; color: #F2ECE4; }
-.room .add:disabled:hover { background: transparent; color: var(--pi); }
-.room .add.ok { background: #1E8A55; border-color: #1E8A55; color: #FFFFFF; }
-.room .sz { background: var(--pp); border-color: var(--pl); color: var(--pi); }
-.room .sz:hover, .room .sz:focus-visible { border-color: var(--pr); color: var(--pr); }
-
-/* no scan lines: the CRT line overlay, the rolling band and the red bars across the portraits are off */
-.ov-lines, .ov-grain, .ov-band, .it-bscan { display: none !important; }
 </style>
 </head>
 <body>
-<div style="position: relative; background: #090506; color: #F2ECE4; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.55">
-
-<div aria-hidden="true">
-  <div class="ov-lines"></div>
-  <div class="ov-grain"></div>
-  <div class="ov-band"></div>
-  <div class="inst inst-ruler"><i></i></div>
-  <div class="inst inst-hex mn"><div>ITEM<br>0001<br>TEE<br>0004<br>CAP<br>0001<br>PRT<br>0019<br>A3<br>5D07<br>C0DE<br>1848<br>1871<br>1917<br>2089<br>77F1<br>0B2E<br>ITEM<br>0001<br>TEE<br>0004<br>CAP<br>0001<br>PRT<br>0019<br>A3<br>5D07<br>C0DE<br>1848<br>1871<br>1917<br>2089<br>77F1<br>0B2E</div></div>
-  <div class="inst inst-x"><i></i></div>
-</div>
-
-<header class="tbar">
-  <div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; padding-top: 12px; padding-bottom: 12px">
-    <a href="/" style="display: flex; align-items: center; gap: 14px">
-      <img src="/assets/logo_tia_full.webp" alt="TIA logo" style="width: 54px; height: auto">
-      <span class="mn" style="font-size: 17px; line-height: 1.15; letter-spacing: 0.06em">TECHNICAL INVARIANCE<br>AUTHORITY</span>
-    </a>
-    <nav aria-label="Main" class="mn" style="display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 15px; letter-spacing: 0.1em">
-      <a href="/archive/">ARCHIVE</a>
-      <a href="/arcade/">ARCADE</a>
-      <a href="/watch/">WATCH</a>
-      <a href="/dispatches/">DISPATCHES</a>
-      <a href="/shop/" aria-current="page" style="color: #FF5A60; border-bottom: 2px solid #E8222A">SHOP</a>
-    </nav>
-    <a href="#cart" id="cart-btn" aria-haspopup="dialog" class="mn" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px; border: 1px solid #3A2326; font-size: 14px; letter-spacing: 0.12em">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.8h7.8a2 2 0 0 0 2-1.6L21 8H6"></path><circle cx="10" cy="20" r="1.4"></circle><circle cx="17" cy="20" r="1.4"></circle></svg>
-      CART · <span class="cart-count">0</span>
-    </a>
-  </div>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="dk-frame" aria-hidden="true"><svg class="dk-c tl" aria-hidden="true" viewBox="0 0 90 90"><path d="M0 0H34V6H6V34H0Z" fill="#FF2A2A"/><path d="M13 90V31H22V22H31V13H90" fill="none" stroke="#FF2A2A" stroke-width="1.5"/><rect x="36" y="36" width="9" height="9" transform="rotate(45 40.5 40.5)" fill="#FF2A2A"/></svg><svg class="dk-c tr" aria-hidden="true" viewBox="0 0 90 90"><path d="M0 0H34V6H6V34H0Z" fill="#FF2A2A"/><path d="M13 90V31H22V22H31V13H90" fill="none" stroke="#FF2A2A" stroke-width="1.5"/><rect x="36" y="36" width="9" height="9" transform="rotate(45 40.5 40.5)" fill="#FF2A2A"/></svg><svg class="dk-c bl" aria-hidden="true" viewBox="0 0 90 90"><path d="M0 0H34V6H6V34H0Z" fill="#FF2A2A"/><path d="M13 90V31H22V22H31V13H90" fill="none" stroke="#FF2A2A" stroke-width="1.5"/><rect x="36" y="36" width="9" height="9" transform="rotate(45 40.5 40.5)" fill="#FF2A2A"/></svg><svg class="dk-c br" aria-hidden="true" viewBox="0 0 90 90"><path d="M0 0H34V6H6V34H0Z" fill="#FF2A2A"/><path d="M13 90V31H22V22H31V13H90" fill="none" stroke="#FF2A2A" stroke-width="1.5"/><rect x="36" y="36" width="9" height="9" transform="rotate(45 40.5 40.5)" fill="#FF2A2A"/></svg><i class="fd l"></i><i class="fd r"></i><i class="fd t"></i><i class="fd b"></i></div>
+<div class="dk-page">
+<header class="dk-head">
+  <nav aria-label="Main" class="dk-nav">
+    <div class="dk-nl"><a href="/archive/" style="--c: #FF2A2A"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">I</span>Archive</a><a href="/arcade/" style="--c: #F2C14E"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">II</span>Arcade</a><span class="tri" aria-hidden="true"></span></div>
+    <a class="dk-logo" href="/"><img src="/assets/logo_tia_full.webp" alt="" width="58" height="48"><span>Technical Invariance Authority</span></a>
+    <div class="dk-nr"><span class="tri" aria-hidden="true"></span><a href="/watch/" style="--c: #4DA3FF"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">III</span>Watch</a><a href="/dispatches/" style="--c: #34CFB0"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">IV</span>Dispatches</a><a href="/shop/" aria-current="page" style="--c: #FF8C42"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">V</span>Shop</a></div>
+  </nav>
+  <button type="button" class="dk-strip" aria-expanded="false" aria-controls="dk-key" title="What the colours mean"><span style="background: #FF2A2A"></span><span style="background: #F2C14E"></span><span style="background: #FF6B3D"></span><span style="background: #FF4FA3"></span><span style="background: #B48CFF"></span><span style="background: #34CFB0"></span><span style="background: #4DA3FF"></span><span style="background: #F3EDE5"></span><b class="sr">What the colours mean</b></button>
+  <div id="dk-key" class="dk-key" hidden><div class="dk-key-in"><p class="lb">The colours</p><p>Each Marxist tendency has its own colour, on its cards, plinths, chips and timeline bars.</p><ul><li style="--c: #FF2A2A"><i class="dm" aria-hidden="true"></i>Founders</li><li style="--c: #F2C14E"><i class="dm" aria-hidden="true"></i>Second International</li><li style="--c: #FF6B3D"><i class="dm" aria-hidden="true"></i>Bolsheviks</li><li style="--c: #FF4FA3"><i class="dm" aria-hidden="true"></i>Spartacists</li><li style="--c: #B48CFF"><i class="dm" aria-hidden="true"></i>Western Marxism</li><li style="--c: #34CFB0"><i class="dm" aria-hidden="true"></i>Council communism</li><li style="--c: #4DA3FF"><i class="dm" aria-hidden="true"></i>Communist left</li><li style="--c: #F3EDE5"><i class="dm" aria-hidden="true"></i>Marxistische Gruppe</li></ul><p class="lb" style="margin-top: 14px">Other thinkers, by group</p><ul><li style="--c: #B48CFF"><i class="dm" aria-hidden="true"></i>Philosophers</li><li style="--c: #FF8C42"><i class="dm" aria-hidden="true"></i>Bourgeois revolutions</li><li style="--c: #4DA3FF"><i class="dm" aria-hidden="true"></i>Economists</li><li style="--c: #34CFB0"><i class="dm" aria-hidden="true"></i>Early socialists</li><li style="--c: #B5ADA8"><i class="dm" aria-hidden="true"></i>Anarchists</li><li style="--c: #F2C14E"><i class="dm" aria-hidden="true"></i>Revisionists</li><li style="--c: #F3EDE5"><i class="dm" aria-hidden="true"></i>Orthodox centre</li><li style="--c: #C9824A"><i class="dm" aria-hidden="true"></i>Stalinist line</li><li style="--c: #FF6FB5"><i class="dm" aria-hidden="true"></i>Chinese line</li><li style="--c: #4CC96B"><i class="dm" aria-hidden="true"></i>National liberation</li></ul><button type="button" class="dk-key-x" aria-label="Close">×</button></div></div>
 </header>
-
-<div aria-hidden="true" class="mn" style="overflow: hidden; border-bottom: 1px solid #2B1B1D; background: #100A0B; font-size: 13px; letter-spacing: 0.16em; color: #A89C95; padding: 8px 0">
-  <div class="it-ticker">
-    <span style="padding-right: 56px; white-space: nowrap">TIA SUPPLY DEPOT /// DROP 01: STORM HEAVEN /// 4 TEES · 1 CAP · 22 PRINTS /// PRINTED TO ORDER /// NO WASTE STOCK /// SHOP.INVARIANCETECH.INFO ///</span>
-    <span style="padding-right: 56px; white-space: nowrap">TIA SUPPLY DEPOT /// DROP 01: STORM HEAVEN /// 4 TEES · 1 CAP · 22 PRINTS /// PRINTED TO ORDER /// NO WASTE STOCK /// SHOP.INVARIANCETECH.INFO ///</span>
-  </div>
+<main id="main">
+<div class="dk-main">
+  <section class="dk-hero">
+    <p class="dk-kick" style="color: #FF8C42"><i class="dm" aria-hidden="true" style="--c: #FF8C42"></i>V · Shop<i class="dm" aria-hidden="true" style="--c: #FF8C42"></i></p>
+    <h1 class="dk-h1">Shop</h1>
+    <p class="dk-lede">The emblem cap and five posters as A3 prints, $15 each, printed to order.</p>
+    <div class="sh-bar"><span id="shop-status"><span class="dot"></span>Store opening soon</span><a href="#cart" id="cart-btn" aria-haspopup="dialog">Cart · <span class="cart-count">0</span></a></div>
+  </section>
+  <section class="dk-sec">
+    <div class="dk-sh" style="--c: #FF8C42"><div class="dk-sh-r" aria-hidden="true"><span class="tri"></span><i class="dm" aria-hidden="true"></i><span class="bdg">I</span><i class="dm" aria-hidden="true"></i><span class="tri"></span></div><h2>The cap and the prints</h2><p class="dk-sh-l">Checkout, shipping and tax are handled by Fourthwall.</p></div>
+    <div class="sh-grid">
+<div class="dk-panel prod capi" data-sku="cap" data-type="cap" style="--c: #FF2A2A"><div class="dk-flute"></div><div class="ph"><img loading="lazy" decoding="async" src="/assets/cap_emblem.webp" alt="Washed black cap with the red embroidered emblem"><span class="pid">No. 01</span></div><div class="bd"><span class="cat">Headwear · embroidered</span><span class="nm">Emblem Cap</span><span class="pr">$15</span><button type="button" class="add">Add to cart</button></div></div>
+<div class="dk-panel prod" data-sku="print-05" data-type="print" style="--c: #FF2A2A"><div class="dk-flute"></div><div class="ph"><img loading="lazy" decoding="async" src="/assets/p_mon_lenin_head.webp" alt="Poster: Monumental, a giant red Lenin head with a father and children"><span class="pid">No. 02</span></div><div class="bd"><span class="cat">Monumental · A3 print</span><span class="nm">The Head</span><span class="pr">$15</span><button type="button" class="add">Add to cart</button></div></div>
+<div class="dk-panel prod" data-sku="print-03" data-type="print" style="--c: #FF2A2A"><div class="dk-flute"></div><div class="ph"><img loading="lazy" decoding="async" src="/assets/p_mon_motherland_flags.webp" alt="Poster: Monumental, the Motherland Calls between rows of red flags"><span class="pid">No. 03</span></div><div class="bd"><span class="cat">Monumental · A3 print</span><span class="nm">The Motherland Calls</span><span class="pr">$15</span><button type="button" class="add">Add to cart</button></div></div>
+<div class="dk-panel prod" data-sku="print-15" data-type="print" style="--c: #FF4FA3"><div class="dk-flute"></div><div class="ph"><img loading="lazy" decoding="async" src="/assets/p_rom_romantics.webp" alt="Poster: Make more Romantics, a red flag among bougainvillea"><span class="pid">No. 04</span></div><div class="bd"><span class="cat">Romantic · A3 print</span><span class="nm">Make More Romantics</span><span class="pr">$15</span><button type="button" class="add">Add to cart</button></div></div>
+<div class="dk-panel prod" data-sku="print-16" data-type="print" style="--c: #4DA3FF"><div class="dk-flute"></div><div class="ph"><img loading="lazy" decoding="async" src="/assets/p_audit_no_country.webp" alt="Poster: The Audit, 195 borders, 1 class, over a red world map"><span class="pid">No. 05</span></div><div class="bd"><span class="cat">The Audit · A3 print</span><span class="nm">195 Borders. 1 Class.</span><span class="pr">$15</span><button type="button" class="add">Add to cart</button></div></div>
+<div class="dk-panel prod" data-sku="print-18" data-type="print" style="--c: #34CFB0"><div class="dk-flute"></div><div class="ph"><img loading="lazy" decoding="async" src="/assets/p_raise_it_higher.webp" alt="Poster: Raise it higher, two workers raising a red flag"><span class="pid">No. 06</span></div><div class="bd"><span class="cat">Series 03 · A3 print</span><span class="nm">Raise It Higher</span><span class="pr">$15</span><button type="button" class="add">Add to cart</button></div></div>
+    </div>
+  </section>
 </div>
-
-<section style="position: relative; overflow: hidden; border-bottom: 1px solid #2B1B1D">
-  <div aria-hidden="true" class="sec-bg" style="background-image: url('/assets/bg_shop.webp')"></div>
-  <div class="wrap" style="padding-top: clamp(48px, 6vw, 88px); padding-bottom: clamp(40px, 5vw, 72px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px 48px">
-    <div style="flex: 1 1 520px; min-width: 0">
-      <span class="tag">FILE 04 · SHOP</span>
-      <h1 class="dh it-glitch" style="margin: 18px 0 0; font-size: clamp(38px, 5.2vw, 84px); line-height: 0.98; color: #F2ECE4">TIA SUPPLY DEPOT</h1>
-      <p class="src">SRC: DROP 01 · 28 ITEMS · PRINTED TO ORDER, CHECKOUT BY FOURTHWALL</p>
-      <div style="margin-top: 30px; padding: 22px; background: rgba(9, 5, 6, 0.82); border: 1px solid #5A1E22; max-width: 560px">
-        <span id="shop-status" class="mn" style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; letter-spacing: 0.14em; color: #E8A33A"><span class="dot" style="background: #E8A33A; box-shadow: 0 0 8px rgba(232, 163, 58, 0.8)"></span>DROP 01 · STORE OPENING SOON</span>
-        <p class="dh glow-r" style="margin: 10px 0 0; font-size: clamp(26px, 2.9vw, 40px); line-height: 1.05; color: #FF5A60">STORM HEAVEN</p>
-        <p style="margin: 12px 0 0; color: #DCD2CA">The name is Marx's, from his 1871 letter on the Paris Commune. Four tees and the emblem cap, plus every poster as a print.</p>
-      </div>
-    </div>
-    <div class="spec it-rv" style="flex: 1 1 420px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 16px; box-sizing: border-box; border: 1px solid #3A2326">
-      <img src="/assets/tee_forge.webp" alt="The Forge tee: a statue carving itself under the emblem" style="width: 100%; aspect-ratio: 1; object-fit: contain">
-      <img src="/assets/tee_storm_serpent.webp" alt="Storm Heaven tee with a statue wrestling a serpent" style="width: 100%; aspect-ratio: 1; object-fit: contain">
-    </div>
-  </div>
-</section>
-
-<section class="room">
-  <div class="wrap" style="padding-top: 36px; padding-bottom: clamp(56px, 7vw, 96px)">
-    <div role="group" aria-label="Filter products" style="display: flex; flex-wrap: wrap; gap: 8px">
-      <button type="button" class="chip on" data-f="all" aria-pressed="true">ALL<span>28</span></button>
-      <button type="button" class="chip" data-f="tee" aria-pressed="false">TEES<span>4</span></button>
-      <button type="button" class="chip" data-f="cap" aria-pressed="false">HEADWEAR<span>1</span></button>
-      <button type="button" class="chip" data-f="print" aria-pressed="false">PRINTS<span>22</span></button>
-      <button type="button" class="chip" data-f="digital" aria-pressed="false">DIGITAL<span>1</span></button>
-    </div>
-
-    <div class="shop-grp">
-    <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px; margin-top: 36px; border-bottom: 2px solid var(--pi); padding-bottom: 10px">
-      <p class="mn" style="margin: 0; font-size: 20px; letter-spacing: 0.1em">CLOTHING</p>
-      <p class="mn" style="margin: 0; font-size: 13px; letter-spacing: 0.12em; color: var(--pd)">5 ITEMS · BLACK · S — 4XL</p>
-    </div>
-    <div class="g5" style="margin-top: 18px">
-      <div class="prod it-rv" data-sku="tee-02" data-type="tee" data-prices='{"S":25,"M":25,"L":25,"XL":25,"2XL":27,"3XL":29,"4XL":31}'><div class="ph spec"><img loading="lazy" decoding="async" src="/assets/tee_storm_serpent.webp" alt="Storm Heaven tee: a statue wrestling a serpent under the emblem"><span class="pid mn">ITEM 01</span></div><div class="bd"><span class="cat mn">TEE · STORM HEAVEN</span><span class="nm">Storm Heaven!</span><span class="pr mn">From $25</span><button type="button" class="add">Choose size</button></div></div>
-      <div class="prod it-rv" data-sku="tee-03" data-type="tee" data-prices='{"S":25,"M":25,"L":25,"XL":25,"2XL":27,"3XL":29,"4XL":31}'><div class="ph spec"><img loading="lazy" decoding="async" src="/assets/tee_forge.webp" alt="The Forge tee: a statue carving itself with a hammer under the emblem"><span class="pid mn">ITEM 02</span></div><div class="bd"><span class="cat mn">TEE</span><span class="nm">Builder of the Future.</span><span class="pr mn">From $25</span><button type="button" class="add">Choose size</button></div></div>
-      <div class="prod it-rv" data-sku="tee-04" data-type="tee" data-prices='{"S":25,"M":25,"L":25,"XL":25,"2XL":27,"3XL":29,"4XL":31}'><div class="ph spec"><img loading="lazy" decoding="async" src="/assets/tee_red_earth.webp" alt="Red Earth tee: a stone head rising behind a red planet"><span class="pid mn">ITEM 03</span></div><div class="bd"><span class="cat mn">TEE</span><span class="nm">The Spectre of Communism</span><span class="pr mn">From $25</span><button type="button" class="add">Choose size</button></div></div>
-      <div class="prod it-rv" data-sku="tee-05" data-type="tee" data-prices='{"S":25,"M":25,"L":25,"XL":25,"2XL":27,"3XL":29,"4XL":31}'><div class="ph spec"><img loading="lazy" decoding="async" src="/assets/tee_lenin_moon.webp" alt="Lenin Moon tee: a Lenin head rising like the moon over apartment blocks"><span class="pid mn">ITEM 04</span></div><div class="bd"><span class="cat mn">TEE</span><span class="nm">Lenin, the red Moon in the Sky</span><span class="pr mn">From $25</span><button type="button" class="add">Choose size</button></div></div>
-      <div class="prod it-rv" data-sku="cap" data-type="cap"><div class="ph photo"><img loading="lazy" decoding="async" src="/assets/cap_emblem.webp" alt="Washed black cap with the red embroidered emblem"><span class="pid mn">ITEM 05</span></div><div class="bd"><span class="cat mn">HEADWEAR · EMBROIDERED</span><span class="nm">Emblem Cap</span><span class="pr mn">$20</span><button type="button" class="add">Add to cart</button></div></div>
-    </div>
-    </div>
-
-    <div class="shop-grp">
-    <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px; margin-top: 56px; border-bottom: 2px solid var(--pi); padding-bottom: 10px">
-      <p class="mn" style="margin: 0; font-size: 20px; letter-spacing: 0.1em">POSTER PRINTS</p>
-      <p class="mn" style="margin: 0; font-size: 13px; letter-spacing: 0.12em; color: var(--pd)">22 PRINTS · A3 · MATTE</p>
-    </div>
-    <div class="g5" style="margin-top: 18px">
-      <div class="prod it-rv"><div class="ph photo"><img loading="lazy" decoding="async" src="/assets/p_mon_moon.webp" alt="Poster: Monumental, a Lenin head rising like the moon over apartment blocks"><span class="pid mn">PRT 01</span></div><div class="bd"><span class="cat mn">MONUMENTAL</span><span class="nm">Lenin Moon</span><span class="pr mn">$18</span><button type="button" class="add">Add to cart</button></div></div>
-      <div class="prod it-rv"><div class="ph photo"><img loading="lazy" decoding="async" src="/assets/p_mon_magnitogorsk.webp" alt="Poster: Monumental, the Rear to Front monument in Magnitogorsk"><span class="pid mn">PRT 02</span></div><div class="bd"><span class="cat mn">MONUMENTAL</span><span class="nm">Magnitogorsk</span><span class="pr mn">$18</span><button type="button" class="add">Add to cart</button></div></div>
-      <div class="prod it-rv"><div class="ph photo"><img loading="lazy" decoding="async" src="/assets/p_mon_motherland_flags.webp" alt="Poster: Monumental, the Motherland Calls between rows of red flags"><span class="pid mn">PRT 03</span></div><div class="bd"><span class="cat mn">MONUMENTAL</span><span class="nm">The Motherland Calls</span><span class="pr mn">$18</span><button type="button" class="add">Add to cart</button></div></div>
-      <div class="prod it-rv"><div class="ph photo"><img loading="lazy" decoding="async" src="/assets/p_mon_motherland_sunset.webp" alt="Poster: Monumental, the Motherland Calls in an orange sunset"><span class="pid mn">PRT 04</span></div><div class="bd"><span class="cat mn">MONUMENTAL</span><span class="nm">Motherland at Dusk</span><span class="pr mn">$18</span><button type="button" class="add">Add to cart</button></div></div>
-      <div class="prod it-rv"><div class="ph photo"><img loading="lazy" decoding="async" src="/assets/p_mon_lenin_head.webp" alt="Poster: Monumental, a giant red Lenin head with a father and children"><span class="pid mn">PRT 05</span></div><div class="bd"><span class="cat mn">MONUMENTAL</span><span class="nm">The Head</span><span class="pr mn">$18</span><button type="button" class="add">Add to cart</button></div></div>
-      <div class="prod it-rv"><div class="ph photo"><img loading="lazy" decoding="async" src="/assets/p_mon_marx_chemnitz.webp" alt="Poster: Monumental, the Karl Marx monument in Chemnitz"><span class="pid mn">PRT 06</span></div><div class="bd"><span class="cat mn">MONUMENTAL</span><span class="nm">Chemnitz</span><span class="pr mn">$18</span><button type="button" class="add">Add to cart</button></div></div>
-      <div class="prod it-rv"><div class="ph photo"><img loading="lazy" decoding="async" src="/assets/p_mon_worker_kolkhoz.webp" alt="Poster: Monumental, Worker and Kolkhoz Woman in sepia"><span class="pid mn">PRT 07</span></div><div class="bd"><span class="cat mn">MONUMENTAL</span><span class="nm">Worker and Kolkhoz Woman</span><span class="pr mn">$18</span><button type="button" class="add">Add to cart</button></div></div>
-      <div class="prod it-rv"><div class="ph photo"><img loading="lazy" decoding="async" src="/assets/p_mon_motherland_bw.webp" alt="Poster: Monumental, Mamayev Kurgan in black and white"><span class="pid mn">PRT 08</span></div><div class="bd"><span class="cat mn">MONUMENTAL</span><span class="nm">Mamayev Kurgan</span><span class="pr mn">$18</span><button type="button" class="add">Add to cart</button></div></div>
-      <div class="prod it-rv"><div class="ph photo"><img loading="lazy" decoding="async" src="/assets/p_mon_towers.webp" alt="Poster: Monumental, twin towers lit with the hammer and sickle"><span class="pid mn">PRT 09</span></div><div class="bd"><span class="cat mn">MONUMENTAL</span><span class="nm">Towers</span><span class="pr mn">$18</span><button type="button" class="add">Add to cart</button></div></div>
-      <div class="prod it-rv"><div class="ph photo"><img loading="lazy" decoding="async" src="/assets/p_mon_tiananmen.webp" alt="Poster: Monumental, fireworks over Tiananmen"><span class="pid mn">PRT 10</span></div><div class="bd"><span class="cat mn">MONUMENTAL</span><span class="nm">Tiananmen</span><span class="pr mn">$18</span><button type="button" class="add">Add to cart</button></div></div>
-      <div class="prod it-rv"><div class="ph photo"><img loading="lazy" decoding="async" src="/assets/p_hp_napoleon.webp" alt="Poster: Historically progressive, Napoleon at the bridge of Arcole"><span class="pid mn">PRT 11</span></div><div class="bd"><span class="cat mn">HISTORICALLY PROGRESSIVE</span><span class="nm">Arcole</span><span class="pr mn">$18</span><button type="button" class="add">Add to cart</button></div></div>
-      <div class="prod it-rv"><div class="ph photo"><img loading="lazy" decoding="async" src="/assets/p_hp_marianne.webp" alt="Poster: Historically progressive, Marianne with the tricolour and a musket"><span class="pid mn">PRT 12</span></div><div class="bd"><span class="cat mn">HISTORICALLY PROGRESSIVE</span><span class="nm">Marianne</span><span class="pr mn">$18</span><button type="button" class="add">Add to cart</button></div></div>
-      <div class="prod it-rv"><div class="ph photo"><img loading="lazy" decoding="async" src="/assets/p_rom_come_back.webp" alt="Poster: Come back to me, a soldier and a woman in a shawl embracing"><span class="pid mn">PRT 13</span></div><div class="bd"><span class="cat mn">ROMANTIC</span><span class="nm">Come Back to Me</span><span class="pr mn">$18</span><button type="button" class="add">Add to cart</button></div></div>
-      <div class="prod it-rv"><div class="ph photo"><img loading="lazy" decoding="async" src="/assets/p_rom_five_year.webp" alt="Poster: Our five-year plan, a soldier, a woman and a child in the snow"><span class="pid mn">PRT 14</span></div><div class="bd"><span class="cat mn">ROMANTIC</span><span class="nm">Our Five-Year Plan</span><span class="pr mn">$18</span><button type="button" class="add">Add to cart</button></div></div>
-      <div class="prod it-rv"><div class="ph photo"><img loading="lazy" decoding="async" src="/assets/p_rom_romantics.webp" alt="Poster: Make more Romantics, a red flag among bougainvillea"><span class="pid mn">PRT 15</span></div><div class="bd"><span class="cat mn">ROMANTIC</span><span class="nm">Make More Romantics</span><span class="pr mn">$18</span><button type="button" class="add">Add to cart</button></div></div>
-      <div class="prod it-rv"><div class="ph photo"><img loading="lazy" decoding="async" src="/assets/p_audit_no_country.webp" alt="Poster: The Audit, 195 borders, 1 class, over a red world map"><span class="pid mn">PRT 16</span></div><div class="bd"><span class="cat mn">THE AUDIT</span><span class="nm">195 Borders. 1 Class.</span><span class="pr mn">$18</span><button type="button" class="add">Add to cart</button></div></div>
-      <div class="prod it-rv"><div class="ph photo"><img loading="lazy" decoding="async" src="/assets/p_nine_days.webp" alt="Poster: Nine days, a red Lenin head over the city"><span class="pid mn">PRT 17</span></div><div class="bd"><span class="cat mn">SERIES 03</span><span class="nm">Nine Days</span><span class="pr mn">$18</span><button type="button" class="add">Add to cart</button></div></div>
-      <div class="prod it-rv"><div class="ph photo"><img loading="lazy" decoding="async" src="/assets/p_raise_it_higher.webp" alt="Poster: Raise it higher, two workers raising a red flag"><span class="pid mn">PRT 18</span></div><div class="bd"><span class="cat mn">SERIES 03</span><span class="nm">Raise It Higher</span><span class="pr mn">$18</span><button type="button" class="add">Add to cart</button></div></div>
-      <div class="prod it-rv"><div class="ph photo"><img loading="lazy" decoding="async" src="/assets/p_share_the_land.webp" alt="Poster: Share the land, the Technate of America map in red"><span class="pid mn">PRT 19</span></div><div class="bd"><span class="cat mn">SERIES 03</span><span class="nm">Share the Land</span><span class="pr mn">$18</span><button type="button" class="add">Add to cart</button></div></div>
-      <div class="prod it-rv"><div class="ph photo"><img loading="lazy" decoding="async" src="/assets/p_min_marx.webp" alt="Poster: Karl Marx, a red hex-pixel bust on black, 1818 to 1883"><span class="pid mn">PRT 20</span></div><div class="bd"><span class="cat mn">DOSSIERS</span><span class="nm">Karl Marx</span><span class="pr mn">$18</span><button type="button" class="add">Add to cart</button></div></div>
-      <div class="prod it-rv"><div class="ph photo"><img loading="lazy" decoding="async" src="/assets/p_min_luxemburg.webp" alt="Poster: Rosa Luxemburg, a red hex-pixel bust on black, 1871 to 1919"><span class="pid mn">PRT 21</span></div><div class="bd"><span class="cat mn">DOSSIERS</span><span class="nm">Rosa Luxemburg</span><span class="pr mn">$18</span><button type="button" class="add">Add to cart</button></div></div>
-      <div class="prod it-rv"><div class="ph photo"><img loading="lazy" decoding="async" src="/assets/p_min_bukharin.webp" alt="Poster: Nikolai Bukharin, a red hex-pixel bust on black, 1888 to 1938"><span class="pid mn">PRT 22</span></div><div class="bd"><span class="cat mn">DOSSIERS</span><span class="nm">Nikolai Bukharin</span><span class="pr mn">$18</span><button type="button" class="add">Add to cart</button></div></div>
-      <div class="prod it-rv" style="border-color: var(--pr)">
-        <div class="ph" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 12px; box-sizing: border-box; background: #FFFFFF">
-          <img loading="lazy" decoding="async" src="/assets/p_mon_lenin_head.webp" alt="" style="object-fit: cover"><img loading="lazy" decoding="async" src="/assets/p_audit_no_country.webp" alt="" style="object-fit: cover"><img loading="lazy" decoding="async" src="/assets/p_rom_come_back.webp" alt="" style="object-fit: cover"><img loading="lazy" decoding="async" src="/assets/p_hp_napoleon.webp" alt="" style="object-fit: cover">
-          <span class="mn" style="position: absolute; left: 20px; bottom: 20px; padding: 5px 9px; background: #C81D25; color: #FFFFFF; font-size: 12px; letter-spacing: 0.12em">ALL 22 · HI-RES</span>
-        </div>
-        <div class="bd"><span class="cat mn">DIGITAL · INSTANT</span><span class="nm">The Full Wall</span><span class="pr mn">$9</span><button type="button" class="add">Add to cart</button></div>
-      </div>
-    </div>
-    </div>
-
-    <div class="mn" style="display: flex; flex-wrap: wrap; gap: 12px 32px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--pl); font-size: 14px; letter-spacing: 0.12em; color: var(--pd)">
-      <span>PRINTED TO ORDER</span>
-      <span>NO WASTE STOCK</span>
-      <span>CHECKOUT BY FOURTHWALL</span>
-      <span>SHOP.INVARIANCETECH.INFO</span>
-    </div>
-  </div>
-</section>
-
-<footer style="border-top: 1px solid #2B1B1D; background: #090506">
-  <div class="wrap mn" style="padding-top: 28px; padding-bottom: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; font-size: 14px; letter-spacing: 0.1em; color: #A89C95">
-    <span style="display: flex; align-items: center; gap: 12px"><img loading="lazy" decoding="async" src="/assets/emblem_globe.webp" alt="" aria-hidden="true" style="width: 48px; height: auto">© 2026 TECHNICAL INVARIANCE AUTHORITY</span>
-    <span>INVARIANCETECH.INFO/SHOP</span>
+</main>
+<footer class="dk-foot">
+  <div class="dk-strip" aria-hidden="true"><span style="background: #FF2A2A"></span><span style="background: #F2C14E"></span><span style="background: #FF6B3D"></span><span style="background: #FF4FA3"></span><span style="background: #B48CFF"></span><span style="background: #34CFB0"></span><span style="background: #4DA3FF"></span><span style="background: #F3EDE5"></span></div>
+  <div class="dk-foot-in">
+    <svg aria-hidden="true" width="150" height="65" viewBox="0 0 150 65"><path d="M75.0 64.0L13.0 64.0 M75.0 64.0L31.0 56.2 M75.0 64.0L16.7 42.8 M75.0 64.0L36.3 41.7 M75.0 64.0L27.5 24.1 M75.0 64.0L46.3 29.8 M75.0 64.0L44.0 10.3 M75.0 64.0L59.7 22.1 M75.0 64.0L64.2 2.9 M75.0 64.0L75.0 19.4 M75.0 64.0L85.8 2.9 M75.0 64.0L90.3 22.1 M75.0 64.0L106.0 10.3 M75.0 64.0L103.7 29.8 M75.0 64.0L122.5 24.1 M75.0 64.0L113.7 41.7 M75.0 64.0L133.3 42.8 M75.0 64.0L119.0 56.2 M75.0 64.0L137.0 64.0" stroke="#FF2A2A" stroke-width="1.5"/><path d="M5.0 64.0A70 70 0 0 1 145.0 64.0" fill="none" stroke="#FF2A2A" stroke-width="1.5"/><circle cx="75.0" cy="64" r="9" fill="#FF2A2A"/></svg>
+    <img src="/assets/emblem_globe.webp" alt="" width="80" height="41">
+    <p class="lb">MMXXVI · Technical Invariance Authority</p>
+    <p>Texts are in the public domain or under free licences.</p>
+    <nav aria-label="Elsewhere" class="dk-foot-nav"><a href="/archive/">Archive</a><a href="/arcade/">Arcade</a><a href="/watch/">Watch</a><a href="/dispatches/">Dispatches</a><a href="/shop/">Shop</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a><a href="https://technicalinvariance.substack.com" rel="noopener">Substack ↗</a></nav>
   </div>
 </footer>
-
 </div>
-<script src="/assets/shop.js" defer></script>
-<script src="/assets/tia-media.js" defer></script>
+<script src="/assets/deco.js?v=2cf538e5" defer></script>
+<script src="/assets/shop.js?v=73e50e98" defer></script>
 </body>
 </html>

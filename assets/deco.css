@@ -30,8 +30,8 @@ button, input, select { font-family: var(--font); }
 
 /* header */
 .dk-head { position: relative; z-index: 20; max-width: 1360px; margin: 0 auto; padding: 18px 24px 0; }
-.dk-nav { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 26px; font-weight: 600; font-size: 15px; letter-spacing: 0.22em; text-transform: uppercase; }
-.dk-nl, .dk-nr { display: flex; align-items: center; gap: 28px; }
+.dk-nav { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 22px; font-weight: 600; font-size: 15px; letter-spacing: 0.18em; text-transform: uppercase; }
+.dk-nl, .dk-nr { display: flex; align-items: center; gap: 22px; }
 .dk-nav > div a { display: inline-flex; align-items: center; gap: 10px; padding: 10px 0; white-space: nowrap; }
 .dk-nav > div a .dm { --s: 8px; }
 .dk-nav > div a .n { opacity: 0.6; }
@@ -49,16 +49,16 @@ button.dk-strip:hover span, button.dk-strip[aria-expanded="true"] span { transfo
 .dk-key li { display: inline-flex; align-items: center; gap: 9px; color: var(--c); }
 .dk-key p { margin: 0; } .dk-key p + p { margin-top: 6px; }
 .dk-key-x { position: absolute; top: 6px; right: 8px; width: 44px; height: 44px; border: 0; background: none; color: var(--red); font-size: 28px; cursor: pointer; }
-@media (max-width: 900px) {
+@media (max-width: 1180px) {
   .dk-nav { grid-template-columns: 1fr; gap: 6px; justify-items: center; }
   .dk-logo { order: -1; }
   .dk-nl, .dk-nr { gap: 20px; justify-content: center; flex-wrap: wrap; }
   .dk-nav .tri { display: none; }
   .dk-nav > div { display: contents; }
-  .dk-nav { grid-template-columns: repeat(2, auto); justify-content: center; column-gap: 22px; }
+  .dk-nav { grid-template-columns: repeat(5, auto); justify-content: center; column-gap: 26px; }
   .dk-logo { grid-column: 1 / -1; }
 }
-@media (max-width: 700px) { .dk-head { padding: 12px 6px 0; } .dk-nav { font-size: 13px; letter-spacing: 0.16em; } }
+@media (max-width: 700px) { .dk-head { padding: 12px 6px 0; } .dk-nav { font-size: 13px; letter-spacing: 0.14em; grid-template-columns: repeat(2, auto); column-gap: 22px; } .dk-nr a:last-child { grid-column: 1 / -1; justify-self: center; } }
 
 /* footer */
 .dk-foot { max-width: 1360px; margin: 0 auto; padding: 96px 24px 40px; }

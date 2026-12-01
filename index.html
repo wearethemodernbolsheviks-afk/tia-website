@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/deco.css?v=c28e450f">
+<link rel="stylesheet" href="/assets/deco.css?v=8614b126">
 <style>
 
 .hm-arch { position: relative; width: 100%; max-width: 900px; aspect-ratio: 900 / 592; }
@@ -86,6 +86,63 @@
 .hm-games a:hover b { color: #FFFFFF; }
 @media (max-width: 700px) { .hm-wall { margin: 0 -6px; } .hm-pw img { width: 150px; height: 188px; margin-right: 14px; } .hm-stats b { font-size: 46px; } }
 @media (prefers-reduced-motion: reduce) { .hm-pw { animation: none; } .hm-wall { overflow-x: auto; } }
+
+.sh-bar { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 22px; }
+#shop-status { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #F2C14E; }
+#shop-status .dot { display: inline-block; width: 8px; height: 8px; background: currentColor; transform: rotate(45deg); }
+#cart-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 20px; border: 1px solid var(--red); font-weight: 600; font-size: 14px; letter-spacing: 0.18em; text-transform: uppercase; }
+.sh-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 20px; }
+.prod { display: flex; flex-direction: column; }
+.prod[hidden] { display: none; }
+.prod .ph { position: relative; aspect-ratio: 4 / 5; overflow: hidden; margin: 18px 18px 0; border: 1px solid var(--c); }
+.prod .ph img { width: 100%; height: 100%; object-fit: cover; transition: transform 300ms ease; }
+.prod.capi .ph img { object-fit: contain; padding: 8%; box-sizing: border-box; background: #120404; }
+.prod:hover .ph img { transform: scale(1.03); }
+.pid { position: absolute; top: 8px; left: 8px; padding: 2px 8px; background: #000000; font-weight: 600; font-size: 11px; letter-spacing: 0.14em; color: var(--c); }
+.bd { padding: 14px 18px 20px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.cat { font-weight: 600; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--c); }
+.nm { font-weight: 700; font-size: 21px; line-height: 1.15; letter-spacing: 0.04em; text-transform: uppercase; }
+.pr { margin-top: auto; padding-top: 6px; font-weight: 700; font-size: 22px; }
+.add { margin-top: 10px; min-height: 46px; border: 0; background: var(--red); color: #000000; font-family: var(--font); font-weight: 700; font-size: 14px; letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer; clip-path: var(--step); }
+.add:hover { background: #FFFFFF; }
+.add.ok { background: #34CFB0; }
+.add.soon, .add:disabled { background: var(--slab); color: var(--dim); cursor: default; }
+.sizes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.sizes[hidden] { display: none; }
+.sz { flex: 1 0 auto; min-height: 40px; padding: 0 10px; border: 1px solid var(--line); background: #000000; color: var(--red); font-family: var(--font); font-weight: 600; font-size: 13px; letter-spacing: 0.1em; cursor: pointer; }
+.cart-count { color: #FFFFFF; }
+.cart-ov { position: fixed; inset: 0; z-index: 96; background: rgba(0, 0, 0, 0.7); opacity: 0; transition: opacity 200ms ease; }
+.cart-ov.in { opacity: 1; }
+.cart-dr { position: fixed; top: 0; right: 0; bottom: 0; z-index: 97; width: min(440px, 100vw); box-sizing: border-box; display: flex; flex-direction: column; background: var(--panel); color: var(--red); border-left: 2px solid var(--red); box-shadow: -20px 0 60px #000000; transform: translateX(100%); transition: transform 220ms ease; font-family: var(--font); }
+.cart-dr.in { transform: none; }
+.cart-dr[hidden], .cart-ov[hidden] { display: none; }
+.cart-h { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--line); font-weight: 700; font-size: 16px; letter-spacing: 0.18em; }
+.cart-h b { color: #FFFFFF; }
+.cart-x { width: 44px; height: 44px; border: 1px solid var(--line); background: transparent; color: var(--red); font-size: 24px; line-height: 1; cursor: pointer; }
+.cart-l { list-style: none; margin: 0; padding: 0 20px; overflow-y: auto; flex: 1; }
+.cart-l li { display: flex; gap: 12px; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid var(--faint); }
+.cart-l img { flex: 0 0 64px; width: 64px; height: 64px; object-fit: cover; }
+.cart-l li > b { font-size: 16px; }
+.cart-l li.cart-empty { display: block; padding: 28px 0; color: var(--dim); border: 0; }
+.ci { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.cn { font-weight: 700; font-size: 16px; line-height: 1.25; text-transform: uppercase; letter-spacing: 0.04em; }
+.cs { font-size: 13px; letter-spacing: 0.1em; color: var(--dim); }
+.cq { display: flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 15px; }
+.cq button { min-width: 34px; height: 34px; border: 1px solid var(--line); background: #000000; color: var(--red); font-size: 16px; cursor: pointer; }
+.cq .rm { margin-left: auto; min-width: 0; border: 0; background: none; color: var(--dim); font-size: 12px; letter-spacing: 0.14em; }
+.cart-f { padding: 18px 20px 22px; border-top: 1px solid var(--line); }
+.cart-t { display: flex; justify-content: space-between; align-items: baseline; font-weight: 600; font-size: 15px; letter-spacing: 0.16em; }
+.cart-t b { font-size: 24px; }
+.cart-note { margin: 8px 0 0; font-size: 14px; color: var(--dim); }
+.cart-go { width: 100%; margin-top: 14px; min-height: 52px; border: 0; background: var(--red); color: #000000; font-family: var(--font); font-weight: 700; font-size: 16px; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; clip-path: var(--step); }
+.cart-go:hover { background: #FFFFFF; }
+.cart-go:disabled { opacity: 0.45; cursor: default; }
+.cart-msg { margin: 10px 0 0; min-height: 1em; font-size: 15px; line-height: 1.5; color: #F2C14E; }
+.cart-msg a { color: var(--red); }
+.cart-toast { position: fixed; left: 50%; bottom: 28px; z-index: 98; max-width: calc(100vw - 40px); box-sizing: border-box; display: flex; gap: 14px; align-items: center; padding: 12px 18px; background: var(--panel); border: 1px solid #34CFB0; font-weight: 600; font-size: 14px; letter-spacing: 0.12em; color: var(--red); transform: translate(-50%, 180%); transition: transform 250ms ease; }
+.cart-toast.in { transform: translate(-50%, 0); }
+.cart-toast button { border: 0; background: none; color: #34CFB0; font: inherit; letter-spacing: 0.14em; white-space: nowrap; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .cart-dr, .cart-ov, .cart-toast { transition: none; } }
 </style>
 </head>
 <body>
@@ -96,7 +153,7 @@
   <nav aria-label="Main" class="dk-nav">
     <div class="dk-nl"><a href="/archive/" style="--c: #FF2A2A"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">I</span>Archive</a><a href="/arcade/" style="--c: #F2C14E"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">II</span>Arcade</a><span class="tri" aria-hidden="true"></span></div>
     <a class="dk-logo" href="/"><img src="/assets/logo_tia_full.webp" alt="" width="58" height="48"><span>Technical Invariance Authority</span></a>
-    <div class="dk-nr"><span class="tri" aria-hidden="true"></span><a href="/watch/" style="--c: #4DA3FF"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">III</span>Watch</a><a href="/dispatches/" style="--c: #34CFB0"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">IV</span>Dispatches</a></div>
+    <div class="dk-nr"><span class="tri" aria-hidden="true"></span><a href="/watch/" style="--c: #4DA3FF"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">III</span>Watch</a><a href="/dispatches/" style="--c: #34CFB0"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">IV</span>Dispatches</a><a href="/shop/" style="--c: #FF8C42"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">V</span>Shop</a></div>
   </nav>
   <button type="button" class="dk-strip" aria-expanded="false" aria-controls="dk-key" title="What the colours mean"><span style="background: #FF2A2A"></span><span style="background: #F2C14E"></span><span style="background: #FF6B3D"></span><span style="background: #FF4FA3"></span><span style="background: #B48CFF"></span><span style="background: #34CFB0"></span><span style="background: #4DA3FF"></span><span style="background: #F3EDE5"></span><b class="sr">What the colours mean</b></button>
   <div id="dk-key" class="dk-key" hidden><div class="dk-key-in"><p class="lb">The colours</p><p>Each Marxist tendency has its own colour, on its cards, plinths, chips and timeline bars.</p><ul><li style="--c: #FF2A2A"><i class="dm" aria-hidden="true"></i>Founders</li><li style="--c: #F2C14E"><i class="dm" aria-hidden="true"></i>Second International</li><li style="--c: #FF6B3D"><i class="dm" aria-hidden="true"></i>Bolsheviks</li><li style="--c: #FF4FA3"><i class="dm" aria-hidden="true"></i>Spartacists</li><li style="--c: #B48CFF"><i class="dm" aria-hidden="true"></i>Western Marxism</li><li style="--c: #34CFB0"><i class="dm" aria-hidden="true"></i>Council communism</li><li style="--c: #4DA3FF"><i class="dm" aria-hidden="true"></i>Communist left</li><li style="--c: #F3EDE5"><i class="dm" aria-hidden="true"></i>Marxistische Gruppe</li></ul><p class="lb" style="margin-top: 14px">Other thinkers, by group</p><ul><li style="--c: #B48CFF"><i class="dm" aria-hidden="true"></i>Philosophers</li><li style="--c: #FF8C42"><i class="dm" aria-hidden="true"></i>Bourgeois revolutions</li><li style="--c: #4DA3FF"><i class="dm" aria-hidden="true"></i>Economists</li><li style="--c: #34CFB0"><i class="dm" aria-hidden="true"></i>Early socialists</li><li style="--c: #B5ADA8"><i class="dm" aria-hidden="true"></i>Anarchists</li><li style="--c: #F2C14E"><i class="dm" aria-hidden="true"></i>Revisionists</li><li style="--c: #F3EDE5"><i class="dm" aria-hidden="true"></i>Orthodox centre</li><li style="--c: #C9824A"><i class="dm" aria-hidden="true"></i>Stalinist line</li><li style="--c: #FF6FB5"><i class="dm" aria-hidden="true"></i>Chinese line</li><li style="--c: #4CC96B"><i class="dm" aria-hidden="true"></i>National liberation</li></ul><button type="button" class="dk-key-x" aria-label="Close">×</button></div></div>
@@ -112,7 +169,7 @@
     <form class="hm-q" role="search" action="/archive/" method="get"><label for="hm-q" class="sr">Search the archive</label><input id="hm-q" class="dk-input" name="q" type="search" autocomplete="off" placeholder="Search the archive"><button class="dk-btn alt" type="submit">Search</button></form>
   </section>
 
-  <section class="hm-stats" aria-label="The archive in numbers"><div class="dk-panel" style="--c: #FF2A2A"><div class="dk-flute"></div><div class="in"><b>16</b><span>Marxists</span></div></div><div class="dk-panel" style="--c: #B48CFF"><div class="dk-flute"></div><div class="in"><b>45</b><span>Other thinkers</span></div></div><div class="dk-panel" style="--c: #34CFB0"><div class="dk-flute"></div><div class="in"><b>83</b><span>Full texts</span></div></div><div class="dk-panel" style="--c: #F2C14E"><div class="dk-flute"></div><div class="in"><b>11,609</b><span>Works listed</span></div></div></section>
+  <section class="hm-stats" aria-label="The archive in numbers"><div class="dk-panel" style="--c: #FF2A2A"><div class="dk-flute"></div><div class="in"><b>17</b><span>Marxists</span></div></div><div class="dk-panel" style="--c: #B48CFF"><div class="dk-flute"></div><div class="in"><b>45</b><span>Other thinkers</span></div></div><div class="dk-panel" style="--c: #34CFB0"><div class="dk-flute"></div><div class="in"><b>83</b><span>Full texts</span></div></div><div class="dk-panel" style="--c: #F2C14E"><div class="dk-flute"></div><div class="in"><b>11,622</b><span>Works listed</span></div></div></section>
 
   <section class="hm-today" aria-label="Today">
     <div class="dk-panel" id="dk-continue" style="--c: #FF2A2A"><div class="dk-flute"></div><div class="hm-in">
@@ -127,8 +184,8 @@
   </section>
 
   <section class="dk-sec" id="index">
-    <div class="dk-sh" style="--c: #FF2A2A"><div class="dk-sh-r" aria-hidden="true"><span class="tri"></span><i class="dm" aria-hidden="true"></i><span class="bdg">I</span><i class="dm" aria-hidden="true"></i><span class="tri"></span></div><h2>Index of Marxists</h2><p class="dk-sh-l">16 Marxists in 8 tendencies, each with every known work listed by date.</p><a class="dk-sh-a" href="/archive/">Full index →</a></div>
-    <ul class="hm-legend" aria-label="Tendencies"><li style="--c: #FF2A2A"><i class="dm" aria-hidden="true"></i>Founders · 2</li><li style="--c: #F2C14E"><i class="dm" aria-hidden="true"></i>Second International · 1</li><li style="--c: #FF6B3D"><i class="dm" aria-hidden="true"></i>Bolsheviks · 4</li><li style="--c: #FF4FA3"><i class="dm" aria-hidden="true"></i>Spartacists · 3</li><li style="--c: #B48CFF"><i class="dm" aria-hidden="true"></i>Western Marxism · 1</li><li style="--c: #34CFB0"><i class="dm" aria-hidden="true"></i>Council communism · 3</li><li style="--c: #4DA3FF"><i class="dm" aria-hidden="true"></i>Communist left · 1</li><li style="--c: #F3EDE5"><i class="dm" aria-hidden="true"></i>Marxistische Gruppe · 1</li></ul>
+    <div class="dk-sh" style="--c: #FF2A2A"><div class="dk-sh-r" aria-hidden="true"><span class="tri"></span><i class="dm" aria-hidden="true"></i><span class="bdg">I</span><i class="dm" aria-hidden="true"></i><span class="tri"></span></div><h2>Index of Marxists</h2><p class="dk-sh-l">17 Marxists in 8 tendencies, each with every known work listed by date.</p><a class="dk-sh-a" href="/archive/">Full index →</a></div>
+    <ul class="hm-legend" aria-label="Tendencies"><li style="--c: #FF2A2A"><i class="dm" aria-hidden="true"></i>Founders · 2</li><li style="--c: #F2C14E"><i class="dm" aria-hidden="true"></i>Second International · 1</li><li style="--c: #FF6B3D"><i class="dm" aria-hidden="true"></i>Bolsheviks · 4</li><li style="--c: #FF4FA3"><i class="dm" aria-hidden="true"></i>Spartacists · 3</li><li style="--c: #B48CFF"><i class="dm" aria-hidden="true"></i>Western Marxism · 1</li><li style="--c: #34CFB0"><i class="dm" aria-hidden="true"></i>Council communism · 3</li><li style="--c: #4DA3FF"><i class="dm" aria-hidden="true"></i>Communist left · 2</li><li style="--c: #F3EDE5"><i class="dm" aria-hidden="true"></i>Marxistische Gruppe · 1</li></ul>
     <div class="hm-busts">
         <a href="/archive/marx/" style="--c: #FF2A2A"><img src="/assets/hexl/marx.webp" alt="Hex-pixel bust of Marx" loading="lazy" decoding="async"><span class="dk-plinth"></span><span class="n">Marx</span><span class="tg">FOUNDER</span></a>
         <a href="/archive/engels/" style="--c: #FF2A2A"><img src="/assets/hexl/engels.webp" alt="Hex-pixel bust of Engels" loading="lazy" decoding="async"><span class="dk-plinth"></span><span class="n">Engels</span><span class="tg">FOUNDER</span></a>
@@ -145,6 +202,7 @@
         <a href="/archive/pannekoek/" style="--c: #34CFB0"><img src="/assets/hexl/pannekoek.webp" alt="Hex-pixel bust of Anton Pannekoek" loading="lazy" decoding="async"><span class="dk-plinth"></span><span class="n">Pannekoek</span><span class="tg">COUNCIL COMMUNISM</span></a>
         <a href="/archive/mattick/" style="--c: #34CFB0"><img src="/assets/hexl/mattick.webp" alt="Hex-pixel bust of Paul Mattick" loading="lazy" decoding="async"><span class="dk-plinth"></span><span class="n">Mattick</span><span class="tg">COUNCIL COMMUNISM</span></a>
         <a href="/archive/bordiga/" style="--c: #4DA3FF"><img src="/assets/hexl/bordiga.webp" alt="Hex-pixel bust of Bordiga" loading="lazy" decoding="async"><span class="dk-plinth"></span><span class="n">Bordiga</span><span class="tg">COMMUNIST LEFT</span></a>
+        <a href="/archive/damen/" style="--c: #4DA3FF"><img src="/assets/hexl/damen.webp" alt="Hex-pixel bust of Onorato Damen" loading="lazy" decoding="async"><span class="dk-plinth"></span><span class="n">Damen</span><span class="tg">COMMUNIST LEFT</span></a>
         <a href="/archive/gegenstandpunkt/" style="--c: #F3EDE5"><img src="/assets/hexl/gegenstandpunkt.webp" alt="The GegenStandpunkt Verlag mark in red hexagons" loading="lazy" decoding="async"><span class="dk-plinth"></span><span class="n">GegenStandpunkt</span><span class="tg">MARXISTISCHE GRUPPE</span></a>
     </div>
   </section>
@@ -157,7 +215,7 @@
       <a href="/archive/collections/second-international/" class="row col" style="--c: #F2C14E"><span class="sw" aria-hidden="true" style="background: #F2C14E"></span><span class="y" style="min-width: 44px">III</span><span class="ti">SECOND INTERNATIONAL</span><span class="ld"></span><span>1889 — 1914</span><span class="st" style="color: #F2C14E">[20 WORKS]</span></a>
       <a href="/archive/collections/lenin-and-october/" class="row col" style="--c: #FF6B3D"><span class="sw" aria-hidden="true" style="background: #FF6B3D"></span><span class="y" style="min-width: 44px">IV</span><span class="ti">LENIN AND OCTOBER</span><span class="ld"></span><span>1894 — 1924</span><span class="st" style="color: #FF6B3D">[15 WORKS]</span></a>
       <a href="/archive/collections/the-german-left/" class="row col" style="--c: #FF4FA3"><span class="sw" aria-hidden="true" style="background: #FF4FA3"></span><span class="y" style="min-width: 44px">V</span><span class="ti">THE GERMAN LEFT</span><span class="ld"></span><span>1898 — 1919</span><span class="st" style="color: #FF4FA3">[12 WORKS]</span></a>
-      <a href="/archive/collections/the-communist-left/" class="row col" style="--c: #4DA3FF"><span class="sw" aria-hidden="true" style="background: #4DA3FF"></span><span class="y" style="min-width: 44px">VI</span><span class="ti">THE COMMUNIST LEFT</span><span class="ld"></span><span>1912 — 1970</span><span class="st" style="color: #4DA3FF">[19 WORKS]</span></a>
+      <a href="/archive/collections/the-communist-left/" class="row col" style="--c: #4DA3FF"><span class="sw" aria-hidden="true" style="background: #4DA3FF"></span><span class="y" style="min-width: 44px">VI</span><span class="ti">THE COMMUNIST LEFT</span><span class="ld"></span><span>1912 — 1970</span><span class="st" style="color: #4DA3FF">[32 WORKS]</span></a>
       <div class="row col" style="--c: #4CC96B"><span class="sw" aria-hidden="true" style="background: #4CC96B"></span><span class="y" style="min-width: 44px">VII</span><span class="ti">BEYOND EUROPE</span><span class="ld"></span><span>1919 —</span><span class="st wait">[IN PREPARATION]</span></div>
     </div>
   </section>
@@ -172,6 +230,16 @@
     <div class="dk-sh" style="--c: #4DA3FF"><div class="dk-sh-r" aria-hidden="true"><span class="tri"></span><i class="dm" aria-hidden="true"></i><span class="bdg">IV</span><i class="dm" aria-hidden="true"></i><span class="tri"></span></div><h2>Arcade</h2><p class="dk-sh-l">Five browser games. Free, no account.</p><a class="dk-sh-a" href="/arcade/">Open the arcade →</a></div>
     <div class="hm-games"><a class="dk-panel" href="/arcade/plan1/" style="--c: #4CC96B"><div class="dk-flute"></div><div class="in"><span class="rn" aria-hidden="true">I</span><b>Plan/1</b><p>Run an economy without money for five years.</p><em>Three minutes · Play →</em></div></a><a class="dk-panel" href="/arcade/behind-jupiter/" style="--c: #4DA3FF"><div class="dk-flute"></div><div class="in"><span class="rn" aria-hidden="true">II</span><b>Behind Jupiter</b><p>An arcade shooter set in the world of USSR 2089.</p><em>Four minutes · Play →</em></div></a><a class="dk-panel" href="/arcade/red-moon/" style="--c: #FF2A2A"><div class="dk-flute"></div><div class="in"><span class="rn" aria-hidden="true">III</span><b>Red Moon Terminal</b><p>Decode seven packets and recover the missing log.</p><em>Saved on your device · Play →</em></div></a><a class="dk-panel" href="/arcade/wither/" style="--c: #B48CFF"><div class="dk-flute"></div><div class="in"><span class="rn" aria-hidden="true">IV</span><b>Wither</b><p>Make the state wither away in twelve terms.</p><em>One decree a term · Play →</em></div></a><a class="dk-panel" href="/arcade/all-power/" style="--c: #F2C14E"><div class="dk-flute"></div><div class="in"><span class="rn" aria-hidden="true">V</span><b>All Power</b><p>Collect sunlight, from one rooftop panel to the whole universe.</p><em>Incremental · Play →</em></div></a></div>
   </section>
+
+  <section class="dk-sec" id="shop">
+    <div class="dk-sh" style="--c: #FF8C42"><div class="dk-sh-r" aria-hidden="true"><span class="tri"></span><i class="dm" aria-hidden="true"></i><span class="bdg">V</span><i class="dm" aria-hidden="true"></i><span class="tri"></span></div><h2>Shop</h2><p class="dk-sh-l">The emblem cap and five posters as A3 prints, $15 each.</p><a class="dk-sh-a" href="/shop/">Open the shop →</a></div>
+    <div class="sh-grid"><a class="dk-panel prod capi" href="/shop/" style="--c: #FF2A2A"><div class="dk-flute"></div><div class="ph"><img loading="lazy" decoding="async" src="/assets/cap_emblem.webp" alt="Washed black cap with the red embroidered emblem"></div><div class="bd"><span class="cat">Headwear · embroidered</span><span class="nm">Emblem Cap</span><span class="pr">$15</span></div></a>
+<a class="dk-panel prod" href="/shop/" style="--c: #FF2A2A"><div class="dk-flute"></div><div class="ph"><img loading="lazy" decoding="async" src="/assets/p_mon_lenin_head.webp" alt="Poster: Monumental, a giant red Lenin head with a father and children"></div><div class="bd"><span class="cat">Monumental · A3 print</span><span class="nm">The Head</span><span class="pr">$15</span></div></a>
+<a class="dk-panel prod" href="/shop/" style="--c: #FF2A2A"><div class="dk-flute"></div><div class="ph"><img loading="lazy" decoding="async" src="/assets/p_mon_motherland_flags.webp" alt="Poster: Monumental, the Motherland Calls between rows of red flags"></div><div class="bd"><span class="cat">Monumental · A3 print</span><span class="nm">The Motherland Calls</span><span class="pr">$15</span></div></a>
+<a class="dk-panel prod" href="/shop/" style="--c: #FF4FA3"><div class="dk-flute"></div><div class="ph"><img loading="lazy" decoding="async" src="/assets/p_rom_romantics.webp" alt="Poster: Make more Romantics, a red flag among bougainvillea"></div><div class="bd"><span class="cat">Romantic · A3 print</span><span class="nm">Make More Romantics</span><span class="pr">$15</span></div></a>
+<a class="dk-panel prod" href="/shop/" style="--c: #4DA3FF"><div class="dk-flute"></div><div class="ph"><img loading="lazy" decoding="async" src="/assets/p_audit_no_country.webp" alt="Poster: The Audit, 195 borders, 1 class, over a red world map"></div><div class="bd"><span class="cat">The Audit · A3 print</span><span class="nm">195 Borders. 1 Class.</span><span class="pr">$15</span></div></a>
+<a class="dk-panel prod" href="/shop/" style="--c: #34CFB0"><div class="dk-flute"></div><div class="ph"><img loading="lazy" decoding="async" src="/assets/p_raise_it_higher.webp" alt="Poster: Raise it higher, two workers raising a red flag"></div><div class="bd"><span class="cat">Series 03 · A3 print</span><span class="nm">Raise It Higher</span><span class="pr">$15</span></div></a></div>
+  </section>
 </div>
 </main>
 <footer class="dk-foot">
@@ -181,7 +249,7 @@
     <img src="/assets/emblem_globe.webp" alt="" width="80" height="41">
     <p class="lb">MMXXVI · Technical Invariance Authority</p>
     <p>Texts are in the public domain or under free licences.</p>
-    <nav aria-label="Elsewhere" class="dk-foot-nav"><a href="/archive/">Archive</a><a href="/arcade/">Arcade</a><a href="/watch/">Watch</a><a href="/dispatches/">Dispatches</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a><a href="https://technicalinvariance.substack.com" rel="noopener">Substack ↗</a></nav>
+    <nav aria-label="Elsewhere" class="dk-foot-nav"><a href="/archive/">Archive</a><a href="/arcade/">Arcade</a><a href="/watch/">Watch</a><a href="/dispatches/">Dispatches</a><a href="/shop/">Shop</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a><a href="https://technicalinvariance.substack.com" rel="noopener">Substack ↗</a></nav>
   </div>
 </footer>
 </div>

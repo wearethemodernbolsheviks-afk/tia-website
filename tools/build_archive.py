@@ -44,7 +44,7 @@ DISPLAY = {'hegel': 'G. W. F. Hegel', 'marx': 'Karl Marx', 'engels': 'Friedrich 
            'lassalle': 'Ferdinand Lassalle', 'kautsky': 'Karl Kautsky', 'plekhanov': 'G. V. Plekhanov', 'lenin': 'V. I. Lenin', 'trotsky': 'Leon Trotsky',
            'luxemburg': 'Rosa Luxemburg', 'liebknecht': 'Karl Liebknecht', 'bukharin': 'N. I. Bukharin', 'lukacs': 'Georg Lukács', 'gramsci': 'Antonio Gramsci', 'bordiga': 'Amadeo Bordiga',
            'gegenstandpunkt': 'GegenStandpunkt', 'zetkin': 'Clara Zetkin', 'kollontai': 'Alexandra Kollontai',
-           'gorter': 'Herman Gorter', 'pannekoek': 'Anton Pannekoek', 'mattick': 'Paul Mattick', 'hilferding': 'Rudolf Hilferding'}
+           'gorter': 'Herman Gorter', 'pannekoek': 'Anton Pannekoek', 'mattick': 'Paul Mattick', 'hilferding': 'Rudolf Hilferding', 'damen': 'Onorato Damen'}
 
 
 # Full-colour posters used as moving backgrounds (no duotone).
@@ -52,7 +52,7 @@ POSTER = {'hegel': 'p_hp_napoleon', 'marx': 'p_mon_marx_chemnitz', 'engels': 'p_
           'lassalle': 'p_hp_marianne', 'kautsky': 'p_share_the_land', 'plekhanov': 'p_nine_days', 'lenin': 'p_mon_lenin_head', 'trotsky': 'p_raise_it_higher',
           'luxemburg': 'p_rom_romantics', 'liebknecht': 'p_rom_come_back', 'bukharin': 'p_mon_worker_kolkhoz', 'lukacs': 'p_mon_motherland_bw', 'gramsci': 'p_mon_motherland_bw', 'bordiga': 'p_audit_no_country',
           'gegenstandpunkt': 'p_mon_towers', 'zetkin': 'p_hp_marianne', 'kollontai': 'p_mon_motherland_flags',
-          'gorter': 'p_mon_moon', 'pannekoek': 'p_rom_five_year', 'mattick': 'p_mon_towers', 'hilferding': 'p_share_the_land'}
+          'gorter': 'p_mon_moon', 'pannekoek': 'p_rom_five_year', 'mattick': 'p_mon_towers', 'hilferding': 'p_share_the_land', 'damen': 'p_raise_it_higher'}
 AUTHOR_WALL = {
     'hegel': ['p_hp_marianne', 'p_hp_napoleon', 'p_mon_moon', 'p_mon_motherland_bw'],
     'marx': ['p_mon_magnitogorsk', 'p_mon_worker_kolkhoz', 'p_mon_motherland_bw', 'p_audit_no_country'],
@@ -1407,8 +1407,13 @@ def build_home(authors, works, cols, nm=None):
     {sec_head('IV', 'Arcade', 'Five browser games. Free, no account.', '#4DA3FF', ('Open the arcade', '/arcade/'))}
     <div class="hm-games">{game_tiles()}</div>
   </section>
+
+  <section class="dk-sec" id="shop">
+    {sec_head('V', 'Shop', f'The emblem cap and five posters as A3 prints, ${SHOP_PRICE} each.', '#FF8C42', ('Open the shop', '/shop/'))}
+    <div class="sh-grid">{shop_cards(home=True)}</div>
+  </section>
 </div>"""
-    out = page('Technical Invariance Authority', HOME_DESC, '/', body, css=HOME_CSS, script=False, active=None)
+    out = page('Technical Invariance Authority', HOME_DESC, '/', body, css=HOME_CSS + SHOP_CSS, script=False, active=None)
     (ROOT / 'index.html').write_text(out, encoding='utf-8')
 
 
@@ -1543,6 +1548,7 @@ BIB_SOURCE = {
     'pannekoek': 'Every work in the Pannekoek section of the Marxists Internet Archive.',
     'mattick': 'Every work in the Mattick section of the Marxists Internet Archive.',
     'hilferding': 'Every work in the Hilferding section of the Marxists Internet Archive.',
+    'damen': 'Every work in the Damen section of the Marxists Internet Archive.',
     'bordiga': 'Every English translation in the Bordiga section of the Marxists Internet Archive, the major post-war texts translated on the International Communist Party\'s site and on libcom, and the Italian originals on the Marxists Internet Archive that have no English version yet. His writings run to thousands of articles; more will be filed here as they are translated.',
 }
 MONTHS = {m: i for i, m in enumerate(['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'], 1)}
@@ -2726,6 +2732,108 @@ def build_onthisday(authors, byslug):
     return total
 
 
+SHOP_ITEMS = [('cap', 'cap', 'cap_emblem.webp', 'Washed black cap with the red embroidered emblem', 'Headwear · embroidered', 'Emblem Cap', '#FF2A2A', True),
+              ('print-05', 'print', 'p_mon_lenin_head.webp', 'Poster: Monumental, a giant red Lenin head with a father and children', 'Monumental · A3 print', 'The Head', '#FF2A2A', False),
+              ('print-03', 'print', 'p_mon_motherland_flags.webp', 'Poster: Monumental, the Motherland Calls between rows of red flags', 'Monumental · A3 print', 'The Motherland Calls', '#FF2A2A', False),
+              ('print-15', 'print', 'p_rom_romantics.webp', 'Poster: Make more Romantics, a red flag among bougainvillea', 'Romantic · A3 print', 'Make More Romantics', '#FF4FA3', False),
+              ('print-16', 'print', 'p_audit_no_country.webp', 'Poster: The Audit, 195 borders, 1 class, over a red world map', 'The Audit · A3 print', '195 Borders. 1 Class.', '#4DA3FF', False),
+              ('print-18', 'print', 'p_raise_it_higher.webp', 'Poster: Raise it higher, two workers raising a red flag', 'Series 03 · A3 print', 'Raise It Higher', '#34CFB0', False)]
+SHOP_PRICE = 15
+SHOP_CSS = """
+.sh-bar { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 22px; }
+#shop-status { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #F2C14E; }
+#shop-status .dot { display: inline-block; width: 8px; height: 8px; background: currentColor; transform: rotate(45deg); }
+#cart-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 20px; border: 1px solid var(--red); font-weight: 600; font-size: 14px; letter-spacing: 0.18em; text-transform: uppercase; }
+.sh-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 20px; }
+.prod { display: flex; flex-direction: column; }
+.prod[hidden] { display: none; }
+.prod .ph { position: relative; aspect-ratio: 4 / 5; overflow: hidden; margin: 18px 18px 0; border: 1px solid var(--c); }
+.prod .ph img { width: 100%; height: 100%; object-fit: cover; transition: transform 300ms ease; }
+.prod.capi .ph img { object-fit: contain; padding: 8%; box-sizing: border-box; background: #120404; }
+.prod:hover .ph img { transform: scale(1.03); }
+.pid { position: absolute; top: 8px; left: 8px; padding: 2px 8px; background: #000000; font-weight: 600; font-size: 11px; letter-spacing: 0.14em; color: var(--c); }
+.bd { padding: 14px 18px 20px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.cat { font-weight: 600; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--c); }
+.nm { font-weight: 700; font-size: 21px; line-height: 1.15; letter-spacing: 0.04em; text-transform: uppercase; }
+.pr { margin-top: auto; padding-top: 6px; font-weight: 700; font-size: 22px; }
+.add { margin-top: 10px; min-height: 46px; border: 0; background: var(--red); color: #000000; font-family: var(--font); font-weight: 700; font-size: 14px; letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer; clip-path: var(--step); }
+.add:hover { background: #FFFFFF; }
+.add.ok { background: #34CFB0; }
+.add.soon, .add:disabled { background: var(--slab); color: var(--dim); cursor: default; }
+.sizes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.sizes[hidden] { display: none; }
+.sz { flex: 1 0 auto; min-height: 40px; padding: 0 10px; border: 1px solid var(--line); background: #000000; color: var(--red); font-family: var(--font); font-weight: 600; font-size: 13px; letter-spacing: 0.1em; cursor: pointer; }
+.cart-count { color: #FFFFFF; }
+.cart-ov { position: fixed; inset: 0; z-index: 96; background: rgba(0, 0, 0, 0.7); opacity: 0; transition: opacity 200ms ease; }
+.cart-ov.in { opacity: 1; }
+.cart-dr { position: fixed; top: 0; right: 0; bottom: 0; z-index: 97; width: min(440px, 100vw); box-sizing: border-box; display: flex; flex-direction: column; background: var(--panel); color: var(--red); border-left: 2px solid var(--red); box-shadow: -20px 0 60px #000000; transform: translateX(100%); transition: transform 220ms ease; font-family: var(--font); }
+.cart-dr.in { transform: none; }
+.cart-dr[hidden], .cart-ov[hidden] { display: none; }
+.cart-h { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--line); font-weight: 700; font-size: 16px; letter-spacing: 0.18em; }
+.cart-h b { color: #FFFFFF; }
+.cart-x { width: 44px; height: 44px; border: 1px solid var(--line); background: transparent; color: var(--red); font-size: 24px; line-height: 1; cursor: pointer; }
+.cart-l { list-style: none; margin: 0; padding: 0 20px; overflow-y: auto; flex: 1; }
+.cart-l li { display: flex; gap: 12px; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid var(--faint); }
+.cart-l img { flex: 0 0 64px; width: 64px; height: 64px; object-fit: cover; }
+.cart-l li > b { font-size: 16px; }
+.cart-l li.cart-empty { display: block; padding: 28px 0; color: var(--dim); border: 0; }
+.ci { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.cn { font-weight: 700; font-size: 16px; line-height: 1.25; text-transform: uppercase; letter-spacing: 0.04em; }
+.cs { font-size: 13px; letter-spacing: 0.1em; color: var(--dim); }
+.cq { display: flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 15px; }
+.cq button { min-width: 34px; height: 34px; border: 1px solid var(--line); background: #000000; color: var(--red); font-size: 16px; cursor: pointer; }
+.cq .rm { margin-left: auto; min-width: 0; border: 0; background: none; color: var(--dim); font-size: 12px; letter-spacing: 0.14em; }
+.cart-f { padding: 18px 20px 22px; border-top: 1px solid var(--line); }
+.cart-t { display: flex; justify-content: space-between; align-items: baseline; font-weight: 600; font-size: 15px; letter-spacing: 0.16em; }
+.cart-t b { font-size: 24px; }
+.cart-note { margin: 8px 0 0; font-size: 14px; color: var(--dim); }
+.cart-go { width: 100%; margin-top: 14px; min-height: 52px; border: 0; background: var(--red); color: #000000; font-family: var(--font); font-weight: 700; font-size: 16px; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; clip-path: var(--step); }
+.cart-go:hover { background: #FFFFFF; }
+.cart-go:disabled { opacity: 0.45; cursor: default; }
+.cart-msg { margin: 10px 0 0; min-height: 1em; font-size: 15px; line-height: 1.5; color: #F2C14E; }
+.cart-msg a { color: var(--red); }
+.cart-toast { position: fixed; left: 50%; bottom: 28px; z-index: 98; max-width: calc(100vw - 40px); box-sizing: border-box; display: flex; gap: 14px; align-items: center; padding: 12px 18px; background: var(--panel); border: 1px solid #34CFB0; font-weight: 600; font-size: 14px; letter-spacing: 0.12em; color: var(--red); transform: translate(-50%, 180%); transition: transform 250ms ease; }
+.cart-toast.in { transform: translate(-50%, 0); }
+.cart-toast button { border: 0; background: none; color: #34CFB0; font: inherit; letter-spacing: 0.14em; white-space: nowrap; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .cart-dr, .cart-ov, .cart-toast { transition: none; } }
+"""
+
+
+def shop_cards(home=False):
+    out = []
+    for i, (sku, typ, img, alt, cat, name, c, cap) in enumerate(SHOP_ITEMS):
+        if home:
+            out.append(f'<a class="dk-panel prod{" capi" if cap else ""}" href="/shop/" style="--c: {c}"><div class="dk-flute"></div><div class="ph"><img loading="lazy" decoding="async" src="/assets/{img}" alt="{attr(alt)}"></div>'
+                       f'<div class="bd"><span class="cat">{cat}</span><span class="nm">{esc(name)}</span><span class="pr">${SHOP_PRICE}</span></div></a>')
+        else:
+            out.append(f'<div class="dk-panel prod{" capi" if cap else ""}" data-sku="{sku}" data-type="{typ}" style="--c: {c}"><div class="dk-flute"></div>'
+                       f'<div class="ph"><img loading="lazy" decoding="async" src="/assets/{img}" alt="{attr(alt)}"><span class="pid">No. {i + 1:02d}</span></div>'
+                       f'<div class="bd"><span class="cat">{cat}</span><span class="nm">{esc(name)}</span><span class="pr">${SHOP_PRICE}</span><button type="button" class="add">Add to cart</button></div></div>')
+    return '\n'.join(out)
+
+
+def build_shop():
+    body = f"""<div class="dk-main">
+  <section class="dk-hero">
+    <p class="dk-kick" style="color: #FF8C42">{dm('#FF8C42')}V · Shop{dm('#FF8C42')}</p>
+    <h1 class="dk-h1">Shop</h1>
+    <p class="dk-lede">The emblem cap and five posters as A3 prints, ${SHOP_PRICE} each, printed to order.</p>
+    <div class="sh-bar"><span id="shop-status"><span class="dot"></span>Store opening soon</span><a href="#cart" id="cart-btn" aria-haspopup="dialog">Cart · <span class="cart-count">0</span></a></div>
+  </section>
+  <section class="dk-sec">
+    {sec_head('I', 'The cap and the prints', 'Checkout, shipping and tax are handled by Fourthwall.', '#FF8C42')}
+    <div class="sh-grid">
+{shop_cards()}
+    </div>
+  </section>
+</div>"""
+    out = page('Shop · Technical Invariance Authority',
+               f'The TIA emblem cap and five posters as A3 prints, ${SHOP_PRICE} each, printed to order.',
+               '/shop/', body, css=SHOP_CSS, script=False, active='Shop',
+               scripts=f'<script src="/assets/shop.js?v={_v("assets/shop.js")}" defer></script>\n')
+    (ROOT / 'shop' / 'index.html').write_text(out, encoding='utf-8')
+
+
 def main():
     authors, byslug, works, cols = load()
     # clear old generated output so removed works disappear
@@ -2783,6 +2891,7 @@ def main():
     build_dispatches()
     build_arcade()
     build_404()
+    build_shop()
     print(f'  on this day: {build_onthisday(authors, byslug):,} dated items')
     build_catalogue_json(authors, byslug, works, cols, nm)
     nb = build_bibliography_json(authors)

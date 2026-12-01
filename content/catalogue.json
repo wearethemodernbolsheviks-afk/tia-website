@@ -209,6 +209,26 @@
       ]
     },
     {
+      "slug": "damen",
+      "mia": "https://www.marxists.org/archive/damen/index.htm",
+      "note": "Damen died in 1979, so his writings stay under copyright until the end of 2049. These entries link to the Marxists Internet Archive.",
+      "works": [
+        {"id": "damen-1943-the-russia-we-love-and-defend", "title": "The Russia We Love and Defend", "year": "1943", "kind": "link", "url": "https://www.marxists.org/archive/damen/1943/love-russia.htm", "cols": ["the-communist-left"]},
+        {"id": "damen-1946-bourgeois-violence-and-proletarian-defen", "title": "Bourgeois Violence and Proletarian Defence", "year": "1946", "kind": "link", "url": "https://www.marxists.org/archive/damen/1946/bourgeois-violence.htm", "cols": ["the-communist-left"]},
+        {"id": "damen-1951-centralised-party-yes-centralism-over-th", "title": "Centralised Party, Yes – Centralism over the Party, No!", "year": "1951", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/damen/1951/centralised.htm", "cols": ["the-communist-left"]},
+        {"id": "damen-1952-five-letters-and-an-outline-of-the-disag", "title": "Five Letters and an Outline of the Disagreement", "year": "1952", "kind": "link", "url": "https://www.marxists.org/archive/damen/1952/five-letters.htm", "cols": ["the-communist-left"]},
+        {"id": "damen-1952-points-of-disagreement-with-the-1952-pla", "title": "Points of Disagreement with the 1952 Platform", "year": "1952", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/damen/1952/disagreement.htm", "cols": ["the-communist-left"]},
+        {"id": "damen-1953-crisis-of-bordigism-maybe-but-not-a-cris", "title": "Crisis of Bordigism? Maybe, But Not a Crisis of the Italian Left", "year": "1953", "kind": "link", "url": "https://www.marxists.org/archive/damen/1953/crisis.htm", "cols": ["the-communist-left"]},
+        {"id": "damen-1966-bologna-1919-a-page-from-history", "title": "Bologna 1919: A Page From History", "year": "1966", "kind": "link", "url": "https://www.marxists.org/archive/damen/1966/bologna.htm", "cols": ["the-communist-left"]},
+        {"id": "damen-1966-we-defend-the-italian-left", "title": "We Defend the Italian Left", "year": "1966", "kind": "link", "url": "https://www.marxists.org/archive/damen/1966/defend.htm", "cols": ["the-communist-left"]},
+        {"id": "damen-1970-amadeo-bordiga-beyond-the-myth-and-the-r", "title": "Amadeo Bordiga – Beyond the Myth and the Rhetoric", "year": "1970", "kind": "link", "url": "https://www.marxists.org/archive/damen/1970/bordiga-obituary.htm", "cols": ["the-communist-left"]},
+        {"id": "damen-1972-the-irrational-in-the-world-of-the-super", "title": "The Irrational in the World of the Superstructure", "year": "1972", "kind": "link", "url": "https://www.marxists.org/archive/damen/1972/irrational.htm", "cols": ["the-communist-left"]},
+        {"id": "damen-1972-you-can-t-build-the-party-playing-with-p", "title": "You Can't Build the Party Playing with Paradoxes", "year": "1972", "kind": "link", "url": "https://www.marxists.org/archive/damen/1972/party-paradoxes.htm", "cols": ["the-communist-left"]},
+        {"id": "damen-1974-axioms-of-revolutionary-theory-and-pract", "title": "Axioms of Revolutionary Theory and Practice", "year": "1974", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/damen/1974/axioms.htm", "cols": ["the-communist-left"]},
+        {"id": "damen-1975-the-absolutes-of-neo-idealism", "title": "The \"Absolutes\" of Neo-Idealism", "year": "1975", "kind": "link", "url": "https://www.marxists.org/archive/damen/1975/absolutes.htm", "cols": ["the-communist-left"]}
+      ]
+    },
+    {
       "slug": "gegenstandpunkt",
       "links_only": true,
       "mia": "https://de.gegenstandpunkt.com/",

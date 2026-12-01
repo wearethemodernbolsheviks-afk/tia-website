@@ -6,7 +6,7 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var KEY = 'tia-cart-v1';
   var SIZES = { tee: ['S', 'M', 'L', 'XL', '2XL', '3XL', '4XL'], cap: ['One size'], print: ['A3'], digital: ['Digital'] };
-  var PRICE = { tee: { _: 35 }, cap: { _: 20 }, print: { A3: 18 }, digital: { _: 9 } };
+  var PRICE = { tee: { _: 35 }, cap: { _: 15 }, print: { A3: 15 }, digital: { _: 9 } };
   var LABEL = { tee: 'TEE', cap: 'CAP', print: 'PRINT', digital: 'DIGITAL' };
 
   function money(n) { return '$' + (Math.round(n * 100) % 100 ? n.toFixed(2) : n.toFixed(0)); }
@@ -166,7 +166,7 @@
     $('#cart-total').textContent = money(total());
     var list = $('#cart-l');
     if (!cart.length) {
-      list.innerHTML = '<li class="cart-empty">Nothing here yet. Pick a tee, the cap or a print.</li>';
+      list.innerHTML = '<li class="cart-empty">Nothing here yet. Pick the cap or a print.</li>';
     } else {
       list.innerHTML = cart.map(function (l, i) {
         var p = products[l.sku];
@@ -295,18 +295,19 @@
     return Promise.resolve(getCatalog(cfg)).then(function (cat) {
       var st = $('#shop-status');
       if (!storeOpen(cfg, cat)) return;
-      if (st) { st.innerHTML = '<span class="dot"></span>DROP 01 · LIVE'; st.style.color = '#39D98A'; }
       /* once the store is open, items not yet in it can't be bought: say so on the card */
+      var any = false;
       Object.keys(products).forEach(function (sku) {
         var p = products[sku], entry = (cfg.products || {})[sku];
         var ok = hasIds(entry) || !!(entry && entry.slug && cfg.storefrontToken) ||
           SIZES[p.type].some(function (sz) { return !!findVariant(cat, p, sz); });
-        if (ok) return;
+        if (ok) { any = true; return; }
         var b = $('.add', p.el);
         if (b) { b.disabled = true; b.textContent = 'Coming soon'; b.classList.add('soon'); }
         var row = $('.sizes', p.el);
         if (row) row.hidden = true;
       });
+      if (st && any) { st.innerHTML = '<span class="dot"></span>Store open'; st.style.color = '#34CFB0'; }
     });
   }).catch(function () {});
 
