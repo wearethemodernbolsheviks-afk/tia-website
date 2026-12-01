@@ -82,6 +82,16 @@
      "lang": "en",
      "edition": "Translated from the Latin by R. H. M. Elwes. London, George Bell and Sons, 1883–84.",
      "pg": 3800
+    },
+    {
+     "id": "spinoza-1670-theologico-political",
+     "slug": "theologico-political-treatise",
+     "title": "A Theologico-Political Treatise",
+     "year": "1670",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "Translated from the Latin by R. H. M. Elwes. London, George Bell and Sons, 1883.",
+     "pg": 989
     }
    ]
   },
@@ -121,6 +131,27 @@
      "lang": "en",
      "edition": "Translated by Thomas Kingsmill Abbott. London, 1873.",
      "pg": 5682
+    },
+    {
+     "id": "kant-1784-aufklaerung",
+     "slug": "was-ist-aufklaerung",
+     "title": "Beantwortung der Frage: Was ist Aufklärung?",
+     "subtitle": "What Is Enlightenment? in the original German",
+     "year": "1784",
+     "kind": "hosted",
+     "lang": "de",
+     "edition": "German text of the essay in the Berlinische Monatsschrift, December 1784.",
+     "pg": 30821
+    },
+    {
+     "id": "kant-1788-practical-reason",
+     "slug": "critique-of-practical-reason",
+     "title": "The Critique of Practical Reason",
+     "year": "1788",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "Translated by Thomas Kingsmill Abbott. London, Longmans, Green, 1889.",
+     "pg": 5683
     }
    ]
   },
@@ -239,10 +270,13 @@
    "works": [
     {
      "id": "smith-1759-moral-sentiments",
+     "slug": "the-theory-of-moral-sentiments",
      "title": "The Theory of Moral Sentiments",
      "year": "1759",
-     "kind": "link",
-     "url": "https://www.marxists.org/reference/archive/smith-adam/works/moral/index.htm"
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "Printed in Dublin as the sixth edition, with the Dissertation on the Origin of Languages.",
+     "pg": 67363
     },
     {
      "id": "smith-1776-wealth-of-nations",
@@ -274,6 +308,16 @@
      "lang": "en",
      "edition": "London, J. Johnson, 1798 (the first edition).",
      "pg": 4239
+    },
+    {
+     "id": "malthus-1815-rent",
+     "slug": "nature-and-progress-of-rent",
+     "title": "An Inquiry into the Nature and Progress of Rent",
+     "year": "1815",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "London, John Murray, 1815.",
+     "pg": 4336
     }
    ]
   },
@@ -438,17 +482,25 @@
    "works": [
     {
      "id": "proudhon-1840-property",
+     "slug": "what-is-property",
      "title": "What Is Property?",
+     "subtitle": "An Inquiry into the Principle of Right and of Government",
      "year": "1840",
-     "kind": "link",
-     "url": "https://www.marxists.org/reference/subject/economics/proudhon/property/index.htm"
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "Translated from the French by Benjamin R. Tucker. Princeton, Massachusetts, 1876, with Sainte-Beuve’s essay on Proudhon’s life and works.",
+     "pg": 360
     },
     {
      "id": "proudhon-1846-contradictions",
+     "slug": "system-of-economical-contradictions",
      "title": "System of Economical Contradictions, or The Philosophy of Poverty",
+     "subtitle": "The book Marx answered in The Poverty of Philosophy",
      "year": "1846",
-     "kind": "link",
-     "url": "https://www.marxists.org/reference/subject/economics/proudhon/philosophy/index.htm"
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "Translated from the French by Benjamin R. Tucker. Boston, 1888 (volume one).",
+     "pg": 444
     },
     {
      "id": "proudhon-1851-general-idea",
@@ -528,6 +580,26 @@
      "lang": "en",
      "edition": "London, William Heinemann, 1902.",
      "pg": 4341
+    },
+    {
+     "id": "kropotkin-1899-memoirs",
+     "slug": "memoirs-of-a-revolutionist",
+     "title": "Memoirs of a Revolutionist",
+     "year": "1899",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "With a preface by Georg Brandes. London, Smith, Elder, 1906 edition, with Kropotkin’s preface on events in Russia up to 1906.",
+     "pg": 73882
+    },
+    {
+     "id": "kropotkin-1886-place-of-anarchism",
+     "slug": "place-of-anarchism-in-socialistic-evolution",
+     "title": "The Place of Anarchism in Socialistic Evolution",
+     "year": "1886",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "An address delivered in Paris. Translated by Henry Glasse. London, enlarged edition.",
+     "pg": 31104
     }
    ]
   },
@@ -552,10 +624,13 @@
     },
     {
      "id": "goldman-1923-disillusionment",
+     "slug": "my-disillusionment-in-russia",
      "title": "My Disillusionment in Russia",
      "year": "1923",
-     "kind": "link",
-     "url": "https://www.marxists.org/reference/archive/goldman/works/1920s/disillusionment/index.htm"
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "Garden City, New York, Doubleday, Page and Company, 1923.",
+     "pg": 60315
     },
     {
      "id": "goldman-1931-living",
@@ -563,6 +638,27 @@
      "year": "1931",
      "kind": "link",
      "url": "https://www.marxists.org/reference/archive/goldman/works/1931/living-my-life/index.html"
+    },
+    {
+     "id": "goldman-1924-further-disillusionment",
+     "slug": "my-further-disillusionment-in-russia",
+     "title": "My Further Disillusionment in Russia",
+     "subtitle": "The last twelve chapters, left out of the first edition",
+     "year": "1924",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "Garden City, New York, Doubleday, Page and Company, 1924.",
+     "pg": 74192
+    },
+    {
+     "id": "goldman-1911-marriage-love",
+     "slug": "marriage-and-love",
+     "title": "Marriage and Love",
+     "year": "1911",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "New York, Mother Earth Publishing Association, 1911.",
+     "pg": 20715
     }
    ]
   },
@@ -589,6 +685,17 @@
      "year": "1899",
      "kind": "link",
      "url": "https://www.marxists.org/reference/archive/bernstein/works/1899/evsoc/index.htm"
+    },
+    {
+     "id": "bernstein-1919-lassalle",
+     "slug": "ferdinand-lassalle",
+     "title": "Ferdinand Lassalle: Eine Würdigung des Lehrers und Kämpfers",
+     "subtitle": "Bernstein’s study of Lassalle, in the original German",
+     "year": "1919",
+     "kind": "hosted",
+     "lang": "de",
+     "edition": "Berlin, Paul Cassirer, 1919.",
+     "pg": 44722
     }
    ]
   },
@@ -1066,6 +1173,160 @@
      "lang": "en",
      "edition": "Translated by Benjamin Jowett, from his Dialogues of Plato.",
      "pg": 1497
+    },
+    {
+     "id": "plato-crito",
+     "slug": "crito",
+     "title": "Crito",
+     "subtitle": "The conversation in Socrates’ cell on why he will not escape",
+     "year": "c. 399 BC",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "Translated by Benjamin Jowett, from his Dialogues of Plato.",
+     "pg": 1657
+    },
+    {
+     "id": "plato-euthyphro",
+     "slug": "euthyphro",
+     "title": "Euthyphro",
+     "subtitle": "On piety",
+     "year": "c. 399 BC",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "Translated by Benjamin Jowett, from his Dialogues of Plato.",
+     "pg": 1642
+    },
+    {
+     "id": "plato-meno",
+     "slug": "meno",
+     "title": "Meno",
+     "subtitle": "Can virtue be taught?",
+     "year": "c. 385 BC",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "Translated by Benjamin Jowett, from his Dialogues of Plato.",
+     "pg": 1643
+    },
+    {
+     "id": "plato-gorgias",
+     "slug": "gorgias",
+     "title": "Gorgias",
+     "subtitle": "On rhetoric, power and justice",
+     "year": "c. 380 BC",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "Translated by Benjamin Jowett, from his Dialogues of Plato.",
+     "pg": 1672
+    },
+    {
+     "id": "plato-protagoras",
+     "slug": "protagoras",
+     "title": "Protagoras",
+     "subtitle": "Socrates against the great sophist",
+     "year": "c. 380 BC",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "Translated by Benjamin Jowett, from his Dialogues of Plato.",
+     "pg": 1591
+    },
+    {
+     "id": "plato-laches",
+     "slug": "laches",
+     "title": "Laches",
+     "subtitle": "On courage",
+     "year": "c. 390 BC",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "Translated by Benjamin Jowett, from his Dialogues of Plato.",
+     "pg": 1584
+    },
+    {
+     "id": "plato-phaedrus",
+     "slug": "phaedrus",
+     "title": "Phaedrus",
+     "subtitle": "On love and on speaking and writing",
+     "year": "c. 370 BC",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "Translated by Benjamin Jowett, from his Dialogues of Plato.",
+     "pg": 1636
+    },
+    {
+     "id": "plato-theaetetus",
+     "slug": "theaetetus",
+     "title": "Theaetetus",
+     "subtitle": "What is knowledge?",
+     "year": "c. 369 BC",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "Translated by Benjamin Jowett, from his Dialogues of Plato.",
+     "pg": 1726
+    },
+    {
+     "id": "plato-parmenides",
+     "slug": "parmenides",
+     "title": "Parmenides",
+     "subtitle": "The theory of forms put to the test",
+     "year": "c. 370 BC",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "Translated by Benjamin Jowett, from his Dialogues of Plato.",
+     "pg": 1687
+    },
+    {
+     "id": "plato-sophist",
+     "slug": "sophist",
+     "title": "Sophist",
+     "subtitle": "On being and not-being",
+     "year": "c. 360 BC",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "Translated by Benjamin Jowett, from his Dialogues of Plato.",
+     "pg": 1735
+    },
+    {
+     "id": "plato-statesman",
+     "slug": "statesman",
+     "title": "Statesman",
+     "subtitle": "On the art of ruling",
+     "year": "c. 360 BC",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "Translated by Benjamin Jowett, from his Dialogues of Plato.",
+     "pg": 1738
+    },
+    {
+     "id": "plato-timaeus",
+     "slug": "timaeus",
+     "title": "Timaeus",
+     "subtitle": "The making of the world",
+     "year": "c. 360 BC",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "Translated by Benjamin Jowett, from his Dialogues of Plato.",
+     "pg": 1572
+    },
+    {
+     "id": "plato-critias",
+     "slug": "critias",
+     "title": "Critias",
+     "subtitle": "The unfinished story of Atlantis",
+     "year": "c. 360 BC",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "Translated by Benjamin Jowett, from his Dialogues of Plato.",
+     "pg": 1571
+    },
+    {
+     "id": "plato-laws",
+     "slug": "laws",
+     "title": "Laws",
+     "subtitle": "Plato’s last design for a city",
+     "year": "c. 348 BC",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "Translated by Benjamin Jowett, from his Dialogues of Plato.",
+     "pg": 1750
     }
    ]
   },
@@ -1097,6 +1358,36 @@
      "lang": "en",
      "edition": "Translated by William Ellis (1776). London, J. M. Dent, Everyman's Library, 1912.",
      "pg": 6762
+    },
+    {
+     "id": "aristotle-poetics",
+     "slug": "poetics",
+     "title": "Poetics",
+     "year": "c. 335 BC",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "Translated by S. H. Butcher, from his Aristotle’s Theory of Poetry and Fine Art (1895).",
+     "pg": 1974
+    },
+    {
+     "id": "aristotle-athenian-constitution",
+     "slug": "the-athenian-constitution",
+     "title": "The Athenian Constitution",
+     "year": "c. 330 BC",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "Translated by Frederic G. Kenyon. London, George Bell and Sons, 1891.",
+     "pg": 26095
+    },
+    {
+     "id": "aristotle-history-of-animals",
+     "slug": "history-of-animals",
+     "title": "History of Animals",
+     "year": "c. 340 BC",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "Translated by Richard Cresswell. London, George Bell and Sons, 1887 (first published 1862).",
+     "pg": 59058
     }
    ]
   },
@@ -1238,6 +1529,16 @@
      "lang": "en",
      "edition": "From The Writings of Thomas Paine, edited by Moncure Daniel Conway. New York, Putnam, 1894.",
      "pg": 3742
+    },
+    {
+     "id": "paine-1794-age-of-reason",
+     "slug": "the-age-of-reason",
+     "title": "The Age of Reason",
+     "year": "1794–1795",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "From The Writings of Thomas Paine, vol. 4, edited by Moncure Daniel Conway. New York, Putnam, 1896.",
+     "pg": 3743
     }
    ]
   },

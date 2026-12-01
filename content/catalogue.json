@@ -271,7 +271,8 @@
         {"id": "kollontai-1921-workers-opposition", "slug": "the-workers-opposition", "title": "The Workers' Opposition", "year": "1921", "kind": "hosted", "key": true, "lang": "en", "edition": "Industrial Workers of the World, Chicago, 1921, with the publishers' introduction; the translator is not named.", "source": "https://www.marxists.org/archive/kollonta/1921/workers-opp-alt/index.html", "cols": ["lenin-and-october"]},
         {"id": "kollontai-1921-sexual-relations", "title": "Sexual Relations and the Class Struggle", "year": "1921", "kind": "link", "url": "https://www.marxists.org/archive/kollonta/1921/sex-class-struggle.htm"},
         {"id": "kollontai-1923-winged-eros", "title": "Make Way for Winged Eros", "subtitle": "A letter to working youth", "year": "1923", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/kollonta/1923/winged-eros.htm"},
-        {"id": "kollontai-1926-autobiography", "title": "The Autobiography of a Sexually Emancipated Communist Woman", "year": "1926", "kind": "link", "url": "https://www.marxists.org/archive/kollonta/1926/autobiography.htm"}
+        {"id": "kollontai-1926-autobiography", "title": "The Autobiography of a Sexually Emancipated Communist Woman", "year": "1926", "kind": "link", "url": "https://www.marxists.org/archive/kollonta/1926/autobiography.htm"},
+        {"id": "kollontai-1923-red-love", "slug": "red-love", "title": "Red Love", "subtitle": "Her novel of love and the Party after the civil war (Vasilisa Malygina)", "year": "1923", "kind": "hosted", "lang": "en", "edition": "Authorized translation, with Kollontai’s foreword to the English edition; the translator is not named. New York, Seven Arts Publishing, 1927."}
       ]
     },
     {
