@@ -1257,11 +1257,11 @@ HOME_CSS = """
 @keyframes pl-draw { to { stroke-dashoffset: 0; } }
 @keyframes pl-in { to { opacity: 1; } }
 @keyframes pl-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-.hm-globe { position: absolute; left: 71.43%; top: 50%; width: 36%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; object-fit: cover; mix-blend-mode: screen; pointer-events: none; }
-.hm-build { position: absolute; left: 3%; bottom: 3.6%; width: 37%; aspect-ratio: 533 / 678; background: url('/assets/marx_hex_build.png') 0 100% / 100% 1400% no-repeat; animation: hm-build 1.6s steps(13) 0.35s both; }
+.hm-globe { position: absolute; left: 26%; top: 50%; width: 36%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; object-fit: cover; mix-blend-mode: screen; pointer-events: none; }
+.hm-build { position: absolute; right: 7.5%; bottom: 3.6%; width: 37%; transform: scaleX(-1); aspect-ratio: 533 / 678; background: url('/assets/marx_hex_build.png') 0 100% / 100% 1400% no-repeat; animation: hm-build 1.6s steps(13) 0.35s both; }
 .hm-build img { width: 100%; height: 100%; animation: pl-in 0.4s ease 2s both; opacity: 0; }
 @keyframes hm-build { from { background-position: 0 0%; } to { background-position: 0 100%; } }
-.hm-plinth { position: absolute; left: 21.5%; bottom: 0; width: 44%; height: 3.4%; transform: translateX(-50%);
+.hm-plinth { position: absolute; left: 74%; bottom: 0; width: 44%; height: 3.4%; transform: translateX(-50%);
   background: linear-gradient(var(--red), var(--red)) center 0/60% 28% no-repeat, linear-gradient(var(--red), var(--red)) center 50%/80% 28% no-repeat, linear-gradient(var(--red), var(--red)) center 100%/100% 28% no-repeat; }
 @media (prefers-reduced-motion: reduce) { .dk-pulsar .pl-l { stroke-dashoffset: 0; animation: none; } .dk-pulsar .pl-t, .dk-pulsar .pl-here, .hm-build img { opacity: 1; animation: none; } .hm-build { animation: none; } }
 .hm-h1 { margin: 6px 0 0; font-weight: 700; font-size: clamp(44px, 7.4vw, 96px); line-height: 0.9; letter-spacing: 0.06em; text-transform: uppercase; }

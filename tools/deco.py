@@ -425,11 +425,11 @@ PULSAR_LINES = [(58, 300, 0b1100010110010110), (50, 250, 0b1011000111010001), (7
                 (306, 190, 0b1001011100101), (338, 175, 0b1101010011011)]
 
 
-def pulsar_svg(cx=1000, cy=350, w=1400, h=700, c=RED):
+def pulsar_svg(cx=364, cy=350, w=1400, h=700, c=RED):
     out = [f'<svg class="dk-pulsar" aria-hidden="true" viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMid meet">']
-    lines = PULSAR_LINES + [(180, 980, 0)]
+    lines = PULSAR_LINES + [(0, 980, 0)]
     for n, (ang, ln, bits) in enumerate(lines):
-        ln = ln if ang == 180 and not bits else 280 + ln * 1.05
+        ln = ln if not bits else 280 + ln * 1.05
         a = math.radians(ang)
         dx, dy = math.cos(a), -math.sin(a)
         x1, y1 = cx + dx * ln, cy + dy * ln
