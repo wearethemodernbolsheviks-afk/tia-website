@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atlas · Technical Invariance Authority</title>
+<meta name="description" content="A turning globe of the communist movement: its events, parties and the birthplaces of the people in the TIA archive.">
+<link rel="canonical" href="https://invariancetech.info/atlas/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon_32.png?v=3">
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon_512.png?v=3">
+<link rel="apple-touch-icon" href="/assets/favicon_180.png?v=3">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Technical Invariance Authority">
+<meta property="og:title" content="Atlas · Technical Invariance Authority">
+<meta property="og:description" content="A turning globe of the communist movement: its events, parties and the birthplaces of the people in the TIA archive.">
+<meta property="og:url" content="https://invariancetech.info/atlas/">
+<meta property="og:image" content="https://invariancetech.info/assets/og_tia.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Invariance_Tech">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/deco.css?v=58f149ac">
+<style>
+
+.at-home { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 40px; align-items: center; }
+.at-globe { position: relative; width: 100%; max-width: 640px; margin: 0 auto; aspect-ratio: 1; }
+.at-cv { display: block; touch-action: none; cursor: grab; }
+[data-atlas][data-failed] .at-globe::after { content: "The globe could not be loaded just now."; position: absolute; inset: 0; display: grid; place-items: center; color: var(--dim); }
+.at-side { display: flex; flex-direction: column; gap: 18px; }
+.at-side p { margin: 0; font-size: 19px; }
+.at-side .dk-btn { align-self: flex-start; }
+.at-keys { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 24px; font-weight: 600; font-size: 14px; letter-spacing: 0.18em; text-transform: uppercase; }
+.at-keys li { display: inline-flex; align-items: center; gap: 10px; color: var(--c); }
+.k.ev { width: 10px; height: 10px; background: var(--c); transform: rotate(45deg); }
+.k.pa { width: 9px; height: 9px; border: 2px solid var(--c); }
+.k.pe { width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
+.at-page { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 36px; align-items: start; }
+.at-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-bottom: 14px; }
+.at-tools .chip { --c: var(--k); }
+.at-tools .chip:not(.on) { opacity: 0.6; }
+.at-year { display: flex; align-items: center; gap: 12px; flex: 1 1 260px; font-weight: 600; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; }
+.at-year input { flex: 1; accent-color: #FF2A2A; }
+.at-year output { min-width: 52px; font-weight: 700; font-size: 18px; color: #FFFFFF; }
+.at-panel { padding: 22px 24px; min-height: 280px; max-height: 70vh; overflow: auto; }
+.at-ph { margin: 0 0 12px; color: #F2C14E; }
+.at-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.at-list li { display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--faint); }
+.at-y { flex: none; width: 48px; font-weight: 700; color: var(--c); }
+.at-list b { display: block; font-weight: 700; font-size: 19px; line-height: 1.2; letter-spacing: 0.03em; }
+.at-list small { display: block; margin-top: 2px; font-weight: 600; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--c); }
+.at-list p { margin: 6px 0 0; font-size: 16px; line-height: 1.45; }
+.at-all { list-style: none; margin: 0; padding: 0; columns: 2 380px; column-gap: 40px; }
+.at-all li { break-inside: avoid; border-bottom: 1px solid var(--faint); }
+.at-all button { display: flex; align-items: baseline; gap: 12px; width: 100%; padding: 10px 0; border: 0; background: none; color: var(--red); font-family: var(--font); font-weight: 600; font-size: 17px; text-align: left; cursor: pointer; }
+.at-all button:hover { color: #FFFFFF; }
+.at-all button span:nth-child(2) { flex: 1; }
+.at-all small { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); }
+@media (max-width: 900px) { .at-home, .at-page { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="dk-frame" aria-hidden="true"><svg class="dk-c tl" aria-hidden="true" viewBox="0 0 90 90"><path d="M0 0H34V6H6V34H0Z" fill="#FF2A2A"/><path d="M13 90V31H22V22H31V13H90" fill="none" stroke="#FF2A2A" stroke-width="1.5"/><rect x="36" y="36" width="9" height="9" transform="rotate(45 40.5 40.5)" fill="#FF2A2A"/></svg><svg class="dk-c tr" aria-hidden="true" viewBox="0 0 90 90"><path d="M0 0H34V6H6V34H0Z" fill="#FF2A2A"/><path d="M13 90V31H22V22H31V13H90" fill="none" stroke="#FF2A2A" stroke-width="1.5"/><rect x="36" y="36" width="9" height="9" transform="rotate(45 40.5 40.5)" fill="#FF2A2A"/></svg><svg class="dk-c bl" aria-hidden="true" viewBox="0 0 90 90"><path d="M0 0H34V6H6V34H0Z" fill="#FF2A2A"/><path d="M13 90V31H22V22H31V13H90" fill="none" stroke="#FF2A2A" stroke-width="1.5"/><rect x="36" y="36" width="9" height="9" transform="rotate(45 40.5 40.5)" fill="#FF2A2A"/></svg><svg class="dk-c br" aria-hidden="true" viewBox="0 0 90 90"><path d="M0 0H34V6H6V34H0Z" fill="#FF2A2A"/><path d="M13 90V31H22V22H31V13H90" fill="none" stroke="#FF2A2A" stroke-width="1.5"/><rect x="36" y="36" width="9" height="9" transform="rotate(45 40.5 40.5)" fill="#FF2A2A"/></svg><i class="fd l"></i><i class="fd r"></i><i class="fd t"></i><i class="fd b"></i></div>
+<div class="dk-page">
+<header class="dk-head">
+  <nav aria-label="Main" class="dk-nav">
+    <div class="dk-nl"><a href="/archive/" style="--c: #FF2A2A"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">I</span>Archive</a><a href="/atlas/" aria-current="page" style="--c: #F2C14E"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">II</span>Atlas</a><a href="/arcade/" style="--c: #B48CFF"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">III</span>Arcade</a><span class="tri" aria-hidden="true"></span></div>
+    <a class="dk-logo" href="/"><img src="/assets/logo_tia_full.webp" alt="" width="58" height="48"><span>Technical Invariance Authority</span></a>
+    <div class="dk-nr"><span class="tri" aria-hidden="true"></span><a href="/watch/" style="--c: #4DA3FF"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">IV</span>Watch</a><a href="/dispatches/" style="--c: #34CFB0"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">V</span>Dispatches</a><a href="/shop/" style="--c: #FF8C42"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">VI</span>Shop</a></div>
+  </nav>
+  <button type="button" class="dk-strip" aria-expanded="false" aria-controls="dk-key" title="What the colours mean"><span style="background: #FF2A2A"></span><span style="background: #F2C14E"></span><span style="background: #FF6B3D"></span><span style="background: #FF4FA3"></span><span style="background: #B48CFF"></span><span style="background: #34CFB0"></span><span style="background: #4DA3FF"></span><span style="background: #F3EDE5"></span><b class="sr">What the colours mean</b></button>
+  <div id="dk-key" class="dk-key" hidden><div class="dk-key-in"><p class="lb">The colours</p><p>Each Marxist tendency has its own colour, on its cards, plinths, chips and timeline bars.</p><ul><li style="--c: #FF2A2A"><i class="dm" aria-hidden="true"></i>Founders</li><li style="--c: #F2C14E"><i class="dm" aria-hidden="true"></i>Second International</li><li style="--c: #FF6B3D"><i class="dm" aria-hidden="true"></i>Bolsheviks</li><li style="--c: #FF4FA3"><i class="dm" aria-hidden="true"></i>Spartacists</li><li style="--c: #B48CFF"><i class="dm" aria-hidden="true"></i>Western Marxism</li><li style="--c: #34CFB0"><i class="dm" aria-hidden="true"></i>Council communism</li><li style="--c: #4DA3FF"><i class="dm" aria-hidden="true"></i>Communist left</li><li style="--c: #F3EDE5"><i class="dm" aria-hidden="true"></i>Marxistische Gruppe</li></ul><p class="lb" style="margin-top: 14px">Other thinkers, by group</p><ul><li style="--c: #B48CFF"><i class="dm" aria-hidden="true"></i>Philosophers</li><li style="--c: #FF8C42"><i class="dm" aria-hidden="true"></i>Bourgeois revolutions</li><li style="--c: #4DA3FF"><i class="dm" aria-hidden="true"></i>Economists</li><li style="--c: #34CFB0"><i class="dm" aria-hidden="true"></i>Early socialists</li><li style="--c: #B5ADA8"><i class="dm" aria-hidden="true"></i>Anarchists</li><li style="--c: #F2C14E"><i class="dm" aria-hidden="true"></i>Revisionists</li><li style="--c: #F3EDE5"><i class="dm" aria-hidden="true"></i>Orthodox centre</li><li style="--c: #C9824A"><i class="dm" aria-hidden="true"></i>Stalinist line</li><li style="--c: #FF6FB5"><i class="dm" aria-hidden="true"></i>Chinese line</li><li style="--c: #4CC96B"><i class="dm" aria-hidden="true"></i>National liberation</li></ul><button type="button" class="dk-key-x" aria-label="Close">×</button></div></div>
+</header>
+<div class="dk-bar" aria-hidden="true" inert><a href="/" class="dk-bar-l" tabindex="-1"><img src="/assets/emblem_globe.webp" alt="" width="40" height="21"><span>TIA</span></a><nav><a href="/archive/" tabindex="-1" style="--c: #FF2A2A">Archive</a><a href="/atlas/" tabindex="-1" style="--c: #F2C14E" class=on>Atlas</a><a href="/arcade/" tabindex="-1" style="--c: #B48CFF">Arcade</a><a href="/watch/" tabindex="-1" style="--c: #4DA3FF">Watch</a><a href="/dispatches/" tabindex="-1" style="--c: #34CFB0">Dispatches</a><a href="/shop/" tabindex="-1" style="--c: #FF8C42">Shop</a></nav></div>
+<main id="main">
+<div class="dk-main">
+  <section class="dk-hero">
+    <p class="dk-kick" style="color: #F2C14E"><i class="dm" aria-hidden="true" style="--c: #F2C14E"></i>II · Atlas<i class="dm" aria-hidden="true" style="--c: #F2C14E"></i></p>
+    <h1 class="dk-h1">Atlas</h1>
+    <p class="dk-lede">The movement on one globe: 39 events, 20 parties and the birthplaces of 62 people in the archive.</p>
+  </section>
+  <section class="dk-sec" data-atlas>
+    <div class="at-tools">
+      <button type="button" class="chip on" data-k="event" aria-pressed="true" style="--k: #F2C14E"><i class="k ev" aria-hidden="true"></i>Events <span>39</span></button>
+      <button type="button" class="chip on" data-k="party" aria-pressed="true" style="--k: #34CFB0"><i class="k pa" aria-hidden="true"></i>Parties <span>20</span></button>
+      <button type="button" class="chip on" data-k="person" aria-pressed="true" style="--k: #FF2A2A"><i class="k pe" aria-hidden="true"></i>People <span>62</span></button>
+      <label class="at-year">Up to <input type="range" min="1632" max="2026" value="2026" step="1" aria-label="Show what had happened by this year"><output>Today</output></label>
+    </div>
+    <div class="at-page">
+      <div class="at-globe"></div>
+      <div class="dk-panel at-panel" style="--c: #F2C14E" aria-live="polite"><p class="lb at-ph">Tap a mark on the globe</p><p>Or choose from the list below. Drag the globe to turn it; slide the year to see the movement grow.</p></div>
+    </div>
+    <div style="margin-top: 56px">
+      <div class="dk-sh" style="--c: #F2C14E"><div class="dk-sh-r" aria-hidden="true"><span class="tri"></span><i class="dm" aria-hidden="true"></i><span class="bdg">I</span><i class="dm" aria-hidden="true"></i><span class="tri"></span></div><h2>Events and parties</h2><p class="dk-sh-l">In order of date. Choose one to find it on the globe.</p></div>
+      <ul class="at-all" data-at-list style="margin-top: 26px"></ul>
+    </div>
+  </section>
+</div>
+</main>
+<footer class="dk-foot">
+  <div class="dk-strip" aria-hidden="true"><span style="background: #FF2A2A"></span><span style="background: #F2C14E"></span><span style="background: #FF6B3D"></span><span style="background: #FF4FA3"></span><span style="background: #B48CFF"></span><span style="background: #34CFB0"></span><span style="background: #4DA3FF"></span><span style="background: #F3EDE5"></span></div>
+  <div class="dk-foot-in">
+    <svg aria-hidden="true" width="150" height="65" viewBox="0 0 150 65"><path d="M75.0 64.0L13.0 64.0 M75.0 64.0L31.0 56.2 M75.0 64.0L16.7 42.8 M75.0 64.0L36.3 41.7 M75.0 64.0L27.5 24.1 M75.0 64.0L46.3 29.8 M75.0 64.0L44.0 10.3 M75.0 64.0L59.7 22.1 M75.0 64.0L64.2 2.9 M75.0 64.0L75.0 19.4 M75.0 64.0L85.8 2.9 M75.0 64.0L90.3 22.1 M75.0 64.0L106.0 10.3 M75.0 64.0L103.7 29.8 M75.0 64.0L122.5 24.1 M75.0 64.0L113.7 41.7 M75.0 64.0L133.3 42.8 M75.0 64.0L119.0 56.2 M75.0 64.0L137.0 64.0" stroke="#FF2A2A" stroke-width="1.5"/><path d="M5.0 64.0A70 70 0 0 1 145.0 64.0" fill="none" stroke="#FF2A2A" stroke-width="1.5"/><circle cx="75.0" cy="64" r="9" fill="#FF2A2A"/></svg>
+    <img src="/assets/emblem_globe.webp" alt="" width="80" height="41">
+    <p class="lb">MMXXVI · Technical Invariance Authority</p>
+    <p>Texts are in the public domain or under free licences.</p>
+    <nav aria-label="Elsewhere" class="dk-foot-nav"><a href="/archive/">Archive</a><a href="/atlas/">Atlas</a><a href="/arcade/">Arcade</a><a href="/watch/">Watch</a><a href="/dispatches/">Dispatches</a><a href="/shop/">Shop</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a><a href="https://technicalinvariance.substack.com" rel="noopener">Substack ↗</a></nav>
+  </div>
+</footer>
+</div>
+<script src="/assets/deco.js?v=25a3c90f" defer></script>
+<script src="/assets/atlas.js?v=3ce9d342" defer></script>\n</body>
+</html>

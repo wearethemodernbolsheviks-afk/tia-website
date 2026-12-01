@@ -55,10 +55,24 @@ button.dk-strip:hover span, button.dk-strip[aria-expanded="true"] span { transfo
   .dk-nl, .dk-nr { gap: 20px; justify-content: center; flex-wrap: wrap; }
   .dk-nav .tri { display: none; }
   .dk-nav > div { display: contents; }
-  .dk-nav { grid-template-columns: repeat(5, auto); justify-content: center; column-gap: 26px; }
+  .dk-nav { grid-template-columns: repeat(6, auto); justify-content: center; column-gap: 24px; }
   .dk-logo { grid-column: 1 / -1; }
 }
-@media (max-width: 700px) { .dk-head { padding: 12px 6px 0; } .dk-nav { font-size: 13px; letter-spacing: 0.14em; grid-template-columns: repeat(2, auto); column-gap: 22px; } .dk-nr a:last-child { grid-column: 1 / -1; justify-self: center; } }
+@media (max-width: 700px) { .dk-head { padding: 12px 6px 0; } .dk-nav { font-size: 13px; letter-spacing: 0.14em; grid-template-columns: repeat(3, auto); column-gap: 16px; font-size: 12px; } }
+
+/* the slim bar that slides in once the header has scrolled away */
+.dk-bar { position: fixed; top: 15px; left: 15px; right: 15px; z-index: 89; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 10px 26px; background: rgba(0, 0, 0, 0.88); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); transform: translateY(-120%); transition: transform 260ms ease; }
+.dk-scrolled .dk-bar { transform: none; }
+.dk-bar-l { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 16px; letter-spacing: 0.3em; }
+.dk-bar nav { display: flex; flex-wrap: wrap; gap: 6px 22px; font-weight: 600; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; }
+.dk-bar nav a { padding: 6px 0; }
+.dk-bar nav a.on, .dk-bar nav a:hover { color: #FFFFFF; box-shadow: inset 0 -2px 0 var(--c); }
+@media (max-width: 760px) { .dk-bar nav { display: none; } .dk-bar { left: 8px; right: 8px; top: 8px; padding: 8px 14px; } }
+.dk-rv { opacity: 0; transform: translateY(28px); transition: opacity 700ms ease, transform 700ms cubic-bezier(.2, .7, .2, 1); }
+.dk-rv.in { opacity: 1; transform: none; }
+.dos, .dk-panel, .hm-busts a { transition: transform 220ms ease, border-color 220ms ease; }
+.dos:hover, a.dk-panel:hover { transform: translateY(-4px); }
+.hm-busts a:hover { transform: translateY(-6px); }
 
 /* footer */
 .dk-foot { max-width: 1360px; margin: 0 auto; padding: 96px 24px 40px; }

@@ -16,6 +16,28 @@
     document.addEventListener('click', function (e) { if (!key.hidden && !key.contains(e.target) && !btn.contains(e.target)) set(false); });
   }
 
+  /* the slim bar once the header is out of view (not on reading pages, which have their own) */
+  var head = document.querySelector('.dk-head'), bar = document.querySelector('.dk-bar');
+  if (head && bar && !document.getElementById('rd-mini') && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) {
+      var on = !en[0].isIntersecting;
+      document.documentElement.classList.toggle('dk-scrolled', on);
+      if (on) { bar.removeAttribute('inert'); bar.removeAttribute('aria-hidden'); Array.prototype.forEach.call(bar.querySelectorAll('a'), function (a) { a.removeAttribute('tabindex'); }); }
+      else { bar.setAttribute('inert', ''); bar.setAttribute('aria-hidden', 'true'); }
+    }).observe(head);
+  }
+
+  /* sections ease in as they come into view */
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (en) {
+      en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    Array.prototype.forEach.call(document.querySelectorAll('.dk-sec, .hm-stats, .hm-today'), function (s) {
+      if (s.getBoundingClientRect().top > innerHeight) { s.classList.add('dk-rv'); io.observe(s); }
+    });
+  }
+
   /* continue reading */
   var cont = document.getElementById('dk-continue');
   if (cont) {

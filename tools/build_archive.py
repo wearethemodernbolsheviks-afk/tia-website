@@ -1043,7 +1043,11 @@ def build_author(a, prev_a, next_a, byslug, cols):
         legend += ' · <span style="color: #F2C14E">[SOON]</span> full text here from ' + soon_label(soon[0]['soon'])
     pn = (f'<div class="pn"><a href="{prev_a["url"]}">← {esc(prev_a["display"])}</a><a href="{NM_HOME}">All other thinkers</a><a href="{next_a["url"]}">{esc(next_a["display"])} →</a></div>' if a.get('nm') else
           f'<div class="pn"><a href="{prev_a["url"]}">← No. {prev_a["num"]} · {esc(prev_a["display"])}</a><a href="/archive/">Index</a><a href="{next_a["url"]}">No. {next_a["num"]} · {esc(next_a["display"])} →</a></div>')
+    poster_dl = (f'<a class="au-cw au-wk" href="/assets/posters/tia_dossier_{a["slug"]}.jpg" download>Poster <small>A3 · 300 dpi ↓</small></a>'
+                 if (ROOT / 'assets' / 'posters' / f'tia_dossier_{a["slug"]}.jpg').exists() else '')
+    cw_link += poster_dl
     body = f"""<div class="dk-main au" style="--c: {c}">
+  <div class="au-hero" style="--bg: url('/assets/bgp/{POSTER[a['slug']]}.webp')">
   <div style="padding-top: 30px">{crumbs(*([('Archive', '/archive/')] + ([('Other thinkers', NM_HOME)] if a.get('nm') else []) + [(a['display'], None)]))}</div>
   <section class="au-grid">
     <div class="au-img">{bust_img(a, a['alt'])}<span class="dk-plinth"></span></div>
@@ -1057,6 +1061,7 @@ def build_author(a, prev_a, next_a, byslug, cols):
       <p class="au-mia"><a href="{attr(a['mia'])}" target="_blank" rel="noopener">{esc(mia)} ↗</a></p>
     </div>
   </section>
+  </div>
   <section class="dk-sec">
     {note}
     {soon_box}
@@ -1244,9 +1249,21 @@ def home_head(t, title, desc, path):
 
 
 HOME_CSS = """
-.hm-arch { position: relative; width: 100%; max-width: 900px; aspect-ratio: 900 / 592; }
-.hm-arch .dk-arch { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hm-arch img { position: absolute; left: 50%; bottom: 5.4%; width: 31%; height: auto; transform: translateX(-50%); }
+.hm-pul { position: relative; width: 100%; max-width: 1100px; aspect-ratio: 1000 / 640; }
+.hm-pul .dk-pulsar { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.dk-pulsar .pl-l { animation: pl-draw 1.6s cubic-bezier(.2, .7, .2, 1) var(--d) forwards; }
+.dk-pulsar .pl-t { opacity: 0; animation: pl-in 0.6s ease var(--d) forwards, pl-blink 3.2s ease-in-out calc(var(--d) + 1s) infinite; }
+.dk-pulsar .pl-here { opacity: 0; animation: pl-in 0.8s ease 2.2s forwards; }
+@keyframes pl-draw { to { stroke-dashoffset: 0; } }
+@keyframes pl-in { to { opacity: 1; } }
+@keyframes pl-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+.hm-globe { position: absolute; left: 50%; top: 51.5%; width: 34%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; object-fit: cover; mix-blend-mode: screen; opacity: 0.85; pointer-events: none; }
+.hm-build { position: absolute; left: 50%; bottom: 4%; width: 28%; aspect-ratio: 533 / 678; transform: translateX(-50%); background: url('/assets/marx_hex_build.png') 0 100% / 100% 1400% no-repeat; animation: hm-build 1.6s steps(13) 0.35s both; }
+.hm-build img { width: 100%; height: 100%; animation: pl-in 0.4s ease 2s both; opacity: 0; }
+@keyframes hm-build { from { background-position: 0 0%; } to { background-position: 0 100%; } }
+.hm-plinth { position: absolute; left: 50%; bottom: 0; width: 46%; height: 3.4%; transform: translateX(-50%);
+  background: linear-gradient(var(--red), var(--red)) center 0/60% 28% no-repeat, linear-gradient(var(--red), var(--red)) center 50%/80% 28% no-repeat, linear-gradient(var(--red), var(--red)) center 100%/100% 28% no-repeat; }
+@media (prefers-reduced-motion: reduce) { .dk-pulsar .pl-l { stroke-dashoffset: 0; animation: none; } .dk-pulsar .pl-t, .dk-pulsar .pl-here, .hm-build img { opacity: 1; animation: none; } .hm-build { animation: none; } }
 .hm-h1 { margin: 6px 0 0; font-weight: 700; font-size: clamp(44px, 7.4vw, 96px); line-height: 0.9; letter-spacing: 0.06em; text-transform: uppercase; }
 .hm-act { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .hm-q { display: flex; gap: 10px; width: 100%; max-width: 560px; }
@@ -1340,9 +1357,13 @@ def poster_wall():
     leg = ''.join(f'<span style="--c: {c}">{dm()}{n}</span>' for n, c in SERIES.values())
     deco_imgs = ''.join(f'<img class="a3" src="/assets/p_deco_{k}.webp" alt="Poster, Deco series: {attr(t)}" style="--c: #B48CFF" loading="lazy" decoding="async" width="210" height="297">' for k, t in DECO_POSTERS)
     deco_row = f'<div class="hm-pw a3">{deco_imgs * 2}{deco_imgs.replace(" alt=", " alt=\"\" aria-hidden=\"true\" data-t=") * 2}</div>'
+    dos = [p.name[len('tia_dossier_'):-4] for p in sorted((ROOT / 'assets' / 'posters').glob('tia_dossier_*.jpg'))]
+    dos_imgs = ''.join(f'<img class="a3" src="/assets/p_dos_{k}.webp" alt="Poster, Dossiers: {attr(DISPLAY.get(k, k.title()))}" style="--c: #F3EDE5" loading="lazy" decoding="async" width="210" height="297">' for k in dos)
+    dos_row = f'<div class="hm-pw a3 rev">{dos_imgs}{dos_imgs.replace(" alt=", " alt=\"\" aria-hidden=\"true\" data-t=")}</div>'
     dl = ' · '.join(f'<a href="/assets/posters/tia_deco_{k}.jpg" download>{esc(t)}</a>' for k, t in DECO_POSTERS)
-    return (f'<div class="hm-wall">{row(WALL[0], False)}{row(WALL[1], True)}{deco_row}</div>\n      <div class="hm-series">{leg}</div>\n'
-            f'      <p class="hm-dl"><b>New · the Deco series, A3 at 300 dpi:</b> {dl}</p>')
+    dl2 = ' · '.join(f'<a href="/assets/posters/tia_dossier_{k}.jpg" download>{esc(DISPLAY.get(k, k.title()))}</a>' for k in dos)
+    return (f'<div class="hm-wall">{row(WALL[0], False)}{row(WALL[1], True)}{deco_row}{dos_row}</div>\n      <div class="hm-series">{leg}</div>\n'
+            f'      <p class="hm-dl"><b>The Deco series, A3 at 300 dpi:</b> {dl}</p>\n      <p class="hm-dl"><b>The Dossiers, one for every Marxist:</b> {dl2}</p>')
 
 
 def game_tiles(tag='div'):
@@ -1352,6 +1373,8 @@ def game_tiles(tag='div'):
 
 def build_home(authors, works, cols, nm=None):
     marx = [a for a in authors if not a.get('nm')]
+    atl = json.loads((ROOT / 'archive' / 'atlas.json').read_text(encoding='utf-8'))
+    n_atlas, n_ev, n_pa, n_pe = len(atl), sum(1 for i in atl if i['k'] == 'event'), sum(1 for i in atl if i['k'] == 'party'), sum(1 for i in atl if i['k'] == 'person')
     own_nm = [w for p in (nm['people'] if nm else []) if not p.get('author') for w in p['works']]
     nh = sum(1 for w in list(works.values()) + own_nm if w['kind'] == 'hosted')
     n_other = len(nm['people']) if nm else 0
@@ -1373,7 +1396,12 @@ def build_home(authors, works, cols, nm=None):
     body = f"""<div class="dk-main">
   <section class="dk-hero">
     <p class="dk-kick">{dm()}Archive · Est. MMXXVI{dm()}</p>
-    <div class="hm-arch">{deco.arches_svg()}<img src="/assets/marx_hex.webp" alt="Hexagon bust of Karl Marx" width="1067" height="1357" fetchpriority="high"></div>
+    <div class="hm-pul">
+      {deco.pulsar_svg()}
+      <video class="hm-globe" aria-hidden="true" src="/assets/globe_red.mp4" autoplay muted loop playsinline></video>
+      <div class="hm-build" role="img" aria-label="Bust of Karl Marx assembling out of red hexagons"><img src="/assets/marx_hex.webp" alt="" width="1067" height="1357" fetchpriority="high"></div>
+      <span class="hm-plinth" aria-hidden="true"></span>
+    </div>
     <h1 class="hm-h1">Archive of<br>world Marxism</h1>
     <p class="dk-lede">Complete works of the Marxist movement in date order, with full texts where copyright allows.</p>
     <div class="hm-act"><a class="dk-btn" href="/archive/">Open the archive</a><a class="dk-btn alt" href="{manifesto}">Read a text</a></div>
@@ -1414,17 +1442,25 @@ def build_home(authors, works, cols, nm=None):
       {poster_wall()}
   </section>
 
+  <section class="dk-sec" id="atlas">
+    {sec_head('IV', 'Atlas', f'{n_atlas} events, parties and people of the movement on one globe. Drag it, tap a mark.', '#F2C14E', ('Open the atlas', '/atlas/'))}
+    <div class="at-home" data-atlas data-mini><div class="at-globe"></div>
+      <div class="at-side"><ul class="at-keys"><li style="--c: #F2C14E"><i class="k ev"></i>Events · {n_ev}</li><li style="--c: #34CFB0"><i class="k pa"></i>Parties · {n_pa}</li><li style="--c: #FF2A2A"><i class="k pe"></i>People · {n_pe}</li></ul>
+        <p>From the Communist League in London in 1847 to the Gdańsk shipyard in 1980, with the birthplace of everyone in the archive.</p><a class="dk-btn" href="/atlas/">Open the atlas</a></div></div>
+  </section>
+
   <section class="dk-sec" id="arcade">
-    {sec_head('IV', 'Arcade', 'Five browser games. Free, no account.', '#4DA3FF', ('Open the arcade', '/arcade/'))}
+    {sec_head('V', 'Arcade', 'Five browser games. Free, no account.', '#4DA3FF', ('Open the arcade', '/arcade/'))}
     <div class="hm-games">{game_tiles()}</div>
   </section>
 
   <section class="dk-sec" id="shop">
-    {sec_head('V', 'Shop', f'The emblem cap and five posters as A3 prints, ${SHOP_PRICE} each.', '#FF8C42', ('Open the shop', '/shop/'))}
+    {sec_head('VI', 'Shop', f'The emblem cap and five posters as A3 prints, ${SHOP_PRICE} each.', '#FF8C42', ('Open the shop', '/shop/'))}
     <div class="sh-grid">{shop_cards(home=True)}</div>
   </section>
 </div>"""
-    out = page('Technical Invariance Authority', HOME_DESC, '/', body, css=HOME_CSS + SHOP_CSS, script=False, active=None)
+    out = page('Technical Invariance Authority', HOME_DESC, '/', body, css=HOME_CSS + SHOP_CSS + ATLAS_CSS, script=False, active=None,
+               scripts='<script src="/assets/atlas.js?v=' + _v('assets/atlas.js') + '" defer></script>\n')
     (ROOT / 'index.html').write_text(out, encoding='utf-8')
 
 
@@ -1454,7 +1490,7 @@ def build_watch():
     grid = ''.join(f'<a href="{yt}" style="--c: {c}"><span class="wt-frame"><img loading="lazy" decoding="async" src="/assets/{img}" alt=""></span><span class="k">{k}</span><b>{t}</b></a>' for img, k, t, c in more)
     body = f"""<div class="dk-main">
   <section class="dk-hero">
-    <p class="dk-kick" style="color: #4DA3FF">{dm('#4DA3FF')}III · Watch{dm('#4DA3FF')}</p>
+    <p class="dk-kick" style="color: #4DA3FF">{dm('#4DA3FF')}IV · Watch{dm('#4DA3FF')}</p>
     <h1 class="dk-h1">Watch</h1>
     <p class="dk-lede">Edits, essays and a serial, published on YouTube.</p>
     <a class="dk-btn" href="{yt}" style="background: #4DA3FF">Subscribe on YouTube</a>
@@ -1613,6 +1649,15 @@ AU_CSS = """
 .au-mia { margin: 16px 0 0; font-weight: 600; font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase; }
 .au-legend { margin: 14px 0 0; font-weight: 600; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); }
 .au .sec-h { --c: inherit; }
+.au-hero { position: relative; margin: 0 calc(50% - 50vw); padding: 0 calc(50vw - 50%) 56px; isolation: isolate; }
+.au-hero::before { content: ""; position: absolute; inset: 0 0 0 30%; z-index: -2; background: var(--bg) 70% 30% / cover no-repeat; filter: saturate(1.05) contrast(1.05); }
+.au-hero::after { content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, #000 0%, #000 30%, rgba(0, 0, 0, 0.9) 50%, rgba(0, 0, 0, 0.72) 74%, rgba(0, 0, 0, 0.42) 100%),
+              linear-gradient(0deg, #000 0%, rgba(0, 0, 0, 0) 32%), linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0) 22%); }
+.au-hero .au-grid { align-items: center; }
+.au-hero .au-img { isolation: isolate; }
+.au-hero .au-img::before { content: ""; position: absolute; inset: 6% 4% 26px; z-index: -1; border-radius: 999px 999px 0 0; border: 2px solid var(--c); box-shadow: 0 0 0 10px #000, 0 0 0 12px var(--c); opacity: 0.55; }
+@media (max-width: 860px) { .au-hero::before { inset: 0; opacity: 0.5; } .au-hero::after { background: linear-gradient(0deg, #000 10%, rgba(0, 0, 0, 0.7) 60%, rgba(0, 0, 0, 0.55) 100%); } }
 """
 CW_OLD_CSS = """
 .cw-bar { position: sticky; top: 68px; z-index: 5; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 14px 0; background: rgba(12, 7, 8, 0.96); border-bottom: 1px solid #3A2326; }
@@ -1712,7 +1757,7 @@ def build_bibliography_json(authors):
 def build_dispatches():
     body = f"""<div class="dk-main">
   <section class="dk-hero">
-    <p class="dk-kick" style="color: #34CFB0">{dm('#34CFB0')}IV · Dispatches{dm('#34CFB0')}</p>
+    <p class="dk-kick" style="color: #34CFB0">{dm('#34CFB0')}V · Dispatches{dm('#34CFB0')}</p>
     <h1 class="dk-h1">Dispatches</h1>
     <p class="dk-lede">Written dispatches on Substack, newest first.</p>
     <p class="src" data-dispatches-count style="margin: 0">Technical Invariance Authority on Substack</p>
@@ -2322,6 +2367,7 @@ def build_nm_person(p, prev_p, next_p, byslug):
     c = GROUP_C.get(p['grp']['slug'], IVORY)
     img = bust_img(p, f'Statue portrait of {p["name"]} in red hexagons') if p['img'] else bust_img(p)
     body = f"""<div class="dk-main au" style="--c: {c}">
+  <div class="au-hero" style="--bg: url('/assets/bgp/{p['poster']}.webp')">
   <div style="padding-top: 30px">{crumbs(('Archive', '/archive/'), ('Other thinkers', NM_HOME), (p['name'], None))}</div>
   <section class="au-grid">
     <div class="au-img">{img}<span class="dk-plinth"></span></div>
@@ -2334,6 +2380,7 @@ def build_nm_person(p, prev_p, next_p, byslug):
       {mia}
     </div>
   </section>
+  </div>
   <section class="dk-sec">
     {note}
     {sec_head('I', 'Works', 'In order of writing.', c)}
@@ -2658,12 +2705,12 @@ def build_arcade():
       </div>""" for s, rn, n, _, _ in GAMES_LIST)
     body = f"""<div class="dk-main">
   <section class="dk-hero">
-    <p class="dk-kick" style="color: #F2C14E">{dm('#F2C14E')}II · Arcade{dm('#F2C14E')}</p>
+    <p class="dk-kick" style="color: #B48CFF">{dm('#B48CFF')}III · Arcade{dm('#B48CFF')}</p>
     <h1 class="dk-h1">Arcade</h1>
     <p class="dk-lede">Five browser games. Free, no account; your best scores stay on your device.</p>
   </section>
   <section class="dk-sec">
-    {sec_head('I', 'The games', 'Each opens in this window.', '#F2C14E')}
+    {sec_head('I', 'The games', 'Each opens in this window.', '#B48CFF')}
     <div class="ac-list">
 {rows}
     </div>
@@ -2826,7 +2873,7 @@ def shop_cards(home=False):
 def build_shop():
     body = f"""<div class="dk-main">
   <section class="dk-hero">
-    <p class="dk-kick" style="color: #FF8C42">{dm('#FF8C42')}V · Shop{dm('#FF8C42')}</p>
+    <p class="dk-kick" style="color: #FF8C42">{dm('#FF8C42')}VI · Shop{dm('#FF8C42')}</p>
     <h1 class="dk-h1">Shop</h1>
     <p class="dk-lede">The emblem cap and five posters as A3 prints, ${SHOP_PRICE} each, printed to order.</p>
     <div class="sh-bar"><span id="shop-status"><span class="dot"></span>Store opening soon</span><a href="#cart" id="cart-btn" aria-haspopup="dialog">Cart · <span class="cart-count">0</span></a></div>
@@ -2843,6 +2890,112 @@ def build_shop():
                '/shop/', body, css=SHOP_CSS, script=False, active='Shop',
                scripts=f'<script src="/assets/shop.js?v={_v("assets/shop.js")}" defer></script>\n')
     (ROOT / 'shop' / 'index.html').write_text(out, encoding='utf-8')
+
+
+ATLAS_CSS = """
+.at-home { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 40px; align-items: center; }
+.at-globe { position: relative; width: 100%; max-width: 640px; margin: 0 auto; aspect-ratio: 1; }
+.at-cv { display: block; touch-action: none; cursor: grab; }
+[data-atlas][data-failed] .at-globe::after { content: "The globe could not be loaded just now."; position: absolute; inset: 0; display: grid; place-items: center; color: var(--dim); }
+.at-side { display: flex; flex-direction: column; gap: 18px; }
+.at-side p { margin: 0; font-size: 19px; }
+.at-side .dk-btn { align-self: flex-start; }
+.at-keys { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 24px; font-weight: 600; font-size: 14px; letter-spacing: 0.18em; text-transform: uppercase; }
+.at-keys li { display: inline-flex; align-items: center; gap: 10px; color: var(--c); }
+.k.ev { width: 10px; height: 10px; background: var(--c); transform: rotate(45deg); }
+.k.pa { width: 9px; height: 9px; border: 2px solid var(--c); }
+.k.pe { width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
+.at-page { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 36px; align-items: start; }
+.at-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-bottom: 14px; }
+.at-tools .chip { --c: var(--k); }
+.at-tools .chip:not(.on) { opacity: 0.6; }
+.at-year { display: flex; align-items: center; gap: 12px; flex: 1 1 260px; font-weight: 600; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; }
+.at-year input { flex: 1; accent-color: #FF2A2A; }
+.at-year output { min-width: 52px; font-weight: 700; font-size: 18px; color: #FFFFFF; }
+.at-panel { padding: 22px 24px; min-height: 280px; max-height: 70vh; overflow: auto; }
+.at-ph { margin: 0 0 12px; color: #F2C14E; }
+.at-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.at-list li { display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--faint); }
+.at-y { flex: none; width: 48px; font-weight: 700; color: var(--c); }
+.at-list b { display: block; font-weight: 700; font-size: 19px; line-height: 1.2; letter-spacing: 0.03em; }
+.at-list small { display: block; margin-top: 2px; font-weight: 600; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--c); }
+.at-list p { margin: 6px 0 0; font-size: 16px; line-height: 1.45; }
+.at-all { list-style: none; margin: 0; padding: 0; columns: 2 380px; column-gap: 40px; }
+.at-all li { break-inside: avoid; border-bottom: 1px solid var(--faint); }
+.at-all button { display: flex; align-items: baseline; gap: 12px; width: 100%; padding: 10px 0; border: 0; background: none; color: var(--red); font-family: var(--font); font-weight: 600; font-size: 17px; text-align: left; cursor: pointer; }
+.at-all button:hover { color: #FFFFFF; }
+.at-all button span:nth-child(2) { flex: 1; }
+.at-all small { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); }
+@media (max-width: 900px) { .at-home, .at-page { grid-template-columns: 1fr; } }
+"""
+
+
+def build_atlas_json(authors, byslug, nm):
+    d = json.loads((CONTENT / 'atlas.json').read_text(encoding='utf-8'))
+    pl = d['places']
+    items = []
+    for k, rows in (('event', d['events']), ('party', d['parties'])):
+        for y, t, place, lat, lon, desc in rows:
+            items.append({'id': f'{k[0]}-{y}-' + re.sub(r'[^a-z0-9]+', '-', t.lower()).strip('-')[:40], 'k': k, 'y': y, 't': t, 'p': place, 'lat': lat, 'lon': lon, 'd': desc})
+    def strip(h):
+        return html.unescape(re.sub(r'<[^>]+>', '', h))
+    seen = set()
+    for a in authors:
+        m = re.search(r'·\s*(.+)$', a['yr'])
+        place = m.group(1).split('→')[0].strip() if m else ''
+        if place not in pl:
+            print(f'  atlas: no place for {a["slug"]} ({place})'); continue
+        b = re.search(r'\d{4}', a['yr'])
+        tg = a['grp']['title'] if a.get('grp') else a['tg'].title()
+        items.append({'id': a['slug'], 'k': 'person', 'y': int(b.group()), 't': a['display'], 'p': m.group(1).strip().title().replace('→', 'to'),
+                      'lat': pl[place][0], 'lon': pl[place][1], 'c': colour_of(a['slug'], byslug), 'u': a['url'], 'tg': tg, 'd': strip(a['role'])})
+        seen.add(a['slug'])
+    for p in (nm['people'] if nm else []):
+        if p['slug'] in seen:
+            continue
+        place = p['place'].split('→')[0].strip()
+        if place not in pl:
+            print(f'  atlas: no place for {p["slug"]} ({place})'); continue
+        y = year0(p['years'].split('—')[0].split('–')[0].strip()) if p.get('years') else 0
+        items.append({'id': p['slug'], 'k': 'person', 'y': y, 't': p['name'], 'p': p['place'].replace('→', 'to'),
+                      'lat': pl[place][0], 'lon': pl[place][1], 'c': GROUP_C.get(p['grp']['slug'], IVORY), 'u': p['url'], 'tg': p['grp']['title'], 'd': p['role']})
+    (ROOT / 'archive' / 'atlas.json').write_text(json.dumps(items, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    return items
+
+
+def build_atlas(items):
+    n = {k: sum(1 for i in items if i['k'] == k) for k in ('event', 'party', 'person')}
+    y0 = min(i['y'] for i in items if i['y'])
+    body = f"""<div class="dk-main">
+  <section class="dk-hero">
+    <p class="dk-kick" style="color: #F2C14E">{dm('#F2C14E')}II · Atlas{dm('#F2C14E')}</p>
+    <h1 class="dk-h1">Atlas</h1>
+    <p class="dk-lede">The movement on one globe: {n['event']} events, {n['party']} parties and the birthplaces of {n['person']} people in the archive.</p>
+  </section>
+  <section class="dk-sec" data-atlas>
+    <div class="at-tools">
+      <button type="button" class="chip on" data-k="event" aria-pressed="true" style="--k: #F2C14E"><i class="k ev" aria-hidden="true"></i>Events <span>{n['event']}</span></button>
+      <button type="button" class="chip on" data-k="party" aria-pressed="true" style="--k: #34CFB0"><i class="k pa" aria-hidden="true"></i>Parties <span>{n['party']}</span></button>
+      <button type="button" class="chip on" data-k="person" aria-pressed="true" style="--k: #FF2A2A"><i class="k pe" aria-hidden="true"></i>People <span>{n['person']}</span></button>
+      <label class="at-year">Up to <input type="range" min="{max(y0, 1600) if y0 > 0 else 1600}" max="2026" value="2026" step="1" aria-label="Show what had happened by this year"><output>Today</output></label>
+    </div>
+    <div class="at-page">
+      <div class="at-globe"></div>
+      <div class="dk-panel at-panel" style="--c: #F2C14E" aria-live="polite"><p class="lb at-ph">Tap a mark on the globe</p><p>Or choose from the list below. Drag the globe to turn it; slide the year to see the movement grow.</p></div>
+    </div>
+    <div style="margin-top: 56px">
+      {sec_head('I', 'Events and parties', 'In order of date. Choose one to find it on the globe.', '#F2C14E')}
+      <ul class="at-all" data-at-list style="margin-top: 26px"></ul>
+    </div>
+  </section>
+</div>"""
+    out = page('Atlas · Technical Invariance Authority',
+               'A turning globe of the communist movement: its events, parties and the birthplaces of the people in the TIA archive.',
+               '/atlas/', body, css=ATLAS_CSS, script=False, active='Atlas',
+               scripts='<script src="/assets/atlas.js?v=' + _v('assets/atlas.js') + '" defer></script>\\n')
+    d = ROOT / 'atlas'
+    d.mkdir(exist_ok=True)
+    (d / 'index.html').write_text(out, encoding='utf-8')
 
 
 def main():
@@ -2897,6 +3050,7 @@ def main():
         if c.get('url', '').startswith('/'):
             build_collection(c, byslug, cols)
     build_index(authors, byslug, works, cols, nm)
+    build_atlas(build_atlas_json(authors, byslug, nm))
     build_home(authors, works, cols, nm)
     build_watch()
     build_dispatches()

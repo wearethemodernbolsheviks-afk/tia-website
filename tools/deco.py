@@ -27,8 +27,8 @@ GROUP_C = {'philosophers': '#B48CFF', 'bourgeois-revolutions': '#FF8C42', 'econo
 COL_C = {'the-programme': IVORY, 'marx-and-engels': '#FF2A2A', 'second-international': '#F2C14E',
          'lenin-and-october': '#FF6B3D', 'the-german-left': '#FF4FA3', 'the-communist-left': '#4DA3FF', 'beyond-europe': '#4CC96B'}
 GAME_C = {'plan1': '#4CC96B', 'behind-jupiter': '#4DA3FF', 'red-moon': '#FF2A2A', 'wither': '#B48CFF', 'all-power': '#F2C14E'}
-NAV = [('I', 'Archive', '/archive/', RED), ('II', 'Arcade', '/arcade/', '#F2C14E'),
-       ('III', 'Watch', '/watch/', '#4DA3FF'), ('IV', 'Dispatches', '/dispatches/', '#34CFB0'), ('V', 'Shop', '/shop/', '#FF8C42')]
+NAV = [('I', 'Archive', '/archive/', RED), ('II', 'Atlas', '/atlas/', '#F2C14E'), ('III', 'Arcade', '/arcade/', '#B48CFF'),
+       ('IV', 'Watch', '/watch/', '#4DA3FF'), ('V', 'Dispatches', '/dispatches/', '#34CFB0'), ('VI', 'Shop', '/shop/', '#FF8C42')]
 ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII']
 
 
@@ -123,8 +123,8 @@ def header(active=None):
     def link(num, name, href, c):
         cur = ' aria-current="page"' if name == active else ''
         return f'<a href="{href}"{cur} style="--c: {c}">{dm()}<span class="n" aria-hidden="true">{num}</span>{name}</a>'
-    left = ''.join(link(*n) for n in NAV[:2])
-    right = ''.join(link(*n) for n in NAV[2:])
+    left = ''.join(link(*n) for n in NAV[:3])
+    right = ''.join(link(*n) for n in NAV[3:])
     return f"""<header class="dk-head">
   <nav aria-label="Main" class="dk-nav">
     <div class="dk-nl">{left}<span class="tri" aria-hidden="true"></span></div>
@@ -133,7 +133,8 @@ def header(active=None):
   </nav>
   {strip(button=True)}
   {key_panel(GROUPS_FOR_KEY)}
-</header>"""
+</header>
+<div class="dk-bar" aria-hidden="true" inert><a href="/" class="dk-bar-l" tabindex="-1"><img src="/assets/emblem_globe.webp" alt="" width="40" height="21"><span>TIA</span></a><nav>{''.join(f'<a href="{h}" tabindex="-1" style="--c: {c}"{" class=on" if n == active else ""}>{n}</a>' for _, n, h, c in NAV)}</nav></div>"""
 
 
 def footer():
@@ -144,7 +145,7 @@ def footer():
     <img src="/assets/emblem_globe.webp" alt="" width="80" height="41">
     <p class="lb">MMXXVI · Technical Invariance Authority</p>
     <p>Texts are in the public domain or under free licences.</p>
-    <nav aria-label="Elsewhere" class="dk-foot-nav"><a href="/archive/">Archive</a><a href="/arcade/">Arcade</a><a href="/watch/">Watch</a><a href="/dispatches/">Dispatches</a><a href="/shop/">Shop</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a><a href="https://technicalinvariance.substack.com" rel="noopener">Substack ↗</a></nav>
+    <nav aria-label="Elsewhere" class="dk-foot-nav"><a href="/archive/">Archive</a><a href="/atlas/">Atlas</a><a href="/arcade/">Arcade</a><a href="/watch/">Watch</a><a href="/dispatches/">Dispatches</a><a href="/shop/">Shop</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a><a href="https://technicalinvariance.substack.com" rel="noopener">Substack ↗</a></nav>
   </div>
 </footer>"""
 
@@ -212,10 +213,24 @@ button.dk-strip:hover span, button.dk-strip[aria-expanded="true"] span { transfo
   .dk-nl, .dk-nr { gap: 20px; justify-content: center; flex-wrap: wrap; }
   .dk-nav .tri { display: none; }
   .dk-nav > div { display: contents; }
-  .dk-nav { grid-template-columns: repeat(5, auto); justify-content: center; column-gap: 26px; }
+  .dk-nav { grid-template-columns: repeat(6, auto); justify-content: center; column-gap: 24px; }
   .dk-logo { grid-column: 1 / -1; }
 }
-@media (max-width: 700px) { .dk-head { padding: 12px 6px 0; } .dk-nav { font-size: 13px; letter-spacing: 0.14em; grid-template-columns: repeat(2, auto); column-gap: 22px; } .dk-nr a:last-child { grid-column: 1 / -1; justify-self: center; } }
+@media (max-width: 700px) { .dk-head { padding: 12px 6px 0; } .dk-nav { font-size: 13px; letter-spacing: 0.14em; grid-template-columns: repeat(3, auto); column-gap: 16px; font-size: 12px; } }
+
+/* the slim bar that slides in once the header has scrolled away */
+.dk-bar { position: fixed; top: 15px; left: 15px; right: 15px; z-index: 89; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 10px 26px; background: rgba(0, 0, 0, 0.88); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); transform: translateY(-120%); transition: transform 260ms ease; }
+.dk-scrolled .dk-bar { transform: none; }
+.dk-bar-l { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 16px; letter-spacing: 0.3em; }
+.dk-bar nav { display: flex; flex-wrap: wrap; gap: 6px 22px; font-weight: 600; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; }
+.dk-bar nav a { padding: 6px 0; }
+.dk-bar nav a.on, .dk-bar nav a:hover { color: #FFFFFF; box-shadow: inset 0 -2px 0 var(--c); }
+@media (max-width: 760px) { .dk-bar nav { display: none; } .dk-bar { left: 8px; right: 8px; top: 8px; padding: 8px 14px; } }
+.dk-rv { opacity: 0; transform: translateY(28px); transition: opacity 700ms ease, transform 700ms cubic-bezier(.2, .7, .2, 1); }
+.dk-rv.in { opacity: 1; transform: none; }
+.dos, .dk-panel, .hm-busts a { transition: transform 220ms ease, border-color 220ms ease; }
+.dos:hover, a.dk-panel:hover { transform: translateY(-4px); }
+.hm-busts a:hover { transform: translateY(-6px); }
 
 /* footer */
 .dk-foot { max-width: 1360px; margin: 0 auto; padding: 96px 24px 40px; }
@@ -399,3 +414,37 @@ def remap(s):
     for rx, b in _RX:
         s = rx.sub(b, s)
     return s
+
+
+# ---------------------------------------------------------------- the pulsar map
+# after the map on the Pioneer plaques: lines from the Sun to fourteen pulsars, each line's length its distance,
+# the ticks along it the pulsar's period written in binary; the long horizontal line runs to the centre of the galaxy
+PULSAR_LINES = [(58, 300, 0b1100010110010110), (50, 250, 0b1011000111010001), (74, 130, 0b1110100101), (98, 150, 0b10011101011),
+                (112, 120, 0b1101001110), (138, 105, 0b100111011), (172, 150, 0b11010110001), (181, 175, 0b100101110101),
+                (198, 95, 0b1011101), (232, 140, 0b110010111001), (262, 170, 0b1010011101101), (291, 215, 0b11101001010111),
+                (306, 190, 0b1001011100101), (338, 175, 0b1101010011011)]
+
+
+def pulsar_svg(cx=500, cy=330, w=1000, h=640, c=RED):
+    out = [f'<svg class="dk-pulsar" aria-hidden="true" viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMid meet">']
+    lines = PULSAR_LINES + [(0, 470, 0)]
+    for n, (ang, ln, bits) in enumerate(lines):
+        ln = ln if ang == 0 else 190 + ln * 0.95
+        a = math.radians(ang)
+        dx, dy = math.cos(a), -math.sin(a)
+        x1, y1 = cx + dx * ln, cy + dy * ln
+        out.append(f'<path class="pl-l" style="--d: {n * 0.08:.2f}s" d="M{cx} {cy}L{x1:.1f} {y1:.1f}" stroke="{c}" stroke-width="{1.8 if ang == 0 else 1.4}" stroke-dasharray="{ln}" stroke-dashoffset="{ln}"/>')
+        if bits:
+            nb = bits.bit_length()
+            px, py = -dy, dx
+            ticks = []
+            for k in range(nb):
+                t = 0.42 + 0.55 * (k + 0.5) / nb
+                bx, by = cx + dx * ln * t, cy + dy * ln * t
+                s = 6 if (bits >> (nb - 1 - k)) & 1 else 2.6
+                ticks.append(f'M{bx - px * s:.1f} {by - py * s:.1f}L{bx + px * s:.1f} {by + py * s:.1f}')
+            out.append(f'<path class="pl-t" style="--d: {0.6 + n * 0.08:.2f}s" d="{" ".join(ticks)}" stroke="{c}" stroke-width="1"/>')
+    out.append(f'<g class="pl-here"><path d="M{cx + 250} {cy - 190}L{cx + 128} {cy - 112}" stroke="{IVORY}" stroke-width="1.5"/><path d="M{cx + 128} {cy - 112}l13 -1l-6 -9z" fill="{IVORY}"/>'
+               f'<text x="{cx + 258}" y="{cy - 194}" fill="{IVORY}" font-family="Rajdhani, sans-serif" font-weight="700" font-size="24" letter-spacing="3">YOU ARE HERE</text></g>')
+    out.append('</svg>')
+    return ''.join(out)
