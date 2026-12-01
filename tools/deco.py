@@ -460,7 +460,7 @@ def pulsar_field(c=RED):
         a = math.radians(ang)
         dx, dy = math.cos(a), -math.sin(a)
         x1, y1 = cx + dx * ln, cy + dy * ln
-        out.append(f'<path class="pl-l" style="--d: {n * 0.07:.2f}s" d="M{cx} {cy}L{x1:.1f} {y1:.1f}" stroke="{c}" stroke-width="1.4" stroke-dasharray="{ln:.0f}" stroke-dashoffset="{ln:.0f}"/>')
+        out.append(f'<path class="pl-l" style="--d: {n * 0.07:.2f}s" d="M{cx} {cy}L{x1:.1f} {y1:.1f}" stroke="{c}" stroke-width="2.6" stroke-dasharray="{ln:.0f}" stroke-dashoffset="{ln:.0f}"/>')
         nb = bits.bit_length()
         px, py = -dy, dx
         ticks = []
@@ -469,8 +469,8 @@ def pulsar_field(c=RED):
             bx, by = cx + dx * ln * t, cy + dy * ln * t
             s = 9 if (bits >> (nb - 1 - k)) & 1 else 4
             ticks.append(f'M{bx - px * s:.1f} {by - py * s:.1f}L{bx + px * s:.1f} {by + py * s:.1f}')
-        out.append(f'<path class="pl-t" style="--d: {0.6 + n * 0.07:.2f}s" d="{" ".join(ticks)}" stroke="{c}" stroke-width="1.4"/>')
-        out.append(f'<circle class="pl-p" cx="{x1:.1f}" cy="{y1:.1f}" r="6" fill="{c}" style="--r: {rates[n]}s; --d: {1.4 + n * 0.07:.2f}s"/>')
-    out.append(f'<path class="pl-l" style="--d: 0.2s" d="M{cx} {cy}L{w + 200} {cy}" stroke="{c}" stroke-width="2" stroke-dasharray="1400" stroke-dashoffset="1400"/>')
+        out.append(f'<path class="pl-t" style="--d: {0.6 + n * 0.07:.2f}s" d="{" ".join(ticks)}" stroke="{c}" stroke-width="2.2"/>')
+        out.append(f'<circle class="pl-p" cx="{x1:.1f}" cy="{y1:.1f}" r="9" fill="{c}" style="--r: {rates[n]}s; --d: {1.4 + n * 0.07:.2f}s"/>')
+    out.append(f'<path class="pl-l" style="--d: 0.2s" d="M{cx} {cy}L{w + 200} {cy}" stroke="{c}" stroke-width="3" stroke-dasharray="1400" stroke-dashoffset="1400"/>')
     out.append('</svg>')
     return ''.join(out)
