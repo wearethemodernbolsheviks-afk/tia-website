@@ -1292,6 +1292,11 @@ HOME_CSS = """
 .hm-pw.rev { animation-duration: 105s; animation-direction: reverse; }
 .hm-wall:hover .hm-pw, .hm-wall:focus-within .hm-pw { animation-play-state: paused; }
 .hm-pw img { flex: none; width: 210px; height: 263px; object-fit: cover; margin-right: 20px; padding: 6px; background: #000000; border: 1px solid var(--c); box-sizing: content-box; }
+.hm-pw.a3 img { height: 297px; }
+.hm-pw.a3 { animation-duration: 75s; }
+.hm-dl { margin: 0; text-align: center; font-weight: 600; font-size: 15px; letter-spacing: 0.08em; line-height: 1.8; }
+.hm-dl b { color: #B48CFF; letter-spacing: 0.14em; text-transform: uppercase; font-size: 13px; }
+.hm-dl a { border-bottom: 1px dotted var(--line); }
 .hm-series { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 26px; font-weight: 600; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; }
 .hm-series span { display: inline-flex; align-items: center; gap: 9px; color: var(--c); }
 .hm-games { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; }
@@ -1306,7 +1311,7 @@ HOME_CSS = """
 @media (prefers-reduced-motion: reduce) { .hm-pw { animation: none; } .hm-wall { overflow-x: auto; } }
 """
 SERIES = {'mon': ('Monumental', '#FF2A2A'), 'hp': ('Historically progressive', '#F2C14E'), 'rom': ('Romantic', '#FF4FA3'),
-          'audit': ('The Audit', '#4DA3FF'), 's3': ('Series 03', '#34CFB0'), 'min': ('Dossiers', IVORY)}
+          'audit': ('The Audit', '#4DA3FF'), 's3': ('Series 03', '#34CFB0'), 'min': ('Dossiers', IVORY), 'deco': ('Deco', '#B48CFF')}
 WALL = [[('p_mon_lenin_head', 'mon', 'Monumental, giant Lenin head'), ('p_hp_napoleon', 'hp', 'Historically progressive, Napoleon at Arcole'),
          ('p_rom_come_back', 'rom', 'Come back to me'), ('p_mon_worker_kolkhoz', 'mon', 'Monumental, Worker and Kolkhoz Woman'),
          ('p_nine_days', 's3', 'Nine days'), ('p_share_the_land', 's3', 'Share the land'), ('p_mon_tiananmen', 'mon', 'Monumental, Tiananmen fireworks'),
@@ -1318,6 +1323,8 @@ WALL = [[('p_mon_lenin_head', 'mon', 'Monumental, giant Lenin head'), ('p_hp_nap
          ('p_mon_magnitogorsk', 'mon', 'Monumental, Magnitogorsk monument'), ('p_raise_it_higher', 's3', 'Raise it higher'),
          ('p_mon_towers', 'mon', 'Monumental, towers lit with the hammer and sickle'), ('p_mon_motherland_sunset', 'mon', 'Monumental, the Motherland Calls at sunset'),
          ('p_mon_motherland_bw', 'mon', 'Monumental, Mamayev Kurgan in black and white')]]
+DECO_POSTERS = [('lenin', 'Lenin'), ('motherland', 'The Motherland Calls'), ('romantics', 'Make More Romantics'),
+                ('raise', 'Raise It Higher'), ('kolkhoz', 'Worker and Kolkhoz Woman'), ('rear', 'Rear to Front')]
 GAMES_LIST = [('plan1', 'I', 'Plan/1', 'Run an economy without money for five years.', 'Three minutes'),
               ('behind-jupiter', 'II', 'Behind Jupiter', 'An arcade shooter set in the world of USSR 2089.', 'Four minutes'),
               ('red-moon', 'III', 'Red Moon Terminal', 'Decode seven packets and recover the missing log.', 'Saved on your device'),
@@ -1331,7 +1338,11 @@ def poster_wall():
         dup = ''.join(f'<img src="/assets/{k}.webp" alt="" aria-hidden="true" style="--c: {SERIES[s][1]}" loading="lazy" decoding="async" width="210" height="263">' for k, s, a in items)
         return f'<div class="hm-pw{" rev" if rev else ""}">{imgs}{dup}</div>'
     leg = ''.join(f'<span style="--c: {c}">{dm()}{n}</span>' for n, c in SERIES.values())
-    return f'<div class="hm-wall">{row(WALL[0], False)}{row(WALL[1], True)}</div>\n      <div class="hm-series">{leg}</div>'
+    deco_imgs = ''.join(f'<img class="a3" src="/assets/p_deco_{k}.webp" alt="Poster, Deco series: {attr(t)}" style="--c: #B48CFF" loading="lazy" decoding="async" width="210" height="297">' for k, t in DECO_POSTERS)
+    deco_row = f'<div class="hm-pw a3">{deco_imgs * 2}{deco_imgs.replace(" alt=", " alt=\"\" aria-hidden=\"true\" data-t=") * 2}</div>'
+    dl = ' · '.join(f'<a href="/assets/posters/tia_deco_{k}.jpg" download>{esc(t)}</a>' for k, t in DECO_POSTERS)
+    return (f'<div class="hm-wall">{row(WALL[0], False)}{row(WALL[1], True)}{deco_row}</div>\n      <div class="hm-series">{leg}</div>\n'
+            f'      <p class="hm-dl"><b>New · the Deco series, A3 at 300 dpi:</b> {dl}</p>')
 
 
 def game_tiles(tag='div'):
@@ -1399,7 +1410,7 @@ def build_home(authors, works, cols, nm=None):
   </section>
 
   <section class="dk-sec" id="posters">
-    {sec_head('III', 'Posters', 'Six series, from Monumental to the Dossiers, free to download and share.', '#FF4FA3')}
+    {sec_head('III', 'Posters', 'Seven series, from Monumental to the new Deco series, free to download and share.', '#FF4FA3')}
       {poster_wall()}
   </section>
 
