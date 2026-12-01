@@ -1601,10 +1601,10 @@ HOME_CSS = """
 .hm-t .dk-lede { max-width: 30em; font-size: 21px; text-align: left; }
 .hm-act { justify-content: flex-start !important; }
 .hm-q { max-width: 520px; }
-.hm-g { width: 100% !important; justify-self: end; }
+.hm-g { width: 84% !important; justify-self: start; }
 .hm-g::before { box-shadow: none !important; animation: none !important; background: #000000 !important; }
 .hm-g .dk-field { opacity: 0.55 !important; filter: none !important; }
-.hm-m { position: absolute !important; right: -2%; bottom: -24px; width: 30% !important; z-index: 3 !important; }
+.hm-m { position: absolute !important; right: -3%; bottom: 0; width: 25% !important; z-index: 3 !important; }
 .hm-m::before { content: none !important; }
 .hm-build { filter: drop-shadow(-18px 0 30px #000000); }
 .hm-plinth { display: none !important; }
@@ -1637,7 +1637,7 @@ GAMES_LIST = [('plan1', 'I', 'Plan/1', 'Run an economy without money for five ye
               ('all-power', 'V', 'All Power', 'Collect sunlight, from one rooftop panel to the whole universe.', 'Incremental')]
 
 
-def poster_wall():
+def poster_wall(full=True):
     def row(items, rev):
         imgs = ''.join(f'<img src="/assets/{k}.webp" alt="Poster: {attr(a)}" style="--c: {SERIES[s][1]}" loading="lazy" decoding="async" width="210" height="263">' for k, s, a in items)
         dup = ''.join(f'<img src="/assets/{k}.webp" alt="" aria-hidden="true" style="--c: {SERIES[s][1]}" loading="lazy" decoding="async" width="210" height="263">' for k, s, a in items)
@@ -1650,6 +1650,8 @@ def poster_wall():
     dos_row = f'<div class="hm-pw a3 rev">{dos_imgs}{dos_imgs.replace(" alt=", " alt=\"\" aria-hidden=\"true\" data-t=")}</div>'
     dl = ' · '.join(f'<a href="/assets/posters/tia_deco_{k}.jpg" download>{esc(t)}</a>' for k, t in DECO_POSTERS)
     dl2 = ' · '.join(f'<a href="/assets/posters/tia_dossier_{k}.jpg" download>{esc(DISPLAY.get(k, k.title()))}</a>' for k in dos)
+    if not full:
+        return f'<div class="hm-wall">{row(WALL[0], False)}{row(WALL[1], True)}</div>'
     return (f'<div class="hm-wall">{row(WALL[0], False)}{row(WALL[1], True)}{deco_row}{dos_row}</div>\n      <div class="hm-series">{leg}</div>\n'
             f'      <p class="hm-dl"><b>The Deco series, A3 at 300 dpi:</b> {dl}</p>\n      <p class="hm-dl"><b>The Dossiers, one for every Marxist:</b> {dl2}</p>')
 
@@ -1726,8 +1728,8 @@ def build_home(authors, works, cols, nm=None):
   </section>
 
   <section class="dk-sec" id="posters">
-    {sec_head('III', 'Posters', 'Seven series, free to download and share.', '#FF4FA3')}
-      {poster_wall()}
+    {sec_head('III', 'Posters', 'Free to download and share.', '#FF4FA3')}
+      {poster_wall(full=False)}
   </section>
 
 </div>"""
