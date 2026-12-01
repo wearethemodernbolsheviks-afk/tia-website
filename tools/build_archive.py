@@ -20,6 +20,7 @@ import html
 import json
 import re
 import hashlib
+import math
 import shutil
 import sys
 from pathlib import Path
@@ -830,6 +831,88 @@ def bust_img(a, alt=''):
             'letter-spacing: 0.14em; color: #6E5A55">NO PORTRAIT ON FILE</span>')
 
 
+COVER_V = 2
+
+
+def cover_url(wid, title, who, year, c, bust=''):
+    """A book cover for a work, drawn once into assets/covers/<id>.webp: the title, the author, the year,
+    the tendency colour, the pulsar map and the author's hexagon bust. Delete the file (or raise COVER_V) to redraw."""
+    key = hashlib.md5(f'{title}|{who}|{year}|{c}|{bust}|{COVER_V}'.encode()).hexdigest()[:8]
+    out = ROOT / 'assets' / 'covers' / f'{wid}.webp'
+    stamp = out.with_suffix('.v')
+    if not out.exists() or not stamp.exists() or stamp.read_text() != key:
+        from PIL import Image, ImageDraw, ImageFont
+        F = Path(__file__).resolve().parent / 'fonts'
+        bold = lambda n: ImageFont.truetype(str(F / 'Rajdhani-Bold.ttf'), n)
+        semi = lambda n: ImageFont.truetype(str(F / 'Rajdhani-SemiBold.ttf'), n)
+        W, H = 480, 720
+        col = tuple(int(c.lstrip('#')[i:i + 2], 16) for i in (0, 2, 4)) if re.match(r'^#[0-9A-Fa-f]{6}$', c) else (255, 42, 42)
+        im = Image.new('RGB', (W, H), (8, 4, 4))
+        lay = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        d = ImageDraw.Draw(lay)
+        for x in range(0, W, 40):
+            d.line((x, 0, x, H), fill=(255, 42, 42, 14))
+        for y in range(0, H, 40):
+            d.line((0, y, W, y), fill=(255, 42, 42, 14))
+        # the pulsar map round the bust
+        cx, cy = W / 2, H * 0.68
+        for ang, ln, bits in deco.PULSAR_LINES:
+            ln = 90 + ln * 0.62
+            a_ = math.radians(ang)
+            d.line((cx, cy, cx + math.cos(a_) * ln, cy - math.sin(a_) * ln), fill=col + (70,), width=1)
+            d.ellipse((cx + math.cos(a_) * ln - 2.5, cy - math.sin(a_) * ln - 2.5, cx + math.cos(a_) * ln + 2.5, cy - math.sin(a_) * ln + 2.5), fill=col + (140,))
+        d.line((cx, cy, W, cy), fill=col + (90,), width=1)
+        im.paste(lay, (0, 0), lay)
+        if bust and (ROOT / bust.lstrip('/')).exists():
+            b = Image.open(ROOT / bust.lstrip('/')).convert('RGBA')
+            bh = 300
+            b = b.resize((int(b.width * bh / b.height), bh), Image.LANCZOS)
+            if b.width > 360:
+                b = b.resize((360, int(b.height * 360 / b.width)), Image.LANCZOS)
+            im.paste(b, (int((W - b.width) / 2), H - 70 - b.height), b)
+        d = ImageDraw.Draw(im)
+        # plinth, frame and colour band
+        for k, (w_, y_) in enumerate([(150, H - 64), (210, H - 54), (270, H - 44)]):
+            d.rectangle((W / 2 - w_ / 2, y_, W / 2 + w_ / 2, y_ + 5), fill=col)
+        d.rectangle((0, 0, W, 10), fill=col)
+        d.rectangle((14, 24, W - 15, H - 15), outline=(120, 22, 20), width=1)
+        d.rectangle((19, 29, W - 20, H - 20), outline=(60, 12, 10), width=1)
+        for x0, y0, sx, sy in ((14, 24, 1, 1), (W - 15, 24, -1, 1), (14, H - 15, 1, -1), (W - 15, H - 15, -1, -1)):
+            d.line((x0, y0, x0 + 26 * sx, y0), fill=col, width=3); d.line((x0, y0, x0, y0 + 26 * sy), fill=col, width=3)
+        lab = 'T I A   A R C H I V E'
+        d.text((40, 48), lab, font=semi(17), fill=col)
+        yr = str(year)
+        d.text((W - 40 - d.textlength(yr, font=semi(17)), 48), yr, font=semi(17), fill=col)
+        # the title, as large as fits in five lines
+        t = title.upper()
+        for size in (58, 52, 46, 41, 36, 32, 28, 25):
+            f = bold(size)
+            lines, cur = [], ''
+            for word in t.split():
+                tt = (cur + ' ' + word).strip()
+                if d.textlength(tt, font=f) > W - 80 and cur:
+                    lines.append(cur); cur = word
+                else:
+                    cur = tt
+            lines.append(cur)
+            if len(lines) <= 5 and all(d.textlength(l, font=f) <= W - 80 for l in lines):
+                break
+        y = 92
+        for l in lines[:5]:
+            d.text((40, y), l, font=f, fill=(255, 255, 255)); y += int(size * 1.0)
+        d.text((40, y + 10), who, font=semi(24), fill=(200, 190, 182))
+        out.parent.mkdir(exist_ok=True)
+        im.save(out, 'WEBP', quality=80, method=6)
+        stamp.write_text(key)
+    return f'/assets/covers/{wid}.webp?v={key}'
+
+
+def work_cover(w, byslug):
+    a = byslug.get(w['author'], {})
+    who = ' and '.join(byslug[s]['display'] for s in w.get('authors', [w['author']]) if s in byslug) or a.get('display', '')
+    return cover_url(w['id'], w['title'], who, str(w['year']).split('–')[0][:4], colour_of(w['author'], byslug), a.get('img', ''))
+
+
 def dossier_card(a, i):
     hosted = [w for w in a['works'] if w['kind'] == 'hosted']
     key = [w for w in a['works'] if w.get('key')][:4]
@@ -897,7 +980,7 @@ def work_row(w, byslug, show_author=False, me=None):
           '<span class="st ok">[READ →]</span>' if w['kind'] == 'hosted' else
           '<span class="st ln">[MIA ↗]</span>' if 'marxists.org' in w.get('url', '') else '<span class="st ln">[LINK ↗]</span>')
     c = colour_of(w['authors'][0], byslug)
-    return (f'<a {work_link_attrs(w)} class="row wk" style="--c: {c}"><span class="y">{esc(w["year"])}</span>'
+    return (f'<a {work_link_attrs(w)} class="row wk" style="--c: {c}"><img class="cv" src="{work_cover(w, byslug)}" alt="" width="36" height="54" loading="lazy" decoding="async"><span class="y">{esc(w["year"])}</span>'
             f'<span class="ti">{title}{sm}</span><span class="ld"></span>{by}{st}</a>')
 
 
@@ -1048,7 +1131,7 @@ def build_reader(a, w, byslug, others):
     actions = (f'<a class="dk-btn" href="#p1" data-rd-start>Start reading</a><button type="button" class="dk-btn alt" data-rd-listen>▶ Listen</button>'
                f'<a class="dk-btn alt" href="{epub}" download>EPUB</a><button type="button" class="dk-btn alt" data-rd-print>PDF</button>'
                f'<a class="dk-btn alt" href="{w["slug"]}.txt" download>Text file</a>{de}')
-    bust = (f'<a class="rd-bust" href="{a["url"]}" aria-label="{attr(a["display"])}">{bust_img(a)}<span class="dk-plinth"></span></a>' if a.get('img') else '')
+    bust = (f'<a class="rd-bust rd-cover" href="{a["url"]}" aria-label="{attr(a["display"])}"><img src="{cover_url(w["id"], w["title"], by, str(w["year"]).split("–")[0][:4], c, a.get("img", ""))}" alt="" width="480" height="720"></a>')
     body = reader_page(
         crumbs_html=crumbs(*([('Archive', '/archive/')] + ([('Other thinkers', NM_HOME)] if a.get('nm') else []) + [(a['display'], a['url']), (w['title'], None)])),
         colour=c, kick=kick, title=w['title'], sub=f'<p class="rd-sub">{esc(w["subtitle"])}</p>' if w.get('subtitle') else '',
@@ -1160,7 +1243,7 @@ def build_author(a, prev_a, next_a, byslug, cols):
         lab = 'Read here →' if here else ('At marxists.org ↗' if 'marxists.org' in href else 'Linked ↗')
         ext = '' if here else ' target="_blank" rel="noopener"'
         sub = w.get('subtitle') or (w.get('edition') if here else '')
-        return (f'<a class="au-3" href="{attr(href)}"{ext}><span class="y">{esc(str(w["year"]))}</span><b>{esc(w["title"])}</b>'
+        return (f'<a class="au-3" href="{attr(href)}"{ext}><img class="cv3" src="{work_cover(w, byslug)}" alt="" width="480" height="720" loading="lazy"><span class="y">{esc(str(w["year"]))}</span><b>{esc(w["title"])}</b>'
                 + (f'<span class="s">{esc(sub)}</span>' if sub else '') + f'<span class="go{" here" if here else ""}">{lab}</span></a>')
     start3 = (f'<section class="dk-sec">{sec_head("I", "Start with these", "The best ways in, in the order they were written.", c)}'
               f'<div class="au-3s">{"".join(three(w) for w in pick)}</div></section>') if pick else ''
@@ -1382,6 +1465,7 @@ HOME_CSS = """
 .hm-path ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
 .hm-path li a { display: flex; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); color: var(--ink); }
 .hm-path li a:hover { color: #FFFFFF; }
+.hm-path .cv { flex: none; width: 30px; height: 45px; margin-top: 2px; box-shadow: 0 0 0 1px var(--line); }
 .hm-path .y { flex: none; width: 40px; font-family: var(--mono); font-size: 13px; padding-top: 3px; color: var(--c); }
 .hm-path .t { font-family: var(--serif); font-size: 16px; line-height: 1.35; }
 .hm-path .t small { display: block; font-family: var(--font); font-weight: 600; font-size: 13px; letter-spacing: 0.06em; color: var(--mute); }
@@ -1395,6 +1479,7 @@ HOME_CSS = """
 .hm-more { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
 .hm-more a { position: relative; display: flex; flex-direction: column; gap: 6px; min-height: 170px; padding: 22px; background: rgba(11, 4, 4, 0.82); border: 1px solid var(--line); border-top: 3px solid var(--c); color: var(--ink); transition: transform 0.2s, box-shadow 0.2s; }
 .hm-more a:hover { transform: translateY(-4px); box-shadow: 0 0 30px -8px var(--c); }
+.hm-more a.has-img img { margin: -22px -22px 6px; width: calc(100% + 44px); max-width: none; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 1px solid var(--line); }
 .hm-more .k { font-family: var(--mono); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--c); }
 .hm-more b { font-weight: 700; font-size: 26px; line-height: 1.05; color: #FFFFFF; }
 .hm-more a > span:last-child { margin-top: auto; font-family: var(--serif); font-size: 16px; color: var(--mute); }
@@ -1408,7 +1493,7 @@ HOME_CSS = """
 .hm-g .dk-field { z-index: 0; position: absolute; left: 50%; top: 50%; width: 520%; transform: translate(-50%, -50%); overflow: visible; opacity: 0.9; pointer-events: none; filter: drop-shadow(0 0 5px rgba(255, 42, 42, 0.9)); }
 .hm-globe { z-index: 2; position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; mix-blend-mode: screen; pointer-events: none; filter: saturate(1.6) brightness(1.4) contrast(1.15); }
 .hm-t { container-type: inline-size; }
-.hm-t .hm-h1 { font-size: clamp(28px, 7.4cqw, 66px); letter-spacing: 0.04em; }
+.hm-t .hm-h1 { font-size: clamp(28px, 9cqw, 72px); letter-spacing: 0.04em; }
 .hm-h1 span { display: block; white-space: nowrap; }
 .hm-t { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; }
 .hm-t::before { content: ""; position: absolute; inset: -50px -40px; z-index: -1; background: radial-gradient(closest-side, #000, #000 72%, rgba(0, 0, 0, 0.7) 88%, transparent); }
@@ -1580,7 +1665,7 @@ def build_home(authors, works, cols, nm=None):
               ['gorter-1903-articles', 'hilferding-1905-parliamentarianism-general-strike', 'liebknecht-1905-party-and-unions', 'gorter-1920-open-letter', 'kollontai-1921-workers-opposition'])]
     def path_card(title, c, blurb, ids):
         ws = [works[i] for i in ids if i in works and works[i]['kind'] == 'hosted']
-        li = ''.join(f'<li data-u="{w["path"]}"><a href="{w["path"]}"><span class="y">{esc(str(w["year"])[:4])}</span><span class="t">{esc(w["title"])}<small>{esc(from_[w["author"]]["display"])}</small></span></a></li>' for w in ws)
+        li = ''.join(f'<li data-u="{w["path"]}"><a href="{w["path"]}"><img class="cv" src="{work_cover(w, from_)}" alt="" width="30" height="45" loading="lazy"><span class="y">{esc(str(w["year"])[:4])}</span><span class="t">{esc(w["title"])}<small>{esc(from_[w["author"]]["display"])}</small></span></a></li>' for w in ws)
         return (f'<article class="hm-path" data-path style="--c: {c}"><h3>{esc(title)}</h3><p>{esc(blurb)}</p><ol>{li}</ol>'
                 f'<p class="hm-path-f"><span data-count>{len(ws)} texts</span><a class="go" data-go href="{ws[0]["path"]}">Begin →</a></p></article>')
     paths = ''.join(path_card(*p) for p in PATHS)
@@ -1589,8 +1674,7 @@ def build_home(authors, works, cols, nm=None):
     <div class="hm-cols">
       <div class="hm-g">{deco.pulsar_field()}<video class="hm-globe" aria-hidden="true" src="/assets/globe_red.mp4" autoplay muted loop playsinline></video></div>
       <div class="hm-t">
-        <p class="dk-kick">{dm()}An open archive of world Marxism{dm()}</p>
-        <h1 class="hm-h1"><span>The classics in full.</span><span>Everything else, linked.</span></h1>
+        <h1 class="hm-h1"><span>An open archive</span><span>of world Marxism</span></h1>
         <p class="dk-lede">Read, listen to and download the public-domain texts of the movement, in date order, from Marx and Engels to the communist left.</p>
         <div class="hm-act"><a class="dk-btn" href="#start">Start here</a><a class="dk-btn alt" href="/archive/">Browse the Marxists</a></div>
         <form class="hm-q" role="search" action="/archive/" method="get"><label for="hm-q" class="sr">Search the archive</label><input id="hm-q" class="dk-input" name="q" type="search" autocomplete="off" placeholder="Search the archive"><button class="dk-btn alt" type="submit">Search</button></form>
@@ -1645,7 +1729,7 @@ def build_home(authors, works, cols, nm=None):
     <div class="hm-more">
       <a href="/watch/" style="--c: #4DA3FF"><span class="k">Watch</span><b>The films</b><span>History, audits and the programme, on YouTube.</span></a>
       <a href="/dispatches/" style="--c: #34CFB0"><span class="k">Dispatches</span><b>Written pieces</b><span>Newest first. Follow by RSS or email.</span></a>
-      <a href="/arcade/" style="--c: #B48CFF"><span class="k">Arcade</span><b>Five browser games</b><span>Free, no account.</span></a>
+      <a href="/arcade/" class="has-img" style="--c: #B48CFF"><img src="/assets/games/thumb_behind-jupiter.webp" alt="" loading="lazy" width="800" height="450"><span class="k">Arcade</span><b>Five browser games</b><span>Free, no account.</span></a>
       <a href="/shop/" style="--c: #FF8C42"><span class="k">Shop</span><b>The cap and A3 prints</b><span>${SHOP_PRICE} each.</span></a>
     </div>
   </section>
@@ -1872,6 +1956,9 @@ AU_CSS = """
 .au-3s { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .au-3 { display: flex; flex-direction: column; gap: 10px; min-height: 220px; padding: 24px 22px; background: rgba(11, 4, 4, 0.82); border: 1px solid var(--line); border-top: 3px solid var(--c); color: var(--ink); transition: transform 0.2s, box-shadow 0.2s; }
 .au-3:hover { transform: translateY(-4px); box-shadow: 0 0 30px -8px var(--c); color: var(--ink); }
+.au-3 { position: relative; padding-left: 150px !important; }
+.au-3 .cv3 { position: absolute; left: 20px; top: 24px; width: 110px; height: auto; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 0 1px var(--line); }
+@media (max-width: 500px) { .au-3 { padding-left: 22px !important; } .au-3 .cv3 { position: static; width: 120px; } }
 .au-3 .y { font-family: var(--mono); font-size: 13px; letter-spacing: 0.1em; color: var(--c); }
 .au-3 b { font-weight: 700; font-size: 26px; line-height: 1.08; letter-spacing: 0.02em; color: #FFFFFF; }
 .au-3 .s { font-family: var(--serif); font-size: 16px; line-height: 1.5; color: var(--mute); }
@@ -2917,6 +3004,21 @@ def reader_page(*, crumbs_html, colour, kick, title, sub, by_line, ed_html, fact
 
 
 ARCADE_CSS = """
+.ac-list { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; border-top: 0 !important; }
+.ac-card { display: flex; flex-direction: column; background: rgba(11, 4, 4, 0.82); border: 1px solid var(--line); border-top: 3px solid var(--c); color: var(--ink); transition: transform 0.2s, box-shadow 0.2s; }
+.ac-card:first-child { grid-column: 1 / -1; flex-direction: row; }
+.ac-card:first-child .ac-shot { flex: 1.4; } .ac-card:first-child .in { flex: 1; }
+.ac-card:hover { transform: translateY(-4px); box-shadow: 0 0 34px -8px var(--c); color: var(--ink); }
+.ac-shot { position: relative; display: block; overflow: hidden; border-bottom: 1px solid var(--line); }
+.ac-shot img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; transition: transform 0.4s; }
+.ac-card:hover .ac-shot img { transform: scale(1.03); }
+.ac-shot .ac-rn { position: absolute; left: 14px; top: 14px; width: 48px; height: 48px; font-size: 20px; }
+.ac-card .in { display: flex; flex-direction: column; gap: 10px; padding: 22px 24px 24px; }
+.ac-card b { font-weight: 700; font-size: 30px; line-height: 1; letter-spacing: 0.04em; text-transform: uppercase; color: #FFFFFF; }
+.ac-card .d { font-family: var(--serif); font-size: 17px; line-height: 1.5; color: var(--mute); }
+.ac-card .m { font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--c); }
+.ac-card .go { margin-top: auto; padding-top: 6px; font-family: var(--mono); font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--c); }
+@media (max-width: 860px) { .ac-list { grid-template-columns: 1fr; } .ac-card:first-child { flex-direction: column; } }
 .ac-list { border-top: 1px solid var(--line); }
 .ac-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 30px; padding: 26px 0; border-bottom: 1px solid var(--line); }
 .ac-rn { flex: none; width: 64px; height: 64px; display: flex; align-items: center; justify-content: center; background: var(--c); color: #000000; font-weight: 700; font-size: 26px; clip-path: var(--step); }
@@ -2936,11 +3038,10 @@ ARCADE_LONG = {
 
 
 def build_arcade():
-    rows = ''.join(f"""      <div class="ac-row" style="--c: {GAME_C[s]}">
-        <span class="ac-rn" aria-hidden="true">{rn}</span>
-        <div class="in"><h2>{n}</h2><p>{esc(ARCADE_LONG[s][0])}</p><p class="m">{esc(ARCADE_LONG[s][1])}</p></div>
-        <a class="dk-btn alt" href="/arcade/{s}/">Play <span class="sr">{n}</span></a>
-      </div>""" for s, rn, n, _, _ in GAMES_LIST)
+    rows = ''.join(f"""      <a class="ac-card" href="/arcade/{s}/" style="--c: {GAME_C[s]}">
+        <span class="ac-shot"><img src="/assets/games/thumb_{s}.webp" alt="" width="800" height="450" loading="lazy"><span class="ac-rn" aria-hidden="true">{rn}</span></span>
+        <span class="in"><b>{n}</b><span class="d">{esc(ARCADE_LONG[s][0])}</span><span class="m">{esc(ARCADE_LONG[s][1])}</span><span class="go">Play {n} →</span></span>
+      </a>""" for s, rn, n, _, _ in GAMES_LIST)
     body = f"""<div class="dk-main">
   <section class="dk-hero">
     <p class="dk-kick" style="color: #B48CFF">{dm('#B48CFF')}III · Arcade{dm('#B48CFF')}</p>

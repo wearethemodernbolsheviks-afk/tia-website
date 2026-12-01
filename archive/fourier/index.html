@@ -24,12 +24,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/deco.css?v=4c95b7bb">
+<link rel="stylesheet" href="/assets/deco.css?v=076d7a24">
 <style>
 
 .au-3s { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .au-3 { display: flex; flex-direction: column; gap: 10px; min-height: 220px; padding: 24px 22px; background: rgba(11, 4, 4, 0.82); border: 1px solid var(--line); border-top: 3px solid var(--c); color: var(--ink); transition: transform 0.2s, box-shadow 0.2s; }
 .au-3:hover { transform: translateY(-4px); box-shadow: 0 0 30px -8px var(--c); color: var(--ink); }
+.au-3 { position: relative; padding-left: 150px !important; }
+.au-3 .cv3 { position: absolute; left: 20px; top: 24px; width: 110px; height: auto; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 0 1px var(--line); }
+@media (max-width: 500px) { .au-3 { padding-left: 22px !important; } .au-3 .cv3 { position: static; width: 120px; } }
 .au-3 .y { font-family: var(--mono); font-size: 13px; letter-spacing: 0.1em; color: var(--c); }
 .au-3 b { font-weight: 700; font-size: 26px; line-height: 1.08; letter-spacing: 0.02em; color: #FFFFFF; }
 .au-3 .s { font-family: var(--serif); font-size: 16px; line-height: 1.5; color: var(--mute); }
@@ -96,7 +99,7 @@
     
     <div class="dk-sh" style="--c: #34CFB0"><div class="dk-sh-r" aria-hidden="true"><span class="tri"></span><i class="dm" aria-hidden="true"></i><span class="bdg">I</span><i class="dm" aria-hidden="true"></i><span class="tri"></span></div><h2>Works</h2><p class="dk-sh-l">In order of writing.</p></div>
     <div>
-      <a href="https://www.marxists.org/reference/archive/fourier/social-destiny.pdf" target="_blank" rel="noopener" class="row wk" style="--c: #34CFB0"><span class="y">1808</span><span class="ti">The Social Destiny of Man, or Theory of the Four Movements</span><span class="ld"></span><span class="st ln">[MIA ↗]</span></a>
+      <a href="https://www.marxists.org/reference/archive/fourier/social-destiny.pdf" target="_blank" rel="noopener" class="row wk" style="--c: #34CFB0"><img class="cv" src="/assets/covers/fourier-1808-four-movements.webp?v=8b91edf2" alt="" width="36" height="54" loading="lazy" decoding="async"><span class="y">1808</span><span class="ti">The Social Destiny of Man, or Theory of the Four Movements</span><span class="ld"></span><span class="st ln">[MIA ↗]</span></a>
       <p class="au-legend">[MIA ↗] opens the Marxists Internet Archive</p>
     </div>
   </section>

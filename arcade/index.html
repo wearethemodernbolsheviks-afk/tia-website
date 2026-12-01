@@ -24,9 +24,24 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/deco.css?v=4c95b7bb">
+<link rel="stylesheet" href="/assets/deco.css?v=076d7a24">
 <style>
 
+.ac-list { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; border-top: 0 !important; }
+.ac-card { display: flex; flex-direction: column; background: rgba(11, 4, 4, 0.82); border: 1px solid var(--line); border-top: 3px solid var(--c); color: var(--ink); transition: transform 0.2s, box-shadow 0.2s; }
+.ac-card:first-child { grid-column: 1 / -1; flex-direction: row; }
+.ac-card:first-child .ac-shot { flex: 1.4; } .ac-card:first-child .in { flex: 1; }
+.ac-card:hover { transform: translateY(-4px); box-shadow: 0 0 34px -8px var(--c); color: var(--ink); }
+.ac-shot { position: relative; display: block; overflow: hidden; border-bottom: 1px solid var(--line); }
+.ac-shot img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; transition: transform 0.4s; }
+.ac-card:hover .ac-shot img { transform: scale(1.03); }
+.ac-shot .ac-rn { position: absolute; left: 14px; top: 14px; width: 48px; height: 48px; font-size: 20px; }
+.ac-card .in { display: flex; flex-direction: column; gap: 10px; padding: 22px 24px 24px; }
+.ac-card b { font-weight: 700; font-size: 30px; line-height: 1; letter-spacing: 0.04em; text-transform: uppercase; color: #FFFFFF; }
+.ac-card .d { font-family: var(--serif); font-size: 17px; line-height: 1.5; color: var(--mute); }
+.ac-card .m { font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--c); }
+.ac-card .go { margin-top: auto; padding-top: 6px; font-family: var(--mono); font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--c); }
+@media (max-width: 860px) { .ac-list { grid-template-columns: 1fr; } .ac-card:first-child { flex-direction: column; } }
 .ac-list { border-top: 1px solid var(--line); }
 .ac-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 30px; padding: 26px 0; border-bottom: 1px solid var(--line); }
 .ac-rn { flex: none; width: 64px; height: 64px; display: flex; align-items: center; justify-content: center; background: var(--c); color: #000000; font-weight: 700; font-size: 26px; clip-path: var(--step); }
@@ -67,27 +82,22 @@
   <section class="dk-sec">
     <div class="dk-sh" style="--c: #B48CFF"><div class="dk-sh-r" aria-hidden="true"><span class="tri"></span><i class="dm" aria-hidden="true"></i><span class="bdg">I</span><i class="dm" aria-hidden="true"></i><span class="tri"></span></div><h2>The games</h2><p class="dk-sh-l">Each opens in this window.</p></div>
     <div class="ac-list">
-      <div class="ac-row" style="--c: #4CC96B">
-        <span class="ac-rn" aria-hidden="true">I</span>
-        <div class="in"><h2>Plan/1</h2><p>Run an economy with no money. Every sector eats the output of the others; move workers where they're needed and keep every stockpile above zero for five years.</p><p class="m">Mouse, keys 1–6 or touch · three minutes a run</p></div>
-        <a class="dk-btn alt" href="/arcade/plan1/">Play <span class="sr">Plan/1</span></a>
-      </div>      <div class="ac-row" style="--c: #4DA3FF">
-        <span class="ac-rn" aria-hidden="true">II</span>
-        <div class="in"><h2>Behind Jupiter</h2><p>An arcade shooter from the world of USSR 2089. Carry the last box through the belt and past Helios-Orbital to the fleet.</p><p class="m">Keyboard or touch · about four minutes</p></div>
-        <a class="dk-btn alt" href="/arcade/behind-jupiter/">Play <span class="sr">Behind Jupiter</span></a>
-      </div>      <div class="ac-row" style="--c: #FF2A2A">
-        <span class="ac-rn" aria-hidden="true">III</span>
-        <div class="in"><h2>Red Moon Terminal</h2><p>The Red Moon files, playable. Decode the packets from Entry 4471, unlock the crew logs and find what Helios-Orbital redacted.</p><p class="m">A terminal · progress saved on your device</p></div>
-        <a class="dk-btn alt" href="/arcade/red-moon/">Play <span class="sr">Red Moon Terminal</span></a>
-      </div>      <div class="ac-row" style="--c: #B48CFF">
-        <span class="ac-rn" aria-hidden="true">IV</span>
-        <div class="in"><h2>Wither</h2><p>Chair a planning committee and make the state wither away in twelve terms, one decree at a time.</p><p class="m">Mouse or touch · one decree a term</p></div>
-        <a class="dk-btn alt" href="/arcade/wither/">Play <span class="sr">Wither</span></a>
-      </div>      <div class="ac-row" style="--c: #F2C14E">
-        <span class="ac-rn" aria-hidden="true">V</span>
-        <div class="in"><h2>All Power</h2><p>An incremental game from Oppie's America: start with one rooftop panel in Berkeley, 1985, and collect sunlight until you have all of it.</p><p class="m">Incremental · one second is an hour of grid time</p></div>
-        <a class="dk-btn alt" href="/arcade/all-power/">Play <span class="sr">All Power</span></a>
-      </div>
+      <a class="ac-card" href="/arcade/plan1/" style="--c: #4CC96B">
+        <span class="ac-shot"><img src="/assets/games/thumb_plan1.webp" alt="" width="800" height="450" loading="lazy"><span class="ac-rn" aria-hidden="true">I</span></span>
+        <span class="in"><b>Plan/1</b><span class="d">Run an economy with no money. Every sector eats the output of the others; move workers where they're needed and keep every stockpile above zero for five years.</span><span class="m">Mouse, keys 1–6 or touch · three minutes a run</span><span class="go">Play Plan/1 →</span></span>
+      </a>      <a class="ac-card" href="/arcade/behind-jupiter/" style="--c: #4DA3FF">
+        <span class="ac-shot"><img src="/assets/games/thumb_behind-jupiter.webp" alt="" width="800" height="450" loading="lazy"><span class="ac-rn" aria-hidden="true">II</span></span>
+        <span class="in"><b>Behind Jupiter</b><span class="d">An arcade shooter from the world of USSR 2089. Carry the last box through the belt and past Helios-Orbital to the fleet.</span><span class="m">Keyboard or touch · about four minutes</span><span class="go">Play Behind Jupiter →</span></span>
+      </a>      <a class="ac-card" href="/arcade/red-moon/" style="--c: #FF2A2A">
+        <span class="ac-shot"><img src="/assets/games/thumb_red-moon.webp" alt="" width="800" height="450" loading="lazy"><span class="ac-rn" aria-hidden="true">III</span></span>
+        <span class="in"><b>Red Moon Terminal</b><span class="d">The Red Moon files, playable. Decode the packets from Entry 4471, unlock the crew logs and find what Helios-Orbital redacted.</span><span class="m">A terminal · progress saved on your device</span><span class="go">Play Red Moon Terminal →</span></span>
+      </a>      <a class="ac-card" href="/arcade/wither/" style="--c: #B48CFF">
+        <span class="ac-shot"><img src="/assets/games/thumb_wither.webp" alt="" width="800" height="450" loading="lazy"><span class="ac-rn" aria-hidden="true">IV</span></span>
+        <span class="in"><b>Wither</b><span class="d">Chair a planning committee and make the state wither away in twelve terms, one decree at a time.</span><span class="m">Mouse or touch · one decree a term</span><span class="go">Play Wither →</span></span>
+      </a>      <a class="ac-card" href="/arcade/all-power/" style="--c: #F2C14E">
+        <span class="ac-shot"><img src="/assets/games/thumb_all-power.webp" alt="" width="800" height="450" loading="lazy"><span class="ac-rn" aria-hidden="true">V</span></span>
+        <span class="in"><b>All Power</b><span class="d">An incremental game from Oppie's America: start with one rooftop panel in Berkeley, 1985, and collect sunlight until you have all of it.</span><span class="m">Incremental · one second is an hour of grid time</span><span class="go">Play All Power →</span></span>
+      </a>
     </div>
   </section>
 </div>

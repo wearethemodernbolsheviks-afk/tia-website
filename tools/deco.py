@@ -487,6 +487,11 @@ p a:not([class]):hover, li a:not([class]):hover { color: #FFFFFF; }
 @media (max-width: 760px) { .dk-hero { margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; } }
 .dk-hero::before { content: ""; position: absolute; left: 50%; top: 50%; z-index: -1; width: min(1500px, 150%); aspect-ratio: 2 / 1; transform: translate(-50%, -54%); background: url('/assets/pulsar.svg') center / contain no-repeat; opacity: 0.38; pointer-events: none; -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 72%); mask-image: radial-gradient(ellipse at center, #000 30%, transparent 72%); }
 
+.row .cv { flex: none; width: 36px; height: 54px; align-self: center; margin-right: 4px; box-shadow: 0 0 0 1px var(--line), 0 6px 14px rgba(0, 0, 0, 0.6); transition: transform 0.2s; }
+a.row:hover .cv { transform: translateY(-2px) scale(1.05); }
+@media (max-width: 700px) { .row .cv { order: -1; width: 30px; height: 45px; } }
+.rd-cover { width: 190px !important; }
+.rd-cover img { width: 100%; height: auto; box-shadow: 0 0 0 1px var(--line), 0 18px 50px rgba(0, 0, 0, 0.8), 0 0 40px -10px var(--c, #FF2A2A); }
 /* footnote pop-ups (made by the reader) in the new colours */
 .fn-pop { color: var(--ink) !important; font-family: var(--serif); font-weight: 400; }
 input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
