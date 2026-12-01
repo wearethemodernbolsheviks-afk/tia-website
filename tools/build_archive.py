@@ -946,11 +946,66 @@ def rights_txt(w):
     return 'Public domain. Prepared for the TIA archive: ' + SITE + w['path']
 
 
+IMPRINT_RE = re.compile(r'TAUSEND|THOUSAND|\bCENTS\b|\bPRICE\b|VERLAG|PRINTED|COPYRIGHT|LIBRARY,? VOL', re.I)
+PUBNOTE_RE = re.compile(r"^(publishers?['’]?s?|editor['’]?s and publishers?['’]?)\s+(note|preface|announcement)\b|^advertisement\b", re.I)
+FRONT_KEEP = re.compile(r'^(preface|introduction|foreword|contents|table of contents|author|to the reader|dedication)', re.I)
+
+
+def trim_front(items, wid=''):
+    """Cut the publisher's front matter from the start of a book: price, title page, imprint, printer, transcriber's box,
+    and a publisher's note, so the reader opens on the book itself (its preface, introduction or first chapter)."""
+    def txt(v):
+        return ' '.join(v) if isinstance(v, list) else str(v)
+    start = 0
+    for j, (k, v) in enumerate(items):
+        if k == 'h' and IMPRINT_RE.search(txt(v)):
+            continue
+        if k == 'h' or (k in ('p', 'q') and len(txt(v)) >= 140):
+            start = j
+            break
+    else:
+        return items
+    # the author's own dedication, and a dated place line ("Moscow, August 20, 1918."), are part of the book
+    keep = [('ctr', txt(v)) for k, v in items[:start] if k in ('cap', 'ctr', 'sig') and
+            (re.match(r'^_?(TO|DEDICATED|IN MEMORY)\b', txt(v).replace('_', '').strip(), re.I) and not re.search(r'CONTENTS', txt(v))
+             or (k == 'sig' and re.search(r'[A-Za-z]', txt(v)) and re.search(r'\d{4}', txt(v)) and ',' in txt(v)))]
+    # keep a short epigraph or dedication set as prose just before the opening, but not title-page lines
+    out = items[start:]
+    # a lost heading for the opening section ("Introduction" set as a centred line)
+    if start and items[start - 1][0] in ('cap', 'ctr') and out and out[0][0] != 'h' and FRONT_KEEP.match(txt(items[start - 1][1]).replace('_', '').strip()) \
+            and len(txt(items[start - 1][1])) < 40:
+        out = [('h', [txt(items[start - 1][1])])] + out
+    # a publisher's note at the start runs to the next heading; drop it
+    if out and out[0][0] == 'h' and PUBNOTE_RE.match(txt(out[0][1]).replace('_', '').strip()):
+        nxt = next((j for j in range(1, len(out)) if out[j][0] == 'h'), None)
+        if nxt:
+            out = out[nxt:]
+    if keep:
+        # a dedication runs over consecutive caps lines: rejoin them
+        j = next(i for i, (k, v) in enumerate(items) if k in ('cap', 'ctr') and txt(v) == keep[0][1]) if keep[0][1].upper().startswith(('TO', '_TO')) else None
+        if j is not None:
+            run = [txt(items[j][1])]
+            for k, v in items[j + 1:start]:
+                if k == 'cap' and is_caps(txt(v)) and not re.search(r'CONTENTS', txt(v)) and len(run) < 4:
+                    run.append(txt(v))
+                else:
+                    break
+            keep[0] = ('ctr', '\n'.join(run))
+        out = keep + out
+    dropped = len(items) - len(out)
+    if dropped and VERBOSE_TRIM:
+        print(f'  trim {wid}: {dropped} items, opens on ' + txt(out[0][1])[:60].replace(chr(10), ' '))
+    return out
+
+
+VERBOSE_TRIM = '--trim' in sys.argv
+
+
 def build_reader(a, w, byslug, others):
     lang = w.get('lang', 'en')
     raw = (CONTENT / 'texts' / f'{w["id"]}.txt').read_text(encoding='utf-8')
     text = prep(raw, lang)
-    items = parse(text, lang)
+    items = trim_front(parse(text, lang), w['id'])
     body_html, toc, index, parts = render_text(items, lang)
     nwords = len(re.findall(r'\w+', text))
     folder = ROOT / w['path'].strip('/')
