@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=Rajdhani:wght@500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/deco.css?v=be462242">
-<link rel="stylesheet" href="/assets/reader.css?v=78c7ff95">
+<link rel="stylesheet" href="/assets/reader.css?v=6e255c83">
 <style>
 
 .rd-h1 { hyphens: auto; overflow-wrap: break-word; }
@@ -79,19 +79,6 @@ html.paper .rd-body .text .wk-tab td { border-bottom-color: #E2D2CB; }
     <div class="rd-pi">
       <div class="rd-status"><span id="rd-here"></span><span id="rd-pct"></span></div>
       <div class="rd-tl" id="rd-tl"></div>
-      <div class="rd-ctl">
-        <div class="rd-btns">
-          <button type="button" class="rd-ib" data-a="pch" aria-label="Previous chapter"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h2.5v16H5zM20 4v16L9 12z"/></svg></button>
-          <button type="button" class="rd-ib" data-a="prev" aria-label="Previous paragraph"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 5v14L8 12zM6 5h2v14H6z"/></svg></button>
-          <button type="button" class="rd-ib big" data-a="play" aria-label="Read aloud"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></button>
-          <button type="button" class="rd-ib" data-a="next" aria-label="Next paragraph"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 5v14l10-7zM16 5h2v14h-2z"/></svg></button>
-          <button type="button" class="rd-ib" data-a="nch" aria-label="Next chapter"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4v16l11-8zM16.5 4H19v16h-2.5z"/></svg></button>
-        </div>
-        <span class="rd-time" id="rd-time"></span>
-        <div class="rd-grp" id="rd-rate" role="group" aria-label="Speed"></div>
-        <label class="rd-lab">Voice <select id="rd-voice"></select></label>
-        <div class="rd-right"><button type="button" class="dk-btn alt" data-a="here">Read from here</button><button type="button" class="rd-ib" data-a="bm" aria-pressed="false" aria-label="Bookmark this paragraph"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button></div>
-      </div>
       <div class="rd-tools">
         <div class="rd-find" role="search"><label for="rd-q" class="sr">Search this text</label><input id="rd-q" type="search" placeholder="Search this text" autocomplete="off" enterkeyhint="search"><span class="n" id="rd-n" aria-live="polite"></span><button type="button" class="rd-ib" data-a="fprev" aria-label="Previous match"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6l7 8H5z"/></svg></button><button type="button" class="rd-ib" data-a="fnext" aria-label="Next match"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 18l-7-8h14z"/></svg></button></div>
         <div class="rd-grp" role="group" aria-label="Text size"><button type="button" data-a="smaller" aria-label="Smaller text">A−</button><button type="button" data-a="bigger" aria-label="Larger text">A+</button></div>
@@ -100,7 +87,19 @@ html.paper .rd-body .text .wk-tab td { border-bottom-color: #E2D2CB; }
       <div class="rd-legend" id="rd-legend"></div>
     </div>
   </section>
-  <div class="rd-mini" id="rd-mini" hidden><button type="button" class="rd-ib" data-a="play" aria-label="Read aloud"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></button><span class="rd-mini-l"></span><div class="rd-mini-bar" aria-hidden="true"></div><span class="rd-mini-p"></span></div>
+  <div class="rd-mini" id="rd-mini" role="region" aria-label="Read aloud">
+    <div class="rd-mini-bar" aria-hidden="true"></div>
+    <div class="rd-mini-row">
+      <button type="button" class="rd-ib" data-a="prev" aria-label="Previous paragraph"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 5v14L8 12zM6 5h2v14H6z"/></svg></button>
+      <button type="button" class="rd-ib big tts-only" data-a="play" aria-label="Read aloud"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></button>
+      <button type="button" class="rd-ib" data-a="next" aria-label="Next paragraph"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 5v14l10-7zM16 5h2v14h-2z"/></svg></button>
+      <span class="rd-mini-l"></span>
+      <span class="rd-time" id="rd-time"></span>
+      <span id="rd-rate" class="tts-only"></span>
+      <span class="rd-vw tts-only"><button type="button" class="rd-chip" data-a="voice" aria-expanded="false" aria-controls="rd-vpop">Voice</button><span class="rd-vpop" id="rd-vpop" hidden><label for="rd-voice">Voice</label><select id="rd-voice"></select></span></span>
+      <button type="button" class="rd-ib" data-a="bm" aria-pressed="false" aria-label="Bookmark this paragraph"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button>
+    </div>
+  </div>
   <div class="rd-layout">
     <aside class="rd-side"><nav class="rd-mine" id="rd-mine" aria-label="Your texts" hidden><p class="lb"><i class="dm" aria-hidden="true"></i>Your texts</p><ul></ul></nav></aside>
     <div class="rd-col">
@@ -132,6 +131,6 @@ html.paper .rd-body .text .wk-tab td { border-bottom-color: #E2D2CB; }
 </div>
 <script src="/assets/archive.js?v=72f0db19" defer></script>
 <script src="/assets/deco.js?v=f78a4453" defer></script>
-<script src="/assets/tia-reader.js?v=94d4ebea" defer></script>
+<script src="/assets/tia-reader.js?v=228bb488" defer></script>
 </body>
 </html>

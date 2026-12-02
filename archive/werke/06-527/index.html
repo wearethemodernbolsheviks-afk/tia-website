@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=Rajdhani:wght@500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/deco.css?v=be462242">
-<link rel="stylesheet" href="/assets/reader.css?v=78c7ff95">
+<link rel="stylesheet" href="/assets/reader.css?v=6e255c83">
 <style>
 
 .rd-h1 { hyphens: auto; overflow-wrap: break-word; }
@@ -79,19 +79,6 @@ html.paper .rd-body .text .wk-tab td { border-bottom-color: #E2D2CB; }
     <div class="rd-pi">
       <div class="rd-status"><span id="rd-here"></span><span id="rd-pct"></span></div>
       <div class="rd-tl" id="rd-tl"></div>
-      <div class="rd-ctl">
-        <div class="rd-btns">
-          <button type="button" class="rd-ib" data-a="pch" aria-label="Previous chapter"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h2.5v16H5zM20 4v16L9 12z"/></svg></button>
-          <button type="button" class="rd-ib" data-a="prev" aria-label="Previous paragraph"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 5v14L8 12zM6 5h2v14H6z"/></svg></button>
-          <button type="button" class="rd-ib big" data-a="play" aria-label="Read aloud"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></button>
-          <button type="button" class="rd-ib" data-a="next" aria-label="Next paragraph"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 5v14l10-7zM16 5h2v14h-2z"/></svg></button>
-          <button type="button" class="rd-ib" data-a="nch" aria-label="Next chapter"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4v16l11-8zM16.5 4H19v16h-2.5z"/></svg></button>
-        </div>
-        <span class="rd-time" id="rd-time"></span>
-        <div class="rd-grp" id="rd-rate" role="group" aria-label="Speed"></div>
-        <label class="rd-lab">Voice <select id="rd-voice"></select></label>
-        <div class="rd-right"><button type="button" class="dk-btn alt" data-a="here">Read from here</button><button type="button" class="rd-ib" data-a="bm" aria-pressed="false" aria-label="Bookmark this paragraph"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button></div>
-      </div>
       <div class="rd-tools">
         <div class="rd-find" role="search"><label for="rd-q" class="sr">Search this text</label><input id="rd-q" type="search" placeholder="Search this text" autocomplete="off" enterkeyhint="search"><span class="n" id="rd-n" aria-live="polite"></span><button type="button" class="rd-ib" data-a="fprev" aria-label="Previous match"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6l7 8H5z"/></svg></button><button type="button" class="rd-ib" data-a="fnext" aria-label="Next match"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 18l-7-8h14z"/></svg></button></div>
         <div class="rd-grp" role="group" aria-label="Text size"><button type="button" data-a="smaller" aria-label="Smaller text">A−</button><button type="button" data-a="bigger" aria-label="Larger text">A+</button></div>
@@ -100,7 +87,19 @@ html.paper .rd-body .text .wk-tab td { border-bottom-color: #E2D2CB; }
       <div class="rd-legend" id="rd-legend"></div>
     </div>
   </section>
-  <div class="rd-mini" id="rd-mini" hidden><button type="button" class="rd-ib" data-a="play" aria-label="Read aloud"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></button><span class="rd-mini-l"></span><div class="rd-mini-bar" aria-hidden="true"></div><span class="rd-mini-p"></span></div>
+  <div class="rd-mini" id="rd-mini" role="region" aria-label="Read aloud">
+    <div class="rd-mini-bar" aria-hidden="true"></div>
+    <div class="rd-mini-row">
+      <button type="button" class="rd-ib" data-a="prev" aria-label="Previous paragraph"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 5v14L8 12zM6 5h2v14H6z"/></svg></button>
+      <button type="button" class="rd-ib big tts-only" data-a="play" aria-label="Read aloud"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></button>
+      <button type="button" class="rd-ib" data-a="next" aria-label="Next paragraph"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 5v14l10-7zM16 5h2v14h-2z"/></svg></button>
+      <span class="rd-mini-l"></span>
+      <span class="rd-time" id="rd-time"></span>
+      <span id="rd-rate" class="tts-only"></span>
+      <span class="rd-vw tts-only"><button type="button" class="rd-chip" data-a="voice" aria-expanded="false" aria-controls="rd-vpop">Voice</button><span class="rd-vpop" id="rd-vpop" hidden><label for="rd-voice">Voice</label><select id="rd-voice"></select></span></span>
+      <button type="button" class="rd-ib" data-a="bm" aria-pressed="false" aria-label="Bookmark this paragraph"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button>
+    </div>
+  </div>
   <div class="rd-layout">
     <aside class="rd-side"><nav class="toc" aria-label="Contents"><p class="lb"><i class="dm" aria-hidden="true"></i>Contents · 8</p><ol><li><a href="#p1"><i class="k" aria-hidden="true"></i><span class="x">["Der Volksfreund" Nr. 26 vom 29. Juni 1849]</span><span class="t"></span></a></li><li><a href="#p2"><i class="k" aria-hidden="true"></i><span class="x">Paris, den 21 Juni. Sie kennen die Pariser Bevölkerung hinlänglich, um die Lächerlichkeit jener Beschuldigung der Feigheit a priori einzusehen. Indessen begreife ich, daß der Tag des 13. Juni in Deutschland namentlich völlig unerklärlich ist und zu allen möglichen böswilligen Mißdeutungen Veranlassung geben muß.</span><span class="t"></span></a></li><li><a href="#p3"><i class="k" aria-hidden="true"></i><span class="x">Der Hauptschauspieler des 13. Juni war nicht das Volk, sondern der "Berg". Hinter dem "Berge" stand allerdings wieder ein geheimes Comité, das vorwärts trieb und Ledru-Rollin mehr oder minder zwang, jene Rolle zu spielen.</span><span class="t"></span></a></li><li><a href="#p4"><i class="k" aria-hidden="true"></i><span class="x">Der Hauptirrtum des "Berges" war seine Siegesgewßheit . Er hielt sich seiner Sache so sicher, daß er mit einer friedlichen Manifestation alles abgetan glaubte. Er bot so der Regierung Gelegenheit, ihn zu besiegen, ohne ihn zu schlagen. Der Zug, der sich vom Château d'eau durch die Boulevards wälzte, war gänzlich unbewaffnet. Das Gouvernement seinerseits, durch Spione vollständig in alle Details eingeweiht, hatte im stillen und unbemerkt alle wichtigen Punkte mit Nationalgarde, Jäger von Vincennes und andern Truppen besetzen lassen. Der Zug war förmlich umzingelt, und selbst, wenn er bewaffnet gewesen, hätte er keinen Widerstand leisten können. Wie viel weniger unbewaffnet! Changarnier , der alle Dispositionen getroffen hatte, war so klug, den Rappell nicht schlagen zu lassen. Wie durch einen Zauber sah man auf einmal alle entscheidenden Punkte militärisch besetzt. Sie begreifen also, daß die unbewaffnete Masse auseinanderstob, um nach den Waffen zu stürzen, aber auch die für den Fall einer Insurrektion vorbereiteten Waffenplätze fand man von der Regierung mit Beschlag belegt und in militärischem Gewahrsam. So fand sich die Insurrektion überlistet. - Das ist das ganze Geheimnis dieses in der Geschichte der französischen Revolution unerhörten Tages. Sie werden vielleicht in den deutschen Zeitungen von Barrikaden gehört haben, die leicht genommen worden seien. Diese Barrikaden bestanden in nichts als in wenigen Stühlen, die man auf die Straße warf, um der auf Wehrlose einhauenden Kavallerie für einen Augenblick Einhalt zu tun.</span><span class="t"></span></a></li><li><a href="#p5"><i class="k" aria-hidden="true"></i><span class="x">Es kamen noch einige Umstände hinzu, welche den schmählichen Ausgang des 13. Juni unvermeidlich machten.</span><span class="t"></span></a></li><li><a href="#p6"><i class="k" aria-hidden="true"></i><span class="x">In demselben Augenblicke, wo Ledru-Rollin mit den Seinen im Konservatorium der Künste beschäftigt war, sich als provisorische Regierung zu konstituieren, betrieb das geheime sozialistische Comité dasselbe Geschäft. Es wollte sich als commune konstituieren. Ehe man also noch die bestehende Gewalt gestürzt, spaltete sich die Insurrektion schon in zwei Lager, und was wichtig ist, die Volkspartei war nicht die Partei des "Berges" . Diese eine Tatsache erklärt Ihnen viel. Das geheime Comité hatte schon einige Tage vorher gewaltsam in der Nacht losbrechen wollen. So wäre die Regierung überrascht worden. Der "Berg" aber und die mit ihm verbündeten "Freunde der Verfassung" (die Nationalpartei) widersetzten sich. Sie wollten die Initiative selbst in die Hand nehmen. Das Auftreten Ledru-Rollins in der Kammer sollte das Pfand sein, daß der "Berg" zu ernstlichem Handeln entschlossen. So wurde einerseits die unmittelbare Tatkraft gebrochen und die friedliche Manifestation vorbereitet. Andererseits glaubte das Volk, als es Ledru-Rollin sich so eklatant in der Nationalversammlung kompromittieren sah, er habe ungeheuere Verbindungen in der Armee, einen tief ausgesponnenen und weitverzweigten Plan usw. Wie überrascht also mußte es sein, als am offenen Tag lag, daß Ledru-Rollins Macht nur eine Täuschung war und Vorsichts- und Angriffsmaßregeln nur von seiten der Regierung getroffen waren. Sie sehen, wie die zwei Revolutionsparteien sich wechselseitig paralysiert und düpiert haben. Erinnerungen des Volks an das mehr als zweideutige Benehmen des "Berges" und speziell Ledru-Rollins im Mai und Juni, endlich die Cholera, die namentlich in den Arbeitervierteln wütete, tat den Rest. Im großen und ganzen ist der 13. Juni 1849 nur die Vergeltung für den Juni 1848. Damals wurde das Proletariat von dem "Berge", diesmal der "Berg" vom Proletariat verlassen.</span><span class="t"></span></a></li><li><a href="#p7"><i class="k" aria-hidden="true"></i><span class="x">So bewältigend für unsere Partei in ganz Europa der 13. Juni sein mußte, so hat der Tag das Gute, daß, Lyon ausgenommen, ohne viel Blutvergießen die kontrerevolutionäre Partei der Nationalversammlung zur Alleinherrschaft gelangte. Sie wird nicht nur in sich zerfallen, ihre äußerste Fraktion wird es bald zu einem Punkte treiben, wo sie selbst den lästigen Schein der Republik abzustreifen suchen wird, und dann werden Sie sehen, wie sie mit einem Hauch weggeblasen wird und der Februar in höherer Potenz sich wiederholt .</span><span class="t"></span></a></li><li><a href="#p8"><i class="k" aria-hidden="true"></i><span class="x">K. M.x.</span><span class="t"></span></a></li></ol></nav><nav class="rd-mine" id="rd-mine" aria-label="Your texts" hidden><p class="lb"><i class="dm" aria-hidden="true"></i>Your texts</p><ul></ul></nav></aside>
     <div class="rd-col">
@@ -132,6 +131,6 @@ html.paper .rd-body .text .wk-tab td { border-bottom-color: #E2D2CB; }
 </div>
 <script src="/assets/archive.js?v=72f0db19" defer></script>
 <script src="/assets/deco.js?v=f78a4453" defer></script>
-<script src="/assets/tia-reader.js?v=94d4ebea" defer></script>
+<script src="/assets/tia-reader.js?v=228bb488" defer></script>
 </body>
 </html>

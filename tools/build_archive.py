@@ -2952,19 +2952,6 @@ def reader_page(*, crumbs_html, colour, kick, title, sub, by_line, ed_html, fact
     <div class="rd-pi">
       <div class="rd-status"><span id="rd-here"></span><span id="rd-pct"></span></div>
       <div class="rd-tl" id="rd-tl"></div>
-      <div class="rd-ctl">
-        <div class="rd-btns">
-          <button type="button" class="rd-ib" data-a="pch" aria-label="Previous chapter">{rd_icon('pch')}</button>
-          <button type="button" class="rd-ib" data-a="prev" aria-label="Previous paragraph">{rd_icon('prev')}</button>
-          <button type="button" class="rd-ib big" data-a="play" aria-label="Read aloud">{rd_icon('play')}</button>
-          <button type="button" class="rd-ib" data-a="next" aria-label="Next paragraph">{rd_icon('next')}</button>
-          <button type="button" class="rd-ib" data-a="nch" aria-label="Next chapter">{rd_icon('nch')}</button>
-        </div>
-        <span class="rd-time" id="rd-time"></span>
-        <div class="rd-grp" id="rd-rate" role="group" aria-label="Speed"></div>
-        <label class="rd-lab">Voice <select id="rd-voice"></select></label>
-        <div class="rd-right"><button type="button" class="dk-btn alt" data-a="here">Read from here</button><button type="button" class="rd-ib" data-a="bm" aria-pressed="false" aria-label="Bookmark this paragraph">{rd_icon('bm')}</button></div>
-      </div>
       <div class="rd-tools">
         <div class="rd-find" role="search"><label for="rd-q" class="sr">Search this text</label><input id="rd-q" type="search" placeholder="Search this text" autocomplete="off" enterkeyhint="search"><span class="n" id="rd-n" aria-live="polite"></span><button type="button" class="rd-ib" data-a="fprev" aria-label="Previous match">{rd_icon('up')}</button><button type="button" class="rd-ib" data-a="fnext" aria-label="Next match">{rd_icon('down')}</button></div>
         <div class="rd-grp" role="group" aria-label="Text size"><button type="button" data-a="smaller" aria-label="Smaller text">A−</button><button type="button" data-a="bigger" aria-label="Larger text">A+</button></div>
@@ -2973,7 +2960,19 @@ def reader_page(*, crumbs_html, colour, kick, title, sub, by_line, ed_html, fact
       <div class="rd-legend" id="rd-legend"></div>
     </div>
   </section>
-  <div class="rd-mini" id="rd-mini" hidden><button type="button" class="rd-ib" data-a="play" aria-label="Read aloud">{rd_icon('play')}</button><span class="rd-mini-l"></span><div class="rd-mini-bar" aria-hidden="true"></div><span class="rd-mini-p"></span></div>"""
+  <div class="rd-mini" id="rd-mini" role="region" aria-label="Read aloud">
+    <div class="rd-mini-bar" aria-hidden="true"></div>
+    <div class="rd-mini-row">
+      <button type="button" class="rd-ib" data-a="prev" aria-label="Previous paragraph">{rd_icon('prev')}</button>
+      <button type="button" class="rd-ib big tts-only" data-a="play" aria-label="Read aloud">{rd_icon('play')}</button>
+      <button type="button" class="rd-ib" data-a="next" aria-label="Next paragraph">{rd_icon('next')}</button>
+      <span class="rd-mini-l"></span>
+      <span class="rd-time" id="rd-time"></span>
+      <span id="rd-rate" class="tts-only"></span>
+      <span class="rd-vw tts-only"><button type="button" class="rd-chip" data-a="voice" aria-expanded="false" aria-controls="rd-vpop">Voice</button><span class="rd-vpop" id="rd-vpop" hidden><label for="rd-voice">Voice</label><select id="rd-voice"></select></span></span>
+      <button type="button" class="rd-ib" data-a="bm" aria-pressed="false" aria-label="Bookmark this paragraph">{rd_icon('bm')}</button>
+    </div>
+  </div>"""
     lis = ''.join(f'<li>{f}</li>' for f in facts if f)
     meta_json = json.dumps(meta, ensure_ascii=False).replace('</', '<\\/')
     return f"""<div class="dk-main rd">

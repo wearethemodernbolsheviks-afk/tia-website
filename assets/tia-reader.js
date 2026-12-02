@@ -194,7 +194,7 @@
     hitBox.innerHTML = hits.map(function (i) { return '<i class="rd-hit" style="left: ' + pctOf(i).toFixed(3) + '%"></i>'; }).join('');
     blocks.forEach(function (b) { b.classList.remove('rd-bmk'); });
     bms.forEach(function (id) { blocks[byId[id]].classList.add('rd-bmk'); });
-    var bb = $('[data-a="bm"]', panel);
+    var bb = $('#rd-mini [data-a="bm"]');
     if (bb) bb.setAttribute('aria-pressed', bms.indexOf(blocks[cur].id) >= 0 ? 'true' : 'false');
   }
 
@@ -226,7 +226,7 @@
     bar.setAttribute('aria-valuetext', 'Paragraph ' + (cur + 1) + ' of ' + blocks.length + ', ' + ch.title + ', ' + Math.round(p) + ' per cent');
     if (miniL) miniL.textContent = ch.title;
     if (miniP) miniP.textContent = Math.floor(p) + '%';
-    var bb = $('[data-a="bm"]', panel);
+    var bb = $('#rd-mini [data-a="bm"]');
     if (bb) bb.setAttribute('aria-pressed', bms.indexOf(blocks[cur].id) >= 0 ? 'true' : 'false');
   }
 
@@ -430,8 +430,8 @@
     if (synth.onvoiceschanged !== undefined) synth.addEventListener('voiceschanged', pickVoices);
     addEventListener('pagehide', function () { synth.cancel(); });
   } else {
-    $$('.rd-btns, .rd-lab, [data-a="here"]', panel).forEach(function (x) { x.style.display = 'none'; });
-    var nv = el('span', 'rd-lab', 'Read-aloud needs a browser with speech'); $('.rd-ctl', panel).insertBefore(nv, $('.rd-ctl', panel).firstChild);
+    $$('#rd-mini .tts-only').forEach(function (x) { x.style.display = 'none'; });
+    if (mini) mini.setAttribute('aria-label', 'Reading position');
   }
   setPlay(false);
 
@@ -439,16 +439,24 @@
   var rateBox = $('#rd-rate');
   var RATES = [0.75, 1, 1.25, 1.5, 2];
   if (RATES.indexOf(pref.rate) < 0) pref.rate = 1;
-  rateBox.innerHTML = RATES.map(function (r) { return '<button type="button" data-rate="' + r + '" aria-pressed="' + (r === pref.rate ? 'true' : 'false') + '">' + r + '×</button>'; }).join('');
+  function rateBtn() { rateBox.innerHTML = '<button type="button" class="rd-chip" aria-label="Speed ' + pref.rate + ' times, tap to change">' + pref.rate + '×</button>'; }
+  rateBtn();
   rateBox.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-rate]'); if (!b) return;
-    pref.rate = +b.getAttribute('data-rate'); store.set('tia-tts-v1', pref);
-    $$('[data-rate]', rateBox).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    if (!e.target.closest('button')) return;
+    pref.rate = RATES[(RATES.indexOf(pref.rate) + 1) % RATES.length]; store.set('tia-tts-v1', pref);
+    rateBtn();
     layout();
     $$('.toc a[href^="#p"], .toc-m a[href^="#p"]').forEach(function (a) { var i = byId[a.getAttribute('href').slice(1)], t = a.querySelector('.t'); if (t && i != null) t.textContent = clock(start[i]); });
     if (speaking) startAt(cur);
   });
   if (voiceSel) voiceSel.addEventListener('change', function () { pref.voice[lang] = voiceSel.value; store.set('tia-tts-v1', pref); if (speaking) startAt(cur); });
+
+  /* voice menu */
+  var vp = $('#rd-vpop'), vb = $('#rd-mini [data-a="voice"]');
+  function vpop(on) { if (!vp) return; vp.hidden = !on; if (vb) vb.setAttribute('aria-expanded', on ? 'true' : 'false'); if (on && voiceSel) voiceSel.focus(); }
+  document.addEventListener('click', function (e) { if (vp && !vp.hidden && !e.target.closest('.rd-vw')) vpop(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && vp && !vp.hidden) { vpop(false); if (vb) vb.focus(); } });
+  if (voiceSel) voiceSel.addEventListener('change', function () { vpop(false); });
 
   /* the buttons */
   function prevReadable(i) { i -= 1; while (i > 0 && !readable(i)) i--; return Math.max(0, i); }
@@ -461,6 +469,7 @@
     else if (a === 'pch') go(cur > chapters[k].i + 1 ? chapters[k].i : chapters[Math.max(0, k - 1)].i);
     else if (a === 'nch') { if (k + 1 < chapters.length) go(chapters[k + 1].i); }
     else if (a === 'here') startAt(cur);
+    else if (a === 'voice') vpop(!vp || vp.hidden);
     else if (a === 'bm') {
       var id = blocks[cur].id, j = bms.indexOf(id);
       if (j >= 0) { bms.splice(j, 1); say('Bookmark removed'); } else { bms.push(id); bms.sort(function (x, y) { return byId[x] - byId[y]; }); say('Bookmark at ¶ ' + (cur + 1)); }
@@ -560,12 +569,7 @@
   lg.push('<span><i class="k4"></i>Your bookmarks</span>', '<span><i class="k5"></i>Search matches</span>', '<span>Tap the bar or a mark to go there · Space plays · ← → move</span>');
   legend.innerHTML = lg.join('');
 
-  if (mini && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (en) {
-      var e = en[0];
-      mini.hidden = e.isIntersecting || e.boundingClientRect.top > 0;
-    }).observe(panel);
-  }
+  if (mini) root.classList.add('has-player');
 
   var saved = (store.get('tia-prog-v1', {}) || {})[ID];
   var startBtn = $('[data-rd-start]');
