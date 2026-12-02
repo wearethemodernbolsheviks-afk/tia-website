@@ -99,6 +99,7 @@
   var passages = (meta.passages || []).map(function (p) { return { i: byId[p[0]], label: p[1] }; }).filter(function (p) { return p.i != null; });
 
   // contents: colours and times
+  var tocLinks = $$('.toc a[href^="#p"]').map(function (a) { return { a: a, i: byId[a.getAttribute('href').slice(1)] }; }).filter(function (x) { return x.i != null; }), tocOn = null;
   $$('.toc a[href^="#p"], .toc-m a[href^="#p"]').forEach(function (a) {
     var i = byId[a.getAttribute('href').slice(1)];
     if (i == null) return;
@@ -219,8 +220,11 @@
     });
     phL.style.left = phD.style.left = p + '%';
     if (miniPh) miniPh.style.left = p + '%';
-    here.innerHTML = '<i class="dm" aria-hidden="true"></i>You are here · ¶ ' + (cur + 1) + ' of ' + blocks.length + (ch.num !== '·' || chapters.length > 1 ? ' · ' + esc(ch.title.length > 48 ? ch.title.slice(0, 46) + '…' : ch.title) : '');
-    pctBox.textContent = Math.floor(p) + '% read · ' + clock(p / 100 * tot) + ' of ' + clock(tot) + ' listening';
+    here.textContent = Math.floor(p) + '% read';
+    pctBox.textContent = '¶ ' + (cur + 1) + ' of ' + blocks.length;
+    var on = null;
+    tocLinks.forEach(function (x) { if (x.i <= cur) on = x.a; });
+    if (on !== tocOn) { if (tocOn) tocOn.classList.remove('on'); if (on) { on.classList.add('on'); var sd = on.closest('.rd-side'); if (sd && sd.scrollHeight > sd.clientHeight) { var r = on.getBoundingClientRect(), s = sd.getBoundingClientRect(); if (r.top < s.top + 40 || r.bottom > s.bottom - 20) sd.scrollTop += r.top - s.top - s.height / 2; } } tocOn = on; }
     timeBox.innerHTML = clock(p / 100 * tot) + ' <span>/ ' + clock(tot) + '</span>';
     bar.setAttribute('aria-valuenow', String(Math.round(p)));
     bar.setAttribute('aria-valuetext', 'Paragraph ' + (cur + 1) + ' of ' + blocks.length + ', ' + ch.title + ', ' + Math.round(p) + ' per cent');

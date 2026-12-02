@@ -2940,13 +2940,6 @@ def reader_page(*, crumbs_html, colour, kick, title, sub, by_line, ed_html, fact
     nh2 = sum(1 for _, l in toc if not l[:1] in ' \xa0')
     toc_items = ''.join(f'<li{" class=\"sub\"" if label[:1] in " \xa0" else ""}><a href="#{pid}"><i class="k" aria-hidden="true"></i>'
                         f'<span class="x">{esc(label.strip())}</span><span class="t"></span></a></li>' for pid, label in toc)
-    mine = f'<nav class="rd-mine" id="rd-mine" aria-label="Your texts" hidden><p class="lb">{dm()}Your texts</p><ul></ul></nav>'
-    if toc:
-        aside = f'<aside class="rd-side"><nav class="toc" aria-label="Contents"><p class="lb">{dm()}Contents · {nh2 or len(toc)}</p><ol>{toc_items}</ol></nav>{mine}</aside>'
-        mobile = f'<details class="toc-m"><summary>Contents · {len(toc)}</summary><ol>{toc_items}</ol></details>'
-        layout = 'rd-layout'
-    else:
-        aside, mobile, layout = f'<aside class="rd-side">{mine}</aside>', '', 'rd-layout'
     panel = f"""  <section id="rd-panel" class="rd-panel dk-panel" style="--c: {colour}" aria-label="Progress, search and read aloud" hidden>
     <div class="dk-flute"></div>
     <div class="rd-pi">
@@ -2959,8 +2952,8 @@ def reader_page(*, crumbs_html, colour, kick, title, sub, by_line, ed_html, fact
       </div>
       <div class="rd-legend" id="rd-legend"></div>
     </div>
-  </section>
-  <div class="rd-mini" id="rd-mini" role="region" aria-label="Read aloud">
+  </section>"""
+    player = f"""  <div class="rd-mini" id="rd-mini" role="region" aria-label="Read aloud">
     <div class="rd-mini-bar" aria-hidden="true"></div>
     <div class="rd-mini-row">
       <button type="button" class="rd-ib" data-a="prev" aria-label="Previous paragraph">{rd_icon('prev')}</button>
@@ -2973,6 +2966,13 @@ def reader_page(*, crumbs_html, colour, kick, title, sub, by_line, ed_html, fact
       <button type="button" class="rd-ib" data-a="bm" aria-pressed="false" aria-label="Bookmark this paragraph">{rd_icon('bm')}</button>
     </div>
   </div>"""
+    mine = f'<nav class="rd-mine" id="rd-mine" aria-label="Your texts" hidden><p class="lb">{dm()}Your texts</p><ul></ul></nav>'
+    if toc:
+        aside = f'<aside class="rd-side">{panel}<nav class="toc" aria-label="Contents"><p class="lb">{dm()}Contents · {nh2 or len(toc)}</p><ol>{toc_items}</ol></nav>{mine}</aside>'
+        mobile = f'<details class="toc-m"><summary>Contents · {len(toc)}</summary><ol>{toc_items}</ol></details>'
+        layout = 'rd-layout'
+    else:
+        aside, mobile, layout = f'<aside class="rd-side">{panel}{mine}</aside>', '', 'rd-layout'
     lis = ''.join(f'<li>{f}</li>' for f in facts if f)
     meta_json = json.dumps(meta, ensure_ascii=False).replace('</', '<\\/')
     return f"""<div class="dk-main rd">
@@ -2987,7 +2987,7 @@ def reader_page(*, crumbs_html, colour, kick, title, sub, by_line, ed_html, fact
     <ul class="rd-facts">{lis}</ul>
     <div class="rd-act">{actions}</div>
   </header>
-{panel}
+{player}
   <div class="{layout}">
     {aside}
     <div class="rd-col">

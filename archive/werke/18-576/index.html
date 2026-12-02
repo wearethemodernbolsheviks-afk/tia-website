@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=Rajdhani:wght@500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/deco.css?v=be462242">
-<link rel="stylesheet" href="/assets/reader.css?v=6e255c83">
+<link rel="stylesheet" href="/assets/reader.css?v=9cf4d7ae">
 <style>
 
 .rd-h1 { hyphens: auto; overflow-wrap: break-word; }
@@ -74,19 +74,6 @@ html.paper .rd-body .text .wk-tab td { border-bottom-color: #E2D2CB; }
     <ul class="rd-facts"><li>2,591 Wörter</li><li>MEW 18</li><li>11 min reading</li><li>16 min listening</li><li>Deutsch</li></ul>
     <div class="rd-act"><a class="dk-btn" href="#p1" data-rd-start>Start reading</a><button type="button" class="dk-btn alt" data-rd-listen>▶ Listen</button><button type="button" class="dk-btn alt" data-rd-print>PDF</button><a class="dk-btn alt" href="mew-18-576.txt" download>Text file</a></div>
   </header>
-  <section id="rd-panel" class="rd-panel dk-panel" style="--c: #FF2A2A" aria-label="Progress, search and read aloud" hidden>
-    <div class="dk-flute"></div>
-    <div class="rd-pi">
-      <div class="rd-status"><span id="rd-here"></span><span id="rd-pct"></span></div>
-      <div class="rd-tl" id="rd-tl"></div>
-      <div class="rd-tools">
-        <div class="rd-find" role="search"><label for="rd-q" class="sr">Search this text</label><input id="rd-q" type="search" placeholder="Search this text" autocomplete="off" enterkeyhint="search"><span class="n" id="rd-n" aria-live="polite"></span><button type="button" class="rd-ib" data-a="fprev" aria-label="Previous match"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6l7 8H5z"/></svg></button><button type="button" class="rd-ib" data-a="fnext" aria-label="Next match"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 18l-7-8h14z"/></svg></button></div>
-        <div class="rd-grp" role="group" aria-label="Text size"><button type="button" data-a="smaller" aria-label="Smaller text">A−</button><button type="button" data-a="bigger" aria-label="Larger text">A+</button></div>
-        <div class="rd-grp" id="rd-mode" role="group" aria-label="Reading colours"><button type="button" data-m="red" aria-pressed="true">Red</button><button type="button" data-m="ivory" aria-pressed="false">Ivory</button><button type="button" data-m="paper" aria-pressed="false">Paper</button></div>
-      </div>
-      <div class="rd-legend" id="rd-legend"></div>
-    </div>
-  </section>
   <div class="rd-mini" id="rd-mini" role="region" aria-label="Read aloud">
     <div class="rd-mini-bar" aria-hidden="true"></div>
     <div class="rd-mini-row">
@@ -101,7 +88,19 @@ html.paper .rd-body .text .wk-tab td { border-bottom-color: #E2D2CB; }
     </div>
   </div>
   <div class="rd-layout">
-    <aside class="rd-side"><nav class="rd-mine" id="rd-mine" aria-label="Your texts" hidden><p class="lb"><i class="dm" aria-hidden="true"></i>Your texts</p><ul></ul></nav></aside>
+    <aside class="rd-side">  <section id="rd-panel" class="rd-panel dk-panel" style="--c: #FF2A2A" aria-label="Progress, search and read aloud" hidden>
+    <div class="dk-flute"></div>
+    <div class="rd-pi">
+      <div class="rd-status"><span id="rd-here"></span><span id="rd-pct"></span></div>
+      <div class="rd-tl" id="rd-tl"></div>
+      <div class="rd-tools">
+        <div class="rd-find" role="search"><label for="rd-q" class="sr">Search this text</label><input id="rd-q" type="search" placeholder="Search this text" autocomplete="off" enterkeyhint="search"><span class="n" id="rd-n" aria-live="polite"></span><button type="button" class="rd-ib" data-a="fprev" aria-label="Previous match"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6l7 8H5z"/></svg></button><button type="button" class="rd-ib" data-a="fnext" aria-label="Next match"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 18l-7-8h14z"/></svg></button></div>
+        <div class="rd-grp" role="group" aria-label="Text size"><button type="button" data-a="smaller" aria-label="Smaller text">A−</button><button type="button" data-a="bigger" aria-label="Larger text">A+</button></div>
+        <div class="rd-grp" id="rd-mode" role="group" aria-label="Reading colours"><button type="button" data-m="red" aria-pressed="true">Red</button><button type="button" data-m="ivory" aria-pressed="false">Ivory</button><button type="button" data-m="paper" aria-pressed="false">Paper</button></div>
+      </div>
+      <div class="rd-legend" id="rd-legend"></div>
+    </div>
+  </section><nav class="rd-mine" id="rd-mine" aria-label="Your texts" hidden><p class="lb"><i class="dm" aria-hidden="true"></i>Your texts</p><ul></ul></nav></aside>
     <div class="rd-col">
       
       <article class="text" lang="de" data-id="mew-18-576">
@@ -158,6 +157,6 @@ html.paper .rd-body .text .wk-tab td { border-bottom-color: #E2D2CB; }
 </div>
 <script src="/assets/archive.js?v=72f0db19" defer></script>
 <script src="/assets/deco.js?v=f78a4453" defer></script>
-<script src="/assets/tia-reader.js?v=228bb488" defer></script>
+<script src="/assets/tia-reader.js?v=0336c306" defer></script>
 </body>
 </html>
