@@ -11,7 +11,7 @@ IVORY = '#F3EDE5'          # written one step off #F2ECE4 so the old-palette rem
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
-         '<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=Rajdhani:wght@500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">')
+         '<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=Rajdhani:wght@500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap" rel="stylesheet">')
 FONT = "Archivo, 'Helvetica Neue', Arial, sans-serif"
 
 # ---------------------------------------------------------------- the colour code
@@ -160,7 +160,8 @@ FRAME = (f'<div class="dk-frame" aria-hidden="true">{corner_svg("tl")}{corner_sv
 
 
 # ---------------------------------------------------------------- the stylesheet
-CSS = r"""
+CSS = r"""@font-face { font-family: "Monogrid"; src: url("/assets/fonts/Monogrid.woff") format("woff"), url("/assets/fonts/Monogrid.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+
 :root { --bg: #000000; --red: #FF2A2A; --dim: #D9605A; --line: #5C0D0D; --faint: #3A0808; --slab: #1C0303; --panel: #0B0101; --ivory: #F2ECE4;
   --font: Rajdhani, 'Arial Narrow', 'Roboto Condensed', sans-serif; --step: polygon(0 8px, 8px 8px, 8px 0, calc(100% - 8px) 0, calc(100% - 8px) 8px, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 8px), 0 calc(100% - 8px)); }
 html { background: #000000; -webkit-text-size-adjust: 100%; }
@@ -392,7 +393,7 @@ a.row:hover .ti { color: #FFFFFF; }
 
 /* ================================================================ the seeing stone: a calmer, reader-first layer
    ivory for reading, red for signal, a faint survey grid behind everything, mono for readouts, a serif for prose */
-:root { --ink: #EDE6DC; --mute: #ABA097; --serif: 'Source Serif 4', Georgia, serif; --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace; --grid: rgba(255, 42, 42, 0.05); --line: #4A1210; }
+:root { --ink: #EDE6DC; --mute: #ABA097; --serif: 'Source Serif 4', Georgia, serif; --mono: 'Monogrid', ui-monospace, Menlo, monospace; --grid: rgba(255, 42, 42, 0.05); --line: #4A1210; }
 html { background: #070404; }
 body { background: transparent; color: var(--ink); overflow-x: clip; }
 body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
