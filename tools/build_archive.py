@@ -1050,7 +1050,7 @@ def build_reader(a, w, byslug, others):
         body = body.replace('</aside>', ent_side + '</aside>', 1) if '<aside class="rd-side">' in body else body
         body = body.replace('<details class="toc-m">', ent_mob + '<details class="toc-m">', 1) if '<details class="toc-m">' in body else body
     out = page(title, desc, w['path'], body, reader=True, head=READ_PREFS,
-               scripts=f'<script src="/assets/tia-reader.js?v={READER_JS_V}" defer></script>\n')
+               scripts=f'<script src="/assets/neural.js?v={_v("assets/neural.js")}" defer></script>\n<script src="/assets/tia-reader.js?v={READER_JS_V}" defer></script>\n')
     (folder / 'index.html').write_text(out, encoding='utf-8')
     return nwords
 
@@ -1750,7 +1750,7 @@ def build_search_index(authors, works, nm=None):
     for r in json.loads((ROOT / 'assets' / 'atlas_regions.json').read_text(encoding='utf-8')):
         out.append({'t': r['n'], 's': f"{r['y0']}–{'today' if r['y1'] >= 2026 else r['y1']}", 'y': str(r['y0']), 'u': '/atlas/#t-' + r['id'], 'c': r['c'], 'g': 'Territories'})
     for t, u in [('Archive · Index of Marxists', '/archive/'), ('Atlas', '/atlas/'), ('Watch', '/watch/'), ('Dispatches', '/dispatches/'), ('Arcade', '/arcade/'),
-                 ('Shop', '/shop/'), ('About', '/about/'), ('The app', '/app/'), ('Timeline', '/timeline/'), ('Reading circles', '/circle/'), ('Make a poster or wallpaper', '/make/'), ('Influence map', '/archive/network/'), ('Word trends', '/archive/trends/'), ("Whose line? The daily quote game", '/arcade/whose-line/'), ('Where would you have stood? The test', '/arcade/where-would-you-stand/'), ('How much of your day is unpaid? Calculator', '/unpaid/'), ('Tools', '/toolkit/'), ('Labour-time pricer', '/labour/'), ('Strike fund calculator', '/strike/'), ('Protest safety', '/safety/'), ('Samizdat press: print a booklet', '/press/'), ('Share a text offline', '/share/'), ('Anatomy of an uprising', '/uprisings/'), ('The Paris Commune, day by day', '/uprisings/paris-commune-1871/'), ('October 1917, hour by hour', '/uprisings/october-1917/'), ('The German Revolution, 1918–19', '/uprisings/german-revolution-1918/'), ('The occupation of the factories, 1920', '/uprisings/turin-1920/'), ('Posters', '/#posters'), ('The world revolution, imagined', '/atlas/#revolution'), ('German originals of Marx and Engels', WK_URL)]:
+                 ('Shop', '/shop/'), ('About', '/about/'), ('The app', '/app/'), ('Timeline', '/timeline/'), ('Reading circles', '/circle/'), ('Make a poster or wallpaper', '/make/'), ('Influence map', '/archive/network/'), ('Word trends', '/archive/trends/'), ("Whose line? The daily quote game", '/arcade/whose-line/'), ('Where would you have stood? The test', '/arcade/where-would-you-stand/'), ('How much of your day is unpaid? Calculator', '/unpaid/'), ('Tools', '/toolkit/'), ('Labour-time pricer', '/labour/'), ('Strike fund calculator', '/strike/'), ('Protest safety', '/safety/'), ('Samizdat press: print a booklet', '/press/'), ('Share a text offline', '/share/'), ('Anatomy of an uprising', '/uprisings/'), ('The Paris Commune, day by day', '/uprisings/paris-commune-1871/'), ('October 1917, hour by hour', '/uprisings/october-1917/'), ('The German Revolution, 1918–19', '/uprisings/german-revolution-1918/'), ('The occupation of the factories, 1920', '/uprisings/turin-1920/'), ('Planning engine: plan the economy', '/plan/'), ('The galaxy: every paragraph by meaning', '/archive/galaxy/'), ('Posters', '/#posters'), ('The world revolution, imagined', '/atlas/#revolution'), ('German originals of Marx and Engels', WK_URL)]:
         out.append({'t': t, 's': '', 'y': '', 'u': u, 'c': RED, 'g': 'Pages'})
     for t, s, u in [('Dark theme', 'Setting', '#do-theme-dark'), ('Light theme', 'Setting', '#do-theme-light'), ('Paper theme', 'Setting', '#do-theme-paper'),
                     ('High contrast', 'Setting', '#do-theme-contrast'), ('Display and language', 'Setting', '#do-settings')] + \
@@ -1761,7 +1761,7 @@ def build_search_index(authors, works, nm=None):
 
 
 def build_sitemap(authors, works, cols, ws=(), nm=None):
-    urls = ['/', '/archive/', '/atlas/', '/watch/', '/dispatches/', '/arcade/', '/arcade/plan1/', '/arcade/behind-jupiter/', '/arcade/red-moon/', '/arcade/wither/', '/arcade/all-power/', '/shop/', '/about/', '/app/', '/timeline/', '/circle/', '/make/', '/archive/network/', '/archive/trends/', '/arcade/whose-line/', '/arcade/where-would-you-stand/', '/unpaid/', '/toolkit/', '/labour/', '/strike/', '/safety/', '/share/', '/uprisings/', '/uprisings/paris-commune-1871/', '/uprisings/october-1917/', '/uprisings/german-revolution-1918/', '/uprisings/turin-1920/']
+    urls = ['/', '/archive/', '/atlas/', '/watch/', '/dispatches/', '/arcade/', '/arcade/plan1/', '/arcade/behind-jupiter/', '/arcade/red-moon/', '/arcade/wither/', '/arcade/all-power/', '/shop/', '/about/', '/app/', '/timeline/', '/circle/', '/make/', '/archive/network/', '/archive/trends/', '/arcade/whose-line/', '/arcade/where-would-you-stand/', '/unpaid/', '/toolkit/', '/labour/', '/strike/', '/safety/', '/share/', '/uprisings/', '/uprisings/paris-commune-1871/', '/uprisings/october-1917/', '/uprisings/german-revolution-1918/', '/uprisings/turin-1920/', '/plan/', '/archive/galaxy/']
     urls += [a['url'] for a in authors]
     urls += [a['url'] + 'works/' for a in authors if a.get('bib')]
     urls += [w['path'] for w in sorted(works.values(), key=lambda w: w['id']) if w['kind'] == 'hosted']
@@ -3779,7 +3779,9 @@ def build_uprisings():
     return len(ups)
 
 
-TOOLS = [('/make/', 'Poster maker', 'A line from the archive or your own words, as a poster or wallpaper.', '#FF2A2A'),
+TOOLS = [('/plan/', 'Planning engine', 'Plan the real US economy: choose what to make and see the labour it takes.', '#FF2A2A'),
+         ('/archive/galaxy/', 'The galaxy', 'Every paragraph in the archive placed in 3D by meaning, with search by meaning.', '#B48CFF'),
+         ('/make/', 'Poster maker', 'A line from the archive or your own words, as a poster or wallpaper.', '#FF2A2A'),
          ('/press/', 'Samizdat press', 'Print any text as a folded A5 booklet with a cover.', '#EDE6DC'),
          ('/share/', 'Share offline', 'Pass a text from phone to phone with no internet, through a stream of codes.', '#34CFB0'),
          ('/labour/', 'Labour-time pricer', 'What a price stands for in hours of work, country by country.', '#F2C14E'),
@@ -3811,6 +3813,160 @@ def build_tools():
     out = page('Tools · Technical Invariance Authority', 'Tools for printing, sharing, organising and working things out.', '/toolkit/', body, css=css, script=False, active='Tools')
     p = ROOT / 'toolkit'
     p.mkdir(exist_ok=True)
+    (p / 'index.html').write_text(out, encoding='utf-8')
+
+
+PLAN_CSS = """
+.pl { display: grid; grid-template-columns: minmax(260px, 340px) 1fr; gap: 28px; align-items: start; }
+@media (max-width: 860px) { .pl { grid-template-columns: 1fr; } }
+.pl-pre { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+.pl-pre button, .pl-scale button { padding: 7px 11px; border: 1px solid #3A3A3A; background: #0D0D0D; color: #EDE6DC; font: 12px/1.2 var(--mono, ui-monospace, monospace); letter-spacing: 0.04em; cursor: pointer; }
+.pl-pre button:hover, .pl-scale button:hover { border-color: #FF2A2A; color: #FFFFFF; }
+.pl-s { margin-bottom: 14px; padding-left: 10px; border-left: 3px solid var(--c); }
+.pl-s label { display: flex; justify-content: space-between; font: 13px/1.3 var(--mono, ui-monospace, monospace); color: #EDE6DC; }
+.pl-s label b { color: var(--c); font-weight: 400; }
+.pl-s input { width: 100%; accent-color: var(--c); }
+.pl-s small { display: block; font-size: 12px; color: #8A7B75; }
+.pl-out, .pl-scale-box { padding: 20px; border: 1px solid #262626; background: #0A0A0A; }
+.pl-big { margin: 0 0 6px; font-family: var(--head); font-size: clamp(24px, 4vw, 36px); line-height: 1.15; color: #FFFFFF; }
+.pl-big b { color: #FF2A2A; font-weight: 400; }
+.pl-sub { margin: 0 0 18px; font-family: var(--serif); font-size: 16px; line-height: 1.5; color: #CFC6BD; }
+.pl-out h3, .pl-emb h3 { margin: 18px 0 8px; font: 12px/1.3 var(--mono, ui-monospace, monospace); letter-spacing: 0.08em; text-transform: uppercase; color: #A89C95; }
+.pl-bars { list-style: none; margin: 0; padding: 0; }
+.pl-bars li { display: grid; grid-template-columns: 150px 1fr 48px; gap: 10px; align-items: center; margin: 4px 0; font: 13px/1.3 var(--mono, ui-monospace, monospace); color: #EDE6DC; }
+.pl-bars .tr { position: relative; height: 16px; }
+.pl-bars i { position: absolute; left: 0; display: block; height: 7px; }
+.pl-bars i.t { top: 0; background: #4A4A4A; }
+.pl-bars i.p { top: 8px; background: var(--c); transition: width .2s; }
+.pl-bars em { font-style: normal; text-align: right; color: #A89C95; }
+@media (max-width: 520px) { .pl-bars li { grid-template-columns: 96px 1fr 42px; font-size: 12px; } }
+.pl-key { font: 12px/1 var(--mono, ui-monospace, monospace); color: #8A7B75; }
+.pl-key i { display: inline-block; width: 14px; height: 7px; margin: 0 4px 0 10px; background: #4A4A4A; }
+.pl-key i.p { background: #FF2A2A; }
+.pl-two, .pl-emb { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 620px) { .pl-two, .pl-emb { grid-template-columns: 1fr; } }
+.pl-two ol, .pl-emb ol { margin: 0; padding-left: 20px; font-family: var(--serif); font-size: 15px; line-height: 1.45; color: #EDE6DC; }
+.pl-two b { font: 13px var(--mono, ui-monospace, monospace); color: #34CFB0; }
+.pl-two div:last-child b { color: #FF6B3D; }
+.pl-emb li { display: flex; justify-content: space-between; gap: 10px; }
+.pl-emb li b { font: 14px var(--mono, ui-monospace, monospace); color: #F2C14E; }
+.pl-n { font-family: var(--serif); font-size: 14px; line-height: 1.5; color: #8A7B75; }
+.pl-scale { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+.pl-scale select { padding: 7px; background: #0D0D0D; color: #EDE6DC; border: 1px solid #3A3A3A; font: 13px var(--mono, ui-monospace, monospace); }
+#pl-scale-out { font-family: var(--serif); font-size: 17px; line-height: 1.5; color: #EDE6DC; min-height: 1.5em; }
+#pl-scale-out b { color: #FFFFFF; }
+"""
+
+
+def build_plan():
+    body = f"""<div class="dk-main">
+  <section class="dk-hero ab-wrap">
+    <p class="dk-kick">{dm()}Planning engine{dm()}</p>
+    <h1 class="dk-h1">Plan the economy</h1>
+    <p class="dk-lede">The real US economy, 71 industries and every flow of goods between them. Decide what society should produce, and the engine works out what every industry must make to get there, and how much labour it all takes.</p>
+  </section>
+  <section class="dk-sec ab-wrap" id="pl-app">
+    <div class="pl">
+      <div id="pl-ctl"><p class="pl-n">Loading the economy…</p></div>
+      <div class="pl-out" id="pl-out" aria-live="polite"></div>
+    </div>
+  </section>
+  <section class="dk-sec ab-wrap">
+    <h2 class="dk-h2">Where the work goes</h2>
+    <p class="pl-n">Wages paid across the whole chain of production, per $100 of each product bought for final use: the industry's own workers, and the workers who made what it used up.</p>
+    <div class="pl-emb" id="pl-emb"></div>
+  </section>
+  <section class="dk-sec ab-wrap">
+    <h2 class="dk-h2">Can it scale?</h2>
+    <p class="pl-n">The old objection to planning is that no one could ever solve the equations for a whole economy. Here is a made-up economy, far bigger than the one above, each industry drawing on 12 others, solved in your browser.</p>
+    <div class="pl-scale-box">
+      <div class="pl-scale"><label for="pl-scale-n">Industries</label><select id="pl-scale-n"><option value="1000">1,000</option><option value="10000" selected>10,000</option><option value="100000">100,000</option><option value="250000">250,000</option></select><button type="button" id="pl-scale-go">Solve it</button></div>
+      <p id="pl-scale-out" aria-live="polite"></p>
+    </div>
+  </section>
+  <section class="dk-sec ab-wrap"><div class="ab-prose">
+    <h2>How it works</h2>
+    <p>Every industry uses up the products of other industries. The input-output table records, for each dollar of output, how much each industry buys from each of the others: the steel in a car, the electricity in the steel, the coal in the electricity. Wassily Leontief built the first of these tables for the United States in the 1930s, and Soviet planners worked with the same mathematics under the name of material balances.</p>
+    <p>If <i>A</i> is that table and <i>y</i> is what society wants for its own use (food on tables, housing, hospitals, buses), then the total each industry must produce, <i>x</i>, has to cover <i>y</i> and also everything the industries use up making each other's inputs: <i>x</i> = <i>A</i><i>x</i> + <i>y</i>, so <i>x</i> = (<i>I</i> − <i>A</i>)<sup>−1</sup><i>y</i>. Labour is counted from what each industry pays its workers per dollar of output.</p>
+    <p>The scale test works the same equation by repetition: start from what is wanted, add what is needed to make it, then what is needed to make that, until the totals stop changing. Paul Cockshott and Allin Cottrell argued in <i>Towards a New Socialism</i> (1993) that methods like this put the plan for a whole economy within reach of ordinary computers.</p>
+    <h2>What it leaves out</h2>
+    <p>This is a demonstration, not a plan. Wages stand in for hours of labour, and wages differ between industries, so skilled and well-paid work counts for more than its hours. The table is in money at 2019 prices, and at this level a whole industry is treated as one product. It assumes each industry keeps today's methods and that more output always takes the same inputs per unit, with no limits on machines, land or resources, and no growth or investment beyond what is in final use. Imports are counted as if they were made at home. The source table leaves the trade margins of wholesalers and some shops blank, so here those are counted as final use.</p>
+    <p class="pl-n">Data: US Bureau of Economic Analysis, 2019 Use table at summary level (public domain), as gathered in Umer Farooq's open input-output repository on GitHub.</p>
+  </div></section>
+</div>"""
+    out = page('Planning engine · TIA', 'Plan the real US economy: choose what to produce and see what every industry must make and how much labour it takes.',
+               '/plan/', body, css=ABOUT_CSS + PLAN_CSS, script=False, active=None, scripts='<script src="/assets/plan.js?v=' + _v('assets/plan.js') + '" defer></script>\n')
+    p = ROOT / 'plan'
+    p.mkdir(exist_ok=True)
+    (p / 'index.html').write_text(out, encoding='utf-8')
+
+
+GALAXY_CSS = """
+.gx { display: grid; grid-template-columns: 1fr 360px; gap: 0; border: 1px solid #262626; background: #030203; }
+@media (max-width: 900px) { .gx { grid-template-columns: 1fr; } }
+.gx-stage { position: relative; height: min(78vh, 760px); min-height: 420px; touch-action: none; }
+.gx-stage canvas { display: block; cursor: grab; }
+#gx-load[hidden] { display: none; }
+#gx-load { position: absolute; inset: 0; display: grid; place-items: center; font: 13px var(--mono, ui-monospace, monospace); color: #A89C95; }
+#gx-tip { position: absolute; z-index: 2; max-width: 220px; padding: 6px 8px; background: rgba(0,0,0,.85); border: 1px solid #3A3A3A; font: 12px/1.35 var(--mono, ui-monospace, monospace); color: #EDE6DC; pointer-events: none; }
+#gx-tip b { display: block; color: #FFFFFF; font-weight: 400; }
+#gx-count { position: absolute; left: 12px; bottom: 10px; font: 11px var(--mono, ui-monospace, monospace); color: #8A7B75; pointer-events: none; }
+.gx-side-wrap { border-left: 1px solid #262626; padding: 16px; max-height: min(78vh, 760px); overflow-y: auto; }
+@media (max-width: 900px) { .gx-side-wrap { border-left: 0; border-top: 1px solid #262626; max-height: none; } }
+#gx-f { display: flex; gap: 6px; }
+#gx-q { flex: 1; min-width: 0; padding: 9px; background: #0D0D0D; color: #FFFFFF; border: 1px solid #3A3A3A; font: 15px var(--serif); }
+#gx-f button, .gx-clear, .gx-modes button, .gx-try button { padding: 8px 10px; border: 1px solid #3A3A3A; background: #0D0D0D; color: #EDE6DC; font: 12px var(--mono, ui-monospace, monospace); cursor: pointer; }
+.gx-modes button[aria-pressed=true] { border-color: #FF2A2A; color: #FFFFFF; }
+.gx-try { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0 12px; }
+.gx-try button { padding: 4px 7px; font-size: 11px; color: #A89C95; }
+.gx-modes { display: flex; gap: 6px; margin: 0 0 12px; }
+.gx-n { font: 12px var(--mono, ui-monospace, monospace); color: #8A7B75; }
+.gx-near { list-style: none; margin: 0 0 10px; padding: 0; }
+.gx-near button { width: 100%; text-align: left; padding: 6px 0; border: 0; border-bottom: 1px solid #1A1A1A; background: none; color: #CFC6BD; font: 14px/1.35 var(--serif); cursor: pointer; }
+.gx-near button:hover { color: #FFFFFF; }
+.gx-near b { font: 11px var(--mono, ui-monospace, monospace); font-weight: 400; margin-right: 4px; }
+#gx-side h2 { margin: 2px 0 4px; font-family: var(--head); font-weight: 400; font-size: 22px; line-height: 1.15; color: #FFFFFF; }
+#gx-side h3 { margin: 14px 0 4px; font: 11px var(--mono, ui-monospace, monospace); letter-spacing: 0.08em; text-transform: uppercase; color: #A89C95; }
+.gx-k { margin: 0; font: 12px var(--mono, ui-monospace, monospace); letter-spacing: 0.06em; text-transform: uppercase; }
+.gx-topic { margin: 0 0 8px; font: 11px var(--mono, ui-monospace, monospace); color: #8A7B75; }
+#gx-side blockquote { margin: 0 0 12px; padding: 0 0 0 12px; border-left: 2px solid #FF2A2A; font: 16px/1.55 var(--serif); color: #EDE6DC; max-height: 340px; overflow-y: auto; }
+#gx-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 14px; font: 12px/1.4 var(--mono, ui-monospace, monospace); color: #A89C95; }
+#gx-legend i { display: inline-block; width: 9px; height: 9px; margin-right: 6px; background: var(--c); }
+"""
+
+
+def build_galaxy_page():
+    tries = ['the working day and overtime', 'the soul and the body', 'what money is', 'war and the nation', 'the state withering away', 'women and the family']
+    body = f"""<div class="dk-main">
+  <section class="dk-hero ab-wrap">
+    <p class="dk-kick">{dm()}Every idea in the archive, as a star{dm()}</p>
+    <h1 class="dk-h1">The galaxy</h1>
+    <p class="dk-lede">Eighteen thousand paragraphs from over a hundred texts, placed in space by what they are about. Passages on the same subject cluster together, whoever wrote them and whenever. Drag to turn it, scroll or pinch to zoom, click a star to read it.</p>
+  </section>
+  <section class="dk-sec ab-wrap">
+    <div class="gx">
+      <div class="gx-stage"><canvas id="gx-cv" aria-label="A 3D map of paragraphs from the archive, grouped by subject"></canvas><div id="gx-load">Charting the galaxy…</div><div id="gx-tip" hidden></div><span id="gx-count"></span></div>
+      <div class="gx-side-wrap">
+        <form id="gx-f" role="search"><input id="gx-q" type="search" aria-label="Search by meaning" placeholder="Search by meaning" autocomplete="off"><button type="submit">Find</button></form>
+        <div class="gx-try">{''.join(f'<button type="button" data-q="{attr(t)}">{esc(t)}</button>' for t in tries)}</div>
+        <div id="gx-res"></div>
+        <div class="gx-modes" role="group" aria-label="Colour the stars by"><button type="button" data-mode="author" aria-pressed="true">Colour by writer</button><button type="button" data-mode="topic" aria-pressed="false">Colour by subject</button></div>
+        <div id="gx-side"><p class="gx-n">Click any star.</p></div>
+      </div>
+    </div>
+    <div id="gx-legend"></div>
+  </section>
+  <section class="dk-sec ab-wrap"><div class="ab-prose">
+    <h2>How the map was made</h2>
+    <p>Each paragraph is turned into a list of how strongly it uses each of 16,000 words, weighted so that rare, telling words count for more than common ones. A method called latent semantic analysis then squeezes those lists down to 64 underlying themes: words that tend to turn up together, like <i>wages</i>, <i>labour</i> and <i>hours</i>, end up pulling in the same direction. Paragraphs with similar mixtures of themes sit close together. A second method, t-SNE, lays the result out in three dimensions so that neighbours stay neighbours. The subjects labelled in the map are groups found by the computer, named by their most typical words; nobody sorted them by hand.</p>
+    <p>Search works the same way. Your words go through the same steps, and the paragraphs whose themes are closest light up, even when they don't use your exact words. It all runs on your device. The method only knows which words appear together, not grammar or argument, so it is a guide to where to look, not a judgement about what a passage says.</p>
+    <p>The archive takes in Aristotle and Kant as well as Marx and Lenin, so the map shows how far Marxism's subjects reach back into older philosophy, and where they are new.</p>
+  </div></section>
+</div>"""
+    out = page('The galaxy · TIA', 'Eighteen thousand paragraphs of Marxist and philosophical writing, placed in 3D by meaning. Fly through it and search by meaning.',
+               '/archive/galaxy/', body, css=ABOUT_CSS + GALAXY_CSS, script=False, active='Archive', scripts='<script src="/assets/galaxy.js?v=' + _v('assets/galaxy.js') + '" defer></script>\n')
+    p = ROOT / 'archive' / 'galaxy'
+    p.mkdir(parents=True, exist_ok=True)
     (p / 'index.html').write_text(out, encoding='utf-8')
 
 
@@ -5415,7 +5571,7 @@ def main():
     print(f'  where would you stand: {build_stand(works, byslug)} questions')
     build_unpaid()
     build_title_index(works, byslug)
-    build_labour(); build_strike(); build_safety(); build_press_share(); build_tools()
+    build_labour(); build_strike(); build_safety(); build_press_share(); build_plan(); build_galaxy_page(); build_tools()
     print(f'  share list: {build_share_list(works, nm)} texts; uprisings: {build_uprisings()}')
     print(f'  search index: {build_search_index(authors, works, nm)} entries')
     n = build_sitemap(authors, works, cols, ws, nm)

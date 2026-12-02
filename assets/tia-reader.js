@@ -363,6 +363,8 @@
       list.filter(function (v) { return /google/i.test(v.name); })[0] || list.filter(function (v) { return v.default; })[0] || list[0];
     if (best) voiceSel.value = best.voiceURI;
   }
+  function neural() { return !!(window.TIANeural && TIANeural.active() && lang.indexOf('en') === 0); }
+  function hush() { if (synth) synth.cancel(); if (window.TIANeural) TIANeural.cancel(); }
   function setPlay(on) {
     try { document.dispatchEvent(new CustomEvent('tia:play', { detail: { on: on } })); } catch (e) {}
     playBtns.forEach(function (b) { b.innerHTML = svg(on ? ICON.pause : ICON.play); b.setAttribute('aria-label', on ? 'Pause' : 'Read aloud'); });
@@ -394,6 +396,20 @@
       if (!sents.length) { speakNext(g); return; }
     }
     var b = blocks[cur], s = sents[si];
+    if (neural()) {
+      var nx = sents[si + 1] || null;
+      hiWord(b, s.s, s.e);
+      TIANeural.speak(spoken.slice(s.s, s.e), { rate: rateV(), next: nx ? spoken.slice(nx.s, nx.e) : null }).then(function () {
+        if (g !== gen) return;
+        si += 1; frac = sents[si] ? sents[si].s / (spoken.length || 1) : 1; drawSoon();
+        setTimeout(function () { speakNext(g); }, /^H[23]$/.test(b.tagName) && si >= sents.length ? 350 : 0);
+      }, function (e) {
+        if (g !== gen || (e && e.cancelled)) return;
+        TIANeural.fail(); say('Natural voice failed, using the device voice');
+        if (canSpeak) speakNext(g); else pause();
+      });
+      return;
+    }
     var u = new SpeechSynthesisUtterance(spoken.slice(s.s, s.e));
     var v = voices.filter(function (x) { return voiceSel && x.voiceURI === voiceSel.value; })[0];
     if (v) { u.voice = v; u.lang = v.lang; } else u.lang = lang;
@@ -419,8 +435,8 @@
     synth.speak(u);
   }
   function startAt(i) {
-    if (!canSpeak) { say('Read-aloud needs a browser with speech'); return; }
-    gen += 1; synth.cancel(); unWord();
+    if (!canSpeak && !neural()) { say('Read-aloud needs a browser with speech'); return; }
+    gen += 1; hush(); unWord();
     while (i < blocks.length - 1 && !readable(i)) i++;
     speaking = true; paused = false; touched = true;
     setPlay(true);
@@ -428,9 +444,9 @@
     var g = gen;
     setTimeout(function () { speakNext(g); }, 60);
   }
-  function pause() { if (!speaking) return; speaking = false; paused = true; gen += 1; synth.cancel(); unWord(); setPlay(false); }
-  function resume() { if (!canSpeak) return; if (!paused) { startAt(cur); return; } speaking = true; paused = false; setPlay(true); markCur(); var g = ++gen; speakNext(g); }
-  function stop() { speaking = false; paused = false; gen += 1; if (canSpeak) synth.cancel(); unWord(); setPlay(false); markCur(); }
+  function pause() { if (!speaking) return; speaking = false; paused = true; gen += 1; hush(); unWord(); setPlay(false); }
+  function resume() { if (!canSpeak && !neural()) return; if (!paused) { startAt(cur); return; } speaking = true; paused = false; setPlay(true); markCur(); var g = ++gen; speakNext(g); }
+  function stop() { speaking = false; paused = false; gen += 1; hush(); unWord(); setPlay(false); markCur(); }
   function toggle() { if (speaking) pause(); else if (paused) resume(); else startAt(cur); }
   if (canSpeak) {
     pickVoices();
@@ -441,6 +457,7 @@
     if (mini) mini.setAttribute('aria-label', 'Reading position');
   }
   setPlay(false);
+  if (window.TIANeural) TIANeural.onchange = function () { if (speaking) startAt(cur); };
 
   /* speed */
   var rateBox = $('#rd-rate');
