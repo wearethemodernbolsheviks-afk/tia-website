@@ -2939,7 +2939,7 @@ def build_network(authors, byslug, nm, works):
     people = {}
     for a in authors:
         m = re.match(r'(\d{3,4})', a.get('yr', ''))
-        g = a['grp']['slug'] if a.get('grp') else a['tendency']
+        g = a['grp']['slug'] if a.get('grp') and a.get('nm') else a['tendency']
         people[a['slug']] = {'n': a['display'], 'u': a['url'], 'g': g, 'y': int(m.group(1)) if m else 1900, 'c': colour_of(a['slug'], byslug)}
     for p in (nm['people'] if nm else []):
         if p['slug'] in people:
@@ -2966,7 +2966,7 @@ def build_network(authors, byslug, nm, works):
         p = people[s]
         ln = lane_of[p['g']]
         seen_l[ln] = seen_l.get(ln, 0) + 1
-        nodes.append({'id': s, 'n': p['n'], 'u': p['u'], 'c': p['c'], 'y': p['y'], 'x': round(xs[s]), 'yy': 50 + LH * ln, 'ly': 22 if seen_l[ln] % 2 else -13})
+        nodes.append({'id': s, 'n': p['n'], 'u': p['u'], 'c': p['c'], 'y': p['y'], 'x': round(xs[s]), 'yy': 50 + LH * ln, 'ly': 22 if seen_l[ln] % 2 else -13, 'ln': ln})
     pos = {n['id']: n for n in nodes}
     links = []
     for e in edges:
@@ -2993,18 +2993,16 @@ def build_network(authors, byslug, nm, works):
     circles = ''.join(f'<g class="nn" data-id="{n["id"]}" tabindex="0" role="button" aria-label="{attr(n["n"])}"><circle cx="{n["x"]}" cy="{n["yy"]}" r="7" fill="{n["c"]}"/>'
                       f'<text x="{n["x"]}" y="{n["yy"] + n["ly"]}">{esc(n["n"] if len(n["n"]) <= 13 else n["n"].split()[-1])}</text></g>' for n in nodes)
     key = ''.join(f'<span style="--c: {NET_C[k]}"><i></i>{NET_N[k]}</span>' for k in NET_C)
-    data = json.dumps({'nodes': nodes, 'links': links, 'names': NET_N, 'colours': NET_C}, ensure_ascii=False).replace('<', '\\u003c')
+    data = json.dumps({'nodes': nodes, 'links': links, 'names': NET_N, 'colours': NET_C, 'lanes': [n for n, _ in NET_LANES]}, ensure_ascii=False).replace('<', '\\u003c')
     body = f"""<div class="dk-main">
   <section class="dk-hero ab-wrap">
     <p class="dk-kick">{dm()}Influence map{dm()}</p>
     <h1 class="dk-h1">Who learned from whom</h1>
-    <p class="dk-lede">{len(nodes)} writers in order of birth, from Heraclitus to Xi, and {len(links)} links between them: who shaped whom, who worked together, who wrote against whom and who broke with whom. Pick a name to see its links and the texts where they happened.</p>
-    <div class="nw-key">{key}</div>
+    <p class="dk-lede">{len(nodes)} writers, from Heraclitus to Xi, and {len(links)} links between them: who shaped whom, who worked together, who wrote against whom and who broke with whom. Pick a writer to see their links, with the people before them on the left and those after them on the right.</p>
   </section>
-  <div class="nw ab-wrap">
-    <div class="nw-sc"><svg class="nw-svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="group" aria-label="Influence map">{lanes}<g class="nw-e">{paths}</g>{circles}</svg></div>
-    <aside class="nw-side" id="nw-side" aria-live="polite"><p class="nw-hint">Pick a name on the map.</p></aside>
-  </div>
+  <section class="ab-wrap nw-pick" id="nw-pick" aria-label="Pick a writer"></section>
+  <div class="nw-key ab-wrap">{key}</div>
+  <section class="ab-wrap nw-ego" id="nw-ego" aria-live="polite"></section>
 </div>
 <script id="nw-data" type="application/json">{data}</script>"""
     out = page('Influence map · Technical Invariance Authority', 'Who shaped whom in the history of Marxism: influences, partnerships, polemics and splits, from Hegel to the communist left.',
@@ -3016,31 +3014,32 @@ def build_network(authors, byslug, nm, works):
 
 
 NET_CSS = """
-.nw-key { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 18px; font-family: var(--mono); font-size: 13px; color: #EDE6DC; }
+.nw-pick { display: grid; gap: 10px; margin-bottom: 18px; }
+.nw-pick .row { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 12px; align-items: baseline; }
+.nw-pick .ln { font-family: var(--mono); font-size: 11px; color: #6E6660; text-transform: uppercase; }
+.nw-pick .ch { display: flex; flex-wrap: wrap; gap: 6px; }
+.nw-pick button { padding: 5px 10px; border: 1px solid #262626; border-left: 3px solid var(--c); background: #0D0D0D; color: #EDE6DC; font-family: var(--font); font-size: 13px; cursor: pointer; }
+.nw-pick button:hover { color: #FFFFFF; border-color: var(--c); }
+.nw-pick button[aria-pressed="true"] { background: var(--c); color: #000000; border-color: var(--c); }
+.nw-key { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 6px auto 22px; font-family: var(--mono); font-size: 13px; color: #EDE6DC; }
 .nw-key span { display: inline-flex; align-items: center; gap: 8px; }
 .nw-key i { width: 22px; height: 3px; background: var(--c); }
-.nw { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; max-width: 1500px; }
-.nw-sc { overflow-x: auto; border: 1px solid #262626; background: #050505; scrollbar-width: thin; scrollbar-color: #262626 transparent; }
-.nw-svg { display: block; max-width: none; height: auto; font-family: var(--mono); }
-.nw-svg .nl { font-size: 11px; fill: #6E6660; }
-.nw-svg .nr { stroke: #141414; }
-.nw-svg .ne { fill: none; stroke-width: 1.4; opacity: 0.45; transition: opacity 0.15s; }
-.nw-svg .ne.k-break, .nw-svg .ne.k-polemic { stroke-dasharray: 5 4; }
-.nw-svg .nn { cursor: pointer; outline: none; }
-.nw-svg .nn text { font-size: 11px; fill: #EDE6DC; text-anchor: middle; }
-.nw-svg .nn circle { stroke: #000000; stroke-width: 2; }
-.nw-svg .nn:hover circle, .nw-svg .nn:focus circle, .nw-svg .nn.on circle { stroke: #FFFFFF; }
-.nw-svg.sel .ne { opacity: 0.06; } .nw-svg.sel .ne.on { opacity: 1; stroke-width: 2.4; }
-.nw-svg.sel .nn { opacity: 0.3; } .nw-svg.sel .nn.on, .nw-svg.sel .nn.rel { opacity: 1; }
-.nw-side { position: sticky; top: 20px; max-height: 80vh; overflow: auto; padding: 18px 20px; background: #0D0D0D; border: 1px solid #262626; }
-.nw-side h2 { margin: 0; font-size: 22px; color: #FFFFFF; }
-.nw-side h2 a { color: inherit; }
-.nw-side ul { list-style: none; margin: 12px 0 0; padding: 0; }
-.nw-side li { padding: 10px 0; border-bottom: 1px solid #1A1A1A; font-family: var(--serif); font-size: 15px; line-height: 1.45; color: #ABA097; }
-.nw-side li b { display: block; font-family: var(--mono); font-weight: 400; font-size: 12px; color: var(--c); }
-.nw-side li a { color: #EDE6DC; }
-.nw-hint { margin: 0; font-family: var(--serif); color: #ABA097; }
-@media (max-width: 1000px) { .nw { grid-template-columns: 1fr; } .nw-side { position: static; } }
+.nw-ego { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 260px) minmax(0, 1fr); gap: 44px; align-items: center; min-height: 300px; padding: 10px 0 30px; }
+.nw-ego svg.lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.nw-col { display: grid; gap: 10px; align-content: center; position: relative; z-index: 1; }
+.nw-col h3 { margin: 0 0 2px; font-family: var(--mono); font-weight: 400; font-size: 11px; color: #6E6660; text-transform: uppercase; }
+.nw-card { padding: 10px 12px; border: 1px solid #262626; border-left: 3px solid var(--k); background: #0D0D0D; }
+.nw-card b { display: block; font-family: var(--mono); font-weight: 400; font-size: 11px; color: var(--k); }
+.nw-card button { margin: 3px 0 4px; padding: 0; border: 0; background: none; color: #FFFFFF; font-family: var(--head); font-size: 17px; text-align: left; cursor: pointer; }
+.nw-card button:hover { text-decoration: underline; }
+.nw-card p { margin: 0; font-family: var(--serif); font-size: 14px; line-height: 1.45; color: #ABA097; }
+.nw-card a { color: #EDE6DC; }
+.nw-mid { position: relative; z-index: 1; padding: 22px 18px; text-align: center; border: 2px solid var(--c); background: #050505; }
+.nw-mid small { display: block; font-family: var(--mono); font-size: 12px; color: var(--c); }
+.nw-mid h2 { margin: 6px 0 10px; font-size: 26px; color: #FFFFFF; }
+.nw-mid a { font-family: var(--mono); font-size: 12px; color: #EDE6DC; }
+.nw-none { font-family: var(--serif); font-size: 15px; color: #6E6660; }
+@media (max-width: 860px) { .nw-ego { grid-template-columns: 1fr; gap: 16px; } .nw-ego svg.lines { display: none; } .nw-mid { order: -1; } .nw-pick .row { grid-template-columns: 1fr; gap: 4px; } }
 """
 
 
