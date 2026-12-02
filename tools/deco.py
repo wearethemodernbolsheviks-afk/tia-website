@@ -9,9 +9,7 @@ import re
 BG, RED, DIM, LINE, FAINT, SLAB, PANEL = '#000000', '#FF2A2A', '#D9605A', '#5C0D0D', '#3A0808', '#1C0303', '#0B0101'
 IVORY = '#F3EDE5'          # written one step off #F2ECE4 so the old-palette remap below never touches it
 
-FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
-         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
-         '<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=Rajdhani:wght@500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap" rel="stylesheet">')
+FONTS = '<link rel="stylesheet" href="/assets/fonts/fonts.css?v=1">'
 FONT = "Archivo, 'Helvetica Neue', Arial, sans-serif"
 
 # ---------------------------------------------------------------- the colour code

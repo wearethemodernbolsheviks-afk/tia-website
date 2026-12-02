@@ -219,9 +219,7 @@ OVERLAYS = re.search(r'(<div aria-hidden="true">\n  <div class="ov-lines">.*?\n<
 HEADER = re.search(r'(<header class="tbar">.*?</header>)', ARCH_TPL, re.S).group(1)
 FOOTER = re.search(r'(<footer.*?</footer>)', ARCH_TPL, re.S).group(1)
 TIMELINE = re.search(r'(<figure class="it-rv".*?</figure>)', ARCH_TPL, re.S).group(1)
-FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
-         '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900'
-         '&amp;family=Lora:ital,wght@0,400;0,600;1,400&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">')
+FONTS = '<link rel="stylesheet" href="/assets/fonts/fonts.css?v=1">'
 
 EXTRA_CSS = """
 @media (max-width: 1500px) { .tbar .wrap > span.mn:last-child { display: none; } }

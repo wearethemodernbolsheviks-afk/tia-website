@@ -48,11 +48,8 @@
     ['primetime', 'Primetime', 'primetime', 'Type the hour when the most people are watching.', 'Anton', '#1A4FD0'],
     ['full', 'Full Communism', null, 'Find every other hidden theme.', 'Cinzel:wght@600;800', '#FFFDF7']];
   var EGG = {}; EGGS.forEach(function (e) { EGG[e[0]] = e; });
-  function eggFont(t) {
-    var e = EGG[t]; if (!e || document.getElementById('ex-font-' + t)) return;
-    var l = document.createElement('link'); l.id = 'ex-font-' + t; l.rel = 'stylesheet';
-    l.href = 'https://fonts.googleapis.com/css2?family=' + e[4] + '&display=swap'; document.head.appendChild(l);
-  }
+  function eggFont() {}   // theme fonts are declared in /assets/fonts/fonts.css and load only when a theme uses them
+
   function theme(t) {
     if (!t || t === 'dark') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', t);
     extrasFor(t);
