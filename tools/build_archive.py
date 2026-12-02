@@ -212,6 +212,8 @@ APP_JS_V = _v('assets/app.js')
 STUDY_JS_V, STUDY_CSS_V = _v('assets/study.js'), _v('assets/study.css')
 SUMMARIES = json.loads((ROOT / 'content' / 'summaries.json').read_text(encoding='utf-8'))
 shutil.copy(ROOT / 'content' / 'glossary.json', ROOT / 'assets' / 'glossary.json')
+shutil.copy(ROOT / 'content' / 'i18n.json', ROOT / 'assets' / 'i18n.json')
+shutil.copy(ROOT / 'content' / 'journeys.json', ROOT / 'assets' / 'atlas_journeys.json')
 BASE_CSS = re.search(r'<style>\n(.*?)</style>', ARCH_TPL, re.S).group(1)
 OVERLAYS = re.search(r'(<div aria-hidden="true">\n  <div class="ov-lines">.*?\n</div>\n)', ARCH_TPL, re.S).group(1)
 HEADER = re.search(r'(<header class="tbar">.*?</header>)', ARCH_TPL, re.S).group(1)
@@ -316,7 +318,7 @@ def page(title, desc, path, body, css='', ticker=None, current_label=None, foot_
         links += f'\n<link rel="stylesheet" href="/assets/reader.css?v={READER_CSS_V}">'
     style = f'<style>\n{remap(css)}</style>\n' if css.strip() else ''
     js = f'<script src="/assets/archive.js?v={ARCHIVE_JS_V}" defer></script>\n' if script else ''
-    js += f'<script src="/assets/deco.js?v={DECO_JS_V}" defer></script>\n<script src="/assets/app.js?v={APP_JS_V}" defer></script>\n' + scripts + f'<script src="/assets/study.js?v={STUDY_JS_V}" defer></script>\n'
+    js += f'<script src="/assets/deco.js?v={DECO_JS_V}" defer></script>\n<script src="/assets/app.js?v={APP_JS_V}" defer></script>\n' + scripts + f'<script src="/assets/study.js?v={STUDY_JS_V}" defer></script>\n<script src="/assets/extras.js?v={_v("assets/extras.js")}" defer></script>\n'
     main_cls = ' class="dk-main"' if wrap else ''
     return f"""<!doctype html>
 <html lang="en">
@@ -327,6 +329,7 @@ def page(title, desc, path, body, css='', ticker=None, current_label=None, foot_
 <meta name="description" content="{attr(desc)}">
 <link rel="canonical" href="{canon}">
 <meta name="theme-color" content="#000000">
+<script>try{{var u=JSON.parse(localStorage.getItem('tia-ui')||'{{}}');if(u.theme&&u.theme!=='dark')document.documentElement.setAttribute('data-theme',u.theme)}}catch(e){{}}</script>
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon_32.png?v=3">
 <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon_512.png?v=3">
 <link rel="apple-touch-icon" href="/assets/favicon_180.png?v=3">
@@ -1749,14 +1752,18 @@ def build_search_index(authors, works, nm=None):
     for r in json.loads((ROOT / 'assets' / 'atlas_regions.json').read_text(encoding='utf-8')):
         out.append({'t': r['n'], 's': f"{r['y0']}–{'today' if r['y1'] >= 2026 else r['y1']}", 'y': str(r['y0']), 'u': '/atlas/#t-' + r['id'], 'c': r['c'], 'g': 'Territories'})
     for t, u in [('Archive · Index of Marxists', '/archive/'), ('Atlas', '/atlas/'), ('Watch', '/watch/'), ('Dispatches', '/dispatches/'), ('Arcade', '/arcade/'),
-                 ('Shop', '/shop/'), ('About', '/about/'), ('The app', '/app/'), ('Timeline', '/timeline/'), ('Reading circles', '/circle/'), ('Posters', '/#posters'), ('The world revolution, imagined', '/atlas/#revolution'), ('German originals of Marx and Engels', WK_URL)]:
+                 ('Shop', '/shop/'), ('About', '/about/'), ('The app', '/app/'), ('Timeline', '/timeline/'), ('Reading circles', '/circle/'), ('Make a poster or wallpaper', '/make/'), ('Influence map', '/archive/network/'), ('Word trends', '/archive/trends/'), ("Whose line? The daily quote game", '/arcade/whose-line/'), ('Posters', '/#posters'), ('The world revolution, imagined', '/atlas/#revolution'), ('German originals of Marx and Engels', WK_URL)]:
         out.append({'t': t, 's': '', 'y': '', 'u': u, 'c': RED, 'g': 'Pages'})
+    for t, s, u in [('Dark theme', 'Setting', '#do-theme-dark'), ('Light theme', 'Setting', '#do-theme-light'), ('Paper theme', 'Setting', '#do-theme-paper'),
+                    ('High contrast', 'Setting', '#do-theme-contrast'), ('Display and language', 'Setting', '#do-settings')] + \
+                   [(f'Language: {n}', 'Setting', f'#do-lang-{k}') for k, n in [('en', 'English'), ('es', 'Español'), ('fr', 'Français'), ('de', 'Deutsch'), ('pt', 'Português'), ('hi', 'हिन्दी')]]:
+        out.append({'t': t, 's': s, 'y': '', 'u': u, 'c': IVORY, 'g': 'Actions'})
     (ROOT / 'assets' / 'search.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     return len(out)
 
 
 def build_sitemap(authors, works, cols, ws=(), nm=None):
-    urls = ['/', '/archive/', '/atlas/', '/watch/', '/dispatches/', '/arcade/', '/arcade/plan1/', '/arcade/behind-jupiter/', '/arcade/red-moon/', '/arcade/wither/', '/arcade/all-power/', '/shop/', '/about/', '/app/', '/timeline/', '/circle/']
+    urls = ['/', '/archive/', '/atlas/', '/watch/', '/dispatches/', '/arcade/', '/arcade/plan1/', '/arcade/behind-jupiter/', '/arcade/red-moon/', '/arcade/wither/', '/arcade/all-power/', '/shop/', '/about/', '/app/', '/timeline/', '/circle/', '/make/', '/archive/network/', '/archive/trends/', '/arcade/whose-line/']
     urls += [a['url'] for a in authors]
     urls += [a['url'] + 'works/' for a in authors if a.get('bib')]
     urls += [w['path'] for w in sorted(works.values(), key=lambda w: w['id']) if w['kind'] == 'hosted']
@@ -2165,6 +2172,7 @@ APP_CSS = """
 .ap-phone .grid i.me { position: relative; }
 .ap-phone .grid i.me::after { content: "TIA"; position: absolute; left: -6px; right: -6px; top: 100%; margin-top: 4px; text-align: center; font-family: var(--mono); font-size: 10px; color: #EDE6DC; }
 .ap-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 26px; }
+.ap-code { width: 100%; box-sizing: border-box; padding: 10px; background: #000000; color: #EDE6DC; border: 1px solid #262626; font-family: var(--mono); font-size: 12px; resize: vertical; }
 .ap-step { background: #0D0D0D; border: 1px solid #262626; padding: 22px; background-image: linear-gradient(135deg, var(--c, var(--red)) 0 10px, transparent 10px); background-repeat: no-repeat; }
 .ap-step b { display: block; margin-bottom: 10px; font-family: var(--head); font-weight: 400; font-size: 22px; color: #FFFFFF; }
 .ap-step p, .ap-prose p, .ap-step li { margin: 0 0 10px; font-family: var(--serif); font-weight: 400; font-size: 17px; line-height: 1.55; color: #D9D2C9; }
@@ -2273,6 +2281,8 @@ def build_app():
       <div class="ap-step" style="--c: #34CFB0"><b>Reading circles</b><p>Pick a text and a pace, and send the link to your group. Everyone follows the same schedule.</p><p><a class="dk-btn alt" href="/circle/">Start a circle</a></p></div>
       <div class="ap-step" style="--c: #B48CFF"><b>New texts by email</b><p>Our Substack sends dispatches and news of texts added to the archive.</p><p><a class="dk-btn alt" href="{SUBSTACK}/subscribe" target="_blank" rel="noopener">Subscribe ↗</a></p></div>
       <div class="ap-step" style="--c: #F2C14E"><b>Feed</b><p>Follow new full texts in any feed reader.</p><p><a class="dk-btn alt" href="/feed.xml">RSS feed</a></p></div>
+      <div class="ap-step" style="--c: #FF2A2A"><b>Anniversaries calendar</b><p>One date a day from the works and letters of the Marxists, in Google, Apple or Outlook Calendar.</p><p><a class="dk-btn alt" href="webcal://invariancetech.info/calendar.ics">Subscribe</a> <a class="dk-btn alt" href="https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2Finvariancetech.info%2Fcalendar.ics" target="_blank" rel="noopener">Google Calendar ↗</a></p></div>
+      <div class="ap-step" style="--c: #4DA3FF"><b>Today's reading on your site</b><p>Paste this into any web page to show the daily passage with a link back to the archive.</p><textarea class="ap-code" readonly rows="3" id="ap-embed">&lt;iframe src="https://invariancetech.info/embed/daily/" width="100%" height="280" style="border:0" title="Today's reading from the TIA archive" loading="lazy"&gt;&lt;/iframe&gt;</textarea><p><button type="button" class="dk-btn alt" data-copy="#ap-embed">Copy the code</button></p></div>
     </div>
   </section>
   <section class="dk-sec ap-wrap" id="saved">
@@ -2639,6 +2649,561 @@ LEFT_CSS = """
 .ll a { font-family: var(--serif); font-size: 18px; color: #EDE6DC; } .ll a:hover { color: #FFFFFF; }
 .ll small { display: block; margin-top: 4px; font-family: var(--serif); font-size: 15px; line-height: 1.5; color: #ABA097; }
 """
+
+
+# ---------------------------------------------------------------- make: posters and wallpapers
+
+WALLS = [('flag', 'The Flag', 'The Flag of the International Proletarian Republic: the pulsar map in black on red'),
+         ('pulsar', 'Pulsar', 'The pulsar map in red on black'),
+         ('marx', 'Karl Marx', 'The red hex bust of Marx on black'),
+         ('emblem', 'Emblem', 'The globe emblem and the name of the Authority')]
+WALL_SIZES = [('phone', 1179, 2556), ('desktop', 2560, 1440)]
+
+
+def make_wallpapers():
+    """Wallpapers for phones and computers, drawn once (delete assets/wall/ to redraw)."""
+    import subprocess
+    from PIL import Image, ImageDraw, ImageFont
+    out = ROOT / 'assets' / 'wall'
+    out.mkdir(exist_ok=True)
+    sys.path.insert(0, str(ROOT / 'tools' / 'flag'))
+    import make_flag
+    mg = lambda s: ImageFont.truetype(str(ROOT / 'assets' / 'fonts' / 'Monogrid.ttf'), s)
+    tmp = out / '_t.svg'
+    for key, _, _ in WALLS:
+        for size, W, H in WALL_SIZES:
+            f = out / f'{key}_{size}.{"jpg" if key == "marx" else "png"}'
+            th = out / f'{key}_{size}_s.webp'
+            if f.exists() and th.exists():
+                continue
+            if key == 'flag':
+                if W > H:
+                    tmp.write_text(make_flag.svg(W, H))
+                else:   # on a phone the flag stands upright: the long line runs down the screen
+                    s = make_flag.svg(H, W)
+                    s = s.replace(f'viewBox="0 0 {H} {W}" width="{H}" height="{W}">', f'viewBox="0 0 {W} {H}" width="{W}" height="{H}"><g transform="translate({W} 0) rotate(90)">').replace('</svg>', '</g></svg>')
+                    tmp.write_text(s)
+                subprocess.run(['rsvg-convert', '-o', str(f), str(tmp)], check=True)
+                im = Image.open(f).convert('RGB')
+            elif key == 'pulsar':
+                src = (ROOT / 'assets' / 'pulsar.svg').read_text()
+                side = int(min(W, H) * (1.25 if W > H else 1.6))
+                tmp.write_text(src.replace('<svg ', f'<svg width="{side * 2}" height="{side}" ', 1))
+                subprocess.run(['rsvg-convert', '-o', str(out / '_p.png'), str(tmp)], check=True)
+                p = Image.open(out / '_p.png').convert('RGBA')
+                im = Image.new('RGB', (W, H), (0, 0, 0))
+                im.paste(p, ((W - p.width) // 2, (H - p.height) // 2), p)
+                (out / '_p.png').unlink()
+            elif key == 'marx':
+                b = Image.open(ROOT / 'assets' / 'marx_hex.webp').convert('RGBA')
+                bh = int(H * (0.62 if H > W else 0.86))
+                b = b.resize((round(b.width * bh / b.height), bh), Image.LANCZOS)
+                im = Image.new('RGB', (W, H), (0, 0, 0))
+                im.paste(b, ((W - b.width) // 2 if H > W else W - b.width - W // 12, H - bh), b)
+                d = ImageDraw.Draw(im)
+                fs = W // 14 if H > W else H // 12
+                d.text((W // 2 if H > W else W // 12, H // 6 if H > W else H // 3), 'WORKERS OF ALL\nCOUNTRIES, UNITE!', font=mg(fs), fill=(237, 230, 220),
+                       anchor='ma' if H > W else 'la', align='center' if H > W else 'left', spacing=fs // 3, stroke_width=max(1, fs // 30), stroke_fill=(237, 230, 220))
+            else:
+                g = Image.open(ROOT / 'assets' / 'emblem_globe.webp').convert('RGBA')
+                gw = int(min(W, H) * 0.62)
+                g = g.resize((gw, round(g.height * gw / g.width)), Image.LANCZOS)
+                im = Image.new('RGB', (W, H), (0, 0, 0))
+                im.paste(g, ((W - g.width) // 2, (H - g.height) // 2 - H // 20), g)
+                d = ImageDraw.Draw(im)
+                fs = int(min(W, H) * 0.042)
+                d.text((W // 2, (H + g.height) // 2), 'TECHNICAL INVARIANCE AUTHORITY', font=mg(fs), fill=(237, 230, 220), anchor='ma')
+            if key == 'marx':
+                im.save(f, quality=90)
+            elif key != 'flag':
+                im.save(f, optimize=True)
+            t = im.copy()
+            t.thumbnail((420, 420))
+            t.save(th, quality=82)
+    if tmp.exists():
+        tmp.unlink()
+
+
+def build_make():
+    make_wallpapers()
+    walls = ''.join(f"""<figure class="mk-w"><img src="/assets/wall/{k}_phone_s.webp" alt="{attr(alt)}, phone wallpaper" loading="lazy" width="194" height="420"><figcaption><b>{esc(n)}</b>
+      <a href="/assets/wall/{k}_phone.{"jpg" if k == "marx" else "png"}" download>Phone</a><a href="/assets/wall/{k}_desktop.{"jpg" if k == "marx" else "png"}" download>Computer</a></figcaption></figure>""" for k, n, alt in WALLS)
+    body = f"""<div class="dk-main">
+  <section class="dk-hero ab-wrap">
+    <p class="dk-kick">{dm()}Make{dm()}</p>
+    <h1 class="dk-h1">Make a poster</h1>
+    <p class="dk-lede">Put a line from the archive, or your own words, into a poster or a wallpaper in the style of the site, and download it. Everything is drawn in your browser.</p>
+  </section>
+  <section class="dk-sec ab-wrap" id="poster">
+    {sec_head('I', 'Poster maker', 'Pick a layout and a size; the preview updates as you type.', RED)}
+    <div class="mk">
+      <form class="mk-f" id="mk-f" onsubmit="return false">
+        <label for="mk-q">Words</label><textarea id="mk-q" rows="5" maxlength="420">Workers of all countries, unite!</textarea>
+        <label for="mk-a">Under it</label><input id="mk-a" type="text" maxlength="90" value="Karl Marx and Friedrich Engels, 1848">
+        <button type="button" class="dk-btn alt" id="mk-rand">Random passage</button>
+        <label for="mk-l">Layout</label><select id="mk-l"><option value="mono">Monumental: red on black</option><option value="banner">Banner: black on red</option><option value="paper">Paper: black on ivory</option><option value="flag">The Flag</option><option value="pulsar">Pulsar: the map behind the words</option></select>
+        <label for="mk-s">Size</label><select id="mk-s"><option value="a3">Poster, A3 (2480 × 3508)</option><option value="phone">Phone wallpaper (1179 × 2556)</option><option value="desktop">Computer wallpaper (2560 × 1440)</option><option value="square">Square post (2160 × 2160)</option><option value="story">Story (1080 × 1920)</option></select>
+        <label class="mk-c"><input type="checkbox" id="mk-u" checked> Words in capitals</label>
+        <button type="button" class="dk-btn" id="mk-dl">Download</button>
+        <p class="mk-n">Only use words you have the right to use. Everything in the archive's full texts is in the public domain.</p>
+      </form>
+      <div class="mk-pv"><canvas id="mk-cv" aria-label="Preview of the poster" role="img"></canvas></div>
+    </div>
+  </section>
+  <section class="dk-sec ab-wrap" id="wallpapers">
+    {sec_head('II', 'Wallpapers', 'For phones and computers. Free to use.', '#F2C14E')}
+    <div class="mk-ws">{walls}</div>
+  </section>
+</div>"""
+    out = page('Make a poster · Technical Invariance Authority', 'Make a poster or wallpaper from a line of Marx, Lenin or your own words, in the style of the site, and download wallpapers.',
+               '/make/', body, css=ABOUT_CSS + MAKE_CSS, script=False, active=None, scripts='<script src="/assets/make.js?v=' + _v('assets/make.js') + '" defer></script>\n')
+    d = ROOT / 'make'
+    d.mkdir(exist_ok=True)
+    (d / 'index.html').write_text(out, encoding='utf-8')
+
+
+MAKE_CSS = """
+.mk { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 32px; align-items: start; }
+.mk-f { display: grid; gap: 8px; }
+.mk-f label { margin-top: 8px; font-family: var(--mono); font-size: 12px; color: #ABA097; }
+.mk-f textarea, .mk-f input[type=text], .mk-f select { padding: 10px 12px; background: #000000; color: #EDE6DC; border: 1px solid #262626; font-family: var(--serif); font-size: 17px; }
+.mk-f select, .mk-f input[type=text] { height: 44px; padding: 0 12px; }
+.mk-f .dk-btn { justify-self: start; margin-top: 8px; }
+.mk-f .mk-c { display: flex; align-items: center; gap: 8px; color: #EDE6DC; }
+.mk-f .mk-c input { accent-color: #FF2A2A; }
+.mk-n { margin: 8px 0 0; font-family: var(--serif); font-size: 14px; color: #6E6660; }
+.mk-pv { position: sticky; top: 20px; display: grid; place-items: center; min-height: 420px; padding: 20px; background: #0D0D0D; border: 1px solid #262626; background-image: repeating-linear-gradient(45deg, #111 0 10px, #0D0D0D 10px 20px); }
+.mk-pv canvas { display: block; max-width: 100%; max-height: 72vh; box-shadow: 0 16px 40px #000000; }
+.mk-ws { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 22px; }
+.mk-w { margin: 0; }
+.mk-w img { display: block; width: 100%; height: auto; aspect-ratio: 1179 / 2556; object-fit: cover; border: 1px solid #262626; }
+.mk-w figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-top: 10px; font-family: var(--mono); font-size: 13px; }
+.mk-w figcaption b { flex-basis: 100%; font-weight: 400; color: #FFFFFF; }
+.mk-w a { color: #FF2A2A; } .mk-w a:hover { color: #FFFFFF; }
+@media (max-width: 860px) { .mk { grid-template-columns: 1fr; } .mk-pv { position: static; order: -1; min-height: 0; } }
+"""
+
+
+# ---------------------------------------------------------------- whose line?
+
+def build_whoseline(works, byslug):
+    """The daily quote game: 366 passages from the full texts, one a day; guess who wrote it."""
+    import random
+    rng = random.Random(1917)
+    authors, pool = [], []
+    for w in sorted(works.values(), key=lambda w: w['id']):
+        if w['kind'] != 'hosted' or w.get('lang', 'en') != 'en' or len(w.get('authors', [w['author']])) > 1:
+            continue
+        a = byslug.get(w['author'])
+        if not a or a.get('nm'):
+            continue
+        h = built_html(w['path'])
+        last = a['display'].split()[-1].lower()
+        paras = [(pid, strip_tags(t)) for pid, t in P_RE.findall(h)]
+        good = [(pid, t) for i, (pid, t) in enumerate(paras) if i > 3 and 180 <= len(t) <= 420 and t[0].isupper() and t.endswith('.') and '[' not in t
+                and last not in t.lower() and not re.search(r'\b(Transcriber|Gutenberg|copyright|footnote|chapter)\b', t, re.I) and sum(c.isupper() for c in t) < len(t) * 0.1]
+        if len(good) < 4:
+            continue
+        if a['slug'] not in [x[1] for x in authors]:
+            m = re.match(r'(\d{4})\D+(\d{4})?\s*·\s*([^→]+)', a.get('yr', ''))
+            authors.append([a['display'], a['slug'], a['tg'].title(), colour_of(a['slug'], byslug), m.group(3).strip().title() if m else ''])
+        pool.append((a['slug'], w, good))
+    idx = {x[1]: i for i, x in enumerate(authors)}
+    by_author = {}
+    for s, w, good in pool:
+        by_author.setdefault(s, []).append((w, good))
+    order = list(by_author)
+    puzzles = []
+    for k in range(366):
+        s = order[k % len(order)] if k % 3 else rng.choice(order)   # every writer comes round, with some surprise
+        w, good = rng.choice(by_author[s])
+        pid, t = rng.choice(good)
+        puzzles.append([t, idx[s], str(w.get('year', ''))[:4], w['title'], f"{w['path']}#{pid}"])
+    rng.shuffle(puzzles)
+    (ROOT / 'assets' / 'whose.json').write_text(json.dumps({'a': authors, 'p': puzzles}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    body = f"""<div class="dk-main">
+  <section class="dk-hero ab-wrap">
+    <p class="dk-kick" style="color: #B48CFF">{dm('#B48CFF')}Arcade · Daily{dm('#B48CFF')}</p>
+    <h1 class="dk-h1">Whose line?</h1>
+    <p class="dk-lede">A new passage from the archive every day. Guess who wrote it in five tries; every wrong guess gives you a clue.</p>
+  </section>
+  <section class="dk-sec ab-wrap"><div class="wl" id="wl"><p class="wl-load">Loading today's line…</p></div></section>
+</div>"""
+    out = page("Whose line? · TIA Arcade", 'A daily game: guess which Marxist wrote the passage, in five tries.', '/arcade/whose-line/', body,
+               css=ABOUT_CSS + WL_CSS, script=False, active='Arcade', scripts='<script src="/assets/whose.js?v=' + _v('assets/whose.js') + '" defer></script>\n')
+    d = ROOT / 'arcade' / 'whose-line'
+    d.mkdir(parents=True, exist_ok=True)
+    (d / 'index.html').write_text(out, encoding='utf-8')
+    th = ROOT / 'assets' / 'games' / 'thumb_whose-line.webp'
+    if not th.exists():
+        from PIL import Image, ImageDraw, ImageFont
+        mg = lambda s: ImageFont.truetype(str(ROOT / 'assets' / 'fonts' / 'Monogrid.ttf'), s)
+        im = Image.new('RGB', (800, 450), (0, 0, 0))
+        dr = ImageDraw.Draw(im)
+        for x in range(0, 800, 25):
+            dr.line([(x, 0), (x, 450)], fill=(16, 10, 22))
+        dr.text((48, 60), '“', font=mg(150), fill=(180, 140, 255))
+        dr.text((48, 210), 'WHOSE', font=mg(84), fill=(237, 230, 220), stroke_width=2, stroke_fill=(237, 230, 220))
+        dr.text((48, 300), 'LINE?', font=mg(84), fill=(180, 140, 255), stroke_width=2, stroke_fill=(180, 140, 255))
+        for i, c in enumerate([(255, 42, 42), (255, 42, 42), (242, 193, 78), (52, 207, 176)]):
+            dr.rectangle([520 + i * 60, 330, 566 + i * 60, 376], fill=c)
+        im.save(th, quality=86)
+    return len(authors)
+
+
+WL_CSS = """
+.wl { max-width: 760px; }
+.wl-q { margin: 0; padding: 26px 28px; background: #0D0D0D; border: 1px solid #262626; font-family: var(--serif); font-size: clamp(19px, 2.2vw, 24px); line-height: 1.6; color: #EDE6DC; background-image: linear-gradient(135deg, #B48CFF 0 14px, transparent 14px); background-repeat: no-repeat; }
+.wl-meta { display: flex; justify-content: space-between; margin: 12px 0 0; font-family: var(--mono); font-size: 12px; color: #6E6660; }
+.wl-tries { display: flex; gap: 8px; margin: 22px 0 6px; }
+.wl-tries i { width: 34px; height: 34px; border: 1px solid #3A3A3A; }
+.wl-tries i.x { background: #FF2A2A; border-color: #FF2A2A; } .wl-tries i.ok { background: #34CFB0; border-color: #34CFB0; }
+.wl-clues { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
+.wl-clues li { font-family: var(--mono); font-size: 14px; color: #F2C14E; }
+.wl-clues li span { color: #ABA097; }
+.wl-pick { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; margin-top: 18px; }
+.wl-pick button { min-height: 46px; padding: 6px 12px; border: 1px solid #262626; border-left: 3px solid var(--c); background: #0D0D0D; color: #EDE6DC; font-family: var(--font); font-size: 14px; text-align: left; cursor: pointer; }
+.wl-pick button:hover:not(:disabled) { border-color: var(--c); color: #FFFFFF; }
+.wl-pick button:disabled { opacity: 0.3; cursor: default; text-decoration: line-through; }
+.wl-end { margin-top: 22px; padding: 20px 22px; border: 1px solid #262626; }
+.wl-end h2 { margin: 0 0 8px; font-size: 26px; color: #FFFFFF; }
+.wl-end p { margin: 0 0 12px; font-family: var(--serif); font-size: 18px; color: #EDE6DC; }
+.wl-end .acts { display: flex; flex-wrap: wrap; gap: 12px; }
+.wl-stats { display: flex; gap: 26px; margin-top: 16px; font-family: var(--mono); font-size: 12px; color: #ABA097; }
+.wl-stats b { display: block; font-weight: 400; font-size: 26px; color: #FFFFFF; }
+"""
+
+
+# ---------------------------------------------------------------- quizzes
+
+def build_quizzes(works, byslug, nm):
+    """Five questions for each English full text: which chapter a passage comes from, and which line belongs to the text."""
+    import random
+    rng = random.Random(7)
+    texts = []
+    rows = [(w, byslug.get(w['author'], {})) for w in works.values() if w['kind'] == 'hosted' and w.get('lang', 'en') == 'en']
+    if nm:
+        rows += [(w, p) for p in nm['people'] for w in p['works'] if w['kind'] == 'hosted' and w.get('lang', 'en') == 'en' and w.get('path')]
+    seen = set()
+    for w, a in rows:
+        if w['id'] in seen:
+            continue
+        seen.add(w['id'])
+        h = built_html(w['path'])
+        if not h:
+            continue
+        chs, cur, paras = [], None, []
+        for m in re.finditer(r'<h2[^>]*id="(p\d+)"[^>]*>(.*?)</h2>|<p id="(p\d+)"[^>]*>(.*?)</p>', h, re.S):
+            if m.group(1):
+                cur = strip_tags(m.group(2))[:90]
+                chs.append(cur)
+            else:
+                t = strip_tags(m.group(4))
+                if 110 <= len(t) <= 300 and t[0].isupper() and t.endswith('.') and '[' not in t:
+                    paras.append((cur, t))
+        if len(paras) >= 8:
+            texts.append((w, a, chs, paras))
+    qd = ROOT / 'assets' / 'quiz'
+    shutil.rmtree(qd, ignore_errors=True)
+    qd.mkdir()
+    for w, a, chs, paras in texts:
+        qs = []
+        uniq = [c for c in dict.fromkeys(chs) if c]
+        if len(uniq) >= 3:
+            for cur, t in rng.sample([p for p in paras if p[0]], min(3, len([p for p in paras if p[0]]))):
+                opts = [cur] + rng.sample([c for c in uniq if c != cur], min(3, len(uniq) - 1))
+                rng.shuffle(opts)
+                qs.append({'q': 'Which part of the text is this passage from?', 'x': t, 'o': opts, 'a': opts.index(cur)})
+        others = [x for x in texts if x[0]['id'] != w['id']]
+        while len(qs) < 5 and others:
+            mine = rng.choice(paras)[1]
+            opts = [mine] + [rng.choice(rng.choice(others)[3])[1] for _ in range(3)]
+            rng.shuffle(opts)
+            qs.append({'q': f"Which of these passages is from {w['title']}?", 'o': opts, 'a': opts.index(mine)})
+        (qd / f"{w['id']}.json").write_text(json.dumps({'t': w['title'], 'q': qs}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    return len(texts)
+
+
+# ---------------------------------------------------------------- influence map
+
+NET_LANES = [('Before Marx', ['philosophers', 'bourgeois-revolutions', 'precursor']), ('Economists and utopians', ['economists', 'utopians']),
+             ('Anarchists', ['anarchists']), ('Founders', ['founders']), ('Second International', ['second', 'revisionists', 'orthodox-centre']),
+             ('Bolsheviks', ['bolsheviks']), ('Spartacists', ['spartacists']), ('Western Marxism', ['western']), ('Council communism', ['council']),
+             ('Communist left', ['left']), ('Stalin and after', ['stalinist-line', 'chinese-line', 'national-liberation'])]
+NET_C = {'influence': '#F2C14E', 'partner': '#34CFB0', 'polemic': '#FF2A2A', 'debate': '#4DA3FF', 'break': '#B48CFF'}
+NET_N = {'influence': 'Shaped', 'partner': 'Worked with', 'polemic': 'Wrote against', 'debate': 'Debated', 'break': 'Broke with'}
+
+
+def build_network(authors, byslug, nm, works):
+    edges = json.loads((CONTENT / 'network.json').read_text(encoding='utf-8'))
+    people = {}
+    for a in authors:
+        m = re.match(r'(\d{3,4})', a.get('yr', ''))
+        g = a['grp']['slug'] if a.get('grp') else a['tendency']
+        people[a['slug']] = {'n': a['display'], 'u': a['url'], 'g': g, 'y': int(m.group(1)) if m else 1900, 'c': colour_of(a['slug'], byslug)}
+    for p in (nm['people'] if nm else []):
+        if p['slug'] in people:
+            continue
+        m = re.match(r'c?\.?\s*(\d{3,4})\s*(BC)?', p.get('years') or '')
+        y = (-int(m.group(1)) if m.group(2) else int(m.group(1))) if m else 1800
+        people[p['slug']] = {'n': p['name'], 'u': p['url'], 'g': p['grp']['slug'], 'y': y, 'c': GROUP_C.get(p['grp']['slug'], IVORY)}
+    used = sorted({s for e in edges for s in e[:2] if s in people})
+    lane_of = {g: i for i, (_, gs) in enumerate(NET_LANES) for g in gs}
+    used = [s for s in used if people[s]['g'] in lane_of]
+    order = sorted(used, key=lambda s: people[s]['y'])
+    LH, X0, GAP = 92, 200, 62
+    xs = {s: X0 + 18 * i for i, s in enumerate(order)}
+    lastx = {}
+    for s in order:   # keep names in the same lane apart, then keep the order of birth across lanes
+        ln = lane_of[people[s]['g']]
+        xs[s] = max(xs[s], lastx.get(ln, -1e9) + GAP)
+        lastx[ln] = xs[s]
+        for s2 in order[order.index(s) + 1:]:
+            xs[s2] = max(xs[s2], xs[s] + 8)
+    W = int(max(xs.values()) + 90)
+    nodes, seen_l = [], {}
+    for s in order:
+        p = people[s]
+        ln = lane_of[p['g']]
+        seen_l[ln] = seen_l.get(ln, 0) + 1
+        nodes.append({'id': s, 'n': p['n'], 'u': p['u'], 'c': p['c'], 'y': p['y'], 'x': round(xs[s]), 'yy': 50 + LH * ln, 'ly': 22 if seen_l[ln] % 2 else -13})
+    pos = {n['id']: n for n in nodes}
+    links = []
+    for e in edges:
+        f, t, k, note = e[0], e[1], e[2], e[3]
+        if f not in pos or t not in pos:
+            continue
+        href = ''
+        if len(e) > 4 and e[4]:
+            for w in works.values():
+                if w['title'] == e[4] and ({f, t} & set(w.get('authors', [w['author']]))):
+                    href = w['path'] if w['kind'] == 'hosted' else w.get('url', '')
+                    break
+            for s in (f, t):
+                if not href and s in byslug:
+                    href = next((w.get('path') or w.get('url', '') for w in byslug[s]['works'] if w['title'] == e[4]), '')
+        links.append({'f': f, 't': t, 'k': k, 'n': note, 'w': e[4] if len(e) > 4 else '', 'h': href})
+    H = 50 + LH * len(NET_LANES)
+    lanes = ''.join(f'<text class="nl" x="16" y="{54 + LH * i}">{esc(n.upper())}</text><line class="nr" x1="16" x2="{W - 16}" y1="{50 + LH * i + 30}" y2="{50 + LH * i + 30}"/>' for i, (n, _) in enumerate(NET_LANES))
+    paths = ''
+    for i, l in enumerate(links):
+        a, b = pos[l['f']], pos[l['t']]
+        mx, my = (a['x'] + b['x']) / 2, (a['yy'] + b['yy']) / 2 - 28 - abs(a['x'] - b['x']) * 0.08
+        paths += f'<path class="ne k-{l["k"]}" data-i="{i}" d="M{a["x"]} {a["yy"]}Q{mx:.0f} {my:.0f} {b["x"]} {b["yy"]}" stroke="{NET_C[l["k"]]}"/>'
+    circles = ''.join(f'<g class="nn" data-id="{n["id"]}" tabindex="0" role="button" aria-label="{attr(n["n"])}"><circle cx="{n["x"]}" cy="{n["yy"]}" r="7" fill="{n["c"]}"/>'
+                      f'<text x="{n["x"]}" y="{n["yy"] + n["ly"]}">{esc(n["n"] if len(n["n"]) <= 13 else n["n"].split()[-1])}</text></g>' for n in nodes)
+    key = ''.join(f'<span style="--c: {NET_C[k]}"><i></i>{NET_N[k]}</span>' for k in NET_C)
+    data = json.dumps({'nodes': nodes, 'links': links, 'names': NET_N, 'colours': NET_C}, ensure_ascii=False).replace('<', '\\u003c')
+    body = f"""<div class="dk-main">
+  <section class="dk-hero ab-wrap">
+    <p class="dk-kick">{dm()}Influence map{dm()}</p>
+    <h1 class="dk-h1">Who learned from whom</h1>
+    <p class="dk-lede">{len(nodes)} writers in order of birth, from Heraclitus to Xi, and {len(links)} links between them: who shaped whom, who worked together, who wrote against whom and who broke with whom. Pick a name to see its links and the texts where they happened.</p>
+    <div class="nw-key">{key}</div>
+  </section>
+  <div class="nw ab-wrap">
+    <div class="nw-sc"><svg class="nw-svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="group" aria-label="Influence map">{lanes}<g class="nw-e">{paths}</g>{circles}</svg></div>
+    <aside class="nw-side" id="nw-side" aria-live="polite"><p class="nw-hint">Pick a name on the map.</p></aside>
+  </div>
+</div>
+<script id="nw-data" type="application/json">{data}</script>"""
+    out = page('Influence map · Technical Invariance Authority', 'Who shaped whom in the history of Marxism: influences, partnerships, polemics and splits, from Hegel to the communist left.',
+               '/archive/network/', body, css=ABOUT_CSS + NET_CSS, script=False, active='Archive', scripts='<script src="/assets/network.js?v=' + _v('assets/network.js') + '" defer></script>\n')
+    d = ROOT / 'archive' / 'network'
+    d.mkdir(parents=True, exist_ok=True)
+    (d / 'index.html').write_text(out, encoding='utf-8')
+    return len(nodes), len(links)
+
+
+NET_CSS = """
+.nw-key { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 18px; font-family: var(--mono); font-size: 13px; color: #EDE6DC; }
+.nw-key span { display: inline-flex; align-items: center; gap: 8px; }
+.nw-key i { width: 22px; height: 3px; background: var(--c); }
+.nw { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; max-width: 1500px; }
+.nw-sc { overflow-x: auto; border: 1px solid #262626; background: #050505; scrollbar-width: thin; scrollbar-color: #262626 transparent; }
+.nw-svg { display: block; max-width: none; height: auto; font-family: var(--mono); }
+.nw-svg .nl { font-size: 11px; fill: #6E6660; }
+.nw-svg .nr { stroke: #141414; }
+.nw-svg .ne { fill: none; stroke-width: 1.4; opacity: 0.45; transition: opacity 0.15s; }
+.nw-svg .ne.k-break, .nw-svg .ne.k-polemic { stroke-dasharray: 5 4; }
+.nw-svg .nn { cursor: pointer; outline: none; }
+.nw-svg .nn text { font-size: 11px; fill: #EDE6DC; text-anchor: middle; }
+.nw-svg .nn circle { stroke: #000000; stroke-width: 2; }
+.nw-svg .nn:hover circle, .nw-svg .nn:focus circle, .nw-svg .nn.on circle { stroke: #FFFFFF; }
+.nw-svg.sel .ne { opacity: 0.06; } .nw-svg.sel .ne.on { opacity: 1; stroke-width: 2.4; }
+.nw-svg.sel .nn { opacity: 0.3; } .nw-svg.sel .nn.on, .nw-svg.sel .nn.rel { opacity: 1; }
+.nw-side { position: sticky; top: 20px; max-height: 80vh; overflow: auto; padding: 18px 20px; background: #0D0D0D; border: 1px solid #262626; }
+.nw-side h2 { margin: 0; font-size: 22px; color: #FFFFFF; }
+.nw-side h2 a { color: inherit; }
+.nw-side ul { list-style: none; margin: 12px 0 0; padding: 0; }
+.nw-side li { padding: 10px 0; border-bottom: 1px solid #1A1A1A; font-family: var(--serif); font-size: 15px; line-height: 1.45; color: #ABA097; }
+.nw-side li b { display: block; font-family: var(--mono); font-weight: 400; font-size: 12px; color: var(--c); }
+.nw-side li a { color: #EDE6DC; }
+.nw-hint { margin: 0; font-family: var(--serif); color: #ABA097; }
+@media (max-width: 1000px) { .nw { grid-template-columns: 1fr; } .nw-side { position: static; } }
+"""
+
+
+# ---------------------------------------------------------------- word trends
+
+def build_trends(works, byslug):
+    """A word index of the English full texts of the Marxists, split into small files by the first two letters."""
+    texts, post = [], {}
+    WORD = re.compile(r"[a-zà-öø-ÿ]+(?:['’-][a-z]+)*")
+    for w in sorted(works.values(), key=lambda w: w['id']):
+        if w['kind'] != 'hosted' or w.get('lang', 'en') != 'en':
+            continue
+        a = byslug.get(w['author'])
+        if not a or a.get('nm'):
+            continue
+        h = built_html(w['path'])
+        if not h:
+            continue
+        m = re.match(r'(\d{4})', str(w.get('year', '')))
+        counts, first, total = {}, {}, 0
+        for pid, t in P_RE.findall(h):
+            for tok in WORD.findall(strip_tags(t).lower().replace('’', "'")):
+                total += 1
+                counts[tok] = counts.get(tok, 0) + 1
+                first.setdefault(tok, pid)
+        ti = len(texts)
+        texts.append([w['title'], a['display'], int(m.group(1)) if m else 0, total, w['path'], colour_of(a['slug'], byslug), a['slug']])
+        for tok, n in counts.items():
+            if len(tok) > 1 and len(tok) < 30:
+                post.setdefault(tok, []).append([ti, n, int(first[tok][1:])])
+    td = ROOT / 'assets' / 'trends'
+    shutil.rmtree(td, ignore_errors=True)
+    td.mkdir()
+    shards = {}
+    for tok, ps in post.items():
+        k = re.sub(r'[^a-z]', '_', tok[:2].ljust(2, '_'))
+        shards.setdefault(k, {})[tok] = ps
+    for k, d in shards.items():
+        (td / f'{k}.json').write_text(json.dumps(d, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    (td / 'texts.json').write_text(json.dumps(texts, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    body = f"""<div class="dk-main">
+  <section class="dk-hero ab-wrap">
+    <p class="dk-kick">{dm()}Word trends{dm()}</p>
+    <h1 class="dk-h1">Who said it, and when</h1>
+    <p class="dk-lede">Type a word to see how often it appears across the {len(texts)} English full texts of the Marxists in the archive, by decade and by writer, with a link to its first use in each text.</p>
+    <form class="tr-f" id="tr-f" role="search"><label for="tr-q" class="sr">Word</label><input id="tr-q" class="dk-input" type="search" autocomplete="off" placeholder="dictatorship, party, value…" maxlength="40"><button class="dk-btn" type="submit">Show</button></form>
+    <p class="tr-try">Try: <button type="button" data-w="dictatorship">dictatorship</button><button type="button" data-w="party">party</button><button type="button" data-w="imperialism">imperialism</button><button type="button" data-w="democracy">democracy</button><button type="button" data-w="soviet">soviet</button><button type="button" data-w="value">value</button></p>
+  </section>
+  <section class="dk-sec ab-wrap" id="tr-out" aria-live="polite"></section>
+</div>"""
+    out = page('Word trends · Technical Invariance Authority', 'How often a word appears across the Marxist full texts in the archive, by decade and by writer.',
+               '/archive/trends/', body, css=ABOUT_CSS + TRENDS_CSS, script=False, active='Archive', scripts='<script src="/assets/trends.js?v=' + _v('assets/trends.js') + '" defer></script>\n')
+    d = ROOT / 'archive' / 'trends'
+    d.mkdir(parents=True, exist_ok=True)
+    (d / 'index.html').write_text(out, encoding='utf-8')
+    return len(texts), len(post)
+
+
+TRENDS_CSS = """
+.tr-f { display: flex; gap: 10px; max-width: 620px; margin-top: 22px; }
+.tr-f input { flex: 1; min-width: 0; }
+.tr-try { margin: 14px 0 0; font-family: var(--mono); font-size: 13px; color: #6E6660; }
+.tr-try button { margin: 0 0 0 10px; padding: 0; border: 0; background: none; color: #ABA097; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.tr-try button:hover { color: #FFFFFF; }
+.tr-sum { margin: 0 0 22px; font-family: var(--serif); font-size: 20px; color: #EDE6DC; }
+.tr-sum b { color: #FFFFFF; }
+.tr-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 28px; }
+.tr-box { padding: 18px 20px; background: #0D0D0D; border: 1px solid #262626; }
+.tr-box h2 { margin: 0 0 14px; font-size: 16px; color: #FF2A2A; }
+.tr-dec { display: flex; align-items: flex-end; gap: 6px; height: 200px; padding-bottom: 22px; position: relative; }
+.tr-dec span { position: relative; flex: 1; min-width: 0; background: #FF2A2A; min-height: 1px; }
+.tr-dec span.z { background: #262626; }
+.tr-dec span small { position: absolute; left: 50%; bottom: -20px; transform: translateX(-50%); font-family: var(--mono); font-size: 10px; color: #6E6660; white-space: nowrap; }
+.tr-dec span:nth-child(even) small { display: none; }
+.tr-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.tr-bars li { display: grid; grid-template-columns: 130px minmax(0, 1fr) 54px; gap: 10px; align-items: center; font-family: var(--mono); font-size: 12px; color: #EDE6DC; }
+.tr-bars i { display: block; height: 12px; background: var(--c); }
+.tr-bars em { font-style: normal; color: #ABA097; text-align: right; }
+.tr-list { list-style: none; margin: 26px 0 0; padding: 0; }
+.tr-list li { display: grid; grid-template-columns: 60px minmax(0, 1fr) auto; gap: 14px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid #1A1A1A; }
+.tr-list .y { font-family: var(--mono); font-size: 13px; color: #FF2A2A; }
+.tr-list a { font-family: var(--serif); font-size: 17px; color: #EDE6DC; } .tr-list a:hover { color: #FFFFFF; }
+.tr-list small { display: block; font-family: var(--mono); font-size: 11px; color: #6E6660; }
+.tr-list .n { font-family: var(--mono); font-size: 13px; color: #ABA097; }
+@media (max-width: 800px) { .tr-grid { grid-template-columns: 1fr; } .tr-bars li { grid-template-columns: 96px minmax(0, 1fr) 48px; } }
+"""
+
+
+# ---------------------------------------------------------------- calendar and embed
+
+def build_calendar():
+    """A calendar feed with one anniversary a day, from the dated works and letters."""
+    import datetime
+    lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Technical Invariance Authority//On this day//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+             'X-WR-CALNAME:TIA: on this day', 'X-WR-CALDESC:One anniversary a day from the works and letters of the Marxists in the archive.', 'REFRESH-INTERVAL;VALUE=DURATION:P7D']
+    def fold(s):
+        s = s.replace('\\', '\\\\').replace(';', '\\;').replace(',', '\\,').replace('\n', '\\n')
+        out, b = [], s.encode('utf-8')
+        while len(b) > 70:
+            cut = 70
+            while (b[cut] & 0xC0) == 0x80:
+                cut -= 1
+            out.append(b[:cut].decode('utf-8')); b = b[cut:]
+        out.append(b.decode('utf-8'))
+        return '\r\n '.join(out)
+    n = 0
+    stamp = '20261201T000000Z'
+    for m in range(1, 13):
+        f = ROOT / 'archive' / 'onthisday' / f'{m:02d}.json'
+        if not f.exists():
+            continue
+        d = json.loads(f.read_text(encoding='utf-8'))
+        names = d['a']
+        for dd, rows in sorted(d['d'].items()):
+            if m == 2 and int(dd) == 29:
+                continue
+            rows = sorted(rows, key=lambda r: r[4])
+            y, t, ai, u, _ = rows[0]
+            start = datetime.date(2000, m, int(dd))
+            lines += ['BEGIN:VEVENT', f'UID:otd-{m:02d}{dd}@invariancetech.info', f'DTSTAMP:{stamp}', f'DTSTART;VALUE=DATE:{start:%Y%m%d}',
+                      f'DTEND;VALUE=DATE:{start + datetime.timedelta(days=1):%Y%m%d}', 'RRULE:FREQ=YEARLY', 'TRANSP:TRANSPARENT',
+                      'SUMMARY:' + fold(f'{y}: {t} ({names[ai][0]})'), 'URL:' + u, 'DESCRIPTION:' + fold(f'{t}, {names[ai][0]}, {y}. {u}'), 'END:VEVENT']
+            n += 1
+    lines.append('END:VCALENDAR')
+    (ROOT / 'calendar.ics').write_text('\r\n'.join(lines) + '\r\n', encoding='utf-8')
+    return n
+
+
+EMBED_HTML = """<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Today's reading · TIA</title><meta name="robots" content="noindex">
+<style>
+@font-face { font-family: 'Monogrid'; src: url('/assets/fonts/Monogrid.woff?v=2') format('woff'); font-display: swap; }
+html, body { margin: 0; background: #000000; color: #EDE6DC; }
+body.light { background: #FFFFFF; color: #111111; }
+a { color: inherit; }
+.e { box-sizing: border-box; min-height: 100vh; padding: 18px 20px; border: 1px solid #262626; background-image: linear-gradient(135deg, var(--c, #FF2A2A) 0 12px, transparent 12px); background-repeat: no-repeat; display: flex; flex-direction: column; gap: 10px; }
+.light .e { border-color: #DDDDDD; }
+.l { font-family: 'Monogrid', ui-monospace, monospace; font-size: 11px; color: var(--c, #FF2A2A); display: flex; justify-content: space-between; }
+.l a { text-decoration: none; }
+q { quotes: none; font-family: 'Source Serif 4', Georgia, serif; font-size: 17px; line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical; overflow: hidden; }
+.s { margin: 0; font-family: Georgia, serif; font-size: 14px; opacity: 0.7; }
+</style></head>
+<body><div class="e"><div class="l"><span>Today's reading</span><a href="https://invariancetech.info/" target="_blank" rel="noopener">TIA ↗</a></div><q id="q">Loading…</q><p class="s"><a id="s" target="_blank" rel="noopener" href="https://invariancetech.info/archive/"></a></p></div>
+<script>
+(function () {
+  var p = new URLSearchParams(location.search); if (p.get('theme') === 'light') document.body.className = 'light';
+  var d = new Date(), mm = String(d.getMonth() + 1).padStart(2, '0'), dd = String(d.getDate()).padStart(2, '0');
+  fetch('/archive/daily/' + mm + '.json').then(function (r) { return r.json(); }).then(function (m) {
+    var x = m[dd] || m[Object.keys(m)[0]];
+    document.getElementById('q').textContent = x[0];
+    var s = document.getElementById('s'); s.textContent = x[2] + ', ' + x[1] + (x[4] ? ' (' + x[4] + ')' : '') + ' →'; s.href = 'https://invariancetech.info' + x[3];
+    document.documentElement.style.setProperty('--c', x[5]);
+  }).catch(function () { document.getElementById('q').textContent = 'Read the open archive of world Marxism.'; });
+})();
+</script></body></html>
+"""
+
+
+def build_embed():
+    d = ROOT / 'embed' / 'daily'
+    d.mkdir(parents=True, exist_ok=True)
+    (d / 'index.html').write_text(EMBED_HTML, encoding='utf-8')
 
 
 # ---------------------------------------------------------------- German originals (Marx-Engels-Werke)
@@ -3475,6 +4040,7 @@ def rd_minutes(m):
 
 def reader_page(*, crumbs_html, colour, kick, title, sub, by_line, ed_html, facts, actions, toc, body_html, lang, tid, meta, pn, end, bust):
     """The reading room page shared by the hosted texts and the German originals."""
+    quiz = f'<button type="button" class="dk-btn alt" data-quiz="{attr(meta.get("id", ""))}">Test yourself</button>' if lang == 'en' and meta.get('id') else ''
     nh2 = sum(1 for _, l in toc if not l[:1] in ' \xa0')
     toc_items = ''.join(f'<li{" class=\"sub\"" if label[:1] in " \xa0" else ""}><a href="#{pid}"><i class="k" aria-hidden="true"></i>'
                         f'<span class="x">{esc(label.strip())}</span><span class="t"></span></a></li>' for pid, label in toc)
@@ -3529,7 +4095,7 @@ def reader_page(*, crumbs_html, colour, kick, title, sub, by_line, ed_html, fact
     <p class="rd-by">{by_line}</p>
     <p class="rd-ed">{ed_html}</p>
     <ul class="rd-facts">{lis}</ul>
-    <div class="rd-act">{actions}<button type="button" class="dk-btn alt" data-save-offline data-title="{attr(title)}" hidden>Save offline</button></div>
+    <div class="rd-act">{actions}<button type="button" class="dk-btn alt" data-save-offline data-title="{attr(title)}" hidden>Save offline</button>{quiz}</div>
   </header>
 {player}
   <div class="{layout}">
@@ -3591,10 +4157,19 @@ def build_arcade():
   <section class="dk-hero">
     <p class="dk-kick" style="color: #B48CFF">{dm('#B48CFF')}III · Arcade{dm('#B48CFF')}</p>
     <h1 class="dk-h1">Arcade</h1>
-    <p class="dk-lede">Five browser games. Free, no account; your best scores stay on your device.</p>
+    <p class="dk-lede">A daily quote game and five browser games. Free, no account; your scores stay on your device.</p>
   </section>
   <section class="dk-sec">
-    {sec_head('I', 'The games', 'Each opens in this window.', '#B48CFF')}
+    {sec_head('I', 'Daily', 'A new round every day, the same for everyone.', '#B48CFF')}
+    <div class="ac-list">
+      <a class="ac-card" href="/arcade/whose-line/" style="--c: #B48CFF">
+        <span class="ac-shot"><img src="/assets/games/thumb_whose-line.webp" alt="" width="800" height="450" loading="lazy"><span class="ac-rn" aria-hidden="true">D</span></span>
+        <span class="in"><b>Whose line?</b><span class="d">A passage from the archive: guess who wrote it in five tries, with a clue after every miss.</span><span class="m">Daily · one minute · share your result</span><span class="go">Play today's line →</span></span>
+      </a>
+    </div>
+  </section>
+  <section class="dk-sec">
+    {sec_head('II', 'The games', 'Each opens in this window.', '#B48CFF')}
     <div class="ac-list">
 {rows}
     </div>
@@ -3691,6 +4266,7 @@ SHOP_PRINTS = [('print-05', 'p_mon_lenin_head.webp', 'Monumental: a giant red Le
                ('print-20', 'p_min_marx.webp', 'Karl Marx, a red bust on black', 'Karl Marx'),
                ('print-21', 'p_min_luxemburg.webp', 'Rosa Luxemburg, a red bust on black', 'Rosa Luxemburg')]
 SHOP_PRICE = 15
+SHOP_FLAG = ('flag', 'flag_ipr.webp', 'A red flag with the pulsar map in black', 'The Flag of the International Proletarian Republic')
 SHOP_CSS = """
 .sh-all { display: flex; flex-direction: column; gap: 18px; }
 @media (max-width: 640px) { .sh-all .sh-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } .prod.fw .nm { font-size: 16px; } .prod.fw .pr { font-size: 13px; } .prod.fw .add { min-height: 40px; font-size: 12px; letter-spacing: 0.1em; } }
@@ -3777,7 +4353,8 @@ def shop_card(sku, typ, img, alt, name, price, prices=None, contain=False):
 def shop_cards(home=False):
     return ('<h3 class="sh-h">T-shirts</h3><div class="sh-grid">' + ''.join(shop_card(k, 'tee', i, a, n, p, ps, True) for k, i, a, n, p, ps in SHOP_TEES) + '</div>'
             '<h3 class="sh-h">Prints · A3</h3><div class="sh-grid">' + ''.join(shop_card(k, 'print', i, a, n, SHOP_PRICE) for k, i, a, n in SHOP_PRINTS) + '</div>'
-            '<h3 class="sh-h">Headwear</h3><div class="sh-grid">' + shop_card(SHOP_CAP[0], 'cap', SHOP_CAP[1], SHOP_CAP[2], SHOP_CAP[3], SHOP_PRICE, contain=True) + '</div>')
+            '<h3 class="sh-h">Headwear</h3><div class="sh-grid">' + shop_card(SHOP_CAP[0], 'cap', SHOP_CAP[1], SHOP_CAP[2], SHOP_CAP[3], SHOP_PRICE, contain=True) + '</div>'
+            '<h3 class="sh-h">Flags · 3 × 5 ft</h3><div class="sh-grid">' + shop_card(SHOP_FLAG[0], 'flag', SHOP_FLAG[1], SHOP_FLAG[2], SHOP_FLAG[3], SHOP_PRICE) + '</div>')
 
 
 def build_shop():
@@ -3785,7 +4362,7 @@ def build_shop():
   <section class="dk-hero">
     <p class="dk-kick" style="color: #FF8C42">{dm('#FF8C42')}VI · Shop{dm('#FF8C42')}</p>
     <h1 class="dk-h1">Shop</h1>
-    <p class="dk-lede">Four T-shirts, ten posters as A3 prints and the emblem cap, made to order by Fourthwall.</p>
+    <p class="dk-lede">Four T-shirts, ten posters as A3 prints, the emblem cap and the Flag of the International Proletarian Republic, made to order by Fourthwall.</p>
     <div class="sh-bar"><span id="shop-status"><span class="dot"></span>Store opening soon</span><a href="#cart" id="cart-btn" aria-haspopup="dialog">Cart · <span class="cart-count">0</span></a></div>
   </section>
   <section class="dk-sec">
@@ -3796,7 +4373,7 @@ def build_shop():
   </section>
 </div>"""
     out = page('Shop · Technical Invariance Authority',
-               'Four T-shirts, ten posters as A3 prints and the emblem cap from the Technical Invariance Authority, made to order.',
+               'Four T-shirts, ten posters as A3 prints, the emblem cap and a flag from the Technical Invariance Authority, made to order.',
                '/shop/', body, css=SHOP_CSS, script=False, active='Shop',
                scripts=f'<script src="/assets/shop.js?v={_v("assets/shop.js")}" defer></script>\n')
     (ROOT / 'shop' / 'index.html').write_text(out, encoding='utf-8')
@@ -3835,6 +4412,7 @@ ATLAS_CSS = """
 .at-all button span:nth-child(2) { flex: 1; }
 .at-all small { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); }
 .k.wa { width: 11px; height: 11px; background: linear-gradient(45deg, transparent 42%, var(--c) 42% 58%, transparent 58%), linear-gradient(-45deg, transparent 42%, var(--c) 42% 58%, transparent 58%); }
+.k.jo { width: 14px; height: 2px; background: var(--c); box-shadow: 0 0 0 1px var(--c); }
 .k.te { width: 12px; height: 10px; background: var(--c); clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
 .at-tl { --g: 9px; position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 26px; margin: 6px 0 20px; padding: 18px 24px 16px; background: linear-gradient(180deg, rgba(255, 42, 42, 0.07), rgba(10, 0, 0, 0.9)); border: 1px solid var(--line); clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px); }
 .at-tl::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(255, 42, 42, 0.05) 0 1px, transparent 1px 4px); }
@@ -4003,6 +4581,7 @@ def build_atlas(items):
       <button type="button" class="chip on" data-k="party" aria-pressed="true" style="--k: #34CFB0"><i class="k pa" aria-hidden="true"></i>Parties <span>{n['party']}</span></button>
       <button type="button" class="chip on" data-k="person" aria-pressed="true" style="--k: #FF2A2A"><i class="k pe" aria-hidden="true"></i>People <span>{n['person']}</span></button>
       <button type="button" class="chip on" data-k="terr" aria-pressed="true" style="--k: #FF9F43"><i class="k te" aria-hidden="true"></i>Territories <span>{n['terr']}</span></button>
+      <button type="button" class="chip on" data-k="trav" aria-pressed="true" style="--k: #4DA3FF" title="The main places where fourteen of the writers lived"><i class="k jo" aria-hidden="true"></i>Journeys <span>14</span></button>
       <div class="at-view" role="group" aria-label="View"><button type="button" data-view="globe" aria-pressed="true">Globe</button><button type="button" data-view="map" aria-pressed="false">Map</button></div>
       <div class="at-search"><label for="at-q" class="sr">Search the atlas</label><input id="at-q" type="search" placeholder="Search the atlas" autocomplete="off" data-at-search aria-controls="at-res"><ul id="at-res" class="at-res" data-at-results hidden></ul></div>
     </div>
@@ -4210,6 +4789,13 @@ def main():
     print(f'  timeline: {build_timeline_page(works, byslug, nm)} years')
     print(f'  compare pages: {build_compare(works, byslug)}')
     print(f'  feed: {build_feed(works, byslug, nm)} items')
+    build_make()
+    print(f'  whose line: {build_whoseline(works, byslug)} writers')
+    print(f'  quizzes: {build_quizzes(works, byslug, nm)} texts')
+    print('  influence map: %d writers, %d links' % build_network(authors, byslug, nm, works))
+    print('  word trends: %d texts, %d words' % build_trends(works, byslug))
+    print(f'  calendar: {build_calendar()} days')
+    build_embed()
     print(f'  search index: {build_search_index(authors, works, nm)} entries')
     n = build_sitemap(authors, works, cols, ws, nm)
     nh = sum(1 for w in works.values() if w['kind'] == 'hosted')

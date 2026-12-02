@@ -609,3 +609,45 @@
     }).catch(function () {});
   });
 })();
+
+/* Test yourself: five questions on the text, from /assets/quiz/<id>.json */
+(function () {
+  'use strict';
+  var btn = document.querySelector('[data-quiz]'); if (!btn) return;
+  var id = btn.getAttribute('data-quiz'), Q = null, box = null, k = 0, score = 0;
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  fetch('/assets/quiz/' + id + '.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { Q = d; }).catch(function () { btn.hidden = true; });
+  function show() {
+    var q = Q.q[k];
+    box.querySelector('.qz-in').innerHTML = '<p class="qz-n">Question ' + (k + 1) + ' of ' + Q.q.length + '</p><h2>' + esc(q.q) + '</h2>' + (q.x ? '<blockquote>' + esc(q.x) + '</blockquote>' : '') +
+      '<div class="qz-o">' + q.o.map(function (o, i) { return '<button type="button" data-o="' + i + '">' + esc(o) + '</button>'; }).join('') + '</div><p class="qz-f" aria-live="polite"></p>';
+  }
+  function end() {
+    var best = 0; try { best = JSON.parse(localStorage.getItem('tia-quiz-v1') || '{}')[id] || 0; } catch (e) {}
+    try { var all = JSON.parse(localStorage.getItem('tia-quiz-v1') || '{}'); all[id] = Math.max(best, score); localStorage.setItem('tia-quiz-v1', JSON.stringify(all)); } catch (e) {}
+    box.querySelector('.qz-in').innerHTML = '<p class="qz-n">' + esc(Q.t) + '</p><h2>' + score + ' out of ' + Q.q.length + '</h2><p class="qz-f">' +
+      (score === Q.q.length ? 'Every one right.' : score >= 3 ? 'Well read.' : 'Worth another look at the text.') + (best ? ' Your best before: ' + best + '.' : '') + '</p><div class="qz-a"><button type="button" class="dk-btn" data-again>Try again</button><button type="button" class="dk-btn alt" data-close>Back to the text</button></div>';
+  }
+  function open() {
+    if (!Q) return;
+    if (!box) {
+      box = document.createElement('div'); box.className = 'qz'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Test yourself');
+      box.innerHTML = '<div class="qz-box"><button type="button" class="qz-x" data-close aria-label="Close">×</button><div class="qz-in"></div></div>';
+      document.body.appendChild(box);
+      box.addEventListener('click', function (e) {
+        if (e.target === box || e.target.closest('[data-close]')) { box.hidden = true; btn.focus(); return; }
+        if (e.target.closest('[data-again]')) { k = 0; score = 0; show(); return; }
+        var o = e.target.closest('[data-o]'); if (!o || box.querySelector('.qz-o.done')) return;
+        var q = Q.q[k], i = +o.getAttribute('data-o'), all = box.querySelectorAll('[data-o]');
+        box.querySelector('.qz-o').classList.add('done');
+        all[q.a].classList.add('ok'); if (i !== q.a) o.classList.add('no'); else score++;
+        box.querySelector('.qz-f').textContent = i === q.a ? 'Right.' : 'Not quite.';
+        setTimeout(function () { k++; if (k < Q.q.length) show(); else end(); }, 1300);
+      });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box && !box.hidden) box.hidden = true; });
+    }
+    k = 0; score = 0; show(); box.hidden = false; box.querySelector('.qz-x').focus();
+  }
+  btn.addEventListener('click', open);
+  document.addEventListener('tia:end', function () { if (Q) btn.classList.add('qz-pulse'); });
+})();

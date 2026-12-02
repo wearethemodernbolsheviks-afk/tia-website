@@ -5,9 +5,9 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var KEY = 'tia-cart-v1';
-  var SIZES = { tee: ['S', 'M', 'L', 'XL', '2XL', '3XL', '4XL'], cap: ['One size'], print: ['A3'], digital: ['Digital'] };
-  var PRICE = { tee: { _: 35 }, cap: { _: 15 }, print: { A3: 15 }, digital: { _: 9 } };
-  var LABEL = { tee: 'TEE', cap: 'CAP', print: 'PRINT', digital: 'DIGITAL' };
+  var SIZES = { tee: ['S', 'M', 'L', 'XL', '2XL', '3XL', '4XL'], cap: ['One size'], flag: ['3 × 5 ft'], print: ['A3'], digital: ['Digital'] };
+  var PRICE = { tee: { _: 35 }, cap: { _: 15 }, flag: { _: 15 }, print: { A3: 15 }, digital: { _: 9 } };
+  var LABEL = { tee: 'TEE', cap: 'CAP', flag: 'FLAG', print: 'PRINT', digital: 'DIGITAL' };
 
   function money(n) { return '$' + (Math.round(n * 100) % 100 ? n.toFixed(2) : n.toFixed(0)); }
   function price(p, size) {
@@ -239,7 +239,7 @@
   }
   /* A print may be called "Lenin Moon" or "Lenin Moon Print" in Fourthwall; a tee only matches a
      product that has its size, so the tee and the print of the same name never get mixed up. */
-  var SUFFIX = { tee: [' tee', ' t shirt', ' tshirt', ' shirt', ''], print: [' print', ' poster', ' a3 print', ''], cap: [''], digital: [''] };
+  var SUFFIX = { tee: [' tee', ' t shirt', ' tshirt', ' shirt', ''], print: [' print', ' poster', ' a3 print', ''], cap: [''], flag: [' flag', ''], digital: [''] };
   function findVariant(cat, p, size) {
     var keys = (SUFFIX[p.type] || ['']).map(function (s) { return norm(p.name + s); });
     for (var k = 0; k < keys.length; k++) {

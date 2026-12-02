@@ -1,0 +1,4638 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Technical Invariance Authority//On this day//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:TIA: on this day
+X-WR-CALDESC:One anniversary a day from the works and letters of the Marxists in the archive.
+REFRESH-INTERVAL;VALUE=DURATION:P7D
+BEGIN:VEVENT
+UID:otd-0101@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000101
+DTEND;VALUE=DATE:20000102
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1903: Moscow Zubatovists in St. Petersburg (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1903/jan/01.htm
+DESCRIPTION:Moscow Zubatovists in St. Petersburg\, V. I. Lenin\, 1903. https://www
+ .marxists.org/archive/lenin/works/1903/jan/01.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0102@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000102
+DTEND;VALUE=DATE:20000103
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1911: Judas Trotsky's Blush of Shame (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1911/jan/02.htm
+DESCRIPTION:Judas Trotsky's Blush of Shame\, V. I. Lenin\, 1911. https://www.marxi
+ sts.org/archive/lenin/works/1911/jan/02.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0103@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000103
+DTEND;VALUE=DATE:20000104
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1913: The Development of Workers' Choirs in Germany (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1913/jan/03.htm
+DESCRIPTION:The Development of Workers' Choirs in Germany\, V. I. Lenin\, 1913. ht
+ tps://www.marxists.org/archive/lenin/works/1913/jan/03.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0104@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000104
+DTEND;VALUE=DATE:20000105
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1905: The Autocracy and the Proletariat (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1905/jan/04.htm
+DESCRIPTION:The Autocracy and the Proletariat\, V. I. Lenin\, 1905. https://www.ma
+ rxists.org/archive/lenin/works/1905/jan/04.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0105@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000105
+DTEND;VALUE=DATE:20000106
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1918: Declaration of the R.S.D.L.P. (Bolsheviks) Group at the Constitu
+ ent Assembly Meeting (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1918/jan/05.htm
+DESCRIPTION:Declaration of the R.S.D.L.P. (Bolsheviks) Group at the Constituent As
+ sembly Meeting\, V. I. Lenin\, 1918. https://www.marxists.org/archive/
+ lenin/works/1918/jan/05.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0106@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000106
+DTEND;VALUE=DATE:20000107
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1907: Report on Electoral Agreements in Elections for the Second Duma 
+ (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1907/jan/06.htm
+DESCRIPTION:Report on Electoral Agreements in Elections for the Second Duma\, V. I
+ . Lenin\, 1907. https://www.marxists.org/archive/lenin/works/1907/jan/
+ 06.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0107@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000107
+DTEND;VALUE=DATE:20000108
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1907: Plekhanov and Vasilyev (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1907/jan/07.htm
+DESCRIPTION:Plekhanov and Vasilyev\, V. I. Lenin\, 1907. https://www.marxists.org/
+ archive/lenin/works/1907/jan/07.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0108@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000108
+DTEND;VALUE=DATE:20000109
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1918: Afterword to the Theses on the Question of the Immediate Conclus
+ ion of a Separate and Annexationist Peace (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1918/jan/08.htm
+DESCRIPTION:Afterword to the Theses on the Question of the Immediate Conclusion of
+  a Separate and Annexationist Peace\, V. I. Lenin\, 1918. https://www.
+ marxists.org/archive/lenin/works/1918/jan/08.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0109@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000109
+DTEND;VALUE=DATE:20000110
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1905: Plan for an Article "1895 and 1905 (Short Parallel)" (V. I. Leni
+ n)
+URL:https://www.marxists.org/archive/lenin/works/1905/jan/09.htm
+DESCRIPTION:Plan for an Article "1895 and 1905 (Short Parallel)"\, V. I. Lenin\, 1
+ 905. https://www.marxists.org/archive/lenin/works/1905/jan/09.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0110@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000110
+DTEND;VALUE=DATE:20000111
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1854: The Western Powers and Turkey (January 10\, 1854) (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1854/index.htm
+DESCRIPTION:The Western Powers and Turkey (January 10\, 1854)\, Karl Marx\, 1854. 
+ https://www.marxists.org/archive/marx/works/1854/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0111@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000111
+DTEND;VALUE=DATE:20000112
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1859: Affairs in Prussia (January 11\, 1859) (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1859/index.htm
+DESCRIPTION:Affairs in Prussia (January 11\, 1859)\, Karl Marx\, 1859. https://www
+ .marxists.org/archive/marx/works/1859/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0112@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000112
+DTEND;VALUE=DATE:20000113
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1913: The Development of Revolutionary Strikes and Street Demonstratio
+ ns (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1913/jan/12.htm
+DESCRIPTION:The Development of Revolutionary Strikes and Street Demonstrations\, V
+ . I. Lenin\, 1913. https://www.marxists.org/archive/lenin/works/1913/j
+ an/12.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0113@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000113
+DTEND;VALUE=DATE:20000114
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1911: The Career of a Russian Terrorist (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1911/jan/13.htm
+DESCRIPTION:The Career of a Russian Terrorist\, V. I. Lenin\, 1911. https://www.ma
+ rxists.org/archive/lenin/works/1911/jan/13.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0114@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000114
+DTEND;VALUE=DATE:20000115
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1905: The Fall of Port Arthur (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1905/jan/14.htm
+DESCRIPTION:The Fall of Port Arthur\, V. I. Lenin\, 1905. https://www.marxists.org
+ /archive/lenin/works/1905/jan/14.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0115@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000115
+DTEND;VALUE=DATE:20000116
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: From the Minutes of the Committee Meeting of the Cologne Workers
+ ' Association\, January 15\, 1849 (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:From the Minutes of the Committee Meeting of the Cologne Workers' Asso
+ ciation\, January 15\, 1849\, Karl Marx\, 1849. https://www.marxists.o
+ rg/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0116@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000116
+DTEND;VALUE=DATE:20000117
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1866: Record of the Central Council Meeting (January 16\, 1866) (Karl 
+ Marx)
+URL:https://www.marxists.org/archive/marx/works/1866/index.htm
+DESCRIPTION:Record of the Central Council Meeting (January 16\, 1866)\, Karl Marx\
+ , 1866. https://www.marxists.org/archive/marx/works/1866/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0117@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000117
+DTEND;VALUE=DATE:20000118
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1901: For the Draft Agreement with Struve (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1901/jan/17.htm
+DESCRIPTION:For the Draft Agreement with Struve\, V. I. Lenin\, 1901. https://www.
+ marxists.org/archive/lenin/works/1901/jan/17.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0118@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000118
+DTEND;VALUE=DATE:20000119
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1905: A Letter to the Zurich Group of Bolsheviks (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1905/jan/18.htm
+DESCRIPTION:A Letter to the Zurich Group of Bolsheviks\, V. I. Lenin\, 1905. https
+ ://www.marxists.org/archive/lenin/works/1905/jan/18.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0119@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000119
+DTEND;VALUE=DATE:20000120
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1905: A Letter to Y. D. Stasova and to the Other Comrades in Prison in
+  Moscow (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1905/jan/19.htm
+DESCRIPTION:A Letter to Y. D. Stasova and to the Other Comrades in Prison in Mosco
+ w\, V. I. Lenin\, 1905. https://www.marxists.org/archive/lenin/works/1
+ 905/jan/19.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0120@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000120
+DTEND;VALUE=DATE:20000121
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1907: The St. Petersburg Elections and the Hypocrisy of the Thirty-One
+  Mensheviks (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1907/jan/20.htm
+DESCRIPTION:The St. Petersburg Elections and the Hypocrisy of the Thirty-One Mensh
+ eviks\, V. I. Lenin\, 1907. https://www.marxists.org/archive/lenin/wor
+ ks/1907/jan/20.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0121@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000121
+DTEND;VALUE=DATE:20000122
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1907: The Social-Democratic Election Campaign in St. Petersburg (V. I.
+  Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1907/jan/21.htm
+DESCRIPTION:The Social-Democratic Election Campaign in St. Petersburg\, V. I. Leni
+ n\, 1907. https://www.marxists.org/archive/lenin/works/1907/jan/21.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0122@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000122
+DTEND;VALUE=DATE:20000123
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1867: Speech at the Polish Meeting in London\, January 22\, 1867 (Karl
+  Marx)
+URL:https://www.marxists.org/archive/marx/works/1867/index.htm
+DESCRIPTION:Speech at the Polish Meeting in London\, January 22\, 1867\, Karl Marx
+ \, 1867. https://www.marxists.org/archive/marx/works/1867/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0123@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000123
+DTEND;VALUE=DATE:20000124
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1918: Speech to Propagandists on Their Way to the Provinces (V. I. Len
+ in)
+URL:https://www.marxists.org/archive/lenin/works/1918/jan/23.htm
+DESCRIPTION:Speech to Propagandists on Their Way to the Provinces\, V. I. Lenin\, 
+ 1918. https://www.marxists.org/archive/lenin/works/1918/jan/23.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0124@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000124
+DTEND;VALUE=DATE:20000125
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1905: Working-Class and Bourgeois Democracy (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1905/jan/24.htm
+DESCRIPTION:Working-Class and Bourgeois Democracy\, V. I. Lenin\, 1905. https://ww
+ w.marxists.org/archive/lenin/works/1905/jan/24.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0125@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000125
+DTEND;VALUE=DATE:20000126
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1905: The Beginning of the Revolution in Russia (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1905/jan/25.htm
+DESCRIPTION:The Beginning of the Revolution in Russia\, V. I. Lenin\, 1905. https:
+ //www.marxists.org/archive/lenin/works/1905/jan/25.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0126@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000126
+DTEND;VALUE=DATE:20000127
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1914: The Fourth Social-Democratic Congress of the Latvian Territory (
+ V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1914/jan/26.htm
+DESCRIPTION:The Fourth Social-Democratic Congress of the Latvian Territory\, V. I.
+  Lenin\, 1914. https://www.marxists.org/archive/lenin/works/1914/jan/2
+ 6.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0127@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000127
+DTEND;VALUE=DATE:20000128
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1911: Plan for a Lecture in a Course on "Fundamentals of Political Eco
+ nomy" (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1911/jan/27.htm
+DESCRIPTION:Plan for a Lecture in a Course on "Fundamentals of Political Economy"\
+ , V. I. Lenin\, 1911. https://www.marxists.org/archive/lenin/works/191
+ 1/jan/27.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0128@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000128
+DTEND;VALUE=DATE:20000129
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1909: On the Road (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1909/jan/28.htm
+DESCRIPTION:On the Road\, V. I. Lenin\, 1909. https://www.marxists.org/archive/len
+ in/works/1909/jan/28.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0129@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000129
+DTEND;VALUE=DATE:20000130
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1855: From Parliament. From The Theatre of War (January 29\, 1855) (Ka
+ rl Marx)
+URL:https://www.marxists.org/archive/marx/works/1855/index.htm
+DESCRIPTION:From Parliament. From The Theatre of War (January 29\, 1855)\, Karl Ma
+ rx\, 1855. https://www.marxists.org/archive/marx/works/1855/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0130@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000130
+DTEND;VALUE=DATE:20000131
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1907: The Elections in the Worker Curia in St. Petersburg (V. I. Lenin
+ )
+URL:https://www.marxists.org/archive/lenin/works/1907/jan/30.htm
+DESCRIPTION:The Elections in the Worker Curia in St. Petersburg\, V. I. Lenin\, 19
+ 07. https://www.marxists.org/archive/lenin/works/1907/jan/30.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0131@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000131
+DTEND;VALUE=DATE:20000201
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1875: Brief Account of Marx's Letters to Carl Hirsch\, January 31\, 18
+ 75 to February 20\, 1878 (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1875/index.htm
+DESCRIPTION:Brief Account of Marx's Letters to Carl Hirsch\, January 31\, 1875 to 
+ February 20\, 1878\, Karl Marx\, 1875. https://www.marxists.org/archiv
+ e/marx/works/1875/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0201@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000201
+DTEND;VALUE=DATE:20000202
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1902: Political Agitation and "The Class Point of View" (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1902/feb/01.htm
+DESCRIPTION:Political Agitation and "The Class Point of View"\, V. I. Lenin\, 1902
+ . https://www.marxists.org/archive/lenin/works/1902/feb/01.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0202@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000202
+DTEND;VALUE=DATE:20000203
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1913: A Word About Strikes (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1913/feb/02.htm
+DESCRIPTION:A Word About Strikes\, V. I. Lenin\, 1913. https://www.marxists.org/ar
+ chive/lenin/works/1913/feb/02.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0203@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000203
+DTEND;VALUE=DATE:20000204
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1904: To the Russian Proletariat (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1904/feb/03.htm
+DESCRIPTION:To the Russian Proletariat\, V. I. Lenin\, 1904. https://www.marxists.
+ org/archive/lenin/works/1904/feb/03.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0204@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000204
+DTEND;VALUE=DATE:20000205
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1907: How to Vote in the St. Petersburg Elections (February 4) (V. I. 
+ Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1907/feb/04.htm
+DESCRIPTION:How to Vote in the St. Petersburg Elections (February 4)\, V. I. Lenin
+ \, 1907. https://www.marxists.org/archive/lenin/works/1907/feb/04.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0205@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000205
+DTEND;VALUE=DATE:20000206
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1907: Preface to the Russian Translation of Karl Marx's Letters to Dr.
+  Kugelmann (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1907/feb/05.htm
+DESCRIPTION:Preface to the Russian Translation of Karl Marx's Letters to Dr. Kugel
+ mann\, V. I. Lenin\, 1907. https://www.marxists.org/archive/lenin/work
+ s/1907/feb/05.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0206@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000206
+DTEND;VALUE=DATE:20000207
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1913: The British Labour Party Conference (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1913/feb/06.htm
+DESCRIPTION:The British Labour Party Conference\, V. I. Lenin\, 1913. https://www.
+ marxists.org/archive/lenin/works/1913/feb/06.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0207@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000207
+DTEND;VALUE=DATE:20000208
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1905: Trepov in the Saddle (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1905/feb/07.htm
+DESCRIPTION:Trepov in the Saddle\, V. I. Lenin\, 1905. https://www.marxists.org/ar
+ chive/lenin/works/1905/feb/07.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0208@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000208
+DTEND;VALUE=DATE:20000209
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1911: The Fiftieth Anniversary of the Fall of Serfdom (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1911/feb/08.htm
+DESCRIPTION:The Fiftieth Anniversary of the Fall of Serfdom\, V. I. Lenin\, 1911. 
+ https://www.marxists.org/archive/lenin/works/1911/feb/08.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0209@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000209
+DTEND;VALUE=DATE:20000210
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1913: An Increasing Discrepancy (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1913/feb/09.htm
+DESCRIPTION:An Increasing Discrepancy\, V. I. Lenin\, 1913. https://www.marxists.o
+ rg/archive/lenin/works/1913/feb/09.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0210@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000210
+DTEND;VALUE=DATE:20000211
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1916: The Tasks of the Opposition in France (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1916/feb/10.htm
+DESCRIPTION:The Tasks of the Opposition in France\, V. I. Lenin\, 1916. https://ww
+ w.marxists.org/archive/lenin/works/1916/feb/10.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0211@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000211
+DTEND;VALUE=DATE:20000212
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: The War in Hungary (February 11\, 1849) (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:The War in Hungary (February 11\, 1849)\, Friedrich Engels\, 1849. htt
+ ps://www.marxists.org/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0212@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000212
+DTEND;VALUE=DATE:20000213
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1843: Minutes of the General Meeting of Shareholders of the Rheinische
+  Zeitung. February 12\, 1843 (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1843/index.htm
+DESCRIPTION:Minutes of the General Meeting of Shareholders of the Rheinische Zeitu
+ ng. February 12\, 1843\, Karl Marx\, 1843. https://www.marxists.org/ar
+ chive/marx/works/1843/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0213@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000213
+DTEND;VALUE=DATE:20000214
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1910: Towards Unity (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1910/feb/13.htm
+DESCRIPTION:Towards Unity\, V. I. Lenin\, 1910. https://www.marxists.org/archive/l
+ enin/works/1910/feb/13.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0214@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000214
+DTEND;VALUE=DATE:20000215
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1905: Two Tactics (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1905/feb/14.htm
+DESCRIPTION:Two Tactics\, V. I. Lenin\, 1905. https://www.marxists.org/archive/len
+ in/works/1905/feb/14.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0215@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000215
+DTEND;VALUE=DATE:20000216
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1902: Signs of Bankruptcy (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1902/feb/15.htm
+DESCRIPTION:Signs of Bankruptcy\, V. I. Lenin\, 1902. https://www.marxists.org/arc
+ hive/lenin/works/1902/feb/15.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0216@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000216
+DTEND;VALUE=DATE:20000217
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1913: The Question of Unity (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1913/feb/16.htm
+DESCRIPTION:The Question of Unity\, V. I. Lenin\, 1913. https://www.marxists.org/a
+ rchive/lenin/works/1913/feb/16.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0217@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000217
+DTEND;VALUE=DATE:20000218
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1855: Parliament (February 17\, 1855) (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1855/index.htm
+DESCRIPTION:Parliament (February 17\, 1855)\, Karl Marx\, 1855. https://www.marxis
+ ts.org/archive/marx/works/1855/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0218@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000218
+DTEND;VALUE=DATE:20000219
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1860: The Moorish War (February 18\, 1860) (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1860/index.htm
+DESCRIPTION:The Moorish War (February 18\, 1860)\, Friedrich Engels\, 1860. https:
+ //www.marxists.org/archive/marx/works/1860/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0219@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000219
+DTEND;VALUE=DATE:20000220
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1908: The New Agrarian Policy (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1908/feb/19.htm
+DESCRIPTION:The New Agrarian Policy\, V. I. Lenin\, 1908. https://www.marxists.org
+ /archive/lenin/works/1908/feb/19.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0220@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000220
+DTEND;VALUE=DATE:20000221
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1848: From the Deutsche-Brusseler-Zeitung's Report on the Meeting of t
+ he Democratic Association of February 20\, 1848 (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1848/index.htm
+DESCRIPTION:From the Deutsche-Brusseler-Zeitung's Report on the Meeting of the Dem
+ ocratic Association of February 20\, 1848\, Karl Marx\, 1848. https://
+ www.marxists.org/archive/marx/works/1848/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0221@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000221
+DTEND;VALUE=DATE:20000222
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1854: Debates in Parliament (February 21\, 1854) (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1854/index.htm
+DESCRIPTION:Debates in Parliament (February 21\, 1854)\, Karl Marx\, 1854. https:/
+ /www.marxists.org/archive/marx/works/1854/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0222@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000222
+DTEND;VALUE=DATE:20000223
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1874: The English Elections (February 22\, 1874) (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1874/index.htm
+DESCRIPTION:The English Elections (February 22\, 1874)\, Friedrich Engels\, 1874. 
+ https://www.marxists.org/archive/marx/works/1874/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0223@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000223
+DTEND;VALUE=DATE:20000224
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1907: What the Splitters Have to Say About the Coming Split (V. I. Len
+ in)
+URL:https://www.marxists.org/archive/lenin/works/1907/feb/23.htm
+DESCRIPTION:What the Splitters Have to Say About the Coming Split\, V. I. Lenin\, 
+ 1907. https://www.marxists.org/archive/lenin/works/1907/feb/23.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0224@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000224
+DTEND;VALUE=DATE:20000225
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1872: Declaration of the General Council of the International Working 
+ Men’s Association (February 24\, 1872) (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1872/index.htm
+DESCRIPTION:Declaration of the General Council of the International Working Men’
+ s Association (February 24\, 1872)\, Karl Marx\, 1872. https://www.mar
+ xists.org/archive/marx/works/1872/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0225@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000225
+DTEND;VALUE=DATE:20000226
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1850: About Engels' Speech at a Banquet Held on February 25\, 1850\, i
+ n Honour of the Second Anniversary of the February Revolution in Franc
+ e (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1850/index.htm
+DESCRIPTION:About Engels' Speech at a Banquet Held on February 25\, 1850\, in Hono
+ ur of the Second Anniversary of the February Revolution in France\, Fr
+ iedrich Engels\, 1850. https://www.marxists.org/archive/marx/works/185
+ 0/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0226@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000226
+DTEND;VALUE=DATE:20000227
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1908: Political Notes (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1908/feb/26.htm
+DESCRIPTION:Political Notes\, V. I. Lenin\, 1908. https://www.marxists.org/archive
+ /lenin/works/1908/feb/26.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0227@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000227
+DTEND;VALUE=DATE:20000228
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1855: Palmerston (February 27\, 1855) (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1855/index.htm
+DESCRIPTION:Palmerston (February 27\, 1855)\, Karl Marx\, 1855. https://www.marxis
+ ts.org/archive/marx/works/1855/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0228@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000228
+DTEND;VALUE=DATE:20000229
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1905: The Convening of the Third Party Congress (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1905/feb/28.htm
+DESCRIPTION:The Convening of the Third Party Congress\, V. I. Lenin\, 1905. https:
+ //www.marxists.org/archive/lenin/works/1905/feb/28.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0301@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000301
+DTEND;VALUE=DATE:20000302
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1903: The Autocracy is Wavering (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1903/mar/01.htm
+DESCRIPTION:The Autocracy is Wavering\, V. I. Lenin\, 1903. https://www.marxists.o
+ rg/archive/lenin/works/1903/mar/01.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0302@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000302
+DTEND;VALUE=DATE:20000303
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1913: Big Landlord and Small Peasant Landownership in Russia (V. I. Le
+ nin)
+URL:https://www.marxists.org/archive/lenin/works/1913/mar/02.htm
+DESCRIPTION:Big Landlord and Small Peasant Landownership in Russia\, V. I. Lenin\,
+  1913. https://www.marxists.org/archive/lenin/works/1913/mar/02.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0303@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000303
+DTEND;VALUE=DATE:20000304
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1848: Decision of the Central Authority of the Communist League\, Marc
+ h 3\, 1848 (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1848/index.htm
+DESCRIPTION:Decision of the Central Authority of the Communist League\, March 3\, 
+ 1848\, Karl Marx\, 1848. https://www.marxists.org/archive/marx/works/1
+ 848/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0304@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000304
+DTEND;VALUE=DATE:20000305
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: The War in Hungary (March 4\, 1849) (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:The War in Hungary (March 4\, 1849)\, Friedrich Engels\, 1849. https:/
+ /www.marxists.org/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0305@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000305
+DTEND;VALUE=DATE:20000306
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1872: Resolutions on the split in the U.S. Federation (March 5\, 1872)
+  (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1872/index.htm
+DESCRIPTION:Resolutions on the split in the U.S. Federation (March 5\, 1872)\, Kar
+ l Marx\, 1872. https://www.marxists.org/archive/marx/works/1872/index.
+ htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0306@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000306
+DTEND;VALUE=DATE:20000307
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: The State of Trade\, March 6\, 1849 (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:The State of Trade\, March 6\, 1849\, Karl Marx\, 1849. https://www.ma
+ rxists.org/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0307@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000307
+DTEND;VALUE=DATE:20000308
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: From the Theatre of War\, March 7\, 1849 (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:From the Theatre of War\, March 7\, 1849\, Friedrich Engels\, 1849. ht
+ tps://www.marxists.org/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0308@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000308
+DTEND;VALUE=DATE:20000309
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1848: Minutes of the Meeting of the Paris Community of the Communist L
+ eague\, March 8\, 1848 (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1848/index.htm
+DESCRIPTION:Minutes of the Meeting of the Paris Community of the Communist League\
+ , March 8\, 1848\, Karl Marx\, 1848. https://www.marxists.org/archive/
+ marx/works/1848/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0309@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000309
+DTEND;VALUE=DATE:20000310
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1848: Minutes of the Meeting of the Paris Circle of the Communist Leag
+ ue. March 9\, 1848 (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1848/index.htm
+DESCRIPTION:Minutes of the Meeting of the Paris Circle of the Communist League. Ma
+ rch 9\, 1848\, Karl Marx\, 1848. https://www.marxists.org/archive/marx
+ /works/1848/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0310@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000310
+DTEND;VALUE=DATE:20000311
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: The March Association\, March 10\, 1849 (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:The March Association\, March 10\, 1849\, Karl Marx\, 1849. https://ww
+ w.marxists.org/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0311@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000311
+DTEND;VALUE=DATE:20000312
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: From the Theatre of War\, March 11\, 1849 (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:From the Theatre of War\, March 11\, 1849\, Friedrich Engels\, 1849. h
+ ttps://www.marxists.org/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0312@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000312
+DTEND;VALUE=DATE:20000313
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: Vienna and Frankfurt\, March 12\, 1849 (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:Vienna and Frankfurt\, March 12\, 1849\, Karl Marx\, 1849. https://www
+ .marxists.org/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0313@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000313
+DTEND;VALUE=DATE:20000314
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1912: To the Editorial Board of Zvezda (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1912/mar/13.htm
+DESCRIPTION:To the Editorial Board of Zvezda\, V. I. Lenin\, 1912. https://www.mar
+ xists.org/archive/lenin/works/1912/mar/13.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0314@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000314
+DTEND;VALUE=DATE:20000315
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: The Censorship\, March 14\, 1849 (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:The Censorship\, March 14\, 1849\, Karl Marx\, 1849. https://www.marxi
+ sts.org/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0315@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000315
+DTEND;VALUE=DATE:20000316
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: The Milliard\, March 15\, 1849 (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:The Milliard\, March 15\, 1849\, Karl Marx\, 1849. https://www.marxist
+ s.org/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0316@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000316
+DTEND;VALUE=DATE:20000317
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: From the Theatre of War\, March 16\, 1849 (1) (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:From the Theatre of War\, March 16\, 1849 (1)\, Friedrich Engels\, 184
+ 9. https://www.marxists.org/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0317@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000317
+DTEND;VALUE=DATE:20000318
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: From the Theatre of War\, March 17\, 1849 (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:From the Theatre of War\, March 17\, 1849\, Friedrich Engels\, 1849. h
+ ttps://www.marxists.org/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0318@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000318
+DTEND;VALUE=DATE:20000319
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: From the Theatre of War\, March 18\, 1849 (1) (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:From the Theatre of War\, March 18\, 1849 (1)\, Friedrich Engels\, 184
+ 9. https://www.marxists.org/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0319@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000319
+DTEND;VALUE=DATE:20000320
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: Military Reports from Hungary\, March 19\, 1849 (Friedrich Engel
+ s)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:Military Reports from Hungary\, March 19\, 1849\, Friedrich Engels\, 1
+ 849. https://www.marxists.org/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0320@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000320
+DTEND;VALUE=DATE:20000321
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1855: A Meeting (March 20\, 1855) (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1855/index.htm
+DESCRIPTION:A Meeting (March 20\, 1855)\, Karl Marx\, 1855. https://www.marxists.o
+ rg/archive/marx/works/1855/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0321@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000321
+DTEND;VALUE=DATE:20000322
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: From the Theatre of War\, March 21\, 1849 (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:From the Theatre of War\, March 21\, 1849\, Friedrich Engels\, 1849. h
+ ttps://www.marxists.org/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0322@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000322
+DTEND;VALUE=DATE:20000323
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: From the Theatre of War\, March 22\, 1849 (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:From the Theatre of War\, March 22\, 1849\, Friedrich Engels\, 1849. h
+ ttps://www.marxists.org/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0323@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000323
+DTEND;VALUE=DATE:20000324
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: From the Theatre of War\, March 23\, 1849 (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:From the Theatre of War\, March 23\, 1849\, Friedrich Engels\, 1849. h
+ ttps://www.marxists.org/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0324@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000324
+DTEND;VALUE=DATE:20000325
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: From the Theatre of War\, March 24\, 1849 (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:From the Theatre of War\, March 24\, 1849\, Friedrich Engels\, 1849. h
+ ttps://www.marxists.org/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0325@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000325
+DTEND;VALUE=DATE:20000326
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1856: The Fall of Kars (March 25\, 1856) (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1856/index.htm
+DESCRIPTION:The Fall of Kars (March 25\, 1856)\, Karl Marx\, 1856. https://www.mar
+ xists.org/archive/marx/works/1856/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0326@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000326
+DTEND;VALUE=DATE:20000327
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1908: Postscript to the Article "The Debate on the Extension of the Du
+ ma's Budgetary Powers" (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1908/mar/26.htm
+DESCRIPTION:Postscript to the Article "The Debate on the Extension of the Duma's B
+ udgetary Powers"\, V. I. Lenin\, 1908. https://www.marxists.org/archiv
+ e/lenin/works/1908/mar/26.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0327@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000327
+DTEND;VALUE=DATE:20000328
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: The War in Italy and Hungary\, March 27\, 1849 (Friedrich Engels
+ )
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:The War in Italy and Hungary\, March 27\, 1849\, Friedrich Engels\, 18
+ 49. https://www.marxists.org/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0328@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000328
+DTEND;VALUE=DATE:20000329
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1907: The Cuckoo Praises the Rooster (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1907/mar/28.htm
+DESCRIPTION:The Cuckoo Praises the Rooster\, V. I. Lenin\, 1907. https://www.marxi
+ sts.org/archive/lenin/works/1907/mar/28.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0329@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000329
+DTEND;VALUE=DATE:20000330
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: From the Theatre of War\, March 29\, 1849 (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:From the Theatre of War\, March 29\, 1849\, Friedrich Engels\, 1849. h
+ ttps://www.marxists.org/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0330@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000330
+DTEND;VALUE=DATE:20000331
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: From the Theatre of War\, March 30\, 1849 (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:From the Theatre of War\, March 30\, 1849\, Friedrich Engels\, 1849. h
+ ttps://www.marxists.org/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0331@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000331
+DTEND;VALUE=DATE:20000401
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1855: The Committee of Inquiry (March 31\, 1855) (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1855/index.htm
+DESCRIPTION:The Committee of Inquiry (March 31\, 1855)\, Karl Marx\, 1855. https:/
+ /www.marxists.org/archive/marx/works/1855/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0401@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000401
+DTEND;VALUE=DATE:20000402
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: From the Theatre of War\, April 1\, 1849 (1) (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:From the Theatre of War\, April 1\, 1849 (1)\, Friedrich Engels\, 1849
+ . https://www.marxists.org/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0402@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000402
+DTEND;VALUE=DATE:20000403
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1907: An Anaemic Duma or an Anaemic Petty Bourgeoisie (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1907/apr/02.htm
+DESCRIPTION:An Anaemic Duma or an Anaemic Petty Bourgeoisie\, V. I. Lenin\, 1907. 
+ https://www.marxists.org/archive/lenin/works/1907/apr/02.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0403@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000403
+DTEND;VALUE=DATE:20000404
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: French Foreign Policy\, April 3\, 1849 (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:French Foreign Policy\, April 3\, 1849\, Karl Marx\, 1849. https://www
+ .marxists.org/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0404@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000404
+DTEND;VALUE=DATE:20000405
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: From the Theatre of War\, April 4\, 1849 (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:From the Theatre of War\, April 4\, 1849\, Friedrich Engels\, 1849. ht
+ tps://www.marxists.org/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0405@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000405
+DTEND;VALUE=DATE:20000406
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: The War in Hungary\, April 5\, 1849 (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:The War in Hungary\, April 5\, 1849\, Friedrich Engels\, 1849. https:/
+ /www.marxists.org/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0406@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000406
+DTEND;VALUE=DATE:20000407
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1907: Preface to the Russian Translation of Letters by Becker\, Dietzg
+ en\, Engels\, Marx and Others to Friedrich Sorge (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1907/apr/06.htm
+DESCRIPTION:Preface to the Russian Translation of Letters by Becker\, Dietzgen\, E
+ ngels\, Marx and Others to Friedrich Sorge\, V. I. Lenin\, 1907. https
+ ://www.marxists.org/archive/lenin/works/1907/apr/06.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0407@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000407
+DTEND;VALUE=DATE:20000408
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: From the Theatre of War\, April 7\, 1849 (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:From the Theatre of War\, April 7\, 1849\, Friedrich Engels\, 1849. ht
+ tps://www.marxists.org/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0408@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000408
+DTEND;VALUE=DATE:20000409
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: From the Theatre of War\, April 8\, 1849 (1) (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:From the Theatre of War\, April 8\, 1849 (1)\, Friedrich Engels\, 1849
+ . https://www.marxists.org/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0409@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000409
+DTEND;VALUE=DATE:20000410
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: Austrian Lamentations\, April 9\, 1849 (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:Austrian Lamentations\, April 9\, 1849\, Friedrich Engels\, 1849. http
+ s://www.marxists.org/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0410@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000410
+DTEND;VALUE=DATE:20000411
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1907: The Duma and the Russian Liberals (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1907/apr/10.htm
+DESCRIPTION:The Duma and the Russian Liberals\, V. I. Lenin\, 1907. https://www.ma
+ rxists.org/archive/lenin/works/1907/apr/10.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0411@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000411
+DTEND;VALUE=DATE:20000412
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: From the Theatre of War\, April 11\, 1849 (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:From the Theatre of War\, April 11\, 1849\, Friedrich Engels\, 1849. h
+ ttps://www.marxists.org/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0412@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000412
+DTEND;VALUE=DATE:20000413
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: From the Theatre of War\, April 12\, 1849 (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:From the Theatre of War\, April 12\, 1849\, Friedrich Engels\, 1849. h
+ ttps://www.marxists.org/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0413@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000413
+DTEND;VALUE=DATE:20000414
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: A Magyar Victory\, April 13\, 1849 (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:A Magyar Victory\, April 13\, 1849\, Friedrich Engels\, 1849. https://
+ www.marxists.org/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0414@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000414
+DTEND;VALUE=DATE:20000415
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1856: Speech at the Anniversary of The People's Paper. Delivered in Lo
+ ndon\, April 14\, 1856 (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1856/index.htm
+DESCRIPTION:Speech at the Anniversary of The People's Paper. Delivered in London\,
+  April 14\, 1856\, Karl Marx\, 1856. https://www.marxists.org/archive/
+ marx/works/1856/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0415@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000415
+DTEND;VALUE=DATE:20000416
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: From the Theatre of War\, April 15\, 1849 (1) (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:From the Theatre of War\, April 15\, 1849 (1)\, Friedrich Engels\, 184
+ 9. https://www.marxists.org/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0416@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000416
+DTEND;VALUE=DATE:20000417
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: Decisions of the General Meeting of the Cologne Workers' Associa
+ tion Held on April 16\, 1849 (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:Decisions of the General Meeting of the Cologne Workers' Association H
+ eld on April 16\, 1849\, Karl Marx\, 1849. https://www.marxists.org/ar
+ chive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0417@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000417
+DTEND;VALUE=DATE:20000418
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: From the Theatre of War\, April 17\, 1849 (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:From the Theatre of War\, April 17\, 1849\, Friedrich Engels\, 1849. h
+ ttps://www.marxists.org/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0418@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000418
+DTEND;VALUE=DATE:20000419
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: Elkemann\, April 18\, 1849 (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:Elkemann\, April 18\, 1849\, Friedrich Engels\, 1849. https://www.marx
+ ists.org/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0419@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000419
+DTEND;VALUE=DATE:20000420
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: From the Theatre of War\, April 19\, 1849 (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:From the Theatre of War\, April 19\, 1849\, Friedrich Engels\, 1849. h
+ ttps://www.marxists.org/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0420@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000420
+DTEND;VALUE=DATE:20000421
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: From the Theatre of War\, April 20\, 1849 (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:From the Theatre of War\, April 20\, 1849\, Friedrich Engels\, 1849. h
+ ttps://www.marxists.org/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0421@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000421
+DTEND;VALUE=DATE:20000422
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: The Russians\, April 21\, 1849 (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:The Russians\, April 21\, 1849\, Friedrich Engels\, 1849. https://www.
+ marxists.org/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0422@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000422
+DTEND;VALUE=DATE:20000423
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: From the Theatre of War\, April 22\, 1849 (1) (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:From the Theatre of War\, April 22\, 1849 (1)\, Friedrich Engels\, 184
+ 9. https://www.marxists.org/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0423@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000423
+DTEND;VALUE=DATE:20000424
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: Decisions of the General Meeting of the Cologne Workers' Associa
+ tion Held on April 23\, 1849 (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:Decisions of the General Meeting of the Cologne Workers' Association H
+ eld on April 23\, 1849\, Karl Marx\, 1849. https://www.marxists.org/ar
+ chive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0424@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000424
+DTEND;VALUE=DATE:20000425
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: From the Theatre of War\, April 24\, 1849 (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:From the Theatre of War\, April 24\, 1849\, Friedrich Engels\, 1849. h
+ ttps://www.marxists.org/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0425@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000425
+DTEND;VALUE=DATE:20000426
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: From the Theatre of War\, April 25\, 1849 (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:From the Theatre of War\, April 25\, 1849\, Friedrich Engels\, 1849. h
+ ttps://www.marxists.org/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0426@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000426
+DTEND;VALUE=DATE:20000427
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: Hungarian Victories\, April 26\, 1849 (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:Hungarian Victories\, April 26\, 1849\, Friedrich Engels\, 1849. https
+ ://www.marxists.org/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0427@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000427
+DTEND;VALUE=DATE:20000428
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: From the Theatre of War\, April 27\, 1849 (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:From the Theatre of War\, April 27\, 1849\, Friedrich Engels\, 1849. h
+ ttps://www.marxists.org/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0428@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000428
+DTEND;VALUE=DATE:20000429
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: From the Theatre of War\, April 28\, 1849 (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:From the Theatre of War\, April 28\, 1849\, Friedrich Engels\, 1849. h
+ ttps://www.marxists.org/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0429@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000429
+DTEND;VALUE=DATE:20000430
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: From the Theatre of War\, April 29\, 1849 (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:From the Theatre of War\, April 29\, 1849\, Friedrich Engels\, 1849. h
+ ttps://www.marxists.org/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0430@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000430
+DTEND;VALUE=DATE:20000501
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1904: May Day (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1904/apr/30a.htm
+DESCRIPTION:May Day\, V. I. Lenin\, 1904. https://www.marxists.org/archive/lenin/w
+ orks/1904/apr/30a.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0501@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000501
+DTEND;VALUE=DATE:20000502
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: From the Minutes of the Committee Meeting of the Cologne Workers
+ ' Association Held on May 1\, 1849 (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:From the Minutes of the Committee Meeting of the Cologne Workers' Asso
+ ciation Held on May 1\, 1849\, Karl Marx\, 1849. https://www.marxists.
+ org/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0502@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000502
+DTEND;VALUE=DATE:20000503
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: Lassalle (May 2\, 1849) (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:Lassalle (May 2\, 1849)\, Friedrich Engels\, 1849. https://www.marxist
+ s.org/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0503@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000503
+DTEND;VALUE=DATE:20000504
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: Lassalle (May 3\, 1849) (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:Lassalle (May 3\, 1849)\, Friedrich Engels\, 1849. https://www.marxist
+ s.org/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0504@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000504
+DTEND;VALUE=DATE:20000505
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: From the Theatre of War\, May 4\, 1849 (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:From the Theatre of War\, May 4\, 1849\, Friedrich Engels\, 1849. http
+ s://www.marxists.org/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0505@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000505
+DTEND;VALUE=DATE:20000506
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: Longing for a State of Siege\, May 5\, 1849 (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:Longing for a State of Siege\, May 5\, 1849\, Friedrich Engels\, 1849.
+  https://www.marxists.org/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0506@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000506
+DTEND;VALUE=DATE:20000507
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: From the Theatre of War\, May 6\, 1849 (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:From the Theatre of War\, May 6\, 1849\, Friedrich Engels\, 1849. http
+ s://www.marxists.org/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0507@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000507
+DTEND;VALUE=DATE:20000508
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: Kossuth’s Proclamation\, May 7\, 1849 (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:Kossuth’s Proclamation\, May 7\, 1849\, Friedrich Engels\, 1849. htt
+ ps://www.marxists.org/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0508@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000508
+DTEND;VALUE=DATE:20000509
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: From the Theatre of War\, May 8\, 1849 (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:From the Theatre of War\, May 8\, 1849\, Friedrich Engels\, 1849. http
+ s://www.marxists.org/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0509@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000509
+DTEND;VALUE=DATE:20000510
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: The Situation in Elberfeld (May 9\, 1849) (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:The Situation in Elberfeld (May 9\, 1849)\, Friedrich Engels\, 1849. h
+ ttps://www.marxists.org/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0510@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000510
+DTEND;VALUE=DATE:20000511
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1906: The Workers' Group in the State Duma (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1906/may/10.htm
+DESCRIPTION:The Workers' Group in the State Duma\, V. I. Lenin\, 1906. https://www
+ .marxists.org/archive/lenin/works/1906/may/10.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0511@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000511
+DTEND;VALUE=DATE:20000512
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1848: Minutes of the Meeting of the Cologne Community of the Communist
+  League (May 11\, 1848) (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1848/index.htm
+DESCRIPTION:Minutes of the Meeting of the Cologne Community of the Communist Leagu
+ e (May 11\, 1848)\, Friedrich Engels\, 1848. https://www.marxists.org/
+ archive/marx/works/1848/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0512@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000512
+DTEND;VALUE=DATE:20000513
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1906: The Land Question in the Duma (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1906/may/12.htm
+DESCRIPTION:The Land Question in the Duma\, V. I. Lenin\, 1906. https://www.marxis
+ ts.org/archive/lenin/works/1906/may/12.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0513@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000513
+DTEND;VALUE=DATE:20000514
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1906: Resolution and Revolution (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1906/may/13.htm
+DESCRIPTION:Resolution and Revolution\, V. I. Lenin\, 1906. https://www.marxists.o
+ rg/archive/lenin/works/1906/may/13.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0514@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000514
+DTEND;VALUE=DATE:20000515
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1906: Neither Land Nor Freedom (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1906/may/14.htm
+DESCRIPTION:Neither Land Nor Freedom\, V. I. Lenin\, 1906. https://www.marxists.or
+ g/archive/lenin/works/1906/may/14.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0515@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000515
+DTEND;VALUE=DATE:20000516
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1904: To the Party (May 1904) (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1904/may/15a.htm
+DESCRIPTION:To the Party (May 1904)\, V. I. Lenin\, 1904. https://www.marxists.org
+ /archive/lenin/works/1904/may/15a.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0516@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000516
+DTEND;VALUE=DATE:20000517
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: Elberfeld\, May 16\, 1849 (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:Elberfeld\, May 16\, 1849\, Friedrich Engels\, 1849. https://www.marxi
+ sts.org/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0517@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000517
+DTEND;VALUE=DATE:20000518
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1864: Letter to Jenny Marx (daughter)\, May 17\, 1864 (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1864/index.htm
+DESCRIPTION:Letter to Jenny Marx (daughter)\, May 17\, 1864\, Karl Marx\, 1864. ht
+ tps://www.marxists.org/archive/marx/works/1864/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0518@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000518
+DTEND;VALUE=DATE:20000519
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: “To My People”\, May 18\, 1849 (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:“To My People”\, May 18\, 1849\, Karl Marx\, 1849. https://www.mar
+ xists.org/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0519@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000519
+DTEND;VALUE=DATE:20000520
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1906: The Cadets are Preventing the Duma from Appealing to the People 
+ (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1906/may/19.htm
+DESCRIPTION:The Cadets are Preventing the Duma from Appealing to the People\, V. I
+ . Lenin\, 1906. https://www.marxists.org/archive/lenin/works/1906/may/
+ 19.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0520@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000520
+DTEND;VALUE=DATE:20000521
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1906: The Land Question and the Fight for Freedom (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1906/may/20.htm
+DESCRIPTION:The Land Question and the Fight for Freedom\, V. I. Lenin\, 1906. http
+ s://www.marxists.org/archive/lenin/works/1906/may/20.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0521@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000521
+DTEND;VALUE=DATE:20000522
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1905: Remarks on the Article "On a Provisional Revolutionary Governmen
+ t" (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1905/may/21.htm
+DESCRIPTION:Remarks on the Article "On a Provisional Revolutionary Government"\, V
+ . I. Lenin\, 1905. https://www.marxists.org/archive/lenin/works/1905/m
+ ay/21.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0522@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000522
+DTEND;VALUE=DATE:20000523
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1912: The Essence of "The Agrarian Problem in Russia" (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1912/may/22.htm
+DESCRIPTION:The Essence of "The Agrarian Problem in Russia"\, V. I. Lenin\, 1912. 
+ https://www.marxists.org/archive/lenin/works/1912/may/22.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0523@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000523
+DTEND;VALUE=DATE:20000524
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1871: Record of Marx's Speech on the Paris Commune\, May 23\, 1871 (Ka
+ rl Marx)
+URL:https://www.marxists.org/archive/marx/works/1871/index.htm
+DESCRIPTION:Record of Marx's Speech on the Paris Commune\, May 23\, 1871\, Karl Ma
+ rx\, 1871. https://www.marxists.org/archive/marx/works/1871/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0524@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000524
+DTEND;VALUE=DATE:20000525
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1873: Communication from the Continent (May 24\, 1873) (Friedrich Enge
+ ls)
+URL:https://www.marxists.org/archive/marx/works/1873/index.htm
+DESCRIPTION:Communication from the Continent (May 24\, 1873)\, Friedrich Engels\, 
+ 1873. https://www.marxists.org/archive/marx/works/1873/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0525@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000525
+DTEND;VALUE=DATE:20000526
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1907: On the Tasks of the Proletariat at the Current Stage of the Bour
+ geois-Democratic Revolution (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1907/may/25.htm
+DESCRIPTION:On the Tasks of the Proletariat at the Current Stage of the Bourgeois-
+ Democratic Revolution\, V. I. Lenin\, 1907. https://www.marxists.org/a
+ rchive/lenin/works/1907/may/25.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0526@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000526
+DTEND;VALUE=DATE:20000527
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1904: Statement by Three Members of the Central Committee (V. I. Lenin
+ )
+URL:https://www.marxists.org/archive/lenin/works/1904/may/26a.htm
+DESCRIPTION:Statement by Three Members of the Central Committee\, V. I. Lenin\, 19
+ 04. https://www.marxists.org/archive/lenin/works/1904/may/26a.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0527@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000527
+DTEND;VALUE=DATE:20000528
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1905: Report on the Third Congress of the Russian Social-Democratic La
+ bour Party (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1905/may/27.htm
+DESCRIPTION:Report on the Third Congress of the Russian Social-Democratic Labour P
+ arty\, V. I. Lenin\, 1905. https://www.marxists.org/archive/lenin/work
+ s/1905/may/27.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0528@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000528
+DTEND;VALUE=DATE:20000529
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1906: The Present Political Situation (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1906/may/28.htm
+DESCRIPTION:The Present Political Situation\, V. I. Lenin\, 1906. https://www.marx
+ ists.org/archive/lenin/works/1906/may/28.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0529@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000529
+DTEND;VALUE=DATE:20000530
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1855: From Parliament (May 29\, 1855) (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1855/index.htm
+DESCRIPTION:From Parliament (May 29\, 1855)\, Karl Marx\, 1855. https://www.marxis
+ ts.org/archive/marx/works/1855/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0530@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000530
+DTEND;VALUE=DATE:20000531
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1906: The Tactics of the Proletariat and the Tasks of the Moment (V. I
+ . Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1906/may/30.htm
+DESCRIPTION:The Tactics of the Proletariat and the Tasks of the Moment\, V. I. Len
+ in\, 1906. https://www.marxists.org/archive/lenin/works/1906/may/30.ht
+ m
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0531@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000531
+DTEND;VALUE=DATE:20000601
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1905: To the Jewish Workers (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1905/may/31.htm
+DESCRIPTION:To the Jewish Workers\, V. I. Lenin\, 1905. https://www.marxists.org/a
+ rchive/lenin/works/1905/may/31.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0601@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000601
+DTEND;VALUE=DATE:20000602
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1906: Let the Workers Decide (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1906/jun/01.htm
+DESCRIPTION:Let the Workers Decide\, V. I. Lenin\, 1906. https://www.marxists.org/
+ archive/lenin/works/1906/jun/01.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0602@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000602
+DTEND;VALUE=DATE:20000603
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1897: The New Factory Law (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1897/jun/02.htm
+DESCRIPTION:The New Factory Law\, V. I. Lenin\, 1897. https://www.marxists.org/arc
+ hive/lenin/works/1897/jun/02.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0603@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000603
+DTEND;VALUE=DATE:20000604
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1905: The Advice of the Conservative Bourgeoisie (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1905/jun/03.htm
+DESCRIPTION:The Advice of the Conservative Bourgeoisie\, V. I. Lenin\, 1905. https
+ ://www.marxists.org/archive/lenin/works/1905/jun/03.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0604@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000604
+DTEND;VALUE=DATE:20000605
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1906: The Reaction is Taking to Arms (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1906/jun/04.htm
+DESCRIPTION:The Reaction is Taking to Arms\, V. I. Lenin\, 1906. https://www.marxi
+ sts.org/archive/lenin/works/1906/jun/04.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0605@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000605
+DTEND;VALUE=DATE:20000606
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1904: R.S.D.L.P. Council\, May 31 and June 5 (June 13 and 18)\, 1904 (
+ V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1904/jun/05.htm
+DESCRIPTION:R.S.D.L.P. Council\, May 31 and June 5 (June 13 and 18)\, 1904\, V. I.
+  Lenin\, 1904. https://www.marxists.org/archive/lenin/works/1904/jun/0
+ 5.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0606@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000606
+DTEND;VALUE=DATE:20000607
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1848: The Agreement Debates\, June 6\, 1848 (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1848/index.htm
+DESCRIPTION:The Agreement Debates\, June 6\, 1848\, Friedrich Engels\, 1848. https
+ ://www.marxists.org/archive/marx/works/1848/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0607@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000607
+DTEND;VALUE=DATE:20000608
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1913: The Question of the (General) Agrarian Policy of the Present Gov
+ ernment (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1913/jun/07.htm
+DESCRIPTION:The Question of the (General) Agrarian Policy of the Present Governmen
+ t\, V. I. Lenin\, 1913. https://www.marxists.org/archive/lenin/works/1
+ 913/jun/07.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0608@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000608
+DTEND;VALUE=DATE:20000609
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1901: The Serf-Owners at Work (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1901/jun/08.htm
+DESCRIPTION:The Serf-Owners at Work\, V. I. Lenin\, 1901. https://www.marxists.org
+ /archive/lenin/works/1901/jun/08.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0609@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000609
+DTEND;VALUE=DATE:20000610
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1905: Debacle (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1905/jun/09b.htm
+DESCRIPTION:Debacle\, V. I. Lenin\, 1905. https://www.marxists.org/archive/lenin/w
+ orks/1905/jun/09b.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0610@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000610
+DTEND;VALUE=DATE:20000611
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1906: Unity! (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1906/jun/10.htm
+DESCRIPTION:Unity!\, V. I. Lenin\, 1906. https://www.marxists.org/archive/lenin/wo
+ rks/1906/jun/10.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0611@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000611
+DTEND;VALUE=DATE:20000612
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1906: The Duma and the People (June 1906) (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1906/jun/11.htm
+DESCRIPTION:The Duma and the People (June 1906)\, V. I. Lenin\, 1906. https://www.
+ marxists.org/archive/lenin/works/1906/jun/11.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0612@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000612
+DTEND;VALUE=DATE:20000613
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1855: Sevastopol (June 12\, 1855) (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1855/index.htm
+DESCRIPTION:Sevastopol (June 12\, 1855)\, Friedrich Engels\, 1855. https://www.mar
+ xists.org/archive/marx/works/1855/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0613@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000613
+DTEND;VALUE=DATE:20000614
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1912: Plan for a Lecture "Revolutionary Upsurge of the Russian Proleta
+ riat" (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1912/jun/13.htm
+DESCRIPTION:Plan for a Lecture "Revolutionary Upsurge of the Russian Proletariat"\
+ , V. I. Lenin\, 1912. https://www.marxists.org/archive/lenin/works/191
+ 2/jun/13.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0614@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000614
+DTEND;VALUE=DATE:20000615
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1873: To the General Council of the International Working Men's Associ
+ ation\, June 14\, 1873 (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1873/index.htm
+DESCRIPTION:To the General Council of the International Working Men's Association\
+ , June 14\, 1873\, Friedrich Engels\, 1873. https://www.marxists.org/a
+ rchive/marx/works/1873/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0615@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000615
+DTEND;VALUE=DATE:20000616
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1855: Napoleon's War Plans (June 15\, 1855) (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1855/index.htm
+DESCRIPTION:Napoleon's War Plans (June 15\, 1855)\, Friedrich Engels\, 1855. https
+ ://www.marxists.org/archive/marx/works/1855/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0616@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000616
+DTEND;VALUE=DATE:20000617
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1921: Speech Delivered to the Third All-Russia Food Conference (V. I. 
+ Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1921/jun/16.htm
+DESCRIPTION:Speech Delivered to the Third All-Russia Food Conference\, V. I. Lenin
+ \, 1921. https://www.marxists.org/archive/lenin/works/1921/jun/16.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0617@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000617
+DTEND;VALUE=DATE:20000618
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1905: A New Revolutionary Workers' Association (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1905/jun/17.htm
+DESCRIPTION:A New Revolutionary Workers' Association\, V. I. Lenin\, 1905. https:/
+ /www.marxists.org/archive/lenin/works/1905/jun/17.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0618@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000618
+DTEND;VALUE=DATE:20000619
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1911: Resolution Adopted by the Second Paris Group of the R.S.D.L.P. o
+ n the State of Affairs in the Party (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1911/jun/18.htm
+DESCRIPTION:Resolution Adopted by the Second Paris Group of the R.S.D.L.P. on the 
+ State of Affairs in the Party\, V. I. Lenin\, 1911. https://www.marxis
+ ts.org/archive/lenin/works/1911/jun/18.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0619@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000619
+DTEND;VALUE=DATE:20000620
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1914: Left-Wing Narodism and Marxism (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1914/jun/19.htm
+DESCRIPTION:Left-Wing Narodism and Marxism\, V. I. Lenin\, 1914. https://www.marxi
+ sts.org/archive/lenin/works/1914/jun/19.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0620@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000620
+DTEND;VALUE=DATE:20000621
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1911: Introduction to the Pamphlet Two Parties (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1911/jun/20.htm
+DESCRIPTION:Introduction to the Pamphlet Two Parties\, V. I. Lenin\, 1911. https:/
+ /www.marxists.org/archive/lenin/works/1911/jun/20.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0621@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000621
+DTEND;VALUE=DATE:20000622
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1871: Record of Marx's Speech on the Paris Commune\, June 21\, 1871 (K
+ arl Marx)
+URL:https://www.marxists.org/archive/marx/works/1871/index.htm
+DESCRIPTION:Record of Marx's Speech on the Paris Commune\, June 21\, 1871\, Karl M
+ arx\, 1871. https://www.marxists.org/archive/marx/works/1871/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0622@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000622
+DTEND;VALUE=DATE:20000623
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1906: The Declaration of Our Group in the Duma (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1906/jun/22.htm
+DESCRIPTION:The Declaration of Our Group in the Duma\, V. I. Lenin\, 1906. https:/
+ /www.marxists.org/archive/lenin/works/1906/jun/22.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0623@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000623
+DTEND;VALUE=DATE:20000624
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1905: "Revolutionaries" in Kid Gloves (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1905/jun/23.htm
+DESCRIPTION:"Revolutionaries" in Kid Gloves\, V. I. Lenin\, 1905. https://www.marx
+ ists.org/archive/lenin/works/1905/jun/23.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0624@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000624
+DTEND;VALUE=DATE:20000625
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1906: Who Is for Alliances With the Cadets? (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1906/jun/24.htm
+DESCRIPTION:Who Is for Alliances With the Cadets?\, V. I. Lenin\, 1906. https://ww
+ w.marxists.org/archive/lenin/works/1906/jun/24.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0625@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000625
+DTEND;VALUE=DATE:20000626
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1850: Letter to Heinrich Bürgers\, June 25\, 1850 (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1850/index.htm
+DESCRIPTION:Letter to Heinrich Bürgers\, June 25\, 1850\, Karl Marx\, 1850. https
+ ://www.marxists.org/archive/marx/works/1850/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0626@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000626
+DTEND;VALUE=DATE:20000627
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1914: Objective Data on the Strength of the Various Trends in the Work
+ ing-Class Movement (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1914/jun/26.htm
+DESCRIPTION:Objective Data on the Strength of the Various Trends in the Working-Cl
+ ass Movement\, V. I. Lenin\, 1914. https://www.marxists.org/archive/le
+ nin/works/1914/jun/26.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0627@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000627
+DTEND;VALUE=DATE:20000628
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1906: Yes-Men of the Cadets (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1906/jun/27.htm
+DESCRIPTION:Yes-Men of the Cadets\, V. I. Lenin\, 1906. https://www.marxists.org/a
+ rchive/lenin/works/1906/jun/27.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0628@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000628
+DTEND;VALUE=DATE:20000629
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1906: Once Again About the Duma Cabinet (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1906/jun/28.htm
+DESCRIPTION:Once Again About the Duma Cabinet\, V. I. Lenin\, 1906. https://www.ma
+ rxists.org/archive/lenin/works/1906/jun/28.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0629@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000629
+DTEND;VALUE=DATE:20000630
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1848: The June Revolution (Neue Rheinische Zeitung\, June 29\, 1848) (
+ Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1848/index.htm
+DESCRIPTION:The June Revolution (Neue Rheinische Zeitung\, June 29\, 1848)\, Karl 
+ Marx\, 1848. https://www.marxists.org/archive/marx/works/1848/index.ht
+ m
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0630@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000630
+DTEND;VALUE=DATE:20000701
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1855: Miscellaneous Reports (June 30\, 1855) (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1855/index.htm
+DESCRIPTION:Miscellaneous Reports (June 30\, 1855)\, Karl Marx\, 1855. https://www
+ .marxists.org/archive/marx/works/1855/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0701@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000701
+DTEND;VALUE=DATE:20000702
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1906: The Unsound Arguments of the "Non-Party" Boycotters (V. I. Lenin
+ )
+URL:https://www.marxists.org/archive/lenin/works/1906/jul/01.htm
+DESCRIPTION:The Unsound Arguments of the "Non-Party" Boycotters\, V. I. Lenin\, 19
+ 06. https://www.marxists.org/archive/lenin/works/1906/jul/01.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0702@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000702
+DTEND;VALUE=DATE:20000703
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1848: The Agreement Debates\, July 2\, 1848 (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1848/index.htm
+DESCRIPTION:The Agreement Debates\, July 2\, 1848\, Friedrich Engels\, 1848. https
+ ://www.marxists.org/archive/marx/works/1848/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0703@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000703
+DTEND;VALUE=DATE:20000704
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1905: The Struggle of the Proletariat and the Servility of the Bourgeo
+ isie (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1905/jul/03.htm
+DESCRIPTION:The Struggle of the Proletariat and the Servility of the Bourgeoisie\,
+  V. I. Lenin\, 1905. https://www.marxists.org/archive/lenin/works/1905
+ /jul/03.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0704@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000704
+DTEND;VALUE=DATE:20000705
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1848: Arrests\, Neue Rheinische Zeitung\, July 4\, 1848 (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1848/index.htm
+DESCRIPTION:Arrests\, Neue Rheinische Zeitung\, July 4\, 1848\, Karl Marx\, 1848. 
+ https://www.marxists.org/archive/marx/works/1848/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0705@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000705
+DTEND;VALUE=DATE:20000706
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1848: Arrests\, Neue Rheinische Zeitung\, July 5\, 1848 (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1848/index.htm
+DESCRIPTION:Arrests\, Neue Rheinische Zeitung\, July 5\, 1848\, Karl Marx\, 1848. 
+ https://www.marxists.org/archive/marx/works/1848/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0706@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000706
+DTEND;VALUE=DATE:20000707
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1906: The Parties in the Duma and the People (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1906/jul/06.htm
+DESCRIPTION:The Parties in the Duma and the People\, V. I. Lenin\, 1906. https://w
+ ww.marxists.org/archive/lenin/works/1906/jul/06.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0707@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000707
+DTEND;VALUE=DATE:20000708
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1906: Conspiracies of Reaction and Threats of the Pogrom-Mongers (V. I
+ . Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1906/jul/07.htm
+DESCRIPTION:Conspiracies of Reaction and Threats of the Pogrom-Mongers\, V. I. Len
+ in\, 1906. https://www.marxists.org/archive/lenin/works/1906/jul/07.ht
+ m
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0708@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000708
+DTEND;VALUE=DATE:20000709
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1848: The Agreement Debate\, July 8\, 1848 (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1848/index.htm
+DESCRIPTION:The Agreement Debate\, July 8\, 1848\, Friedrich Engels\, 1848. https:
+ //www.marxists.org/archive/marx/works/1848/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0709@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000709
+DTEND;VALUE=DATE:20000710
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1921: Notes on Measures for Combating Famine and Stepping Up Economic 
+ Work (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1921/jul/09.htm
+DESCRIPTION:Notes on Measures for Combating Famine and Stepping Up Economic Work\,
+  V. I. Lenin\, 1921. https://www.marxists.org/archive/lenin/works/1921
+ /jul/09.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0710@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000710
+DTEND;VALUE=DATE:20000711
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1848: The Ministerial Crisis (July 10\, 1848) (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1848/index.htm
+DESCRIPTION:The Ministerial Crisis (July 10\, 1848)\, Karl Marx\, 1848. https://ww
+ w.marxists.org/archive/marx/works/1848/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0711@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000711
+DTEND;VALUE=DATE:20000712
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1909: The Liquidation of Liquidationism (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1909/jul/11.htm
+DESCRIPTION:The Liquidation of Liquidationism\, V. I. Lenin\, 1909. https://www.ma
+ rxists.org/archive/lenin/works/1909/jul/11.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0712@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000712
+DTEND;VALUE=DATE:20000713
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1912: In Switzerland (July 1912) (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1912/jul/12.htm
+DESCRIPTION:In Switzerland (July 1912)\, V. I. Lenin\, 1912. https://www.marxists.
+ org/archive/lenin/works/1912/jul/12.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0713@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000713
+DTEND;VALUE=DATE:20000714
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1917: Crisis Is Approaching\, Dislocation Is Increasing (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1917/jul/13.htm
+DESCRIPTION:Crisis Is Approaching\, Dislocation Is Increasing\, V. I. Lenin\, 1917
+ . https://www.marxists.org/archive/lenin/works/1917/jul/13.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0714@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000714
+DTEND;VALUE=DATE:20000715
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1848: The Agreement Debates\, July 14\, 1848 (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1848/index.htm
+DESCRIPTION:The Agreement Debates\, July 14\, 1848\, Friedrich Engels\, 1848. http
+ s://www.marxists.org/archive/marx/works/1848/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0715@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000715
+DTEND;VALUE=DATE:20000716
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1903: The National Question in Our Programme (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1903/jul/15.htm
+DESCRIPTION:The National Question in Our Programme\, V. I. Lenin\, 1903. https://w
+ ww.marxists.org/archive/lenin/works/1903/jul/15.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0716@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000716
+DTEND;VALUE=DATE:20000717
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1906: Dispatch of a Delegation to Sveaborg (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1906/jul/16.htm
+DESCRIPTION:Dispatch of a Delegation to Sveaborg\, V. I. Lenin\, 1906. https://www
+ .marxists.org/archive/lenin/works/1906/jul/16.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0717@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000717
+DTEND;VALUE=DATE:20000718
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1905: Concluding Paragraph to the Article "The Paris Commune and the T
+ asks of the Democratic Dictatorship" (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1905/jul/17.htm
+DESCRIPTION:Concluding Paragraph to the Article "The Paris Commune and the Tasks o
+ f the Democratic Dictatorship"\, V. I. Lenin\, 1905. https://www.marxi
+ sts.org/archive/lenin/works/1905/jul/17.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0718@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000718
+DTEND;VALUE=DATE:20000719
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1855: From Parliament (July 18\, 1855) (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1855/index.htm
+DESCRIPTION:From Parliament (July 18\, 1855)\, Karl Marx\, 1855. https://www.marxi
+ sts.org/archive/marx/works/1855/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0719@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000719
+DTEND;VALUE=DATE:20000720
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1917: Three Crises (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1917/jul/19.htm
+DESCRIPTION:Three Crises\, V. I. Lenin\, 1917. https://www.marxists.org/archive/le
+ nin/works/1917/jul/19.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0720@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000720
+DTEND;VALUE=DATE:20000721
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1855: From Parliament. From the Theatre of War (July 20\, 1855) (Karl 
+ Marx)
+URL:https://www.marxists.org/archive/marx/works/1855/index.htm
+DESCRIPTION:From Parliament. From the Theatre of War (July 20\, 1855)\, Karl Marx\
+ , 1855. https://www.marxists.org/archive/marx/works/1855/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0721@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000721
+DTEND;VALUE=DATE:20000722
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1913: A "Fashionable" Branch of Industry (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1913/jul/21.htm
+DESCRIPTION:A "Fashionable" Branch of Industry\, V. I. Lenin\, 1913. https://www.m
+ arxists.org/archive/lenin/works/1913/jul/21.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0722@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000722
+DTEND;VALUE=DATE:20000723
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1852: Letter to Karl Marx\, July 22\, 1852 (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1852/index.htm
+DESCRIPTION:Letter to Karl Marx\, July 22\, 1852\, Karl Marx\, 1852. https://www.m
+ arxists.org/archive/marx/works/1852/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0723@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000723
+DTEND;VALUE=DATE:20000724
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1908: Inflammable Material in World Politics (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1908/jul/23.htm
+DESCRIPTION:Inflammable Material in World Politics\, V. I. Lenin\, 1908. https://w
+ ww.marxists.org/archive/lenin/works/1908/jul/23.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0724@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000724
+DTEND;VALUE=DATE:20000725
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1905: To the Secretariat of the International Socialist Bureau\, Bruss
+ els (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1905/jul/24.htm
+DESCRIPTION:To the Secretariat of the International Socialist Bureau\, Brussels\, 
+ V. I. Lenin\, 1905. https://www.marxists.org/archive/lenin/works/1905/
+ jul/24.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0725@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000725
+DTEND;VALUE=DATE:20000726
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1912: Liberals and Clericals (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1912/jul/25.htm
+DESCRIPTION:Liberals and Clericals\, V. I. Lenin\, 1912. https://www.marxists.org/
+ archive/lenin/works/1912/jul/25.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0726@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000726
+DTEND;VALUE=DATE:20000727
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1849: Repudiation\, July 26\, 1849 (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1849/index.htm
+DESCRIPTION:Repudiation\, July 26\, 1849\, Friedrich Engels\, 1849. https://www.ma
+ rxists.org/archive/marx/works/1849/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0727@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000727
+DTEND;VALUE=DATE:20000728
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1918: TO ZINOVIEV\, THE SMOLNY\, PETROGRAD (By Direct Line) (V. I. Len
+ in)
+URL:https://www.marxists.org/archive/lenin/works/1918/jul/27.htm
+DESCRIPTION:TO ZINOVIEV\, THE SMOLNY\, PETROGRAD (By Direct Line)\, V. I. Lenin\, 
+ 1918. https://www.marxists.org/archive/lenin/works/1918/jul/27.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0728@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000728
+DTEND;VALUE=DATE:20000729
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1904: Statement on the Transfer of the Powers of the R.S.D.L.P. C.C. R
+ epresentatives Abroad (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1904/jul/28.htm
+DESCRIPTION:Statement on the Transfer of the Powers of the R.S.D.L.P. C.C. Represe
+ ntatives Abroad\, V. I. Lenin\, 1904. https://www.marxists.org/archive
+ /lenin/works/1904/jul/28.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0729@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000729
+DTEND;VALUE=DATE:20000730
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1893: Will and Codicil\, July 29\, 1893 (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1893/index.htm
+DESCRIPTION:Will and Codicil\, July 29\, 1893\, Friedrich Engels\, 1893. https://w
+ ww.marxists.org/archive/marx/works/1893/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0730@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000730
+DTEND;VALUE=DATE:20000731
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1911: Statement (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1911/jul/30.htm
+DESCRIPTION:Statement\, V. I. Lenin\, 1911. https://www.marxists.org/archive/lenin
+ /works/1911/jul/30.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0731@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000731
+DTEND;VALUE=DATE:20000801
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1904: What We Are Working For (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1904/jul/31a.htm
+DESCRIPTION:What We Are Working For\, V. I. Lenin\, 1904. https://www.marxists.org
+ /archive/lenin/works/1904/jul/31a.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0801@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000801
+DTEND;VALUE=DATE:20000802
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1917: Our Thanks to Prince G. Y. Lvov (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1917/aug/01.htm
+DESCRIPTION:Our Thanks to Prince G. Y. Lvov\, V. I. Lenin\, 1917. https://www.marx
+ ists.org/archive/lenin/works/1917/aug/01.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0802@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000802
+DTEND;VALUE=DATE:20000803
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1848: Miscellaneous (Marx\, August 2\, 1848) (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1848/index.htm
+DESCRIPTION:Miscellaneous (Marx\, August 2\, 1848)\, Karl Marx\, 1848. https://www
+ .marxists.org/archive/marx/works/1848/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0803@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000803
+DTEND;VALUE=DATE:20000804
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1913: How Can per Capita Consumption in Russia be Increased? (V. I. Le
+ nin)
+URL:https://www.marxists.org/archive/lenin/works/1913/aug/03.htm
+DESCRIPTION:How Can per Capita Consumption in Russia be Increased?\, V. I. Lenin\,
+  1913. https://www.marxists.org/archive/lenin/works/1913/aug/03.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0804@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000804
+DTEND;VALUE=DATE:20000805
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1848: Report of the Speeches Made by Marx and Engels at the General Me
+ eting of the Democratic Society in Cologne on August 4\, 1848 (Karl Ma
+ rx)
+URL:https://www.marxists.org/archive/marx/works/1848/index.htm
+DESCRIPTION:Report of the Speeches Made by Marx and Engels at the General Meeting 
+ of the Democratic Society in Cologne on August 4\, 1848\, Karl Marx\, 
+ 1848. https://www.marxists.org/archive/marx/works/1848/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0805@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000805
+DTEND;VALUE=DATE:20000806
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1912: The Last Valve (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1912/aug/05.htm
+DESCRIPTION:The Last Valve\, V. I. Lenin\, 1912. https://www.marxists.org/archive/
+ lenin/works/1912/aug/05.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0806@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000806
+DTEND;VALUE=DATE:20000807
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1919: Speech at a Non-Party Conference of Workers and Men of the Red A
+ rmy (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1919/aug/06.htm
+DESCRIPTION:Speech at a Non-Party Conference of Workers and Men of the Red Army\, 
+ V. I. Lenin\, 1919. https://www.marxists.org/archive/lenin/works/1919/
+ aug/06.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0807@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000807
+DTEND;VALUE=DATE:20000808
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1851: Letter to Joseph Weydemeyer\, August 7\, 1851 (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1851/index.htm
+DESCRIPTION:Letter to Joseph Weydemeyer\, August 7\, 1851\, Friedrich Engels\, 185
+ 1. https://www.marxists.org/archive/marx/works/1851/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0808@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000808
+DTEND;VALUE=DATE:20000809
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1912: A Little Explanation (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1912/aug/08.htm
+DESCRIPTION:A Little Explanation\, V. I. Lenin\, 1912. https://www.marxists.org/ar
+ chive/lenin/works/1912/aug/08.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0809@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000809
+DTEND;VALUE=DATE:20000810
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1912: The Strike Movement and Wages (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1912/aug/09.htm
+DESCRIPTION:The Strike Movement and Wages\, V. I. Lenin\, 1912. https://www.marxis
+ ts.org/archive/lenin/works/1912/aug/09.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0810@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000810
+DTEND;VALUE=DATE:20000811
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1852: The Chartists (August 10\, 1852) (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1852/index.htm
+DESCRIPTION:The Chartists (August 10\, 1852)\, Karl Marx\, 1852. https://www.marxi
+ sts.org/archive/marx/works/1852/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0811@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000811
+DTEND;VALUE=DATE:20000812
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1848: From the Minutes of the General Meeting of the Democratic Societ
+ y in Cologne Held on August 11\, 1848 (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1848/index.htm
+DESCRIPTION:From the Minutes of the General Meeting of the Democratic Society in C
+ ologne Held on August 11\, 1848\, Karl Marx\, 1848. https://www.marxis
+ ts.org/archive/marx/works/1848/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0812@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000812
+DTEND;VALUE=DATE:20000813
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1912: The Working Day and Working Year in Moscow Gubernia (V. I. Lenin
+ )
+URL:https://www.marxists.org/archive/lenin/works/1912/aug/12.htm
+DESCRIPTION:The Working Day and Working Year in Moscow Gubernia\, V. I. Lenin\, 19
+ 12. https://www.marxists.org/archive/lenin/works/1912/aug/12.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0813@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000813
+DTEND;VALUE=DATE:20000814
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1848: Record of Engels' Speech at the Public Meeting of the First Cong
+ ress of Rhenish Democrats Held at Cologne on August 13\, 1848 (Friedri
+ ch Engels)
+URL:https://www.marxists.org/archive/marx/works/1848/index.htm
+DESCRIPTION:Record of Engels' Speech at the Public Meeting of the First Congress o
+ f Rhenish Democrats Held at Cologne on August 13\, 1848\, Friedrich En
+ gels\, 1848. https://www.marxists.org/archive/marx/works/1848/index.ht
+ m
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0814@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000814
+DTEND;VALUE=DATE:20000815
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1851: Letter to Friedrich Engels\, August 14\, 1851 (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1851/index.htm
+DESCRIPTION:Letter to Friedrich Engels\, August 14\, 1851\, Karl Marx\, 1851. http
+ s://www.marxists.org/archive/marx/works/1851/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0815@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000815
+DTEND;VALUE=DATE:20000816
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1901: The Lessons of the Crisis (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1901/aug/15.htm
+DESCRIPTION:The Lessons of the Crisis\, V. I. Lenin\, 1901. https://www.marxists.o
+ rg/archive/lenin/works/1901/aug/15.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0816@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000816
+DTEND;VALUE=DATE:20000817
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1852: Result of the Elections (August 16\, 1852) (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1852/index.htm
+DESCRIPTION:Result of the Elections (August 16\, 1852)\, Karl Marx\, 1852. https:/
+ /www.marxists.org/archive/marx/works/1852/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0817@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000817
+DTEND;VALUE=DATE:20000818
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1901: Fighting the Famine-Stricken (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1901/aug/17.htm
+DESCRIPTION:Fighting the Famine-Stricken\, V. I. Lenin\, 1901. https://www.marxist
+ s.org/archive/lenin/works/1901/aug/17.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0818@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000818
+DTEND;VALUE=DATE:20000819
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1904: To Five Members of the Central Committee (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1904/aug/18a.htm
+DESCRIPTION:To Five Members of the Central Committee\, V. I. Lenin\, 1904. https:/
+ /www.marxists.org/archive/lenin/works/1904/aug/18a.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0819@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000819
+DTEND;VALUE=DATE:20000820
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1905: Remarks on the Question of Elections to the Bulygin Duma (V. I. 
+ Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1905/aug/19.htm
+DESCRIPTION:Remarks on the Question of Elections to the Bulygin Duma\, V. I. Lenin
+ \, 1905. https://www.marxists.org/archive/lenin/works/1905/aug/19.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0820@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000820
+DTEND;VALUE=DATE:20000821
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1852: Corruption at Elections (August 20\, 1852) (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1852/index.htm
+DESCRIPTION:Corruption at Elections (August 20\, 1852)\, Karl Marx\, 1852. https:/
+ /www.marxists.org/archive/marx/works/1852/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0821@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000821
+DTEND;VALUE=DATE:20000822
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1906: The Boycott (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1906/aug/21b.htm
+DESCRIPTION:The Boycott\, V. I. Lenin\, 1906. https://www.marxists.org/archive/len
+ in/works/1906/aug/21b.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0822@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000822
+DTEND;VALUE=DATE:20000823
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1871: Record of Engels' Speech on the Situation in Spain\, August 22\,
+  1871 (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1871/index.htm
+DESCRIPTION:Record of Engels' Speech on the Situation in Spain\, August 22\, 1871\
+ , Friedrich Engels\, 1871. https://www.marxists.org/archive/marx/works
+ /1871/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0823@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000823
+DTEND;VALUE=DATE:20000824
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1915: On the Slogan for a United States of Europe (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1915/aug/23.htm
+DESCRIPTION:On the Slogan for a United States of Europe\, V. I. Lenin\, 1915. http
+ s://www.marxists.org/archive/lenin/works/1915/aug/23.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0824@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000824
+DTEND;VALUE=DATE:20000825
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1912: Original Postscript to the Pamphlet The Present Situation in the
+  R.S.D.L.P. (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1912/aug/24.htm
+DESCRIPTION:Original Postscript to the Pamphlet The Present Situation in the R.S.D
+ .L.P.\, V. I. Lenin\, 1912. https://www.marxists.org/archive/lenin/wor
+ ks/1912/aug/24.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0825@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000825
+DTEND;VALUE=DATE:20000826
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1904: Draft Resolution of the Majority's Geneva Group (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1904/aug/25.htm
+DESCRIPTION:Draft Resolution of the Majority's Geneva Group\, V. I. Lenin\, 1904. 
+ https://www.marxists.org/archive/lenin/works/1904/aug/25.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0826@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000826
+DTEND;VALUE=DATE:20000827
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1912: A Talk on "Cadet-Eating" (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1912/aug/26.htm
+DESCRIPTION:A Talk on "Cadet-Eating"\, V. I. Lenin\, 1912. https://www.marxists.or
+ g/archive/lenin/works/1912/aug/26.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0827@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000827
+DTEND;VALUE=DATE:20000828
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1851: Letter to Karl Marx\, about August 27\, 1851 (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1851/index.htm
+DESCRIPTION:Letter to Karl Marx\, about August 27\, 1851\, Friedrich Engels\, 1851
+ . https://www.marxists.org/archive/marx/works/1851/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0828@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000828
+DTEND;VALUE=DATE:20000829
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1848: Newspaper Reports of Marx's Speech in the Vienna Democratic Asso
+ ciation on August 28\, 1848 (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1848/index.htm
+DESCRIPTION:Newspaper Reports of Marx's Speech in the Vienna Democratic Associatio
+ n on August 28\, 1848\, Karl Marx\, 1848. https://www.marxists.org/arc
+ hive/marx/works/1848/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0829@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000829
+DTEND;VALUE=DATE:20000830
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1905: "The Oneness of the Tsar and the People\, and of the People and 
+ the Tsar" (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1905/aug/29.htm
+DESCRIPTION:"The Oneness of the Tsar and the People\, and of the People and the Ts
+ ar"\, V. I. Lenin\, 1905. https://www.marxists.org/archive/lenin/works
+ /1905/aug/29.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0830@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000830
+DTEND;VALUE=DATE:20000831
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1848: Newspaper Reports of Marx's Speech in the First Workers' Associa
+ tion of Vienna on August 30\, 1848 (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1848/index.htm
+DESCRIPTION:Newspaper Reports of Marx's Speech in the First Workers' Association o
+ f Vienna on August 30\, 1848\, Karl Marx\, 1848. https://www.marxists.
+ org/archive/marx/works/1848/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0831@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000831
+DTEND;VALUE=DATE:20000901
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1912: To the Secretariat of the International Socialist Bureau (V. I. 
+ Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1912/aug/31.htm
+DESCRIPTION:To the Secretariat of the International Socialist Bureau\, V. I. Lenin
+ \, 1912. https://www.marxists.org/archive/lenin/works/1912/aug/31.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0901@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000901
+DTEND;VALUE=DATE:20000902
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1902: Revolutionary Adventurism (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1902/sep/01.htm
+DESCRIPTION:Revolutionary Adventurism\, V. I. Lenin\, 1902. https://www.marxists.o
+ rg/archive/lenin/works/1902/sep/01.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0902@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000902
+DTEND;VALUE=DATE:20000903
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1848: Report of Marx's Lecture on Wage Labour and Capital at the Meeti
+ ng of the First Workers' Association of Vienna on September 2\, 1848 (
+ Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1848/index.htm
+DESCRIPTION:Report of Marx's Lecture on Wage Labour and Capital at the Meeting of 
+ the First Workers' Association of Vienna on September 2\, 1848\, Karl 
+ Marx\, 1848. https://www.marxists.org/archive/marx/works/1848/index.ht
+ m
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0903@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000903
+DTEND;VALUE=DATE:20000904
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1902: A Letter to the Editors of Yuzhny Rabochy (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1902/sep/03.htm
+DESCRIPTION:A Letter to the Editors of Yuzhny Rabochy\, V. I. Lenin\, 1902. https:
+ //www.marxists.org/archive/lenin/works/1902/sep/03.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0904@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000904
+DTEND;VALUE=DATE:20000905
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1912: Rosa Luxemburg and the Polish "Partei" Vorstand in Martov's Wake
+  (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1912/sep/04.htm
+DESCRIPTION:Rosa Luxemburg and the Polish "Partei" Vorstand in Martov's Wake\, V. 
+ I. Lenin\, 1912. https://www.marxists.org/archive/lenin/works/1912/sep
+ /04.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0905@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000905
+DTEND;VALUE=DATE:20000906
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1905: In the Wake of the Monarchist Bourgeoisie\, or In the Van of the
+  Revolutionary Proletariat and Peasantry? (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1905/sep/05.htm
+DESCRIPTION:In the Wake of the Monarchist Bourgeoisie\, or In the Van of the Revol
+ utionary Proletariat and Peasantry?\, V. I. Lenin\, 1905. https://www.
+ marxists.org/archive/lenin/works/1905/sep/05.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0906@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000906
+DTEND;VALUE=DATE:20000907
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1917: Lessons of the Revolution (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1917/sep/06.htm
+DESCRIPTION:Lessons of the Revolution\, V. I. Lenin\, 1917. https://www.marxists.o
+ rg/archive/lenin/works/1917/sep/06.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0907@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000907
+DTEND;VALUE=DATE:20000908
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1848: Address to the German National Assembly in Frankfurt Adopted by 
+ a Public Meeting Held in Cologne on September 7\, 1848 (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1848/index.htm
+DESCRIPTION:Address to the German National Assembly in Frankfurt Adopted by a Publ
+ ic Meeting Held in Cologne on September 7\, 1848\, Karl Marx\, 1848. h
+ ttps://www.marxists.org/archive/marx/works/1848/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0908@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000908
+DTEND;VALUE=DATE:20000909
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1872: La Liberté Speech (September 8\, 1872) (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1872/index.htm
+DESCRIPTION:La Liberté Speech (September 8\, 1872)\, Karl Marx\, 1872. https://ww
+ w.marxists.org/archive/marx/works/1872/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0909@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000909
+DTEND;VALUE=DATE:20000910
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1871: Meeting of Sub-Committee\, September 9\, 1871 (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1871/index.htm
+DESCRIPTION:Meeting of Sub-Committee\, September 9\, 1871\, Friedrich Engels\, 187
+ 1. https://www.marxists.org/archive/marx/works/1871/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0910@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000910
+DTEND;VALUE=DATE:20000911
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1850: About Engels' Speech at a Meeting Organised by Fraternal Democra
+ ts on September 10\, 1850 (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1850/index.htm
+DESCRIPTION:About Engels' Speech at a Meeting Organised by Fraternal Democrats on 
+ September 10\, 1850\, Friedrich Engels\, 1850. https://www.marxists.or
+ g/archive/marx/works/1850/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0911@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000911
+DTEND;VALUE=DATE:20000912
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1848: Minutes of the Committee Meeting of the Cologne Workers' Associa
+ tion Held on September 11\, 1848 (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1848/index.htm
+DESCRIPTION:Minutes of the Committee Meeting of the Cologne Workers' Association H
+ eld on September 11\, 1848\, Karl Marx\, 1848. https://www.marxists.or
+ g/archive/marx/works/1848/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0912@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000912
+DTEND;VALUE=DATE:20000913
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1913: Harry Quelch (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1913/sep/12.htm
+DESCRIPTION:Harry Quelch\, V. I. Lenin\, 1913. https://www.marxists.org/archive/le
+ nin/works/1913/sep/12.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0913@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000913
+DTEND;VALUE=DATE:20000914
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1910: Plan for a Lecture "The International Socialist Congress in Cope
+ nhagen and Its Importance" (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1910/sep/13.htm
+DESCRIPTION:Plan for a Lecture "The International Socialist Congress in Copenhagen
+  and Its Importance"\, V. I. Lenin\, 1910. https://www.marxists.org/ar
+ chive/lenin/works/1910/sep/13.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0914@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000914
+DTEND;VALUE=DATE:20000915
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1905: What Our Liberal Bourgeois Want\, and What They Fear (V. I. Leni
+ n)
+URL:https://www.marxists.org/archive/lenin/works/1905/sep/14.htm
+DESCRIPTION:What Our Liberal Bourgeois Want\, and What They Fear\, V. I. Lenin\, 1
+ 905. https://www.marxists.org/archive/lenin/works/1905/sep/14.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0915@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000915
+DTEND;VALUE=DATE:20000916
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1850: Meeting of the Central Authority\, September 15\, 1850 (Karl Mar
+ x)
+URL:https://www.marxists.org/archive/marx/works/1850/index.htm
+DESCRIPTION:Meeting of the Central Authority\, September 15\, 1850\, Karl Marx\, 1
+ 850. https://www.marxists.org/archive/marx/works/1850/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0916@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000916
+DTEND;VALUE=DATE:20000917
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1912: The Political Line (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1912/sep/16.htm
+DESCRIPTION:The Political Line\, V. I. Lenin\, 1912. https://www.marxists.org/arch
+ ive/lenin/works/1912/sep/16.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0917@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000917
+DTEND;VALUE=DATE:20000918
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1901: The Protest of the Finnish People (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1901/sep/17.htm
+DESCRIPTION:The Protest of the Finnish People\, V. I. Lenin\, 1901. https://www.ma
+ rxists.org/archive/lenin/works/1901/sep/17.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0918@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000918
+DTEND;VALUE=DATE:20000919
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1871: On the Activity of the Alliance of Socialist Democracy. Record o
+ f the Speech at the Sitting of the Conference Commission of 18 Septemb
+ er 1871 (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1871/index.htm
+DESCRIPTION:On the Activity of the Alliance of Socialist Democracy. Record of the 
+ Speech at the Sitting of the Conference Commission of 18 September 187
+ 1\, Karl Marx\, 1871. https://www.marxists.org/archive/marx/works/1871
+ /index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0919@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000919
+DTEND;VALUE=DATE:20000920
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1906: Socialist-Revolutionary Mensheviks (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1906/sep/19.htm
+DESCRIPTION:Socialist-Revolutionary Mensheviks\, V. I. Lenin\, 1906. https://www.m
+ arxists.org/archive/lenin/works/1906/sep/19.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0920@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000920
+DTEND;VALUE=DATE:20000921
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1918: The Character of Our Newspapers (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1918/sep/20.htm
+DESCRIPTION:The Character of Our Newspapers\, V. I. Lenin\, 1918. https://www.marx
+ ists.org/archive/lenin/works/1918/sep/20.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0921@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000921
+DTEND;VALUE=DATE:20000922
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1871: On the Political Action of the Working Class (September 21\, 187
+ 1) (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1871/index.htm
+DESCRIPTION:On the Political Action of the Working Class (September 21\, 1871)\, F
+ riedrich Engels\, 1871. https://www.marxists.org/archive/marx/works/18
+ 71/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0922@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000922
+DTEND;VALUE=DATE:20000923
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1893: Speech at a Social-Democratic Meeting in Berlin on September 22\
+ , 1893 (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1893/index.htm
+DESCRIPTION:Speech at a Social-Democratic Meeting in Berlin on September 22\, 1893
+ \, Friedrich Engels\, 1893. https://www.marxists.org/archive/marx/work
+ s/1893/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0923@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000923
+DTEND;VALUE=DATE:20000924
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1919: The Tasks of the Working Women's Movement in the Soviet Republic
+  (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1919/sep/23a.htm
+DESCRIPTION:The Tasks of the Working Women's Movement in the Soviet Republic\, V. 
+ I. Lenin\, 1919. https://www.marxists.org/archive/lenin/works/1919/sep
+ /23a.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0924@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000924
+DTEND;VALUE=DATE:20000925
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1852: Letter to Karl Marx\, September 24\, 1852 (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1852/index.htm
+DESCRIPTION:Letter to Karl Marx\, September 24\, 1852\, Friedrich Engels\, 1852. h
+ ttps://www.marxists.org/archive/marx/works/1852/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0925@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000925
+DTEND;VALUE=DATE:20000926
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1910: The Question of Co-Operative Societies at the International Soci
+ alist Congress in Copenhagen (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1910/sep/25.htm
+DESCRIPTION:The Question of Co-Operative Societies at the International Socialist 
+ Congress in Copenhagen\, V. I. Lenin\, 1910. https://www.marxists.org/
+ archive/lenin/works/1910/sep/25.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0926@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000926
+DTEND;VALUE=DATE:20000927
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1905: Friends Meet (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1905/sep/26.htm
+DESCRIPTION:Friends Meet\, V. I. Lenin\, 1905. https://www.marxists.org/archive/le
+ nin/works/1905/sep/26.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0927@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000927
+DTEND;VALUE=DATE:20000928
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1917: One of the Fundamental Questions of the Revolution (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1917/sep/27.htm
+DESCRIPTION:One of the Fundamental Questions of the Revolution\, V. I. Lenin\, 191
+ 7. https://www.marxists.org/archive/lenin/works/1917/sep/27.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0928@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000928
+DTEND;VALUE=DATE:20000929
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1912: The End of the Italo-Turkish War (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1912/sep/28.htm
+DESCRIPTION:The End of the Italo-Turkish War\, V. I. Lenin\, 1912. https://www.mar
+ xists.org/archive/lenin/works/1912/sep/28.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0929@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000929
+DTEND;VALUE=DATE:20000930
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1917: The Russian Revolution and Civil War (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1917/sep/29.htm
+DESCRIPTION:The Russian Revolution and Civil War\, V. I. Lenin\, 1917. https://www
+ .marxists.org/archive/lenin/works/1917/sep/29.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-0930@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20000930
+DTEND;VALUE=DATE:20001001
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1903: Plan of Letters on Tasks of the Revolutionary Youth (V. I. Lenin
+ )
+URL:https://www.marxists.org/archive/lenin/works/1903/sep/30a.htm
+DESCRIPTION:Plan of Letters on Tasks of the Revolutionary Youth\, V. I. Lenin\, 19
+ 03. https://www.marxists.org/archive/lenin/works/1903/sep/30a.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1001@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001001
+DTEND;VALUE=DATE:20001002
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1903: Maximum Brazenness and Minimum Logic (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1903/oct/01a.htm
+DESCRIPTION:Maximum Brazenness and Minimum Logic\, V. I. Lenin\, 1903. https://www
+ .marxists.org/archive/lenin/works/1903/oct/01a.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1002@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001002
+DTEND;VALUE=DATE:20001003
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1920: Tasks of the Youth Leagues (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1920/oct/02.htm
+DESCRIPTION:Tasks of the Youth Leagues\, V. I. Lenin\, 1920. https://www.marxists.
+ org/archive/lenin/works/1920/oct/02.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1003@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001003
+DTEND;VALUE=DATE:20001004
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1905: The Zemstvo Congress (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1905/oct/03.htm
+DESCRIPTION:The Zemstvo Congress\, V. I. Lenin\, 1905. https://www.marxists.org/ar
+ chive/lenin/works/1905/oct/03.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1004@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001004
+DTEND;VALUE=DATE:20001005
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1903: To the Minutes Committee of the Second Congress of the R.S.D.L.P
+ . (October 4\, 1903) (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1903/oct/04.htm
+DESCRIPTION:To the Minutes Committee of the Second Congress of the R.S.D.L.P. (Oct
+ ober 4\, 1903)\, V. I. Lenin\, 1903. https://www.marxists.org/archive/
+ lenin/works/1903/oct/04.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1005@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001005
+DTEND;VALUE=DATE:20001006
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1912: The Priesthood in the Elections\, and Elections with the Priesth
+ ood (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1912/oct/05.htm
+DESCRIPTION:The Priesthood in the Elections\, and Elections with the Priesthood\, 
+ V. I. Lenin\, 1912. https://www.marxists.org/archive/lenin/works/1912/
+ oct/05.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1006@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001006
+DTEND;VALUE=DATE:20001007
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1903: To the Minutes Committee of the Second Congress of the R.S.D.L.P
+ . (October 6\, 1903) (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1903/sep/23.htm
+DESCRIPTION:To the Minutes Committee of the Second Congress of the R.S.D.L.P. (Oct
+ ober 6\, 1903)\, V. I. Lenin\, 1903. https://www.marxists.org/archive/
+ lenin/works/1903/sep/23.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1007@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001007
+DTEND;VALUE=DATE:20001008
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1921: Draft Decision for the Politbureau of the C.C.\, R.C.P.(B.) on t
+ he Question of the Far-Eastern Republic (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1921/oct/07.htm
+DESCRIPTION:Draft Decision for the Politbureau of the C.C.\, R.C.P.(B.) on the Que
+ stion of the Far-Eastern Republic\, V. I. Lenin\, 1921. https://www.ma
+ rxists.org/archive/lenin/works/1921/oct/07.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1008@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001008
+DTEND;VALUE=DATE:20001009
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1907: Anti-Militarist Propaganda and Young Socialist Workers' Leagues 
+ (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1907/oct/08.htm
+DESCRIPTION:Anti-Militarist Propaganda and Young Socialist Workers' Leagues\, V. I
+ . Lenin\, 1907. https://www.marxists.org/archive/lenin/works/1907/oct/
+ 08.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1009@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001009
+DTEND;VALUE=DATE:20001010
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1917: The Tasks of the Revolution (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1917/oct/09.htm
+DESCRIPTION:The Tasks of the Revolution\, V. I. Lenin\, 1917. https://www.marxists
+ .org/archive/lenin/works/1917/oct/09.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1010@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001010
+DTEND;VALUE=DATE:20001011
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1905: Socialism and the Peasantry (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1905/oct/10.htm
+DESCRIPTION:Socialism and the Peasantry\, V. I. Lenin\, 1905. https://www.marxists
+ .org/archive/lenin/works/1905/oct/10.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1011@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001011
+DTEND;VALUE=DATE:20001012
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1915: The First Step (1915) (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1915/oct/11.htm
+DESCRIPTION:The First Step (1915)\, V. I. Lenin\, 1915. https://www.marxists.org/a
+ rchive/lenin/works/1915/oct/11.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1012@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001012
+DTEND;VALUE=DATE:20001013
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1913: The Liberals and the Land Problem in Britain (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1913/oct/12.htm
+DESCRIPTION:The Liberals and the Land Problem in Britain\, V. I. Lenin\, 1913. htt
+ ps://www.marxists.org/archive/lenin/works/1913/oct/12.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1013@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001013
+DTEND;VALUE=DATE:20001014
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1915: Several Theses (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1915/oct/13.htm
+DESCRIPTION:Several Theses\, V. I. Lenin\, 1915. https://www.marxists.org/archive/
+ lenin/works/1915/oct/13.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1014@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001014
+DTEND;VALUE=DATE:20001015
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1848: Black List (October 14\, 1848) (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1848/index.htm
+DESCRIPTION:Black List (October 14\, 1848)\, Karl Marx\, 1848. https://www.marxist
+ s.org/archive/marx/works/1848/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1015@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001015
+DTEND;VALUE=DATE:20001016
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1901: A Reply to the St. Petersburg Committee (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1901/oct/15.htm
+DESCRIPTION:A Reply to the St. Petersburg Committee\, V. I. Lenin\, 1901. https://
+ www.marxists.org/archive/lenin/works/1901/oct/15.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1016@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001016
+DTEND;VALUE=DATE:20001017
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1848: From the Minutes of the Committee Meeting of the Cologne Workers
+ ' Association on October 16\, 1848. Entry of Marx's Speech in Connecti
+ on with His Assumption of the Presidency (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1848/index.htm
+DESCRIPTION:From the Minutes of the Committee Meeting of the Cologne Workers' Asso
+ ciation on October 16\, 1848. Entry of Marx's Speech in Connection wit
+ h His Assumption of the Presidency\, Karl Marx\, 1848. https://www.mar
+ xists.org/archive/marx/works/1848/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1017@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001017
+DTEND;VALUE=DATE:20001018
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1905: The Political Strike and the Street Fighting in Moscow (V. I. Le
+ nin)
+URL:https://www.marxists.org/archive/lenin/works/1905/oct/17.htm
+DESCRIPTION:The Political Strike and the Street Fighting in Moscow\, V. I. Lenin\,
+  1905. https://www.marxists.org/archive/lenin/works/1905/oct/17.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1018@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001018
+DTEND;VALUE=DATE:20001019
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1903: The Second Congress of the League of Russian Revolutionary Socia
+ l-Democracy Abroad (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1903/oct/18.htm
+DESCRIPTION:The Second Congress of the League of Russian Revolutionary Social-Demo
+ cracy Abroad\, V. I. Lenin\, 1903. https://www.marxists.org/archive/le
+ nin/works/1903/oct/18.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1019@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001019
+DTEND;VALUE=DATE:20001020
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1858: Affairs in Prussia (October 19\, 1858) (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1858/index.htm
+DESCRIPTION:Affairs in Prussia (October 19\, 1858)\, Karl Marx\, 1858. https://www
+ .marxists.org/archive/marx/works/1858/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1020@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001020
+DTEND;VALUE=DATE:20001021
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1904: Announcement of the Formation of a Bureau of Majority Committees
+  (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1904/oct/20a.htm
+DESCRIPTION:Announcement of the Formation of a Bureau of Majority Committees\, V. 
+ I. Lenin\, 1904. https://www.marxists.org/archive/lenin/works/1904/oct
+ /20a.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1021@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001021
+DTEND;VALUE=DATE:20001022
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1909: Draft Resolution on the Consolidation of the Party and of Its Un
+ ity (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1909/oct/21.htm
+DESCRIPTION:Draft Resolution on the Consolidation of the Party and of Its Unity\, 
+ V. I. Lenin\, 1909. https://www.marxists.org/archive/lenin/works/1909/
+ oct/21.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1022@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001022
+DTEND;VALUE=DATE:20001023
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1848: From the Minutes of the General Meeting of the Cologne Workers' 
+ Association on October 22\, 1848 (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1848/index.htm
+DESCRIPTION:From the Minutes of the General Meeting of the Cologne Workers' Associ
+ ation on October 22\, 1848\, Karl Marx\, 1848. https://www.marxists.or
+ g/archive/marx/works/1848/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1023@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001023
+DTEND;VALUE=DATE:20001024
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1911: The Grand Total (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1911/oct/23.htm
+DESCRIPTION:The Grand Total\, V. I. Lenin\, 1911. https://www.marxists.org/archive
+ /lenin/works/1911/oct/23.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1024@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001024
+DTEND;VALUE=DATE:20001025
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1905: The Lessons of the Moscow Events (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1905/oct/24.htm
+DESCRIPTION:The Lessons of the Moscow Events\, V. I. Lenin\, 1905. https://www.mar
+ xists.org/archive/lenin/works/1905/oct/24.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1025@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001025
+DTEND;VALUE=DATE:20001026
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1905: Petty-Bourgeois and Proletarian Socialism (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1905/oct/25.htm
+DESCRIPTION:Petty-Bourgeois and Proletarian Socialism\, V. I. Lenin\, 1905. https:
+ //www.marxists.org/archive/lenin/works/1905/oct/25.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1026@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001026
+DTEND;VALUE=DATE:20001027
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1905: The All-Russia Political Strike (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1905/oct/26.htm
+DESCRIPTION:The All-Russia Political Strike\, V. I. Lenin\, 1905. https://www.marx
+ ists.org/archive/lenin/works/1905/oct/26.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1027@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001027
+DTEND;VALUE=DATE:20001028
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1905: A Letter to the International Socialist Bureau (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1905/oct/27.htm
+DESCRIPTION:A Letter to the International Socialist Bureau\, V. I. Lenin\, 1905. h
+ ttps://www.marxists.org/archive/lenin/works/1905/oct/27.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1028@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001028
+DTEND;VALUE=DATE:20001029
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1912: The Horrors of War (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1912/oct/28.htm
+DESCRIPTION:The Horrors of War\, V. I. Lenin\, 1912. https://www.marxists.org/arch
+ ive/lenin/works/1912/oct/28.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1029@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001029
+DTEND;VALUE=DATE:20001030
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1903: An Unsubmitted Statement (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1903/oct/29a.htm
+DESCRIPTION:An Unsubmitted Statement\, V. I. Lenin\, 1903. https://www.marxists.or
+ g/archive/lenin/works/1903/oct/29a.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1030@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001030
+DTEND;VALUE=DATE:20001031
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1904: An Obliging Liberal (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1904/oct/30a.htm
+DESCRIPTION:An Obliging Liberal\, V. I. Lenin\, 1904. https://www.marxists.org/arc
+ hive/lenin/works/1904/oct/30a.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1031@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001031
+DTEND;VALUE=DATE:20001101
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1905: The First Results of the Political Alignment (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1905/oct/31.htm
+DESCRIPTION:The First Results of the Political Alignment\, V. I. Lenin\, 1905. htt
+ ps://www.marxists.org/archive/lenin/works/1905/oct/31.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1101@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001101
+DTEND;VALUE=DATE:20001102
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1902: Vulgar Socialism and Narodism as Resurrected by the Socialist-Re
+ volutionaries (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1902/nov/01.htm
+DESCRIPTION:Vulgar Socialism and Narodism as Resurrected by the Socialist-Revoluti
+ onaries\, V. I. Lenin\, 1902. https://www.marxists.org/archive/lenin/w
+ orks/1902/nov/01.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1102@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001102
+DTEND;VALUE=DATE:20001103
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1917: Resolution of the C.C. on the Opposition within the C.C.\, Novem
+ ber 2 (15)\, 1917 (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1917/nov/02.htm
+DESCRIPTION:Resolution of the C.C. on the Opposition within the C.C.\, November 2 
+ (15)\, 1917\, V. I. Lenin\, 1917. https://www.marxists.org/archive/len
+ in/works/1917/nov/02.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1103@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001103
+DTEND;VALUE=DATE:20001104
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1917: Ultimatum from the C.C. Majority of the R.S.D.L.P.(B.) to the Mi
+ nority (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1917/nov/03.htm
+DESCRIPTION:Ultimatum from the C.C. Majority of the R.S.D.L.P.(B.) to the Minority
+ \, V. I. Lenin\, 1917. https://www.marxists.org/archive/lenin/works/19
+ 17/nov/03.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1104@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001104
+DTEND;VALUE=DATE:20001105
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1905: The Latest News (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1905/nov/04.htm
+DESCRIPTION:The Latest News\, V. I. Lenin\, 1905. https://www.marxists.org/archive
+ /lenin/works/1905/nov/04.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1105@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001105
+DTEND;VALUE=DATE:20001106
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1903: The Narodnik-Like Bourgeoisie and Distraught Narodism (V. I. Len
+ in)
+URL:https://www.marxists.org/archive/lenin/works/1903/nov/05a.htm
+DESCRIPTION:The Narodnik-Like Bourgeoisie and Distraught Narodism\, V. I. Lenin\, 
+ 1903. https://www.marxists.org/archive/lenin/works/1903/nov/05a.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1106@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001106
+DTEND;VALUE=DATE:20001107
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1848: From the Minutes of the Committee Meeting of the Cologne Workers
+ ' Association on November 6\, 1848. Entry Relating to Marx's Report on
+  the Events in Vienna (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1848/index.htm
+DESCRIPTION:From the Minutes of the Committee Meeting of the Cologne Workers' Asso
+ ciation on November 6\, 1848. Entry Relating to Marx's Report on the E
+ vents in Vienna\, Karl Marx\, 1848. https://www.marxists.org/archive/m
+ arx/works/1848/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1107@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001107
+DTEND;VALUE=DATE:20001108
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1905: Nikolai Ernestovich Bauman (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1905/nov/07.htm
+DESCRIPTION:Nikolai Ernestovich Bauman\, V. I. Lenin\, 1905. https://www.marxists.
+ org/archive/lenin/works/1905/nov/07.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1108@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001108
+DTEND;VALUE=DATE:20001109
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1853: Progress of The Turkish War (November 8\, 1853) (Friedrich Engel
+ s)
+URL:https://www.marxists.org/archive/marx/works/1853/index.htm
+DESCRIPTION:Progress of The Turkish War (November 8\, 1853)\, Friedrich Engels\, 1
+ 853. https://www.marxists.org/archive/marx/works/1853/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1109@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001109
+DTEND;VALUE=DATE:20001110
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1858: The New Ministry (November 9\, 1858) (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1858/index.htm
+DESCRIPTION:The New Ministry (November 9\, 1858)\, Karl Marx\, 1858. https://www.m
+ arxists.org/archive/marx/works/1858/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1110@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001110
+DTEND;VALUE=DATE:20001111
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1906: On Convening an Extraordinary Party Congress (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1906/nov/10.htm
+DESCRIPTION:On Convening an Extraordinary Party Congress\, V. I. Lenin\, 1906. htt
+ ps://www.marxists.org/archive/lenin/works/1906/nov/10.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1111@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001111
+DTEND;VALUE=DATE:20001112
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1912: Report to the International Socialist Bureau: Elections to the F
+ ourth Duma (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1912/nov/11.htm
+DESCRIPTION:Report to the International Socialist Bureau: Elections to the Fourth 
+ Duma\, V. I. Lenin\, 1912. https://www.marxists.org/archive/lenin/work
+ s/1912/nov/11.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1112@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001112
+DTEND;VALUE=DATE:20001113
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1861: Intervention in Mexico (November 12\, 1861) (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1861/index.htm
+DESCRIPTION:Intervention in Mexico (November 12\, 1861)\, Karl Marx\, 1861. https:
+ //www.marxists.org/archive/marx/works/1861/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1113@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001113
+DTEND;VALUE=DATE:20001114
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1905: Party Organisation and Party Literature (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1905/nov/13.htm
+DESCRIPTION:Party Organisation and Party Literature\, V. I. Lenin\, 1905. https://
+ www.marxists.org/archive/lenin/works/1905/nov/13.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1114@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001114
+DTEND;VALUE=DATE:20001115
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1903: An Unissued Statement (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1903/nov/14a.htm
+DESCRIPTION:An Unissued Statement\, V. I. Lenin\, 1903. https://www.marxists.org/a
+ rchive/lenin/works/1903/nov/14a.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1115@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001115
+DTEND;VALUE=DATE:20001116
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1901: Preface to the Pamphlet Documents of the "Unity" Conference (V. 
+ I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1901/nov/15.htm
+DESCRIPTION:Preface to the Pamphlet Documents of the "Unity" Conference\, V. I. Le
+ nin\, 1901. https://www.marxists.org/archive/lenin/works/1901/nov/15.h
+ tm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1116@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001116
+DTEND;VALUE=DATE:20001117
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1858: Affairs in Prussia (November 16\, 1858) (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1858/index.htm
+DESCRIPTION:Affairs in Prussia (November 16\, 1858)\, Karl Marx\, 1858. https://ww
+ w.marxists.org/archive/marx/works/1858/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1117@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001117
+DTEND;VALUE=DATE:20001118
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1848: Statement in the Neue Rheinische Zeitung\, November 17\, 1848 (K
+ arl Marx)
+URL:https://www.marxists.org/archive/marx/works/1848/index.htm
+DESCRIPTION:Statement in the Neue Rheinische Zeitung\, November 17\, 1848\, Karl M
+ arx\, 1848. https://www.marxists.org/archive/marx/works/1848/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1118@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001118
+DTEND;VALUE=DATE:20001119
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1848: Appeal\, Neue Rheinische Zeitung\, November 18\, 1848 (Karl Marx
+ )
+URL:https://www.marxists.org/archive/marx/works/1848/index.htm
+DESCRIPTION:Appeal\, Neue Rheinische Zeitung\, November 18\, 1848\, Karl Marx\, 18
+ 48. https://www.marxists.org/archive/marx/works/1848/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1119@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001119
+DTEND;VALUE=DATE:20001120
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1904: Outline of a Talk on the Situation Within the Party (V. I. Lenin
+ )
+URL:https://www.marxists.org/archive/lenin/works/1904/nov/19a.htm
+DESCRIPTION:Outline of a Talk on the Situation Within the Party\, V. I. Lenin\, 19
+ 04. https://www.marxists.org/archive/lenin/works/1904/nov/19a.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1120@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001120
+DTEND;VALUE=DATE:20001121
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1905: Revolutionary Office Routine and Revolutionary Action (V. I. Len
+ in)
+URL:https://www.marxists.org/archive/lenin/works/1905/nov/20.htm
+DESCRIPTION:Revolutionary Office Routine and Revolutionary Action\, V. I. Lenin\, 
+ 1905. https://www.marxists.org/archive/lenin/works/1905/nov/20.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1121@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001121
+DTEND;VALUE=DATE:20001122
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1848: Appeal\, Neue Rheinische Zeitung\, November 21\, 1848 (Karl Marx
+ )
+URL:https://www.marxists.org/archive/marx/works/1848/index.htm
+DESCRIPTION:Appeal\, Neue Rheinische Zeitung\, November 21\, 1848\, Karl Marx\, 18
+ 48. https://www.marxists.org/archive/marx/works/1848/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1122@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001122
+DTEND;VALUE=DATE:20001123
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1917: Speech at the First All-Russia Congress of the Navy (V. I. Lenin
+ )
+URL:https://www.marxists.org/archive/lenin/works/1917/nov/22.htm
+DESCRIPTION:Speech at the First All-Russia Congress of the Navy\, V. I. Lenin\, 19
+ 17. https://www.marxists.org/archive/lenin/works/1917/nov/22.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1123@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001123
+DTEND;VALUE=DATE:20001124
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1858: Affairs in Prussia (November 23\, 1858) (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1858/index.htm
+DESCRIPTION:Affairs in Prussia (November 23\, 1858)\, Karl Marx\, 1858. https://ww
+ w.marxists.org/archive/marx/works/1858/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1124@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001124
+DTEND;VALUE=DATE:20001125
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1848: News from Switzerland (November 24\, 1848) (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1848/index.htm
+DESCRIPTION:News from Switzerland (November 24\, 1848)\, Friedrich Engels\, 1848. 
+ https://www.marxists.org/archive/marx/works/1848/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1125@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001125
+DTEND;VALUE=DATE:20001126
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1895: Gymnasium Farms and Corrective Gymnasia (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1895/nov/25.htm
+DESCRIPTION:Gymnasium Farms and Corrective Gymnasia\, V. I. Lenin\, 1895. https://
+ www.marxists.org/archive/lenin/works/1895/nov/25.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1126@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001126
+DTEND;VALUE=DATE:20001127
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1911: Hyndman on Marx (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1911/nov/26.htm
+DESCRIPTION:Hyndman on Marx\, V. I. Lenin\, 1911. https://www.marxists.org/archive
+ /lenin/works/1911/nov/26.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1127@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001127
+DTEND;VALUE=DATE:20001128
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1917: Outline Programme for Peace Negotiations (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1917/nov/27.htm
+DESCRIPTION:Outline Programme for Peace Negotiations\, V. I. Lenin\, 1917. https:/
+ /www.marxists.org/archive/lenin/works/1917/nov/27.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1128@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001128
+DTEND;VALUE=DATE:20001129
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1909: A Shameful Fiasco (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1909/nov/28.htm
+DESCRIPTION:A Shameful Fiasco\, V. I. Lenin\, 1909. https://www.marxists.org/archi
+ ve/lenin/works/1909/nov/28.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1129@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001129
+DTEND;VALUE=DATE:20001130
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1847: The Northern Star on the Meeting in London on November 29\, 1847
+  to Mark the 17th Anniversary of the Polish Insurrection of 1830 (Karl
+  Marx)
+URL:https://www.marxists.org/archive/marx/works/1847/index.htm
+DESCRIPTION:The Northern Star on the Meeting in London on November 29\, 1847 to Ma
+ rk the 17th Anniversary of the Polish Insurrection of 1830\, Karl Marx
+ \, 1847. https://www.marxists.org/archive/marx/works/1847/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1130@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001130
+DTEND;VALUE=DATE:20001201
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1847: Minutes of Marx’s Report to the London German Workers’ Educa
+ tional Society on November 30\, 1847 (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1847/index.htm
+DESCRIPTION:Minutes of Marx’s Report to the London German Workers’ Educational
+  Society on November 30\, 1847\, Karl Marx\, 1847. https://www.marxist
+ s.org/archive/marx/works/1847/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1201@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001201
+DTEND;VALUE=DATE:20001202
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1902: New Events and Old Questions (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1902/dec/01.htm
+DESCRIPTION:New Events and Old Questions\, V. I. Lenin\, 1902. https://www.marxist
+ s.org/archive/lenin/works/1902/dec/01.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1202@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001202
+DTEND;VALUE=DATE:20001203
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1905: The Socialist Party and Non-Party Revolutionism (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1905/dec/02.htm
+DESCRIPTION:The Socialist Party and Non-Party Revolutionism\, V. I. Lenin\, 1905. 
+ https://www.marxists.org/archive/lenin/works/1905/dec/02.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1203@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001203
+DTEND;VALUE=DATE:20001204
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1848: News from Switzerland (December 3\, 1848) (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1848/index.htm
+DESCRIPTION:News from Switzerland (December 3\, 1848)\, Friedrich Engels\, 1848. h
+ ttps://www.marxists.org/archive/marx/works/1848/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1204@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001204
+DTEND;VALUE=DATE:20001205
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1858: Affairs in Prussia (December 4\, 1858) (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1858/index.htm
+DESCRIPTION:Affairs in Prussia (December 4\, 1858)\, Karl Marx\, 1858. https://www
+ .marxists.org/archive/marx/works/1858/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1205@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001205
+DTEND;VALUE=DATE:20001206
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1914: A German Voice on the War (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1914/dec/05.htm
+DESCRIPTION:A German Voice on the War\, V. I. Lenin\, 1914. https://www.marxists.o
+ rg/archive/lenin/works/1914/dec/05.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1206@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001206
+DTEND;VALUE=DATE:20001207
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1901: A Talk With Defenders of Economism (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1901/dec/06.htm
+DESCRIPTION:A Talk With Defenders of Economism\, V. I. Lenin\, 1901. https://www.m
+ arxists.org/archive/lenin/works/1901/dec/06.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1207@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001207
+DTEND;VALUE=DATE:20001208
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1847: Minutes of Engels' Lecture to the London German Workers' Educati
+ onal Society on December 7\, 1847 (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1847/index.htm
+DESCRIPTION:Minutes of Engels' Lecture to the London German Workers' Educational S
+ ociety on December 7\, 1847\, Friedrich Engels\, 1847. https://www.mar
+ xists.org/archive/marx/works/1847/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1208@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001208
+DTEND;VALUE=DATE:20001209
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1911: The Slogans and Organisation of Social-Democratic Work Inside an
+ d Outside the Duma (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1911/dec/08.htm
+DESCRIPTION:The Slogans and Organisation of Social-Democratic Work Inside and Outs
+ ide the Duma\, V. I. Lenin\, 1911. https://www.marxists.org/archive/le
+ nin/works/1911/dec/08.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1209@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001209
+DTEND;VALUE=DATE:20001210
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1904: Statement and Documents on the Break of the Central Institutions
+  with the Party (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1904/dec/09a.htm
+DESCRIPTION:Statement and Documents on the Break of the Central Institutions with 
+ the Party\, V. I. Lenin\, 1904. https://www.marxists.org/archive/lenin
+ /works/1904/dec/09a.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1210@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001210
+DTEND;VALUE=DATE:20001211
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1848: The National Council (Neue Rheinische Zeitung\, December 10\, 18
+ 48) (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1848/index.htm
+DESCRIPTION:The National Council (Neue Rheinische Zeitung\, December 10\, 1848)\, 
+ Friedrich Engels\, 1848. https://www.marxists.org/archive/marx/works/1
+ 848/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1211@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001211
+DTEND;VALUE=DATE:20001212
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1913: The Cadets and "The Right of Nations to Self-Determination" (V. 
+ I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1913/dec/11.htm
+DESCRIPTION:The Cadets and "The Right of Nations to Self-Determination"\, V. I. Le
+ nin\, 1913. https://www.marxists.org/archive/lenin/works/1913/dec/11.h
+ tm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1212@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001212
+DTEND;VALUE=DATE:20001213
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1912: The Working Class and its "Parliamentary" Representatives (V. I.
+  Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1912/dec/12.htm
+DESCRIPTION:The Working Class and its "Parliamentary" Representatives\, V. I. Leni
+ n\, 1912. https://www.marxists.org/archive/lenin/works/1912/dec/12.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1213@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001213
+DTEND;VALUE=DATE:20001214
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1909: Concerning Vekhi (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1909/dec/13.htm
+DESCRIPTION:Concerning Vekhi\, V. I. Lenin\, 1909. https://www.marxists.org/archiv
+ e/lenin/works/1909/dec/13.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1214@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001214
+DTEND;VALUE=DATE:20001215
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1913: The Nationality of Pupils in Russian Schools (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1913/dec/14.htm
+DESCRIPTION:The Nationality of Pupils in Russian Schools\, V. I. Lenin\, 1913. htt
+ ps://www.marxists.org/archive/lenin/works/1913/dec/14.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1215@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001215
+DTEND;VALUE=DATE:20001216
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1901: On the Twenty-Fifth Anniversary of the Revolutionary Activity of
+  G. V. Plekhanov (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1901/dec/15.htm
+DESCRIPTION:On the Twenty-Fifth Anniversary of the Revolutionary Activity of G. V.
+  Plekhanov\, V. I. Lenin\, 1901. https://www.marxists.org/archive/leni
+ n/works/1901/dec/15.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1216@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001216
+DTEND;VALUE=DATE:20001217
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1904: The New Russian Loan (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1904/dec/16.htm
+DESCRIPTION:The New Russian Loan\, V. I. Lenin\, 1904. https://www.marxists.org/ar
+ chive/lenin/works/1904/dec/16.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1217@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001217
+DTEND;VALUE=DATE:20001218
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1905: Resolution on the Agrarian Question Adopted by the "Majority" Co
+ nference at Tammerfors (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1905/dec/17.htm
+DESCRIPTION:Resolution on the Agrarian Question Adopted by the "Majority" Conferen
+ ce at Tammerfors\, V. I. Lenin\, 1905. https://www.marxists.org/archiv
+ e/lenin/works/1905/dec/17.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1218@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001218
+DTEND;VALUE=DATE:20001219
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1910: Tolstoy and the Proletarian Struggle (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1910/dec/18.htm
+DESCRIPTION:Tolstoy and the Proletarian Struggle\, V. I. Lenin\, 1910. https://www
+ .marxists.org/archive/lenin/works/1910/dec/18.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1219@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001219
+DTEND;VALUE=DATE:20001220
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1913: Once More About the International Socialist Bureau and the Liqui
+ dators (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1913/dec/19.htm
+DESCRIPTION:Once More About the International Socialist Bureau and the Liquidators
+ \, V. I. Lenin\, 1913. https://www.marxists.org/archive/lenin/works/19
+ 13/dec/19.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1220@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001220
+DTEND;VALUE=DATE:20001221
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1901: Demonstrations Have Begun (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1901/dec/20.htm
+DESCRIPTION:Demonstrations Have Begun\, V. I. Lenin\, 1901. https://www.marxists.o
+ rg/archive/lenin/works/1901/dec/20.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1221@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001221
+DTEND;VALUE=DATE:20001222
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1915: Social-Chauvinist Policy Behind a Cover of Internationalist Phra
+ ses (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1915/dec/21.htm
+DESCRIPTION:Social-Chauvinist Policy Behind a Cover of Internationalist Phrases\, 
+ V. I. Lenin\, 1915. https://www.marxists.org/archive/lenin/works/1915/
+ dec/21.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1222@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001222
+DTEND;VALUE=DATE:20001223
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1904: Note by the Vperyod Editorial Board to the Letter of Their St. P
+ etersburg Correspondent (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1904/dec/22.htm
+DESCRIPTION:Note by the Vperyod Editorial Board to the Letter of Their St. Petersb
+ urg Correspondent\, V. I. Lenin\, 1904. https://www.marxists.org/archi
+ ve/lenin/works/1904/dec/22.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1223@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001223
+DTEND;VALUE=DATE:20001224
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1853: Progress of The Turkish War (December 23\, 1853) (Friedrich Enge
+ ls)
+URL:https://www.marxists.org/archive/marx/works/1853/index.htm
+DESCRIPTION:Progress of The Turkish War (December 23\, 1853)\, Friedrich Engels\, 
+ 1853. https://www.marxists.org/archive/marx/works/1853/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1224@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001224
+DTEND;VALUE=DATE:20001225
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1906: The Political Situation and the Tasks of the Working Class (V. I
+ . Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1906/dec/24.htm
+DESCRIPTION:The Political Situation and the Tasks of the Working Class\, V. I. Len
+ in\, 1906. https://www.marxists.org/archive/lenin/works/1906/dec/24.ht
+ m
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1225@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001225
+DTEND;VALUE=DATE:20001226
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1913: Novoye Vremya and Rech on the Right of Nations to Self-Determina
+ tion (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1913/dec/25.htm
+DESCRIPTION:Novoye Vremya and Rech on the Right of Nations to Self-Determination\,
+  V. I. Lenin\, 1913. https://www.marxists.org/archive/lenin/works/1913
+ /dec/25.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1226@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001226
+DTEND;VALUE=DATE:20001227
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1916: A Letter to V. A. Karpinsky (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1916/dec/26.htm
+DESCRIPTION:A Letter to V. A. Karpinsky\, V. I. Lenin\, 1916. https://www.marxists
+ .org/archive/lenin/works/1916/dec/26.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1227@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001227
+DTEND;VALUE=DATE:20001228
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1848: Refutation (Neue Rheinische Zeitung\, December 27\, 1848) (Karl 
+ Marx)
+URL:https://www.marxists.org/archive/marx/works/1848/index.htm
+DESCRIPTION:Refutation (Neue Rheinische Zeitung\, December 27\, 1848)\, Karl Marx\
+ , 1848. https://www.marxists.org/archive/marx/works/1848/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1228@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001228
+DTEND;VALUE=DATE:20001229
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1906: The Working-Class Party's Tasks and the Peasantry (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1906/dec/28.htm
+DESCRIPTION:The Working-Class Party's Tasks and the Peasantry\, V. I. Lenin\, 1906
+ . https://www.marxists.org/archive/lenin/works/1906/dec/28.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1229@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001229
+DTEND;VALUE=DATE:20001230
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1900: Note of December 29\, 1900 (V. I. Lenin)
+URL:https://www.marxists.org/archive/lenin/works/1900/dec/note29th.htm
+DESCRIPTION:Note of December 29\, 1900\, V. I. Lenin\, 1900. https://www.marxists.
+ org/archive/lenin/works/1900/dec/note29th.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1230@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001230
+DTEND;VALUE=DATE:20001231
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1850: About Engels' Speech at a New Year's Party of the Fraternal Demo
+ crats Society\, December 30\, 1850 (Friedrich Engels)
+URL:https://www.marxists.org/archive/marx/works/1850/index.htm
+DESCRIPTION:About Engels' Speech at a New Year's Party of the Fraternal Democrats 
+ Society\, December 30\, 1850\, Friedrich Engels\, 1850. https://www.ma
+ rxists.org/archive/marx/works/1850/index.htm
+END:VEVENT
+BEGIN:VEVENT
+UID:otd-1231@invariancetech.info
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20001231
+DTEND;VALUE=DATE:20010101
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:1847: From the Report of the Deulsche-Brusseler-Zeitung on the New Yea
+ r's Eve Celebration of the German Workers' Society in Brussels\, Decem
+ ber 31\, 1847 (Karl Marx)
+URL:https://www.marxists.org/archive/marx/works/1848/index.htm
+DESCRIPTION:From the Report of the Deulsche-Brusseler-Zeitung on the New Year's Ev
+ e Celebration of the German Workers' Society in Brussels\, December 31
+ \, 1847\, Karl Marx\, 1847. https://www.marxists.org/archive/marx/work
+ s/1848/index.htm
+END:VEVENT
+END:VCALENDAR

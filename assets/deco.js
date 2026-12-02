@@ -64,7 +64,7 @@
     var pin = pal.querySelector('input'), pres = pal.querySelector('.dk-pal-r'), full = pal.querySelector('[data-full]');
     var idx = null, hits = [], cur = 0, lastFocus = null;
     var fold = function (t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); };
-    var ORDER = ['Pages', 'Marxists', 'Other thinkers', 'Texts here', 'Linked works', 'Territories', 'Atlas'];
+    var ORDER = ['Pages', 'Actions', 'Marxists', 'Other thinkers', 'Texts here', 'Linked works', 'Territories', 'Atlas'];
     var load = function () {
       if (idx) return Promise.resolve(idx);
       return fetch('/assets/search.json').then(function (r) { return r.json(); }).then(function (d) {

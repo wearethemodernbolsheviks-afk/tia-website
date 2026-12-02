@@ -9,6 +9,7 @@
     "tee-04": {"slug": "the-spectre-of-communism", "variants": {"S": "970840eb-f650-441a-a300-8066f4b2561b", "M": "d5210ca8-e393-4d14-835b-923778f79fc4", "L": "b2c3bb47-4323-48df-8282-707db1487c7e", "XL": "c293253a-f88b-4a7d-ae6c-1364a5dab5f4", "2XL": "c46fba19-9c7c-4a1a-a584-187843f6d44b", "3XL": "2a470f1c-e52e-4ef9-9f44-b798d6fdcedd", "4XL": "90bf4d69-ece8-4e62-a01d-e724ea2734c3"}},
     "tee-05": {"slug": "lenin-the-red-moon-in-the-sky", "variants": {"S": "bb9d7bd7-d052-4f1b-91a8-4e3d78b15509", "M": "840b7541-e869-4ae7-b7b9-db881720a5b8", "L": "8ea711a9-c9e7-407b-8b62-67e46a385eda", "XL": "ca9ca9f4-7ee4-46ee-b36b-9457bcb29561", "2XL": "722d7489-1ce4-4d25-ad5b-41872625ab45", "3XL": "741f4d52-0df7-46c6-8968-b2fce2efd502", "4XL": "41b73105-fd02-47ec-a0d0-3efd9826c634"}},
     "cap": {"slug": "", "variants": {"One size": ""}},
+    "flag": {"slug": "", "variants": {"3 × 5 ft": ""}},
     "print-01": {"slug": "", "variants": {"A3": ""}},
     "print-02": {"slug": "", "variants": {"A3": ""}},
     "print-03": {"slug": "", "variants": {"A3": ""}},

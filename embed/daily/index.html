@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Today's reading · TIA</title><meta name="robots" content="noindex">
+<style>
+@font-face { font-family: 'Monogrid'; src: url('/assets/fonts/Monogrid.woff?v=2') format('woff'); font-display: swap; }
+html, body { margin: 0; background: #000000; color: #EDE6DC; }
+body.light { background: #FFFFFF; color: #111111; }
+a { color: inherit; }
+.e { box-sizing: border-box; min-height: 100vh; padding: 18px 20px; border: 1px solid #262626; background-image: linear-gradient(135deg, var(--c, #FF2A2A) 0 12px, transparent 12px); background-repeat: no-repeat; display: flex; flex-direction: column; gap: 10px; }
+.light .e { border-color: #DDDDDD; }
+.l { font-family: 'Monogrid', ui-monospace, monospace; font-size: 11px; color: var(--c, #FF2A2A); display: flex; justify-content: space-between; }
+.l a { text-decoration: none; }
+q { quotes: none; font-family: 'Source Serif 4', Georgia, serif; font-size: 17px; line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical; overflow: hidden; }
+.s { margin: 0; font-family: Georgia, serif; font-size: 14px; opacity: 0.7; }
+</style></head>
+<body><div class="e"><div class="l"><span>Today's reading</span><a href="https://invariancetech.info/" target="_blank" rel="noopener">TIA ↗</a></div><q id="q">Loading…</q><p class="s"><a id="s" target="_blank" rel="noopener" href="https://invariancetech.info/archive/"></a></p></div>
+<script>
+(function () {
+  var p = new URLSearchParams(location.search); if (p.get('theme') === 'light') document.body.className = 'light';
+  var d = new Date(), mm = String(d.getMonth() + 1).padStart(2, '0'), dd = String(d.getDate()).padStart(2, '0');
+  fetch('/archive/daily/' + mm + '.json').then(function (r) { return r.json(); }).then(function (m) {
+    var x = m[dd] || m[Object.keys(m)[0]];
+    document.getElementById('q').textContent = x[0];
+    var s = document.getElementById('s'); s.textContent = x[2] + ', ' + x[1] + (x[4] ? ' (' + x[4] + ')' : '') + ' →'; s.href = 'https://invariancetech.info' + x[3];
+    document.documentElement.style.setProperty('--c', x[5]);
+  }).catch(function () { document.getElementById('q').textContent = 'Read the open archive of world Marxism.'; });
+})();
+</script></body></html>

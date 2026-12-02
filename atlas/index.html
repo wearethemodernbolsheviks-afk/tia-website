@@ -7,6 +7,7 @@
 <meta name="description" content="A turning globe of the movement on every continent: events, wars, parties, people and the territories of the revolutions, year by year from 1776, with an imagined world revolution at the end.">
 <link rel="canonical" href="https://invariancetech.info/atlas/">
 <meta name="theme-color" content="#000000">
+<script>try{var u=JSON.parse(localStorage.getItem('tia-ui')||'{}');if(u.theme&&u.theme!=='dark')document.documentElement.setAttribute('data-theme',u.theme)}catch(e){}</script>
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon_32.png?v=3">
 <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon_512.png?v=3">
 <link rel="apple-touch-icon" href="/assets/favicon_180.png?v=3">
@@ -31,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=Rajdhani:wght@500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/deco.css?v=d1d1d5ed">
-<link rel="stylesheet" href="/assets/study.css?v=8c4dd65f">
+<link rel="stylesheet" href="/assets/study.css?v=f8ad0663">
 <style>
 
 .at-home { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 40px; align-items: center; }
@@ -66,6 +67,7 @@
 .at-all button span:nth-child(2) { flex: 1; }
 .at-all small { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); }
 .k.wa { width: 11px; height: 11px; background: linear-gradient(45deg, transparent 42%, var(--c) 42% 58%, transparent 58%), linear-gradient(-45deg, transparent 42%, var(--c) 42% 58%, transparent 58%); }
+.k.jo { width: 14px; height: 2px; background: var(--c); box-shadow: 0 0 0 1px var(--c); }
 .k.te { width: 12px; height: 10px; background: var(--c); clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
 .at-tl { --g: 9px; position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 26px; margin: 6px 0 20px; padding: 18px 24px 16px; background: linear-gradient(180deg, rgba(255, 42, 42, 0.07), rgba(10, 0, 0, 0.9)); border: 1px solid var(--line); clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px); }
 .at-tl::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(255, 42, 42, 0.05) 0 1px, transparent 1px 4px); }
@@ -194,6 +196,7 @@
       <button type="button" class="chip on" data-k="party" aria-pressed="true" style="--k: #34CFB0"><i class="k pa" aria-hidden="true"></i>Parties <span>74</span></button>
       <button type="button" class="chip on" data-k="person" aria-pressed="true" style="--k: #FF2A2A"><i class="k pe" aria-hidden="true"></i>People <span>100</span></button>
       <button type="button" class="chip on" data-k="terr" aria-pressed="true" style="--k: #FF9F43"><i class="k te" aria-hidden="true"></i>Territories <span>33</span></button>
+      <button type="button" class="chip on" data-k="trav" aria-pressed="true" style="--k: #4DA3FF" title="The main places where fourteen of the writers lived"><i class="k jo" aria-hidden="true"></i>Journeys <span>14</span></button>
       <div class="at-view" role="group" aria-label="View"><button type="button" data-view="globe" aria-pressed="true">Globe</button><button type="button" data-view="map" aria-pressed="false">Map</button></div>
       <div class="at-search"><label for="at-q" class="sr">Search the atlas</label><input id="at-q" type="search" placeholder="Search the atlas" autocomplete="off" data-at-search aria-controls="at-res"><ul id="at-res" class="at-res" data-at-results hidden></ul></div>
     </div>
@@ -240,12 +243,13 @@
   <div class="dk-foot-in">
     <p class="dk-foot-n"><img src="/assets/emblem_globe.webp" alt="" width="54" height="28"><span>Technical Invariance Authority</span></p>
     <p class="dk-foot-s">An open archive of world Marxism. Texts are in the public domain or under free licences.</p>
-    <nav aria-label="Elsewhere" class="dk-foot-nav"><a href="/archive/">Archive</a><a href="/atlas/">Atlas</a><a href="/watch/">Watch</a><a href="/dispatches/">Dispatches</a><a href="/arcade/">Arcade</a><a href="/#posters">Posters</a><a href="/shop/">Shop</a><a href="/timeline/">Timeline</a><a href="/circle/">Reading circles</a><a href="/about/">About</a><a href="/app/">App</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a><a href="https://technicalinvariance.substack.com" rel="noopener">Substack ↗</a></nav>
+    <nav aria-label="Elsewhere" class="dk-foot-nav"><a href="/archive/">Archive</a><a href="/atlas/">Atlas</a><a href="/watch/">Watch</a><a href="/dispatches/">Dispatches</a><a href="/arcade/">Arcade</a><a href="/#posters">Posters</a><a href="/shop/">Shop</a><a href="/timeline/">Timeline</a><a href="/circle/">Reading circles</a><a href="/make/">Make</a><a href="/about/">About</a><a href="/app/">App</a><a href="#do-settings" data-settings>Display and language</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a><a href="https://technicalinvariance.substack.com" rel="noopener">Substack ↗</a></nav>
   </div>
 </footer>
 </div>
-<script src="/assets/deco.js?v=f78a4453" defer></script>
+<script src="/assets/deco.js?v=d2fbf8db" defer></script>
 <script src="/assets/app.js?v=da62e346" defer></script>
-<script src="/assets/atlas.js?v=a07b4423" defer></script>\n<script src="/assets/study.js?v=5e491006" defer></script>
+<script src="/assets/atlas.js?v=2e8191bb" defer></script>\n<script src="/assets/study.js?v=abfe3ab1" defer></script>
+<script src="/assets/extras.js?v=c0bdc919" defer></script>
 </body>
 </html>

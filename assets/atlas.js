@@ -12,8 +12,8 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function j(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
   function load() {
-    Promise.all([j('/assets/atlas_land.json'), j('/archive/atlas.json'), j('/assets/atlas_regions.json').catch(function () { return []; }), j('/assets/atlas_tours.json').catch(function () { return []; })])
-      .then(function (d) { Array.prototype.forEach.call(boxes, function (b) { make(b, d[0], d[1], d[2], d[3]); }); })
+    Promise.all([j('/assets/atlas_land.json'), j('/archive/atlas.json'), j('/assets/atlas_regions.json').catch(function () { return []; }), j('/assets/atlas_tours.json').catch(function () { return []; }), j('/assets/atlas_journeys.json').catch(function () { return []; })])
+      .then(function (d) { Array.prototype.forEach.call(boxes, function (b) { make(b, d[0], d[1], d[2], d[3], d[4]); }); })
       .catch(function () { Array.prototype.forEach.call(boxes, function (b) { b.setAttribute('data-failed', ''); }); });
   }
   /* the small globe on the home page loads only when it is about to come into view */
@@ -32,7 +32,8 @@
     [6, 8], [7, 15], [8, 11], [9, 17], [9, 20], [11, 14], [16, 19], [19, 0], [5, 21], [6, 2], [18, 8], [12, 3], [15, 17], [10, 17]];
   var REV_END = 25, FUT = 44, REV_K = (REV_END + 2) / FUT;   // the future part of the timeline: FUT steps after today, REV_K seconds of film per step
 
-  function make(box, land, items, regions, tours) {
+  function make(box, land, items, regions, tours, journeys) {
+    journeys = journeys || [];
     var hero = box.hasAttribute('data-hero');   // the home page: the imagined world revolution, playing on a loop
     var mini = box.hasAttribute('data-mini') || hero;
     var globe = box.querySelector('.at-globe');
@@ -43,7 +44,7 @@
     globe.appendChild(cv);
     var ctx = cv.getContext('2d');
     var lam = -12, phi = 34, vel = reduce ? 0 : 0.06, drag = null, sel = null, selR = null, hover = null;
-    var show = { event: true, war: true, party: true, person: true, terr: true }, until = NOW;
+    var show = { event: true, war: true, party: true, person: true, terr: true, trav: !!box.querySelector('[data-k="trav"]') }, until = NOW;
     var R = 0, R0 = 0, Z = 1, W = 0, H = 0, dpr = 1, proj = [], pts = {}, clusters = [];
     var rad = Math.PI / 180;
     var LAND = land.map(function (p) { return [p[0] * rad, p[1] * rad]; });
@@ -219,6 +220,36 @@
         });
       });
       ctx.globalAlpha = 1;
+      // journeys: the main places each writer lived, drawn up to the year shown
+      if (!mini && show.trav && journeys.length) {
+        ctx.lineWidth = 1.6; ctx.font = '11px Monogrid, ui-monospace, monospace';
+        journeys.forEach(function (jn) {
+          var st = jn.s, last = null;
+          if (st[0][0] > until) return;
+          ctx.strokeStyle = jn.c; ctx.fillStyle = jn.c;
+          for (var k = 0; k < st.length - 1; k++) {
+            if (st[k + 1][0] > until) break;
+            var a = st[k], b = st[k + 1], pen = false;
+            ctx.beginPath();
+            for (var q = 0; q <= 16; q++) {
+              var f = q / 16, la = a[2] + (b[2] - a[2]) * f, lo = a[3] + (b[3] - a[3]) * f;
+              var p = pr(lo * rad, la * rad);
+              if (p[2] <= 0) { pen = false; continue; }
+              ctx.globalAlpha = 0.25 + 0.6 * p[2];
+              if (pen) ctx.lineTo(p[0], p[1]); else { ctx.moveTo(p[0], p[1]); pen = true; }
+            }
+            ctx.stroke();
+          }
+          for (var k2 = 0; k2 < st.length && st[k2][0] <= until; k2++) last = st[k2];
+          if (!last) return;
+          var pp = pr(last[3] * rad, last[2] * rad);
+          if (pp[2] <= 0.15) return;
+          ctx.globalAlpha = 1;
+          ctx.beginPath(); ctx.arc(pp[0], pp[1], 3.2, 0, 7); ctx.fill();
+          if (Z > 1.6 || flat) ctx.fillText(jn.n.split(' ').pop(), pp[0] + 6, pp[1] - 5);
+        });
+        ctx.globalAlpha = 1;
+      }
       if (!mini && act.length) {
         ctx.font = '700 11px Archivo, sans-serif'; ctx.textAlign = 'center';
         var done = {}, boxes2 = [];
