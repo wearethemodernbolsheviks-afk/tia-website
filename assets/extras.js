@@ -44,6 +44,7 @@
     ['commune', 'Paris Commune', 'barricade', 'Out each spring, 18 March to 28 May. Or type what went up in the streets of Paris.', 'Abril+Fatface', '#EFE6D2'],
     ['october', 'October', 'aurora', 'Out each November. Or type the name of the cruiser that fired the shot.', 'Oswald:wght@500;700', '#14070A'],
     ['mayday', 'May Day', 'solidarity', 'Out on 1 May. Or type what forever is.', 'Bebas+Neue', '#FFF8F0'],
+    ['primetime', 'Primetime', 'primetime', 'Type the hour when the most people are watching.', 'Anton', '#1A4FD0'],
     ['full', 'Full Communism', null, 'Find every other hidden theme.', 'Cinzel:wght@600;800', '#FFFDF7']];
   var EGG = {}; EGGS.forEach(function (e) { EGG[e[0]] = e; });
   function eggFont(t) {

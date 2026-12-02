@@ -171,7 +171,7 @@ html[data-font="plain"] :is(h1, h2, h3, h4, .dk-h1, .rd-h1, .hm-h1, .au-h1, .dk-
 html[data-font="plain"] .ex-plain, .ex-plain { font-family: Archivo, Arial, sans-serif !important; }
 
 /* ---------- hidden themes: the page is recoloured with a filter, and a tint is laid over it ---------- */
-html[data-theme="red"], html[data-theme="hyper"], html[data-theme="digger"] { background: #000000; }
+html[data-theme="red"], html[data-theme="hyper"], html[data-theme="digger"], html[data-theme="primetime"] { background: #000000; }
 html[data-theme="red"]::after, html[data-theme="hyper"]::after, html[data-theme="digger"]::after {
   content: ""; position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; mix-blend-mode: screen; }
 /* Red Revolutionary: the red of the Soviet flag, gold for the accents, white type */
@@ -315,3 +315,23 @@ html[data-theme="october"] body::before { content: "" !important; inset: 0 !impo
 @media (prefers-reduced-motion: reduce) { html[data-theme="october"] body::before { animation: none; } }
 html[data-theme="october"] :is(h1, h2, .dk-h1, .hm-h1, .rd-h1, .au-h1) { font-family: Oswald, 'Arial Narrow', sans-serif !important; font-weight: 700 !important; text-transform: uppercase; letter-spacing: 0.01em !important; }
 .ex-egg-commune { border-color: #B5121B !important; } .ex-egg-october { border-color: #E3121B !important; } .ex-egg-mayday { border-color: #D6001C !important; }
+
+/* Primetime: an LED screen in broadcast blue, light-blue type in a tall condensed face, colour fringes and signal glitches */
+html[data-theme="primetime"] { --red: #9FE3FF; --head: Anton, Impact, 'Arial Narrow', sans-serif; }
+html[data-theme="primetime"]::after { content: ""; position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; mix-blend-mode: screen;
+  background: radial-gradient(90% 70% at 30% 20%, #2C6BEA 0%, #1A4FD0 50%, #0F2F96 100%); }
+html[data-theme="primetime"] body::before { content: "" !important; inset: 0 !important; position: fixed; z-index: 2147483001; pointer-events: none;
+  background: repeating-linear-gradient(90deg, rgba(0, 10, 60, 0.22) 0 1px, transparent 1px 3px), repeating-linear-gradient(0deg, rgba(0, 10, 60, 0.12) 0 1px, transparent 1px 3px) !important; }
+html[data-theme="primetime"] body::after { content: "" !important; inset: 0 !important; position: fixed; z-index: 2147483002; pointer-events: none; opacity: 0.9;
+  background: linear-gradient(90deg, #FF2BB0 0 26px, #F6E64A 26px 44px, transparent 44px) 12% 22% / 60px 4px no-repeat,
+              linear-gradient(90deg, rgba(160, 230, 255, 0.55), transparent) 70% 41% / 260px 2px no-repeat,
+              linear-gradient(90deg, #F6E64A 0 14px, #FF2BB0 14px 30px, transparent 30px) 88% 63% / 40px 4px no-repeat,
+              linear-gradient(90deg, rgba(160, 230, 255, 0.45), transparent) 8% 78% / 340px 2px no-repeat !important;
+  animation: ex-glitch 7s steps(1) infinite; }
+@keyframes ex-glitch { 0%, 100% { transform: none; opacity: 0.9; } 46% { transform: translate(-30px, 140px); } 47% { transform: translate(40px, -60px); opacity: 0.4; } 48% { transform: none; opacity: 0.9; } 81% { transform: translate(0, 220px); } 82% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { html[data-theme="primetime"] body::after { animation: none; } }
+html[data-theme="primetime"] :is(h1, h2, h3, .dk-h1, .hm-h1, .rd-h1, .au-h1) { font-family: Anton, Impact, 'Arial Narrow', sans-serif !important; font-weight: 400 !important; text-transform: uppercase; letter-spacing: 0.01em !important; line-height: 0.98 !important;
+  text-shadow: -3px 0 rgba(255, 30, 90, 0.75), 3px 0 rgba(0, 230, 255, 0.75) !important; }
+html[data-theme="primetime"] :is(.dk-kick, .dk-btn, .dk-get, .chip) { text-shadow: -1px 0 rgba(255, 30, 90, 0.6), 1px 0 rgba(0, 230, 255, 0.6); }
+html[data-theme="primetime"] :is(img, video) { filter: grayscale(1) contrast(1.25) brightness(1.1); }
+.ex-egg-primetime { border-color: #9FE3FF !important; }
