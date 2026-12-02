@@ -16,7 +16,13 @@
     ['hyper', 'Hyper-Industrialized Cocaine Capitalism', 'money', 'Type what never sleeps on Wall Street.', 'Audiowide', '#1B0035'],
     ['barbenheimer', 'Barbenheimer', 'atom', 'One summer, two films. Type what they split.', 'Playfair+Display:wght@700;900', '#3A0A26'],
     ['digger', 'Digger', 'dig', 'The earth, a common treasury. Start to…', 'Special+Elite', '#EA6C12'],
-    ['disco', 'Disco Elysian', 'disco', 'Type what the amnesiac detective forgot how to do.', 'Libre+Baskerville:ital,wght@0,400;0,700;1,400', '#0D2A30']];
+    ['disco', 'Disco Elysian', 'disco', 'Type what the amnesiac detective forgot how to do.', 'Libre+Baskerville:ital,wght@0,400;0,700;1,400', '#0D2A30'],
+    ['y68', '1968', 'beach', 'Under the paving stones, the…', 'Allerta+Stencil', '#F4EFE3'],
+    ['sputnik', 'Sputnik', 'beep', 'What did the first satellite say?', 'Orbitron:wght@500;800', '#0B1A3A'],
+    ['pioneer', 'Pioneer Plaque', 'pulsar', 'Type what the map on the plaque is made of.', 'Michroma', '#C9A24B'],
+    ['late', 'Late Stage', 'synergy', 'Type the favourite word of every management consultant.', 'Nunito:wght@400;700;900', '#FFE3F1'],
+    ['metropolis', 'Metropolis', 'moloch', 'Type the name of the machine that eats the workers in 1927.', 'Limelight', '#000000'],
+    ['full', 'Full Communism', null, 'Find every other hidden theme.', 'Cinzel:wght@600;800', '#FFFDF7']];
   var EGG = {}; EGGS.forEach(function (e) { EGG[e[0]] = e; });
   function eggFont(t) {
     var e = EGG[t]; if (!e || document.getElementById('ex-font-' + t)) return;
@@ -25,6 +31,7 @@
   }
   function theme(t) {
     if (!t || t === 'dark') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', t);
+    extrasFor(t);
     put('theme', t || 'dark');
     eggFont(t);
     var m = document.querySelector('meta[name="theme-color"]');
@@ -34,10 +41,21 @@
   if (ui.theme && EGG[ui.theme]) eggFont(ui.theme);
   function font(f) { if (f === 'plain') root.setAttribute('data-font', 'plain'); else root.removeAttribute('data-font'); put('font', f || 'grid'); syncDlg(); }
   function found() { return get().found || []; }
-  function unlock(id) {
+  function unlock(id, quiet) {
     var f = found(); var first = f.indexOf(id) < 0;
     if (first) { f.push(id); put('found', f); }
-    theme(id);
+    if (!quiet) theme(id);
+    if (id !== 'full' && f.indexOf('full') < 0 && EGGS.every(function (e) { return e[0] === 'full' || f.indexOf(e[0]) >= 0; })) {
+      setTimeout(function () { unlock('full'); }, 4300);
+    }
+    if (quiet) {
+      var q = document.createElement('div'); q.className = 'ex-toast'; q.setAttribute('role', 'status');
+      q.innerHTML = '<b>A seasonal theme is out</b>' + esc(EGG[id][1]) + '<small><button type="button" class="ex-try">Try it</button></small>';
+      document.body.appendChild(q);
+      q.querySelector('.ex-try').addEventListener('click', function () { theme(id); q.remove(); });
+      setTimeout(function () { q.classList.add('out'); }, 7000); setTimeout(function () { q.remove(); }, 7600);
+      return;
+    }
     var t = document.createElement('div'); t.className = 'ex-toast'; t.setAttribute('role', 'status');
     t.innerHTML = '<b>' + (first ? 'Hidden theme found' : 'Theme') + '</b>' + esc(EGG[id][1]) + (first ? ' · ' + f.length + ' of ' + EGGS.length : '') + '<small>Change it back under Display and language.</small>';
     document.body.appendChild(t); setTimeout(function () { t.classList.add('out'); }, 3600); setTimeout(function () { t.remove(); }, 4200);
@@ -136,7 +154,7 @@
   var KEYS = [['/', 'Search everything'], ['?', 'This panel'], ['g h', 'Home'], ['g a', 'Archive'], ['g t', 'Atlas'], ['g l', 'Timeline'], ['g n', 'Influence map'], ['g f', 'Word trends'],
     ['g r', 'Arcade'], ['g m', 'Make a poster'], ['g c', 'Reading circles'], ['g s', 'Shop'], ['g p', 'The app'], ['g b', 'About'], ['f', 'Focus mode, in a text'], ['Esc', 'Close']];
   var pend = 0, buf = '', KON = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'], kon = 0;
-  function secret(s) { var hit = null; EGGS.forEach(function (e) { if (e[2] !== 'konami' && s.slice(-e[2].length) === e[2]) hit = e[0]; }); return hit; }
+  function secret(s) { var hit = null; EGGS.forEach(function (e) { if (e[2] && e[2] !== 'konami' && s.slice(-e[2].length) === e[2]) hit = e[0]; }); return hit; }
   document.addEventListener('keydown', function (e) {
     var t = e.target, typing = t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
     if (e.key === 'Escape' && dlg && !dlg.hidden) { close(); return; }
@@ -172,5 +190,56 @@
     if (s) { var pal = document.getElementById('dk-pal'); pal.hidden = true; root.style.overflow = ''; unlock(s); }
   });
   if (ui.font === 'plain') root.setAttribute('data-font', 'plain');
+
+  /* seasonal themes: 1968 in May, Sputnik on the week of 4 October */
+  (function () {
+    var d = new Date(), f = found();
+    if (d.getMonth() === 4 && f.indexOf('y68') < 0) setTimeout(function () { unlock('y68', true); }, 2500);
+    if (d.getMonth() === 9 && d.getDate() >= 4 && d.getDate() <= 10 && f.indexOf('sputnik') < 0) setTimeout(function () { unlock('sputnik', true); }, 2500);
+  })();
+
+  /* what some themes add to the page */
+  var ADS = ['Sponsored · Tired of being alienated from your labour? Try Alienation Pro: now with dark mode.',
+    'Sponsored · Your labour power, now as a monthly subscription. Cancel any time*. *You cannot cancel.',
+    'Sponsored · Limited offer: 0% interest on borrowing against your own future.',
+    'Sponsored · This chapter is brought to you by a brand that loves the working class (as a demographic).',
+    'Sponsored · Rent-seeking, but make it a lifestyle. Download the app.',
+    'Sponsored · Why own the means of production when you can lease them?',
+    'Sponsored · Hustle harder. The surplus value won\'t extract itself.',
+    'Sponsored · Meet the new gig: five jobs, zero employers.',
+    'Sponsored · Premium Proletarian: skip the queue at the food bank.',
+    'Sponsored · We disrupted the eight-hour day. It is now a twelve-hour day.'];
+  var adT = 0;
+  function extrasFor(t) {
+    clearInterval(adT);
+    Array.prototype.forEach.call(document.querySelectorAll('.ex-ad, .ex-cookie'), function (x) { x.remove(); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-ex-orig]'), function (x) { x.textContent = x.getAttribute('data-ex-orig'); x.removeAttribute('data-ex-orig'); });
+    if (t === 'y68') {
+      var inks = ['#D7261E', '#1F4FA8', '#1E7A3C', '#D7261E', '#111111'], h = 0, p = location.pathname;
+      for (var i = 0; i < p.length; i++) h = (h * 31 + p.charCodeAt(i)) >>> 0;
+      root.style.setProperty('--ink68', inks[h % inks.length]);
+    }
+    if (t === 'full') {
+      Array.prototype.forEach.call(document.querySelectorAll('.prod .pr, .cart-total, .cart-note'), function (x) {
+        x.setAttribute('data-ex-orig', x.textContent); x.textContent = 'From each according to ability, to each according to need.';
+      });
+    }
+    if (t === 'late') {
+      var hs = Array.prototype.slice.call(document.querySelectorAll('main h2, main .dk-sh, main h3')).filter(function (h) { return !h.closest('.ex-box, .qz, header'); }), k = 0;
+      var add = function () {
+        if (k >= hs.length) { clearInterval(adT); return; }
+        var a = document.createElement('aside'); a.className = 'ex-ad'; a.setAttribute('aria-label', 'Parody advertisement');
+        a.innerHTML = '<span>' + esc(ADS[(k + location.pathname.length) % ADS.length]) + '</span><button type="button" aria-label="Close the advert">×</button>';
+        a.querySelector('button').addEventListener('click', function () { a.remove(); });
+        hs[k].parentNode.insertBefore(a, hs[k].nextSibling); k++;
+      };
+      add(); add(); adT = setInterval(add, 12000);
+      var c = document.createElement('div'); c.className = 'ex-cookie';
+      c.innerHTML = '<p>We use cookies to extract surplus value from your attention.</p><button type="button">Accept the inevitable</button><button type="button">Also accept</button>';
+      Array.prototype.forEach.call(c.querySelectorAll('button'), function (b) { b.addEventListener('click', function () { c.remove(); }); });
+      document.body.appendChild(c);
+    }
+  }
+  if (ui.theme) extrasFor(ui.theme);
   window.TIAUI = { theme: theme, language: language, open: open, font: font, unlock: unlock };
 })();
