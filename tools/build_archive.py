@@ -1607,6 +1607,7 @@ def build_home(authors, works, cols, nm=None):
         <p class="dk-lede">Read, listen to and download the public-domain texts of the movement, in date order, from Marx and Engels to the communist left.</p>
         <div class="hm-act"><a class="dk-btn" href="#start">Start here</a><a class="dk-btn alt" href="/archive/">Browse the Marxists</a></div>
         <form class="hm-q" role="search" action="/archive/" method="get"><label for="hm-q" class="sr">Search the archive</label><input id="hm-q" class="dk-input" name="q" type="search" autocomplete="off" placeholder="Search the archive"><button class="dk-btn alt" type="submit">Search</button></form>
+        <p class="hm-links"><a href="/about/">What we stand for →</a><a href="/app/" data-app-link>Get the app: read offline →</a></p>
       </div>
       <div class="hm-m"><div class="hm-build" role="img" aria-label="Bust of Karl Marx assembling out of red hexagons"><img src="/assets/marx_hex.webp" alt="" width="1067" height="1357" fetchpriority="high"></div><span class="hm-plinth" aria-hidden="true"></span></div>
     </div>

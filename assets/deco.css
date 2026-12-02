@@ -495,4 +495,18 @@ html .dk-logo span, html .dk-foot-n span { font-family: 'Monogrid', ui-monospace
 .dk-btn, .btn, .dk-nav a, .chip, .dk-find { letter-spacing: 0 !important; }
 @media (max-width: 760px) { html body .hm-h1, html body .hm-t .hm-h1 { font-size: clamp(34px, 10.5vw, 52px) !important; line-height: 0.95 !important; } html .dk-logo span { font-size: 12px !important; } }
 
+
+/* the app button in the header; hidden inside the installed app */
+.dk-get { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; background: var(--red); color: #000000 !important; font-family: var(--font); font-size: 14px; white-space: nowrap; clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%); }
+.dk-get:hover { background: #FFFFFF; }
+.dk-get[aria-current="page"] { background: #FFFFFF; }
+html.is-app .dk-get, html.is-app [data-app-link] { display: none !important; }
+.hm-links { display: flex; flex-wrap: wrap; gap: 10px 26px; margin: 20px 0 0; font-family: var(--font); font-size: 15px; }
+html .hm-links a { color: var(--ink); border-bottom: 1px solid #4A403C; padding-bottom: 2px; white-space: nowrap; }
+html .dk-nav .dk-nr a.dk-get { flex: none !important; height: 38px !important; padding: 0 14px !important; width: auto !important; color: #000000 !important; }
+html .dk-nav .dk-nr a.dk-get::after, html .dk-nav .dk-nr a.dk-get::before { content: none !important; }
+.hm-links a:hover { color: #FFFFFF; border-color: #FFFFFF; }
+@media (min-width: 761px) and (max-width: 1240px) { html .dk-get span { display: none; } html .dk-nav .dk-nr a.dk-get { padding: 0 12px !important; } }
+@media (max-width: 760px) { html .dk-nav .dk-nr a.dk-get { margin-top: 10px; height: 48px !important; justify-content: center; } }
+
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; } }

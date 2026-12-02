@@ -28,7 +28,7 @@ COL_C = {'the-programme': IVORY, 'marx-and-engels': '#FF2A2A', 'second-internati
          'lenin-and-october': '#FF6B3D', 'the-german-left': '#FF4FA3', 'the-communist-left': '#4DA3FF', 'beyond-europe': '#4CC96B'}
 GAME_C = {'plan1': '#4CC96B', 'behind-jupiter': '#4DA3FF', 'red-moon': '#FF2A2A', 'wither': '#B48CFF', 'all-power': '#F2C14E'}
 NAV = [('I', 'Archive', '/archive/', RED), ('II', 'Atlas', '/atlas/', '#F2C14E'), ('III', 'Watch', '/watch/', '#4DA3FF'),
-       ('IV', 'Dispatches', '/dispatches/', '#34CFB0'), ('V', 'Arcade', '/arcade/', '#B48CFF')]
+       ('IV', 'Dispatches', '/dispatches/', '#34CFB0'), ('V', 'Arcade', '/arcade/', '#B48CFF'), ('VI', 'About', '/about/', '#EDE6DC')]
 ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII']
 
 
@@ -129,11 +129,15 @@ def header(active=None):
     search = ('<button type="button" class="dk-find" data-find aria-haspopup="dialog">'
               '<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2"/></svg>'
               '<span>Search</span><kbd>/</kbd></button>')
+    cur_app = ' aria-current="page"' if active == 'App' else ''
+    app = (f'<a class="dk-get" href="/app/" data-app-link{cur_app}>'
+           '<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><rect x="6" y="2.5" width="12" height="19" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.5 18h3" stroke="currentColor" stroke-width="2"/></svg>'
+           '<span>Get the app</span></a>')
     return f"""<header class="dk-head">
   <nav aria-label="Main" class="dk-nav">
     <div class="dk-nl" id="dk-menu-l">{left}<span class="tri" aria-hidden="true"></span></div>
     <a class="dk-logo" href="/"><img src="/assets/emblem_globe.webp" alt="" width="54" height="28"><span>Technical Invariance Authority</span></a>
-    <div class="dk-nr" id="dk-menu-r"><span class="tri" aria-hidden="true"></span>{right}{search}</div>
+    <div class="dk-nr" id="dk-menu-r"><span class="tri" aria-hidden="true"></span>{right}{search}{app}</div>
     <div class="dk-mob"><button type="button" class="dk-find dk-find-m" data-find aria-label="Search"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2"/></svg></button><button type="button" class="dk-burger" aria-expanded="false" aria-controls="dk-menu-l dk-menu-r" aria-label="Menu"><i></i><i></i><i></i></button></div>
   </nav>
 </header>
@@ -656,6 +660,20 @@ h1, h2, h3, h4, .dk-h1, .rd-h1, .hm-h1, .au-h1, .dk-sh h2, .dk-sh h1, .dh { font
 html .dk-logo span, html .dk-foot-n span { font-family: 'Monogrid', ui-monospace, monospace !important; text-transform: uppercase !important; letter-spacing: 0.02em !important; font-weight: 400 !important; }
 .dk-btn, .btn, .dk-nav a, .chip, .dk-find { letter-spacing: 0 !important; }
 @media (max-width: 760px) { html body .hm-h1, html body .hm-t .hm-h1 { font-size: clamp(34px, 10.5vw, 52px) !important; line-height: 0.95 !important; } html .dk-logo span { font-size: 12px !important; } }
+
+
+/* the app button in the header; hidden inside the installed app */
+.dk-get { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; background: var(--red); color: #000000 !important; font-family: var(--font); font-size: 14px; white-space: nowrap; clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%); }
+.dk-get:hover { background: #FFFFFF; }
+.dk-get[aria-current="page"] { background: #FFFFFF; }
+html.is-app .dk-get, html.is-app [data-app-link] { display: none !important; }
+.hm-links { display: flex; flex-wrap: wrap; gap: 10px 26px; margin: 20px 0 0; font-family: var(--font); font-size: 15px; }
+html .hm-links a { color: var(--ink); border-bottom: 1px solid #4A403C; padding-bottom: 2px; white-space: nowrap; }
+html .dk-nav .dk-nr a.dk-get { flex: none !important; height: 38px !important; padding: 0 14px !important; width: auto !important; color: #000000 !important; }
+html .dk-nav .dk-nr a.dk-get::after, html .dk-nav .dk-nr a.dk-get::before { content: none !important; }
+.hm-links a:hover { color: #FFFFFF; border-color: #FFFFFF; }
+@media (min-width: 761px) and (max-width: 1240px) { html .dk-get span { display: none; } html .dk-nav .dk-nr a.dk-get { padding: 0 12px !important; } }
+@media (max-width: 760px) { html .dk-nav .dk-nr a.dk-get { margin-top: 10px; height: 48px !important; justify-content: center; } }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; } }
 """
