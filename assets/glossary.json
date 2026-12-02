@@ -1,47 +1,363 @@
 [
- ["bourgeoisie", ["bourgeoisie", "bourgeois class"], "The class that owns the means of production and lives off the labour of wage workers; the ruling class of capitalist society."],
- ["proletariat", ["proletariat", "proletarians", "proletarian class"], "The class of wage workers who own no means of production and must sell their labour power to live."],
- ["petty bourgeoisie", ["petty bourgeoisie", "petty-bourgeoisie", "petty bourgeois", "petty-bourgeois"], "Small owners who work their own means of production: shopkeepers, artisans, small farmers. Squeezed between capital and labour."],
- ["lumpenproletariat", ["lumpenproletariat", "lumpen-proletariat"], "The déclassé poor outside regular wage labour, whom Marx saw as easily bought by reaction."],
- ["means of production", ["means of production"], "The land, buildings, machines, tools and raw materials used to produce goods."],
- ["productive forces", ["productive forces", "forces of production"], "The means of production together with human labour and its skills and knowledge: a society's power to produce."],
- ["relations of production", ["relations of production"], "The relations people enter into in producing, above all who owns the means of production and who works them."],
- ["mode of production", ["mode of production", "modes of production"], "A whole way of producing: productive forces and relations of production together, such as feudalism or capitalism."],
- ["surplus value", ["surplus value", "surplus-value"], "The value workers produce beyond the value of their wages, taken by the capitalist. The source of profit, interest and rent."],
- ["labour power", ["labour power", "labour-power", "labor power", "labor-power"], "The worker's capacity to work, which is what the capitalist buys for a wage, as distinct from the labour actually done."],
- ["use value", ["use value", "use-value", "use-values", "use values"], "The usefulness of a thing, the needs it meets."],
- ["exchange value", ["exchange value", "exchange-value"], "The proportion in which a commodity exchanges for others; for Marx, the form in which its value appears."],
- ["commodity", ["commodity", "commodities"], "A product made to be exchanged rather than used by its maker. Capitalism is the society in which commodity production is general."],
- ["constant capital", ["constant capital"], "Capital spent on means of production. It passes its value on to the product but creates no new value."],
- ["variable capital", ["variable capital"], "Capital spent on wages. It is called variable because labour power creates more value than it costs."],
- ["rate of profit", ["rate of profit"], "Surplus value measured against the whole capital laid out. Marx argued it tends to fall as machinery replaces labour."],
- ["primitive accumulation", ["primitive accumulation", "original accumulation"], "The violent historical process that separated producers from their land and tools and created the first capitals: enclosure, colonial plunder, slavery."],
- ["alienation", ["alienation", "estrangement"], "The condition in which the products and activity of labour confront workers as something foreign that dominates them."],
- ["historical materialism", ["historical materialism", "materialist conception of history"], "Marx and Engels's view that the way a society produces its life shapes its politics, law and ideas, and that history moves through class struggle."],
- ["dialectics", ["dialectics", "dialectic", "dialectical"], "A way of thinking about things as processes of change driven by their inner contradictions, taken from Hegel and turned materialist by Marx and Engels."],
- ["class struggle", ["class struggle", "class struggles"], "The conflict between classes with opposed interests, which the Manifesto calls the history of all hitherto existing society."],
- ["dictatorship of the proletariat", ["dictatorship of the proletariat", "proletarian dictatorship"], "The rule of the working class after it takes power, used to break the resistance of the bourgeoisie on the way to a classless society."],
- ["communism", ["communism"], "A classless, stateless society without money or commodity production, in which the means of production are held in common."],
- ["utopian socialism", ["utopian socialism", "utopian socialists", "utopians"], "The socialism of Saint-Simon, Fourier and Owen, who designed ideal societies instead of basing socialism on the class struggle."],
- ["revisionism", ["revisionism", "revisionists", "revisionist"], "The current led by Eduard Bernstein that sought to revise Marxism into a programme of gradual reform."],
- ["opportunism", ["opportunism", "opportunists", "opportunist"], "Giving up the aims of the movement for short-term gains or alliances."],
- ["social democracy", ["social democracy", "social-democracy", "social democrats", "social-democrats"], "Before 1914, the name of the Marxist workers' parties; afterwards, of the reformist parties that supported their own governments in the war."],
- ["Second International", ["second international"], "The international of socialist parties founded in 1889, which collapsed in 1914 when most of its parties backed the war."],
- ["Comintern", ["comintern", "communist international", "third international"], "The Communist International, founded in Moscow in 1919 to lead the world revolution; dissolved in 1943."],
- ["soviet", ["soviet", "soviets"], "A council of workers', soldiers' or peasants' delegates, first formed in Russia in 1905 and again in 1917."],
- ["imperialism", ["imperialism"], "For Lenin, the stage of capitalism dominated by monopolies and finance capital, the export of capital and the division of the world among the great powers."],
- ["finance capital", ["finance capital"], "Bank capital merged with industrial capital, in Hilferding's and Lenin's analysis."],
- ["labour aristocracy", ["labour aristocracy", "labor aristocracy", "aristocracy of labour"], "A better-paid layer of workers seen as bought off by imperialist profits and inclined to reformism."],
- ["permanent revolution", ["permanent revolution"], "The idea that the revolution must go on without pause from its democratic tasks to socialist ones, and spread internationally."],
- ["socialism in one country", ["socialism in one country"], "The doctrine adopted under Stalin and Bukharin in 1924 that socialism could be built in Russia alone."],
- ["state capitalism", ["state capitalism"], "Capitalist production in which the state owns and runs the means of production."],
- ["Bonapartism", ["bonapartism"], "A regime that rises above the contending classes and rules through the executive and the army, named after the two Napoleons."],
- ["Paris Commune", ["paris commune", "the commune"], "The workers' government of Paris from March to May 1871, crushed by the French army. Marx saw in it the first form of workers' rule."],
- ["Lassalleans", ["lassalleans", "lassallean", "lassallians"], "Followers of Ferdinand Lassalle, who looked to universal suffrage and state-aided cooperatives. They merged with the Eisenachers at Gotha in 1875."],
- ["Eisenachers", ["eisenachers"], "The Social Democratic Workers' Party founded at Eisenach in 1869 by Bebel and Liebknecht, closer to Marx than the Lassalleans."],
- ["Junkers", ["junkers", "junker"], "The landowning nobility of Prussia, east of the Elbe."],
- ["Jacobins", ["jacobins", "jacobin"], "The radical party of the French Revolution, led by Robespierre in 1793 and 1794."],
- ["Thermidor", ["thermidor"], "The fall of Robespierre in July 1794 and the turn to the right that followed; later used for the counter-revolution inside a revolution."],
- ["reformism", ["reformism", "reformist", "reformists"], "The belief that socialism can be reached through gradual reforms within capitalism, without revolution."],
- ["ideology", ["ideology"], "For Marx, the ideas through which a class sees and justifies its position; the ruling ideas of each age are the ideas of its ruling class."]
+ [
+  "bourgeoisie",
+  [
+   "bourgeoisie",
+   "bourgeois class"
+  ],
+  "The class that owns the means of production and lives off the labour of wage workers; the ruling class of capitalist society."
+ ],
+ [
+  "proletariat",
+  [
+   "proletariat",
+   "proletarians",
+   "proletarian class"
+  ],
+  "The class of wage workers who own no means of production and must sell their labour power to live."
+ ],
+ [
+  "petty bourgeoisie",
+  [
+   "petty bourgeoisie",
+   "petty-bourgeoisie",
+   "petty bourgeois",
+   "petty-bourgeois"
+  ],
+  "Small owners who work their own means of production: shopkeepers, artisans, small farmers. Squeezed between capital and labour."
+ ],
+ [
+  "lumpenproletariat",
+  [
+   "lumpenproletariat",
+   "lumpen-proletariat"
+  ],
+  "The déclassé poor outside regular wage labour, whom Marx saw as easily bought by reaction."
+ ],
+ [
+  "means of production",
+  [
+   "means of production"
+  ],
+  "The land, buildings, machines, tools and raw materials used to produce goods."
+ ],
+ [
+  "productive forces",
+  [
+   "productive forces",
+   "forces of production"
+  ],
+  "The means of production together with human labour and its skills and knowledge: a society's power to produce."
+ ],
+ [
+  "relations of production",
+  [
+   "relations of production"
+  ],
+  "The relations people enter into in producing, above all who owns the means of production and who works them."
+ ],
+ [
+  "mode of production",
+  [
+   "mode of production",
+   "modes of production"
+  ],
+  "A whole way of producing: productive forces and relations of production together, such as feudalism or capitalism."
+ ],
+ [
+  "surplus value",
+  [
+   "surplus value",
+   "surplus-value"
+  ],
+  "The value workers produce beyond the value of their wages, taken by the capitalist. The source of profit, interest and rent."
+ ],
+ [
+  "labour power",
+  [
+   "labour power",
+   "labour-power",
+   "labor power",
+   "labor-power"
+  ],
+  "The worker's capacity to work, which is what the capitalist buys for a wage, as distinct from the labour actually done."
+ ],
+ [
+  "use value",
+  [
+   "use value",
+   "use-value",
+   "use-values",
+   "use values"
+  ],
+  "The usefulness of a thing, the needs it meets."
+ ],
+ [
+  "exchange value",
+  [
+   "exchange value",
+   "exchange-value"
+  ],
+  "The proportion in which a commodity exchanges for others; for Marx, the form in which its value appears."
+ ],
+ [
+  "commodity",
+  [
+   "commodity",
+   "commodities"
+  ],
+  "A product made to be exchanged rather than used by its maker. Capitalism is the society in which commodity production is general."
+ ],
+ [
+  "constant capital",
+  [
+   "constant capital"
+  ],
+  "Capital spent on means of production. It passes its value on to the product but creates no new value."
+ ],
+ [
+  "variable capital",
+  [
+   "variable capital"
+  ],
+  "Capital spent on wages. It is called variable because labour power creates more value than it costs."
+ ],
+ [
+  "rate of profit",
+  [
+   "rate of profit"
+  ],
+  "Surplus value measured against the whole capital laid out. Marx argued it tends to fall as machinery replaces labour."
+ ],
+ [
+  "primitive accumulation",
+  [
+   "primitive accumulation",
+   "original accumulation"
+  ],
+  "The violent historical process that separated producers from their land and tools and created the first capitals: enclosure, colonial plunder, slavery."
+ ],
+ [
+  "alienation",
+  [
+   "alienation",
+   "estrangement"
+  ],
+  "The condition in which the products and activity of labour confront workers as something foreign that dominates them."
+ ],
+ [
+  "historical materialism",
+  [
+   "historical materialism",
+   "materialist conception of history"
+  ],
+  "Marx and Engels's view that the way a society produces its life shapes its politics, law and ideas, and that history moves through class struggle."
+ ],
+ [
+  "dialectics",
+  [
+   "dialectics",
+   "dialectic",
+   "dialectical"
+  ],
+  "A way of thinking about things as processes of change driven by their inner contradictions, taken from Hegel and turned materialist by Marx and Engels."
+ ],
+ [
+  "class struggle",
+  [
+   "class struggle",
+   "class struggles"
+  ],
+  "The conflict between classes with opposed interests, which the Manifesto calls the history of all hitherto existing society."
+ ],
+ [
+  "dictatorship of the proletariat",
+  [
+   "dictatorship of the proletariat",
+   "proletarian dictatorship"
+  ],
+  "The rule of the working class after it takes power, used to break the resistance of the bourgeoisie on the way to a classless society."
+ ],
+ [
+  "communism",
+  [
+   "communism"
+  ],
+  "A classless, stateless society without money or commodity production, in which the means of production are held in common."
+ ],
+ [
+  "utopian socialism",
+  [
+   "utopian socialism",
+   "utopian socialists",
+   "utopians"
+  ],
+  "The socialism of Saint-Simon, Fourier and Owen, who designed ideal societies instead of basing socialism on the class struggle."
+ ],
+ [
+  "revisionism",
+  [
+   "revisionism",
+   "revisionists",
+   "revisionist"
+  ],
+  "The current led by Eduard Bernstein that sought to revise Marxism into a programme of gradual reform."
+ ],
+ [
+  "opportunism",
+  [
+   "opportunism",
+   "opportunists",
+   "opportunist"
+  ],
+  "Giving up the aims of the movement for short-term gains or alliances."
+ ],
+ [
+  "social democracy",
+  [
+   "social democracy",
+   "social-democracy",
+   "social democrats",
+   "social-democrats"
+  ],
+  "Before 1914, the name of the Marxist workers' parties; afterwards, of the reformist parties that supported their own governments in the war."
+ ],
+ [
+  "Second International",
+  [
+   "second international"
+  ],
+  "The international of socialist parties founded in 1889, which collapsed in 1914 when most of its parties backed the war."
+ ],
+ [
+  "Comintern",
+  [
+   "comintern",
+   "communist international",
+   "third international"
+  ],
+  "The Communist International, founded in Moscow in 1919 to lead the world revolution; dissolved in 1943."
+ ],
+ [
+  "soviet",
+  [
+   "soviet",
+   "soviets"
+  ],
+  "A council of workers', soldiers' or peasants' delegates, first formed in Russia in 1905 and again in 1917."
+ ],
+ [
+  "imperialism",
+  [
+   "imperialism"
+  ],
+  "For Lenin, the stage of capitalism dominated by monopolies and finance capital, the export of capital and the division of the world among the great powers."
+ ],
+ [
+  "finance capital",
+  [
+   "finance capital"
+  ],
+  "Bank capital merged with industrial capital, in Hilferding's and Lenin's analysis."
+ ],
+ [
+  "labour aristocracy",
+  [
+   "labour aristocracy",
+   "labor aristocracy",
+   "aristocracy of labour"
+  ],
+  "A better-paid layer of workers seen as bought off by imperialist profits and inclined to reformism."
+ ],
+ [
+  "permanent revolution",
+  [
+   "permanent revolution"
+  ],
+  "The idea that the revolution must go on without pause from its democratic tasks to socialist ones, and spread internationally."
+ ],
+ [
+  "socialism in one country",
+  [
+   "socialism in one country"
+  ],
+  "The doctrine that socialism could be built in Russia alone, put forward by Stalin at the end of 1924, adopted by the party in 1925 and defended by Bukharin."
+ ],
+ [
+  "state capitalism",
+  [
+   "state capitalism"
+  ],
+  "Capitalist production in which the state owns and runs the means of production."
+ ],
+ [
+  "Bonapartism",
+  [
+   "bonapartism"
+  ],
+  "A regime that rises above the contending classes and rules through the executive and the army, named after the two Napoleons."
+ ],
+ [
+  "Paris Commune",
+  [
+   "paris commune",
+   "the commune"
+  ],
+  "The workers' government of Paris from March to May 1871, crushed by the French army. Marx saw in it the first form of workers' rule."
+ ],
+ [
+  "Lassalleans",
+  [
+   "lassalleans",
+   "lassallean",
+   "lassallians"
+  ],
+  "Followers of Ferdinand Lassalle, who looked to universal suffrage and state-aided cooperatives. They merged with the Eisenachers at Gotha in 1875."
+ ],
+ [
+  "Eisenachers",
+  [
+   "eisenachers"
+  ],
+  "The Social Democratic Workers' Party founded at Eisenach in 1869 by Bebel and Liebknecht, closer to Marx than the Lassalleans."
+ ],
+ [
+  "Junkers",
+  [
+   "junkers",
+   "junker"
+  ],
+  "The landowning nobility of Prussia, east of the Elbe."
+ ],
+ [
+  "Jacobins",
+  [
+   "jacobins",
+   "jacobin"
+  ],
+  "The radical party of the French Revolution, led by Robespierre in 1793 and 1794."
+ ],
+ [
+  "Thermidor",
+  [
+   "thermidor"
+  ],
+  "The fall of Robespierre in July 1794 and the turn to the right that followed; later used for the counter-revolution inside a revolution."
+ ],
+ [
+  "reformism",
+  [
+   "reformism",
+   "reformist",
+   "reformists"
+  ],
+  "The belief that socialism can be reached through gradual reforms within capitalism, without revolution."
+ ],
+ [
+  "ideology",
+  [
+   "ideology"
+  ],
+  "For Marx, the ideas through which a class sees and justifies its position; the ruling ideas of each age are the ideas of its ruling class."
+ ]
 ]

@@ -512,6 +512,8 @@ def parse(text, lang):
         if len(lines) == 1:
             if TOCLINE.search(lines[0]):
                 items.append(('pre', lines[0].rstrip()))
+            elif re.fullmatch(r'\s{20,}[A-Z]\.(?: [A-Z]\.)+', lines[0]):
+                items.append(('sig', one))     # a signature of initials, set to the right
             elif re.match(r'\[\d+\] ', one):
                 items.append(('p', one))       # a note, even when it is short and in capitals
             elif (len(one) <= 80 or (len(one) <= 170 and CHAP.match(one.replace('_', '')))) and is_caps(one.replace('_', '')):
@@ -1030,7 +1032,7 @@ def build_reader(a, w, byslug, others):
     nnotes = sum(1 for kk, v in items if kk == 'p' and NOTE_RE.match(v))
     nh2 = sum(1 for _, l in toc if not l[:1] in ' \xa0')
     facts = [f'{nwords:,} words', f'{nh2} chapters' if nh2 > 1 else '', f'{rd_minutes(round(nwords / 230))} reading',
-             f'{rd_minutes(round(nwords / 160))} listening', f'{nnotes:,} notes' if nnotes else '', 'English' if lang == 'en' else 'Deutsch']
+             f'{rd_minutes(round(nwords / 160))} listening', f'{nnotes:,} notes' if nnotes else '', {'en': 'English', 'de': 'Deutsch', 'fr': 'Français'}.get(lang, lang)]
     de = (f'<a class="dk-btn alt" href="{WK_URL}{w["de"]}/">German original</a><a class="dk-btn alt" href="/archive/compare/{w["id"]}/">Compare with the German</a>') if w.get('de') else ''
     actions = (f'<a class="dk-btn" href="#p1" data-rd-start>Start reading</a><button type="button" class="dk-btn alt" data-rd-listen>▶ Listen</button>'
                f'<a class="dk-btn alt" href="{epub}" download>EPUB</a><button type="button" class="dk-btn alt" data-rd-print>PDF</button>'
@@ -1050,7 +1052,7 @@ def build_reader(a, w, byslug, others):
         body = body.replace('</aside>', ent_side + '</aside>', 1) if '<aside class="rd-side">' in body else body
         body = body.replace('<details class="toc-m">', ent_mob + '<details class="toc-m">', 1) if '<details class="toc-m">' in body else body
     out = page(title, desc, w['path'], body, reader=True, head=READ_PREFS,
-               scripts=f'<script src="/assets/neural.js?v={_v("assets/neural.js")}" defer></script>\n<script src="/assets/tia-reader.js?v={READER_JS_V}" defer></script>\n')
+               scripts=f'<script src="/assets/neural.js?v={_v("assets/neural.js")}" defer></script>\n<script src="/assets/tia-reader.js?v={READER_JS_V}" defer></script>\n<script src="/assets/galaxy-near.js?v={_v("assets/galaxy-near.js")}" defer></script>\n')
     (folder / 'index.html').write_text(out, encoding='utf-8')
     return nwords
 
@@ -1749,7 +1751,7 @@ def build_search_index(authors, works, nm=None):
             out.append({'t': i['t'], 's': i['p'], 'y': str(i['y']), 'u': '/atlas/#' + i['id'], 'c': kc[i['k']], 'g': 'Atlas'})
     for r in json.loads((ROOT / 'assets' / 'atlas_regions.json').read_text(encoding='utf-8')):
         out.append({'t': r['n'], 's': f"{r['y0']}–{'today' if r['y1'] >= 2026 else r['y1']}", 'y': str(r['y0']), 'u': '/atlas/#t-' + r['id'], 'c': r['c'], 'g': 'Territories'})
-    for t, u in [('Archive · Index of Marxists', '/archive/'), ('Atlas', '/atlas/'), ('Watch', '/watch/'), ('Dispatches', '/dispatches/'), ('Arcade', '/arcade/'),
+    for t, u in [('Archive · Index of Marxists', '/archive/'), ('Atlas', '/atlas/'), ('Watch', '/watch/'), ('Dispatches', '/dispatches/'), ('Experiments', '/experiments/'), ('Arcade games', '/experiments/#games'),
                  ('Shop', '/shop/'), ('About', '/about/'), ('The app', '/app/'), ('Timeline', '/timeline/'), ('Reading circles', '/circle/'), ('Make a poster or wallpaper', '/make/'), ('Influence map', '/archive/network/'), ('Word trends', '/archive/trends/'), ("Whose line? The daily quote game", '/arcade/whose-line/'), ('Where would you have stood? The test', '/arcade/where-would-you-stand/'), ('How much of your day is unpaid? Calculator', '/unpaid/'), ('Tools', '/toolkit/'), ('Labour-time pricer', '/labour/'), ('Strike fund calculator', '/strike/'), ('Protest safety', '/safety/'), ('Samizdat press: print a booklet', '/press/'), ('Share a text offline', '/share/'), ('Anatomy of an uprising', '/uprisings/'), ('The Paris Commune, day by day', '/uprisings/paris-commune-1871/'), ('October 1917, hour by hour', '/uprisings/october-1917/'), ('The German Revolution, 1918–19', '/uprisings/german-revolution-1918/'), ('The occupation of the factories, 1920', '/uprisings/turin-1920/'), ('Planning engine: plan the economy', '/plan/'), ('The galaxy: every paragraph by meaning', '/archive/galaxy/'), ('Posters', '/#posters'), ('The world revolution, imagined', '/atlas/#revolution'), ('German originals of Marx and Engels', WK_URL)]:
         out.append({'t': t, 's': '', 'y': '', 'u': u, 'c': RED, 'g': 'Pages'})
     for t, s, u in [('Dark theme', 'Setting', '#do-theme-dark'), ('Light theme', 'Setting', '#do-theme-light'), ('Paper theme', 'Setting', '#do-theme-paper'),
@@ -1761,7 +1763,7 @@ def build_search_index(authors, works, nm=None):
 
 
 def build_sitemap(authors, works, cols, ws=(), nm=None):
-    urls = ['/', '/archive/', '/atlas/', '/watch/', '/dispatches/', '/arcade/', '/arcade/plan1/', '/arcade/behind-jupiter/', '/arcade/red-moon/', '/arcade/wither/', '/arcade/all-power/', '/shop/', '/about/', '/app/', '/timeline/', '/circle/', '/make/', '/archive/network/', '/archive/trends/', '/arcade/whose-line/', '/arcade/where-would-you-stand/', '/unpaid/', '/toolkit/', '/labour/', '/strike/', '/safety/', '/share/', '/uprisings/', '/uprisings/paris-commune-1871/', '/uprisings/october-1917/', '/uprisings/german-revolution-1918/', '/uprisings/turin-1920/', '/plan/', '/archive/galaxy/']
+    urls = ['/', '/archive/', '/atlas/', '/watch/', '/dispatches/', '/experiments/', '/arcade/plan1/', '/arcade/behind-jupiter/', '/arcade/red-moon/', '/arcade/wither/', '/arcade/all-power/', '/shop/', '/about/', '/app/', '/timeline/', '/circle/', '/make/', '/archive/network/', '/archive/trends/', '/arcade/whose-line/', '/arcade/where-would-you-stand/', '/unpaid/', '/toolkit/', '/labour/', '/strike/', '/safety/', '/share/', '/uprisings/', '/uprisings/paris-commune-1871/', '/uprisings/october-1917/', '/uprisings/german-revolution-1918/', '/uprisings/turin-1920/', '/plan/', '/archive/galaxy/']
     urls += [a['url'] for a in authors]
     urls += [a['url'] + 'works/' for a in authors if a.get('bib')]
     urls += [w['path'] for w in sorted(works.values(), key=lambda w: w['id']) if w['kind'] == 'hosted']
@@ -2821,14 +2823,14 @@ def build_whoseline(works, byslug):
     (ROOT / 'assets' / 'whose.json').write_text(json.dumps({'a': authors, 'p': puzzles}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     body = f"""<div class="dk-main">
   <section class="dk-hero ab-wrap">
-    <p class="dk-kick" style="color: #B48CFF">{dm('#B48CFF')}Arcade · Daily{dm('#B48CFF')}</p>
+    <p class="dk-kick" style="color: #B48CFF">{dm('#B48CFF')}Experiments · Daily{dm('#B48CFF')}</p>
     <h1 class="dk-h1">Whose line?</h1>
     <p class="dk-lede">A new passage from the archive every day. Guess who wrote it in five tries; every wrong guess gives you a clue.</p>
   </section>
   <section class="dk-sec ab-wrap"><div class="wl" id="wl"><p class="wl-load">Loading today's line…</p></div></section>
 </div>"""
-    out = page("Whose line? · TIA Arcade", 'A daily game: guess which Marxist wrote the passage, in five tries.', '/arcade/whose-line/', body,
-               css=ABOUT_CSS + WL_CSS, script=False, active='Arcade', scripts='<script src="/assets/whose.js?v=' + _v('assets/whose.js') + '" defer></script>\n')
+    out = page("Whose line? · TIA Experiments", 'A daily game: guess which Marxist wrote the passage, in five tries.', '/arcade/whose-line/', body,
+               css=ABOUT_CSS + WL_CSS, script=False, active='Experiments', scripts='<script src="/assets/whose.js?v=' + _v('assets/whose.js') + '" defer></script>\n')
     d = ROOT / 'arcade' / 'whose-line'
     d.mkdir(parents=True, exist_ok=True)
     (d / 'index.html').write_text(out, encoding='utf-8')
@@ -3232,7 +3234,7 @@ def build_stand(works, byslug):
     data = json.dumps({'cur': cur, 'q': qs}, ensure_ascii=False).replace('<', '\\u003c')
     body = f"""<div class="dk-main">
   <section class="dk-hero ab-wrap">
-    <p class="dk-kick" style="color: #B48CFF">{dm('#B48CFF')}Arcade · Test{dm('#B48CFF')}</p>
+    <p class="dk-kick" style="color: #B48CFF">{dm('#B48CFF')}Experiments · Test{dm('#B48CFF')}</p>
     <h1 class="dk-h1">Where would you have stood?</h1>
     <p class="dk-lede">Fifteen turning points in the history of the movement, from the Hague in 1872 to the Second World War. Choose what you would have done, and see which current of Marxism (or anarchism) you are closest to. Every answer links to the texts in which it was argued.</p>
   </section>
@@ -3240,7 +3242,7 @@ def build_stand(works, byslug):
 </div>
 <script id="sd-data" type="application/json">{data}</script>"""
     out = page('Where would you have stood? · TIA', 'Fifteen turning points in the history of Marxism: choose your side and find the current you are closest to.',
-               '/arcade/where-would-you-stand/', body, css=ABOUT_CSS + STAND_CSS, script=False, active='Arcade', scripts='<script src="/assets/stand.js?v=' + _v('assets/stand.js') + '" defer></script>\n')
+               '/arcade/where-would-you-stand/', body, css=ABOUT_CSS + STAND_CSS, script=False, active='Experiments', scripts='<script src="/assets/stand.js?v=' + _v('assets/stand.js') + '" defer></script>\n')
     p = ROOT / 'arcade' / 'where-would-you-stand'
     p.mkdir(parents=True, exist_ok=True)
     (p / 'index.html').write_text(out, encoding='utf-8')
@@ -3779,9 +3781,7 @@ def build_uprisings():
     return len(ups)
 
 
-TOOLS = [('/plan/', 'Planning engine', 'Plan the real US economy: choose what to make and see the labour it takes.', '#FF2A2A'),
-         ('/archive/galaxy/', 'The galaxy', 'Every paragraph in the archive placed in 3D by meaning, with search by meaning.', '#B48CFF'),
-         ('/make/', 'Poster maker', 'A line from the archive or your own words, as a poster or wallpaper.', '#FF2A2A'),
+TOOLS = [('/make/', 'Poster maker', 'A line from the archive or your own words, as a poster or wallpaper.', '#FF2A2A'),
          ('/press/', 'Samizdat press', 'Print any text as a folded A5 booklet with a cover.', '#EDE6DC'),
          ('/share/', 'Share offline', 'Pass a text from phone to phone with no internet, through a stream of codes.', '#34CFB0'),
          ('/labour/', 'Labour-time pricer', 'What a price stands for in hours of work, country by country.', '#F2C14E'),
@@ -3820,8 +3820,24 @@ PLAN_CSS = """
 .pl { display: grid; grid-template-columns: minmax(260px, 340px) 1fr; gap: 28px; align-items: start; }
 @media (max-width: 860px) { .pl { grid-template-columns: 1fr; } }
 .pl-pre { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
-.pl-pre button, .pl-scale button { padding: 7px 11px; border: 1px solid #3A3A3A; background: #0D0D0D; color: #EDE6DC; font: 12px/1.2 var(--mono, ui-monospace, monospace); letter-spacing: 0.04em; cursor: pointer; }
-.pl-pre button:hover, .pl-scale button:hover { border-color: #FF2A2A; color: #FFFFFF; }
+.pl-share { margin: 18px 0 0; }
+.pl-h { width: 100%; border-collapse: collapse; margin: 12px 0; font: 13px var(--mono, ui-monospace, monospace); color: #EDE6DC; }
+.pl-h th, .pl-h td { padding: 6px 8px; border-bottom: 1px solid #1F1F1F; text-align: right; white-space: nowrap; }
+.pl-h thead th { font-size: 11px; font-weight: 400; color: #8A7B75; text-transform: uppercase; letter-spacing: 0.06em; }
+.pl-h tbody th { text-align: left; font-weight: 400; border-left: 3px solid var(--c); }
+.pl-h td button { width: 34px; height: 30px; margin: 0 1px; border: 1px solid #3A3A3A; background: #0D0D0D; color: #EDE6DC; font: 12px var(--mono, ui-monospace, monospace); cursor: pointer; }
+.pl-h input { width: 58px; height: 30px; margin: 0 2px; text-align: center; background: #000; color: #FFFFFF; border: 1px solid #3A3A3A; font: 14px var(--mono, ui-monospace, monospace); }
+.pl-h .b.ok { color: #34CFB0; } .pl-h .b.short { color: #FF2A2A; } .pl-h .b.over { color: #8A7B75; }
+@media (max-width: 700px) { .pl-h { display: block; overflow-x: auto; } .pl-h td button[data-d="-10"], .pl-h td button[data-d="10"] { display: none; } }
+.pl-hs { font: 16px/1.5 var(--serif); color: #CFC6BD; } .pl-hs b { color: #FFFFFF; font-weight: 600; }
+.pl-solve { padding: 9px 14px; border: 1px solid #FF2A2A; background: #FF2A2A; color: #000; font: 13px var(--mono, ui-monospace, monospace); cursor: pointer; }
+.pl-pre button[aria-pressed=true] { border-color: #FF2A2A; color: #FFFFFF; }
+.pl-unit { align-items: center; margin: 18px 0 0; }
+.pl-unit span { font: 12px var(--mono, ui-monospace, monospace); color: #A89C95; margin-right: 4px; }
+.pl-unit button[aria-pressed=true] { border-color: #FF2A2A; color: #FFFFFF; }
+#pl-copied { font: 12px var(--mono, ui-monospace, monospace); color: #34CFB0; }
+.pl-pre button, .pl-scale button, #pl-copy { padding: 7px 11px; border: 1px solid #3A3A3A; background: #0D0D0D; color: #EDE6DC; font: 12px/1.2 var(--mono, ui-monospace, monospace); letter-spacing: 0.04em; cursor: pointer; }
+.pl-pre button:hover, .pl-scale button:hover, #pl-copy:hover { border-color: #FF2A2A; color: #FFFFFF; }
 .pl-s { margin-bottom: 14px; padding-left: 10px; border-left: 3px solid var(--c); }
 .pl-s label { display: flex; justify-content: space-between; font: 13px/1.3 var(--mono, ui-monospace, monospace); color: #EDE6DC; }
 .pl-s label b { color: var(--c); font-weight: 400; }
@@ -3873,8 +3889,13 @@ def build_plan():
   </section>
   <section class="dk-sec ab-wrap">
     <h2 class="dk-h2">Where the work goes</h2>
-    <p class="pl-n">Wages paid across the whole chain of production, per $100 of each product bought for final use: the industry's own workers, and the workers who made what it used up.</p>
+    <p class="pl-n" id="pl-emb-note"></p>
     <div class="pl-emb" id="pl-emb"></div>
+  </section>
+  <section class="dk-sec ab-wrap">
+    <h2 class="dk-h2">Try it by hand</h2>
+    <p class="pl-n">A small economy where every good is made from the others. Balance it yourself so nothing runs short and nothing is wasted, then let the solver do it.</p>
+    <div class="pl-scale-box" id="pl-hand"></div>
   </section>
   <section class="dk-sec ab-wrap">
     <h2 class="dk-h2">Can it scale?</h2>
@@ -3887,15 +3908,15 @@ def build_plan():
   <section class="dk-sec ab-wrap"><div class="ab-prose">
     <h2>How it works</h2>
     <p>Every industry uses up the products of other industries. The input-output table records, for each dollar of output, how much each industry buys from each of the others: the steel in a car, the electricity in the steel, the coal in the electricity. Wassily Leontief built the first of these tables for the United States in the 1930s, and Soviet planners worked with the same mathematics under the name of material balances.</p>
-    <p>If <i>A</i> is that table and <i>y</i> is what society wants for its own use (food on tables, housing, hospitals, buses), then the total each industry must produce, <i>x</i>, has to cover <i>y</i> and also everything the industries use up making each other's inputs: <i>x</i> = <i>A</i><i>x</i> + <i>y</i>, so <i>x</i> = (<i>I</i> − <i>A</i>)<sup>−1</sup><i>y</i>. Labour is counted from what each industry pays its workers per dollar of output.</p>
+    <p>If <i>A</i> is that table and <i>y</i> is what society wants for its own use (food on tables, housing, hospitals, buses), then the total each industry must produce, <i>x</i>, has to cover <i>y</i> and also everything the industries use up making each other's inputs: <i>x</i> = <i>A</i><i>x</i> + <i>y</i>, so <i>x</i> = (<i>I</i> − <i>A</i>)<sup>−1</sup><i>y</i>. Labour is counted in hours actually worked: each industry's wage bill per dollar of output, turned into hours using the government's figures for hours worked in its sector. You can switch to counting wages instead.</p>
     <p>The scale test works the same equation by repetition: start from what is wanted, add what is needed to make it, then what is needed to make that, until the totals stop changing. Paul Cockshott and Allin Cottrell argued in <i>Towards a New Socialism</i> (1993) that methods like this put the plan for a whole economy within reach of ordinary computers.</p>
     <h2>What it leaves out</h2>
-    <p>This is a demonstration, not a plan. Wages stand in for hours of labour, and wages differ between industries, so skilled and well-paid work counts for more than its hours. The table is in money at 2019 prices, and at this level a whole industry is treated as one product. It assumes each industry keeps today's methods and that more output always takes the same inputs per unit, with no limits on machines, land or resources, and no growth or investment beyond what is in final use. Imports are counted as if they were made at home. The source table leaves the trade margins of wholesalers and some shops blank, so here those are counted as final use.</p>
-    <p class="pl-n">Data: US Bureau of Economic Analysis, 2019 Use table at summary level (public domain), as gathered in Umer Farooq's open input-output repository on GitHub.</p>
+    <p>This is a demonstration, not a plan. Hours are known for 18 broad sectors, not for each of the 71 industries, so industries in the same sector share an hourly rate. An hour of a surgeon's work counts the same as an hour of a cleaner's; Marx treated skilled labour as a multiple of simple labour, and this leaves that out. The table is in money at 2019 prices, and at this level a whole industry is treated as one product. It assumes each industry keeps today's methods and that more output always takes the same inputs per unit, with no limits on machines, land or resources, and no growth or investment beyond what is in final use. Imports are counted as if they were made at home. The source table leaves the trade margins of wholesalers and some shops blank, so here those are counted as final use.</p>
+    <p class="pl-n">Data: US Bureau of Economic Analysis, 2019 Use table at summary level (public domain), as gathered in Umer Farooq's open input-output repository on GitHub. Hours worked: BEA NIPA Table 6.9D, 2019, through FRED.</p>
   </div></section>
 </div>"""
     out = page('Planning engine · TIA', 'Plan the real US economy: choose what to produce and see what every industry must make and how much labour it takes.',
-               '/plan/', body, css=ABOUT_CSS + PLAN_CSS, script=False, active=None, scripts='<script src="/assets/plan.js?v=' + _v('assets/plan.js') + '" defer></script>\n')
+               '/plan/', body, css=ABOUT_CSS + PLAN_CSS, script=False, active='Experiments', scripts='<script src="/assets/plan.js?v=' + _v('assets/plan.js') + '" defer></script>\n')
     p = ROOT / 'plan'
     p.mkdir(exist_ok=True)
     (p / 'index.html').write_text(out, encoding='utf-8')
@@ -3964,7 +3985,7 @@ def build_galaxy_page():
   </div></section>
 </div>"""
     out = page('The galaxy · TIA', 'Eighteen thousand paragraphs of Marxist and philosophical writing, placed in 3D by meaning. Fly through it and search by meaning.',
-               '/archive/galaxy/', body, css=ABOUT_CSS + GALAXY_CSS, script=False, active='Archive', scripts='<script src="/assets/galaxy.js?v=' + _v('assets/galaxy.js') + '" defer></script>\n')
+               '/archive/galaxy/', body, css=ABOUT_CSS + GALAXY_CSS, script=False, active='Experiments', scripts='<script src="/assets/galaxy.js?v=' + _v('assets/galaxy.js') + '" defer></script>\n')
     p = ROOT / 'archive' / 'galaxy'
     p.mkdir(parents=True, exist_ok=True)
     (p / 'index.html').write_text(out, encoding='utf-8')
@@ -4854,7 +4875,7 @@ def reader_page(*, crumbs_html, colour, kick, title, sub, by_line, ed_html, fact
   <header class="rd-top" style="--c: {colour}">
     {bust}
     <p class="dk-kick rd-kick">{dm()}{kick}{dm()}</p>
-    <h1 class="rd-h1{' long' if len(title) > 64 else ''}"{' lang="de"' if lang == 'de' else ''}>{esc(title)}</h1>
+    <h1 class="rd-h1{' long' if len(title) > 64 else ''}"{f' lang="{lang}"' if lang != 'en' else ''}>{esc(title)}</h1>
     {sub}
     <p class="rd-by">{by_line}</p>
     <p class="rd-ed">{ed_html}</p>
@@ -4871,6 +4892,7 @@ def reader_page(*, crumbs_html, colour, kick, title, sub, by_line, ed_html, fact
       </article>
       <p class="rd-end">{end}</p>
       <nav class="rd-keep" id="rd-keep" aria-label="Keep reading" hidden><p class="lb">{dm()}Keep reading</p><ul></ul></nav>
+      <aside class="rd-gx" id="rd-gx" aria-label="Near this text in the galaxy" hidden></aside>
       {pn}
     </div>
   </div>
@@ -4912,19 +4934,33 @@ ARCADE_LONG = {
 }
 
 
-def build_arcade():
+def build_experiments():
     rows = ''.join(f"""      <a class="ac-card" href="/arcade/{s}/" style="--c: {GAME_C[s]}">
         <span class="ac-shot"><img src="/assets/games/thumb_{s}.webp" alt="" width="800" height="450" loading="lazy"><span class="ac-rn" aria-hidden="true">{rn}</span></span>
         <span class="in"><b>{n}</b><span class="d">{esc(ARCADE_LONG[s][0])}</span><span class="m">{esc(ARCADE_LONG[s][1])}</span><span class="go">Play {n} →</span></span>
       </a>""" for s, rn, n, _, _ in GAMES_LIST)
+    NEW = [('/plan/', 'plan', 'P', '#FF2A2A', 'Planning engine', 'Plan the real US economy: 71 industries and every flow between them. Choose what society should make and see what every industry must produce and how many hours of work it takes. Share your plan as a link.', 'Real 2019 data · solves in under a millisecond', 'Plan the economy →'),
+           ('/archive/galaxy/', 'galaxy', 'G', '#B48CFF', 'The galaxy', 'Eighteen thousand paragraphs from over a hundred texts, placed in 3D by what they are about. Fly through it, click a star to read it, and search by meaning. Every text now ends with the passages nearest to it.', '3D · search by meaning on your device', 'Enter the galaxy →'),
+           ('/plan/#pl-hand', 'hand', 'H', '#F2C14E', 'Plan it by hand', 'A small economy where every good is made from the others. Balance it yourself so nothing runs short and nothing is wasted, then watch the solver do it in under a millisecond.', 'Puzzle · two levels · a few minutes', 'Try to balance it →'),
+           ('/archive/marx/communist-manifesto/', 'voice', 'V', '#34CFB0', 'Natural voices', 'Read-aloud with a neural voice in place of your device\'s robotic one. Turn it on in the Voice menu of any English text. It downloads about 90 MB once, then runs on your device.', 'Experimental · opt-in · English only', 'Listen to the Manifesto →')]
+    new_cards = ''.join(f"""
+      <a class="ac-card" href="{u}" style="--c: {c}">
+        <span class="ac-shot"><img src="/assets/games/thumb_{th}.webp" alt="" width="800" height="450" loading="lazy"><span class="ac-rn" aria-hidden="true">{rn}</span></span>
+        <span class="in"><b>{esc(n)}</b><span class="d">{esc(d)}</span><span class="m">{esc(m)}</span><span class="go">{esc(go)}</span></span>
+      </a>""" for u, th, rn, c, n, d, m, go in NEW)
     body = f"""<div class="dk-main">
   <section class="dk-hero">
-    <p class="dk-kick" style="color: #B48CFF">{dm('#B48CFF')}III · Arcade{dm('#B48CFF')}</p>
-    <h1 class="dk-h1">Arcade</h1>
-    <p class="dk-lede">A daily quote game and five browser games. Free, no account; your scores stay on your device.</p>
+    <p class="dk-kick" style="color: #B48CFF">{dm('#B48CFF')}IV · Experiments{dm('#B48CFF')}</p>
+    <h1 class="dk-h1">Experiments</h1>
+    <p class="dk-lede">Things we are trying: planning a real economy in your browser, a map of every idea in the archive, AI voices that run on your own device, and the games. Everything runs on your device; nothing is sent anywhere, and some of it is still rough.</p>
   </section>
   <section class="dk-sec">
-    {sec_head('I', 'Daily, tests and tools', 'A new line every day, a test of where you stand, and a calculator.', '#B48CFF')}
+    {sec_head('I', 'New', 'The newest experiments.', '#B48CFF')}
+    <div class="ac-list">{new_cards}
+    </div>
+  </section>
+  <section class="dk-sec">
+    {sec_head('II', 'Daily, tests and tools', 'A new line every day, a test of where you stand, and a calculator.', '#B48CFF')}
     <div class="ac-list">
       <a class="ac-card" href="/arcade/whose-line/" style="--c: #B48CFF">
         <span class="ac-shot"><img src="/assets/games/thumb_whose-line.webp" alt="" width="800" height="450" loading="lazy"><span class="ac-rn" aria-hidden="true">D</span></span>
@@ -4940,17 +4976,20 @@ def build_arcade():
       </a>
     </div>
   </section>
-  <section class="dk-sec">
-    {sec_head('II', 'The games', 'Each opens in this window.', '#B48CFF')}
+  <section class="dk-sec" id="games">
+    {sec_head('III', 'The games', 'Each opens in this window.', '#B48CFF')}
     <div class="ac-list">
 {rows}
     </div>
   </section>
 </div>"""
-    out = page('Arcade · Technical Invariance Authority',
-               'Five browser games from the Technical Invariance Authority: PLAN/1, Behind Jupiter, Red Moon Terminal, Wither and All Power. Free, no account.',
-               '/arcade/', body, css=ARCADE_CSS, script=False, active='Arcade')
-    (ROOT / 'arcade' / 'index.html').write_text(out, encoding='utf-8')
+    out = page('Experiments · Technical Invariance Authority',
+               'Experiments from the Technical Invariance Authority: a planning engine for the real economy, a 3D galaxy of the archive, natural AI voices, and five browser games.',
+               '/experiments/', body, css=ARCADE_CSS, script=False, active='Experiments')
+    (ROOT / 'experiments').mkdir(exist_ok=True)
+    (ROOT / 'experiments' / 'index.html').write_text(out, encoding='utf-8')
+    # the old address keeps working
+    (ROOT / 'arcade' / 'index.html').write_text('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Experiments</title><link rel="canonical" href="' + SITE + '/experiments/"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=/experiments/#games"></head><body style="background:#000;color:#EDE6DC;font-family:sans-serif"><p>The Arcade is now part of <a href="/experiments/#games" style="color:#FF2A2A">Experiments</a>.</p><script>location.replace("/experiments/#games")</script></body></html>\n', encoding='utf-8')
 
 
 def build_404():
@@ -5547,7 +5586,7 @@ def main():
     build_dispatches()
     build_about(byslug)
     build_app()
-    build_arcade()
+    build_experiments()
     build_404()
     build_shop()
     print(f'  on this day: {build_onthisday(authors, byslug):,} dated items')

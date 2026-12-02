@@ -171,7 +171,7 @@
   function close() { if (dlg) dlg.hidden = true; if (last && last.focus) last.focus(); }
 
   /* ---------- keyboard shortcuts ---------- */
-  var GO = { h: '/', a: '/archive/', t: '/atlas/', w: '/watch/', d: '/dispatches/', r: '/arcade/', s: '/shop/', l: '/timeline/', c: '/circle/', m: '/make/', p: '/app/', n: '/archive/network/', f: '/archive/trends/', b: '/about/' };
+  var GO = { h: '/', a: '/archive/', t: '/atlas/', w: '/watch/', d: '/dispatches/', r: '/experiments/', s: '/shop/', l: '/timeline/', c: '/circle/', m: '/make/', p: '/app/', n: '/archive/network/', f: '/archive/trends/', b: '/about/' };
   var KEYS = [['/', 'Search everything'], ['?', 'This panel'], ['g h', 'Home'], ['g a', 'Archive'], ['g t', 'Atlas'], ['g l', 'Timeline'], ['g n', 'Influence map'], ['g f', 'Word trends'],
     ['g r', 'Arcade'], ['g m', 'Make a poster'], ['g c', 'Reading circles'], ['g s', 'Shop'], ['g p', 'The app'], ['g b', 'About'], ['f', 'Focus mode, in a text'], ['Esc', 'Close']];
   var pend = 0, buf = '', KON = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'], kon = 0;

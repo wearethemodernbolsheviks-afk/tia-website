@@ -9,7 +9,7 @@
   function bn(m) { var b = m / 1e6; return b >= 1 ? '$' + b.toFixed(2) + ' trillion' : '$' + Math.round(m / 1e3).toLocaleString() + ' billion'; }
 
   fetch('/assets/plan/us2019.json').then(function (r) { return r.json(); }).then(function (D) {
-    var n = D.codes.length, G = D.groups, A = D.A, l = D.l, fd = D.fd.map(function (v) { return Math.max(0, v); });
+    var HT = D.hours_total || 260.5e9, n = D.codes.length, G = D.groups, A = D.A, LW = D.l, LH = D.h || D.l, l = LH, unit = D.h ? 'hours' : 'wages', fd = D.fd.map(function (v) { return Math.max(0, v); });
     var compTotal = D.comp.reduce(function (a, b) { return a + b; }, 0);
     // LU of (I − A), once
     var M = [], i, j, k;
@@ -29,12 +29,27 @@
       return x;
     }
     // labour embodied per dollar of each product: v = l (I − A)⁻¹, by solving the transposed system with the identity's columns
-    var embodied = new Float64Array(n);
-    (function () { for (var c = 0; c < n; c++) { var e = new Float64Array(n); e[c] = 1; var col = solve(e), s = 0; for (var r = 0; r < n; r++) s += l[r] * col[r]; embodied[c] = s; } })();
-    var x0 = solve(fd), L0 = 0; for (i = 0; i < n; i++) L0 += l[i] * x0[i];
+    var embH = new Float64Array(n), embW = new Float64Array(n);
+    (function () { for (var c = 0; c < n; c++) { var e = new Float64Array(n); e[c] = 1; var col = solve(e), s = 0, w = 0; for (var r = 0; r < n; r++) { s += LH[r] * col[r]; w += LW[r] * col[r]; } embH[c] = s; embW[c] = w; } })();
+    var embodied = embH;
+    var x0 = solve(fd), L0 = 0;
+    function base() { L0 = 0; for (i = 0; i < n; i++) L0 += l[i] * x0[i]; }
+    base();
 
     // the controls
     var share = G.map(function () { return 100; });
+    // a plan lives in the address: #health=150&military=0 (groups left out stay at 100%)
+    function fromHash() {
+      var h = location.hash.slice(1); if (!h) return false;
+      var got = false;
+      h.split('&').forEach(function (kv) { var m = kv.split('='), gi = G.findIndex(function (g) { return g[0] === m[0]; }), v = parseInt(m[1], 10); if (gi >= 0 && v >= 0 && v <= 200) { share[gi] = Math.round(v / 5) * 5; got = true; } });
+      return got;
+    }
+    function toHash() {
+      var parts = []; G.forEach(function (g, gi) { if (share[gi] !== 100) parts.push(g[0] + '=' + share[gi]); });
+      try { history.replaceState(null, '', parts.length ? '#' + parts.join('&') : location.pathname); } catch (e) {}
+    }
+    var shared = fromHash();
     var PRESETS = {
       today: { label: 'As it is', v: {} },
       disarm: { label: 'Disarm', v: { military: 0 } },
@@ -46,10 +61,18 @@
     ctl.innerHTML = '<div class="pl-pre" role="group" aria-label="Start from">' + Object.keys(PRESETS).map(function (k) { return '<button type="button" data-p="' + k + '">' + esc(PRESETS[k].label) + '</button>'; }).join('') + '</div>' +
       G.map(function (g, gi) {
         var base = 0; for (i = 0; i < n; i++) if (D.group[i] === gi) base += fd[i];
-        return '<div class="pl-s" style="--c:' + g[2] + '"><label for="pl-' + g[0] + '"><span>' + esc(g[1]) + '</span><b id="pl-v-' + g[0] + '">100%</b></label><input type="range" id="pl-' + g[0] + '" min="0" max="200" step="5" value="100" data-g="' + gi + '"><small>' + bn(base) + ' of final use today</small></div>';
-      }).join('');
+        return '<div class="pl-s" style="--c:' + g[2] + '"><label for="pl-' + g[0] + '"><span>' + esc(g[1]) + '</span><b id="pl-v-' + g[0] + '">100%</b></label><input type="range" id="pl-' + g[0] + '" min="0" max="200" step="5" value="' + share[gi] + '" data-g="' + gi + '"><small>' + bn(base) + ' of final use today</small></div>';
+      }).join('') + (D.h ? '<div class="pl-pre pl-unit" role="group" aria-label="Count labour as"><span>Count labour as</span><button type="button" data-u="hours" aria-pressed="true">Hours worked</button><button type="button" data-u="wages" aria-pressed="false">Wages paid</button></div>' : '') + '<p class="pl-share"><button type="button" id="pl-copy">Copy a link to this plan</button> <span id="pl-copied" aria-live="polite"></span></p>';
+    $('pl-copy').addEventListener('click', function () {
+      toHash(); var u = location.href, ok = function () { $('pl-copied').textContent = 'Copied.'; setTimeout(function () { $('pl-copied').textContent = ''; }, 2500); };
+      if (navigator.share && matchMedia('(pointer: coarse)').matches) navigator.share({ title: 'My plan for the economy', url: u }).catch(function () {});
+      else if (navigator.clipboard) navigator.clipboard.writeText(u).then(ok, function () { prompt('Copy this link', u); }); else prompt('Copy this link', u);
+    });
     ctl.addEventListener('input', function (e) { var gi = e.target.getAttribute('data-g'); if (gi == null) return; share[+gi] = +e.target.value; run(); });
     ctl.addEventListener('click', function (e) {
+      var u = e.target.closest('[data-u]');
+      if (u) { unit = u.getAttribute('data-u'); l = unit === 'hours' ? LH : LW; embodied = unit === 'hours' ? embH : embW; base();
+        ctl.querySelectorAll('[data-u]').forEach(function (x) { x.setAttribute('aria-pressed', x === u ? 'true' : 'false'); }); run(); emb(); return; }
       var b = e.target.closest('[data-p]'); if (!b) return; var p = PRESETS[b.getAttribute('data-p')].v;
       G.forEach(function (g, gi) { share[gi] = p[g[0]] != null ? p[g[0]] : 100; $('pl-' + g[0]).value = share[gi]; });
       run();
@@ -61,6 +84,7 @@
       var x = solve(y), L = 0; for (i = 0; i < n; i++) L += l[i] * x[i];
       var ms = performance.now() - t0;
       G.forEach(function (g, gi) { $('pl-v-' + g[0]).textContent = share[gi] + '%'; });
+      toHash();
       // labour by group, today and in the plan
       var lg = G.map(function () { return 0; }), lg0 = G.map(function () { return 0; });
       for (i = 0; i < n; i++) { lg[D.group[i]] += l[i] * x[i]; lg0[D.group[i]] += l[i] * x0[i]; }
@@ -70,8 +94,9 @@
       var up = ch.filter(function (c) { return c[1] > 1.005; }).slice(0, 6), down = ch.filter(function (c) { return c[1] < 0.995; }).slice(-6).reverse();
       var pct = L / L0 * 100, free = 100 - pct;
       $('pl-out').innerHTML =
-        '<p class="pl-big">This plan needs <b>' + pct.toFixed(1) + '%</b> of the labour the economy uses today.</p>' +
-        '<p class="pl-sub">' + (free > 0.5 ? 'The rest, ' + free.toFixed(1) + '%, could go to shorter hours or to raising other targets.' : free < -0.5 ? 'It needs ' + (-free).toFixed(1) + '% more labour than today: longer hours, more workers or more productive methods.' : 'About the same labour as today.') +
+        '<p class="pl-big">This plan needs <b>' + pct.toFixed(1) + '%</b> of the ' + (unit === 'hours' ? 'hours of work' : 'labour, counted in wages,') + ' the economy uses today.</p>' +
+        (unit === 'hours' ? '<p class="pl-sub">' + (L / L0 * HT / 1e9).toFixed(0) + ' billion hours a year, against ' + (HT / 1e9).toFixed(0) + ' billion worked in 2019: ' + (free > 0.5 ? 'a working week of about ' + (40 * pct / 100).toFixed(1) + ' hours instead of 40, for the same workforce.' : free < -0.5 ? 'about ' + (40 * pct / 100).toFixed(1) + ' hours a week instead of 40, unless more people work or methods improve.' : 'about the same working week.') + '</p>' : '') +
+        '<p class="pl-sub">' + (unit === 'hours' ? '' : free > 0.5 ? 'The rest, ' + free.toFixed(1) + '%, could go to shorter hours or to raising other targets.' : free < -0.5 ? 'It needs ' + (-free).toFixed(1) + '% more labour than today: longer hours, more workers or more productive methods.' : 'About the same labour as today.') +
         ' Solved for all 71 industries in ' + (ms < 1 ? 'under a millisecond' : ms.toFixed(1) + ' ms') + '.</p>' +
         '<h3>Labour by sector of final use, today and in the plan</h3><ul class="pl-bars">' + G.map(function (g, gi) {
           return '<li style="--c:' + g[2] + '"><span>' + esc(g[1]) + '</span><span class="tr"><i class="t" style="width:' + (lg0[gi] / mx * 100).toFixed(1) + '%"></i><i class="p" style="width:' + (lg[gi] / mx * 100).toFixed(1) + '%"></i></span><em>' + (lg0[gi] ? Math.round(lg[gi] / lg0[gi] * 100) : 0) + '%</em></li>';
@@ -81,11 +106,17 @@
         '<p class="pl-n">Each industry\'s output includes everything the others need from it: cutting arms also cuts the steel, chips and fuel that went into them.</p>';
     }
     run();
+    if (shared) box.scrollIntoView({ block: 'start' });
+    addEventListener('hashchange', function () { G.forEach(function (g, gi) { share[gi] = 100; }); fromHash(); G.forEach(function (g, gi) { $('pl-' + g[0]).value = share[gi]; }); run(); });
 
     // labour embodied per $100 of each product
-    var order = Array.from({ length: n }, function (_, q) { return q; }).sort(function (a, b) { return embodied[b] - embodied[a]; });
-    var row = function (q) { return '<li><span>' + esc(D.names[q]) + '</span><b>$' + (embodied[q] * 100).toFixed(0) + '</b></li>'; };
-    $('pl-emb').innerHTML = '<div><h3>Most labour per $100</h3><ol>' + order.slice(0, 6).map(row).join('') + '</ol></div><div><h3>Least labour per $100</h3><ol>' + order.slice(-6).reverse().map(row).join('') + '</ol></div>';
+    function emb() {
+      var order = Array.from({ length: n }, function (_, q) { return q; }).filter(function (q) { return x0[q] > 1000; }).sort(function (a, b) { return embodied[b] - embodied[a]; });
+      var row = function (q) { var v = embodied[q] * 100; return '<li><span>' + esc(D.names[q]) + '</span><b>' + (unit === 'hours' ? (v * 60 >= 90 ? v.toFixed(1) + ' h' : Math.round(v * 60) + ' min') : '$' + v.toFixed(0)) + '</b></li>'; };
+      $('pl-emb').innerHTML = '<div><h3>Most labour per $100</h3><ol>' + order.slice(0, 6).map(row).join('') + '</ol></div><div><h3>Least labour per $100</h3><ol>' + order.slice(-6).reverse().map(row).join('') + '</ol></div>';
+      var t = $('pl-emb-note'); if (t) t.textContent = unit === 'hours' ? 'Hours of work across the whole chain of production for each $100 of a product bought for final use: the industry\'s own workers, and the workers who made everything it used up.' : 'Wages paid across the whole chain of production for each $100 of a product bought for final use: the industry\'s own workers, and the workers who made everything it used up.';
+    }
+    emb();
   }).catch(function () { $('pl-out').innerHTML = '<p>The data could not be loaded.</p>'; });
 
   /* the scale test: a synthetic economy, solved by iteration (x ← A x + y) */
@@ -111,4 +142,62 @@
       out.innerHTML = '<b>' + N.toLocaleString() + ' industries</b>, ' + (N * K).toLocaleString() + ' supply links: a complete, balanced plan in <b>' + (ms < 1000 ? Math.round(ms) + ' ms' : (ms / 1000).toFixed(2) + ' s') + '</b> on this device (' + it + ' rounds of iteration; building the economy took ' + Math.round(built) + ' ms).';
     }, 30);
   });
+})();
+
+/* By hand: balance a tiny economy yourself, then let the solver do it */
+(function () {
+  'use strict';
+  var box = document.getElementById('pl-hand'); if (!box) return;
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var LEVELS = [
+    { name: 'Four goods', goods: ['Grain', 'Coal', 'Steel', 'Power'], col: ['#F2C14E', '#8A93B8', '#EDE6DC', '#FF6B3D'],
+      // A[i][j]: units of good i used up to make one unit of good j
+      A: [[0, 0, 0, 0], [0, 0, 0.4, 0.5], [0.05, 0.1, 0, 0.05], [0.1, 0.1, 0.2, 0]], y: [100, 10, 20, 30] },
+    { name: 'Seven goods', goods: ['Grain', 'Coal', 'Steel', 'Power', 'Cloth', 'Machines', 'Transport'], col: ['#F2C14E', '#8A93B8', '#EDE6DC', '#FF6B3D', '#FF4FA3', '#4DA3FF', '#B48CFF'],
+      A: [[0, 0, 0, 0, 0.1, 0, 0], [0, 0, 0.4, 0.5, 0, 0, 0.05], [0.02, 0.05, 0, 0.02, 0, 0.5, 0.05], [0.08, 0.1, 0.2, 0, 0.1, 0.1, 0.05],
+          [0, 0, 0, 0, 0, 0, 0], [0.05, 0.1, 0.1, 0.1, 0.05, 0, 0.1], [0.1, 0.15, 0.1, 0, 0.05, 0.05, 0]], y: [120, 15, 10, 40, 60, 20, 30] }
+  ];
+  var L, x, moves, t0, done, lv = 0;
+  function used(i) { var s = 0; for (var j = 0; j < x.length; j++) s += L.A[i][j] * x[j]; return s; }
+  function solve() { // x = Ax + y by repetition, the same method as the scale test
+    var n = x.length, v = L.y.slice(), it = 0, d = 1;
+    while (d > 1e-9 && it < 1000) { var nv = L.y.slice(); for (var i = 0; i < n; i++) for (var j = 0; j < n; j++) nv[i] += L.A[i][j] * v[j]; d = 0; for (i = 0; i < n; i++) d += Math.abs(nv[i] - v[i]); v = nv; it++; }
+    return v;
+  }
+  function start(k) {
+    lv = k; L = LEVELS[k]; x = L.y.map(function (v) { return v; }); moves = 0; t0 = 0; done = false;
+    box.innerHTML = '<div class="pl-pre" role="group" aria-label="Level">' + LEVELS.map(function (q, i) { return '<button type="button" data-lv="' + i + '" aria-pressed="' + (i === k) + '">' + q.name + '</button>'; }).join('') + '</div>' +
+      '<table class="pl-h"><thead><tr><th>Good</th><th>Make</th><th>Industry uses</th><th>For people</th><th>Left over</th></tr></thead><tbody>' +
+      L.goods.map(function (g, i) { return '<tr style="--c:' + L.col[i] + '"><th>' + esc(g) + '</th><td><button type="button" data-d="-10" data-i="' + i + '" aria-label="' + esc(g) + ' minus 10">−10</button><button type="button" data-d="-1" data-i="' + i + '" aria-label="' + esc(g) + ' minus 1">−</button><input type="number" min="0" max="999" step="1" data-i="' + i + '" aria-label="Make ' + esc(g) + '"><button type="button" data-d="1" data-i="' + i + '" aria-label="' + esc(g) + ' plus 1">+</button><button type="button" data-d="10" data-i="' + i + '" aria-label="' + esc(g) + ' plus 10">+10</button></td><td class="u"></td><td>' + L.y[i] + '</td><td class="b"></td></tr>'; }).join('') +
+      '</tbody></table><p class="pl-hs" aria-live="polite"></p><p><button type="button" class="pl-solve">Let the solver do it</button></p>';
+    draw();
+  }
+  function draw() {
+    var ok = true;
+    L.goods.forEach(function (g, i) {
+      var row = box.querySelectorAll('.pl-h tbody tr')[i], u = used(i), b = x[i] - u - L.y[i]; if (Math.abs(b) < 0.05) b = 0;
+      var inp = row.querySelector('input'); if (document.activeElement !== inp) inp.value = Math.round(x[i]);
+      row.querySelector('.u').textContent = u.toFixed(1);
+      var bc = row.querySelector('.b'); bc.textContent = (b > 0 ? '+' : '') + b.toFixed(1);
+      var good = Math.abs(b) <= 1; bc.className = 'b ' + (good ? 'ok' : b < 0 ? 'short' : 'over'); if (!good) ok = false;
+    });
+    var st = box.querySelector('.pl-hs');
+    if (done) return;
+    if (ok && moves) { done = true; var s = Math.round((performance.now() - t0) / 1000); st.innerHTML = '<b>Balanced.</b> Every good is within one unit, in ' + moves + (moves === 1 ? ' move' : ' moves') + ' and ' + s + (s === 1 ? ' second.' : ' seconds.') + ' Now see how long the solver takes.'; }
+    else st.textContent = moves ? 'Shortages in red, waste in grey. Get every row within one unit of zero.' : 'Set how much of each good to make. Every good uses up others: making more steel needs more coal and power, which need more steel. Get every "left over" within one unit of zero.';
+  }
+  function set(i, v) { if (!t0) t0 = performance.now(); x[i] = Math.max(0, Math.min(999, v)); moves++; draw(); }
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.hasAttribute('data-lv')) { start(+b.getAttribute('data-lv')); return; }
+    if (b.hasAttribute('data-d')) { var i = +b.getAttribute('data-i'); set(i, Math.round(x[i]) + +b.getAttribute('data-d')); return; }
+    if (b.classList.contains('pl-solve')) {
+      var t = performance.now(), v = solve(), ms = performance.now() - t, from = x.slice(), k = 0, wasDone = done, m = moves;
+      done = true;
+      (function step() { k += 1 / 20; var f = Math.min(1, k); x = from.map(function (a, q) { return a + (v[q] - a) * f; }); draw(); if (f < 1) requestAnimationFrame(step); })();
+      box.querySelector('.pl-hs').innerHTML = '<b>The solver: ' + (ms < 0.1 ? 'under a tenth of a millisecond' : ms.toFixed(2) + ' ms') + '.</b> ' + (wasDone ? 'You took ' + m + (m === 1 ? ' move.' : ' moves.') : m ? 'You had made ' + m + (m === 1 ? ' move.' : ' moves.') : '') + ' The real economy above has 71 goods, and the same method solves it just as fast.';
+    }
+  });
+  box.addEventListener('change', function (e) { var i = e.target.getAttribute('data-i'); if (i != null && e.target.tagName === 'INPUT') set(+i, +e.target.value || 0); });
+  start(0);
 })();
