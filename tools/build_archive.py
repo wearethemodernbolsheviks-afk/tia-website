@@ -2939,7 +2939,7 @@ def build_network(authors, byslug, nm, works):
     people = {}
     for a in authors:
         m = re.match(r'(\d{3,4})', a.get('yr', ''))
-        g = a['grp']['slug'] if a.get('grp') and a.get('nm') else a['tendency']
+        g = a.get('tendency') or (a.get('grp') or {}).get('slug', '')
         people[a['slug']] = {'n': a['display'], 'u': a['url'], 'g': g, 'y': int(m.group(1)) if m else 1900, 'c': colour_of(a['slug'], byslug)}
     for p in (nm['people'] if nm else []):
         if p['slug'] in people:
