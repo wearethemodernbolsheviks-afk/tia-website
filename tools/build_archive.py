@@ -3000,8 +3000,9 @@ def build_network(authors, byslug, nm, works):
     <h1 class="dk-h1">Who learned from whom</h1>
     <p class="dk-lede">{len(nodes)} writers, from Heraclitus to Xi, and {len(links)} links between them: who shaped whom, who worked together, who wrote against whom and who broke with whom. Pick a writer to see their links, with the people before them on the left and those after them on the right.</p>
   </section>
-  <section class="ab-wrap nw-pick" id="nw-pick" aria-label="Pick a writer"></section>
+  <section class="ab-wrap nw-webw" aria-label="The web of links"><div class="nw-web" id="nw-web"><svg id="nw-svg" role="img" aria-label="Web of links between the writers"></svg><p class="nw-tip">Drag to move · scroll or pinch to zoom · click a name to open it below</p></div></section>
   <div class="nw-key ab-wrap">{key}</div>
+  <section class="ab-wrap nw-pick" id="nw-pick" aria-label="Pick a writer"></section>
   <section class="ab-wrap nw-ego" id="nw-ego" aria-live="polite"></section>
 </div>
 <script id="nw-data" type="application/json">{data}</script>"""
@@ -3014,6 +3015,17 @@ def build_network(authors, byslug, nm, works):
 
 
 NET_CSS = """
+.nw-web { position: relative; height: min(78vh, 760px); border: 1px solid #262626; background: radial-gradient(circle at 50% 45%, #120708 0%, #050505 70%); overflow: hidden; touch-action: none; cursor: grab; }
+.nw-web svg { display: block; width: 100%; height: 100%; }
+.nw-tip { position: absolute; left: 12px; bottom: 8px; margin: 0; font-family: var(--mono); font-size: 11px; color: #6E6660; pointer-events: none; }
+.nw-web .e { fill: none; stroke-width: 1.2; opacity: 0.35; transition: opacity 0.15s; }
+.nw-web .e.k-polemic, .nw-web .e.k-break { stroke-dasharray: 5 4; }
+.nw-web .n { cursor: pointer; }
+.nw-web .n circle { stroke: #000000; stroke-width: 2; }
+.nw-web .n text { font-family: var(--mono); font-size: 11px; fill: #EDE6DC; text-anchor: middle; paint-order: stroke; stroke: #050505; stroke-width: 3px; pointer-events: none; }
+.nw-web.hov .e { opacity: 0.05; } .nw-web.hov .e.on { opacity: 0.95; stroke-width: 2.2; }
+.nw-web.hov .n { opacity: 0.25; } .nw-web.hov .n.on { opacity: 1; }
+.nw-web .n.sel circle { stroke: #FFFFFF; stroke-width: 3; }
 .nw-pick { display: grid; gap: 10px; margin-bottom: 18px; }
 .nw-pick .row { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 12px; align-items: baseline; }
 .nw-pick .ln { font-family: var(--mono); font-size: 11px; color: #6E6660; text-transform: uppercase; }
