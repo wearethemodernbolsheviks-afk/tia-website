@@ -1,9 +1,9 @@
 /* TIA app: keeps the site working offline. Pages are fetched fresh when there is a connection and
    kept for later; styles, scripts, fonts and images are served from the cache and refreshed in the
    background; texts the reader saves stay until they remove them. */
-var VERSION = '611d77b735';
+var VERSION = '2a1044b583';
 var SHELL = 'tia-shell-' + VERSION, PAGES = 'tia-pages-v1', ASSETS = 'tia-assets-v1', SAVED = 'tia-saved-v1';
-var PRECACHE = ["/", "/archive/", "/about/", "/app/", "/offline/", "/manifest.webmanifest", "/assets/deco.css?v=d1d1d5ed", "/assets/deco.js?v=d2fbf8db", "/assets/reader.css?v=7e48af94", "/assets/tia-reader.js?v=f9542b61", "/assets/app.js?v=da62e346", "/assets/fonts/Monogrid.woff?v=2", "/assets/emblem_globe.webp", "/assets/app/icon-192.png", "/assets/favicon_32.png?v=3"];
+var PRECACHE = ["/", "/archive/", "/about/", "/app/", "/offline/", "/manifest.webmanifest", "/assets/deco.css?v=d1d1d5ed", "/assets/deco.js?v=d2fbf8db", "/assets/reader.css?v=7e48af94", "/assets/tia-reader.js?v=f9542b61", "/assets/app.js?v=da62e346", "/assets/fonts/Monogrid.woff?v=2", "/share/", "/assets/vendor/qrcodegen.js?v=1", "/assets/vendor/jsQR.js?v=1", "/assets/share.js?v=15e20eb5", "/assets/texts.json", "/assets/emblem_globe.webp", "/assets/app/icon-192.png", "/assets/favicon_32.png?v=3"];
 var MEDIA = /\.(mp4|webm|mov|mp3|m4a|ogg|wav|zip|epub|pdf)$/i;
 
 self.addEventListener('install', function (e) {

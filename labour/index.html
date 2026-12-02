@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What does it cost in hours? · TIA</title>
+<meta name="description" content="A labour-time pricer: how many hours of average work a price stands for, country by country.">
+<link rel="canonical" href="https://invariancetech.info/labour/">
+<meta name="theme-color" content="#000000">
+<script>try{var m=document.cookie.match(/(?:^|; )tia-ui=([^;]*)/),u=JSON.parse(localStorage.getItem('tia-ui')||(m?decodeURIComponent(m[1]):'{}'));if(u.theme&&u.theme!=='dark')document.documentElement.setAttribute('data-theme',u.theme);if(u.font==='plain')document.documentElement.setAttribute('data-font','plain')}catch(e){}</script>
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon_32.png?v=3">
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon_512.png?v=3">
+<link rel="apple-touch-icon" href="/assets/favicon_180.png?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="TIA Archive: new texts" href="/feed.xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TIA">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Technical Invariance Authority">
+<meta property="og:title" content="What does it cost in hours? · TIA">
+<meta property="og:description" content="A labour-time pricer: how many hours of average work a price stands for, country by country.">
+<meta property="og:url" content="https://invariancetech.info/labour/">
+<meta property="og:image" content="https://invariancetech.info/assets/og_tia_v2.png">
+<link rel="alternate" type="application/rss+xml" title="TIA Dispatches" href="https://technicalinvariance.substack.com/feed">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Invariance_Tech">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=Rajdhani:wght@500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/deco.css?v=d1d1d5ed">
+<link rel="stylesheet" href="/assets/study.css?v=f832d1a4">
+<style>
+
+.ab-wrap { max-width: 1100px; margin: 0 auto; }
+.ab-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; margin-top: 26px; }
+.ab-card { background: #0D0D0D; border: 1px solid #262626; padding: 26px 26px 28px; background-image: linear-gradient(135deg, var(--c, var(--red)) 0 10px, transparent 10px); background-repeat: no-repeat; }
+.ab-card h3 { margin: 0 0 10px; font-size: 26px; line-height: 1.1; color: #FFFFFF; }
+.ab-card .k { display: block; margin-bottom: 14px; font-family: var(--mono); font-size: 12px; color: var(--c, var(--red)); }
+.ab-card p, .ab-prose p { margin: 0 0 12px; font-family: var(--serif); font-weight: 500; font-size: 18px; line-height: 1.6; color: #D9D2C9; }
+.ab-card p:last-child, .ab-prose p:last-child { margin-bottom: 0; }
+.ab-prose { max-width: 44em; margin-top: 22px; }
+.ab-prose a, .ab-card a { color: #FFFFFF; border-bottom: 1px solid #4A403C; }
+.ab-prose a:hover, .ab-card a:hover { border-color: #FFFFFF; }
+.ab-look { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 26px; }
+.ab-look figure { margin: 0; background: #0D0D0D; border: 1px solid #262626; }
+.ab-look .sw { position: relative; height: 150px; overflow: hidden; border-bottom: 1px solid #262626; background: #000000; }
+.ab-look figcaption { padding: 20px 22px 24px; }
+.ab-look figcaption b { display: block; margin-bottom: 8px; font-family: var(--head); font-weight: 500; font-size: 22px; color: #FFFFFF; }
+.ab-look figcaption span { display: block; font-family: var(--serif); font-weight: 500; font-size: 17px; line-height: 1.55; color: #D9D2C9; }
+.sw-poster { background: #FF2A2A !important; }
+.sw-poster i { position: absolute; background: #000000; }
+.sw-poster i:nth-child(1) { left: -10%; top: 58%; width: 120%; height: 26px; transform: rotate(-14deg); }
+.sw-poster i:nth-child(2) { left: 18%; top: 14%; width: 70px; height: 70px; border-radius: 50%; background: #FF2A2A; }
+.sw-poster i:nth-child(3) { right: 12%; top: 0; width: 18px; height: 100%; transform: skewX(-18deg); }
+.sw-pulsar img { position: absolute; left: 50%; top: 50%; width: 230px; max-width: none; transform: translate(-50%, -50%); opacity: 0.95; }
+.sw-cut img { position: absolute; left: 50%; top: 50%; width: 120px; transform: translate(-50%, -50%); }
+.ab-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+@media (max-width: 900px) { .ab-grid, .ab-look { grid-template-columns: minmax(0, 1fr); } }
+
+.tl2 { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 34px; align-items: start; }
+.tl2-f { display: grid; gap: 8px; }
+.tl2-f label { font-family: var(--mono); font-size: 12px; color: #ABA097; margin-top: 8px; }
+.tl2-f input, .tl2-f select { height: 44px; padding: 0 12px; background: #000000; color: #EDE6DC; border: 1px solid #262626; font-family: var(--serif); font-size: 18px; }
+.tl2-f .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.tl2-f .chips button { padding: 6px 10px; border: 1px solid #262626; background: none; color: #ABA097; font-family: var(--mono); font-size: 12px; cursor: pointer; }
+.tl2-f .chips button:hover { color: #FFFFFF; border-color: #FF2A2A; }
+.tl2-n { margin: 4px 0 0; font-family: var(--serif); font-size: 14px; line-height: 1.5; color: #6E6660; }
+.tl2-out { position: sticky; top: 20px; padding: 24px 26px; background: #0D0D0D; border: 1px solid #262626; background-image: linear-gradient(135deg, #FF2A2A 0 14px, transparent 14px); background-repeat: no-repeat; }
+.tl2-big { margin: 0; font-family: var(--serif); font-size: clamp(22px, 2.6vw, 30px); line-height: 1.35; color: #FFFFFF; }
+.tl2-big b { color: #FF2A2A; font-weight: 600; }
+.tl2-bars { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 7px; }
+.tl2-bars li { display: grid; grid-template-columns: 120px minmax(0, 1fr) 84px; gap: 10px; align-items: center; font-family: var(--mono); font-size: 12px; color: #EDE6DC; }
+.tl2-bars li.me { color: #FFFFFF; } .tl2-bars li.me span:first-child { color: #FF2A2A; }
+.tl2-bars i { display: block; height: 10px; background: #FF2A2A; min-width: 1px; }
+.tl2-bars em { font-style: normal; text-align: right; color: #ABA097; }
+.tl2-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
+.tl2-stats div { padding: 12px 14px; border: 1px solid #262626; }
+.tl2-stats b { display: block; font-family: var(--mono); font-weight: 500; font-size: 22px; color: #FFFFFF; }
+.tl2-stats small { font-family: var(--mono); font-size: 11px; color: #ABA097; }
+.tl2-acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.tl2-how { margin-top: 40px; }
+.tl2-how h2 { font-size: 22px; color: #FFFFFF; }
+@media (max-width: 860px) { .tl2 { grid-template-columns: 1fr; } .tl2-out { position: static; } .tl2-bars li { grid-template-columns: 96px minmax(0, 1fr) 70px; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="dk-page">
+<header class="dk-head">
+  <nav aria-label="Main" class="dk-nav">
+    <div class="dk-nl" id="dk-menu-l"><a href="/archive/" style="--c: #FF2A2A"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">I</span>Archive</a><a href="/atlas/" style="--c: #F2C14E"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">II</span>Atlas</a><a href="/watch/" style="--c: #4DA3FF"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">III</span>Watch</a><span class="tri" aria-hidden="true"></span></div>
+    <a class="dk-logo" href="/"><img src="/assets/emblem_globe.webp" alt="" width="54" height="28"><span>Technical Invariance Authority</span></a>
+    <div class="dk-nr" id="dk-menu-r"><span class="tri" aria-hidden="true"></span><a href="/dispatches/" style="--c: #34CFB0"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">IV</span>Dispatches</a><a href="/arcade/" style="--c: #B48CFF"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">V</span>Arcade</a><a href="/about/" style="--c: #EDE6DC"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">VI</span>About</a><button type="button" class="dk-find" data-find aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2"/></svg><span>Search</span><kbd>/</kbd></button><a class="dk-get" href="/app/" data-app-link><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><rect x="6" y="2.5" width="12" height="19" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.5 18h3" stroke="currentColor" stroke-width="2"/></svg><span>Get the app</span></a></div>
+    <div class="dk-mob"><button type="button" class="dk-find dk-find-m" data-find aria-label="Search"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2"/></svg></button><button type="button" class="dk-burger" aria-expanded="false" aria-controls="dk-menu-l dk-menu-r" aria-label="Menu"><i></i><i></i><i></i></button></div>
+  </nav>
+</header>
+<div class="dk-bar" aria-hidden="true" inert><a href="/" class="dk-bar-l" tabindex="-1"><img src="/assets/emblem_globe.webp" alt="" width="40" height="21"><span>TIA</span></a><nav><a href="/archive/" tabindex="-1" style="--c: #FF2A2A">Archive</a><a href="/atlas/" tabindex="-1" style="--c: #F2C14E">Atlas</a><a href="/watch/" tabindex="-1" style="--c: #4DA3FF">Watch</a><a href="/dispatches/" tabindex="-1" style="--c: #34CFB0">Dispatches</a><a href="/arcade/" tabindex="-1" style="--c: #B48CFF">Arcade</a><a href="/about/" tabindex="-1" style="--c: #EDE6DC">About</a><button type="button" class="dk-find" data-find tabindex="-1"><span>Search</span><kbd>/</kbd></button></nav></div>
+<div class="dk-pal" id="dk-pal" role="dialog" aria-modal="true" aria-label="Search everything" hidden><div class="dk-pal-in">
+  <div class="dk-pal-q"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2"/></svg><input type="search" placeholder="Search authors, works, events, territories" aria-label="Search everything" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+  <ul class="dk-pal-r" role="listbox" aria-label="Results"></ul>
+  <p class="dk-pal-f"><span>↑ ↓ to move · Enter to open</span><a data-full href="/archive/">Search inside the full texts →</a></p>
+</div></div>
+<main id="main">
+<div class="dk-main">
+  <section class="dk-hero ab-wrap">
+    <p class="dk-kick"><i class="dm" aria-hidden="true"></i>Labour-time pricer<i class="dm" aria-hidden="true"></i></p>
+    <h1 class="dk-h1">What does it cost in hours?</h1>
+    <p class="dk-lede">Under capitalism things are priced in money. Underneath the money is time: the hours of work it took to make them. Type a price and see how many hours of average work it stands for, in your country and around the world.</p>
+  </section>
+  <section class="dk-sec ab-wrap">
+    <div class="tl2">
+      <form class="tl2-f" id="lt-f" onsubmit="return false">
+        <label for="lt-p">Price, in US dollars</label><input id="lt-p" type="number" min="0" step="0.01" value="800" inputmode="decimal">
+        <div class="chips" aria-label="Examples"><button type="button" data-p="3">A loaf · 3</button><button type="button" data-p="15">A T-shirt · 15</button><button type="button" data-p="800">A phone · 800</button><button type="button" data-p="1500">A laptop · 1,500</button><button type="button" data-p="48000">A new car · 48,000</button></div>
+        <label for="lt-c">Your country</label><select id="lt-c"><option value="0">United States</option><option value="1">Germany</option><option value="2">France</option><option value="3">Italy</option><option value="4">Australia</option><option value="5">Canada</option><option value="6">Spain</option><option value="7">United Kingdom</option><option value="8">Japan</option><option value="9">Russia</option><option value="10">Turkey</option><option value="11">Argentina</option><option value="12">Egypt</option><option value="13">South Africa</option><option value="14">Mexico</option><option value="15">Brazil</option><option value="16">China</option><option value="17">Indonesia</option><option value="18">Vietnam</option><option value="19">Philippines</option><option value="20" selected>India</option><option value="21">Bangladesh</option><option value="22">Kenya</option><option value="23">Pakistan</option><option value="24">Nigeria</option><option value="25">Ethiopia</option></select>
+        <p class="tl2-n">Example prices are only starting points: put in your own. Prices are in today's US dollars, at purchasing-power parity: what a dollar buys in the United States.</p>
+      </form>
+      <div class="tl2-out" id="lt-out" aria-live="polite"></div>
+    </div>
+    <div class="ab-prose tl2-how">
+      <h2>How it is worked out</h2>
+      <p>For each country we take the value an average hour of work adds to the economy (GDP per hour worked, the International Labour Organization's modelled estimate for 2025, in 2021 international dollars). A price divided by that figure gives the number of hours of average work it corresponds to. Today's dollars are first brought back to 2021 dollars using US consumer prices (CPI-U, 2024 against 2021).</p>
+      <p>The bars show the same price measured against each country's average hour. The gap is the point: the same sum commands many times more hours of work in Nigeria or India than in Germany or the United States. Exchanging goods at their prices across that gap is what writers on unequal exchange call the transfer of value from poorer to richer countries.</p>
+      <p>What it cannot show: these are economy-wide averages, not the hours that went into one particular product, which depend on the industry and on everything bought from other industries along the way. Working that out needs input-output tables, the method of Cockshott and Cottrell's <i>Towards a New Socialism</i>. Prices are also not the same thing as Marx's values. Treat the result as an order of magnitude.</p>
+      <p>Source: ILOSTAT, statistics on labour productivity; US Bureau of Labor Statistics, Consumer Price Index.</p>
+    </div>
+  </section>
+</div>
+<script id="lt-data" type="application/json">{"c": [["United States", 81.8], ["Germany", 80.5], ["France", 80.2], ["Italy", 74.1], ["Australia", 71.8], ["Canada", 69.8], ["Spain", 68.1], ["United Kingdom", 67.3], ["Japan", 52.7], ["Russia", 43.2], ["Turkey", 40.9], ["Argentina", 33.8], ["Egypt", 26.4], ["South Africa", 22.8], ["Mexico", 22.7], ["Brazil", 21.2], ["China", 20.6], ["Indonesia", 15.5], ["Vietnam", 12.7], ["Philippines", 12.0], ["India", 10.8], ["Bangladesh", 8.8], ["Kenya", 7.3], ["Pakistan", 7.2], ["Nigeria", 6.8], ["Ethiopia", 4.7]], "cpi": 1.1577}</script>
+</main>
+<footer class="dk-foot">
+  <div class="dk-foot-in">
+    <p class="dk-foot-n"><img src="/assets/emblem_globe.webp" alt="" width="54" height="28"><span>Technical Invariance Authority</span></p>
+    <p class="dk-foot-s">An open archive of world Marxism. Texts are in the public domain or under free licences.</p>
+    <nav aria-label="Elsewhere" class="dk-foot-nav"><a href="/archive/">Archive</a><a href="/atlas/">Atlas</a><a href="/watch/">Watch</a><a href="/dispatches/">Dispatches</a><a href="/arcade/">Arcade</a><a href="/#posters">Posters</a><a href="/shop/">Shop</a><a href="/timeline/">Timeline</a><a href="/circle/">Reading circles</a><a href="/toolkit/">Tools</a><a href="/make/">Make</a><a href="/about/">About</a><a href="/app/">App</a><a href="#do-settings" data-settings>Display and language</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a><a href="https://technicalinvariance.substack.com" rel="noopener">Substack ↗</a></nav>
+  </div>
+</footer>
+</div>
+<script src="/assets/deco.js?v=d2fbf8db" defer></script>
+<script src="/assets/app.js?v=da62e346" defer></script>
+<script src="/assets/labour.js?v=a0e4291e" defer></script>
+<script src="/assets/study.js?v=abfe3ab1" defer></script>
+<script src="/assets/extras.js?v=f88fe53a" defer></script>
+</body>
+</html>

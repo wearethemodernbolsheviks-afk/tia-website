@@ -1752,7 +1752,7 @@ def build_search_index(authors, works, nm=None):
     for r in json.loads((ROOT / 'assets' / 'atlas_regions.json').read_text(encoding='utf-8')):
         out.append({'t': r['n'], 's': f"{r['y0']}–{'today' if r['y1'] >= 2026 else r['y1']}", 'y': str(r['y0']), 'u': '/atlas/#t-' + r['id'], 'c': r['c'], 'g': 'Territories'})
     for t, u in [('Archive · Index of Marxists', '/archive/'), ('Atlas', '/atlas/'), ('Watch', '/watch/'), ('Dispatches', '/dispatches/'), ('Arcade', '/arcade/'),
-                 ('Shop', '/shop/'), ('About', '/about/'), ('The app', '/app/'), ('Timeline', '/timeline/'), ('Reading circles', '/circle/'), ('Make a poster or wallpaper', '/make/'), ('Influence map', '/archive/network/'), ('Word trends', '/archive/trends/'), ("Whose line? The daily quote game", '/arcade/whose-line/'), ('Where would you have stood? The test', '/arcade/where-would-you-stand/'), ('How much of your day is unpaid? Calculator', '/unpaid/'), ('Posters', '/#posters'), ('The world revolution, imagined', '/atlas/#revolution'), ('German originals of Marx and Engels', WK_URL)]:
+                 ('Shop', '/shop/'), ('About', '/about/'), ('The app', '/app/'), ('Timeline', '/timeline/'), ('Reading circles', '/circle/'), ('Make a poster or wallpaper', '/make/'), ('Influence map', '/archive/network/'), ('Word trends', '/archive/trends/'), ("Whose line? The daily quote game", '/arcade/whose-line/'), ('Where would you have stood? The test', '/arcade/where-would-you-stand/'), ('How much of your day is unpaid? Calculator', '/unpaid/'), ('Tools', '/toolkit/'), ('Labour-time pricer', '/labour/'), ('Strike fund calculator', '/strike/'), ('Protest safety', '/safety/'), ('Samizdat press: print a booklet', '/press/'), ('Share a text offline', '/share/'), ('Anatomy of an uprising', '/uprisings/'), ('The Paris Commune, day by day', '/uprisings/paris-commune-1871/'), ('October 1917, hour by hour', '/uprisings/october-1917/'), ('The German Revolution, 1918–19', '/uprisings/german-revolution-1918/'), ('The occupation of the factories, 1920', '/uprisings/turin-1920/'), ('Posters', '/#posters'), ('The world revolution, imagined', '/atlas/#revolution'), ('German originals of Marx and Engels', WK_URL)]:
         out.append({'t': t, 's': '', 'y': '', 'u': u, 'c': RED, 'g': 'Pages'})
     for t, s, u in [('Dark theme', 'Setting', '#do-theme-dark'), ('Light theme', 'Setting', '#do-theme-light'), ('Paper theme', 'Setting', '#do-theme-paper'),
                     ('High contrast', 'Setting', '#do-theme-contrast'), ('Display and language', 'Setting', '#do-settings')] + \
@@ -1763,7 +1763,7 @@ def build_search_index(authors, works, nm=None):
 
 
 def build_sitemap(authors, works, cols, ws=(), nm=None):
-    urls = ['/', '/archive/', '/atlas/', '/watch/', '/dispatches/', '/arcade/', '/arcade/plan1/', '/arcade/behind-jupiter/', '/arcade/red-moon/', '/arcade/wither/', '/arcade/all-power/', '/shop/', '/about/', '/app/', '/timeline/', '/circle/', '/make/', '/archive/network/', '/archive/trends/', '/arcade/whose-line/', '/arcade/where-would-you-stand/', '/unpaid/']
+    urls = ['/', '/archive/', '/atlas/', '/watch/', '/dispatches/', '/arcade/', '/arcade/plan1/', '/arcade/behind-jupiter/', '/arcade/red-moon/', '/arcade/wither/', '/arcade/all-power/', '/shop/', '/about/', '/app/', '/timeline/', '/circle/', '/make/', '/archive/network/', '/archive/trends/', '/arcade/whose-line/', '/arcade/where-would-you-stand/', '/unpaid/', '/toolkit/', '/labour/', '/strike/', '/safety/', '/share/', '/uprisings/', '/uprisings/paris-commune-1871/', '/uprisings/october-1917/', '/uprisings/german-revolution-1918/', '/uprisings/turin-1920/']
     urls += [a['url'] for a in authors]
     urls += [a['url'] + 'works/' for a in authors if a.get('bib')]
     urls += [w['path'] for w in sorted(works.values(), key=lambda w: w['id']) if w['kind'] == 'hosted']
@@ -2225,7 +2225,7 @@ def build_app():
     (ROOT / 'manifest.webmanifest').write_text(json.dumps(manifest, indent=1), encoding='utf-8')
     pre = ['/', '/archive/', '/about/', '/app/', '/offline/', '/manifest.webmanifest',
            f'/assets/deco.css?v={DECO_CSS_V}', f'/assets/deco.js?v={DECO_JS_V}', f'/assets/reader.css?v={READER_CSS_V}', f'/assets/tia-reader.js?v={READER_JS_V}',
-           f'/assets/app.js?v={APP_JS_V}', '/assets/fonts/Monogrid.woff?v=2', '/assets/emblem_globe.webp', '/assets/app/icon-192.png', '/assets/favicon_32.png?v=3']
+           f'/assets/app.js?v={APP_JS_V}', '/assets/fonts/Monogrid.woff?v=2', '/share/', '/assets/vendor/qrcodegen.js?v=1', '/assets/vendor/jsQR.js?v=1', '/assets/share.js?v=' + _v('assets/share.js'), '/assets/texts.json', '/assets/emblem_globe.webp', '/assets/app/icon-192.png', '/assets/favicon_32.png?v=3']
     version = hashlib.md5(('|'.join(pre)).encode()).hexdigest()[:10]
     (ROOT / 'sw.js').write_text(SW_JS.replace('__VERSION__', version).replace('__PRECACHE__', json.dumps(pre)), encoding='utf-8')
 
@@ -3347,6 +3347,461 @@ UNPAID_CSS = """
 """
 
 
+# ---------------------------------------------------------------- tools: labour-time, strike fund, safety, press, share, uprisings
+
+TITLE_HREF = {}
+
+
+def title_href(title):
+    return TITLE_HREF.get(title, '')
+
+
+def build_title_index(works, byslug):
+    for a in byslug.values():
+        for w in a.get('works', []):
+            TITLE_HREF.setdefault(w['title'], w.get('path') if w.get('kind') == 'hosted' else w.get('url', ''))
+    for w in works.values():
+        if w['kind'] == 'hosted':
+            TITLE_HREF[w['title']] = w['path']
+
+
+TOOL_CSS = """
+.tl2 { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 34px; align-items: start; }
+.tl2-f { display: grid; gap: 8px; }
+.tl2-f label { font-family: var(--mono); font-size: 12px; color: #ABA097; margin-top: 8px; }
+.tl2-f input, .tl2-f select { height: 44px; padding: 0 12px; background: #000000; color: #EDE6DC; border: 1px solid #262626; font-family: var(--serif); font-size: 18px; }
+.tl2-f .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.tl2-f .chips button { padding: 6px 10px; border: 1px solid #262626; background: none; color: #ABA097; font-family: var(--mono); font-size: 12px; cursor: pointer; }
+.tl2-f .chips button:hover { color: #FFFFFF; border-color: #FF2A2A; }
+.tl2-n { margin: 4px 0 0; font-family: var(--serif); font-size: 14px; line-height: 1.5; color: #6E6660; }
+.tl2-out { position: sticky; top: 20px; padding: 24px 26px; background: #0D0D0D; border: 1px solid #262626; background-image: linear-gradient(135deg, #FF2A2A 0 14px, transparent 14px); background-repeat: no-repeat; }
+.tl2-big { margin: 0; font-family: var(--serif); font-size: clamp(22px, 2.6vw, 30px); line-height: 1.35; color: #FFFFFF; }
+.tl2-big b { color: #FF2A2A; font-weight: 600; }
+.tl2-bars { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 7px; }
+.tl2-bars li { display: grid; grid-template-columns: 120px minmax(0, 1fr) 84px; gap: 10px; align-items: center; font-family: var(--mono); font-size: 12px; color: #EDE6DC; }
+.tl2-bars li.me { color: #FFFFFF; } .tl2-bars li.me span:first-child { color: #FF2A2A; }
+.tl2-bars i { display: block; height: 10px; background: #FF2A2A; min-width: 1px; }
+.tl2-bars em { font-style: normal; text-align: right; color: #ABA097; }
+.tl2-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
+.tl2-stats div { padding: 12px 14px; border: 1px solid #262626; }
+.tl2-stats b { display: block; font-family: var(--mono); font-weight: 400; font-size: 22px; color: #FFFFFF; }
+.tl2-stats small { font-family: var(--mono); font-size: 11px; color: #ABA097; }
+.tl2-acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.tl2-how { margin-top: 40px; }
+.tl2-how h2 { font-size: 22px; color: #FFFFFF; }
+@media (max-width: 860px) { .tl2 { grid-template-columns: 1fr; } .tl2-out { position: static; } .tl2-bars li { grid-template-columns: 96px minmax(0, 1fr) 70px; } }
+"""
+
+# ILOSTAT modelled estimates for 2025, GDP per hour worked in 2021 international (PPP) dollars
+LABOUR_PROD = [('United States', 81.8), ('Germany', 80.5), ('France', 80.2), ('Italy', 74.1), ('Australia', 71.8), ('Canada', 69.8), ('Spain', 68.1),
+               ('United Kingdom', 67.3), ('Japan', 52.7), ('Russia', 43.2), ('Turkey', 40.9), ('Argentina', 33.8), ('Egypt', 26.4), ('South Africa', 22.8),
+               ('Mexico', 22.7), ('Brazil', 21.2), ('China', 20.6), ('Indonesia', 15.5), ('Vietnam', 12.7), ('Philippines', 12.0), ('India', 10.8),
+               ('Bangladesh', 8.8), ('Kenya', 7.3), ('Pakistan', 7.2), ('Nigeria', 6.8), ('Ethiopia', 4.7)]
+CPI_2024_OVER_2021 = 313.689 / 270.970   # US CPI-U annual averages, BLS
+
+
+def build_labour():
+    data = json.dumps({'c': LABOUR_PROD, 'cpi': round(CPI_2024_OVER_2021, 4)})
+    opts = ''.join(f'<option value="{i}"{" selected" if n == "India" else ""}>{esc(n)}</option>' for i, (n, _) in enumerate(LABOUR_PROD))
+    body = f"""<div class="dk-main">
+  <section class="dk-hero ab-wrap">
+    <p class="dk-kick">{dm()}Labour-time pricer{dm()}</p>
+    <h1 class="dk-h1">What does it cost in hours?</h1>
+    <p class="dk-lede">Under capitalism things are priced in money. Underneath the money is time: the hours of work it took to make them. Type a price and see how many hours of average work it stands for, in your country and around the world.</p>
+  </section>
+  <section class="dk-sec ab-wrap">
+    <div class="tl2">
+      <form class="tl2-f" id="lt-f" onsubmit="return false">
+        <label for="lt-p">Price, in US dollars</label><input id="lt-p" type="number" min="0" step="0.01" value="800" inputmode="decimal">
+        <div class="chips" aria-label="Examples"><button type="button" data-p="3">A loaf · 3</button><button type="button" data-p="15">A T-shirt · 15</button><button type="button" data-p="800">A phone · 800</button><button type="button" data-p="1500">A laptop · 1,500</button><button type="button" data-p="48000">A new car · 48,000</button></div>
+        <label for="lt-c">Your country</label><select id="lt-c">{opts}</select>
+        <p class="tl2-n">Example prices are only starting points: put in your own. Prices are in today's US dollars, at purchasing-power parity: what a dollar buys in the United States.</p>
+      </form>
+      <div class="tl2-out" id="lt-out" aria-live="polite"></div>
+    </div>
+    <div class="ab-prose tl2-how">
+      <h2>How it is worked out</h2>
+      <p>For each country we take the value an average hour of work adds to the economy (GDP per hour worked, the International Labour Organization's modelled estimate for 2025, in 2021 international dollars). A price divided by that figure gives the number of hours of average work it corresponds to. Today's dollars are first brought back to 2021 dollars using US consumer prices (CPI-U, 2024 against 2021).</p>
+      <p>The bars show the same price measured against each country's average hour. The gap is the point: the same sum commands many times more hours of work in Nigeria or India than in Germany or the United States. Exchanging goods at their prices across that gap is what writers on unequal exchange call the transfer of value from poorer to richer countries.</p>
+      <p>What it cannot show: these are economy-wide averages, not the hours that went into one particular product, which depend on the industry and on everything bought from other industries along the way. Working that out needs input-output tables, the method of Cockshott and Cottrell's <i>Towards a New Socialism</i>. Prices are also not the same thing as Marx's values. Treat the result as an order of magnitude.</p>
+      <p>Source: ILOSTAT, statistics on labour productivity; US Bureau of Labor Statistics, Consumer Price Index.</p>
+    </div>
+  </section>
+</div>
+<script id="lt-data" type="application/json">{data}</script>"""
+    out = page('What does it cost in hours? · TIA', 'A labour-time pricer: how many hours of average work a price stands for, country by country.',
+               '/labour/', body, css=ABOUT_CSS + TOOL_CSS, script=False, active=None, scripts='<script src="/assets/labour.js?v=' + _v('assets/labour.js') + '" defer></script>\n')
+    p = ROOT / 'labour'
+    p.mkdir(exist_ok=True)
+    (p / 'index.html').write_text(out, encoding='utf-8')
+
+
+def build_strike():
+    body = f"""<div class="dk-main">
+  <section class="dk-hero ab-wrap">
+    <p class="dk-kick">{dm()}Strike fund calculator{dm()}</p>
+    <h1 class="dk-h1">What a strike costs, and who it costs</h1>
+    <p class="dk-lede">Put in the size of the workplace, the pay and the length of the strike. See what the strikers lose, how big a fund it takes to pay strike pay, how long it takes to build, and what the stoppage costs the employer each day.</p>
+  </section>
+  <section class="dk-sec ab-wrap">
+    <div class="tl2">
+      <form class="tl2-f" id="sf-f" onsubmit="return false">
+        <label for="sf-n">Workers on strike</label><input id="sf-n" type="number" min="1" step="1" value="200" inputmode="numeric">
+        <label for="sf-w">Average pay for a working day, after tax</label><input id="sf-w" type="number" min="0" step="1" value="120" inputmode="decimal">
+        <label for="sf-d">Working days on strike</label><input id="sf-d" type="number" min="1" step="1" value="10" inputmode="numeric">
+        <label for="sf-p">Strike pay to aim for, share of a day's pay: <b id="sf-pv">50%</b></label><input id="sf-p" type="range" min="0" max="100" step="5" value="50">
+        <label for="sf-s">Already in the fund</label><input id="sf-s" type="number" min="0" step="100" value="20000" inputmode="numeric">
+        <label for="sf-m">Members paying in</label><input id="sf-m" type="number" min="0" step="1" value="200" inputmode="numeric">
+        <label for="sf-c">Each pays in, per week</label><input id="sf-c" type="number" min="0" step="0.5" value="5" inputmode="decimal">
+        <label for="sf-v">Value the employer loses per worker per day (output not made, orders missed)</label><input id="sf-v" type="number" min="0" step="1" value="400" inputmode="decimal">
+        <p class="tl2-n">The last figure is the hardest to know: value added per worker, from the company's accounts, is a fair start (revenue minus purchases, divided by employees and working days).</p>
+      </form>
+      <div class="tl2-out" id="sf-out" aria-live="polite"></div>
+    </div>
+    <div class="ab-prose tl2-how">
+      <h2>Reading the numbers</h2>
+      <p>A strike is a contest of who can hold out longer. The workers lose their wages from the first day; the employer loses the value their work would have added, usually several times the wage, and often orders and customers as well. A fund that pays strike pay narrows the workers' side of the gap, and support from other workplaces widens it further.</p>
+      <p>Rules on strikes, ballots, notice and strike pay differ from country to country and union to union. Check yours.</p>
+      <p>Read: Rosa Luxemburg's <a href="{title_href('The Mass Strike (English translation)') or title_href('Massenstreik, Partei und Gewerkschaften')}">The Mass Strike</a>.</p>
+    </div>
+  </section>
+</div>"""
+    out = page('Strike fund calculator · TIA', 'What a strike costs the workers and the employer each day, and how big a strike fund it takes.',
+               '/strike/', body, css=ABOUT_CSS + TOOL_CSS, script=False, active=None, scripts='<script src="/assets/strike.js?v=' + _v('assets/strike.js') + '" defer></script>\n')
+    p = ROOT / 'strike'
+    p.mkdir(exist_ok=True)
+    (p / 'index.html').write_text(out, encoding='utf-8')
+
+
+SAFETY = [
+    ('Before you go', '#FF2A2A', [
+        'Find out where and when it is, who is organising it, and what to expect. Go with people you know and agree a place to meet if you get separated.',
+        'Arrange a check-in: a friend who is not going, who will expect a call afterwards and knows what to do if it does not come.',
+        'Write one emergency phone number on your skin in permanent marker, in case you lose your phone.',
+        'Find out what the law allows where you are: on the route, face coverings, what you must carry. Rules differ widely from country to country and from day to day.']),
+    ('Your phone', '#4DA3FF', [
+        'Lock it with a strong passcode and turn on encryption. Turn off fingerprint and face unlock for the day: a passcode is harder to force out of you than a face or a finger.',
+        'Back it up before you go, somewhere safe and encrypted.',
+        'Use Signal for messages and calls, with disappearing messages where it makes sense. Log out of accounts you do not need.',
+        'Think about leaving it at home, or bringing a spare phone with little on it.',
+        'Airplane mode, with Wi-Fi, Bluetooth and location off, stops most tracking. Only switching it off stops all of it.',
+        'Learn how to open the camera without unlocking the phone.']),
+    ('What to bring and wear', '#F2C14E', [
+        'Water, for drinking and for rinsing eyes and skin. Snacks, any medication you need, a small first-aid kit.',
+        'Comfortable shoes, clothes that cover your skin, a change of clothes.',
+        'Some cash, for transport home without a card that tracks you. Identification if the law requires it.',
+        'Shatter-resistant eye protection, such as sunglasses or swim goggles.',
+        'A pen and paper, and a watch, for noting what you see.']),
+    ('During', '#34CFB0', [
+        'Stay with your group and keep your meeting place in mind. Know your ways out of the area.',
+        'Assume that what you send and where you are can be watched. Encryption hides what you say, not who you talk to or where you are.',
+        'Before you post photos or video, get consent from the people in them, or blur or block their faces and tattoos, and strip the location data. One way: send the photo to yourself in Signal and save the copy.',
+        'If someone is hurt, get them medical help. Being injured gives you a right to care.']),
+    ('If you are stopped or detained', '#B48CFF', [
+        'Stay calm. In many countries you can say that you choose to remain silent and want a lawyer, but the rules are not the same everywhere: find out yours before you go.',
+        'Do not lie. You can say that you do not consent to a search of your phone.',
+        'Send the message you arranged, if you can.']),
+    ('After', '#EDE6DC', [
+        'Make your check-in call.',
+        'Write down what you saw while it is fresh: times, places, badge numbers, injuries. Keep photos of injuries.',
+        'If your phone was taken, talk to a lawyer before doing anything to the accounts on it.',
+        'Look after each other. Talk about what happened.']),
+]
+
+
+def build_safety():
+    secs = ''.join(f"""<section class="sg-s" style="--c: {c}"><h2>{esc(h)}</h2><ul>{''.join(f'<li>{esc(x)}</li>' for x in items)}</ul></section>""" for h, c, items in SAFETY)
+    body = f"""<div class="dk-main">
+  <section class="dk-hero ab-wrap">
+    <p class="dk-kick">{dm()}Protest safety{dm()}</p>
+    <h1 class="dk-h1">Going to a protest</h1>
+    <p class="dk-lede">How to look after yourself, your phone and the people around you. General guidance gathered from the Electronic Frontier Foundation and Amnesty International. It is not legal advice, and laws differ: check the rules where you live.</p>
+  </section>
+  <div class="ab-wrap sg">{secs}</div>
+  <section class="dk-sec ab-wrap"><div class="ab-prose">
+    <h2>Read more</h2>
+    <p><a href="https://ssd.eff.org/module/attending-protest" target="_blank" rel="noopener">Attending a protest ↗</a>, EFF Surveillance Self-Defense, with phone settings step by step. <a href="https://ssd.eff.org/module/attending-protests-international" target="_blank" rel="noopener">The international version ↗</a>.</p>
+    <p><a href="https://www.amnesty.org.au/?p=669075" target="_blank" rel="noopener">How to stay safe at a protest ↗</a>, Amnesty International Australia.</p>
+    <p><a href="/strike/">Strike fund calculator</a> · <a href="{title_href('The Mass Strike (English translation)') or title_href('Massenstreik, Partei und Gewerkschaften')}">The Mass Strike</a>, by Rosa Luxemburg</p>
+    <p class="sg-print"><button type="button" class="dk-btn alt" onclick="window.print()">Print this page</button></p>
+  </div></section>
+</div>"""
+    css = ABOUT_CSS + """
+.sg { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+.sg-s { padding: 20px 22px; border: 1px solid #262626; border-top: 4px solid var(--c); background: #0D0D0D; }
+.sg-s h2 { margin: 0 0 10px; font-size: 22px; color: #FFFFFF; }
+.sg-s ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; }
+.sg-s li { font-family: var(--serif); font-size: 16px; line-height: 1.55; color: #EDE6DC; }
+@media print { .dk-head, .dk-foot, .sg-print, .rd-mini { display: none !important; } body, .sg-s { background: #FFFFFF !important; color: #000000 !important; } .sg-s * { color: #000000 !important; } .sg-s { break-inside: avoid; border-color: #000000; } }
+"""
+    out = page('Going to a protest · TIA', 'Protest safety: how to look after yourself, your phone and the people around you. Gathered from EFF and Amnesty International.',
+               '/safety/', body, css=css, script=False, active=None)
+    p = ROOT / 'safety'
+    p.mkdir(exist_ok=True)
+    (p / 'index.html').write_text(out, encoding='utf-8')
+
+
+def build_press_share():
+    common = """<label for="ps-c">Which part</label><select id="ps-c"><option value="all">The whole text</option></select>"""
+    body = f"""<div class="dk-main">
+  <section class="dk-hero ab-wrap ps-hide">
+    <p class="dk-kick">{dm()}Samizdat press{dm()}</p>
+    <h1 class="dk-h1">Print it as a booklet</h1>
+    <p class="dk-lede">Any text in the archive as a folded A5 pamphlet: the pages are put in the right order for printing on both sides of A4 and folding down the middle, with a cover and a code that leads back to the full text.</p>
+  </section>
+  <section class="dk-sec ab-wrap">
+    <div class="ps-ctl ps-hide" id="ps-ctl">
+      <p class="ps-t" id="ps-title">Loading…</p>
+      <div class="tl2-f">
+        {common}
+        <label for="ps-l">Layout</label><select id="ps-l"><option value="booklet">Folded booklet: two A5 pages on each side of A4</option><option value="plain">Single A5 pages, in order</option></select>
+        <label for="ps-s">Type size</label><select id="ps-s"><option value="9.5">Small</option><option value="10.5" selected>Medium</option><option value="12">Large</option></select>
+        <button type="button" class="dk-btn" id="ps-go">Lay out the pages</button>
+        <button type="button" class="dk-btn alt" id="ps-print" hidden>Print</button>
+        <p class="tl2-n" id="ps-help">For the booklet: print on both sides, flipping on the short edge, then fold the stack in half and staple along the fold.</p>
+      </div>
+    </div>
+    <div class="ps-out" id="ps-out"></div>
+  </section>
+</div>"""
+    css = ABOUT_CSS + TOOL_CSS + """
+.ps-ctl { max-width: 560px; margin-bottom: 26px; }
+.ps-t { margin: 0 0 6px; font-family: var(--serif); font-size: 22px; color: #FFFFFF; }
+.ps-out { display: grid; gap: 22px; justify-items: center; }
+.ps-sheet { display: flex; background: #FFFFFF; box-shadow: 0 10px 30px #000000; }
+.ps-sheet.landscape { width: 297mm; height: 210mm; } .ps-sheet.single { width: 148mm; height: 210mm; }
+.ps-pg { position: relative; width: 148mm; height: 210mm; padding: 15mm 13mm 16mm; box-sizing: border-box; overflow: hidden; color: #111111; font-family: 'Source Serif 4', Georgia, serif; font-size: var(--fs, 10.5pt); line-height: 1.42; hyphens: auto; text-align: justify; }
+.ps-pg + .ps-pg { border-left: 1px dashed #DDDDDD; }
+.ps-pg p { margin: 0 0 0.55em; text-indent: 1.2em; } .ps-pg p.first, .ps-pg h2 + p, .ps-pg h3 + p { text-indent: 0; }
+.ps-pg h2 { margin: 0.6em 0 0.5em; font-family: 'Monogrid', Archivo, sans-serif; font-weight: 400; font-size: 1.35em; line-height: 1.15; text-align: left; color: #B00000; }
+.ps-pg h3 { margin: 0.6em 0 0.4em; font-size: 1.05em; text-align: left; }
+.ps-pg blockquote { margin: 0 0 0.6em 1em; font-size: 0.95em; }
+.ps-pg .num { position: absolute; bottom: 8mm; left: 0; right: 0; text-align: center; font-family: 'Monogrid', monospace; font-size: 8pt; color: #666666; }
+.ps-cover { display: flex; flex-direction: column; justify-content: space-between; background: #0A0A0A; color: #FFFFFF; text-align: left; }
+.ps-cover .k { font-family: 'Monogrid', monospace; font-size: 8pt; color: #FF2A2A; letter-spacing: 0.04em; }
+.ps-cover h1 { margin: 10mm 0 4mm; font-family: 'Monogrid', Archivo, sans-serif; font-weight: 400; font-size: 24pt; line-height: 1.08; color: #FFFFFF; }
+.ps-cover .by { font-size: 12pt; color: #EDE6DC; }
+.ps-cover .foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 8mm; font-family: 'Monogrid', monospace; font-size: 7pt; color: #ABA097; }
+.ps-cover svg { width: 26mm; height: 26mm; background: #FFFFFF; padding: 2mm; }
+.ps-cover .bar { height: 3mm; background: #FF2A2A; margin-top: 4mm; }
+.ps-back { display: flex; flex-direction: column; justify-content: flex-end; font-family: 'Monogrid', monospace; font-size: 7.5pt; color: #444444; text-align: left; }
+@media print {
+  @page { size: A4 landscape; margin: 0; }
+  html.ps-plain-print { }
+  body * { visibility: hidden; } .ps-out, .ps-out * { visibility: visible; }
+  .ps-out { position: absolute; left: 0; top: 0; display: block; gap: 0; }
+  .ps-sheet { box-shadow: none; break-after: page; page-break-after: always; margin: 0; }
+  .ps-pg + .ps-pg { border-left: 0; }
+  .ex-toast, .ex-cookie { display: none !important; }
+}
+"""
+    scripts = ('<script src="/assets/vendor/qrcodegen.js?v=1" defer></script>\n'
+               '<script src="/assets/press.js?v=' + _v('assets/press.js') + '" defer></script>\n')
+    out = page('Samizdat press · TIA', 'Print any text in the archive as a folded A5 booklet, with a cover and a code back to the full text.',
+               '/press/', body, css=css, script=False, active=None, scripts=scripts)
+    p = ROOT / 'press'
+    p.mkdir(exist_ok=True)
+    (p / 'index.html').write_text(out.replace('<link rel="canonical"', '<meta name="robots" content="noindex">\n<link rel="canonical"'), encoding='utf-8')
+
+    body = f"""<div class="dk-main">
+  <section class="dk-hero ab-wrap">
+    <p class="dk-kick">{dm()}Pass it on{dm()}</p>
+    <h1 class="dk-h1">Share a text without the internet</h1>
+    <p class="dk-lede">Pass a text from one phone to another with no connection at all. One screen plays a stream of codes; the other phone's camera reads them, puts the text back together and keeps it.</p>
+  </section>
+  <section class="dk-sec ab-wrap">
+    <div class="sh2-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-tab="send">Send</button><button type="button" role="tab" aria-selected="false" data-tab="get">Receive</button><button type="button" role="tab" aria-selected="false" data-tab="kept">Received texts</button></div>
+    <div class="sh2-p" data-p="send">
+      <div class="tl2-f" style="max-width:560px">
+        <p class="ps-t" id="sh-title">Open a text and press Share offline, or pick one:</p>
+        <label for="sh-t">Text</label><select id="sh-t"></select>
+        {common.replace('ps-c', 'sh-c')}
+        <button type="button" class="dk-btn" id="sh-go">Start sending</button>
+        <p class="tl2-n" id="sh-info"></p>
+      </div>
+      <div class="sh2-qr" id="sh-qr" hidden><canvas id="sh-cv" width="600" height="600" aria-label="Code being sent"></canvas><p id="sh-n"></p><button type="button" class="dk-btn alt" id="sh-stop">Stop</button></div>
+    </div>
+    <div class="sh2-p" data-p="get" hidden>
+      <p class="tl2-n">Point the camera at the codes on the other screen and hold still. Codes are collected in any order; the text appears when every one has been read.</p>
+      <button type="button" class="dk-btn" id="rc-go">Turn on the camera</button>
+      <div class="sh2-cam" id="rc-cam" hidden><video id="rc-v" playsinline muted></video><div class="sh2-grid" id="rc-grid"></div><p id="rc-n"></p><button type="button" class="dk-btn alt" id="rc-stop">Stop</button></div>
+      <p class="tl2-n" id="rc-msg"></p>
+    </div>
+    <div class="sh2-p" data-p="kept" hidden><div id="kp-list"></div><article class="sh2-read" id="kp-read" hidden></article></div>
+  </section>
+</div>"""
+    css2 = ABOUT_CSS + TOOL_CSS + """
+.ps-t { margin: 0 0 6px; font-family: var(--serif); font-size: 20px; color: #FFFFFF; }
+.sh2-tabs { display: flex; gap: 6px; margin-bottom: 22px; }
+.sh2-tabs button { min-height: 42px; padding: 0 16px; border: 1px solid #262626; background: none; color: #EDE6DC; font-family: var(--font); font-size: 14px; cursor: pointer; }
+.sh2-tabs button[aria-selected="true"] { background: #EDE6DC; color: #000000; }
+.sh2-p[hidden] { display: none; }
+.sh2-qr { margin-top: 22px; display: grid; justify-items: center; gap: 12px; }
+.sh2-qr canvas { width: min(92vw, 520px); height: auto; aspect-ratio: 1; background: #FFFFFF; image-rendering: pixelated; }
+.sh2-qr p, .sh2-cam p { margin: 0; font-family: var(--mono); font-size: 13px; color: #ABA097; }
+.sh2-cam { margin-top: 18px; display: grid; gap: 12px; justify-items: start; }
+.sh2-cam video { width: min(92vw, 520px); background: #000000; border: 1px solid #262626; }
+.sh2-grid { display: flex; flex-wrap: wrap; gap: 3px; max-width: 520px; }
+.sh2-grid i { width: 10px; height: 10px; background: #262626; } .sh2-grid i.on { background: #34CFB0; }
+#kp-list ul { list-style: none; margin: 0; padding: 0; }
+#kp-list li { display: flex; justify-content: space-between; gap: 14px; padding: 12px 0; border-bottom: 1px solid #1A1A1A; }
+#kp-list button { border: 0; background: none; padding: 0; color: #EDE6DC; font-family: var(--serif); font-size: 18px; text-align: left; cursor: pointer; }
+#kp-list small { font-family: var(--mono); font-size: 12px; color: #6E6660; }
+.sh2-read { max-width: 40em; margin-top: 24px; font-family: var(--serif); font-size: 19px; line-height: 1.7; color: #EDE6DC; }
+.sh2-read h1 { font-size: 30px; color: #FFFFFF; } .sh2-read h2 { font-size: 22px; color: #FF2A2A; margin-top: 1.4em; }
+"""
+    scripts = ('<script src="/assets/vendor/qrcodegen.js?v=1" defer></script>\n<script src="/assets/vendor/jsQR.js?v=1" defer></script>\n'
+               '<script src="/assets/share.js?v=' + _v('assets/share.js') + '" defer></script>\n')
+    out = page('Share a text offline · TIA', 'Pass a text from one phone to another with no internet: a stream of codes read by the camera.',
+               '/share/', body, css=css2, script=False, active=None, scripts=scripts)
+    p = ROOT / 'share'
+    p.mkdir(exist_ok=True)
+    (p / 'index.html').write_text(out, encoding='utf-8')
+
+
+def build_share_list(works, nm):
+    rows = [(w['title'], w['path']) for w in works.values() if w['kind'] == 'hosted' and w.get('lang', 'en') == 'en']
+    if nm:
+        rows += [(w['title'], w['path']) for p in nm['people'] for w in p['works'] if w['kind'] == 'hosted' and w.get('path') and w.get('lang', 'en') == 'en']
+    rows = sorted(set(rows))
+    (ROOT / 'assets' / 'texts.json').write_text(json.dumps(rows, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    return len(rows)
+
+
+def build_uprisings():
+    ups = json.loads((CONTENT / 'uprisings.json').read_text(encoding='utf-8'))
+    css = ABOUT_CSS + """
+.up2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 36px; align-items: start; }
+.up2-tl { list-style: none; margin: 0; padding: 0; border-left: 2px solid #262626; }
+.up2-tl li { position: relative; padding: 0 0 34px 26px; opacity: 0.45; transition: opacity 0.3s; }
+.up2-tl li.on { opacity: 1; }
+.up2-tl li::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; background: #262626; transform: rotate(45deg); }
+.up2-tl li.on::before { background: var(--c); }
+.up2-tl .d { font-family: var(--mono); font-size: 13px; color: var(--c); }
+.up2-tl h3 { margin: 4px 0 6px; font-size: 22px; color: #FFFFFF; }
+.up2-tl .pl { font-family: var(--mono); font-size: 11px; color: #6E6660; }
+.up2-tl p { margin: 6px 0 0; font-family: var(--serif); font-size: 18px; line-height: 1.6; color: #EDE6DC; }
+.up2-map { position: sticky; top: 24px; padding: 14px; border: 1px solid #262626; background: #050505; }
+.up2-map svg { display: block; width: 100%; height: auto; }
+.up2-map text { font-family: var(--mono); font-size: 11px; fill: #6E6660; }
+.up2-map .pt circle { fill: #262626; transition: r 0.3s, fill 0.3s; }
+.up2-map .pt.on circle { fill: var(--c); }
+.up2-map .pt.on text { fill: #FFFFFF; }
+.up2-map .pt.was circle { fill: #5A5250; }
+.up2-cap { margin: 10px 0 0; font-family: var(--mono); font-size: 11px; color: #6E6660; }
+.up2-lesson { margin-top: 30px; padding: 22px 24px; border: 1px solid #262626; border-left: 5px solid var(--c); background: #0D0D0D; }
+.up2-lesson p { margin: 0; font-family: var(--serif); font-size: 18px; line-height: 1.6; color: #EDE6DC; }
+.up2-lesson .r { margin-top: 12px; font-family: var(--mono); font-size: 13px; }
+.up2-lesson .r a { color: #FFFFFF; margin-right: 16px; }
+.up2-idx { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+.up2-card { display: block; padding: 22px; border: 1px solid #262626; border-top: 4px solid var(--c); background: #0D0D0D; color: #EDE6DC; }
+.up2-card:hover { border-color: var(--c); }
+.up2-card b { display: block; font-family: var(--head); font-weight: 400; font-size: 26px; color: #FFFFFF; }
+.up2-card small { display: block; margin: 6px 0 10px; font-family: var(--mono); font-size: 12px; color: var(--c); }
+.up2-card span { font-family: var(--serif); font-size: 16px; line-height: 1.55; }
+@media (max-width: 900px) { .up2 { grid-template-columns: 1fr; } .up2-map { position: sticky; top: 0; z-index: 3; order: -1; } .up2-map svg { max-height: 32vh; } }
+"""
+    cards = ''
+    for u in ups:
+        pl = u['places']
+        lats = [v[1] for v in pl.values()]; lons = [v[2] for v in pl.values()]
+        la0, la1, lo0, lo1 = min(lats), max(lats), min(lons), max(lons)
+        k = math.cos(math.radians((la0 + la1) / 2))
+        w_ = (lo1 - lo0) * k or 1; h_ = (la1 - la0) or 1
+        Wm, Hm, pad = 400, max(220, min(420, 400 * h_ / w_)), 46
+        def xy(la, lo):
+            return pad + (lo - lo0) * k / w_ * (Wm - 2 * pad), pad + (la1 - la) / h_ * (Hm - 2 * pad)
+        pts, boxes = '', []
+        for key, (name, la, lo) in sorted(pl.items(), key=lambda kv: -kv[1][1]):
+            x, y = xy(la, lo)
+            anchor = 'end' if x > Wm * 0.6 else 'start'
+            tw = len(name) * 6.6
+            x0 = x - 10 - tw if anchor == 'end' else x + 10
+            ly = y + 4
+            for _ in range(8):   # push a label down until it clears the others
+                if any(abs(ly - by) < 13 and x0 < bx + bw and bx < x0 + tw for bx, by, bw in boxes):
+                    ly += 13
+                else:
+                    break
+            boxes.append((x0, ly, tw))
+            lead = f'<line x1="{x:.1f}" y1="{y:.1f}" x2="{x0 + (tw if anchor == "end" else 0):.1f}" y2="{ly - 4:.1f}" stroke="#2A2A2A"/>' if abs(ly - y - 4) > 1 else ''
+            pts += f'<g class="pt" data-k="{key}">{lead}<circle cx="{x:.1f}" cy="{y:.1f}" r="6"/><text x="{x + (-10 if anchor == "end" else 10):.1f}" y="{ly:.1f}" text-anchor="{anchor}">{esc(name)}</text></g>'
+        grid = ''.join(f'<line x1="0" x2="{Wm}" y1="{y}" y2="{y}" stroke="#141414"/>' for y in range(0, int(Hm), 40)) + ''.join(f'<line y1="0" y2="{Hm:.0f}" x1="{x}" x2="{x}" stroke="#141414"/>' for x in range(0, Wm, 40))
+        svg = f'<svg viewBox="0 0 {Wm} {Hm:.0f}" role="img" aria-label="Schematic map of the places in this story">{grid}{pts}</svg>'
+        evs = ''.join(f'<li data-k="{e[1]}"><span class="d">{esc(e[0])}</span><h3>{esc(e[2])}</h3><span class="pl">{esc(pl[e[1]][0])}</span><p>{esc(e[3])}</p></li>' for e in u['events'])
+        reads = ''
+        for t, _ in u['read']:
+            h = title_href(t)
+            if h:
+                ext = h.startswith('http')
+                reads += f'<a href="{attr(h)}"{" target=\"_blank\" rel=\"noopener\"" if ext else ""}>{esc(t)}{" ↗" if ext else " →"}</a>'
+        body = f"""<div class="dk-main" style="--c: {u['colour']}">
+  <section class="dk-hero ab-wrap">
+    <p class="dk-kick"><a href="/uprisings/" style="color:inherit">{dm()}Anatomy of an uprising</a>{dm()}</p>
+    <h1 class="dk-h1">{esc(u['title'])}</h1>
+    <p class="dk-lede"><b style="color:{u['colour']};font-weight:400;font-family:var(--mono);font-size:15px;display:block;margin-bottom:8px">{esc(u['dates'])}</b>{esc(u['lede'])}</p>
+  </section>
+  <div class="ab-wrap up2">
+    <ol class="up2-tl" id="up-tl">{evs}</ol>
+    <aside class="up2-map" id="up-map">{svg}<p class="up2-cap">Places in the story, laid out by their real positions. Scroll the timeline.</p></aside>
+  </div>
+  <section class="dk-sec ab-wrap"><div class="up2-lesson"><p>{esc(u['lesson'])}</p><div class="r">{reads}</div></div></section>
+</div>"""
+        out = page(f"{u['title']} · Anatomy of an uprising · TIA", f"{u['title']}, {u['dates']}: the events, place by place and day by day, and what the movement concluded from them.",
+                   f"/uprisings/{u['slug']}/", body, css=css, script=False, active='Archive', scripts='<script src="/assets/uprisings.js?v=' + _v('assets/uprisings.js') + '" defer></script>\n')
+        d = ROOT / 'uprisings' / u['slug']
+        d.mkdir(parents=True, exist_ok=True)
+        (d / 'index.html').write_text(out, encoding='utf-8')
+        cards += f'<a class="up2-card" href="/uprisings/{u["slug"]}/" style="--c: {u["colour"]}"><b>{esc(u["title"])}</b><small>{esc(u["dates"])}</small><span>{esc(u["lede"])}</span></a>'
+    body = f"""<div class="dk-main">
+  <section class="dk-hero ab-wrap">
+    <p class="dk-kick">{dm()}Anatomy of an uprising{dm()}</p>
+    <h1 class="dk-h1">Day by day, place by place</h1>
+    <p class="dk-lede">Four moments when the working class came closest to power in Europe, told event by event with the places on a map, and what the movement concluded from each.</p>
+  </section>
+  <section class="dk-sec ab-wrap"><div class="up2-idx">{cards}</div></section>
+</div>"""
+    out = page('Anatomy of an uprising · TIA', 'The Paris Commune, October 1917, the German revolution and the occupation of the factories, day by day and place by place.',
+               '/uprisings/', body, css=css, script=False, active='Archive')
+    (ROOT / 'uprisings' / 'index.html').write_text(out, encoding='utf-8')
+    return len(ups)
+
+
+TOOLS = [('/make/', 'Poster maker', 'A line from the archive or your own words, as a poster or wallpaper.', '#FF2A2A'),
+         ('/press/', 'Samizdat press', 'Print any text as a folded A5 booklet with a cover.', '#EDE6DC'),
+         ('/share/', 'Share offline', 'Pass a text from phone to phone with no internet, through a stream of codes.', '#34CFB0'),
+         ('/labour/', 'Labour-time pricer', 'What a price stands for in hours of work, country by country.', '#F2C14E'),
+         ('/unpaid/', 'Unpaid hours', 'How much of your working day you are paid for.', '#FF2A2A'),
+         ('/strike/', 'Strike fund calculator', 'What a strike costs the workers and the employer, and the fund it takes.', '#4DA3FF'),
+         ('/safety/', 'Protest safety', 'Looking after yourself, your phone and the people around you.', '#B48CFF'),
+         ('/uprisings/', 'Anatomy of an uprising', 'The Commune, October, Germany 1918 and Turin 1920, day by day.', '#FF6B3D'),
+         ('/circle/', 'Reading circles', 'A shared reading schedule for your group.', '#34CFB0'),
+         ('/archive/trends/', 'Word trends', 'How often a word appears across the texts, by decade and writer.', '#F2C14E'),
+         ('/archive/network/', 'Influence map', 'Who shaped whom, who broke with whom.', '#4DA3FF'),
+         ('/timeline/', 'Timeline', 'Every text and event by year.', '#EDE6DC')]
+
+
+def build_tools():
+    cards = ''.join(f'<a class="up2-card" href="{u}" style="--c: {c}"><b>{esc(n)}</b><span>{esc(d)}</span></a>' for u, n, d, c in TOOLS)
+    body = f"""<div class="dk-main">
+  <section class="dk-hero ab-wrap">
+    <p class="dk-kick">{dm()}Tools{dm()}</p>
+    <h1 class="dk-h1">Tools</h1>
+    <p class="dk-lede">For printing, sharing, organising and working things out. Everything runs in your browser; nothing you type is sent anywhere.</p>
+  </section>
+  <section class="dk-sec ab-wrap"><div class="up2-idx">{cards}</div></section>
+</div>"""
+    css = ABOUT_CSS + """.up2-idx { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.up2-card { display: block; padding: 20px; border: 1px solid #262626; border-top: 4px solid var(--c); background: #0D0D0D; color: #EDE6DC; }
+.up2-card:hover { border-color: var(--c); }
+.up2-card b { display: block; margin-bottom: 8px; font-family: var(--head); font-weight: 400; font-size: 22px; color: #FFFFFF; }
+.up2-card span { font-family: var(--serif); font-size: 16px; line-height: 1.5; }"""
+    out = page('Tools · Technical Invariance Authority', 'Tools for printing, sharing, organising and working things out.', '/toolkit/', body, css=css, script=False, active=None)
+    p = ROOT / 'toolkit'
+    p.mkdir(exist_ok=True)
+    (p / 'index.html').write_text(out, encoding='utf-8')
+
+
 # ---------------------------------------------------------------- German originals (Marx-Engels-Werke)
 
 WERKE = CONTENT / 'werke'
@@ -4236,7 +4691,7 @@ def reader_page(*, crumbs_html, colour, kick, title, sub, by_line, ed_html, fact
     <p class="rd-by">{by_line}</p>
     <p class="rd-ed">{ed_html}</p>
     <ul class="rd-facts">{lis}</ul>
-    <div class="rd-act">{actions}<button type="button" class="dk-btn alt" data-save-offline data-title="{attr(title)}" hidden>Save offline</button>{quiz}</div>
+    <div class="rd-act">{actions}<button type="button" class="dk-btn alt" data-save-offline data-title="{attr(title)}" hidden>Save offline</button>{quiz}<a class="dk-btn alt" href="/press/?t={attr(meta.get('url', ''))}" rel="nofollow">Print as booklet</a><a class="dk-btn alt" href="/share/?t={attr(meta.get('url', ''))}" rel="nofollow">Share offline</a></div>
   </header>
 {player}
   <div class="{layout}">
@@ -4947,6 +5402,9 @@ def main():
     build_embed()
     print(f'  where would you stand: {build_stand(works, byslug)} questions')
     build_unpaid()
+    build_title_index(works, byslug)
+    build_labour(); build_strike(); build_safety(); build_press_share(); build_tools()
+    print(f'  share list: {build_share_list(works, nm)} texts; uprisings: {build_uprisings()}')
     print(f'  search index: {build_search_index(authors, works, nm)} entries')
     n = build_sitemap(authors, works, cols, ws, nm)
     nh = sum(1 for w in works.values() if w['kind'] == 'hosted')

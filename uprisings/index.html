@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anatomy of an uprising · TIA</title>
+<meta name="description" content="The Paris Commune, October 1917, the German revolution and the occupation of the factories, day by day and place by place.">
+<link rel="canonical" href="https://invariancetech.info/uprisings/">
+<meta name="theme-color" content="#000000">
+<script>try{var m=document.cookie.match(/(?:^|; )tia-ui=([^;]*)/),u=JSON.parse(localStorage.getItem('tia-ui')||(m?decodeURIComponent(m[1]):'{}'));if(u.theme&&u.theme!=='dark')document.documentElement.setAttribute('data-theme',u.theme);if(u.font==='plain')document.documentElement.setAttribute('data-font','plain')}catch(e){}</script>
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon_32.png?v=3">
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon_512.png?v=3">
+<link rel="apple-touch-icon" href="/assets/favicon_180.png?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="TIA Archive: new texts" href="/feed.xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TIA">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Technical Invariance Authority">
+<meta property="og:title" content="Anatomy of an uprising · TIA">
+<meta property="og:description" content="The Paris Commune, October 1917, the German revolution and the occupation of the factories, day by day and place by place.">
+<meta property="og:url" content="https://invariancetech.info/uprisings/">
+<meta property="og:image" content="https://invariancetech.info/assets/og_tia_v2.png">
+<link rel="alternate" type="application/rss+xml" title="TIA Dispatches" href="https://technicalinvariance.substack.com/feed">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Invariance_Tech">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=Rajdhani:wght@500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/deco.css?v=d1d1d5ed">
+<link rel="stylesheet" href="/assets/study.css?v=f832d1a4">
+<style>
+
+.ab-wrap { max-width: 1100px; margin: 0 auto; }
+.ab-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; margin-top: 26px; }
+.ab-card { background: #0D0D0D; border: 1px solid #262626; padding: 26px 26px 28px; background-image: linear-gradient(135deg, var(--c, var(--red)) 0 10px, transparent 10px); background-repeat: no-repeat; }
+.ab-card h3 { margin: 0 0 10px; font-size: 26px; line-height: 1.1; color: #FFFFFF; }
+.ab-card .k { display: block; margin-bottom: 14px; font-family: var(--mono); font-size: 12px; color: var(--c, var(--red)); }
+.ab-card p, .ab-prose p { margin: 0 0 12px; font-family: var(--serif); font-weight: 500; font-size: 18px; line-height: 1.6; color: #D9D2C9; }
+.ab-card p:last-child, .ab-prose p:last-child { margin-bottom: 0; }
+.ab-prose { max-width: 44em; margin-top: 22px; }
+.ab-prose a, .ab-card a { color: #FFFFFF; border-bottom: 1px solid #4A403C; }
+.ab-prose a:hover, .ab-card a:hover { border-color: #FFFFFF; }
+.ab-look { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 26px; }
+.ab-look figure { margin: 0; background: #0D0D0D; border: 1px solid #262626; }
+.ab-look .sw { position: relative; height: 150px; overflow: hidden; border-bottom: 1px solid #262626; background: #000000; }
+.ab-look figcaption { padding: 20px 22px 24px; }
+.ab-look figcaption b { display: block; margin-bottom: 8px; font-family: var(--head); font-weight: 500; font-size: 22px; color: #FFFFFF; }
+.ab-look figcaption span { display: block; font-family: var(--serif); font-weight: 500; font-size: 17px; line-height: 1.55; color: #D9D2C9; }
+.sw-poster { background: #FF2A2A !important; }
+.sw-poster i { position: absolute; background: #000000; }
+.sw-poster i:nth-child(1) { left: -10%; top: 58%; width: 120%; height: 26px; transform: rotate(-14deg); }
+.sw-poster i:nth-child(2) { left: 18%; top: 14%; width: 70px; height: 70px; border-radius: 50%; background: #FF2A2A; }
+.sw-poster i:nth-child(3) { right: 12%; top: 0; width: 18px; height: 100%; transform: skewX(-18deg); }
+.sw-pulsar img { position: absolute; left: 50%; top: 50%; width: 230px; max-width: none; transform: translate(-50%, -50%); opacity: 0.95; }
+.sw-cut img { position: absolute; left: 50%; top: 50%; width: 120px; transform: translate(-50%, -50%); }
+.ab-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+@media (max-width: 900px) { .ab-grid, .ab-look { grid-template-columns: minmax(0, 1fr); } }
+
+.up2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 36px; align-items: start; }
+.up2-tl { list-style: none; margin: 0; padding: 0; border-left: 2px solid #262626; }
+.up2-tl li { position: relative; padding: 0 0 34px 26px; opacity: 0.45; transition: opacity 0.3s; }
+.up2-tl li.on { opacity: 1; }
+.up2-tl li::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; background: #262626; transform: rotate(45deg); }
+.up2-tl li.on::before { background: var(--c); }
+.up2-tl .d { font-family: var(--mono); font-size: 13px; color: var(--c); }
+.up2-tl h3 { margin: 4px 0 6px; font-size: 22px; color: #FFFFFF; }
+.up2-tl .pl { font-family: var(--mono); font-size: 11px; color: #6E6660; }
+.up2-tl p { margin: 6px 0 0; font-family: var(--serif); font-size: 18px; line-height: 1.6; color: #EDE6DC; }
+.up2-map { position: sticky; top: 24px; padding: 14px; border: 1px solid #262626; background: #050505; }
+.up2-map svg { display: block; width: 100%; height: auto; }
+.up2-map text { font-family: var(--mono); font-size: 11px; fill: #6E6660; }
+.up2-map .pt circle { fill: #262626; transition: r 0.3s, fill 0.3s; }
+.up2-map .pt.on circle { fill: var(--c); }
+.up2-map .pt.on text { fill: #FFFFFF; }
+.up2-map .pt.was circle { fill: #5A5250; }
+.up2-cap { margin: 10px 0 0; font-family: var(--mono); font-size: 11px; color: #6E6660; }
+.up2-lesson { margin-top: 30px; padding: 22px 24px; border: 1px solid #262626; border-left: 5px solid var(--c); background: #0D0D0D; }
+.up2-lesson p { margin: 0; font-family: var(--serif); font-size: 18px; line-height: 1.6; color: #EDE6DC; }
+.up2-lesson .r { margin-top: 12px; font-family: var(--mono); font-size: 13px; }
+.up2-lesson .r a { color: #FFFFFF; margin-right: 16px; }
+.up2-idx { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+.up2-card { display: block; padding: 22px; border: 1px solid #262626; border-top: 4px solid var(--c); background: #0D0D0D; color: #EDE6DC; }
+.up2-card:hover { border-color: var(--c); }
+.up2-card b { display: block; font-family: var(--head); font-weight: 500; font-size: 26px; color: #FFFFFF; }
+.up2-card small { display: block; margin: 6px 0 10px; font-family: var(--mono); font-size: 12px; color: var(--c); }
+.up2-card span { font-family: var(--serif); font-size: 16px; line-height: 1.55; }
+@media (max-width: 900px) { .up2 { grid-template-columns: 1fr; } .up2-map { position: sticky; top: 0; z-index: 3; order: -1; } .up2-map svg { max-height: 32vh; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="dk-page">
+<header class="dk-head">
+  <nav aria-label="Main" class="dk-nav">
+    <div class="dk-nl" id="dk-menu-l"><a href="/archive/" aria-current="page" style="--c: #FF2A2A"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">I</span>Archive</a><a href="/atlas/" style="--c: #F2C14E"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">II</span>Atlas</a><a href="/watch/" style="--c: #4DA3FF"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">III</span>Watch</a><span class="tri" aria-hidden="true"></span></div>
+    <a class="dk-logo" href="/"><img src="/assets/emblem_globe.webp" alt="" width="54" height="28"><span>Technical Invariance Authority</span></a>
+    <div class="dk-nr" id="dk-menu-r"><span class="tri" aria-hidden="true"></span><a href="/dispatches/" style="--c: #34CFB0"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">IV</span>Dispatches</a><a href="/arcade/" style="--c: #B48CFF"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">V</span>Arcade</a><a href="/about/" style="--c: #EDE6DC"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">VI</span>About</a><button type="button" class="dk-find" data-find aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2"/></svg><span>Search</span><kbd>/</kbd></button><a class="dk-get" href="/app/" data-app-link><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><rect x="6" y="2.5" width="12" height="19" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.5 18h3" stroke="currentColor" stroke-width="2"/></svg><span>Get the app</span></a></div>
+    <div class="dk-mob"><button type="button" class="dk-find dk-find-m" data-find aria-label="Search"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2"/></svg></button><button type="button" class="dk-burger" aria-expanded="false" aria-controls="dk-menu-l dk-menu-r" aria-label="Menu"><i></i><i></i><i></i></button></div>
+  </nav>
+</header>
+<div class="dk-bar" aria-hidden="true" inert><a href="/" class="dk-bar-l" tabindex="-1"><img src="/assets/emblem_globe.webp" alt="" width="40" height="21"><span>TIA</span></a><nav><a href="/archive/" tabindex="-1" style="--c: #FF2A2A" class=on>Archive</a><a href="/atlas/" tabindex="-1" style="--c: #F2C14E">Atlas</a><a href="/watch/" tabindex="-1" style="--c: #4DA3FF">Watch</a><a href="/dispatches/" tabindex="-1" style="--c: #34CFB0">Dispatches</a><a href="/arcade/" tabindex="-1" style="--c: #B48CFF">Arcade</a><a href="/about/" tabindex="-1" style="--c: #EDE6DC">About</a><button type="button" class="dk-find" data-find tabindex="-1"><span>Search</span><kbd>/</kbd></button></nav></div>
+<div class="dk-pal" id="dk-pal" role="dialog" aria-modal="true" aria-label="Search everything" hidden><div class="dk-pal-in">
+  <div class="dk-pal-q"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2"/></svg><input type="search" placeholder="Search authors, works, events, territories" aria-label="Search everything" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+  <ul class="dk-pal-r" role="listbox" aria-label="Results"></ul>
+  <p class="dk-pal-f"><span>↑ ↓ to move · Enter to open</span><a data-full href="/archive/">Search inside the full texts →</a></p>
+</div></div>
+<main id="main">
+<div class="dk-main">
+  <section class="dk-hero ab-wrap">
+    <p class="dk-kick"><i class="dm" aria-hidden="true"></i>Anatomy of an uprising<i class="dm" aria-hidden="true"></i></p>
+    <h1 class="dk-h1">Day by day, place by place</h1>
+    <p class="dk-lede">Four moments when the working class came closest to power in Europe, told event by event with the places on a map, and what the movement concluded from each.</p>
+  </section>
+  <section class="dk-sec ab-wrap"><div class="up2-idx"><a class="up2-card" href="/uprisings/paris-commune-1871/" style="--c: #FF2A2A"><b>The Paris Commune</b><small>18 March – 28 May 1871</small><span>For seventy-two days the working people of Paris governed their own city. It began with a crowd stopping soldiers from taking the city's cannon, and ended in the bloodiest week in the history of modern France.</span></a><a class="up2-card" href="/uprisings/october-1917/" style="--c: #FF6B3D"><b>October 1917</b><small>24–26 October 1917 (Old Style)</small><span>In two days and a night, the Military Revolutionary Committee of the Petrograd Soviet took the capital of the Russian Empire, with few deaths, and handed power to the Second Congress of Soviets.</span></a><a class="up2-card" href="/uprisings/german-revolution-1918/" style="--c: #FF4FA3"><b>The German Revolution</b><small>November 1918 – January 1919</small><span>Sailors refused to sail, workers' and soldiers' councils sprang up in every city, and the Kaiser fell in a week. Within ten weeks the revolution's left wing had been crushed and its leaders murdered.</span></a><a class="up2-card" href="/uprisings/turin-1920/" style="--c: #4DA3FF"><b>The Occupation of the Factories</b><small>August – September 1920</small><span>At the height of Italy's two red years, around half a million metalworkers occupied their factories and kept them running. In a month it was over, settled by the union leaders and the prime minister.</span></a></div></section>
+</div>
+</main>
+<footer class="dk-foot">
+  <div class="dk-foot-in">
+    <p class="dk-foot-n"><img src="/assets/emblem_globe.webp" alt="" width="54" height="28"><span>Technical Invariance Authority</span></p>
+    <p class="dk-foot-s">An open archive of world Marxism. Texts are in the public domain or under free licences.</p>
+    <nav aria-label="Elsewhere" class="dk-foot-nav"><a href="/archive/">Archive</a><a href="/atlas/">Atlas</a><a href="/watch/">Watch</a><a href="/dispatches/">Dispatches</a><a href="/arcade/">Arcade</a><a href="/#posters">Posters</a><a href="/shop/">Shop</a><a href="/timeline/">Timeline</a><a href="/circle/">Reading circles</a><a href="/toolkit/">Tools</a><a href="/make/">Make</a><a href="/about/">About</a><a href="/app/">App</a><a href="#do-settings" data-settings>Display and language</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a><a href="https://technicalinvariance.substack.com" rel="noopener">Substack ↗</a></nav>
+  </div>
+</footer>
+</div>
+<script src="/assets/deco.js?v=d2fbf8db" defer></script>
+<script src="/assets/app.js?v=da62e346" defer></script>
+<script src="/assets/study.js?v=abfe3ab1" defer></script>
+<script src="/assets/extras.js?v=f88fe53a" defer></script>
+</body>
+</html>
