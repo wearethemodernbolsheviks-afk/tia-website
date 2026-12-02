@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=Rajdhani:wght@500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/deco.css?v=be462242">
-<link rel="stylesheet" href="/assets/reader.css?v=9cf4d7ae">
+<link rel="stylesheet" href="/assets/reader.css?v=de072a3b">
 <style>
 
 .rd-h1 { hyphens: auto; overflow-wrap: break-word; }
@@ -95,6 +95,7 @@ html.paper .rd-body .text .wk-tab td { border-bottom-color: #E2D2CB; }
       <div class="rd-tl" id="rd-tl"></div>
       <div class="rd-tools">
         <div class="rd-find" role="search"><label for="rd-q" class="sr">Search this text</label><input id="rd-q" type="search" placeholder="Search this text" autocomplete="off" enterkeyhint="search"><span class="n" id="rd-n" aria-live="polite"></span><button type="button" class="rd-ib" data-a="fprev" aria-label="Previous match"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6l7 8H5z"/></svg></button><button type="button" class="rd-ib" data-a="fnext" aria-label="Next match"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 18l-7-8h14z"/></svg></button></div>
+        <ol class="rd-hits" id="rd-hits" aria-label="Search results" hidden></ol>
         <div class="rd-grp" role="group" aria-label="Text size"><button type="button" data-a="smaller" aria-label="Smaller text">A−</button><button type="button" data-a="bigger" aria-label="Larger text">A+</button></div>
         <div class="rd-grp" id="rd-mode" role="group" aria-label="Reading colours"><button type="button" data-m="red" aria-pressed="true">Red</button><button type="button" data-m="ivory" aria-pressed="false">Ivory</button><button type="button" data-m="paper" aria-pressed="false">Paper</button></div>
       </div>
@@ -119,6 +120,7 @@ html.paper .rd-body .text .wk-tab td { border-bottom-color: #E2D2CB; }
 <p id="p13">Ich glaube, solch' ein Beispiel wird den Lesern der "A[llgemeinen] M[ilitär]-Z[eitung]" ein weit anschaulicheres Bild von der Art und dem Grade der Ausbildung dieser Freiwilligen geben als alle doktrinären Auseinandersetzungen. Obwohl die dabei konzentrierte Truppenzahl nur klein war, so erlaubte sie doch eben deshalb die Ausführung praktischerer Bewegungen, als dies sonst hier bei größeren Zusammenziehungen von Freiwilligen der Fall ist; man findet für letztere hier nie den hinreichenden Raum. Dazu gaben die anwesenden Bataillone einen ganz guten Durchschnitt der englischen Freiwilligen-Korps ab: zwei davon, wie man gesehen haben wird, waren bedeutend den andern beiden voraus und repräsentierten die konsolidierten Bataillone der größeren Städte; die andern beiden, mehr zurück in ihrer Ausbildung schon wegen der mehr gemischten Elemente, aus denen sie zusammengesetzt, vertraten mehr die auf dem Lande und in kleineren Städten gebildeten Korps. Im ganzen kann man sagen, daß die Freiwilligen sich in die hauptsächlichsten Bewegungen des Bataillons hinreichend eingeschossen haben; sie formieren Kolonnen und deployieren, sie bewegen sich in Kolonnen und in Linie mit hinreichender, hier und da sogar mit großer Sicherheit. Man wird dagegen wohltun, sie mit künstlichen Aufmärschen und Kontremärschen zu verschonen, wie deren das englische Reglement, wie so manches andere, auch noch enthält. Das zerstreute Gefecht, stets die schwache Seite der Engländer, kennen die Freiwilligen nur soweit es ihnen auf dem Exerzierplatz beigebracht werden konnte, doch ist auch hierin ein bedeutender Unterschied zwischen den verschiedenen Bataillonen. Die Fehler, die bei dieser Inspektion vorkamen, unterscheiden sich, wie man gesehen haben wird, durchaus nicht von den Fehlern, welche man bei den Übungen unserer kontinentalen Friedensarmeen tagtäglich sieht, obgleich diese Armeen den Vorteil haben, von auf dem Manöverfeld ergrauten Offizieren geführt zu werden. Wobei durchaus nicht geleugnet werden soll, daß die Offiziere der englischen Freiwilligen noch immer die schwache Seite des ganzen Korps bilden, obgleich auch hier eine bedeutende Besserung sichtbar ist. Wer<i> am Parademarsch</i> Freude hat, wird die Freiwilligen auch in dieser Kunst weiter vorgeschritten finden, als er erwartet. Endlich, was ihre Leistungen auf <span class="pg" data-p="540" id="s540"></span> dem Schießplatz betrifft, so können sie sich unbedingt mit jeder stehenden Armee von Europa messen und enthalten sicher durchschnittlich mehr gute Schützen auf jedes Bataillon als die meisten Linientruppen. Summa summarum ist nach drei Jahren das Experiment soweit als vollkommen gelungen anzusehen. England hat, fast ganz ohne Kosten für den Staat, eine organisierte Armee von 163.000 Mann für die Landesverteidigung geschaffen - eine Armee, die so weit eingeübt ist, daß sie nur noch, je nach dem verschiedenen Ausbildungsgrad der Bataillone, drei bis sechs Wochen im Lager zu kampieren und zu exerzieren braucht, um eine ganz brauchbare Feldtruppe zu werden. Und so viel Zeit wird jeder Invasionsversuch den Engländern im allerschlimmsten Fall immer lassen müssen.</p>
       </article>
       <p class="rd-end">Ende · Eine englische Freiwilligen-Inspektion · Friedrich Engels</p>
+      <nav class="rd-keep" id="rd-keep" aria-label="Keep reading" hidden><p class="lb"><i class="dm" aria-hidden="true"></i>Keep reading</p><ul></ul></nav>
       <div class="pn"><a href="/archive/werke/15-530/" lang="de">← Abolitionistische Kundgebungen in Amerika</a><a href="/archive/werke/15-541/" lang="de">Ein Meeting für Garibaldi →</a></div>
     </div>
   </div>
@@ -135,6 +137,6 @@ html.paper .rd-body .text .wk-tab td { border-bottom-color: #E2D2CB; }
 </div>
 <script src="/assets/archive.js?v=72f0db19" defer></script>
 <script src="/assets/deco.js?v=f78a4453" defer></script>
-<script src="/assets/tia-reader.js?v=0336c306" defer></script>
+<script src="/assets/tia-reader.js?v=ebfd2ffb" defer></script>
 </body>
 </html>

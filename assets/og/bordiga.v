@@ -1,0 +1,1 @@
+2|Amadeo Bordiga|1889 — 1970 · RESINA → FORMIA|1796117989

@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=Rajdhani:wght@500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/deco.css?v=be462242">
-<link rel="stylesheet" href="/assets/reader.css?v=9cf4d7ae">
+<link rel="stylesheet" href="/assets/reader.css?v=de072a3b">
 <style>
 
 .rd-h1 { hyphens: auto; overflow-wrap: break-word; }
@@ -95,6 +95,7 @@ html.paper .rd-body .text .wk-tab td { border-bottom-color: #E2D2CB; }
       <div class="rd-tl" id="rd-tl"></div>
       <div class="rd-tools">
         <div class="rd-find" role="search"><label for="rd-q" class="sr">Search this text</label><input id="rd-q" type="search" placeholder="Search this text" autocomplete="off" enterkeyhint="search"><span class="n" id="rd-n" aria-live="polite"></span><button type="button" class="rd-ib" data-a="fprev" aria-label="Previous match"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6l7 8H5z"/></svg></button><button type="button" class="rd-ib" data-a="fnext" aria-label="Next match"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 18l-7-8h14z"/></svg></button></div>
+        <ol class="rd-hits" id="rd-hits" aria-label="Search results" hidden></ol>
         <div class="rd-grp" role="group" aria-label="Text size"><button type="button" data-a="smaller" aria-label="Smaller text">A−</button><button type="button" data-a="bigger" aria-label="Larger text">A+</button></div>
         <div class="rd-grp" id="rd-mode" role="group" aria-label="Reading colours"><button type="button" data-m="red" aria-pressed="true">Red</button><button type="button" data-m="ivory" aria-pressed="false">Ivory</button><button type="button" data-m="paper" aria-pressed="false">Paper</button></div>
       </div>
@@ -114,6 +115,7 @@ html.paper .rd-body .text .wk-tab td { border-bottom-color: #E2D2CB; }
 <p id="p8">Bis jetzt ist sie es freilich noch nicht. Der englische Proletarier ahnt erst seine Macht, und die Frucht dieser Ahnung war der Aufruhr des vergangenen Sommers. Der Charakter dieses Aufruhrs ist auf dem Kontinente ganz verkannt worden. Man war wenigstens im Zweifel, ob die Sache nicht ernstlich werden könnte. Aber davon war für den, der die Sache an Ort und Stelle mit ansah, gar keine Rede. Erstlich beruhte die ganze Sache auf einer Illusion; weil einige Fabrikbesitzer ihren Lohn herabsetzen wollten, glaubten die sämtlichen Arbeiter der Baumwollen-, Kohlen- und Eisendistrikte ihre Stellung gefährdet, was gar nicht der Fall war. Sodann war die ganze Sache nicht vorbereitet, nicht organisiert, nicht geleitet. Die Turn-outs hatten keinen Zweck, und waren sich über die Art und Weise ihres Verfahrens noch weniger einig. Daher kam es, daß sie bei dem geringsten Widerstande von seiten der Behörden unschlüssig wurden und die Achtung vor dem Gesetz nicht überwinden konnten. Als die Chartisten sich der Zügel der Bewegung bemächtigten <b><span class="pg" data-p="460" id="s460"></span><span></span>*</b> und vor den versammelten Volkshaufen die people's charter proklamieren ließen, war es zu spät. Die einzige leitende Idee, die den Arbeitern, wie den Chartisten, denen sie eigentlich auch angehört, vorschwebte, war die einer Revolution auf gesetzlichem Wege -, ein Widerspruch in sich selbst, eine praktische Unmöglichkeit, an deren Durchführung sie scheiterten. Gleich die erste, allen gemeinsame Maßregel, die Stillsetzung der Fabriken, war gewaltsam und ungesetzlich. Bei dieser Haltlosigkeit der ganzen Unternehmung würde sie gleich anfangs unterdrückt worden sein, wenn nicht die Verwaltung, der sie durchaus unerwartet kam, ebenso unschlüssig und mittellos gewesen wäre. Und dennoch reichte die geringe militärische und polizeiliche Macht hin, das Volk im Zaume zu halten. Man hat in Manchester gesehen, wie Tausende von Arbeitern auf den Squares durch vier oder fünf Dragoner, deren jeder einen Zugang besetzt hielt, eingeschlossen gehalten wurden. Die »gesetzliche Revolution« hatte alles gelähmt. So verlief sich die ganze Sache; jeder Arbeiter fing wieder an zu arbeiten, sobald seine Ersparnisse verbraucht waren und er also nichts mehr zu essen hatte. Der Nutzen, der für die Besitzlosen daraus hervorgegangen ist, bleibt aber bestehen; es ist das Bewußtsein, daß eine Revolution auf friedlichem Wege eine Unmöglichkeit ist, und daß nur eine gewaltsame Umwälzung der bestehenden unnatürlichen Verhältnisse, ein radikaler Sturz der adligen und industriellen Aristokratie die materielle Lage der Proletarier verbessern kann. Von dieser gewaltsamen Revolution hält sie noch die dem Engländer eigentümliche Achtung vor dem Gesetz zurück; bei der oben dargelegten Lage Englands kann es aber nicht fehlen, daß in kurzer Zeit eine allgemeine Brotlosigkeit der Proletarier eintritt, und die Scheu vor dem Hungertode wird dann stärker sein als die Scheu vor dem Gesetz. Diese Revolution ist eine unausbleibliche für England; aber wie in allem, was in England vorgeht, werden die Interessen, und nicht die Prinzipien, diese Revolution beginnen und durchführen; erst aus den Interessen können sich die Prinzipien entwickeln, d.h., die Revolution wird keine politische, sondern eine soziale sein.</p>
       </article>
       <p class="rd-end">Ende · Die innern Krisen · Karl Marx and Friedrich Engels</p>
+      <nav class="rd-keep" id="rd-keep" aria-label="Keep reading" hidden><p class="lb"><i class="dm" aria-hidden="true"></i>Keep reading</p><ul></ul></nav>
       <div class="pn"><a href="/archive/werke/01-454/" lang="de">← Englische Ansicht über die innern Krisen</a><a href="/archive/werke/01-461/" lang="de">Stellung der politischen Parteien →</a></div>
     </div>
   </div>
@@ -130,6 +132,6 @@ html.paper .rd-body .text .wk-tab td { border-bottom-color: #E2D2CB; }
 </div>
 <script src="/assets/archive.js?v=72f0db19" defer></script>
 <script src="/assets/deco.js?v=f78a4453" defer></script>
-<script src="/assets/tia-reader.js?v=0336c306" defer></script>
+<script src="/assets/tia-reader.js?v=ebfd2ffb" defer></script>
 </body>
 </html>

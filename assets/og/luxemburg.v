@@ -1,0 +1,1 @@
+2|Rosa Luxemburg|1871 — 1919 · ZAMOŚĆ → BERLIN|1796117987

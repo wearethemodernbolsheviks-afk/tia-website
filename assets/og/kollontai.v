@@ -1,0 +1,1 @@
+2|Alexandra Kollontai|1872 — 1952 · ST PETERSBURG → MOSCOW|1796117988

@@ -1,0 +1,1 @@
+2|Friedrich Engels|1820 — 1895 · BARMEN → LONDON|1796117986

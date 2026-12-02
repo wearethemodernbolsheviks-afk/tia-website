@@ -303,123 +303,6 @@ mark { background: rgba(232, 34, 42, 0.42); color: #FFFFFF; padding: 0 2px; }
 .scan-bar i { display: block; height: 100%; width: 0; background: #E8222A; box-shadow: 0 0 8px rgba(232, 34, 42, 0.8); transition: width 160ms linear; }
 """
 
-READER_CSS = """
-.rd-poster { position: fixed; top: 0; right: 0; width: min(40vw, calc(100vh * var(--ar, 0.8))); aspect-ratio: var(--ar, 0.8); max-height: 100vh; z-index: 0; pointer-events: none; background-size: cover; background-position: center top; opacity: 0.34; -webkit-mask-image: linear-gradient(to right, transparent, #000 72%), linear-gradient(to bottom, #000 65%, transparent); mask-image: linear-gradient(to right, transparent, #000 72%), linear-gradient(to bottom, #000 65%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; }
-.rd-hero-wrap, .rd-layout { position: relative; z-index: 1; }
-@media (max-width: 1000px) { .rd-poster { width: 100%; opacity: 0.1; -webkit-mask-image: none; mask-image: none; } }
-.ov-lines { opacity: 0.4; }
-.ov-grain { opacity: 0.22; }
-.rd-prog { display: none; }
-@supports (animation-timeline: scroll()) {
-  @keyframes rd-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-  .rd-prog { display: block; position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 70; background: #E8222A; box-shadow: 0 0 10px rgba(232, 34, 42, 0.9); transform-origin: 0 50%; animation: rd-grow linear both; animation-timeline: scroll(root); }
-}
-.rd-head { display: flex; flex-wrap: wrap; gap: 28px 40px; align-items: flex-end; margin-top: 22px; }
-.rd-head .bust { flex: 0 0 150px; height: 190px; position: relative; overflow: hidden; border: 1px solid #3A2326; background: #090506; display: flex; align-items: flex-end; justify-content: center; }
-.rd-head .bust img { height: 94%; width: auto; }
-.rd-h1 { margin: 16px 0 0; font-family: Inter, system-ui, sans-serif; font-weight: 900; letter-spacing: -0.012em; font-size: clamp(30px, 3.8vw, 54px); line-height: 1.02; color: #F2ECE4; text-transform: uppercase; }
-.rd-sub { margin: 12px 0 0; max-width: 760px; font-size: 18px; color: #CFC4BC; }
-.rd-ed { margin: 14px 0 0; max-width: 760px; font-size: 15px; color: #A89C95; }
-.rd-ed a, .text a { color: #FF8A8E; border-bottom: 1px dotted #6E3A3D; overflow-wrap: anywhere; }
-.rd-ed a:hover, .text a:hover { color: #FF5A60; }
-.rd-act { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-.rd-layout { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 56px; padding-top: 40px; padding-bottom: 80px; }
-.rd-layout.solo { grid-template-columns: minmax(0, 880px); justify-content: center; }
-.toc { position: sticky; top: 96px; align-self: start; max-height: calc(100vh - 120px); overflow: auto; padding-right: 6px; scrollbar-width: thin; scrollbar-color: #3A2326 transparent; }
-.toc p, .toc-m summary { margin: 0 0 10px; font-size: 13px; letter-spacing: 0.14em; color: #A89C95; }
-.toc ol, .toc-m ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid #3A2326; }
-.toc li a, .toc-m li a { display: block; padding: 6px 0 6px 14px; margin-left: -1px; border-left: 2px solid transparent; font-size: 12px; line-height: 1.35; letter-spacing: 0.08em; color: #CFC4BC; }
-.toc li a:hover, .toc li a.on { color: #FF5A60; border-left-color: #E8222A; }
-.toc-m { display: none; margin-bottom: 28px; padding: 14px 16px; border: 1px solid #3A2326; background: #0F0A0B; }
-.toc-m summary { margin: 0; cursor: pointer; color: #F2ECE4; }
-.toc-m ol { margin-top: 12px; max-height: 60vh; overflow: auto; }
-@media (max-width: 1000px) { .rd-layout { grid-template-columns: minmax(0, 1fr); gap: 0; } .toc { display: none; } .toc-m { display: block; } }
-.text { counter-reset: pp; max-width: 70ch; font-family: Lora, Georgia, serif; font-size: 19px; line-height: 1.75; color: #E6DDD3; padding-left: 64px; }
-.text:lang(de) { hyphens: auto; }
-.text > * { overflow-wrap: break-word; }
-.text > * { position: relative; margin: 0 0 1.05em; scroll-margin-top: 96px; }
-.text > [id] { counter-increment: pp; }
-.text > [id]::before { content: counter(pp); position: absolute; left: -64px; top: 0.45em; width: 46px; text-align: right; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; line-height: 1; letter-spacing: 0.06em; color: #4A2B2E; }
-.text > [id]:hover::before { color: #E8222A; }
-.text h2 { margin: 2.2em 0 1em; padding-top: 18px; border-top: 1px solid #3A2326; font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 400; font-size: 21px; line-height: 1.35; letter-spacing: 0.08em; color: #FF5A60; }
-.text h2::before { top: 1.6em !important; }
-.text .cap { text-align: center; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 15px; line-height: 1.5; letter-spacing: 0.1em; color: #A89C95; margin-bottom: 0.6em; }
-.text .sig { text-align: right; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 15px; letter-spacing: 0.1em; color: #A89C95; }
-.text .lb { white-space: pre-line; }
-.text .ctr { white-space: pre-line; text-align: center; color: #CFC4BC; }
-.text .q { padding-left: 22px; border-left: 2px solid #4A2B2E; color: #D3C9BF; }
-.text .q::before { left: -64px; }
-.text .fn { font-size: 16px; color: #BFB3AA; }
-.text .tn { padding: 12px 16px; border: 1px dashed #3A2326; font-family: Inter, system-ui, sans-serif; font-size: 14px; color: #A89C95; }
-.text pre { overflow-x: auto; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; line-height: 1.5; color: #CFC4BC; white-space: pre; }
-.text hr { border: 0; height: auto; text-align: center; margin: 2em 0; }
-.text hr::after { content: "*   *   *"; font-family: 'JetBrains Mono', ui-monospace, monospace; color: #7A4246; }
-.text em { font-style: italic; color: #F2ECE4; }
-.text img { max-width: 100%; height: auto; vertical-align: middle; background: #F2ECE4; }
-.text a.tx-img { border-bottom: 0; }
-.text p > a.tx-img:only-child { display: block; }
-.text p > a.tx-img:only-child img { display: block; margin: 0 auto; padding: 8px; box-sizing: border-box; }
-.text .stk { display: inline-flex; flex-direction: column; vertical-align: middle; margin: 0 2px 0 1px; padding-left: 3px; border-left: 1px solid currentColor; border-radius: 4px 0 0 4px; font-size: 0.62em; line-height: 1.05; text-align: left; }
-.text .flash { animation: rd-flash 3s ease-out 1; }
-@keyframes rd-flash { 0%, 30% { background: rgba(232, 34, 42, 0.16); box-shadow: 0 0 0 10px rgba(232, 34, 42, 0.16); } 100% { background: transparent; box-shadow: 0 0 0 10px transparent; } }
-@media (max-width: 700px) { .text { padding-left: 0; font-size: 18px; } .text > [id]::before { display: none; } }
-.rd-end { margin-top: 56px; padding-top: 18px; border-top: 1px solid #3A2326; font-size: 14px; letter-spacing: 0.12em; color: #A89C95; }
-@media (max-width: 760px) { .tbar { position: static; } .text > * { scroll-margin-top: 16px; } .toc-m { position: sticky; top: 0; z-index: 5; } }
-@media (prefers-reduced-motion: reduce) { .rd-prog, .text .flash { animation: none !important; } }
-/* paper reading mode: the text section turns to cream paper with dark ink; the CRT overlays step aside */
-.rd-paper-t { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
-.rd-paper-f { position: fixed; right: 64px; bottom: 18px; z-index: 66; min-height: 40px; padding: 0 12px; border: 1px solid #3A2326; background: rgba(9, 5, 6, 0.92); color: #F2ECE4; font-size: 12px; letter-spacing: 0.12em; }
-.rd-paper-f:hover { border-color: #E8222A; color: #FF5A60; }
-html.paper .rd-paper-f { background: #FBF6F3; border-color: #C9B1A8; color: #3A0A0D; }
-html.paper .rd-paper-f:hover { border-color: #CE121E; color: #CE121E; }
-@media (max-width: 760px) { .rd-paper-f { right: 12px; bottom: 12px; } }
-.rd-paper-t i { display: inline-block; width: 14px; height: 14px; border: 1px solid currentColor; background: linear-gradient(135deg, #F4ECE6 50%, #090506 50%); }
-html.paper .rd-body { background: #F4ECE6 !important; border-top: 3px solid #CE121E; }
-html.paper .rd-body .text { color: #2B1A17; }
-html.paper .rd-body .text em { color: #1E100E; }
-html.paper .rd-body .text h2 { color: #B3121B; border-top-color: #D8C3BB; }
-html.paper .rd-body .text > [id]::before { color: #C9B1A8; }
-html.paper .rd-body .text > [id]:hover::before { color: #CE121E; }
-html.paper .rd-body .text .cap, html.paper .rd-body .text .sig, html.paper .rd-body .text .tn { color: #7A4A47; }
-html.paper .rd-body .text .ctr { color: #4A2F2B; }
-html.paper .rd-body .text .q { color: #3A2622; border-left-color: #D8B5AD; }
-html.paper .rd-body .text .fn { color: #5A403B; }
-html.paper .rd-body .text pre { color: #3A2622; }
-html.paper .rd-body .text hr::after { color: #C08A84; }
-html.paper .rd-body .text a { color: #B3121B; border-bottom-color: #D8A9A3; }
-html.paper .rd-body .toc p, html.paper .rd-body .toc-m summary { color: #7A4A47; }
-html.paper .rd-body .toc ol, html.paper .rd-body .toc-m ol { border-left-color: #D8C3BB; }
-html.paper .rd-body .toc li a, html.paper .rd-body .toc-m li a { color: #4A2F2B; }
-html.paper .rd-body .toc li a:hover, html.paper .rd-body .toc li a.on { color: #CE121E; border-left-color: #CE121E; }
-html.paper .rd-body .toc-m { background: #FBF6F3; border-color: #D8C3BB; }
-html.paper .rd-body .rd-end { color: #7A4A47; border-top-color: #D8C3BB; }
-html.paper .rd-body .pn a { color: #B3121B; }
-html.paper .rd-body .hit, html.paper .rd-body mark { background: #F7D6D2; color: #1E100E; }
-html.paper .ov-lines, html.paper .ov-grain, html.paper .ov-band, html.paper .rd-poster, html.paper .inst-x { display: none; }
-/* note markers, as on Wikipedia: superscript links to the note, and the note's number links back */
-.text sup.fr { font-size: 0.68em; line-height: 0; vertical-align: super; margin-left: 1px; scroll-margin-top: 120px; }
-.text sup.fr a { border-bottom: 0; color: #FF8A8E; text-decoration: none; }
-.text sup.fr a:hover { color: #FF5A60; text-decoration: underline; }
-.text sup.fr:target a, .text > p.fn:target { background: rgba(232, 34, 42, 0.2); }
-.text .fn a.fb { border-bottom: 0; color: #FF8A8E; font-weight: 600; }
-.text .fn a.fb:hover { color: #FF5A60; text-decoration: underline; }
-html.paper .rd-body .text sup.fr a, html.paper .rd-body .text .fn a.fb { color: #B3121B; }
-html.paper .rd-body .text sup.fr:target a, html.paper .rd-body .text > p.fn:target { background: #F7D6D2; }
-/* a tapped note marker opens its note in a box at the foot of the screen */
-.fn-pop { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 80; max-width: 760px; margin: 0 auto; max-height: 55vh; overflow: auto; padding: 16px 18px 14px; background: #120B0C; border: 1px solid #E8222A; box-shadow: 0 12px 44px rgba(0, 0, 0, 0.65); color: #E6DDD3; font-family: Lora, Georgia, serif; font-size: 17px; line-height: 1.6; }
-.fn-pop-t { margin: 0 34px 10px 0; }
-.fn-pop-t b { font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 600; color: #FF8A8E; }
-.fn-pop-t a { color: #FF8A8E; }
-.fn-pop-x { position: absolute; top: 4px; right: 6px; width: 44px; height: 44px; border: 0; background: none; color: #F2ECE4; font-size: 28px; line-height: 1; cursor: pointer; }
-.fn-pop-go { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.12em; color: #FF8A8E; }
-html.paper .fn-pop { background: #FBF6F3; border-color: #CE121E; color: #2B1A17; box-shadow: 0 12px 44px rgba(58, 10, 13, 0.25); }
-html.paper .fn-pop-t b, html.paper .fn-pop-t a, html.paper .fn-pop-go { color: #B3121B; }
-html.paper .fn-pop-x { color: #3A0A0D; }
-html.paper .text .flash { animation-name: rd-flash-p; }
-@keyframes rd-flash-p { 0%, 30% { background: rgba(206, 18, 30, 0.12); box-shadow: 0 0 0 10px rgba(206, 18, 30, 0.12); } 100% { background: transparent; box-shadow: 0 0 0 10px transparent; } }
-"""
-
-
 def page(title, desc, path, body, css='', ticker=None, current_label=None, foot_label=None, script=True, bg=None,
          active='Archive', reader=False, wrap=False, head='', scripts='', og=None):
     """Wrap body markup in the shared chrome: the frame, the header with its colour key, the footer."""
@@ -830,7 +713,37 @@ def bust_img(a, alt=''):
             'letter-spacing: 0.14em; color: #6E5A55">NO PORTRAIT ON FILE</span>')
 
 
-COVER_V = 2
+COVER_V = 3
+OG_V = 2
+_AF = {}
+
+
+def archivo(size, wght=700, wdth=100):
+    """Archivo, the site's heading face, at a given weight and width (it is a variable font)."""
+    k = (size, wght, wdth)
+    if k not in _AF:
+        from PIL import ImageFont
+        f = ImageFont.truetype(str(Path(__file__).resolve().parent / 'fonts' / 'Archivo-VF.ttf'), size)
+        f.set_variation_by_axes([wght, wdth])
+        _AF[k] = f
+    return _AF[k]
+
+
+def fit_lines(d, text, sizes, width, maxl, font):
+    """Break text into lines at the largest size that fits in maxl lines of the given width."""
+    for size in sizes:
+        f = font(size)
+        lines, cur = [], ''
+        for word in text.split():
+            tt = (cur + ' ' + word).strip()
+            if d.textlength(tt, font=f) > width and cur:
+                lines.append(cur); cur = word
+            else:
+                cur = tt
+        lines.append(cur)
+        if len(lines) <= maxl and all(d.textlength(l, font=f) <= width for l in lines):
+            break
+    return size, f, lines[:maxl]
 
 
 def cover_url(wid, title, who, year, c, bust=''):
@@ -840,27 +753,25 @@ def cover_url(wid, title, who, year, c, bust=''):
     out = ROOT / 'assets' / 'covers' / f'{wid}.webp'
     stamp = out.with_suffix('.v')
     if not out.exists() or not stamp.exists() or stamp.read_text() != key:
-        from PIL import Image, ImageDraw, ImageFont
-        F = Path(__file__).resolve().parent / 'fonts'
-        bold = lambda n: ImageFont.truetype(str(F / 'Rajdhani-Bold.ttf'), n)
-        semi = lambda n: ImageFont.truetype(str(F / 'Rajdhani-SemiBold.ttf'), n)
+        from PIL import Image, ImageDraw
         W, H = 480, 720
         col = tuple(int(c.lstrip('#')[i:i + 2], 16) for i in (0, 2, 4)) if re.match(r'^#[0-9A-Fa-f]{6}$', c) else (255, 42, 42)
-        im = Image.new('RGB', (W, H), (8, 4, 4))
+        im = Image.new('RGB', (W, H), (0, 0, 0))
+        # a soft glow of the tendency colour behind the bust
+        glow = Image.new('L', (W, H), 0)
+        gd = ImageDraw.Draw(glow)
+        cx, cy = W / 2, H * 0.70
+        for r in range(220, 0, -4):
+            gd.ellipse((cx - r, cy - r, cx + r, cy + r), fill=int(46 * (1 - r / 220) ** 1.6))
+        im.paste(Image.new('RGB', (W, H), col), (0, 0), glow)
         lay = Image.new('RGBA', (W, H), (0, 0, 0, 0))
         d = ImageDraw.Draw(lay)
-        for x in range(0, W, 40):
-            d.line((x, 0, x, H), fill=(255, 42, 42, 14))
-        for y in range(0, H, 40):
-            d.line((0, y, W, y), fill=(255, 42, 42, 14))
-        # the pulsar map round the bust
-        cx, cy = W / 2, H * 0.68
         for ang, ln, bits in deco.PULSAR_LINES:
             ln = 90 + ln * 0.62
             a_ = math.radians(ang)
-            d.line((cx, cy, cx + math.cos(a_) * ln, cy - math.sin(a_) * ln), fill=col + (70,), width=1)
-            d.ellipse((cx + math.cos(a_) * ln - 2.5, cy - math.sin(a_) * ln - 2.5, cx + math.cos(a_) * ln + 2.5, cy - math.sin(a_) * ln + 2.5), fill=col + (140,))
-        d.line((cx, cy, W, cy), fill=col + (90,), width=1)
+            x1, y1 = cx + math.cos(a_) * ln, cy - math.sin(a_) * ln
+            d.line((cx, cy, x1, y1), fill=col + (80,), width=1)
+            d.ellipse((x1 - 2.5, y1 - 2.5, x1 + 2.5, y1 + 2.5), fill=col + (170,))
         im.paste(lay, (0, 0), lay)
         if bust and (ROOT / bust.lstrip('/')).exists():
             b = Image.open(ROOT / bust.lstrip('/')).convert('RGBA')
@@ -868,38 +779,21 @@ def cover_url(wid, title, who, year, c, bust=''):
             b = b.resize((int(b.width * bh / b.height), bh), Image.LANCZOS)
             if b.width > 360:
                 b = b.resize((360, int(b.height * 360 / b.width)), Image.LANCZOS)
-            im.paste(b, (int((W - b.width) / 2), H - 70 - b.height), b)
+            im.paste(b, (int((W - b.width) / 2), H - 62 - b.height), b)
         d = ImageDraw.Draw(im)
-        # plinth, frame and colour band
-        for k, (w_, y_) in enumerate([(150, H - 64), (210, H - 54), (270, H - 44)]):
-            d.rectangle((W / 2 - w_ / 2, y_, W / 2 + w_ / 2, y_ + 5), fill=col)
-        d.rectangle((0, 0, W, 10), fill=col)
-        d.rectangle((14, 24, W - 15, H - 15), outline=(120, 22, 20), width=1)
-        d.rectangle((19, 29, W - 20, H - 20), outline=(60, 12, 10), width=1)
-        for x0, y0, sx, sy in ((14, 24, 1, 1), (W - 15, 24, -1, 1), (14, H - 15, 1, -1), (W - 15, H - 15, -1, -1)):
-            d.line((x0, y0, x0 + 26 * sx, y0), fill=col, width=3); d.line((x0, y0, x0, y0 + 26 * sy), fill=col, width=3)
-        lab = 'T I A   A R C H I V E'
-        d.text((40, 48), lab, font=semi(17), fill=col)
+        for w_, y_ in ((170, H - 56), (240, H - 46)):
+            d.rectangle((W / 2 - w_ / 2, y_, W / 2 + w_ / 2, y_ + 4), fill=col)
+        d.rectangle((0, 0, W, 6), fill=col)
+        lab = archivo(16, 600, 100)
+        d.text((36, 34), 'TIA Archive', font=lab, fill=col)
         yr = str(year)
-        d.text((W - 40 - d.textlength(yr, font=semi(17)), 48), yr, font=semi(17), fill=col)
-        # the title, as large as fits in five lines
-        t = title.upper()
-        for size in (58, 52, 46, 41, 36, 32, 28, 25):
-            f = bold(size)
-            lines, cur = [], ''
-            for word in t.split():
-                tt = (cur + ' ' + word).strip()
-                if d.textlength(tt, font=f) > W - 80 and cur:
-                    lines.append(cur); cur = word
-                else:
-                    cur = tt
-            lines.append(cur)
-            if len(lines) <= 5 and all(d.textlength(l, font=f) <= W - 80 for l in lines):
-                break
-        y = 92
-        for l in lines[:5]:
-            d.text((40, y), l, font=f, fill=(255, 255, 255)); y += int(size * 1.0)
-        d.text((40, y + 10), who, font=semi(24), fill=(200, 190, 182))
+        d.text((W - 36 - d.textlength(yr, font=lab), 34), yr, font=lab, fill=(170, 160, 152))
+        d.line((36, 64, W - 36, 64), fill=(48, 48, 48), width=1)
+        size, f, lines = fit_lines(d, title, (64, 58, 52, 46, 41, 36, 32, 28), W - 72, 5, lambda n: archivo(n, 800, 72))
+        y = 80
+        for l in lines:
+            d.text((34, y), l, font=f, fill=(255, 255, 255)); y += int(size * 0.98)
+        d.text((36, y + 12), who, font=archivo(22, 500, 100), fill=(200, 190, 182))
         out.parent.mkdir(exist_ok=True)
         im.save(out, 'WEBP', quality=80, method=6)
         stamp.write_text(key)
@@ -1156,11 +1050,10 @@ def make_og(a):
     if not src.exists():
         return None
     out = ROOT / 'assets' / 'og' / f'{a["slug"]}.png'
-    if not out.exists() or out.stat().st_mtime < src.stat().st_mtime:
-        from PIL import Image, ImageDraw, ImageFont
-        F = Path(__file__).resolve().parent / 'fonts'
-        bold = lambda n: ImageFont.truetype(str(F / 'Rajdhani-Bold.ttf'), n)
-        semi = lambda n: ImageFont.truetype(str(F / 'Rajdhani-SemiBold.ttf'), n)
+    stamp = out.with_suffix('.v')
+    key = f'{OG_V}|{a["display"]}|{a["yr"]}|{src.stat().st_mtime:.0f}'
+    if not out.exists() or not stamp.exists() or stamp.read_text() != key:
+        from PIL import Image, ImageDraw
         W, H = 1200, 630
         im = Image.new('RGB', (W, H), (0, 0, 0))
         po = Image.open(src).convert('RGB')
@@ -1168,33 +1061,21 @@ def make_og(a):
         bust = bust.resize((int(bust.width * 600 / bust.height), 600), Image.LANCZOS)
         im.paste(bust, (W - bust.width - 30, 15))
         d = ImageDraw.Draw(im)
-        red, dim, ivory = (255, 42, 42), (217, 96, 90), (243, 237, 229)
-        d.rectangle((14, 14, W - 15, H - 15), outline=(92, 13, 13), width=2)
-        for x, y, sx, sy in ((14, 14, 1, 1), (W - 15, 14, -1, 1), (14, H - 15, 1, -1), (W - 15, H - 15, -1, -1)):
-            d.line((x, y, x + 46 * sx, y), fill=red, width=5); d.line((x, y, x, y + 46 * sy), fill=red, width=5)
-        tg = (a.get('grp') or {}).get('title') or a.get('tg', '')
-        d.text((70, 92), f'TIA ARCHIVE  ·  {tg}'.upper(), font=semi(26), fill=red, spacing=4)
-        name = a['display'].upper()
-        size = 104
-        while size > 50 and d.textlength(name, font=bold(size)) > 620:
-            size -= 4
-        words, lines, cur = name.split(), [], ''
-        for w in words:
-            t = (cur + ' ' + w).strip()
-            if d.textlength(t, font=bold(size)) > 620 and cur:
-                lines.append(cur); cur = w
-            else:
-                cur = t
-        lines.append(cur)
-        y = 150
-        for ln in lines[:3]:
-            d.text((66, y), ln, font=bold(size), fill=ivory); y += int(size * 0.98)
-        yrs = re.split(r'\s*·\s*', a['yr'])[0]
-        d.text((70, y + 14), yrs, font=bold(54), fill=red)
-        d.line((70, H - 120, 640, H - 120), fill=red, width=2)
-        d.text((70, H - 104), 'COMPLETE WORKS BY DATE  ·  INVARIANCETECH.INFO', font=semi(24), fill=dim)
+        red, mute, ivory = (255, 42, 42), (171, 160, 151), (243, 237, 229)
+        d.rectangle((0, 0, W, 8), fill=red)
+        tg = (a.get('grp') or {}).get('title') or a.get('tg', '').title()
+        d.text((70, 84), f'TIA Archive  ·  {tg}', font=archivo(28, 600, 100), fill=red)
+        size, f, lines = fit_lines(d, a['display'], range(132, 56, -6), 620, 3, lambda n: archivo(n, 800, 72))
+        y = 136
+        for ln in lines:
+            d.text((66, y), ln, font=f, fill=ivory); y += int(size * 0.96)
+        yrs = re.split(r'\s*·\s*', a['yr'])[0].replace(' — ', '–')
+        d.text((70, y + 18), yrs, font=archivo(52, 700, 100), fill=red)
+        d.line((70, H - 110, 640, H - 110), fill=(48, 48, 48), width=2)
+        d.text((70, H - 92), 'Complete works by date  ·  invariancetech.info', font=archivo(26, 500, 100), fill=mute)
         out.parent.mkdir(exist_ok=True)
         im.save(out, optimize=True)
+        stamp.write_text(key)
     return f'/assets/og/{a["slug"]}.png?v={hashlib.md5(out.read_bytes()).hexdigest()[:8]}'
 
 
@@ -1461,7 +1342,7 @@ HOME_CSS = """
 .hm-tele b { font-weight: 700; font-size: 34px; line-height: 1; color: var(--c); text-shadow: 0 0 18px color-mix(in srgb, var(--c) 50%, transparent); }
 @media (max-width: 600px) { .hm-tele b { font-size: 24px; } .hm-tele div { padding: 12px; } }
 @media (max-width: 900px) { .hm-tele { grid-template-columns: repeat(3, minmax(0, 1fr)); } .hm-tele div:nth-child(4) { border-left: 0; } .hm-tele div:nth-child(n+4) { border-top: 1px solid var(--line); } }
-.hm-paths { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.hm-paths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .hm-path { display: flex; flex-direction: column; gap: 12px; padding: 22px 20px 18px; background: rgba(11, 4, 4, 0.82); border: 1px solid var(--line); border-top: 3px solid var(--c); box-shadow: 0 -12px 30px -18px var(--c); }
 .hm-path h3 { margin: 0; font-weight: 700; font-size: 26px; line-height: 1.05; letter-spacing: 0.04em; color: #FFFFFF; }
 .hm-path > p { margin: 0; font-family: var(--serif); font-size: 16px; line-height: 1.5; color: var(--mute); }
@@ -1687,7 +1568,9 @@ def build_home(authors, works, cols, nm=None):
     stats = ''.join(f'<div style="--c: {c}"><span>{t}</span><b>{n}</b></div>'
                     for n, t, c in [(len(marx), 'Marxists', RED), (n_other, 'Other thinkers', '#B48CFF'), (nh, 'Full texts', '#34CFB0'), (f'{nbib:,}', 'Works listed', '#F2C14E'),
                                     (n_ev + n_wa, 'Events and wars', '#F2C14E'), (n_te, 'Territories', '#FF9F43')])
-    PATHS = [('The basics', RED, 'What Marxism says about history, classes and the state, in its founders\u2019 own words.',
+    PATHS = [('Before Marx', '#B48CFF', 'The philosophy and early socialism that Marx inherited and fought with, from Plato to Proudhon.',
+              ['plato-republic', 'aristotle-politics', 'spinoza-1677-ethics', 'kant-1785-groundwork', 'hegel-1817-logic', 'proudhon-1840-property', 'feuerbach-1841-essence-christianity']),
+             ('The basics', RED, 'What Marxism says about history, classes and the state, in its founders\u2019 own words.',
               ['marx-engels-1848-manifesto', 'engels-1880-socialism-utopian-scientific', 'marx-1852-eighteenth-brumaire', 'engels-1886-feuerbach', 'marx-1875-gotha']),
              ('Political economy', '#F2C14E', 'How capital works, from the mills of Manchester to the world market.',
               ['engels-1845-condition-working-class', 'marx-1867-capital-1', 'engels-1878-landmarks-anti-duhring', 'kautsky-1912-gold-paper-currency', 'bukharin-1915-imperialism-world-economy']),
@@ -1695,9 +1578,17 @@ def build_home(authors, works, cols, nm=None):
               ['trotsky-1914-bolsheviki-world-peace', 'liebknecht-1915-main-enemy', 'luxemburg-1915-junius-pamphlet', 'lenin-1918-letter-american-workingmen', 'trotsky-1920-terrorism-communism']),
              ('Against the current', '#4DA3FF', 'Communists who broke with the official line from the left.',
               ['gorter-1903-articles', 'hilferding-1905-parliamentarianism-general-strike', 'liebknecht-1905-party-and-unions', 'gorter-1920-open-letter', 'kollontai-1921-workers-opposition'])]
+    allw = dict(works)
+    for p_ in (nm['people'] if nm else []):
+        from_.setdefault(p_['slug'], p_)
+        for w_ in p_['works']:
+            allw.setdefault(w_['id'], w_)
+    def short_year(y):
+        m = re.match(r'c\. (\d+)(?:–\d+)? BC', str(y))
+        return f'{m.group(1)} BC' if m else str(y)[:4]
     def path_card(title, c, blurb, ids):
-        ws = [works[i] for i in ids if i in works and works[i]['kind'] == 'hosted']
-        li = ''.join(f'<li data-u="{w["path"]}"><a href="{w["path"]}"><img class="cv" src="{work_cover(w, from_)}" alt="" width="30" height="45" loading="lazy"><span class="y">{esc(str(w["year"])[:4])}</span><span class="t">{esc(w["title"])}<small>{esc(from_[w["author"]]["display"])}</small></span></a></li>' for w in ws)
+        ws = [allw[i] for i in ids if i in allw and allw[i]['kind'] == 'hosted']
+        li = ''.join(f'<li data-u="{w["path"]}"><a href="{w["path"]}"><img class="cv" src="{work_cover(w, from_)}" alt="" width="30" height="45" loading="lazy"><span class="y">{esc(short_year(w["year"]))}</span><span class="t">{esc(w["title"])}<small>{esc(from_[w["author"]]["display"])}</small></span></a></li>' for w in ws)
         return (f'<article class="hm-path" data-path style="--c: {c}"><h3>{esc(title)}</h3><p>{esc(blurb)}</p><ol>{li}</ol>'
                 f'<p class="hm-path-f"><span data-count>{len(ws)} texts</span><a class="go" data-go href="{ws[0]["path"]}">Begin →</a></p></article>')
     paths = ''.join(path_card(*p) for p in PATHS)
@@ -2947,6 +2838,7 @@ def reader_page(*, crumbs_html, colour, kick, title, sub, by_line, ed_html, fact
       <div class="rd-tl" id="rd-tl"></div>
       <div class="rd-tools">
         <div class="rd-find" role="search"><label for="rd-q" class="sr">Search this text</label><input id="rd-q" type="search" placeholder="Search this text" autocomplete="off" enterkeyhint="search"><span class="n" id="rd-n" aria-live="polite"></span><button type="button" class="rd-ib" data-a="fprev" aria-label="Previous match">{rd_icon('up')}</button><button type="button" class="rd-ib" data-a="fnext" aria-label="Next match">{rd_icon('down')}</button></div>
+        <ol class="rd-hits" id="rd-hits" aria-label="Search results" hidden></ol>
         <div class="rd-grp" role="group" aria-label="Text size"><button type="button" data-a="smaller" aria-label="Smaller text">A−</button><button type="button" data-a="bigger" aria-label="Larger text">A+</button></div>
         <div class="rd-grp" id="rd-mode" role="group" aria-label="Reading colours"><button type="button" data-m="red" aria-pressed="true">Red</button><button type="button" data-m="ivory" aria-pressed="false">Ivory</button><button type="button" data-m="paper" aria-pressed="false">Paper</button></div>
       </div>
@@ -2996,6 +2888,7 @@ def reader_page(*, crumbs_html, colour, kick, title, sub, by_line, ed_html, fact
 {body_html}
       </article>
       <p class="rd-end">{end}</p>
+      <nav class="rd-keep" id="rd-keep" aria-label="Keep reading" hidden><p class="lb">{dm()}Keep reading</p><ul></ul></nav>
       {pn}
     </div>
   </div>

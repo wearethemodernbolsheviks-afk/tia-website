@@ -1,0 +1,1 @@
+2|Rudolf Hilferding|1877 — 1941 · VIENNA → PARIS|1796117986

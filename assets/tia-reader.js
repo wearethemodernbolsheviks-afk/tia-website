@@ -534,9 +534,30 @@
       for (var i = 0; i < blocks.length; i++) if (ftexts[i].indexOf(needle) !== -1) hits.push(i);
     }
     fcount.textContent = needle.length < 2 ? '' : hits.length ? hits.length + ' ¶ found' : 'Not found';
+    listHits();
     drawMarks();
     if (!hits.length) markFind(null);
   }
+  var hitList = $('#rd-hits');
+  function listHits() {
+    if (!hitList) return;
+    if (!hits.length) { hitList.innerHTML = ''; hitList.hidden = true; return; }
+    var MAX = 60;
+    hitList.innerHTML = hits.slice(0, MAX).map(function (i, k) {
+      var orig = blocks[i].textContent.replace(/\s+/g, ' '), at = ftexts[i].indexOf(needle), a = Math.max(0, at - 48), z = Math.min(orig.length, at + needle.length + 72);
+      var snip = (a > 0 ? '…' : '') + esc(orig.slice(a, at)) + '<mark>' + esc(orig.slice(at, at + needle.length)) + '</mark>' + esc(orig.slice(at + needle.length, z)) + (z < orig.length ? '…' : '');
+      var ch = chapters[chapterOf(i)];
+      return '<li><button type="button" data-hit="' + k + '" style="--c: ' + ch.c + '"><small>¶ ' + (i + 1) + (chapters.length > 1 ? ' · ' + esc(ch.title.length > 34 ? ch.title.slice(0, 32) + '…' : ch.title) : '') + '</small><span>' + snip + '</span></button></li>';
+    }).join('') + (hits.length > MAX ? '<li class="more">and ' + (hits.length - MAX) + ' more: use the arrows to step through them</li>' : '');
+    hitList.hidden = false;
+  }
+  if (hitList) hitList.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-hit]'); if (!b) return;
+    hk = +b.getAttribute('data-hit');
+    $$('[data-hit]', hitList).forEach(function (x) { x.classList.toggle('on', x === b); });
+    fcount.textContent = (hk + 1) + ' of ' + hits.length + ' ¶';
+    go(hits[hk], 'center'); markFind(hits[hk]);
+  });
   function stepHit(d) {
     if (!hits.length) { if (fin.value.trim().length >= 2) find(fin.value); if (!hits.length) return; }
     if (hk < 0) { hk = 0; while (hk < hits.length && hits[hk] < cur) hk++; if (d < 0) hk -= 1; if (hk >= hits.length || hk < 0) hk = d > 0 ? 0 : hits.length - 1; }
@@ -544,6 +565,7 @@
     fcount.textContent = (hk + 1) + ' of ' + hits.length + ' ¶';
     go(hits[hk], 'center');
     markFind(hits[hk]);
+    if (hitList) $$('[data-hit]', hitList).forEach(function (x) { var on = +x.getAttribute('data-hit') === hk; x.classList.toggle('on', on); if (on) x.scrollIntoView({ block: 'nearest' }); });
   }
   fin.addEventListener('input', function () { clearTimeout(findT); findT = setTimeout(function () { find(fin.value); }, 220); });
   fin.addEventListener('keydown', function (e) {
@@ -588,13 +610,16 @@
     var all = store.get('tia-prog-v1', {}), keys = Object.keys(all).filter(function (k) { return k !== ID && all[k] && all[k].url; })
       .sort(function (a, b) { return all[b].t - all[a].t; }).slice(0, 5);
     if (keys.length) {
-      mine.querySelector('ul').innerHTML = keys.map(function (k) {
+      var keepHtml = keys.map(function (k) {
         var x = all[k], ticks = (x.ch || []).map(function (c) { return '<u style="left: ' + c + '%"></u>'; }).join('');
         var state = x.pct >= 99 ? 'Finished' : Math.floor(x.pct) + '% read';
         return '<li><a href="' + esc(x.url) + (x.pct < 99 && x.p ? '#' + esc(x.p) : '') + '" style="--c: ' + esc(x.c || '#FF2A2A') + '"><b>' + esc(x.title || k) + '</b><small>' + esc(x.by || '') + '</small>' +
           '<span class="mini-bar" aria-hidden="true"><i style="width: ' + Math.min(100, x.pct) + '%"></i>' + ticks + '</span><em>' + state + '</em></a></li>';
       }).join('');
+      mine.querySelector('ul').innerHTML = keepHtml;
       mine.hidden = false;
+      var keep = $('#rd-keep');
+      if (keep) { keep.querySelector('ul').innerHTML = keepHtml; keep.hidden = false; }
     }
   }
 

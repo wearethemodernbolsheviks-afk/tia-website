@@ -1,0 +1,1 @@
+2|Karl Liebknecht|1871 — 1919 · LEIPZIG → BERLIN|1796117987
