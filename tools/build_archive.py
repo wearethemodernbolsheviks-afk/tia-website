@@ -42,7 +42,7 @@ CHIPS = [('all', 'ALL'), ('precursor', 'PRECURSOR'), ('founders', 'FOUNDERS'),
          ('spartacists', 'SPARTACISTS'), ('western', 'WESTERN MARXISM'), ('left', 'COMMUNIST LEFT'),
          ('council', 'COUNCIL COMMUNISM'), ('mg', 'MARXISTISCHE GRUPPE')]
 DISPLAY = {'hegel': 'G. W. F. Hegel', 'marx': 'Karl Marx', 'engels': 'Friedrich Engels',
-           'lassalle': 'Ferdinand Lassalle', 'kautsky': 'Karl Kautsky', 'plekhanov': 'G. V. Plekhanov', 'lenin': 'V. I. Lenin', 'trotsky': 'Leon Trotsky',
+           'lassalle': 'Ferdinand Lassalle', 'lafargue': 'Paul Lafargue', 'kautsky': 'Karl Kautsky', 'plekhanov': 'G. V. Plekhanov', 'lenin': 'V. I. Lenin', 'trotsky': 'Leon Trotsky',
            'luxemburg': 'Rosa Luxemburg', 'liebknecht': 'Karl Liebknecht', 'bukharin': 'N. I. Bukharin', 'lukacs': 'Georg Lukács', 'gramsci': 'Antonio Gramsci', 'bordiga': 'Amadeo Bordiga',
            'gegenstandpunkt': 'GegenStandpunkt', 'zetkin': 'Clara Zetkin', 'kollontai': 'Alexandra Kollontai',
            'gorter': 'Herman Gorter', 'pannekoek': 'Anton Pannekoek', 'mattick': 'Paul Mattick', 'hilferding': 'Rudolf Hilferding', 'damen': 'Onorato Damen'}
@@ -50,7 +50,7 @@ DISPLAY = {'hegel': 'G. W. F. Hegel', 'marx': 'Karl Marx', 'engels': 'Friedrich 
 
 # Full-colour posters used as moving backgrounds (no duotone).
 POSTER = {'hegel': 'p_hp_napoleon', 'marx': 'p_mon_marx_chemnitz', 'engels': 'p_mon_magnitogorsk',
-          'lassalle': 'p_hp_marianne', 'kautsky': 'p_share_the_land', 'plekhanov': 'p_nine_days', 'lenin': 'p_mon_lenin_head', 'trotsky': 'p_raise_it_higher',
+          'lassalle': 'p_hp_marianne', 'lafargue': 'p_rom_romantics', 'kautsky': 'p_share_the_land', 'plekhanov': 'p_nine_days', 'lenin': 'p_mon_lenin_head', 'trotsky': 'p_raise_it_higher',
           'luxemburg': 'p_rom_romantics', 'liebknecht': 'p_rom_come_back', 'bukharin': 'p_mon_worker_kolkhoz', 'lukacs': 'p_mon_motherland_bw', 'gramsci': 'p_mon_motherland_bw', 'bordiga': 'p_audit_no_country',
           'gegenstandpunkt': 'p_mon_towers', 'zetkin': 'p_hp_marianne', 'kollontai': 'p_mon_motherland_flags',
           'gorter': 'p_mon_moon', 'pannekoek': 'p_rom_five_year', 'mattick': 'p_mon_towers', 'hilferding': 'p_share_the_land', 'damen': 'p_raise_it_higher'}
@@ -1891,6 +1891,7 @@ BIB_SOURCE = {
     'hegel': 'Hegel\'s principal writings and lecture courses. Links open the Hegel section of the Marxists Internet Archive.',
     'marx': 'Every item in the 50 volumes of the Marx-Engels Collected Works: books, articles, manuscripts, speeches and letters, by date. Links open the Marxists Internet Archive\'s index for that year; texts in the public domain open here.',
     'engels': 'Every item in the 50 volumes of the Marx-Engels Collected Works: books, articles, manuscripts, speeches and letters, by date. Links open the Marxists Internet Archive\'s index for that year; texts in the public domain open here.',
+    'lafargue': 'Every work in the Lafargue section of the Marxists Internet Archive. The Right to Be Lazy and the essays printed with it in 1907 are here in full.',
     'kautsky': 'Every work in the Kautsky section of the Marxists Internet Archive.',
     'plekhanov': 'Every work in the Plekhanov section of the Marxists Internet Archive.',
     'lenin': 'Every entry in the date index of the Lenin Internet Archive, which follows the Collected Works. Works in several parts are listed once.',

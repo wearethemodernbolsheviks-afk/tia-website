@@ -239,6 +239,10 @@
   "Arras": [
    50.29,
    2.78
+  ],
+  "SANTIAGO DE CUBA": [
+   20.02,
+   -75.82
   ]
  },
  "events": [
@@ -1425,6 +1429,14 @@
    -33.45,
    -70.67,
    "A fare rise sets off months of mass protest."
+  ],
+  [
+   1891,
+   "The Fourmies massacre",
+   "Fourmies",
+   50.02,
+   4.05,
+   "Troops fire on a May Day march for the eight-hour day and kill nine. Lafargue is jailed for incitement and elected deputy for Lille from his cell."
   ]
  ],
  "parties": [
@@ -2011,6 +2023,14 @@
    27.71,
    85.32,
    "Leads the People's War from 1996 and wins the Constituent Assembly election of 2008."
+  ],
+  [
+   1880,
+   "French Workers' Party",
+   "Paris",
+   48.86,
+   2.35,
+   "Jules Guesde and Paul Lafargue found the first Marxist party in France on a programme whose preamble Marx dictated."
   ]
  ],
  "wars": [

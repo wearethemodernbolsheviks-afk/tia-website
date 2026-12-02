@@ -72,6 +72,21 @@
       ]
     },
     {
+      "slug": "lafargue",
+      "mia": "https://www.marxists.org/archive/lafargue/index.htm",
+      "note": "Lafargue died in 1911 and his writings are in the public domain. Charles H. Kerr's 1907 translation of The Right to Be Lazy and Other Studies is here in full; his other works link to the Marxists Internet Archive.",
+      "works": [
+        {"id": "lafargue-1880-right-to-be-lazy", "slug": "the-right-to-be-lazy", "title": "The Right to Be Lazy", "subtitle": "With Socialism and the Intellectuals, The Bankruptcy of Capitalism, The Woman Question, The Socialist Ideal and The Rights of the Horse and the Rights of Man", "year": "1880", "kind": "hosted", "key": true, "lang": "en", "edition": "Translated by Charles H. Kerr. Chicago, Charles H. Kerr & Company, 1907. The title essay first ran in L'Égalité in 1880 and came out as a pamphlet in 1883, with the preface Lafargue wrote in Sainte-Pélagie prison.", "pg": 52984, "cols": ["second-international"]},
+        {"id": "lafargue-1887-morrow-of-revolution", "title": "The Morrow of the Revolution", "year": "1887", "kind": "link", "url": "https://www.marxists.org/archive/lafargue/1887/morrow.htm"},
+        {"id": "lafargue-1890-evolution-of-property", "title": "The Evolution of Property from Savagery to Civilization", "year": "1890", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/lafargue/1890/property/index.html"},
+        {"id": "lafargue-1890-reminiscences-of-marx", "title": "Reminiscences of Marx", "year": "1890", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/lafargue/1890/xx/marx.htm"},
+        {"id": "lafargue-1895-idealism-materialism", "title": "Idealism and Materialism in the Conception of History", "year": "1895", "kind": "link", "url": "https://www.marxists.org/archive/lafargue/1895/xx/idealism.htm"},
+        {"id": "lafargue-1903-historical-method", "title": "The Historical Method of Karl Marx", "year": "1903", "kind": "link", "url": "https://www.marxists.org/archive/lafargue/1903/xx/histmeth.htm"},
+        {"id": "lafargue-1905-recollections-of-engels", "title": "Personal Recollections of Engels", "year": "1905", "kind": "link", "url": "https://www.marxists.org/archive/lafargue/1905/08/engels.htm"},
+        {"id": "lafargue-1906-social-philosophical-studies", "title": "Social and Philosophical Studies", "subtitle": "The causes of belief in God and the origin of abstract ideas", "year": "1906", "kind": "link", "url": "https://www.marxists.org/archive/lafargue/1906/socphil/index.html"}
+      ]
+    },
+    {
       "slug": "kautsky",
       "filed": "NM-07",
       "mia": "https://www.marxists.org/archive/kautsky/index.htm",
