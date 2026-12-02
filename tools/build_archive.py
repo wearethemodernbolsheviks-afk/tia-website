@@ -1607,7 +1607,7 @@ def build_home(authors, works, cols, nm=None):
   </section>
 
   <section class="dk-sec" id="start">
-    {sec_head('I', 'Start here', 'Four short paths through the texts on this site, five texts each. What you have read is ticked off on this device.', RED)}
+    {sec_head('I', 'Start here', 'Five short paths through the texts on this site. What you have read is ticked off on this device.', RED)}
     <div class="hm-paths">{paths}</div>
   </section>
 

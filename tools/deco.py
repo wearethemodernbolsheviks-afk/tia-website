@@ -625,6 +625,29 @@ html, body, .dk-bar, .cw-bar, .hm-g::before { background: #000000 !important; }
 @media (min-width: 761px) { .dk-nav > .dk-nl, .dk-nav > .dk-nr { display: flex !important; flex-wrap: nowrap !important; } .dk-nav > .dk-mob { display: none !important; } .dk-nav { flex-wrap: nowrap !important; } }
 @media (min-width: 761px) and (max-width: 1100px) { .dk-nav { gap: 18px !important; font-size: 15px; } .dk-nl, .dk-nr { gap: 16px !important; } .dk-logo span { font-size: 15px; } .dk-nr .dk-find span { display: none; } }
 
+
+/* cut shapes from the TIA logo: flat red polygons split by thin diagonal channels */
+:root { --cut: 10px; }
+/* the marker: the logo's A, a triangle split by one diagonal channel */
+.dm { width: var(--s, 12px) !important; height: var(--s, 12px) !important; flex: none; background: linear-gradient(63deg, var(--c, var(--red)) 0 33%, transparent 33% 45%, var(--c, var(--red)) 45%) !important; clip-path: polygon(50% 0, 100% 100%, 0 100%); border: 0 !important; border-radius: 0 !important; transform: none !important; box-shadow: none !important; }
+/* section heads: a red wedge, like the T's arm, cut into the start of the white rule */
+.dk-sh { position: relative; }
+.dk-sh::before { content: ""; position: absolute; left: 0; top: -2px; width: 72px; height: 9px; background: var(--c, var(--red)); clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 100%, 0 100%); }
+.dk-sh .no { display: inline-flex; align-items: center; gap: 8px; }
+.dk-sh .no::before { content: ""; width: 9px; height: 13px; background: var(--c, var(--red)); clip-path: polygon(0 0, 100% 0, 100% 72%, 50% 100%, 0 72%); }
+/* list bullets: the T's stem, a bar with a chisel point */
+.dos-body ul, main ul:not([class]) { list-style: none; padding-left: 0; }
+.dos-body ul > li, main ul:not([class]) > li { position: relative; padding-left: 18px; }
+.dos-body ul > li::before, main ul:not([class]) > li::before { content: ""; position: absolute; left: 2px; top: 0.42em; width: 6px; height: 10px; background: var(--c, var(--red)); clip-path: polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%); }
+/* cards and panels: a corner triangle, like the serifs of the I */
+.hm-path, .dos, .ac-card, .prod.fw, .au-3 > *, .rd-panel { background-image: linear-gradient(135deg, var(--c, var(--red)) 0 var(--cut), transparent var(--cut)) !important; background-repeat: no-repeat !important; }
+/* buttons: one corner cut off at 45 degrees */
+html .dk-btn, html .btn, html .rd-chip, html .rd-grp, html .rd-find input, html .at-view, html .dk-find, html .shop-buy { clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%) !important; }
+/* outlined buttons keep their edge along the cut */
+html .dk-btn.alt, html .rd-chip, html .rd-find input, html .dk-find, html .at-view { background-image: linear-gradient(225deg, transparent 0 6.1px, var(--cut-edge, #4A403C) 6.1px 7.6px, transparent 7.6px) !important; background-repeat: no-repeat !important; background-origin: border-box !important; }
+html .rd-chip, html .rd-find input, html .dk-find { --cut-edge: var(--line); }
+html .rd-chip:hover, html .rd-chip[aria-expanded="true"], html .dk-btn.alt:hover { --cut-edge: var(--ink); }
+
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; } }
 """
 
