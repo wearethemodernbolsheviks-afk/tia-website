@@ -10,12 +10,38 @@
 
   /* ---------- theme ---------- */
   var THEMES = [['dark', 'Dark'], ['light', 'Light'], ['paper', 'Paper'], ['contrast', 'High contrast']];
+  /* hidden themes: [id, name, secret, hint, Google font, bar colour] */
+  var EGGS = [
+    ['red', 'Red Revolutionary', 'konami', 'The oldest cheat code in the arcade.', 'Russo+One', '#CC0000'],
+    ['hyper', 'Hyper-Industrialized Cocaine Capitalism', 'money', 'Type what never sleeps on Wall Street.', 'Audiowide', '#1B0035'],
+    ['barbenheimer', 'Barbenheimer', 'atom', 'One summer, two films. Type what they split.', 'Playfair+Display:wght@700;900', '#3A0A26'],
+    ['digger', 'Digger', 'dig', 'The earth, a common treasury. Start to…', 'Special+Elite', '#EA6C12'],
+    ['disco', 'Disco Elysian', 'disco', 'Type what the amnesiac detective forgot how to do.', 'Libre+Baskerville:ital,wght@0,400;0,700;1,400', '#0D2A30']];
+  var EGG = {}; EGGS.forEach(function (e) { EGG[e[0]] = e; });
+  function eggFont(t) {
+    var e = EGG[t]; if (!e || document.getElementById('ex-font-' + t)) return;
+    var l = document.createElement('link'); l.id = 'ex-font-' + t; l.rel = 'stylesheet';
+    l.href = 'https://fonts.googleapis.com/css2?family=' + e[4] + '&display=swap'; document.head.appendChild(l);
+  }
   function theme(t) {
     if (!t || t === 'dark') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', t);
     put('theme', t || 'dark');
+    eggFont(t);
     var m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.setAttribute('content', t === 'light' ? '#FFFFFF' : t === 'paper' ? '#F3EBDD' : '#000000');
+    if (m) m.setAttribute('content', t === 'light' ? '#FFFFFF' : t === 'paper' ? '#F3EBDD' : EGG[t] ? EGG[t][5] : '#000000');
     syncDlg();
+  }
+  if (ui.theme && EGG[ui.theme]) eggFont(ui.theme);
+  function font(f) { if (f === 'plain') root.setAttribute('data-font', 'plain'); else root.removeAttribute('data-font'); put('font', f || 'grid'); syncDlg(); }
+  function found() { return get().found || []; }
+  function unlock(id) {
+    var f = found(); var first = f.indexOf(id) < 0;
+    if (first) { f.push(id); put('found', f); }
+    theme(id);
+    var t = document.createElement('div'); t.className = 'ex-toast'; t.setAttribute('role', 'status');
+    t.innerHTML = '<b>' + (first ? 'Hidden theme found' : 'Theme') + '</b>' + esc(EGG[id][1]) + (first ? ' · ' + f.length + ' of ' + EGGS.length : '') + '<small>Change it back under Display and language.</small>';
+    document.body.appendChild(t); setTimeout(function () { t.classList.add('out'); }, 3600); setTimeout(function () { t.remove(); }, 4200);
+    if (dlg) { dlg.remove(); dlg = null; }
   }
 
   /* ---------- language ---------- */
@@ -76,6 +102,10 @@
     dlg.className = 'ex-dlg'; dlg.hidden = true; dlg.setAttribute('role', 'dialog'); dlg.setAttribute('aria-modal', 'true'); dlg.setAttribute('aria-label', 'Display and language');
     dlg.innerHTML = '<div class="ex-box"><div class="ex-hd"><b>Display and language</b><button type="button" class="ex-x" aria-label="Close">×</button></div>' +
       '<p class="ex-l">Theme</p><div class="ex-row" data-g="theme">' + THEMES.map(function (t) { return '<button type="button" data-v="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>' +
+      '<p class="ex-l">Font</p><div class="ex-row" data-g="font"><button type="button" data-v="grid">Monogrid</button><button type="button" data-v="plain" class="ex-plain">Plain</button></div>' +
+      '<p class="ex-l">Hidden themes · ' + found().length + ' of ' + EGGS.length + ' found</p><div class="ex-row" data-g="theme">' + EGGS.map(function (e) {
+        return found().indexOf(e[0]) >= 0 ? '<button type="button" data-v="' + e[0] + '" class="ex-egg ex-egg-' + e[0] + '" data-no-tr>' + esc(e[1]) + '</button>' : '<span class="ex-lock" title="' + esc(e[3]) + '">?</span>';
+      }).join('') + '</div><ul class="ex-hints">' + EGGS.filter(function (e) { return found().indexOf(e[0]) < 0; }).map(function (e) { return '<li>' + esc(e[3]) + '</li>'; }).join('') + '</ul>' +
       '<p class="ex-l">Language</p><div class="ex-row" data-g="lang">' + Object.keys(LANGS).map(function (k) { return '<button type="button" data-v="' + k + '" lang="' + k + '" data-no-tr>' + LANGS[k] + '</button>'; }).join('') + '</div>' +
       '<p class="ex-note">Menus and buttons change language; the texts stay as they are.</p>' +
       '<p class="ex-l">Keyboard shortcuts</p><dl class="ex-keys">' + KEYS.map(function (k) { return '<dt><kbd>' + k[0].split(' ').join('</kbd> <kbd>') + '</kbd></dt><dd>' + esc(k[1]) + '</dd>'; }).join('') + '</dl></div>';
@@ -84,7 +114,7 @@
       if (e.target === dlg || e.target.closest('.ex-x')) return close();
       var b = e.target.closest('[data-v]'); if (!b) return;
       var g = b.parentNode.getAttribute('data-g');
-      if (g === 'theme') theme(b.getAttribute('data-v')); else language(b.getAttribute('data-v'));
+      if (g === 'theme') theme(b.getAttribute('data-v')); else if (g === 'font') font(b.getAttribute('data-v')); else language(b.getAttribute('data-v'));
     });
     syncDlg();
   }
@@ -92,7 +122,7 @@
     if (!dlg) return;
     var u = get();
     Array.prototype.forEach.call(dlg.querySelectorAll('[data-g] button'), function (b) {
-      var g = b.parentNode.getAttribute('data-g'), on = (g === 'theme' ? (u.theme || 'dark') : (u.lang || 'en')) === b.getAttribute('data-v');
+      var g = b.parentNode.getAttribute('data-g'), on = (g === 'theme' ? (u.theme || 'dark') : g === 'font' ? (u.font || 'grid') : (u.lang || 'en')) === b.getAttribute('data-v');
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     if (dict && lang !== 'en') walk(dlg);
@@ -105,10 +135,16 @@
   var GO = { h: '/', a: '/archive/', t: '/atlas/', w: '/watch/', d: '/dispatches/', r: '/arcade/', s: '/shop/', l: '/timeline/', c: '/circle/', m: '/make/', p: '/app/', n: '/archive/network/', f: '/archive/trends/', b: '/about/' };
   var KEYS = [['/', 'Search everything'], ['?', 'This panel'], ['g h', 'Home'], ['g a', 'Archive'], ['g t', 'Atlas'], ['g l', 'Timeline'], ['g n', 'Influence map'], ['g f', 'Word trends'],
     ['g r', 'Arcade'], ['g m', 'Make a poster'], ['g c', 'Reading circles'], ['g s', 'Shop'], ['g p', 'The app'], ['g b', 'About'], ['f', 'Focus mode, in a text'], ['Esc', 'Close']];
-  var pend = 0;
+  var pend = 0, buf = '', KON = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'], kon = 0;
+  function secret(s) { var hit = null; EGGS.forEach(function (e) { if (e[2] !== 'konami' && s.slice(-e[2].length) === e[2]) hit = e[0]; }); return hit; }
   document.addEventListener('keydown', function (e) {
     var t = e.target, typing = t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
     if (e.key === 'Escape' && dlg && !dlg.hidden) { close(); return; }
+    if (!typing) {
+      kon = e.key === KON[kon] || e.key.toLowerCase() === KON[kon] ? kon + 1 : (e.key === KON[0] ? 1 : 0);
+      if (kon === KON.length) { kon = 0; unlock('red'); return; }
+      if (e.key.length === 1) { buf = (buf + e.key.toLowerCase()).slice(-12); var s = secret(buf); if (s) { buf = ''; pend = 0; unlock(s); return; } }
+    }
     if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
     var pal = document.getElementById('dk-pal'); if (pal && !pal.hidden) return;
     if (pend && GO[e.key]) { e.preventDefault(); pend = 0; location.href = GO[e.key]; return; }
@@ -130,5 +166,11 @@
     if (pal) { pal.hidden = true; root.style.overflow = ''; }
     if (v[0] === 'theme') theme(v[1]); else if (v[0] === 'lang') language(v[1]); else if (v[0] === 'settings') open();
   });
-  window.TIAUI = { theme: theme, language: language, open: open };
+  document.addEventListener('input', function (e) {
+    if (!e.target.closest || !e.target.closest('#dk-pal')) return;
+    var v = e.target.value.trim().toLowerCase(), s = v === 'konami' ? 'red' : EGGS.filter(function (x) { return x[2] === v; }).map(function (x) { return x[0]; })[0];
+    if (s) { var pal = document.getElementById('dk-pal'); pal.hidden = true; root.style.overflow = ''; unlock(s); }
+  });
+  if (ui.font === 'plain') root.setAttribute('data-font', 'plain');
+  window.TIAUI = { theme: theme, language: language, open: open, font: font, unlock: unlock };
 })();
