@@ -1,0 +1,69 @@
+{
+ "name": "Technical Invariance Authority",
+ "short_name": "TIA",
+ "id": "/",
+ "description": "An open archive of world Marxism: read, listen to and download the public-domain texts of the movement.",
+ "start_url": "/?source=app",
+ "scope": "/",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#000000",
+ "theme_color": "#000000",
+ "lang": "en",
+ "categories": [
+  "books",
+  "education"
+ ],
+ "icons": [
+  {
+   "src": "/assets/app/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/app/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/app/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Archive",
+   "url": "/archive/",
+   "icons": [
+    {
+     "src": "/assets/app/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Atlas",
+   "url": "/atlas/",
+   "icons": [
+    {
+     "src": "/assets/app/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Saved texts",
+   "url": "/app/#saved",
+   "icons": [
+    {
+     "src": "/assets/app/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
+ ]
+}

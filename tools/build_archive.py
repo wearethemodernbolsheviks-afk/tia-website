@@ -208,6 +208,7 @@ def _v(p):
 
 
 DECO_CSS_V, READER_CSS_V, DECO_JS_V, READER_JS_V = _v('assets/deco.css'), _v('assets/reader.css'), _v('assets/deco.js'), _v('assets/tia-reader.js')
+APP_JS_V = _v('assets/app.js')
 BASE_CSS = re.search(r'<style>\n(.*?)</style>', ARCH_TPL, re.S).group(1)
 OVERLAYS = re.search(r'(<div aria-hidden="true">\n  <div class="ov-lines">.*?\n</div>\n)', ARCH_TPL, re.S).group(1)
 HEADER = re.search(r'(<header class="tbar">.*?</header>)', ARCH_TPL, re.S).group(1)
@@ -312,7 +313,7 @@ def page(title, desc, path, body, css='', ticker=None, current_label=None, foot_
         links += f'\n<link rel="stylesheet" href="/assets/reader.css?v={READER_CSS_V}">'
     style = f'<style>\n{remap(css)}</style>\n' if css.strip() else ''
     js = f'<script src="/assets/archive.js?v={ARCHIVE_JS_V}" defer></script>\n' if script else ''
-    js += f'<script src="/assets/deco.js?v={DECO_JS_V}" defer></script>\n' + scripts
+    js += f'<script src="/assets/deco.js?v={DECO_JS_V}" defer></script>\n<script src="/assets/app.js?v={APP_JS_V}" defer></script>\n' + scripts
     main_cls = ' class="dk-main"' if wrap else ''
     return f"""<!doctype html>
 <html lang="en">
@@ -326,6 +327,11 @@ def page(title, desc, path, body, css='', ticker=None, current_label=None, foot_
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon_32.png?v=3">
 <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon_512.png?v=3">
 <link rel="apple-touch-icon" href="/assets/favicon_180.png?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TIA">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Technical Invariance Authority">
 <meta property="og:title" content="{attr(title)}">
@@ -1737,14 +1743,14 @@ def build_search_index(authors, works, nm=None):
     for r in json.loads((ROOT / 'assets' / 'atlas_regions.json').read_text(encoding='utf-8')):
         out.append({'t': r['n'], 's': f"{r['y0']}–{'today' if r['y1'] >= 2026 else r['y1']}", 'y': str(r['y0']), 'u': '/atlas/#t-' + r['id'], 'c': r['c'], 'g': 'Territories'})
     for t, u in [('Archive · Index of Marxists', '/archive/'), ('Atlas', '/atlas/'), ('Watch', '/watch/'), ('Dispatches', '/dispatches/'), ('Arcade', '/arcade/'),
-                 ('Shop', '/shop/'), ('About', '/about/'), ('Posters', '/#posters'), ('The world revolution, imagined', '/atlas/#revolution'), ('German originals of Marx and Engels', WK_URL)]:
+                 ('Shop', '/shop/'), ('About', '/about/'), ('The app', '/app/'), ('Posters', '/#posters'), ('The world revolution, imagined', '/atlas/#revolution'), ('German originals of Marx and Engels', WK_URL)]:
         out.append({'t': t, 's': '', 'y': '', 'u': u, 'c': RED, 'g': 'Pages'})
     (ROOT / 'assets' / 'search.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     return len(out)
 
 
 def build_sitemap(authors, works, cols, ws=(), nm=None):
-    urls = ['/', '/archive/', '/atlas/', '/watch/', '/dispatches/', '/arcade/', '/arcade/plan1/', '/arcade/behind-jupiter/', '/arcade/red-moon/', '/arcade/wither/', '/arcade/all-power/', '/shop/', '/about/']
+    urls = ['/', '/archive/', '/atlas/', '/watch/', '/dispatches/', '/arcade/', '/arcade/plan1/', '/arcade/behind-jupiter/', '/arcade/red-moon/', '/arcade/wither/', '/arcade/all-power/', '/shop/', '/about/', '/app/']
     urls += [a['url'] for a in authors]
     urls += [a['url'] + 'works/' for a in authors if a.get('bib')]
     urls += [w['path'] for w in sorted(works.values(), key=lambda w: w['id']) if w['kind'] == 'hosted']
@@ -2083,6 +2089,182 @@ def build_about():
     d = ROOT / 'about'
     d.mkdir(exist_ok=True)
     (d / 'index.html').write_text(out, encoding='utf-8')
+
+
+SW_JS = r"""/* TIA app: keeps the site working offline. Pages are fetched fresh when there is a connection and
+   kept for later; styles, scripts, fonts and images are served from the cache and refreshed in the
+   background; texts the reader saves stay until they remove them. */
+var VERSION = '__VERSION__';
+var SHELL = 'tia-shell-' + VERSION, PAGES = 'tia-pages-v1', ASSETS = 'tia-assets-v1', SAVED = 'tia-saved-v1';
+var PRECACHE = __PRECACHE__;
+var MEDIA = /\.(mp4|webm|mov|mp3|m4a|ogg|wav|zip|epub|pdf)$/i;
+
+self.addEventListener('install', function (e) {
+  e.waitUntil(caches.open(SHELL).then(function (c) { return c.addAll(PRECACHE); }).then(function () { return self.skipWaiting(); }));
+});
+self.addEventListener('activate', function (e) {
+  e.waitUntil(caches.keys().then(function (ks) {
+    return Promise.all(ks.filter(function (k) { return k.indexOf('tia-shell-') === 0 && k !== SHELL; }).map(function (k) { return caches.delete(k); }));
+  }).then(function () { return self.clients.claim(); }));
+});
+
+function trim(name, max) {
+  caches.open(name).then(function (c) { c.keys().then(function (ks) { if (ks.length > max) c.delete(ks[0]).then(function () { trim(name, max); }); }); });
+}
+function fromCache(req) { return caches.match(req, { ignoreSearch: req.mode === 'navigate' }); }
+
+self.addEventListener('fetch', function (e) {
+  var req = e.request, url = new URL(req.url);
+  if (req.method !== 'GET' || url.origin !== location.origin) return;
+  if (url.pathname.indexOf('/api/') === 0 || url.pathname === '/stats' || url.pathname === '/sw.js') return;
+  if (req.mode === 'navigate') {
+    e.respondWith(fetch(req).then(function (res) {
+      if (res.ok) { var copy = res.clone(); caches.open(PAGES).then(function (c) { c.put(req, copy); trim(PAGES, 80); }); }
+      return res;
+    }).catch(function () {
+      return fromCache(req).then(function (hit) { return hit || caches.match('/offline/'); });
+    }));
+    return;
+  }
+  if (MEDIA.test(url.pathname)) {
+    e.respondWith(caches.match(req).then(function (hit) { return hit || fetch(req); }));
+    return;
+  }
+  e.respondWith(caches.match(req).then(function (hit) {
+    var net = fetch(req).then(function (res) {
+      if (res.ok && res.type === 'basic') { var copy = res.clone(); caches.open(ASSETS).then(function (c) { c.put(req, copy); trim(ASSETS, 400); }); }
+      return res;
+    }).catch(function () { return hit; });
+    return hit || net;
+  }));
+});
+"""
+
+APP_CSS = """
+.ap-wrap { max-width: 1100px; margin: 0 auto; }
+.ap-hero .dk-h1 { font-size: clamp(40px, 5.2vw, 76px) !important; line-height: 1 !important; }
+.ap-hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 40px; align-items: center; }
+.ap-phone { justify-self: center; width: min(300px, 100%); aspect-ratio: 9 / 15; border: 1px solid #262626; background: #000000; padding: 14px; display: flex; flex-direction: column; gap: 14px; background-image: linear-gradient(135deg, var(--red) 0 12px, transparent 12px); background-repeat: no-repeat; }
+.ap-phone .bar { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11px; color: #ABA097; }
+.ap-phone .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 8px; }
+.ap-phone .grid i { aspect-ratio: 1; border-radius: 22%; background: #141414; }
+.ap-phone .grid i.me { background: #000000 url(/assets/app/icon-192.png) center / cover; box-shadow: 0 0 0 1px #3A3A3A, 0 0 30px rgba(255, 42, 42, 0.35); }
+.ap-phone .dock { margin-top: auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; padding: 12px; background: #0D0D0D; border-radius: 18px; }
+.ap-phone .dock i { aspect-ratio: 1; border-radius: 22%; background: #1C1C1C; }
+.ap-phone .grid i.me { position: relative; }
+.ap-phone .grid i.me::after { content: "TIA"; position: absolute; left: -6px; right: -6px; top: 100%; margin-top: 4px; text-align: center; font-family: var(--mono); font-size: 10px; color: #EDE6DC; }
+.ap-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 26px; }
+.ap-step { background: #0D0D0D; border: 1px solid #262626; padding: 22px; background-image: linear-gradient(135deg, var(--c, var(--red)) 0 10px, transparent 10px); background-repeat: no-repeat; }
+.ap-step b { display: block; margin-bottom: 10px; font-family: var(--head); font-weight: 400; font-size: 22px; color: #FFFFFF; }
+.ap-step p, .ap-prose p, .ap-step li { margin: 0 0 10px; font-family: var(--serif); font-weight: 400; font-size: 17px; line-height: 1.55; color: #D9D2C9; }
+.ap-step ol { margin: 0; padding-left: 20px; }
+.ap-step p:last-child { margin-bottom: 0; }
+.ap-acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.ap-note { margin-top: 14px; font-family: var(--mono); font-size: 13px; color: #34CFB0; }
+#app-saved ul { list-style: none; margin: 18px 0 0; padding: 0; max-width: 44em; }
+#app-saved li { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid #1A1A1A; }
+#app-saved li a { flex: 1; font-family: var(--serif); font-weight: 400; font-size: 18px; color: #EDE6DC; }
+#app-saved li a:hover { color: #FFFFFF; }
+#app-saved .x { background: none; border: 1px solid #262626; color: #ABA097; font-family: var(--mono); font-size: 12px; padding: 6px 10px; cursor: pointer; }
+#app-saved .x:hover { color: #FFFFFF; border-color: #FFFFFF; }
+#app-saved [data-empty] { margin-top: 14px; font-family: var(--serif); font-size: 17px; color: #ABA097; }
+@media (max-width: 900px) { .ap-hero, .ap-steps { grid-template-columns: minmax(0, 1fr); } .ap-phone { width: 240px; } }
+"""
+
+
+def make_app_icons():
+    """App icons from the hexagon Marx favicon: a full-bleed square and a maskable one with room to crop."""
+    from PIL import Image
+    out = ROOT / 'assets' / 'app'
+    out.mkdir(exist_ok=True)
+    src = Image.open(ROOT / 'assets' / 'favicon_512.png').convert('RGBA')
+    for name, size, scale in (('icon-192.png', 192, 0.92), ('icon-512.png', 512, 0.92), ('maskable-512.png', 512, 0.72)):
+        p = out / name
+        if p.exists():
+            continue
+        im = Image.new('RGB', (size, size), (0, 0, 0))
+        s = int(size * scale)
+        head = src.resize((s, s), Image.LANCZOS)
+        im.paste(head, ((size - s) // 2, (size - s) // 2), head)
+        im.save(p, optimize=True)
+
+
+def build_app():
+    make_app_icons()
+    manifest = {
+        'name': 'Technical Invariance Authority', 'short_name': 'TIA', 'id': '/',
+        'description': 'An open archive of world Marxism: read, listen to and download the public-domain texts of the movement.',
+        'start_url': '/?source=app', 'scope': '/', 'display': 'standalone', 'orientation': 'any',
+        'background_color': '#000000', 'theme_color': '#000000', 'lang': 'en', 'categories': ['books', 'education'],
+        'icons': [{'src': '/assets/app/icon-192.png', 'sizes': '192x192', 'type': 'image/png', 'purpose': 'any'},
+                  {'src': '/assets/app/icon-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'any'},
+                  {'src': '/assets/app/maskable-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}],
+        'shortcuts': [{'name': 'Archive', 'url': '/archive/', 'icons': [{'src': '/assets/app/icon-192.png', 'sizes': '192x192'}]},
+                      {'name': 'Atlas', 'url': '/atlas/', 'icons': [{'src': '/assets/app/icon-192.png', 'sizes': '192x192'}]},
+                      {'name': 'Saved texts', 'url': '/app/#saved', 'icons': [{'src': '/assets/app/icon-192.png', 'sizes': '192x192'}]}],
+    }
+    (ROOT / 'manifest.webmanifest').write_text(json.dumps(manifest, indent=1), encoding='utf-8')
+    pre = ['/', '/archive/', '/about/', '/app/', '/offline/', '/manifest.webmanifest',
+           f'/assets/deco.css?v={DECO_CSS_V}', f'/assets/deco.js?v={DECO_JS_V}', f'/assets/reader.css?v={READER_CSS_V}', f'/assets/tia-reader.js?v={READER_JS_V}',
+           f'/assets/app.js?v={APP_JS_V}', '/assets/fonts/Monogrid.woff?v=2', '/assets/emblem_globe.webp', '/assets/app/icon-192.png', '/assets/favicon_32.png?v=3']
+    version = hashlib.md5(('|'.join(pre)).encode()).hexdigest()[:10]
+    (ROOT / 'sw.js').write_text(SW_JS.replace('__VERSION__', version).replace('__PRECACHE__', json.dumps(pre)), encoding='utf-8')
+
+    body = f"""<div class="dk-main">
+  <section class="dk-hero ap-wrap">
+    <div class="ap-hero">
+      <div>
+        <p class="dk-kick">{dm()}The app{dm()}</p>
+        <h1 class="dk-h1">TIA on your home screen</h1>
+        <p class="dk-lede">Install the archive as an app on your phone, tablet or computer. It opens full screen with no browser bars, and the texts you save stay readable without a connection.</p>
+        <div class="ap-acts">
+          <button type="button" class="dk-btn" data-install hidden>Install the app</button>
+          <a class="dk-btn alt" href="#saved">Your saved texts</a>
+        </div>
+        <p class="ap-note" data-installed-only hidden>You are using the installed app.</p>
+        <p class="ap-note" id="app-note" role="status" hidden></p>
+      </div>
+      <div class="ap-phone" aria-hidden="true"><div class="bar"><span>09:17</span><span>●●●</span></div><div class="grid"><i></i><i></i><i></i><i></i><i class="me"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="dock"><i></i><i></i><i></i><i></i></div></div>
+    </div>
+  </section>
+  <section class="dk-sec ap-wrap">
+    {sec_head('I', 'Install it', 'Two taps on most devices.', RED)}
+    <div class="ap-steps">
+      <div class="ap-step" style="--c: #34CFB0"><b>Android</b><ol><li>Open this page in Chrome.</li><li>Tap <strong>Install the app</strong> above, or open the ⋮ menu and choose <strong>Install app</strong>.</li></ol></div>
+      <div class="ap-step" style="--c: #4DA3FF"><b>iPhone and iPad</b><ol><li>Open this page in Safari.</li><li>Tap the Share button, then <strong>Add to Home Screen</strong>.</li></ol></div>
+      <div class="ap-step" style="--c: #F2C14E"><b>Computer</b><ol><li>Open this page in Chrome or Edge.</li><li>Click <strong>Install the app</strong> above, or the install icon at the right of the address bar.</li></ol></div>
+    </div>
+  </section>
+  <section class="dk-sec ap-wrap">
+    {sec_head('II', 'What the app does', 'The whole site, plus reading without a connection.', '#F2C14E')}
+    <div class="ap-steps">
+      <div class="ap-step"><b>Save texts offline</b><p>Every text has a <strong>Save offline</strong> button next to Listen and EPUB. Saved texts open with no connection, on a train or a plane.</p></div>
+      <div class="ap-step" style="--c: #4DA3FF"><b>Pages you visit stay</b><p>The pages you open are kept on your device, so the archive, the biographies and the texts you were reading still open when the signal drops.</p></div>
+      <div class="ap-step" style="--c: #34CFB0"><b>Always up to date</b><p>With a connection the app loads the current site, new texts and all. There is nothing to update by hand and no account to make.</p></div>
+    </div>
+  </section>
+  <section class="dk-sec ap-wrap" id="saved">
+    {sec_head('III', 'Your saved texts', 'Kept on this device for reading without a connection.', '#34CFB0')}
+    <div id="app-saved"><ul></ul><p data-empty>Nothing saved yet. Open a text and press <strong>Save offline</strong>.</p></div>
+  </section>
+</div>"""
+    out = page('The app · Technical Invariance Authority',
+               'Install the Technical Invariance Authority archive as an app on your phone or computer, and save texts to read offline.',
+               '/app/', body, css=APP_CSS, script=False, active='App')
+    d = ROOT / 'app'
+    d.mkdir(exist_ok=True)
+    (d / 'index.html').write_text(out, encoding='utf-8')
+
+    off = f"""<div class="dk-main"><section class="dk-hero ap-wrap">
+    <p class="dk-kick">{dm()}Offline{dm()}</p>
+    <h1 class="dk-h1">No connection</h1>
+    <p class="dk-lede">This page has not been saved on this device. The texts you saved, and the pages you opened before, still work without a connection.</p>
+    <div class="ap-acts"><a class="dk-btn" href="/app/#saved">Your saved texts</a><a class="dk-btn alt" href="/archive/">The archive</a></div>
+  </section></div>"""
+    out = page('Offline · Technical Invariance Authority', 'You are offline.', '/offline/', off, css=APP_CSS, script=False, active='App')
+    d = ROOT / 'offline'
+    d.mkdir(exist_ok=True)
+    (d / 'index.html').write_text(out.replace('<link rel="canonical"', '<meta name="robots" content="noindex">\n<link rel="canonical"'), encoding='utf-8')
 
 
 # ---------------------------------------------------------------- German originals (Marx-Engels-Werke)
@@ -2968,7 +3150,7 @@ def reader_page(*, crumbs_html, colour, kick, title, sub, by_line, ed_html, fact
     <p class="rd-by">{by_line}</p>
     <p class="rd-ed">{ed_html}</p>
     <ul class="rd-facts">{lis}</ul>
-    <div class="rd-act">{actions}</div>
+    <div class="rd-act">{actions}<button type="button" class="dk-btn alt" data-save-offline data-title="{attr(title)}" hidden>Save offline</button></div>
   </header>
 {player}
   <div class="{layout}">
@@ -3634,6 +3816,7 @@ def main():
     build_watch()
     build_dispatches()
     build_about()
+    build_app()
     build_arcade()
     build_404()
     build_shop()

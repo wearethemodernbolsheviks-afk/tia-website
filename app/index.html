@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The app · Technical Invariance Authority</title>
+<meta name="description" content="Install the Technical Invariance Authority archive as an app on your phone or computer, and save texts to read offline.">
+<link rel="canonical" href="https://invariancetech.info/app/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon_32.png?v=3">
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon_512.png?v=3">
+<link rel="apple-touch-icon" href="/assets/favicon_180.png?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TIA">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Technical Invariance Authority">
+<meta property="og:title" content="The app · Technical Invariance Authority">
+<meta property="og:description" content="Install the Technical Invariance Authority archive as an app on your phone or computer, and save texts to read offline.">
+<meta property="og:url" content="https://invariancetech.info/app/">
+<meta property="og:image" content="https://invariancetech.info/assets/og_tia.png">
+<link rel="alternate" type="application/rss+xml" title="TIA Dispatches" href="https://technicalinvariance.substack.com/feed">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Invariance_Tech">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=Rajdhani:wght@500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/deco.css?v=e2746fe9">
+<style>
+
+.ap-wrap { max-width: 1100px; margin: 0 auto; }
+.ap-hero .dk-h1 { font-size: clamp(40px, 5.2vw, 76px) !important; line-height: 1 !important; }
+.ap-hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 40px; align-items: center; }
+.ap-phone { justify-self: center; width: min(300px, 100%); aspect-ratio: 9 / 15; border: 1px solid #262626; background: #000000; padding: 14px; display: flex; flex-direction: column; gap: 14px; background-image: linear-gradient(135deg, var(--red) 0 12px, transparent 12px); background-repeat: no-repeat; }
+.ap-phone .bar { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11px; color: #ABA097; }
+.ap-phone .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 8px; }
+.ap-phone .grid i { aspect-ratio: 1; border-radius: 22%; background: #141414; }
+.ap-phone .grid i.me { background: #000000 url(/assets/app/icon-192.png) center / cover; box-shadow: 0 0 0 1px #3A3A3A, 0 0 30px rgba(255, 42, 42, 0.35); }
+.ap-phone .dock { margin-top: auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; padding: 12px; background: #0D0D0D; border-radius: 18px; }
+.ap-phone .dock i { aspect-ratio: 1; border-radius: 22%; background: #1C1C1C; }
+.ap-phone .grid i.me { position: relative; }
+.ap-phone .grid i.me::after { content: "TIA"; position: absolute; left: -6px; right: -6px; top: 100%; margin-top: 4px; text-align: center; font-family: var(--mono); font-size: 10px; color: #EDE6DC; }
+.ap-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 26px; }
+.ap-step { background: #0D0D0D; border: 1px solid #262626; padding: 22px; background-image: linear-gradient(135deg, var(--c, var(--red)) 0 10px, transparent 10px); background-repeat: no-repeat; }
+.ap-step b { display: block; margin-bottom: 10px; font-family: var(--head); font-weight: 500; font-size: 22px; color: #FFFFFF; }
+.ap-step p, .ap-prose p, .ap-step li { margin: 0 0 10px; font-family: var(--serif); font-weight: 500; font-size: 17px; line-height: 1.55; color: #D9D2C9; }
+.ap-step ol { margin: 0; padding-left: 20px; }
+.ap-step p:last-child { margin-bottom: 0; }
+.ap-acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.ap-note { margin-top: 14px; font-family: var(--mono); font-size: 13px; color: #34CFB0; }
+#app-saved ul { list-style: none; margin: 18px 0 0; padding: 0; max-width: 44em; }
+#app-saved li { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid #1A1A1A; }
+#app-saved li a { flex: 1; font-family: var(--serif); font-weight: 500; font-size: 18px; color: #EDE6DC; }
+#app-saved li a:hover { color: #FFFFFF; }
+#app-saved .x { background: none; border: 1px solid #262626; color: #ABA097; font-family: var(--mono); font-size: 12px; padding: 6px 10px; cursor: pointer; }
+#app-saved .x:hover { color: #FFFFFF; border-color: #FFFFFF; }
+#app-saved [data-empty] { margin-top: 14px; font-family: var(--serif); font-size: 17px; color: #ABA097; }
+@media (max-width: 900px) { .ap-hero, .ap-steps { grid-template-columns: minmax(0, 1fr); } .ap-phone { width: 240px; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="dk-page">
+<header class="dk-head">
+  <nav aria-label="Main" class="dk-nav">
+    <div class="dk-nl" id="dk-menu-l"><a href="/archive/" style="--c: #FF2A2A"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">I</span>Archive</a><a href="/atlas/" style="--c: #F2C14E"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">II</span>Atlas</a><a href="/watch/" style="--c: #4DA3FF"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">III</span>Watch</a><span class="tri" aria-hidden="true"></span></div>
+    <a class="dk-logo" href="/"><img src="/assets/emblem_globe.webp" alt="" width="54" height="28"><span>Technical Invariance Authority</span></a>
+    <div class="dk-nr" id="dk-menu-r"><span class="tri" aria-hidden="true"></span><a href="/dispatches/" style="--c: #34CFB0"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">IV</span>Dispatches</a><a href="/arcade/" style="--c: #B48CFF"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">V</span>Arcade</a><button type="button" class="dk-find" data-find aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2"/></svg><span>Search</span><kbd>/</kbd></button></div>
+    <div class="dk-mob"><button type="button" class="dk-find dk-find-m" data-find aria-label="Search"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2"/></svg></button><button type="button" class="dk-burger" aria-expanded="false" aria-controls="dk-menu-l dk-menu-r" aria-label="Menu"><i></i><i></i><i></i></button></div>
+  </nav>
+</header>
+<div class="dk-bar" aria-hidden="true" inert><a href="/" class="dk-bar-l" tabindex="-1"><img src="/assets/emblem_globe.webp" alt="" width="40" height="21"><span>TIA</span></a><nav><a href="/archive/" tabindex="-1" style="--c: #FF2A2A">Archive</a><a href="/atlas/" tabindex="-1" style="--c: #F2C14E">Atlas</a><a href="/watch/" tabindex="-1" style="--c: #4DA3FF">Watch</a><a href="/dispatches/" tabindex="-1" style="--c: #34CFB0">Dispatches</a><a href="/arcade/" tabindex="-1" style="--c: #B48CFF">Arcade</a><button type="button" class="dk-find" data-find tabindex="-1"><span>Search</span><kbd>/</kbd></button></nav></div>
+<div class="dk-pal" id="dk-pal" role="dialog" aria-modal="true" aria-label="Search everything" hidden><div class="dk-pal-in">
+  <div class="dk-pal-q"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2"/></svg><input type="search" placeholder="Search authors, works, events, territories" aria-label="Search everything" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+  <ul class="dk-pal-r" role="listbox" aria-label="Results"></ul>
+  <p class="dk-pal-f"><span>↑ ↓ to move · Enter to open</span><a data-full href="/archive/">Search inside the full texts →</a></p>
+</div></div>
+<main id="main">
+<div class="dk-main">
+  <section class="dk-hero ap-wrap">
+    <div class="ap-hero">
+      <div>
+        <p class="dk-kick"><i class="dm" aria-hidden="true"></i>The app<i class="dm" aria-hidden="true"></i></p>
+        <h1 class="dk-h1">TIA on your home screen</h1>
+        <p class="dk-lede">Install the archive as an app on your phone, tablet or computer. It opens full screen with no browser bars, and the texts you save stay readable without a connection.</p>
+        <div class="ap-acts">
+          <button type="button" class="dk-btn" data-install hidden>Install the app</button>
+          <a class="dk-btn alt" href="#saved">Your saved texts</a>
+        </div>
+        <p class="ap-note" data-installed-only hidden>You are using the installed app.</p>
+        <p class="ap-note" id="app-note" role="status" hidden></p>
+      </div>
+      <div class="ap-phone" aria-hidden="true"><div class="bar"><span>09:17</span><span>●●●</span></div><div class="grid"><i></i><i></i><i></i><i></i><i class="me"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="dock"><i></i><i></i><i></i><i></i></div></div>
+    </div>
+  </section>
+  <section class="dk-sec ap-wrap">
+    <div class="dk-sh" style="--c: #FF2A2A"><span class="no" aria-hidden="true">01</span><h2>Install it</h2><p class="dk-sh-l">Two taps on most devices.</p></div>
+    <div class="ap-steps">
+      <div class="ap-step" style="--c: #34CFB0"><b>Android</b><ol><li>Open this page in Chrome.</li><li>Tap <strong>Install the app</strong> above, or open the ⋮ menu and choose <strong>Install app</strong>.</li></ol></div>
+      <div class="ap-step" style="--c: #4DA3FF"><b>iPhone and iPad</b><ol><li>Open this page in Safari.</li><li>Tap the Share button, then <strong>Add to Home Screen</strong>.</li></ol></div>
+      <div class="ap-step" style="--c: #F2C14E"><b>Computer</b><ol><li>Open this page in Chrome or Edge.</li><li>Click <strong>Install the app</strong> above, or the install icon at the right of the address bar.</li></ol></div>
+    </div>
+  </section>
+  <section class="dk-sec ap-wrap">
+    <div class="dk-sh" style="--c: #F2C14E"><span class="no" aria-hidden="true">02</span><h2>What the app does</h2><p class="dk-sh-l">The whole site, plus reading without a connection.</p></div>
+    <div class="ap-steps">
+      <div class="ap-step"><b>Save texts offline</b><p>Every text has a <strong>Save offline</strong> button next to Listen and EPUB. Saved texts open with no connection, on a train or a plane.</p></div>
+      <div class="ap-step" style="--c: #4DA3FF"><b>Pages you visit stay</b><p>The pages you open are kept on your device, so the archive, the biographies and the texts you were reading still open when the signal drops.</p></div>
+      <div class="ap-step" style="--c: #34CFB0"><b>Always up to date</b><p>With a connection the app loads the current site, new texts and all. There is nothing to update by hand and no account to make.</p></div>
+    </div>
+  </section>
+  <section class="dk-sec ap-wrap" id="saved">
+    <div class="dk-sh" style="--c: #34CFB0"><span class="no" aria-hidden="true">03</span><h2>Your saved texts</h2><p class="dk-sh-l">Kept on this device for reading without a connection.</p></div>
+    <div id="app-saved"><ul></ul><p data-empty>Nothing saved yet. Open a text and press <strong>Save offline</strong>.</p></div>
+  </section>
+</div>
+</main>
+<footer class="dk-foot">
+  <div class="dk-foot-in">
+    <p class="dk-foot-n"><img src="/assets/emblem_globe.webp" alt="" width="54" height="28"><span>Technical Invariance Authority</span></p>
+    <p class="dk-foot-s">An open archive of world Marxism. Texts are in the public domain or under free licences.</p>
+    <nav aria-label="Elsewhere" class="dk-foot-nav"><a href="/archive/">Archive</a><a href="/atlas/">Atlas</a><a href="/watch/">Watch</a><a href="/dispatches/">Dispatches</a><a href="/arcade/">Arcade</a><a href="/#posters">Posters</a><a href="/shop/">Shop</a><a href="/about/">About</a><a href="/app/">App</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a><a href="https://technicalinvariance.substack.com" rel="noopener">Substack ↗</a></nav>
+  </div>
+</footer>
+</div>
+<script src="/assets/deco.js?v=f78a4453" defer></script>
+<script src="/assets/app.js?v=da62e346" defer></script>
+</body>
+</html>
