@@ -20,6 +20,8 @@
     try { localStorage.setItem(KEY, s); } catch (e) {}
     document.cookie = 'tia-ui=' + encodeURIComponent(s) + '; max-age=34560000; path=/; samesite=lax' + DOM + (location.protocol === 'https:' ? '; secure' : '');
   }
+  (function () { var u = get(); if (u.found && u.found.indexOf('barbenheimer') >= 0) { u.found = u.found.filter(function (x) { return x !== 'barbenheimer'; }).concat(['oppie']); } if (u.theme === 'barbenheimer') u.theme = 'oppie';
+    if (u.found || u.theme) { var s = JSON.stringify(u); try { localStorage.setItem(KEY, s); } catch (e) {} document.cookie = 'tia-ui=' + encodeURIComponent(s) + '; max-age=34560000; path=/; samesite=lax' + DOM + (location.protocol === 'https:' ? '; secure' : ''); } })();
   (function () { var u = get(); if (Object.keys(u).length) { try { localStorage.setItem(KEY, JSON.stringify(u)); } catch (e) {} } })();
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   var ui = get();
@@ -30,9 +32,10 @@
   var EGGS = [
     ['red', 'Red Revolutionary', 'konami', 'The oldest cheat code in the arcade.', 'Russo+One', '#CC0000'],
     ['hyper', 'Hyper-Industrialized Cocaine Capitalism', 'money', 'Type what never sleeps on Wall Street.', 'Audiowide', '#1B0035'],
-    ['barbenheimer', 'Barbenheimer', 'atom', 'One summer, two films. Type what they split.', 'Playfair+Display:wght@700;900', '#3A0A26'],
+    ['barbie', 'Barbie', 'pink', 'Type her favourite colour.', 'Pacifico', '#B3165A'],
+    ['oppie', 'Oppenheimer', 'atom', 'Type what he split. Someone is taking notes.', 'Courier+Prime:wght@400;700', '#E6D6A4'],
     ['digger', 'Digger', 'dig', 'The earth, a common treasury. Start to…', 'Special+Elite', '#EA6C12'],
-    ['disco', 'Disco Elysian', 'disco', 'Type what the amnesiac detective forgot how to do.', 'Libre+Baskerville:ital,wght@0,400;0,700;1,400', '#0D2A30'],
+    ['disco', 'Disco Elysian', 'disco', 'Type what the amnesiac detective forgot how to do.', 'Libre+Baskerville:ital,wght@0,400;0,700;1,400', '#E8C9A0'],
     ['y68', '1968', 'beach', 'Under the paving stones, the…', 'Allerta+Stencil', '#F4EFE3'],
     ['sputnik', 'Sputnik', 'beep', 'What did the first satellite say?', 'Orbitron:wght@500;800', '#0B1A3A'],
     ['pioneer', 'Pioneer Plaque', 'pulsar', 'Type what the map on the plaque is made of.', 'Michroma', '#C9A24B'],
@@ -234,6 +237,21 @@
       var inks = ['#D7261E', '#1F4FA8', '#1E7A3C', '#D7261E', '#111111'], h = 0, p = location.pathname;
       for (var i = 0; i < p.length; i++) h = (h * 31 + p.charCodeAt(i)) >>> 0;
       root.style.setProperty('--ink68', inks[h % inks.length]);
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('.ex-redact'), function (x) { x.replaceWith(document.createTextNode(x.textContent)); });
+    if (t === 'oppie') {
+      Array.prototype.forEach.call(document.querySelectorAll('main .dk-lede, main .au-role, main .rd-ed'), function (p) {
+        var tw = document.createTreeWalker(p, NodeFilter.SHOW_TEXT), ns = [], x, k = 0;
+        while ((x = tw.nextNode())) ns.push(x);
+        ns.forEach(function (n) {
+          var parts = n.nodeValue.split(/(\s+)/), frag = document.createDocumentFragment();
+          parts.forEach(function (w) {
+            if (/\S{4,}/.test(w) && (++k % 6 === 0)) { var s = document.createElement('span'); s.className = 'ex-redact'; s.textContent = w; s.title = 'Redacted. Hover or tap to read.'; s.addEventListener('click', function () { s.classList.toggle('on'); }); frag.appendChild(s); }
+            else frag.appendChild(document.createTextNode(w));
+          });
+          n.parentNode.replaceChild(frag, n);
+        });
+      });
     }
     if (t === 'full') {
       Array.prototype.forEach.call(document.querySelectorAll('.prod .pr, .cart-total, .cart-note'), function (x) {

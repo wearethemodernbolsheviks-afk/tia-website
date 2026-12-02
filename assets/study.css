@@ -171,8 +171,8 @@ html[data-font="plain"] :is(h1, h2, h3, h4, .dk-h1, .rd-h1, .hm-h1, .au-h1, .dk-
 html[data-font="plain"] .ex-plain, .ex-plain { font-family: Archivo, Arial, sans-serif !important; }
 
 /* ---------- hidden themes: the page is recoloured with a filter, and a tint is laid over it ---------- */
-html[data-theme="red"], html[data-theme="hyper"], html[data-theme="barbenheimer"], html[data-theme="digger"], html[data-theme="disco"] { background: #000000; }
-html[data-theme="red"]::after, html[data-theme="hyper"]::after, html[data-theme="barbenheimer"]::after, html[data-theme="digger"]::after, html[data-theme="disco"]::after {
+html[data-theme="red"], html[data-theme="hyper"], html[data-theme="digger"] { background: #000000; }
+html[data-theme="red"]::after, html[data-theme="hyper"]::after, html[data-theme="digger"]::after {
   content: ""; position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; mix-blend-mode: screen; }
 /* Red Revolutionary: the red of the Soviet flag, gold for the accents, white type */
 html[data-theme="red"] { --red: #FFD700; --head: 'Russo One', Archivo, sans-serif; }
@@ -183,25 +183,18 @@ html[data-theme="hyper"] { filter: hue-rotate(305deg) saturate(1.9) contrast(1.0
 html[data-theme="hyper"]::after { background: linear-gradient(165deg, #22003F 0%, #0A0026 45%, #002B3D 100%); }
 html[data-theme="hyper"] :is(h1, h2, .dk-h1, .hm-h1, .rd-h1, .au-h1) { font-family: Audiowide, Archivo, sans-serif !important; text-shadow: 0 0 10px currentColor, 0 0 32px rgba(255, 60, 200, 0.6); font-style: italic; }
 html[data-theme="hyper"] .dk-btn { box-shadow: 0 0 18px rgba(255, 40, 200, 0.55); }
-/* Barbenheimer: pink on the left, fire on the right */
-html[data-theme="barbenheimer"] { filter: hue-rotate(322deg) saturate(1.5); --head: 'Playfair Display', Georgia, serif; }
-html[data-theme="barbenheimer"]::after { background: linear-gradient(90deg, #6A1248 0%, #3A0A2A 38%, #1A0C06 55%, #3D1500 78%, #6A2400 100%); }
-html[data-theme="barbenheimer"] :is(h1, h2, .dk-h1, .hm-h1, .rd-h1, .au-h1) { font-family: 'Playfair Display', Georgia, serif !important; font-weight: 900 !important; font-style: italic; }
 /* Digger: an orange ground, black typewritten type, burnt-brown accents */
 html[data-theme="digger"] { filter: invert(1) hue-rotate(180deg); --red: #FFA2A1; --head: 'Special Elite', 'Courier New', monospace; }
 html[data-theme="digger"]::after { background: #EA6C12; }
 html[data-theme="digger"] :is(img, video, canvas, picture, iframe, .no-inv, .at-globe, .st-card) { filter: invert(1) hue-rotate(180deg); }
 html[data-theme="digger"] .at-globe canvas, html[data-theme="digger"] .at-globe img { filter: none; }
 html[data-theme="digger"] :is(h1, h2, .dk-h1, .hm-h1, .rd-h1, .au-h1) { font-family: 'Special Elite', 'Courier New', monospace !important; }
-/* Disco Elysian: teal night, orange light, painted serif */
-html[data-theme="disco"] { filter: hue-rotate(22deg) saturate(1.25); --head: 'Libre Baskerville', Georgia, serif; }
-html[data-theme="disco"]::after { background: radial-gradient(80% 70% at 85% 10%, #3A2A12 0%, transparent 60%), radial-gradient(90% 80% at 10% 100%, #10363B 0%, #0B2328 55%, #081A1E 100%); }
 html[data-theme="disco"] :is(h1, h2, .dk-h1, .hm-h1, .rd-h1, .au-h1) { font-family: 'Libre Baskerville', Georgia, serif !important; font-style: italic; font-weight: 700 !important; }
 
 .ex-lock { display: inline-grid; place-items: center; width: 40px; height: 40px; border: 1px dashed #3A3A3A; font-family: var(--mono, monospace); color: #6E6660; cursor: help; }
 .ex-hints { margin: 8px 0 0; padding-left: 18px; font-family: var(--serif, Georgia, serif); font-size: 14px; color: #6E6660; }
 .ex-hints li { margin: 2px 0; }
-.ex-egg-red { border-color: #B00000 !important; } .ex-egg-hyper { border-color: #FF2BD6 !important; } .ex-egg-barbenheimer { border-color: #FF6FB5 !important; }
+.ex-egg-red { border-color: #B00000 !important; } .ex-egg-hyper { border-color: #FF2BD6 !important; } .ex-egg-barbie { border-color: #FF1F8E !important; } .ex-egg-oppie { border-color: #B3261E !important; }
 .ex-egg-digger { border-color: #7A8B3A !important; } .ex-egg-disco { border-color: #E8743B !important; }
 .ex-toast { position: fixed; left: 50%; bottom: 120px; z-index: 500; transform: translateX(-50%); min-width: 260px; max-width: calc(100% - 32px); padding: 14px 20px; background: #EDE6DC; color: #000000; font-family: var(--serif, Georgia, serif); font-size: 18px; text-align: center; box-shadow: 0 12px 40px #000000; transition: opacity 0.5s, transform 0.5s; }
 .ex-toast b { display: block; font-family: var(--mono, monospace); font-weight: 400; font-size: 12px; color: #B00000; margin-bottom: 4px; }
@@ -213,19 +206,19 @@ html[data-theme="disco"] :is(h1, h2, .dk-h1, .hm-h1, .rd-h1, .au-h1) { font-fami
 html[data-theme="y68"] { --pg: #F4EFE3; --tx: var(--ink68, #D7261E); --ac: var(--ink68, #D7261E); --ln: var(--ink68, #D7261E); --pn: #F4EFE3; --red: var(--ink68, #D7261E); --head: 'Allerta Stencil', 'Arial Black', sans-serif; background: #F4EFE3; }
 html[data-theme="pioneer"] { --pg: linear-gradient(135deg, #B8913F 0%, #E6C878 38%, #C9A24B 58%, #EBD38F 80%, #BF9A45 100%); --tx: #3A2A0E; --ac: #241703; --ln: rgba(58, 42, 14, 0.45); --pn: #D9B962; --red: #241703; --head: Michroma, Archivo, sans-serif; background: #C9A24B; }
 html[data-theme="late"] { --pg: linear-gradient(120deg, #FFE3F1 0%, #E4EEFF 50%, #E6FFF3 100%); --tx: #2B2140; --ac: #7B4DFF; --ln: rgba(123, 77, 255, 0.28); --pn: #FFFFFF; --red: #7B4DFF; --head: Nunito, Arial, sans-serif; --font: Nunito, Arial, sans-serif; --mono: Nunito, Arial, sans-serif; --serif: Nunito, Arial, sans-serif; background: #F3EEFF; }
-html[data-theme="full"] { --pg: radial-gradient(120% 80% at 50% 0%, #FFFFFF 0%, #FFFBEF 60%, #F8F0DA 100%); --tx: #2A2418; --ac: #B8892B; --ln: rgba(184, 137, 43, 0.45); --pn: #FFFDF7; --red: #B8892B; --head: Cinzel, Georgia, serif; background: #FFFDF7; }
-html:is([data-theme="y68"], [data-theme="pioneer"], [data-theme="late"], [data-theme="full"]) body { background: var(--pg) fixed !important; color: var(--tx) !important; }
-html:is([data-theme="y68"], [data-theme="pioneer"], [data-theme="late"], [data-theme="full"]) body *:not(svg, svg *, canvas, img, video, i, mark, .tr-dec span, .tr-bars i, .ex-ad, .ex-ad *, .ex-cookie, .ex-cookie *) {
+html[data-theme="full"] { --pg: #FFFFFF; --tx: #B3001B; --ac: #CC0000; --ln: rgba(204, 0, 0, 0.4); --pn: #FFFFFF; --red: #CC0000; --head: Cinzel, Georgia, serif; background: #FFFFFF; }
+html:is([data-theme="y68"], [data-theme="pioneer"], [data-theme="late"], [data-theme="full"], [data-theme="disco"], [data-theme="barbie"], [data-theme="oppie"]) body { background: var(--pg) fixed !important; color: var(--tx) !important; }
+html:is([data-theme="y68"], [data-theme="pioneer"], [data-theme="late"], [data-theme="full"], [data-theme="disco"], [data-theme="barbie"], [data-theme="oppie"]) body *:not(svg, svg *, canvas, img, video, i, mark, .tr-dec span, .tr-bars i, .ex-ad, .ex-ad *, .ex-cookie, .ex-cookie *) {
   color: var(--tx) !important; border-color: var(--ln) !important; background-color: transparent !important; background-image: none !important; box-shadow: none !important; text-shadow: none !important; }
-html:is([data-theme="y68"], [data-theme="pioneer"], [data-theme="late"], [data-theme="full"]) :is(h1, h2, h3, .dk-h1, .hm-h1, .rd-h1, .au-h1, .dk-kick, .dk-kick *, .hm-h1 .r, .lab, a:hover, .dk-nav a[aria-current], .ex-l, .qz-n, .tl-y, .cc-now b) { color: var(--ac) !important; }
-html:is([data-theme="y68"], [data-theme="pioneer"], [data-theme="late"], [data-theme="full"]) :is(h1, h2, h3, .dk-h1, .hm-h1, .rd-h1, .au-h1) { font-family: var(--head) !important; }
-html:is([data-theme="y68"], [data-theme="pioneer"], [data-theme="late"], [data-theme="full"]) :is(.rd-mini, .st-bar, .st-note, .st-gl, .ex-box, .qz-box, .st-pgn, .ex-toast, .dk-pal-box, #dk-pal > div, .rd-side, .dk-panel, .st-card, .dly, .wl-q, .tr-box, .nw-side, .mk-pv, .cmp-l, .tl-dec h2, .sh-bar, .dk-nav, header.dk-head) { background-color: var(--pn) !important; }
-html:is([data-theme="y68"], [data-theme="pioneer"], [data-theme="late"], [data-theme="full"]) :is(.dk-btn:not(.alt), button.dk-btn:not(.alt), .dk-get, .rd-play, .ex-row button[aria-pressed="true"], .tl-ctl button[aria-pressed="true"]) { background-color: var(--ac) !important; color: var(--pn) !important; }
-html:is([data-theme="y68"], [data-theme="pioneer"], [data-theme="late"], [data-theme="full"]) :is(.dk-btn:not(.alt), .dk-get, .rd-play, .ex-row button[aria-pressed="true"]) * { color: var(--pn) !important; }
+html:is([data-theme="y68"], [data-theme="pioneer"], [data-theme="late"], [data-theme="full"], [data-theme="disco"], [data-theme="barbie"], [data-theme="oppie"]) :is(h1, h2, h3, .dk-h1, .hm-h1, .rd-h1, .au-h1, .dk-kick, .dk-kick *, .hm-h1 .r, .lab, a:hover, .dk-nav a[aria-current], .ex-l, .qz-n, .tl-y, .cc-now b) { color: var(--ac) !important; }
+html:is([data-theme="y68"], [data-theme="pioneer"], [data-theme="late"], [data-theme="full"], [data-theme="disco"], [data-theme="barbie"], [data-theme="oppie"]) :is(h1, h2, h3, .dk-h1, .hm-h1, .rd-h1, .au-h1) { font-family: var(--head) !important; }
+html:is([data-theme="y68"], [data-theme="pioneer"], [data-theme="late"], [data-theme="full"], [data-theme="disco"], [data-theme="barbie"], [data-theme="oppie"]) body :is(.rd-mini, .st-bar, .st-note, .st-gl, .ex-box, .qz-box, .st-pgn, .ex-toast, .dk-pal-box, [id="dk-pal"] > div, .rd-side, .dk-panel, .st-card, .dly, .wl-q, .tr-box, .nw-side, .mk-pv, .cmp-l, .tl-dec h2, .sh-bar, .dk-nav, header.dk-head) { background-color: var(--pn) !important; }
+html:is([data-theme="y68"], [data-theme="pioneer"], [data-theme="late"], [data-theme="full"], [data-theme="disco"], [data-theme="barbie"], [data-theme="oppie"]) :is(.dk-btn:not(.alt), button.dk-btn:not(.alt), .dk-get, .rd-play, .ex-row button[aria-pressed="true"], .tl-ctl button[aria-pressed="true"]) { background-color: var(--ac) !important; color: var(--pn) !important; }
+html:is([data-theme="y68"], [data-theme="pioneer"], [data-theme="late"], [data-theme="full"], [data-theme="disco"], [data-theme="barbie"], [data-theme="oppie"]) :is(.dk-btn:not(.alt), .dk-get, .rd-play, .ex-row button[aria-pressed="true"]) * { color: var(--pn) !important; }
 html[data-theme="pioneer"] :is(img, video) { filter: grayscale(1) sepia(0.6) contrast(1.1); mix-blend-mode: multiply; }
 html[data-theme="y68"] :is(img, video) { mix-blend-mode: multiply; }
-html:is([data-theme="y68"], [data-theme="pioneer"], [data-theme="late"], [data-theme="full"]) .at-globe canvas { filter: grayscale(1) contrast(1.3); }
-html:is([data-theme="y68"], [data-theme="pioneer"], [data-theme="late"], [data-theme="full"]) mark.hl { color: inherit !important; }
+html:is([data-theme="y68"], [data-theme="pioneer"], [data-theme="late"], [data-theme="full"], [data-theme="disco"], [data-theme="barbie"], [data-theme="oppie"]) .at-globe canvas { filter: grayscale(1) contrast(1.3); }
+html:is([data-theme="y68"], [data-theme="pioneer"], [data-theme="late"], [data-theme="full"], [data-theme="disco"], [data-theme="barbie"], [data-theme="oppie"]) mark.hl { color: inherit !important; }
 html[data-theme="y68"] :is(img, video) { filter: grayscale(1) contrast(1.6); }
 html[data-theme="y68"] :is(h1, h2, .dk-h1, .hm-h1, .rd-h1, .au-h1) { text-transform: uppercase; text-shadow: 0 0 1.5px var(--ac) !important; letter-spacing: 0.01em !important; }
 html[data-theme="pioneer"] body { background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 3px), var(--pg) !important; }
@@ -239,7 +232,7 @@ html[data-theme="sputnik"] { --red: #E8B84A; --head: Orbitron, Archivo, sans-ser
 html[data-theme="sputnik"]::after { content: ""; position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; mix-blend-mode: screen;
   background: radial-gradient(1.5px 1.5px at 12% 18%, #8A93B8, transparent), radial-gradient(1px 1px at 33% 72%, #8A93B8, transparent), radial-gradient(1.5px 1.5px at 58% 30%, #8A93B8, transparent),
   radial-gradient(1px 1px at 77% 64%, #8A93B8, transparent), radial-gradient(1px 1px at 90% 12%, #8A93B8, transparent), radial-gradient(1.5px 1.5px at 46% 88%, #8A93B8, transparent), #0B1A3A; }
-html[data-theme="sputnik"] body::before { content: ""; position: fixed; z-index: 2147483001; top: 14vh; left: -20px; width: 6px; height: 6px; border-radius: 50%; background: #FFE9A8; box-shadow: 0 0 10px 3px rgba(255, 220, 140, 0.8); pointer-events: none; animation: ex-orbit 48s linear infinite, ex-beep 1.2s steps(2) infinite; }
+html[data-theme="sputnik"] body::before { content: "" !important; inset: auto !important; position: fixed; z-index: 2147483001; top: 14vh !important; left: -20px !important; width: 6px; height: 6px; border-radius: 50%; background: #FFE9A8 !important; box-shadow: 0 0 10px 3px rgba(255, 220, 140, 0.8); pointer-events: none; animation: ex-orbit 48s linear infinite, ex-beep 1.2s steps(2) infinite; }
 @keyframes ex-orbit { from { transform: translate(0, 0); } to { transform: translate(calc(100vw + 40px), 22vh); } }
 @keyframes ex-beep { 50% { opacity: 0.25; } }
 html[data-theme="sputnik"] :is(h1, h2, .dk-h1, .hm-h1, .rd-h1, .au-h1) { font-family: Orbitron, Archivo, sans-serif !important; font-weight: 800 !important; letter-spacing: 0.02em !important; }
@@ -263,3 +256,36 @@ html[data-theme="metropolis"] :is(h1, h2, .dk-h1, .hm-h1, .rd-h1, .au-h1) { font
 .ex-try { margin-top: 6px; padding: 6px 12px; border: 1px solid #000000; background: none; font: inherit; cursor: pointer; }
 .ex-egg-y68 { border-color: #D7261E !important; } .ex-egg-sputnik { border-color: #E8B84A !important; } .ex-egg-pioneer { border-color: #C9A24B !important; }
 .ex-egg-late { border-color: #7B4DFF !important; } .ex-egg-metropolis { border-color: #C9CED6 !important; } .ex-egg-full { border-color: #B8892B !important; }
+
+/* Disco Elysian: morning over the harbour of a ruined city. Cold turquoise sky, a low peach sun, ochre and rust,
+   everything laid on in thick oil paint; dialogue in a dark slate column; skill checks on the labels */
+html[data-theme="disco"] { --pg: linear-gradient(180deg, #A9CFCB 0%, #CFE0D3 22%, #F3D3AE 52%, #E2A873 78%, #B9774A 100%); --tx: #1C2830; --ac: #B9461E; --ln: rgba(28, 40, 48, 0.32); --pn: #EEE4D2; --red: #B9461E; --head: 'Libre Baskerville', Georgia, serif; background: #E8C9A0; }
+html[data-theme="disco"] body { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.05' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.25 0 0 0 0 0.2 0 0 0 0 0.12 0 0 0 0.22 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"), radial-gradient(38% 22% at 78% 30%, rgba(255, 232, 186, 0.95), transparent 70%), radial-gradient(70% 18% at 30% 58%, rgba(70, 120, 125, 0.28), transparent 70%), radial-gradient(50% 14% at 85% 70%, rgba(150, 70, 35, 0.25), transparent 70%), var(--pg) !important; background-attachment: fixed !important; }
+html[data-theme="disco"] :is(h1, h2, .dk-h1, .hm-h1, .rd-h1, .au-h1) { font-style: italic; font-weight: 700 !important; letter-spacing: -0.015em !important; text-shadow: 2px 2px 0 rgba(242, 211, 174, 0.8) !important; }
+html[data-theme="disco"] .dk-kick::after { content: "  [Encyclopedia: Success]"; font-style: italic; color: #4A3FA0; letter-spacing: 0; }
+html[data-theme="disco"] body :is(.dly, .wl-q, .qz-box, .ex-box, .st-gl, .st-note):not(#_) { background-color: #1E2529 !important; border-color: #3A4348 !important; }
+html[data-theme="disco"] :is(.dly, .wl-q, .qz-box, .ex-box, .st-gl, .st-note) *:not(button, #_) { color: #E9E1D3 !important; }
+html[data-theme="disco"] :is(.dly .lab, .qz-n, .ex-l):not(#_) { color: #E07A3F !important; font-variant: small-caps; letter-spacing: 0.06em; }
+html[data-theme="disco"] .dly blockquote::before { content: "THOUGHT — "; font: 700 12px var(--mono); letter-spacing: 0.12em; color: #7FB5B2; }
+html[data-theme="disco"] :is(.dk-btn, .dk-get) { clip-path: none !important; border-radius: 2px !important; }
+
+/* Barbie: a 1950s dream house of the consumer age in deep hot pink: polka dots, white diner script, pearls of chrome */
+html[data-theme="barbie"] { --pg: radial-gradient(#E8498E 2.4px, transparent 3px) 0 0 / 28px 28px, linear-gradient(180deg, #C2185B, #A0124B); --tx: #FFF3F8; --ac: #FFFFFF; --ln: rgba(255, 220, 236, 0.5); --pn: #8A0F41; --red: #FFD1E6; --head: Pacifico, 'Brush Script MT', cursive; background: #B3165A; }
+html[data-theme="barbie"] :is(h1, .dk-h1, .hm-h1, .rd-h1, .au-h1) { font-family: Pacifico, 'Brush Script MT', cursive !important; font-weight: 400 !important; letter-spacing: 0 !important; line-height: 1.2 !important; text-shadow: 4px 4px 0 #6E0C34 !important; }
+html[data-theme="barbie"] :is(.dk-btn:not(.alt), .dk-get, .rd-play, .ex-row button[aria-pressed="true"]) { background-color: #FFFFFF !important; color: #B3165A !important; }
+html[data-theme="barbie"] :is(.dk-btn:not(.alt), .dk-get, .rd-play, .ex-row button[aria-pressed="true"]) * { color: #B3165A !important; }
+html[data-theme="barbie"] :is(.dk-btn, .dk-get, input, select, textarea) { border-radius: 999px !important; clip-path: none !important; }
+html[data-theme="barbie"] :is(.dk-panel, .rd-mini, .ex-box, .qz-box, .dly, .prod .ph) { border-radius: 28px !important; clip-path: none !important; }
+
+/* Oppenheimer: a surveillance file: manila card, typewriter, stamps and redactions */
+html[data-theme="oppie"] { --pg: linear-gradient(180deg, #EADCAE, #E2D09A); --tx: #1E1A12; --ac: #1E1A12; --ln: rgba(30, 26, 18, 0.45); --pn: #EFE3BC; --red: #A3201A; --head: 'Courier Prime', 'Courier New', monospace; --font: 'Courier Prime', 'Courier New', monospace; --mono: 'Courier Prime', 'Courier New', monospace; background: #E6D6A4; }
+html[data-theme="oppie"] body { background-image: repeating-linear-gradient(0deg, rgba(120, 90, 30, 0.06) 0 1px, transparent 1px 28px), var(--pg) !important; }
+html[data-theme="oppie"] :is(h1, h2, .dk-h1, .hm-h1, .rd-h1, .au-h1) { text-transform: uppercase; font-weight: 700 !important; letter-spacing: 0.02em !important; }
+html[data-theme="oppie"] :is(.dk-kick, .dk-kick *, .lab) { color: #A3201A !important; }
+html[data-theme="oppie"] body::after { content: "SECRET" !important; inset: auto !important; background: none !important; position: fixed; z-index: 2147483001; right: 28px !important; top: 96px !important; padding: 4px 14px; border: 4px double #A3201A; color: #A3201A; font: 700 34px 'Courier Prime', 'Courier New', monospace; letter-spacing: 0.2em; transform: rotate(-12deg); opacity: 0.72; pointer-events: none; mix-blend-mode: multiply; }
+html[data-theme="oppie"] body::before { content: "FILE: OPPENHEIMER, J. R.  ·  SUBJECT UNDER OBSERVATION  ·  DO NOT REMOVE FROM THIS OFFICE" !important; inset: auto 0 0 0 !important; position: fixed; z-index: 2147483001; left: 0; right: 0; bottom: 0; padding: 3px 12px; background: #1E1A12 !important; color: #EADCAE; font: 700 11px 'Courier Prime', 'Courier New', monospace; letter-spacing: 0.12em; text-align: center; pointer-events: none; white-space: nowrap; overflow: hidden; }
+html[data-theme="oppie"] body span.ex-redact { background: #111111 !important; color: transparent !important; transition: color 0.2s, background 0.2s; cursor: help; }
+html[data-theme="oppie"] body span.ex-redact:hover, html[data-theme="oppie"] body span.ex-redact.on { background: transparent !important; color: inherit !important; }
+html[data-theme="oppie"] :is(img, video) { filter: grayscale(1) contrast(1.2); mix-blend-mode: multiply; }
+html:is([data-theme="y68"], [data-theme="pioneer"], [data-theme="late"], [data-theme="full"], [data-theme="disco"], [data-theme="barbie"], [data-theme="oppie"]) body *:not(.ex-ad, .ex-cookie)::before,
+html:is([data-theme="y68"], [data-theme="pioneer"], [data-theme="late"], [data-theme="full"], [data-theme="disco"], [data-theme="barbie"], [data-theme="oppie"]) body *:not(.ex-ad, .ex-cookie)::after { background-color: transparent !important; background-image: none !important; box-shadow: none !important; }
