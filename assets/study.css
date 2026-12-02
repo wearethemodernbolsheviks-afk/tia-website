@@ -189,7 +189,6 @@ html[data-theme="digger"]::after { background: #EA6C12; }
 html[data-theme="digger"] :is(img, video, canvas, picture, iframe, .no-inv, .at-globe, .st-card) { filter: invert(1) hue-rotate(180deg); }
 html[data-theme="digger"] .at-globe canvas, html[data-theme="digger"] .at-globe img { filter: none; }
 html[data-theme="digger"] :is(h1, h2, .dk-h1, .hm-h1, .rd-h1, .au-h1) { font-family: 'Special Elite', 'Courier New', monospace !important; }
-html[data-theme="disco"] :is(h1, h2, .dk-h1, .hm-h1, .rd-h1, .au-h1) { font-family: 'Libre Baskerville', Georgia, serif !important; font-style: italic; font-weight: 700 !important; }
 
 .ex-lock { display: inline-grid; place-items: center; width: 40px; height: 40px; border: 1px dashed #3A3A3A; font-family: var(--mono, monospace); color: #6E6660; cursor: help; }
 .ex-hints { margin: 8px 0 0; padding-left: 18px; font-family: var(--serif, Georgia, serif); font-size: 14px; color: #6E6660; }
@@ -203,24 +202,20 @@ html[data-theme="disco"] :is(h1, h2, .dk-h1, .hm-h1, .rd-h1, .au-h1) { font-fami
 
 /* ---------- more hidden themes ---------- */
 /* paper themes: every colour on the page set again, in one ink */
-html[data-theme="y68"] { --pg: #F4EFE3; --tx: var(--ink68, #D7261E); --ac: var(--ink68, #D7261E); --ln: var(--ink68, #D7261E); --pn: #F4EFE3; --red: var(--ink68, #D7261E); --head: 'Allerta Stencil', 'Arial Black', sans-serif; background: #F4EFE3; }
 html[data-theme="pioneer"] { --pg: linear-gradient(135deg, #B8913F 0%, #E6C878 38%, #C9A24B 58%, #EBD38F 80%, #BF9A45 100%); --tx: #3A2A0E; --ac: #241703; --ln: rgba(58, 42, 14, 0.45); --pn: #D9B962; --red: #241703; --head: Michroma, Archivo, sans-serif; background: #C9A24B; }
 html[data-theme="late"] { --pg: linear-gradient(120deg, #FFE3F1 0%, #E4EEFF 50%, #E6FFF3 100%); --tx: #2B2140; --ac: #7B4DFF; --ln: rgba(123, 77, 255, 0.28); --pn: #FFFFFF; --red: #7B4DFF; --head: Nunito, Arial, sans-serif; --font: Nunito, Arial, sans-serif; --mono: Nunito, Arial, sans-serif; --serif: Nunito, Arial, sans-serif; background: #F3EEFF; }
 html[data-theme="full"] { --pg: #FFFFFF; --tx: #B3001B; --ac: #CC0000; --ln: rgba(204, 0, 0, 0.4); --pn: #FFFFFF; --red: #CC0000; --head: Cinzel, Georgia, serif; background: #FFFFFF; }
-html:is([data-theme="y68"], [data-theme="pioneer"], [data-theme="late"], [data-theme="full"], [data-theme="disco"], [data-theme="barbie"], [data-theme="oppie"], [data-theme="commune"], [data-theme="mayday"]) body { background: var(--pg) fixed !important; color: var(--tx) !important; }
-html:is([data-theme="y68"], [data-theme="pioneer"], [data-theme="late"], [data-theme="full"], [data-theme="disco"], [data-theme="barbie"], [data-theme="oppie"], [data-theme="commune"], [data-theme="mayday"]) body *:not(svg, svg *, canvas, img, video, i, mark, .tr-dec span, .tr-bars i, .ex-ad, .ex-ad *, .ex-cookie, .ex-cookie *) {
+html:is([data-theme="pioneer"], [data-theme="late"], [data-theme="full"], [data-theme="barbie"], [data-theme="commune"]) body { background: var(--pg) fixed !important; color: var(--tx) !important; }
+html:is([data-theme="pioneer"], [data-theme="late"], [data-theme="full"], [data-theme="barbie"], [data-theme="commune"]) body *:not(svg, svg *, canvas, img, video, i, mark, .tr-dec span, .tr-bars i, .ex-ad, .ex-ad *, .ex-cookie, .ex-cookie *) {
   color: var(--tx) !important; border-color: var(--ln) !important; background-color: transparent !important; background-image: none !important; box-shadow: none !important; text-shadow: none !important; }
-html:is([data-theme="y68"], [data-theme="pioneer"], [data-theme="late"], [data-theme="full"], [data-theme="disco"], [data-theme="barbie"], [data-theme="oppie"], [data-theme="commune"], [data-theme="mayday"]) :is(h1, h2, h3, .dk-h1, .hm-h1, .rd-h1, .au-h1, .dk-kick, .dk-kick *, .hm-h1 .r, .lab, a:hover, .dk-nav a[aria-current], .ex-l, .qz-n, .tl-y, .cc-now b) { color: var(--ac) !important; }
-html:is([data-theme="y68"], [data-theme="pioneer"], [data-theme="late"], [data-theme="full"], [data-theme="disco"], [data-theme="barbie"], [data-theme="oppie"], [data-theme="commune"], [data-theme="mayday"]) :is(h1, h2, h3, .dk-h1, .hm-h1, .rd-h1, .au-h1) { font-family: var(--head) !important; }
-html:is([data-theme="y68"], [data-theme="pioneer"], [data-theme="late"], [data-theme="full"], [data-theme="disco"], [data-theme="barbie"], [data-theme="oppie"], [data-theme="commune"], [data-theme="mayday"]) body :is(.rd-mini, .st-bar, .st-note, .st-gl, .ex-box, .qz-box, .st-pgn, .ex-toast, .dk-pal-box, [id="dk-pal"] > div, .rd-side, .dk-panel, .st-card, .dly, .wl-q, .tr-box, .nw-side, .mk-pv, .cmp-l, .tl-dec h2, .sh-bar, .dk-nav, header.dk-head) { background-color: var(--pn) !important; }
-html:is([data-theme="y68"], [data-theme="pioneer"], [data-theme="late"], [data-theme="full"], [data-theme="disco"], [data-theme="barbie"], [data-theme="oppie"], [data-theme="commune"], [data-theme="mayday"]) :is(.dk-btn:not(.alt), button.dk-btn:not(.alt), .dk-get, .rd-play, .ex-row button[aria-pressed="true"], .tl-ctl button[aria-pressed="true"]) { background-color: var(--ac) !important; color: var(--pn) !important; }
-html:is([data-theme="y68"], [data-theme="pioneer"], [data-theme="late"], [data-theme="full"], [data-theme="disco"], [data-theme="barbie"], [data-theme="oppie"], [data-theme="commune"], [data-theme="mayday"]) :is(.dk-btn:not(.alt), .dk-get, .rd-play, .ex-row button[aria-pressed="true"]) * { color: var(--pn) !important; }
+html:is([data-theme="pioneer"], [data-theme="late"], [data-theme="full"], [data-theme="barbie"], [data-theme="commune"]) :is(h1, h2, h3, .dk-h1, .hm-h1, .rd-h1, .au-h1, .dk-kick, .dk-kick *, .hm-h1 .r, .lab, a:hover, .dk-nav a[aria-current], .ex-l, .qz-n, .tl-y, .cc-now b) { color: var(--ac) !important; }
+html:is([data-theme="pioneer"], [data-theme="late"], [data-theme="full"], [data-theme="barbie"], [data-theme="commune"]) :is(h1, h2, h3, .dk-h1, .hm-h1, .rd-h1, .au-h1) { font-family: var(--head) !important; }
+html:is([data-theme="pioneer"], [data-theme="late"], [data-theme="full"], [data-theme="barbie"], [data-theme="commune"]) body :is(.rd-mini, .st-bar, .st-note, .st-gl, .ex-box, .qz-box, .st-pgn, .ex-toast, .dk-pal-box, [id="dk-pal"] > div, .rd-side, .dk-panel, .st-card, .dly, .wl-q, .tr-box, .nw-side, .mk-pv, .cmp-l, .tl-dec h2, .sh-bar, .dk-nav, header.dk-head) { background-color: var(--pn) !important; }
+html:is([data-theme="pioneer"], [data-theme="late"], [data-theme="full"], [data-theme="barbie"], [data-theme="commune"]) :is(.dk-btn:not(.alt), button.dk-btn:not(.alt), .dk-get, .rd-play, .ex-row button[aria-pressed="true"], .tl-ctl button[aria-pressed="true"]) { background-color: var(--ac) !important; color: var(--pn) !important; }
+html:is([data-theme="pioneer"], [data-theme="late"], [data-theme="full"], [data-theme="barbie"], [data-theme="commune"]) :is(.dk-btn:not(.alt), .dk-get, .rd-play, .ex-row button[aria-pressed="true"]) * { color: var(--pn) !important; }
 html[data-theme="pioneer"] :is(img, video) { filter: grayscale(1) sepia(0.6) contrast(1.1); mix-blend-mode: multiply; }
-html[data-theme="y68"] :is(img, video) { mix-blend-mode: multiply; }
-html:is([data-theme="y68"], [data-theme="pioneer"], [data-theme="late"], [data-theme="full"], [data-theme="disco"], [data-theme="barbie"], [data-theme="oppie"], [data-theme="commune"], [data-theme="mayday"]) .at-globe canvas { filter: grayscale(1) contrast(1.3); }
-html:is([data-theme="y68"], [data-theme="pioneer"], [data-theme="late"], [data-theme="full"], [data-theme="disco"], [data-theme="barbie"], [data-theme="oppie"], [data-theme="commune"], [data-theme="mayday"]) mark.hl { color: inherit !important; }
-html[data-theme="y68"] :is(img, video) { filter: grayscale(1) contrast(1.6); }
-html[data-theme="y68"] :is(h1, h2, .dk-h1, .hm-h1, .rd-h1, .au-h1) { text-transform: uppercase; text-shadow: 0 0 1.5px var(--ac) !important; letter-spacing: 0.01em !important; }
+html:is([data-theme="pioneer"], [data-theme="late"], [data-theme="full"], [data-theme="barbie"], [data-theme="commune"]) .at-globe canvas { filter: grayscale(1) contrast(1.3); }
+html:is([data-theme="pioneer"], [data-theme="late"], [data-theme="full"], [data-theme="barbie"], [data-theme="commune"]) mark.hl { color: inherit !important; }
 html[data-theme="pioneer"] body { background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 3px), var(--pg) !important; }
 html[data-theme="pioneer"] :is(h1, h2, h3, .dk-h1, .hm-h1, .rd-h1, .au-h1) { text-shadow: 0 1px 0 rgba(255, 240, 200, 0.7), 0 -1px 0 rgba(60, 40, 5, 0.35) !important; text-transform: uppercase; letter-spacing: 0.04em !important; font-size: 0.82em; }
 html[data-theme="late"] :is(.dk-btn, .dk-get, .dk-panel, .rd-mini, .ex-box, .qz-box, .dly, .tr-box, .nw-side, input, select, textarea, .prod .ph) { border-radius: 16px !important; clip-path: none !important; }
@@ -254,20 +249,8 @@ html[data-theme="metropolis"] :is(h1, h2, .dk-h1, .hm-h1, .rd-h1, .au-h1) { font
 .ex-cookie button { padding: 10px 14px; border: 0; border-radius: 999px; background: #7B4DFF; color: #FFFFFF; font: 700 14px Nunito, Arial, sans-serif; cursor: pointer; }
 .ex-cookie button + button { background: #EDE6FF; color: #4A2DB8; }
 .ex-try { margin-top: 6px; padding: 6px 12px; border: 1px solid #000000; background: none; font: inherit; cursor: pointer; }
-.ex-egg-y68 { border-color: #D7261E !important; } .ex-egg-sputnik { border-color: #E8B84A !important; } .ex-egg-pioneer { border-color: #C9A24B !important; }
 .ex-egg-late { border-color: #7B4DFF !important; } .ex-egg-metropolis { border-color: #C9CED6 !important; } .ex-egg-full { border-color: #B8892B !important; }
 
-/* Disco Elysian: morning over the harbour of a ruined city. Cold turquoise sky, a low peach sun, ochre and rust,
-   everything laid on in thick oil paint; dialogue in a dark slate column; skill checks on the labels */
-html[data-theme="disco"] { --pg: linear-gradient(180deg, #A9CFCB 0%, #CFE0D3 22%, #F3D3AE 52%, #E2A873 78%, #B9774A 100%); --tx: #1C2830; --ac: #B9461E; --ln: rgba(28, 40, 48, 0.32); --pn: #EEE4D2; --red: #B9461E; --head: 'Libre Baskerville', Georgia, serif; background: #E8C9A0; }
-html[data-theme="disco"] body { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.05' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.25 0 0 0 0 0.2 0 0 0 0 0.12 0 0 0 0.22 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"), radial-gradient(38% 22% at 78% 30%, rgba(255, 232, 186, 0.95), transparent 70%), radial-gradient(70% 18% at 30% 58%, rgba(70, 120, 125, 0.28), transparent 70%), radial-gradient(50% 14% at 85% 70%, rgba(150, 70, 35, 0.25), transparent 70%), var(--pg) !important; background-attachment: fixed !important; }
-html[data-theme="disco"] :is(h1, h2, .dk-h1, .hm-h1, .rd-h1, .au-h1) { font-style: italic; font-weight: 700 !important; letter-spacing: -0.015em !important; text-shadow: 2px 2px 0 rgba(242, 211, 174, 0.8) !important; }
-html[data-theme="disco"] .dk-kick::after { content: "  [Encyclopedia: Success]"; font-style: italic; color: #4A3FA0; letter-spacing: 0; }
-html[data-theme="disco"] body :is(.dly, .wl-q, .qz-box, .ex-box, .st-gl, .st-note):not(#_) { background-color: #1E2529 !important; border-color: #3A4348 !important; }
-html[data-theme="disco"] :is(.dly, .wl-q, .qz-box, .ex-box, .st-gl, .st-note) *:not(button, #_) { color: #E9E1D3 !important; }
-html[data-theme="disco"] :is(.dly .lab, .qz-n, .ex-l):not(#_) { color: #E07A3F !important; font-variant: small-caps; letter-spacing: 0.06em; }
-html[data-theme="disco"] .dly blockquote::before { content: "THOUGHT — "; font: 700 12px var(--mono); letter-spacing: 0.12em; color: #7FB5B2; }
-html[data-theme="disco"] :is(.dk-btn, .dk-get) { clip-path: none !important; border-radius: 2px !important; }
 
 /* Barbie: a 1950s dream house of the consumer age in deep hot pink: polka dots, white diner script, pearls of chrome */
 html[data-theme="barbie"] { --pg: radial-gradient(#E8498E 2.4px, transparent 3px) 0 0 / 28px 28px, linear-gradient(180deg, #C2185B, #A0124B); --tx: #FFF3F8; --ac: #FFFFFF; --ln: rgba(255, 220, 236, 0.5); --pn: #8A0F41; --red: #FFD1E6; --head: Pacifico, 'Brush Script MT', cursive; background: #B3165A; }
@@ -277,18 +260,8 @@ html[data-theme="barbie"] :is(.dk-btn:not(.alt), .dk-get, .rd-play, .ex-row butt
 html[data-theme="barbie"] :is(.dk-btn, .dk-get, input, select, textarea) { border-radius: 999px !important; clip-path: none !important; }
 html[data-theme="barbie"] :is(.dk-panel, .rd-mini, .ex-box, .qz-box, .dly, .prod .ph) { border-radius: 28px !important; clip-path: none !important; }
 
-/* Oppenheimer: a surveillance file: manila card, typewriter, stamps and redactions */
-html[data-theme="oppie"] { --pg: linear-gradient(180deg, #EADCAE, #E2D09A); --tx: #1E1A12; --ac: #1E1A12; --ln: rgba(30, 26, 18, 0.45); --pn: #EFE3BC; --red: #A3201A; --head: 'Courier Prime', 'Courier New', monospace; --font: 'Courier Prime', 'Courier New', monospace; --mono: 'Courier Prime', 'Courier New', monospace; background: #E6D6A4; }
-html[data-theme="oppie"] body { background-image: repeating-linear-gradient(0deg, rgba(120, 90, 30, 0.06) 0 1px, transparent 1px 28px), var(--pg) !important; }
-html[data-theme="oppie"] :is(h1, h2, .dk-h1, .hm-h1, .rd-h1, .au-h1) { text-transform: uppercase; font-weight: 700 !important; letter-spacing: 0.02em !important; }
-html[data-theme="oppie"] :is(.dk-kick, .dk-kick *, .lab) { color: #A3201A !important; }
-html[data-theme="oppie"] body::after { content: "SECRET" !important; inset: auto !important; background: none !important; position: fixed; z-index: 2147483001; right: 28px !important; top: 96px !important; padding: 4px 14px; border: 4px double #A3201A; color: #A3201A; font: 700 34px 'Courier Prime', 'Courier New', monospace; letter-spacing: 0.2em; transform: rotate(-12deg); opacity: 0.72; pointer-events: none; mix-blend-mode: multiply; }
-html[data-theme="oppie"] body::before { content: "FILE: OPPENHEIMER, J. R.  ·  SUBJECT UNDER OBSERVATION  ·  DO NOT REMOVE FROM THIS OFFICE" !important; inset: auto 0 0 0 !important; position: fixed; z-index: 2147483001; left: 0; right: 0; bottom: 0; padding: 3px 12px; background: #1E1A12 !important; color: #EADCAE; font: 700 11px 'Courier Prime', 'Courier New', monospace; letter-spacing: 0.12em; text-align: center; pointer-events: none; white-space: nowrap; overflow: hidden; }
-html[data-theme="oppie"] body span.ex-redact { background: #111111 !important; color: transparent !important; transition: color 0.2s, background 0.2s; cursor: help; }
-html[data-theme="oppie"] body span.ex-redact:hover, html[data-theme="oppie"] body span.ex-redact.on { background: transparent !important; color: inherit !important; }
-html[data-theme="oppie"] :is(img, video) { filter: grayscale(1) contrast(1.2); mix-blend-mode: multiply; }
-html:is([data-theme="y68"], [data-theme="pioneer"], [data-theme="late"], [data-theme="full"], [data-theme="disco"], [data-theme="barbie"], [data-theme="oppie"], [data-theme="commune"], [data-theme="mayday"]) body *:not(.ex-ad, .ex-cookie)::before,
-html:is([data-theme="y68"], [data-theme="pioneer"], [data-theme="late"], [data-theme="full"], [data-theme="disco"], [data-theme="barbie"], [data-theme="oppie"], [data-theme="commune"], [data-theme="mayday"]) body *:not(.ex-ad, .ex-cookie)::after { background-color: transparent !important; background-image: none !important; box-shadow: none !important; }
+html:is([data-theme="pioneer"], [data-theme="late"], [data-theme="full"], [data-theme="barbie"], [data-theme="commune"]) body *:not(.ex-ad, .ex-cookie)::before,
+html:is([data-theme="pioneer"], [data-theme="late"], [data-theme="full"], [data-theme="barbie"], [data-theme="commune"]) body *:not(.ex-ad, .ex-cookie)::after { background-color: transparent !important; background-image: none !important; box-shadow: none !important; }
 
 /* Paris Commune, 1871: a proclamation pasted on a Paris wall. Rag paper, black ink, red headlines in a fat poster face */
 html[data-theme="commune"] { --pg: linear-gradient(180deg, #F1E8D4, #E7DABE); --tx: #17130E; --ac: #B5121B; --ln: rgba(23, 19, 14, 0.4); --pn: #F1E8D4; --red: #B5121B; --head: 'Abril Fatface', 'Bodoni 72', Didot, Georgia, serif; background: #EFE6D2; }
@@ -297,23 +270,7 @@ html[data-theme="commune"] :is(h1, h2, .dk-h1, .hm-h1, .rd-h1, .au-h1) { font-we
 html[data-theme="commune"] body::before { content: "RÉPUBLIQUE FRANÇAISE  ·  LIBERTÉ — ÉGALITÉ — FRATERNITÉ  ·  COMMUNE DE PARIS" !important; inset: auto 0 0 0 !important; position: fixed; z-index: 2147483001; padding: 4px 12px; background: #B5121B !important; color: #F1E8D4; font: 400 13px 'Abril Fatface', Georgia, serif; letter-spacing: 0.14em; text-align: center; pointer-events: none; white-space: nowrap; overflow: hidden; }
 html[data-theme="commune"] :is(img, video) { filter: grayscale(1) contrast(1.3); mix-blend-mode: multiply; }
 
-/* May Day: a bright holiday morning, red carnations, bunting across the top, a tall march-banner face */
-html[data-theme="mayday"] { --pg: linear-gradient(180deg, #FFFFFF, #FFF3EA); --tx: #1E1A18; --ac: #D6001C; --ln: rgba(214, 0, 28, 0.35); --pn: #FFFFFF; --red: #D6001C; --head: 'Bebas Neue', 'Arial Narrow', sans-serif; background: #FFF8F0; }
-html[data-theme="mayday"] :is(h1, h2, .dk-h1, .hm-h1, .rd-h1, .au-h1) { font-weight: 400 !important; letter-spacing: 0.02em !important; text-transform: uppercase; line-height: 0.95 !important; }
-html[data-theme="mayday"] body::before { content: "" !important; inset: 0 0 auto 0 !important; position: fixed; z-index: 2147483001; height: 22px; pointer-events: none;
-  background: linear-gradient(#5A3A2A, #5A3A2A) 0 0 / 100% 2px no-repeat, conic-gradient(from -32deg at 50% 100%, #D6001C 64deg, transparent 0) 0 0 / 30px 22px repeat-x !important; }
-html[data-theme="mayday"] body { background-image: radial-gradient(14px 14px at 6% 82%, rgba(214, 0, 28, 0.18), transparent), radial-gradient(18px 18px at 94% 60%, rgba(214, 0, 28, 0.15), transparent), radial-gradient(12px 12px at 88% 92%, rgba(40, 140, 60, 0.18), transparent), var(--pg) !important; }
 
-/* October: Petrograd, night of 25 October 1917. Snow over the Neva, a searchlight, banner red on wine-black */
-html[data-theme="october"] { --red: #E3121B; --head: Oswald, 'Arial Narrow', sans-serif; background: #000000; }
-html[data-theme="october"]::after { content: ""; position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; mix-blend-mode: screen;
-  background: conic-gradient(from 200deg at 12% 100%, transparent 0deg, rgba(150, 160, 190, 0.16) 6deg, transparent 12deg), radial-gradient(120% 80% at 50% 110%, #2A0A10 0%, #14070A 60%, #0B0406 100%); }
-html[data-theme="october"] body::before { content: "" !important; inset: 0 !important; position: fixed; z-index: 2147483001; pointer-events: none;
-  background-image: radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,0.8), transparent), radial-gradient(1.5px 1.5px at 70% 10%, rgba(255,255,255,0.7), transparent), radial-gradient(2.5px 2.5px at 40% 70%, rgba(255,255,255,0.6), transparent), radial-gradient(1.5px 1.5px at 85% 50%, rgba(255,255,255,0.7), transparent), radial-gradient(2px 2px at 55% 45%, rgba(255,255,255,0.55), transparent) !important;
-  background-size: 300px 300px !important; animation: ex-snow 22s linear infinite; }
-@keyframes ex-snow { from { background-position: 0 0, 0 0, 0 0, 0 0, 0 0; } to { background-position: 60px 300px, -40px 300px, 30px 300px, -20px 300px, 50px 300px; } }
-@media (prefers-reduced-motion: reduce) { html[data-theme="october"] body::before { animation: none; } }
-html[data-theme="october"] :is(h1, h2, .dk-h1, .hm-h1, .rd-h1, .au-h1) { font-family: Oswald, 'Arial Narrow', sans-serif !important; font-weight: 700 !important; text-transform: uppercase; letter-spacing: 0.01em !important; }
 .ex-egg-commune { border-color: #B5121B !important; } .ex-egg-october { border-color: #E3121B !important; } .ex-egg-mayday { border-color: #D6001C !important; }
 
 /* Primetime: an LED screen in broadcast blue, light-blue type in a tall condensed face, colour fringes and signal glitches */
@@ -335,3 +292,25 @@ html[data-theme="primetime"] :is(h1, h2, h3, .dk-h1, .hm-h1, .rd-h1, .au-h1) { f
 html[data-theme="primetime"] :is(.dk-kick, .dk-btn, .dk-get, .chip) { text-shadow: -1px 0 rgba(255, 30, 90, 0.6), 1px 0 rgba(0, 230, 255, 0.6); }
 html[data-theme="primetime"] :is(img, video) { filter: grayscale(1) contrast(1.25) brightness(1.1); }
 .ex-egg-primetime { border-color: #9FE3FF !important; }
+
+/* Oppenheimer: the implosion sphere in the furnace. Ember-black, a fire glow from below, orange smoke, sparks rising,
+   and the title type: thin geometric capitals spread wide */
+html[data-theme="oppie"] { --red: #FF8A2A; --head: Jost, Futura, 'Century Gothic', sans-serif; background: #000000; filter: sepia(0.25) saturate(1.15); }
+html[data-theme="oppie"]::after { content: ""; position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; mix-blend-mode: screen;
+  background:
+    radial-gradient(60% 45% at 50% 108%, rgba(255, 120, 30, 0.55), transparent 70%),
+    radial-gradient(40% 30% at 85% 15%, rgba(200, 70, 15, 0.28), transparent 70%),
+    radial-gradient(45% 35% at 10% 40%, rgba(150, 45, 10, 0.25), transparent 70%),
+    radial-gradient(120% 100% at 50% 60%, #2A0C03 0%, #160602 60%, #0A0301 100%); }
+html[data-theme="oppie"] body::before { content: "" !important; inset: 0 !important; position: fixed; z-index: 2147483001; pointer-events: none; mix-blend-mode: screen;
+  background-image: radial-gradient(2px 2px at 12% 80%, rgba(255, 170, 60, 0.9), transparent), radial-gradient(1.5px 1.5px at 30% 60%, rgba(255, 140, 40, 0.8), transparent),
+    radial-gradient(2.5px 2.5px at 55% 90%, rgba(255, 200, 90, 0.85), transparent), radial-gradient(1.5px 1.5px at 72% 70%, rgba(255, 150, 50, 0.8), transparent),
+    radial-gradient(2px 2px at 88% 85%, rgba(255, 180, 70, 0.9), transparent), radial-gradient(1px 1px at 44% 40%, rgba(255, 160, 60, 0.7), transparent) !important;
+  background-size: 420px 420px !important; animation: ex-embers 14s linear infinite; }
+@keyframes ex-embers { from { background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; } to { background-position: 40px -420px, -30px -420px, 20px -420px, -50px -420px, 30px -420px, -20px -420px; } }
+@media (prefers-reduced-motion: reduce) { html[data-theme="oppie"] body::before { animation: none; } }
+html[data-theme="oppie"] :is(h1, h2, .dk-h1, .hm-h1, .rd-h1, .au-h1) { font-family: Jost, Futura, 'Century Gothic', sans-serif !important; font-weight: 500 !important; text-transform: uppercase; letter-spacing: 0.22em !important; line-height: 1.12 !important;
+  color: #FFB27A !important; text-shadow: 0 0 24px rgba(255, 110, 30, 0.45) !important; }
+html[data-theme="oppie"] :is(.dk-h1, .hm-h1, .rd-h1, .au-h1) { font-size: 0.78em; }
+html[data-theme="oppie"] :is(.dk-kick, .lab, .dk-btn, .dk-get) { letter-spacing: 0.18em !important; }
+html[data-theme="oppie"] :is(img, video) { filter: sepia(0.8) saturate(1.6) hue-rotate(-12deg) contrast(1.1); }

@@ -20,6 +20,11 @@
     try { localStorage.setItem(KEY, s); } catch (e) {}
     document.cookie = 'tia-ui=' + encodeURIComponent(s) + '; max-age=34560000; path=/; samesite=lax' + DOM + (location.protocol === 'https:' ? '; secure' : '');
   }
+  (function () { var u = get(), gone = ['y68', 'disco', 'october', 'mayday'], ch = false;
+    if (u.found && u.found.some(function (x) { return gone.indexOf(x) >= 0; })) { u.found = u.found.filter(function (x) { return gone.indexOf(x) < 0; }); ch = true; }
+    if (gone.indexOf(u.theme) >= 0) { u.theme = 'dark'; root.removeAttribute('data-theme'); ch = true; }
+    if (ch) { var s0 = JSON.stringify(u); try { localStorage.setItem(KEY, s0); } catch (e) {} document.cookie = 'tia-ui=' + encodeURIComponent(s0) + '; max-age=34560000; path=/; samesite=lax' + DOM + (location.protocol === 'https:' ? '; secure' : ''); }
+  })();
   (function () { var u = get(); if (u.found && u.found.indexOf('barbenheimer') >= 0) { u.found = u.found.filter(function (x) { return x !== 'barbenheimer'; }).concat(['oppie']); } if (u.theme === 'barbenheimer') u.theme = 'oppie';
     if (u.found || u.theme) { var s = JSON.stringify(u); try { localStorage.setItem(KEY, s); } catch (e) {} document.cookie = 'tia-ui=' + encodeURIComponent(s) + '; max-age=34560000; path=/; samesite=lax' + DOM + (location.protocol === 'https:' ? '; secure' : ''); } })();
   (function () { var u = get(); if (Object.keys(u).length) { try { localStorage.setItem(KEY, JSON.stringify(u)); } catch (e) {} } })();
@@ -33,17 +38,13 @@
     ['red', 'Red Revolutionary', 'konami', 'The oldest cheat code in the arcade.', 'Russo+One', '#CC0000'],
     ['hyper', 'Hyper-Industrialized Cocaine Capitalism', 'money', 'Type what never sleeps on Wall Street.', 'Audiowide', '#1B0035'],
     ['barbie', 'Barbie', 'pink', 'Type her favourite colour.', 'Pacifico', '#B3165A'],
-    ['oppie', 'Oppenheimer', 'atom', 'Type what he split. Someone is taking notes.', 'Courier+Prime:wght@400;700', '#E6D6A4'],
+    ['oppie', 'Oppenheimer', 'atom', 'Type what he split.', 'Jost:wght@400;500;600', '#1A0702'],
     ['digger', 'Digger', 'dig', 'The earth, a common treasury. Start to…', 'Special+Elite', '#EA6C12'],
-    ['disco', 'Disco Elysian', 'disco', 'Type what the amnesiac detective forgot how to do.', 'Libre+Baskerville:ital,wght@0,400;0,700;1,400', '#E8C9A0'],
-    ['y68', '1968', 'beach', 'Under the paving stones, the…', 'Allerta+Stencil', '#F4EFE3'],
     ['sputnik', 'Sputnik', 'beep', 'What did the first satellite say?', 'Orbitron:wght@500;800', '#0B1A3A'],
     ['pioneer', 'Pioneer Plaque', 'pulsar', 'Type what the map on the plaque is made of.', 'Michroma', '#C9A24B'],
     ['late', 'Late Stage', 'synergy', 'Type the favourite word of every management consultant.', 'Nunito:wght@400;700;900', '#FFE3F1'],
     ['metropolis', 'Metropolis', 'moloch', 'Type the name of the machine that eats the workers in 1927.', 'Limelight', '#000000'],
     ['commune', 'Paris Commune', 'barricade', 'Out each spring, 18 March to 28 May. Or type what went up in the streets of Paris.', 'Abril+Fatface', '#EFE6D2'],
-    ['october', 'October', 'aurora', 'Out each November. Or type the name of the cruiser that fired the shot.', 'Oswald:wght@500;700', '#14070A'],
-    ['mayday', 'May Day', 'solidarity', 'Out on 1 May. Or type what forever is.', 'Bebas+Neue', '#FFF8F0'],
     ['primetime', 'Primetime', 'primetime', 'Type the hour when the most people are watching.', 'Anton', '#1A4FD0'],
     ['full', 'Full Communism', null, 'Find every other hidden theme.', 'Cinzel:wght@600;800', '#FFFDF7']];
   var EGG = {}; EGGS.forEach(function (e) { EGG[e[0]] = e; });
@@ -218,11 +219,8 @@
   (function () {
     var d = new Date(), f = found();
     var m = d.getMonth(), dd = d.getDate(), due = [];
-    if (m === 4 && dd === 1) due.push('mayday');
     if ((m === 2 && dd >= 18) || m === 3 || (m === 4 && dd <= 28)) due.push('commune');
-    if (m === 4 && dd > 1) due.push('y68');
     if (m === 9 && dd >= 4 && dd <= 10) due.push('sputnik');
-    if (m === 10 && dd <= 10) due.push('october');
     var next = due.filter(function (x) { return f.indexOf(x) < 0; })[0];   // one announcement a visit
     if (next) setTimeout(function () { unlock(next, true); }, 2500);
   })();
@@ -243,13 +241,8 @@
     clearInterval(adT);
     Array.prototype.forEach.call(document.querySelectorAll('.ex-ad, .ex-cookie'), function (x) { x.remove(); });
     Array.prototype.forEach.call(document.querySelectorAll('[data-ex-orig]'), function (x) { x.textContent = x.getAttribute('data-ex-orig'); x.removeAttribute('data-ex-orig'); });
-    if (t === 'y68') {
-      var inks = ['#D7261E', '#1F4FA8', '#1E7A3C', '#D7261E', '#111111'], h = 0, p = location.pathname;
-      for (var i = 0; i < p.length; i++) h = (h * 31 + p.charCodeAt(i)) >>> 0;
-      root.style.setProperty('--ink68', inks[h % inks.length]);
-    }
     Array.prototype.forEach.call(document.querySelectorAll('.ex-redact'), function (x) { x.replaceWith(document.createTextNode(x.textContent)); });
-    if (t === 'oppie') {
+    if (false) {
       Array.prototype.forEach.call(document.querySelectorAll('main .dk-lede, main .au-role, main .rd-ed'), function (p) {
         var tw = document.createTreeWalker(p, NodeFilter.SHOW_TEXT), ns = [], x, k = 0;
         while ((x = tw.nextNode())) ns.push(x);
