@@ -1752,7 +1752,7 @@ def build_search_index(authors, works, nm=None):
     for r in json.loads((ROOT / 'assets' / 'atlas_regions.json').read_text(encoding='utf-8')):
         out.append({'t': r['n'], 's': f"{r['y0']}–{'today' if r['y1'] >= 2026 else r['y1']}", 'y': str(r['y0']), 'u': '/atlas/#t-' + r['id'], 'c': r['c'], 'g': 'Territories'})
     for t, u in [('Archive · Index of Marxists', '/archive/'), ('Atlas', '/atlas/'), ('Watch', '/watch/'), ('Dispatches', '/dispatches/'), ('Arcade', '/arcade/'),
-                 ('Shop', '/shop/'), ('About', '/about/'), ('The app', '/app/'), ('Timeline', '/timeline/'), ('Reading circles', '/circle/'), ('Make a poster or wallpaper', '/make/'), ('Influence map', '/archive/network/'), ('Word trends', '/archive/trends/'), ("Whose line? The daily quote game", '/arcade/whose-line/'), ('Posters', '/#posters'), ('The world revolution, imagined', '/atlas/#revolution'), ('German originals of Marx and Engels', WK_URL)]:
+                 ('Shop', '/shop/'), ('About', '/about/'), ('The app', '/app/'), ('Timeline', '/timeline/'), ('Reading circles', '/circle/'), ('Make a poster or wallpaper', '/make/'), ('Influence map', '/archive/network/'), ('Word trends', '/archive/trends/'), ("Whose line? The daily quote game", '/arcade/whose-line/'), ('Where would you have stood? The test', '/arcade/where-would-you-stand/'), ('How much of your day is unpaid? Calculator', '/unpaid/'), ('Posters', '/#posters'), ('The world revolution, imagined', '/atlas/#revolution'), ('German originals of Marx and Engels', WK_URL)]:
         out.append({'t': t, 's': '', 'y': '', 'u': u, 'c': RED, 'g': 'Pages'})
     for t, s, u in [('Dark theme', 'Setting', '#do-theme-dark'), ('Light theme', 'Setting', '#do-theme-light'), ('Paper theme', 'Setting', '#do-theme-paper'),
                     ('High contrast', 'Setting', '#do-theme-contrast'), ('Display and language', 'Setting', '#do-settings')] + \
@@ -1763,7 +1763,7 @@ def build_search_index(authors, works, nm=None):
 
 
 def build_sitemap(authors, works, cols, ws=(), nm=None):
-    urls = ['/', '/archive/', '/atlas/', '/watch/', '/dispatches/', '/arcade/', '/arcade/plan1/', '/arcade/behind-jupiter/', '/arcade/red-moon/', '/arcade/wither/', '/arcade/all-power/', '/shop/', '/about/', '/app/', '/timeline/', '/circle/', '/make/', '/archive/network/', '/archive/trends/', '/arcade/whose-line/']
+    urls = ['/', '/archive/', '/atlas/', '/watch/', '/dispatches/', '/arcade/', '/arcade/plan1/', '/arcade/behind-jupiter/', '/arcade/red-moon/', '/arcade/wither/', '/arcade/all-power/', '/shop/', '/about/', '/app/', '/timeline/', '/circle/', '/make/', '/archive/network/', '/archive/trends/', '/arcade/whose-line/', '/arcade/where-would-you-stand/', '/unpaid/']
     urls += [a['url'] for a in authors]
     urls += [a['url'] + 'works/' for a in authors if a.get('bib')]
     urls += [w['path'] for w in sorted(works.values(), key=lambda w: w['id']) if w['kind'] == 'hosted']
@@ -3206,6 +3206,147 @@ def build_embed():
     (d / 'index.html').write_text(EMBED_HTML, encoding='utf-8')
 
 
+# ---------------------------------------------------------------- where would you have stood? / unpaid hours
+
+def build_stand(works, byslug):
+    d = json.loads((CONTENT / 'stand.json').read_text(encoding='utf-8'))
+    titles = {}
+    for w in works.values():
+        titles.setdefault(w['title'], w['path'] if w['kind'] == 'hosted' else w.get('url', ''))
+    for a in byslug.values():
+        for w in a.get('works', []):
+            titles.setdefault(w['title'], w.get('path') or w.get('url', ''))
+    cur = [{'id': c[0], 'n': c[1], 'c': c[2], 'd': c[3], 'a': [[byslug[s]['display'], byslug[s]['url']] for s in c[4] if s in byslug]} for c in d['currents']]
+    qs = []
+    for y, place, q, opts in d['questions']:
+        qs.append({'y': y, 'p': place, 'q': q, 'o': [{'t': t, 'c': cs, 'r': [[x, titles[x]] for x in reads if titles.get(x)]} for t, cs, reads in opts]})
+    data = json.dumps({'cur': cur, 'q': qs}, ensure_ascii=False).replace('<', '\\u003c')
+    body = f"""<div class="dk-main">
+  <section class="dk-hero ab-wrap">
+    <p class="dk-kick" style="color: #B48CFF">{dm('#B48CFF')}Arcade · Test{dm('#B48CFF')}</p>
+    <h1 class="dk-h1">Where would you have stood?</h1>
+    <p class="dk-lede">Fifteen turning points in the history of the movement, from the Hague in 1872 to the Second World War. Choose what you would have done, and see which current of Marxism (or anarchism) you are closest to. Every answer links to the texts in which it was argued.</p>
+  </section>
+  <section class="dk-sec ab-wrap"><div class="sd" id="sd"><p>Loading…</p></div></section>
+</div>
+<script id="sd-data" type="application/json">{data}</script>"""
+    out = page('Where would you have stood? · TIA', 'Fifteen turning points in the history of Marxism: choose your side and find the current you are closest to.',
+               '/arcade/where-would-you-stand/', body, css=ABOUT_CSS + STAND_CSS, script=False, active='Arcade', scripts='<script src="/assets/stand.js?v=' + _v('assets/stand.js') + '" defer></script>\n')
+    p = ROOT / 'arcade' / 'where-would-you-stand'
+    p.mkdir(parents=True, exist_ok=True)
+    (p / 'index.html').write_text(out, encoding='utf-8')
+    return len(qs)
+
+
+STAND_CSS = """
+.sd { max-width: 780px; }
+.sd-prog { display: flex; gap: 4px; margin-bottom: 22px; }
+.sd-prog i { flex: 1; height: 4px; background: #262626; }
+.sd-prog i.on { background: #B48CFF; }
+.sd-y { margin: 0; font-family: var(--mono); font-size: 13px; color: #B48CFF; }
+.sd-q { margin: 8px 0 22px; font-family: var(--serif); font-size: clamp(21px, 2.6vw, 28px); line-height: 1.4; color: #FFFFFF; }
+.sd-o { display: grid; gap: 10px; }
+.sd-o button { padding: 16px 18px; border: 1px solid #262626; background: #0D0D0D; color: #EDE6DC; font-family: var(--serif); font-size: 18px; line-height: 1.45; text-align: left; cursor: pointer; }
+.sd-o button:hover { border-color: #B48CFF; color: #FFFFFF; }
+.sd-nav { display: flex; justify-content: space-between; margin-top: 18px; font-family: var(--mono); font-size: 13px; }
+.sd-nav button { padding: 0; border: 0; background: none; color: #ABA097; font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.sd-top { padding: 24px 26px; border: 1px solid #262626; background: #0D0D0D; border-left: 6px solid var(--c); }
+.sd-top p { margin: 0; font-family: var(--mono); font-size: 13px; color: #ABA097; }
+.sd-top h2 { margin: 6px 0 10px; font-size: clamp(30px, 4vw, 46px); color: var(--c); }
+.sd-top .d { font-family: var(--serif); font-size: 18px; line-height: 1.55; color: #EDE6DC; }
+.sd-top .a { margin-top: 12px; font-family: var(--mono); font-size: 13px; }
+.sd-top .a a { color: #FFFFFF; margin-right: 14px; }
+.sd-bars { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 8px; }
+.sd-bars li { display: grid; grid-template-columns: 190px minmax(0, 1fr) 46px; gap: 12px; align-items: center; font-family: var(--mono); font-size: 13px; color: #EDE6DC; }
+.sd-bars i { display: block; height: 12px; background: var(--c); }
+.sd-bars em { font-style: normal; text-align: right; color: #ABA097; }
+.sd-acts { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0; }
+.sd-rev { list-style: none; margin: 26px 0 0; padding: 0; }
+.sd-rev li { padding: 14px 0; border-bottom: 1px solid #1A1A1A; }
+.sd-rev b { display: block; font-family: var(--mono); font-weight: 400; font-size: 12px; color: #B48CFF; }
+.sd-rev span { display: block; margin: 4px 0; font-family: var(--serif); font-size: 17px; color: #EDE6DC; }
+.sd-rev small { font-family: var(--mono); font-size: 12px; color: #6E6660; }
+.sd-rev small a { color: #ABA097; margin-right: 10px; }
+.sd-note { margin-top: 18px; font-family: var(--serif); font-size: 15px; color: #6E6660; }
+@media (max-width: 600px) { .sd-bars li { grid-template-columns: 120px minmax(0, 1fr) 40px; } }
+"""
+
+
+def build_unpaid():
+    capital = '/archive/marx/capital-volume-one/'
+    body = f"""<div class="dk-main">
+  <section class="dk-hero ab-wrap">
+    <p class="dk-kick">{dm()}Calculator{dm()}</p>
+    <h1 class="dk-h1">How much of your day is unpaid?</h1>
+    <p class="dk-lede">Marx's answer to where profit comes from: in part of the working day you produce the value of your wage; in the rest you work for nothing. Put in your own numbers to see the split, using the method of Capital, Volume I.</p>
+  </section>
+  <section class="dk-sec ab-wrap">
+    <div class="up">
+      <form class="up-f" id="up-f" onsubmit="return false">
+        <label for="up-w">Your wage, per hour, before tax</label><input id="up-w" type="number" min="0" step="0.01" value="20" inputmode="decimal">
+        <label for="up-h">Hours you work in a day</label><input id="up-h" type="number" min="1" max="24" step="0.5" value="8" inputmode="decimal">
+        <label for="up-d">Days you work in a year</label><input id="up-d" type="number" min="1" max="366" step="1" value="230" inputmode="numeric">
+        <fieldset class="up-m"><legend>How much value does an hour of your work add?</legend>
+          <label><input type="radio" name="up-m" value="share" checked> Estimate it from the wage share</label>
+          <label><input type="radio" name="up-m" value="firm"> Work it out from your employer's accounts</label>
+        </fieldset>
+        <div class="up-share" id="up-share"><label for="up-s">Wages as a share of the value added: <b id="up-sv">55%</b></label><input id="up-s" type="range" min="20" max="90" step="1" value="55">
+          <p class="up-n">Across rich countries the wage share of national income has mostly been between about 50 and 65 per cent in recent decades, lower in many poorer ones and in capital-heavy industries. Set your own if you know your sector.</p></div>
+        <div class="up-firm" id="up-firm" hidden>
+          <label for="up-r">Revenue in a year</label><input id="up-r" type="number" min="0" step="1000" value="50000000" inputmode="numeric">
+          <label for="up-c">Spent on materials, energy, rent and other purchases (not wages)</label><input id="up-c" type="number" min="0" step="1000" value="25000000" inputmode="numeric">
+          <label for="up-e">Number of employees</label><input id="up-e" type="number" min="1" step="1" value="300" inputmode="numeric">
+          <p class="up-n">Value added = revenue minus purchases. Spread over every employee's hours, it gives the value added per hour of work.</p></div>
+      </form>
+      <div class="up-out" id="up-out" aria-live="polite"></div>
+    </div>
+    <div class="ab-prose up-how">
+      <h2>How it is worked out</h2>
+      <p>Value added per hour (v) is what an hour of work adds to the materials it uses up. Your wage per hour (w) is the part paid back to you. The paid share of the day is w ÷ v; the rest of the day is unpaid. Marx calls the ratio of unpaid to paid labour the rate of surplus value (chapter 9 of <a href="{capital}">Capital, Volume I</a>).</p>
+      <p>It is an illustration, not an audit. Prices are not the same as Marx's values, value added includes work done by managers and others whose pay is counted differently, and part of the surplus goes to tax, interest and rent as well as profit. Nothing you type leaves your device.</p>
+    </div>
+  </section>
+</div>"""
+    out = page('How much of your day is unpaid? · TIA', 'A calculator for the rate of surplus value: how much of your working day you are paid for, by the method of Capital.',
+               '/unpaid/', body, css=ABOUT_CSS + UNPAID_CSS, script=False, active=None, scripts='<script src="/assets/unpaid.js?v=' + _v('assets/unpaid.js') + '" defer></script>\n')
+    p = ROOT / 'unpaid'
+    p.mkdir(exist_ok=True)
+    (p / 'index.html').write_text(out, encoding='utf-8')
+
+
+UNPAID_CSS = """
+.up { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 34px; align-items: start; }
+.up-f { display: grid; gap: 8px; }
+.up-f label { font-family: var(--mono); font-size: 12px; color: #ABA097; margin-top: 8px; }
+.up-f input[type=number] { height: 44px; padding: 0 12px; background: #000000; color: #EDE6DC; border: 1px solid #262626; font-family: var(--serif); font-size: 18px; }
+.up-f input[type=range] { width: 100%; accent-color: #FF2A2A; }
+.up-m { margin: 14px 0 0; padding: 12px 14px; border: 1px solid #262626; display: grid; gap: 8px; }
+.up-m legend { padding: 0 6px; font-family: var(--mono); font-size: 12px; color: #FF2A2A; }
+.up-m label { display: flex; gap: 8px; align-items: center; margin: 0; color: #EDE6DC; font-family: var(--serif); font-size: 16px; }
+.up-m input { accent-color: #FF2A2A; }
+.up-share, .up-firm { display: grid; gap: 8px; }
+.up-share[hidden], .up-firm[hidden] { display: none; }
+.up-n { margin: 4px 0 0; font-family: var(--serif); font-size: 14px; line-height: 1.5; color: #6E6660; }
+.up-out { position: sticky; top: 20px; padding: 24px 26px; background: #0D0D0D; border: 1px solid #262626; background-image: linear-gradient(135deg, #FF2A2A 0 14px, transparent 14px); background-repeat: no-repeat; }
+.up-big { margin: 0; font-family: var(--serif); font-size: clamp(22px, 2.6vw, 30px); line-height: 1.35; color: #FFFFFF; }
+.up-big b { color: #FF2A2A; font-weight: 600; }
+.up-day { position: relative; display: flex; height: 54px; margin: 22px 0 8px; border: 1px solid #3A3A3A; }
+.up-day .p { background: #EDE6DC; }
+.up-day .u { background: repeating-linear-gradient(135deg, #FF2A2A 0 8px, #C81E1E 8px 16px); }
+.up-day span { display: flex; align-items: center; justify-content: center; overflow: hidden; font-family: var(--mono); font-size: 12px; white-space: nowrap; }
+.up-day .p { color: #000000; } .up-day .u { color: #FFFFFF; }
+.up-clock { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11px; color: #6E6660; }
+.up-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 20px; }
+.up-stats div { padding: 12px 14px; border: 1px solid #262626; }
+.up-stats b { display: block; font-family: var(--mono); font-weight: 400; font-size: 22px; color: #FFFFFF; }
+.up-stats small { font-family: var(--mono); font-size: 11px; color: #ABA097; }
+.up-acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.up-how { margin-top: 40px; }
+.up-how h2 { font-size: 22px; color: #FFFFFF; }
+@media (max-width: 860px) { .up { grid-template-columns: 1fr; } .up-out { position: static; } }
+"""
+
+
 # ---------------------------------------------------------------- German originals (Marx-Engels-Werke)
 
 WERKE = CONTENT / 'werke'
@@ -4160,11 +4301,19 @@ def build_arcade():
     <p class="dk-lede">A daily quote game and five browser games. Free, no account; your scores stay on your device.</p>
   </section>
   <section class="dk-sec">
-    {sec_head('I', 'Daily', 'A new round every day, the same for everyone.', '#B48CFF')}
+    {sec_head('I', 'Daily, tests and tools', 'A new line every day, a test of where you stand, and a calculator.', '#B48CFF')}
     <div class="ac-list">
       <a class="ac-card" href="/arcade/whose-line/" style="--c: #B48CFF">
         <span class="ac-shot"><img src="/assets/games/thumb_whose-line.webp" alt="" width="800" height="450" loading="lazy"><span class="ac-rn" aria-hidden="true">D</span></span>
         <span class="in"><b>Whose line?</b><span class="d">A passage from the archive: guess who wrote it in five tries, with a clue after every miss.</span><span class="m">Daily · one minute · share your result</span><span class="go">Play today's line →</span></span>
+      </a>
+      <a class="ac-card" href="/arcade/where-would-you-stand/" style="--c: #B48CFF">
+        <span class="ac-shot"><img src="/assets/games/thumb_stand.webp" alt="" width="800" height="450" loading="lazy"><span class="ac-rn" aria-hidden="true">?</span></span>
+        <span class="in"><b>Where would you have stood?</b><span class="d">Fifteen turning points from 1872 to 1945. Pick your side and find the current you are closest to.</span><span class="m">Test · five minutes · share your result</span><span class="go">Take the test →</span></span>
+      </a>
+      <a class="ac-card" href="/unpaid/" style="--c: #FF2A2A">
+        <span class="ac-shot"><img src="/assets/games/thumb_unpaid.webp" alt="" width="800" height="450" loading="lazy"><span class="ac-rn" aria-hidden="true">%</span></span>
+        <span class="in"><b>How much of your day is unpaid?</b><span class="d">Your wage, your hours and the method of Capital: the paid and unpaid parts of your working day.</span><span class="m">Calculator · one minute · make it a poster</span><span class="go">Work it out →</span></span>
       </a>
     </div>
   </section>
@@ -4796,6 +4945,8 @@ def main():
     print('  word trends: %d texts, %d words' % build_trends(works, byslug))
     print(f'  calendar: {build_calendar()} days')
     build_embed()
+    print(f'  where would you stand: {build_stand(works, byslug)} questions')
+    build_unpaid()
     print(f'  search index: {build_search_index(authors, works, nm)} entries')
     n = build_sitemap(authors, works, cols, ws, nm)
     nh = sum(1 for w in works.values() if w['kind'] == 'hosted')

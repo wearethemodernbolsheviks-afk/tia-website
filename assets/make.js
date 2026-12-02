@@ -97,6 +97,7 @@
       }
     }
   }
+  (function () { var p = new URLSearchParams(location.search); if (p.get('q')) { q.value = p.get('q').slice(0, 420); at.value = (p.get('a') || '').slice(0, 90); } })();
   var t = 0;
   function later() { clearTimeout(t); t = setTimeout(draw, 120); }
   [q, at].forEach(function (el) { el.addEventListener('input', later); });

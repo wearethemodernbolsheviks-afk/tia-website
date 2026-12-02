@@ -41,6 +41,9 @@
     ['pioneer', 'Pioneer Plaque', 'pulsar', 'Type what the map on the plaque is made of.', 'Michroma', '#C9A24B'],
     ['late', 'Late Stage', 'synergy', 'Type the favourite word of every management consultant.', 'Nunito:wght@400;700;900', '#FFE3F1'],
     ['metropolis', 'Metropolis', 'moloch', 'Type the name of the machine that eats the workers in 1927.', 'Limelight', '#000000'],
+    ['commune', 'Paris Commune', 'barricade', 'Out each spring, 18 March to 28 May. Or type what went up in the streets of Paris.', 'Abril+Fatface', '#EFE6D2'],
+    ['october', 'October', 'aurora', 'Out each November. Or type the name of the cruiser that fired the shot.', 'Oswald:wght@500;700', '#14070A'],
+    ['mayday', 'May Day', 'solidarity', 'Out on 1 May. Or type what forever is.', 'Bebas+Neue', '#FFF8F0'],
     ['full', 'Full Communism', null, 'Find every other hidden theme.', 'Cinzel:wght@600;800', '#FFFDF7']];
   var EGG = {}; EGGS.forEach(function (e) { EGG[e[0]] = e; });
   function eggFont(t) {
@@ -213,8 +216,14 @@
   /* seasonal themes: 1968 in May, Sputnik on the week of 4 October */
   (function () {
     var d = new Date(), f = found();
-    if (d.getMonth() === 4 && f.indexOf('y68') < 0) setTimeout(function () { unlock('y68', true); }, 2500);
-    if (d.getMonth() === 9 && d.getDate() >= 4 && d.getDate() <= 10 && f.indexOf('sputnik') < 0) setTimeout(function () { unlock('sputnik', true); }, 2500);
+    var m = d.getMonth(), dd = d.getDate(), due = [];
+    if (m === 4 && dd === 1) due.push('mayday');
+    if ((m === 2 && dd >= 18) || m === 3 || (m === 4 && dd <= 28)) due.push('commune');
+    if (m === 4 && dd > 1) due.push('y68');
+    if (m === 9 && dd >= 4 && dd <= 10) due.push('sputnik');
+    if (m === 10 && dd <= 10) due.push('october');
+    var next = due.filter(function (x) { return f.indexOf(x) < 0; })[0];   // one announcement a visit
+    if (next) setTimeout(function () { unlock(next, true); }, 2500);
   })();
 
   /* what some themes add to the page */

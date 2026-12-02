@@ -1,0 +1,641 @@
+{
+ "currents": [
+  [
+   "reformist",
+   "Social democracy",
+   "#F2C14E",
+   "Socialism through elections, reforms and the trade unions, without a revolutionary break. Its founding text is Eduard Bernstein's case for revising Marx.",
+   [
+    "bernstein"
+   ]
+  ],
+  [
+   "centre",
+   "The orthodox centre",
+   "#E8D9A0",
+   "Marxist orthodoxy as the Second International knew it: revolution as the long-term aim, a mass party and parliamentary work in the meantime. Karl Kautsky was its theorist.",
+   [
+    "kautsky"
+   ]
+  ],
+  [
+   "bolshevik",
+   "Bolshevism",
+   "#FF6B3D",
+   "Lenin's party of professional revolutionaries, the seizure of power by the soviets and the dictatorship of the proletariat, as in October 1917.",
+   [
+    "lenin"
+   ]
+  ],
+  [
+   "spartacist",
+   "Spartacism",
+   "#FF4FA3",
+   "Rosa Luxemburg's current: mass action, revolution from below, an international without compromise, and wide freedom within the workers' movement.",
+   [
+    "luxemburg",
+    "liebknecht",
+    "zetkin"
+   ]
+  ],
+  [
+   "trotskyist",
+   "Trotskyism",
+   "#FF9F43",
+   "Permanent revolution, the struggle against the Stalinist bureaucracy, and the USSR as a degenerated workers' state to be defended and reformed by a political revolution.",
+   [
+    "trotsky"
+   ]
+  ],
+  [
+   "stalinist",
+   "Marxism-Leninism",
+   "#C9824A",
+   "The line of the Soviet state from the late 1920s: socialism in one country, the USSR as a socialist state, alliances such as the Popular Front.",
+   [
+    "stalin"
+   ]
+  ],
+  [
+   "council",
+   "Council communism",
+   "#34CFB0",
+   "Power to the workers' councils themselves, against parliament, trade unions and the party taking power in the class's name. Gorter, Pannekoek, Mattick.",
+   [
+    "gorter",
+    "pannekoek",
+    "mattick"
+   ]
+  ],
+  [
+   "left",
+   "The communist left",
+   "#4DA3FF",
+   "The Italian Left of Amadeo Bordiga: the invariance of the theory from 1848, against elections and fronts, the party as the organ of the class, and the USSR as capitalist.",
+   [
+    "bordiga",
+    "damen"
+   ]
+  ],
+  [
+   "anarchist",
+   "Anarchism",
+   "#B48CFF",
+   "The immediate abolition of the state through federated communes and workers' unions, against every party taking power. Bakunin, Kropotkin, Goldman.",
+   [
+    "bakunin",
+    "kropotkin",
+    "goldman"
+   ]
+  ]
+ ],
+ "questions": [
+  [
+   "1872",
+   "The Hague, the First International",
+   "Should the workers form their own political party, aiming at political power?",
+   [
+    [
+     "Yes: a party of the working class, fighting for political power",
+     [
+      "reformist",
+      "centre",
+      "bolshevik",
+      "spartacist",
+      "trotskyist",
+      "stalinist",
+      "left",
+      "council"
+     ],
+     [
+      "Manifesto of the Communist Party"
+     ]
+    ],
+    [
+     "No: abolish the state directly, through free federations of workers' associations",
+     [
+      "anarchist"
+     ],
+     [
+      "Statism and Anarchy"
+     ]
+    ]
+   ]
+  ],
+  [
+   "1899",
+   "Germany, the revisionist debate",
+   "Bernstein says capitalism is not heading for collapse and socialism will come through steady reform. Is he right?",
+   [
+    [
+     "Yes: the movement is everything, the final goal is nothing",
+     [
+      "reformist"
+     ],
+     [
+      "Evolutionary Socialism"
+     ]
+    ],
+    [
+     "Reforms, yes, but as a school for the revolution",
+     [
+      "centre",
+      "spartacist",
+      "bolshevik",
+      "trotskyist",
+      "stalinist"
+     ],
+     [
+      "Reform or Revolution"
+     ]
+    ],
+    [
+     "No: reforms bind the workers to the state they must overthrow",
+     [
+      "left",
+      "council",
+      "anarchist"
+     ],
+     [
+      "The Democratic Principle"
+     ]
+    ]
+   ]
+  ],
+  [
+   "4 August 1914",
+   "The Reichstag votes on war credits",
+   "War has broken out. Your party's deputies must vote on the money for it.",
+   [
+    [
+     "Vote for them: defend the nation in its hour of need",
+     [
+      "reformist"
+     ],
+     []
+    ],
+    [
+     "Stay with the majority for now, and work for peace",
+     [
+      "centre"
+     ],
+     [
+      "The Road to Power"
+     ]
+    ],
+    [
+     "Vote against, and turn the war between nations into a war between classes",
+     [
+      "bolshevik",
+      "spartacist",
+      "trotskyist",
+      "council",
+      "left",
+      "stalinist"
+     ],
+     [
+      "The Crisis in the German Social-Democracy"
+     ]
+    ]
+   ]
+  ],
+  [
+   "April 1917",
+   "Petrograd",
+   "The Tsar has fallen. A liberal Provisional Government shares power with the soviets. What now?",
+   [
+    [
+     "Support the Provisional Government and finish the democratic revolution first",
+     [
+      "reformist",
+      "centre"
+     ],
+     []
+    ],
+    [
+     "All power to the soviets",
+     [
+      "bolshevik",
+      "trotskyist",
+      "stalinist",
+      "spartacist",
+      "left",
+      "council"
+     ],
+     [
+      "The State and Revolution"
+     ]
+    ],
+    [
+     "Smash all government: land to the peasants, factories to the workers, now",
+     [
+      "anarchist"
+     ],
+     [
+      "The Conquest of Bread"
+     ]
+    ]
+   ]
+  ],
+  [
+   "March 1918",
+   "Brest-Litovsk",
+   "The German army is advancing and demands harsh terms for peace.",
+   [
+    [
+     "Sign the peace: the revolution needs breathing space",
+     [
+      "bolshevik",
+      "stalinist"
+     ],
+     []
+    ],
+    [
+     "Neither war nor peace: stall, and wait for the German workers",
+     [
+      "trotskyist"
+     ],
+     [
+      "Between Red and White"
+     ]
+    ],
+    [
+     "Revolutionary war: carry the revolution west by force of arms",
+     [
+      "council",
+      "spartacist",
+      "anarchist"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "1918",
+   "The revolution in power",
+   "The Bolsheviks have dissolved the Constituent Assembly and closed opposition papers.",
+   [
+    [
+     "Right: the dictatorship of the proletariat cannot share power",
+     [
+      "bolshevik",
+      "trotskyist",
+      "stalinist",
+      "left"
+     ],
+     [
+      "Terrorism and Communism"
+     ]
+    ],
+    [
+     "Defend the revolution, but freedom only for supporters of the government is no freedom at all",
+     [
+      "spartacist",
+      "council"
+     ],
+     [
+      "The Russian Revolution"
+     ]
+    ],
+    [
+     "Wrong: this is a new tyranny over the workers",
+     [
+      "reformist",
+      "centre",
+      "anarchist"
+     ],
+     [
+      "My Disillusionment in Russia"
+     ]
+    ]
+   ]
+  ],
+  [
+   "1920",
+   "The Communist International",
+   "Should communists stand in parliamentary elections?",
+   [
+    [
+     "Yes: use parliament as a platform to expose it",
+     [
+      "bolshevik",
+      "trotskyist",
+      "stalinist",
+      "spartacist",
+      "centre",
+      "reformist"
+     ],
+     [
+      "Left-Wing Communism"
+     ]
+    ],
+    [
+     "No: abstain, and break the workers' faith in democracy",
+     [
+      "left",
+      "council",
+      "anarchist"
+     ],
+     [
+      "Theses of the Abstentionist Communist Faction of the Socialist Party",
+      "Open Letter to Comrade Lenin"
+     ]
+    ]
+   ]
+  ],
+  [
+   "1920",
+   "The trade unions",
+   "The big unions are led by reformists. Where should revolutionaries work?",
+   [
+    [
+     "Inside the existing unions, to win the members",
+     [
+      "bolshevik",
+      "trotskyist",
+      "stalinist",
+      "left",
+      "centre",
+      "reformist",
+      "spartacist"
+     ],
+     []
+    ],
+    [
+     "Leave them: build factory organisations and councils instead",
+     [
+      "council"
+     ],
+     [
+      "The Organisation of the Proletariat's Class Struggle"
+     ]
+    ],
+    [
+     "Build revolutionary syndicalist unions",
+     [
+      "anarchist"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "March 1921",
+   "Kronstadt",
+   "The sailors of Kronstadt rise against the Bolshevik government, demanding free soviets.",
+   [
+    [
+     "Put the revolt down: it threatens the revolution",
+     [
+      "bolshevik",
+      "trotskyist",
+      "stalinist"
+     ],
+     []
+    ],
+    [
+     "Side with the sailors and their demand for free soviets",
+     [
+      "anarchist",
+      "council",
+      "reformist",
+      "centre"
+     ],
+     [
+      "My Disillusionment in Russia"
+     ]
+    ]
+   ]
+  ],
+  [
+   "1922",
+   "The united front",
+   "The International proposes joint action with the social democratic parties.",
+   [
+    [
+     "Yes: a united front with their leaders, to win their members",
+     [
+      "bolshevik",
+      "trotskyist",
+      "stalinist"
+     ],
+     []
+    ],
+    [
+     "Common action in the unions and in struggles, but no political front with their parties",
+     [
+      "left",
+      "spartacist"
+     ],
+     [
+      "The Rome Theses"
+     ]
+    ],
+    [
+     "No: the social democrats are on the other side of the barricade",
+     [
+      "council",
+      "anarchist"
+     ],
+     []
+    ],
+    [
+     "Unity of the whole labour movement, reformist and revolutionary",
+     [
+      "reformist",
+      "centre"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "1924",
+   "Moscow",
+   "Revolution has failed in the West. Can socialism be built in Russia alone?",
+   [
+    [
+     "Yes: socialism in one country",
+     [
+      "stalinist"
+     ],
+     [
+      "The Foundations of Leninism"
+     ]
+    ],
+    [
+     "No: the revolution must be permanent and international or it will die",
+     [
+      "trotskyist",
+      "spartacist",
+      "bolshevik"
+     ],
+     [
+      "Results and Prospects"
+     ]
+    ],
+    [
+     "No: socialism can only be world-wide; Russia can only build capitalism",
+     [
+      "left",
+      "council"
+     ],
+     [
+      "Dialogue with Stalin"
+     ]
+    ]
+   ]
+  ],
+  [
+   "1935",
+   "The Popular Front",
+   "Fascism is advancing. The communist parties propose alliances with liberal and democratic parties.",
+   [
+    [
+     "Yes: unite every democrat against fascism",
+     [
+      "stalinist",
+      "reformist",
+      "centre"
+     ],
+     [
+      "The Struggle Against Fascism"
+     ]
+    ],
+    [
+     "No: only the workers' own united action can stop fascism",
+     [
+      "trotskyist",
+      "spartacist",
+      "bolshevik"
+     ],
+     []
+    ],
+    [
+     "No: fascism and democracy are two forms of the same capitalist rule",
+     [
+      "left",
+      "council",
+      "anarchist"
+     ],
+     [
+      "Lessons of the Counter-Revolutions"
+     ]
+    ]
+   ]
+  ],
+  [
+   "1936",
+   "Spain",
+   "Franco rises against the Republic. Workers seize factories in Barcelona.",
+   [
+    [
+     "Defend the Republic first; the revolution can wait",
+     [
+      "stalinist",
+      "reformist",
+      "centre"
+     ],
+     []
+    ],
+    [
+     "Make the revolution now: it is the only way to win the war",
+     [
+      "anarchist",
+      "trotskyist",
+      "council",
+      "spartacist"
+     ],
+     []
+    ],
+    [
+     "Refuse to side with either camp: the workers are being enlisted in a war between capitalist states in the making",
+     [
+      "left"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "1939",
+   "The Second World War",
+   "The great powers go to war again.",
+   [
+    [
+     "Support the war against fascism",
+     [
+      "stalinist",
+      "reformist",
+      "centre"
+     ],
+     []
+    ],
+    [
+     "Defend the USSR, but give no support to the Western powers",
+     [
+      "trotskyist"
+     ],
+     [
+      "The Revolution Betrayed"
+     ]
+    ],
+    [
+     "Oppose every side: it is an imperialist war",
+     [
+      "left",
+      "council",
+      "anarchist",
+      "spartacist",
+      "bolshevik"
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "Today",
+   "Looking back",
+   "What was the Soviet Union?",
+   [
+    [
+     "A socialist state",
+     [
+      "stalinist"
+     ],
+     []
+    ],
+    [
+     "A degenerated workers' state, ruled by a bureaucracy",
+     [
+      "trotskyist"
+     ],
+     [
+      "The Revolution Betrayed"
+     ]
+    ],
+    [
+     "A capitalist society, with the state as the capitalist",
+     [
+      "left",
+      "council"
+     ],
+     [
+      "Dialogue with Stalin",
+      "Anti-Bolshevik Communism"
+     ]
+    ],
+    [
+     "A dictatorship, socialist only in name",
+     [
+      "reformist",
+      "centre",
+      "anarchist",
+      "spartacist"
+     ],
+     []
+    ]
+   ]
+  ]
+ ]
+}
