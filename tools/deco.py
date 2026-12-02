@@ -25,8 +25,8 @@ GROUP_C = {'philosophers': '#B48CFF', 'bourgeois-revolutions': '#FF8C42', 'econo
 COL_C = {'the-programme': IVORY, 'marx-and-engels': '#FF2A2A', 'second-international': '#F2C14E',
          'lenin-and-october': '#FF6B3D', 'the-german-left': '#FF4FA3', 'the-communist-left': '#4DA3FF', 'beyond-europe': '#4CC96B'}
 GAME_C = {'plan1': '#4CC96B', 'behind-jupiter': '#4DA3FF', 'red-moon': '#FF2A2A', 'wither': '#B48CFF', 'all-power': '#F2C14E'}
-NAV = [('I', 'Archive', '/archive/', RED), ('II', 'Atlas', '/atlas/', '#F2C14E'), ('III', 'Watch', '/watch/', '#4DA3FF'),
-       ('IV', 'Dispatches', '/dispatches/', '#34CFB0'), ('V', 'Arcade', '/arcade/', '#B48CFF'), ('VI', 'About', '/about/', '#EDE6DC')]
+NAV = [('I', 'Archive', '/archive/', RED), ('II', 'Atlas', '/atlas/', '#F2C14E'), ('III', 'Tools', '/toolkit/', '#FF6B3D'), ('IV', 'Arcade', '/arcade/', '#B48CFF'),
+       ('V', 'Watch', '/watch/', '#4DA3FF'), ('VI', 'Dispatches', '/dispatches/', '#34CFB0'), ('VII', 'About', '/about/', '#EDE6DC')]
 ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII']
 
 
@@ -152,7 +152,7 @@ def footer():
   <div class="dk-foot-in">
     <p class="dk-foot-n"><img src="/assets/emblem_globe.webp" alt="" width="54" height="28"><span>Technical Invariance Authority</span></p>
     <p class="dk-foot-s">An open archive of world Marxism. Texts are in the public domain or under free licences.</p>
-    <nav aria-label="Elsewhere" class="dk-foot-nav"><a href="/archive/">Archive</a><a href="/atlas/">Atlas</a><a href="/watch/">Watch</a><a href="/dispatches/">Dispatches</a><a href="/arcade/">Arcade</a><a href="/#posters">Posters</a><a href="/shop/">Shop</a><a href="/timeline/">Timeline</a><a href="/circle/">Reading circles</a><a href="/toolkit/">Tools</a><a href="/make/">Make</a><a href="/about/">About</a><a href="/app/">App</a><a href="#do-settings" data-settings>Display and language</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a><a href="https://technicalinvariance.substack.com" rel="noopener">Substack ↗</a></nav>
+    <nav aria-label="Site" class="dk-foot-nav dk-foot-cols"><div><b>Read</b><a href="/archive/">Archive</a><a href="/timeline/">Timeline</a><a href="/circle/">Reading circles</a><a href="/app/">The app</a></div><div><b>Explore</b><a href="/atlas/">Atlas</a><a href="/archive/network/">Influence map</a><a href="/uprisings/">Uprisings</a><a href="/archive/trends/">Word trends</a><a href="/watch/">Watch</a><a href="/dispatches/">Dispatches</a></div><div><b>Tools</b><a href="/toolkit/">All tools</a><a href="/press/">Print a booklet</a><a href="/labour/">Labour-time</a><a href="/unpaid/">Unpaid hours</a><a href="/strike/">Strike fund</a><a href="/safety/">Protest safety</a></div><div><b>Play and make</b><a href="/arcade/">Arcade</a><a href="/arcade/whose-line/">Whose line?</a><a href="/make/">Poster maker</a><a href="/#posters">Posters</a><a href="/shop/">Shop</a></div><div><b>TIA</b><a href="/about/">About</a><a href="#do-settings" data-settings>Display and language</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a><a href="https://technicalinvariance.substack.com" rel="noopener">Substack ↗</a></div></nav>
   </div>
 </footer>"""
 
@@ -593,6 +593,12 @@ a:hover { color: var(--red); }
 .dk-foot-s { margin: 0; color: var(--mute); font-family: var(--serif); }
 .dk-foot-nav { grid-column: 1 / -1; justify-content: flex-start; gap: 6px 24px; font-family: var(--font); font-weight: 600; font-size: 15px; }
 @media (max-width: 700px) { .dk-foot-in { grid-template-columns: 1fr; } }
+html .dk-foot-cols { display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px 28px !important; margin-top: 18px; text-transform: none !important; letter-spacing: 0 !important; }
+html .dk-foot-cols div { display: grid; align-content: start; gap: 2px; }
+html .dk-foot-cols b { margin-bottom: 6px; font-family: var(--mono); font-weight: 400; font-size: 12px; color: var(--red, #FF2A2A); text-transform: uppercase; letter-spacing: 0.04em; }
+html .dk-foot-cols a { padding: 5px 0; font-family: var(--font); font-weight: 400; font-size: 14px; color: #ABA097; }
+html .dk-foot-cols a:hover { color: #FFFFFF; }
+@media (max-width: 900px) { html .dk-foot-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .dk-hero > .dk-kick { display: none; }
 .au-mia, .au-mia a, .au-cw small, .dos-body .cnt, .dos-body .open, .dos-body .yr, .rd-kick, .hm-path .t small, .row .ti small { letter-spacing: 0.01em !important; }
 .stats div { background: var(--panel) !important; border: 0 !important; border-top: 1px solid var(--line) !important; }

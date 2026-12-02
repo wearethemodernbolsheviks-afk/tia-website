@@ -1,72 +1,450 @@
 [
- ["heraclitus", "hegel", "influence", "Hegel said there was no proposition of Heraclitus that he had not taken into his Logic."],
- ["aristotle", "marx", "influence", "Capital calls Aristotle the great investigator who first analysed the form of value."],
- ["epicurus", "marx", "influence", "Marx's doctoral thesis of 1841 compared the natural philosophy of Democritus and Epicurus."],
- ["spinoza", "hegel", "influence", "Hegel held that to begin philosophy one must first be a Spinozist."],
- ["kant", "hegel", "influence", "Hegel's dialectic grew out of his critique of Kant's antinomies."],
- ["hegel", "marx", "influence", "Marx's dialectic began as a materialist reworking of Hegel's.", "Capital, Volume I"],
- ["hegel", "engels", "influence", "Engels traced the rise and break-up of the Hegelian school.", "Ludwig Feuerbach and the End of Classical German Philosophy"],
- ["hegel", "lukacs", "influence", "History and Class Consciousness brought Hegel back into Marxist debate.", "History and Class Consciousness"],
- ["feuerbach", "marx", "influence", "Feuerbach's materialism, taken up and then criticised in the Theses on Feuerbach of 1845."],
- ["feuerbach", "engels", "influence", "Engels's 1886 study of Feuerbach and the break with German philosophy.", "Ludwig Feuerbach and the End of Classical German Philosophy"],
- ["bauer", "marx", "influence", "Marx's teacher and friend among the Young Hegelians in Berlin, before their break."],
- ["hess", "engels", "influence", "Moses Hess won the young Engels to communism in 1842."],
- ["smith", "marx", "influence", "Smith's political economy is one of the main objects of Marx's critique."],
- ["ricardo", "marx", "influence", "Ricardo's labour theory of value, criticised and developed in Capital.", "Capital, Volume I"],
- ["saint-simon", "engels", "influence", "One of the three great utopians in Engels's pamphlet.", "Socialism: Utopian and Scientific"],
- ["fourier", "engels", "influence", "One of the three great utopians in Engels's pamphlet.", "Socialism: Utopian and Scientific"],
- ["owen", "engels", "influence", "One of the three great utopians in Engels's pamphlet.", "Socialism: Utopian and Scientific"],
- ["marx", "engels", "partner", "Forty years of joint work, from 1844 to Marx's death in 1883.", "Manifesto of the Communist Party"],
- ["marx", "lafargue", "influence", "Marx's son-in-law, who wrote down his memories of him."],
- ["engels", "kautsky", "influence", "Kautsky worked closely with Engels and wrote his life.", "Frederick Engels: His Life, His Work and His Writings"],
- ["engels", "bernstein", "influence", "Bernstein was Engels's close collaborator and literary executor before turning to revision."],
- ["engels", "plekhanov", "influence", "Plekhanov brought Marxism to Russia and corresponded with Engels."],
- ["marx", "kautsky", "influence", "Kautsky edited Marx's Theories of Surplus Value."],
- ["plekhanov", "lenin", "influence", "Lenin called Plekhanov's philosophical writings the best in the international literature of Marxism."],
- ["kautsky", "lenin", "influence", "Lenin drew on Kautsky's writings before 1914, then broke with him over the war."],
- ["hilferding", "lenin", "influence", "Lenin's Imperialism draws on Hilferding's Finance Capital.", "Imperialism, the Highest Stage of Capitalism"],
- ["hilferding", "bukharin", "influence", "Bukharin's Imperialism and World Economy builds on Finance Capital."],
- ["lenin", "trotsky", "partner", "Together they led the October Revolution of 1917.", "Lenin"],
- ["lenin", "bukharin", "influence", "Lenin's closest younger theorist in the Bolshevik party."],
- ["lenin", "lukacs", "influence", "Lukács's 1924 study of the unity of Lenin's thought.", "Lenin: A Study on the Unity of His Thought"],
- ["lenin", "gramsci", "influence", "Gramsci's Turin movement greeted the October Revolution as the revolution against Capital."],
- ["lenin", "bordiga", "debate", "At the Second Congress of the Comintern in 1920 they debated the use of parliament; Bordiga's faction stood for abstention."],
- ["lenin", "ho-chi-minh", "influence", "Lenin's theses on the colonial question won Ho Chi Minh to communism in 1920."],
- ["lenin", "stalin", "influence", "Stalin presented his rule as the continuation of Lenin's."],
- ["luxemburg", "liebknecht", "partner", "Founders together of the Spartacus League and the Communist Party of Germany; both were murdered in January 1919."],
- ["zetkin", "luxemburg", "partner", "Close friends and allies on the left of German social democracy."],
- ["gorter", "pannekoek", "partner", "The two leading theorists of Dutch council communism."],
- ["pannekoek", "mattick", "influence", "Mattick carried council communism on in America."],
- ["bordiga", "damen", "partner", "Founders together of the Communist Party of Italy in 1921, and of the post-war Internationalist Communist Party."],
- ["marx", "bordiga", "influence", "The invariance of the theory from 1848 is the thread of Bordiga's work.", "The Original Content of the Communist Programme"],
- ["stalin", "mao", "influence", "Mao took Stalin's line as his model."],
- ["mao", "deng", "influence", "Deng rose under Mao and led China after his death."],
- ["deng", "xi", "influence", "Xi presents his policy as the continuation of Deng's reform."],
- ["marx", "proudhon", "polemic", "The Poverty of Philosophy (1847) answers Proudhon's Philosophy of Poverty."],
- ["marx", "bakunin", "polemic", "Their conflict split the First International in 1872."],
- ["marx", "stirner", "polemic", "The German Ideology spends hundreds of pages on The Ego and His Own."],
- ["marx", "bauer", "polemic", "The Holy Family (1845) settles accounts with Bauer and his circle."],
- ["marx", "lassalle", "polemic", "The Critique of the Gotha Programme attacks the Lassallean dogmas in the party's programme.", "Critique of the Gotha Programme"],
- ["marx", "malthus", "polemic", "Capital rejects Malthus's law of population.", "Capital, Volume I"],
- ["engels", "owen", "influence", "Engels praised Owen's work at New Lanark.", "Socialism: Utopian and Scientific"],
- ["luxemburg", "bernstein", "polemic", "Reform or Revolution (1899) answers Bernstein's revision of Marxism.", "Reform or Revolution"],
- ["kautsky", "bernstein", "polemic", "Kautsky defended orthodoxy against Bernstein at the turn of the century."],
- ["lenin", "kautsky", "polemic", "The Proletarian Revolution and the Renegade Kautsky (1918) answers Kautsky's attack on the Bolsheviks.", "The State and Revolution"],
- ["trotsky", "kautsky", "polemic", "Terrorism and Communism (1920) answers Kautsky's book of the same name.", "Terrorism and Communism"],
- ["gorter", "lenin", "polemic", "The Open Letter answers Lenin's Left-Wing Communism.", "Open Letter to Comrade Lenin"],
- ["pannekoek", "lenin", "polemic", "Lenin as Philosopher (1938) criticises Lenin's Materialism and Empirio-criticism.", "Lenin as Philosopher"],
- ["luxemburg", "lenin", "debate", "Organizational Questions of Russian Social Democracy (1904) and The Russian Revolution (1918)."],
- ["kollontai", "lenin", "debate", "The Workers' Opposition (1921) set out the case for the unions running industry.", "The Workers' Opposition"],
- ["mattick", "lenin", "polemic", "Mattick's critique of Bolshevism.", "Anti-Bolshevik Communism"],
- ["goldman", "lenin", "polemic", "My Disillusionment in Russia (1923)."],
- ["trotsky", "stalin", "polemic", "The Revolution Betrayed (1936) on the bureaucracy in the USSR.", "The Revolution Betrayed"],
- ["bordiga", "stalin", "polemic", "Dialogue with Stalin (1952) shows the Russian economy to be capitalist.", "Dialogue with Stalin"],
- ["bordiga", "gramsci", "debate", "Leaders of the opposing currents in the Communist Party of Italy; their positions met at the Lyon congress of 1926.", "The Lyon Theses"],
- ["plekhanov", "bakunin", "polemic", "Anarchism and Socialism (1895) on the anarchists from Proudhon to Bakunin.", "Anarchism and Socialism"],
- ["lenin", "plekhanov", "break", "Bolsheviks and Mensheviks parted from 1903; Plekhanov sided with the Mensheviks and later backed the war."],
- ["luxemburg", "kautsky", "break", "Luxemburg broke with Kautsky in 1910 over the mass strike."],
- ["stalin", "trotsky", "break", "Trotsky was expelled from the party in 1927 and from the USSR in 1929."],
- ["tito", "stalin", "break", "Yugoslavia was expelled from the Cominform in 1948."],
- ["hoxha", "mao", "break", "Albania broke with China in 1978.", ""],
- ["damen", "bordiga", "break", "The Internationalist Communist Party divided in 1952 into the currents around Damen and around Bordiga."]
+ [
+  "heraclitus",
+  "hegel",
+  "influence",
+  "Hegel said there was no proposition of Heraclitus that he had not taken into his Logic."
+ ],
+ [
+  "aristotle",
+  "marx",
+  "influence",
+  "Capital calls Aristotle the great investigator who first analysed the form of value."
+ ],
+ [
+  "epicurus",
+  "marx",
+  "influence",
+  "Marx's doctoral thesis of 1841 compared the natural philosophy of Democritus and Epicurus."
+ ],
+ [
+  "spinoza",
+  "hegel",
+  "influence",
+  "Hegel held that to begin philosophy one must first be a Spinozist."
+ ],
+ [
+  "kant",
+  "hegel",
+  "influence",
+  "Hegel's dialectic grew out of his critique of Kant's antinomies."
+ ],
+ [
+  "hegel",
+  "marx",
+  "influence",
+  "Marx's dialectic began as a materialist reworking of Hegel's.",
+  "Capital, Volume I"
+ ],
+ [
+  "hegel",
+  "engels",
+  "influence",
+  "Engels traced the rise and break-up of the Hegelian school.",
+  "Ludwig Feuerbach and the End of Classical German Philosophy"
+ ],
+ [
+  "hegel",
+  "lukacs",
+  "influence",
+  "History and Class Consciousness brought Hegel back into Marxist debate.",
+  "History and Class Consciousness"
+ ],
+ [
+  "feuerbach",
+  "marx",
+  "influence",
+  "Feuerbach's materialism, taken up and then criticised in the Theses on Feuerbach of 1845."
+ ],
+ [
+  "feuerbach",
+  "engels",
+  "influence",
+  "Engels's 1886 study of Feuerbach and the break with German philosophy.",
+  "Ludwig Feuerbach and the End of Classical German Philosophy"
+ ],
+ [
+  "bauer",
+  "marx",
+  "influence",
+  "Marx's older friend and mentor among the Young Hegelians in Berlin, before their break."
+ ],
+ [
+  "hess",
+  "engels",
+  "influence",
+  "Moses Hess won the young Engels to communism in 1842."
+ ],
+ [
+  "smith",
+  "marx",
+  "influence",
+  "Smith's political economy is one of the main objects of Marx's critique."
+ ],
+ [
+  "ricardo",
+  "marx",
+  "influence",
+  "Ricardo's labour theory of value, criticised and developed in Capital.",
+  "Capital, Volume I"
+ ],
+ [
+  "saint-simon",
+  "engels",
+  "influence",
+  "One of the three great utopians in Engels's pamphlet.",
+  "Socialism: Utopian and Scientific"
+ ],
+ [
+  "fourier",
+  "engels",
+  "influence",
+  "One of the three great utopians in Engels's pamphlet.",
+  "Socialism: Utopian and Scientific"
+ ],
+ [
+  "owen",
+  "engels",
+  "influence",
+  "One of the three great utopians in Engels's pamphlet.",
+  "Socialism: Utopian and Scientific"
+ ],
+ [
+  "marx",
+  "engels",
+  "partner",
+  "Forty years of joint work, from 1844 to Marx's death in 1883.",
+  "Manifesto of the Communist Party"
+ ],
+ [
+  "marx",
+  "lafargue",
+  "influence",
+  "Marx's son-in-law, who wrote down his memories of him."
+ ],
+ [
+  "engels",
+  "kautsky",
+  "influence",
+  "Kautsky worked closely with Engels and wrote his life.",
+  "Frederick Engels: His Life, His Work and His Writings"
+ ],
+ [
+  "engels",
+  "bernstein",
+  "influence",
+  "Bernstein was Engels's close collaborator and literary executor before turning to revision."
+ ],
+ [
+  "engels",
+  "plekhanov",
+  "influence",
+  "Plekhanov brought Marxism to Russia and corresponded with Engels."
+ ],
+ [
+  "marx",
+  "kautsky",
+  "influence",
+  "Kautsky edited Marx's Theories of Surplus Value."
+ ],
+ [
+  "plekhanov",
+  "lenin",
+  "influence",
+  "Lenin called Plekhanov's philosophical writings the best in the international literature of Marxism."
+ ],
+ [
+  "kautsky",
+  "lenin",
+  "influence",
+  "Lenin drew on Kautsky's writings before 1914, then broke with him over the war."
+ ],
+ [
+  "hilferding",
+  "lenin",
+  "influence",
+  "Lenin's Imperialism draws on Hilferding's Finance Capital.",
+  "Imperialism, the Highest Stage of Capitalism"
+ ],
+ [
+  "hilferding",
+  "bukharin",
+  "influence",
+  "Bukharin's Imperialism and World Economy builds on Finance Capital."
+ ],
+ [
+  "lenin",
+  "trotsky",
+  "partner",
+  "Together they led the October Revolution of 1917.",
+  "Lenin"
+ ],
+ [
+  "lenin",
+  "bukharin",
+  "influence",
+  "Lenin's closest younger theorist in the Bolshevik party."
+ ],
+ [
+  "lenin",
+  "lukacs",
+  "influence",
+  "Lukács's 1924 study of the unity of Lenin's thought.",
+  "Lenin: A Study on the Unity of His Thought"
+ ],
+ [
+  "lenin",
+  "gramsci",
+  "influence",
+  "Gramsci's Turin movement greeted the October Revolution as the revolution against Capital."
+ ],
+ [
+  "lenin",
+  "bordiga",
+  "debate",
+  "At the Second Congress of the Comintern in 1920 they debated the use of parliament; Bordiga's faction stood for abstention."
+ ],
+ [
+  "lenin",
+  "ho-chi-minh",
+  "influence",
+  "Lenin's theses on the colonial question won Ho Chi Minh to communism in 1920."
+ ],
+ [
+  "lenin",
+  "stalin",
+  "influence",
+  "Stalin presented his rule as the continuation of Lenin's."
+ ],
+ [
+  "luxemburg",
+  "liebknecht",
+  "partner",
+  "Founders together of the Spartacus League and the Communist Party of Germany; both were murdered in January 1919."
+ ],
+ [
+  "zetkin",
+  "luxemburg",
+  "partner",
+  "Close friends and allies on the left of German social democracy."
+ ],
+ [
+  "gorter",
+  "pannekoek",
+  "partner",
+  "The two leading theorists of Dutch council communism."
+ ],
+ [
+  "pannekoek",
+  "mattick",
+  "influence",
+  "Mattick carried council communism on in America."
+ ],
+ [
+  "bordiga",
+  "damen",
+  "partner",
+  "Founders together of the Communist Party of Italy in 1921, and of the post-war Internationalist Communist Party."
+ ],
+ [
+  "marx",
+  "bordiga",
+  "influence",
+  "The invariance of the theory from 1848 is the thread of Bordiga's work.",
+  "The Original Content of the Communist Programme"
+ ],
+ [
+  "stalin",
+  "mao",
+  "influence",
+  "Mao took Stalin's line as his model."
+ ],
+ [
+  "mao",
+  "deng",
+  "influence",
+  "Deng rose under Mao and led China after his death."
+ ],
+ [
+  "deng",
+  "xi",
+  "influence",
+  "Xi presents his policy as the continuation of Deng's reform."
+ ],
+ [
+  "marx",
+  "proudhon",
+  "polemic",
+  "The Poverty of Philosophy (1847) answers Proudhon's Philosophy of Poverty."
+ ],
+ [
+  "marx",
+  "bakunin",
+  "polemic",
+  "Their conflict split the First International in 1872."
+ ],
+ [
+  "marx",
+  "stirner",
+  "polemic",
+  "The German Ideology spends hundreds of pages on The Ego and His Own."
+ ],
+ [
+  "marx",
+  "bauer",
+  "polemic",
+  "The Holy Family (1845) settles accounts with Bauer and his circle."
+ ],
+ [
+  "marx",
+  "lassalle",
+  "polemic",
+  "The Critique of the Gotha Programme attacks the Lassallean dogmas in the party's programme.",
+  "Critique of the Gotha Programme"
+ ],
+ [
+  "marx",
+  "malthus",
+  "polemic",
+  "Capital rejects Malthus's law of population.",
+  "Capital, Volume I"
+ ],
+ [
+  "engels",
+  "owen",
+  "influence",
+  "Engels praised Owen's work at New Lanark.",
+  "Socialism: Utopian and Scientific"
+ ],
+ [
+  "luxemburg",
+  "bernstein",
+  "polemic",
+  "Reform or Revolution (1899) answers Bernstein's revision of Marxism.",
+  "Reform or Revolution"
+ ],
+ [
+  "kautsky",
+  "bernstein",
+  "polemic",
+  "Kautsky defended orthodoxy against Bernstein at the turn of the century."
+ ],
+ [
+  "lenin",
+  "kautsky",
+  "polemic",
+  "The Proletarian Revolution and the Renegade Kautsky (1918) answers Kautsky's attack on the Bolsheviks."
+ ],
+ [
+  "trotsky",
+  "kautsky",
+  "polemic",
+  "Terrorism and Communism (1920) answers Kautsky's book of the same name.",
+  "Terrorism and Communism"
+ ],
+ [
+  "gorter",
+  "lenin",
+  "polemic",
+  "The Open Letter answers Lenin's Left-Wing Communism.",
+  "Open Letter to Comrade Lenin"
+ ],
+ [
+  "pannekoek",
+  "lenin",
+  "polemic",
+  "Lenin as Philosopher (1938) criticises Lenin's Materialism and Empirio-criticism.",
+  "Lenin as Philosopher"
+ ],
+ [
+  "luxemburg",
+  "lenin",
+  "debate",
+  "Organizational Questions of Russian Social Democracy (1904) and The Russian Revolution (1918)."
+ ],
+ [
+  "kollontai",
+  "lenin",
+  "debate",
+  "The Workers' Opposition (1921) set out the case for the unions running industry.",
+  "The Workers' Opposition"
+ ],
+ [
+  "mattick",
+  "lenin",
+  "polemic",
+  "Mattick's critique of Bolshevism.",
+  "Anti-Bolshevik Communism"
+ ],
+ [
+  "goldman",
+  "lenin",
+  "polemic",
+  "My Disillusionment in Russia (1923)."
+ ],
+ [
+  "trotsky",
+  "stalin",
+  "polemic",
+  "The Revolution Betrayed (1936) on the bureaucracy in the USSR.",
+  "The Revolution Betrayed"
+ ],
+ [
+  "bordiga",
+  "stalin",
+  "polemic",
+  "Dialogue with Stalin (1952) shows the Russian economy to be capitalist.",
+  "Dialogue with Stalin"
+ ],
+ [
+  "bordiga",
+  "gramsci",
+  "debate",
+  "Leaders of the opposing currents in the Communist Party of Italy; their positions met at the Lyon congress of 1926.",
+  "The Lyon Theses"
+ ],
+ [
+  "plekhanov",
+  "bakunin",
+  "polemic",
+  "Anarchism and Socialism (1895) on the anarchists from Proudhon to Bakunin.",
+  "Anarchism and Socialism"
+ ],
+ [
+  "lenin",
+  "plekhanov",
+  "break",
+  "Bolsheviks and Mensheviks parted from 1903; Plekhanov sided with the Mensheviks and later backed the war."
+ ],
+ [
+  "luxemburg",
+  "kautsky",
+  "break",
+  "Luxemburg broke with Kautsky in 1910 over the mass strike."
+ ],
+ [
+  "stalin",
+  "trotsky",
+  "break",
+  "Trotsky was expelled from the party in 1927 and from the USSR in 1929."
+ ],
+ [
+  "tito",
+  "stalin",
+  "break",
+  "Yugoslavia was expelled from the Cominform in 1948."
+ ],
+ [
+  "hoxha",
+  "mao",
+  "break",
+  "Albania broke with China in 1978.",
+  ""
+ ],
+ [
+  "damen",
+  "bordiga",
+  "break",
+  "The Internationalist Communist Party divided in 1952 into the currents around Damen and around Bordiga."
+ ]
 ]

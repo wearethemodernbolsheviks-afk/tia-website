@@ -429,6 +429,12 @@ a:hover { color: var(--red); }
 .dk-foot-s { margin: 0; color: var(--mute); font-family: var(--serif); }
 .dk-foot-nav { grid-column: 1 / -1; justify-content: flex-start; gap: 6px 24px; font-family: var(--font); font-weight: 600; font-size: 15px; }
 @media (max-width: 700px) { .dk-foot-in { grid-template-columns: 1fr; } }
+html .dk-foot-cols { display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px 28px !important; margin-top: 18px; text-transform: none !important; letter-spacing: 0 !important; }
+html .dk-foot-cols div { display: grid; align-content: start; gap: 2px; }
+html .dk-foot-cols b { margin-bottom: 6px; font-family: var(--mono); font-weight: 400; font-size: 12px; color: var(--red, #FF2A2A); text-transform: uppercase; letter-spacing: 0.04em; }
+html .dk-foot-cols a { padding: 5px 0; font-family: var(--font); font-weight: 400; font-size: 14px; color: #ABA097; }
+html .dk-foot-cols a:hover { color: #FFFFFF; }
+@media (max-width: 900px) { html .dk-foot-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .dk-hero > .dk-kick { display: none; }
 .au-mia, .au-mia a, .au-cw small, .dos-body .cnt, .dos-body .open, .dos-body .yr, .rd-kick, .hm-path .t small, .row .ti small { letter-spacing: 0.01em !important; }
 .stats div { background: var(--panel) !important; border: 0 !important; border-top: 1px solid var(--line) !important; }

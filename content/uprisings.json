@@ -6,34 +6,159 @@
   "colour": "#FF2A2A",
   "lede": "For seventy-two days the working people of Paris governed their own city. It began with a crowd stopping soldiers from taking the city's cannon, and ended in the bloodiest week in the history of modern France.",
   "places": {
-   "montmartre": ["Montmartre", 48.8867, 2.3431],
-   "hotel": ["Hôtel de Ville", 48.8566, 2.3522],
-   "versailles": ["Versailles", 48.8049, 2.1204],
-   "vendome": ["Place Vendôme", 48.8675, 2.3294],
-   "stcloud": ["Porte de Saint-Cloud", 48.8381, 2.2565],
-   "roquette": ["La Roquette prison", 48.8577, 2.3830],
-   "pere": ["Père Lachaise", 48.8614, 2.3933],
-   "belleville": ["Belleville", 48.8720, 2.3830],
-   "courbevoie": ["Courbevoie", 48.8973, 2.2530]
+   "montmartre": [
+    "Montmartre",
+    48.8867,
+    2.3431
+   ],
+   "hotel": [
+    "Hôtel de Ville",
+    48.8566,
+    2.3522
+   ],
+   "versailles": [
+    "Versailles",
+    48.8049,
+    2.1204
+   ],
+   "vendome": [
+    "Place Vendôme",
+    48.8675,
+    2.3294
+   ],
+   "stcloud": [
+    "Porte de Saint-Cloud",
+    48.8381,
+    2.2565
+   ],
+   "roquette": [
+    "La Roquette prison",
+    48.8577,
+    2.383
+   ],
+   "pere": [
+    "Père Lachaise",
+    48.8614,
+    2.3933
+   ],
+   "belleville": [
+    "Belleville",
+    48.872,
+    2.383
+   ],
+   "courbevoie": [
+    "Courbevoie",
+    48.8973,
+    2.253
+   ]
   },
   "events": [
-   ["18 March", "montmartre", "The cannon of Montmartre", "Before dawn, government troops are sent to take the National Guard's cannon from the heights of Montmartre. Women of the quarter raise the alarm, crowds and Guardsmen surround the soldiers, and many of the troops refuse to fire. Two generals are killed. By evening Adolphe Thiers has ordered the army and the government out of Paris to Versailles."],
-   ["26 March", "hotel", "Elections", "The Central Committee of the National Guard, now in charge of the city, holds elections to a municipal council. Working-class districts vote heavily for revolutionary candidates."],
-   ["28 March", "hotel", "The Commune is proclaimed", "In front of a huge crowd at the Hôtel de Ville the Commune of Paris is proclaimed. Its members include workers, artisans, journalists and members of the International."],
-   ["29–30 March", "hotel", "First decrees", "The Commune abolishes conscription and the standing army, making the armed people of the National Guard the only armed force, and cancels the rents owed by tenants for the months of the siege."],
-   ["1–2 April", "hotel", "Workers' wages for officials, church and state separated", "The pay of the Commune's officials is capped at a skilled worker's level, and the church is separated from the state, with its property declared public."],
-   ["2–4 April", "courbevoie", "Versailles attacks", "Government troops attack at Courbevoie and shoot prisoners. A Commune march on Versailles is routed; Gustave Flourens and Émile Duval are killed."],
-   ["16 April", "hotel", "Workshops to the workers", "A decree orders workshops abandoned by their owners to be surveyed and handed to cooperative associations of the workers who worked in them."],
-   ["20 April", "hotel", "No more night work in the bakeries", "Night work in bakeries is abolished, a long-standing demand of the bakery workers."],
-   ["1 May", "hotel", "The Committee of Public Safety", "After a bitter debate the Commune creates a Committee of Public Safety, splitting its majority from a minority that opposes it."],
-   ["16 May", "vendome", "The Vendôme Column comes down", "The column topped by Napoleon, which the Commune called a monument to militarism, is pulled down before a crowd."],
-   ["21 May", "stcloud", "The army enters Paris", "Versailles troops enter through an unguarded gate at Saint-Cloud. The Bloody Week begins: barricades go up district by district, and prisoners and suspects are shot in their thousands."],
-   ["24 May", "roquette", "Fires and hostages", "The Hôtel de Ville and the Tuileries burn. At La Roquette prison, the Archbishop of Paris and other hostages are shot by Communards."],
-   ["27–28 May", "pere", "The last barricades", "The last fighters are cornered in Belleville and among the graves of Père Lachaise. Those taken are shot against the cemetery wall, now called the Wall of the Federals. By the 28th it is over."],
-   ["After", "belleville", "The reckoning", "Estimates of the Communards killed run from around 7,000 to over 20,000. Some 40,000 people are arrested; thousands are deported to New Caledonia."]
+   [
+    "18 March",
+    "montmartre",
+    "The cannon of Montmartre",
+    "Before dawn, government troops are sent to take the National Guard's cannon from the heights of Montmartre. Women of the quarter raise the alarm, crowds and Guardsmen surround the soldiers, and many of the troops refuse to fire. Two generals are killed. By evening Adolphe Thiers has ordered the army and the government out of Paris to Versailles."
+   ],
+   [
+    "26 March",
+    "hotel",
+    "Elections",
+    "The Central Committee of the National Guard, now in charge of the city, holds elections to a municipal council. Working-class districts vote heavily for revolutionary candidates."
+   ],
+   [
+    "28 March",
+    "hotel",
+    "The Commune is proclaimed",
+    "In front of a huge crowd at the Hôtel de Ville the Commune of Paris is proclaimed. Its members include workers, artisans, journalists and members of the International."
+   ],
+   [
+    "29–30 March",
+    "hotel",
+    "First decrees",
+    "The Commune abolishes conscription and the standing army, making the armed people of the National Guard the only armed force, and cancels the rents owed by tenants for the months of the siege."
+   ],
+   [
+    "1–2 April",
+    "hotel",
+    "Workers' wages for officials, church and state separated",
+    "The pay of the Commune's officials is capped at a skilled worker's level, and the church is separated from the state, with its property declared public."
+   ],
+   [
+    "2–4 April",
+    "courbevoie",
+    "Versailles attacks",
+    "Government troops attack at Courbevoie and shoot prisoners. A Commune march on Versailles is routed; Gustave Flourens and Émile Duval are killed."
+   ],
+   [
+    "16 April",
+    "hotel",
+    "Workshops to the workers",
+    "A decree orders workshops abandoned by their owners to be surveyed and handed to cooperative associations of the workers who worked in them."
+   ],
+   [
+    "20 April",
+    "hotel",
+    "No more night work in the bakeries",
+    "Night work in bakeries is abolished, a long-standing demand of the bakery workers."
+   ],
+   [
+    "1 May",
+    "hotel",
+    "The Committee of Public Safety",
+    "After a bitter debate the Commune creates a Committee of Public Safety, splitting its majority from a minority that opposes it."
+   ],
+   [
+    "16 May",
+    "vendome",
+    "The Vendôme Column comes down",
+    "The column topped by Napoleon, which the Commune called a monument to militarism, is pulled down before a crowd."
+   ],
+   [
+    "21 May",
+    "stcloud",
+    "The army enters Paris",
+    "Versailles troops enter through an unguarded gate at Saint-Cloud. The Bloody Week begins: barricades go up district by district, and prisoners and suspects are shot in their thousands."
+   ],
+   [
+    "24 May",
+    "roquette",
+    "Fires and hostages",
+    "The Hôtel de Ville and the Tuileries burn. At La Roquette prison, the Archbishop of Paris and other hostages are shot by Communards."
+   ],
+   [
+    "27–28 May",
+    "pere",
+    "The last barricades",
+    "The last fighters are cornered in Belleville and among the graves of Père Lachaise. Those taken are shot against the cemetery wall, now called the Wall of the Federals. By the 28th it is over."
+   ],
+   [
+    "After",
+    "belleville",
+    "The reckoning",
+    "Estimates of the Communards killed in the fighting and the executions run from about 6,000 to 20,000. More than 43,000 people were taken prisoner; some 13,500 were convicted, and over a thousand were deported, mostly to New Caledonia."
+   ]
   ],
   "lesson": "Marx, writing for the International as the Commune fell, called it the political form at last discovered under which to work out the economic emancipation of labour. He and Engels drew one correction to the Manifesto from it: the working class cannot simply lay hold of the ready-made state machinery and use it for its own purposes. The communist left drew a second: the Commune lacked a party with a clear programme, and hesitated to march on Versailles while it still could.",
-  "read": [["The Eighteenth Brumaire of Louis Bonaparte", "/archive/marx/eighteenth-brumaire/"], ["Manifesto of the Communist Party", "/archive/marx/communist-manifesto/"]]
+  "read": [
+   [
+    "The Eighteenth Brumaire of Louis Bonaparte",
+    "/archive/marx/eighteenth-brumaire/"
+   ],
+   [
+    "Manifesto of the Communist Party",
+    "/archive/marx/communist-manifesto/"
+   ]
+  ],
+  "sources": [
+   [
+    "Paris Commune, Wikipedia",
+    "https://www.wikiwand.com/en/Paris_Commune"
+   ],
+   [
+    "Commune of Paris, Britannica",
+    "https://www.britannica.com/event/Commune-of-Paris-1871"
+   ]
+  ]
  },
  {
   "slug": "october-1917",
@@ -42,29 +167,134 @@
   "colour": "#FF6B3D",
   "lede": "In two days and a night, the Military Revolutionary Committee of the Petrograd Soviet took the capital of the Russian Empire, with few deaths, and handed power to the Second Congress of Soviets.",
   "places": {
-   "smolny": ["Smolny Institute", 59.9466, 30.3963],
-   "winter": ["Winter Palace", 59.9398, 30.3146],
-   "aurora": ["Cruiser Aurora", 59.9341, 30.2897],
-   "fortress": ["Peter and Paul Fortress", 59.9500, 30.3167],
-   "mariinsky": ["Mariinsky Palace", 59.9314, 30.3089],
-   "telegraph": ["Central Telegraph", 59.9333, 30.3060],
-   "finland": ["Finland Station", 59.9557, 30.3560],
-   "bridges": ["Neva bridges", 59.9420, 30.3300]
+   "smolny": [
+    "Smolny Institute",
+    59.9466,
+    30.3963
+   ],
+   "winter": [
+    "Winter Palace",
+    59.9398,
+    30.3146
+   ],
+   "aurora": [
+    "Cruiser Aurora",
+    59.9341,
+    30.2897
+   ],
+   "fortress": [
+    "Peter and Paul Fortress",
+    59.95,
+    30.3167
+   ],
+   "mariinsky": [
+    "Mariinsky Palace",
+    59.9314,
+    30.3089
+   ],
+   "telegraph": [
+    "Central Telegraph",
+    59.9333,
+    30.306
+   ],
+   "finland": [
+    "Finland Station",
+    59.9557,
+    30.356
+   ],
+   "bridges": [
+    "Neva bridges",
+    59.942,
+    30.33
+   ]
   },
   "events": [
-   ["24 Oct, morning", "telegraph", "The government moves first", "Kerensky's government orders the Bolshevik papers closed and the bridges raised, to cut the workers' districts off from the centre. The Military Revolutionary Committee sends troops to reopen the presses."],
-   ["24 Oct, evening", "bridges", "The bridges", "Red Guards and soldiers loyal to the Soviet take control of most of the bridges over the Neva."],
-   ["24 Oct, night", "smolny", "Lenin comes to Smolny", "Lenin, in hiding since July, crosses the city in disguise to the Smolny Institute, headquarters of the Soviet and the Committee. Through the night its units take the stations, the telephone exchange, the telegraph and the State Bank, mostly without a shot."],
-   ["25 Oct, 10 am", "smolny", "The government is declared deposed", "The Committee issues its proclamation To the Citizens of Russia: the Provisional Government is deposed, and state power has passed into the hands of the Petrograd Soviet's Military Revolutionary Committee. Kerensky has already left the city by car to look for loyal troops."],
-   ["25 Oct, midday", "mariinsky", "The Pre-Parliament dispersed", "Soldiers clear the Mariinsky Palace, where the Pre-Parliament was sitting."],
-   ["25 Oct, evening", "winter", "The Winter Palace", "The remaining ministers sit in the Winter Palace, guarded by officer cadets, Cossacks and a women's battalion. Most of the defenders slip away as the evening goes on."],
-   ["25 Oct, 9.40 pm", "aurora", "The Aurora", "The cruiser Aurora, moored in the Neva, fires a blank shot as a signal. Guns from the Peter and Paul Fortress follow."],
-   ["25 Oct, 10.40 pm", "smolny", "The Congress of Soviets opens", "The Second All-Russian Congress of Soviets opens at Smolny with a Bolshevik and Left SR majority. The Mensheviks and Right SRs denounce the rising and walk out."],
-   ["26 Oct, about 2 am", "winter", "The ministers arrested", "Red Guards and soldiers enter the Winter Palace and arrest the ministers of the Provisional Government."],
-   ["26 Oct, evening", "smolny", "Peace and land", "The Congress adopts the Decree on Peace, calling for an immediate peace without annexations, and the Decree on Land, abolishing landlord property. It forms the Council of People's Commissars, with Lenin at its head."]
+   [
+    "24 Oct, morning",
+    "telegraph",
+    "The government moves first",
+    "Kerensky's government closes the Bolshevik paper Rabochii Put and orders the bridges over the Neva raised, to cut the workers' districts off from the centre. The Military Revolutionary Committee sends troops to reopen the press."
+   ],
+   [
+    "24–25 Oct, night",
+    "bridges",
+    "The bridges",
+    "Through the night and into the morning, Red Guards and soldiers loyal to the Soviet take control of the bridges over the Neva."
+   ],
+   [
+    "24 Oct, night",
+    "smolny",
+    "Lenin comes to Smolny",
+    "Lenin, in hiding since July, crosses the city in disguise to the Smolny Institute, headquarters of the Soviet and the Committee. Through the night its units take the stations, the telephone exchange, the telegraph and the State Bank, mostly without a shot."
+   ],
+   [
+    "25 Oct, 10 am",
+    "smolny",
+    "The government is declared deposed",
+    "The Committee issues its proclamation To the Citizens of Russia: the Provisional Government is deposed, and state power has passed into the hands of the Petrograd Soviet's Military Revolutionary Committee. Kerensky has already left the city by car to look for loyal troops."
+   ],
+   [
+    "25 Oct, midday",
+    "mariinsky",
+    "The Pre-Parliament dispersed",
+    "Soldiers clear the Mariinsky Palace, where the Pre-Parliament was sitting."
+   ],
+   [
+    "25 Oct, evening",
+    "winter",
+    "The Winter Palace",
+    "The remaining ministers sit in the Winter Palace, guarded by officer cadets, Cossacks and a women's battalion. Most of the defenders slip away as the evening goes on."
+   ],
+   [
+    "25 Oct, 9.40 pm",
+    "aurora",
+    "The Aurora",
+    "The cruiser Aurora, moored in the Neva, fires a blank shot as a signal. Guns from the Peter and Paul Fortress follow."
+   ],
+   [
+    "25 Oct, 10.40 pm",
+    "smolny",
+    "The Congress of Soviets opens",
+    "The Second All-Russian Congress of Soviets opens at Smolny with a Bolshevik and Left SR majority. The Mensheviks and Right SRs denounce the rising and walk out."
+   ],
+   [
+    "26 Oct, about 2 am",
+    "winter",
+    "The ministers arrested",
+    "Red Guards and soldiers enter the Winter Palace and arrest the ministers of the Provisional Government."
+   ],
+   [
+    "26 Oct, evening",
+    "smolny",
+    "Peace and land",
+    "The Congress adopts the Decree on Peace, calling for an immediate peace without annexations, and the Decree on Land, abolishing landlord property. It forms the Council of People's Commissars, with Lenin at its head."
+   ]
   ],
   "lesson": "Trotsky, who chaired the Military Revolutionary Committee, wrote its history in The History of the Russian Revolution. For the communist left, October stayed the model of a proletarian revolution led by its party; the question it put to the movement was what happens to a revolution left alone in one country.",
-  "read": [["The History of the Russian Revolution", "/archive/trotsky/history-of-the-russian-revolution/"], ["The State and Revolution", "/archive/lenin/the-state-and-revolution/"], ["Lenin", "/archive/trotsky/lenin/"]]
+  "read": [
+   [
+    "The History of the Russian Revolution",
+    "/archive/trotsky/history-of-the-russian-revolution/"
+   ],
+   [
+    "The State and Revolution",
+    "/archive/lenin/the-state-and-revolution/"
+   ],
+   [
+    "Lenin",
+    "/archive/trotsky/lenin/"
+   ]
+  ],
+  "sources": [
+   [
+    "October Revolution, Encyclopedia.com",
+    "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/october-revolution"
+   ],
+   [
+    "October Revolution, Britannica",
+    "https://www.britannica.com/event/October-Revolution"
+   ]
+  ]
  },
  {
   "slug": "german-revolution-1918",
@@ -73,54 +303,236 @@
   "colour": "#FF4FA3",
   "lede": "Sailors refused to sail, workers' and soldiers' councils sprang up in every city, and the Kaiser fell in a week. Within ten weeks the revolution's left wing had been crushed and its leaders murdered.",
   "places": {
-   "wilhelmshaven": ["Wilhelmshaven", 53.5300, 8.1100],
-   "kiel": ["Kiel", 54.3233, 10.1228],
-   "munich": ["Munich", 48.1351, 11.5820],
-   "berlin": ["Berlin", 52.5200, 13.4050],
-   "bremen": ["Bremen", 53.0793, 8.8017],
-   "hamburg": ["Hamburg", 53.5511, 9.9937]
+   "wilhelmshaven": [
+    "Wilhelmshaven",
+    53.53,
+    8.11
+   ],
+   "kiel": [
+    "Kiel",
+    54.3233,
+    10.1228
+   ],
+   "munich": [
+    "Munich",
+    48.1351,
+    11.582
+   ],
+   "berlin": [
+    "Berlin",
+    52.52,
+    13.405
+   ],
+   "bremen": [
+    "Bremen",
+    53.0793,
+    8.8017
+   ],
+   "hamburg": [
+    "Hamburg",
+    53.5511,
+    9.9937
+   ]
   },
   "events": [
-   ["29–30 October", "wilhelmshaven", "The fleet will not sail", "Ordered out for a last battle against the British navy, sailors at Wilhelmshaven refuse. Hundreds are arrested."],
-   ["3–4 November", "kiel", "Kiel", "In Kiel a demonstration for the arrested sailors is fired on. The next day sailors and workers take over the city and form a workers' and soldiers' council."],
-   ["5–8 November", "hamburg", "The councils spread", "Councils take power in Hamburg, Bremen, Cologne and city after city, mostly without resistance."],
-   ["7–8 November", "munich", "Bavaria becomes a republic", "In Munich Kurt Eisner of the Independent Social Democrats proclaims a Bavarian republic, and the king flees."],
-   ["9 November", "berlin", "Two republics in one afternoon", "A general strike fills the streets of Berlin. The Kaiser's abdication is announced; Philipp Scheidemann of the Social Democrats proclaims a republic from the Reichstag, and two hours later Karl Liebknecht proclaims a free socialist republic from the Berlin Palace. Friedrich Ebert becomes chancellor."],
-   ["10 November", "berlin", "The Ebert–Groener pact", "The Social Democrat and Independent government, the Council of People's Deputies, is formed. That night Ebert agrees by telephone with General Wilhelm Groener that the army will support the government against the radical left."],
-   ["11 November", "berlin", "Armistice", "The armistice ends the fighting on the Western Front."],
-   ["16–20 December", "berlin", "The councils vote for a parliament", "The national congress of workers' and soldiers' councils votes, against the Spartacists, for elections to a National Assembly instead of a council republic."],
-   ["30 Dec – 1 Jan", "berlin", "The Communist Party is founded", "The Spartacus League and other left groups found the Communist Party of Germany. Against Luxemburg's advice, the congress votes to boycott the elections."],
-   ["10 January", "bremen", "Bremen", "A council republic is declared in Bremen. It lasts less than a month."],
-   ["5–12 January", "berlin", "The January rising", "When the left-wing police chief of Berlin is dismissed, mass demonstrations turn into a rising; buildings including the newspaper quarter are occupied. The government sends in the army and the Freikorps, and the rising is crushed."],
-   ["15 January", "berlin", "Luxemburg and Liebknecht murdered", "Rosa Luxemburg and Karl Liebknecht are captured by Freikorps officers and murdered."],
-   ["19 January", "berlin", "Elections", "The National Assembly is elected. It meets in Weimar, away from Berlin."]
+   [
+    "29–30 October",
+    "wilhelmshaven",
+    "The fleet will not sail",
+    "Ordered out for a last battle against the British navy, sailors at Wilhelmshaven refuse. Hundreds are arrested and taken to Kiel."
+   ],
+   [
+    "3–4 November",
+    "kiel",
+    "Kiel",
+    "In Kiel a demonstration for the arrested sailors is fired on. The next day sailors and workers take over the city and form a workers' and soldiers' council."
+   ],
+   [
+    "5–8 November",
+    "hamburg",
+    "The councils spread",
+    "Councils take power in Hamburg, Bremen, Cologne and city after city, mostly without resistance."
+   ],
+   [
+    "7–8 November",
+    "munich",
+    "Bavaria becomes a republic",
+    "In Munich Kurt Eisner of the Independent Social Democrats proclaims a Bavarian republic, and the king flees."
+   ],
+   [
+    "9 November",
+    "berlin",
+    "Two republics in one afternoon",
+    "A general strike fills the streets of Berlin. The Kaiser's abdication is announced; Philipp Scheidemann of the Social Democrats proclaims a republic from the Reichstag, and two hours later Karl Liebknecht proclaims a free socialist republic from the Berlin Palace. Friedrich Ebert becomes chancellor."
+   ],
+   [
+    "10 November",
+    "berlin",
+    "The Ebert–Groener pact",
+    "The Social Democrat and Independent government, the Council of People's Deputies, is formed. That night Ebert agrees by telephone with General Wilhelm Groener that the army will support the government against the radical left."
+   ],
+   [
+    "11 November",
+    "berlin",
+    "Armistice",
+    "The armistice ends the fighting on the Western Front."
+   ],
+   [
+    "16–20 December",
+    "berlin",
+    "The councils vote for a parliament",
+    "The national congress of workers' and soldiers' councils votes, against the Spartacists, for elections to a National Assembly instead of a council republic."
+   ],
+   [
+    "30 Dec – 1 Jan",
+    "berlin",
+    "The Communist Party is founded",
+    "The Spartacus League and other left groups found the Communist Party of Germany. Against Luxemburg's advice, the congress votes to boycott the elections."
+   ],
+   [
+    "10 January",
+    "bremen",
+    "Bremen",
+    "A council republic is declared in Bremen. It lasts less than a month."
+   ],
+   [
+    "5–12 January",
+    "berlin",
+    "The January rising",
+    "When the left-wing police chief of Berlin is dismissed, mass demonstrations turn into a rising; buildings including the newspaper quarter are occupied. The government sends in the army and the Freikorps, and the rising is crushed."
+   ],
+   [
+    "15 January",
+    "berlin",
+    "Luxemburg and Liebknecht murdered",
+    "Rosa Luxemburg and Karl Liebknecht are captured by Freikorps officers and murdered."
+   ],
+   [
+    "19 January",
+    "berlin",
+    "Elections",
+    "The National Assembly is elected. It meets in Weimar, away from Berlin."
+   ]
   ],
   "lesson": "Luxemburg's last article, written the night before her capture, argued that the defeat came from the immaturity of the revolution itself, and that the revolution would rise again. The communist left saw in Germany the cost of a communist party founded too late, in the middle of the struggle, against a social democracy that had become the state's last defence.",
-  "read": [["The Crisis in the German Social-Democracy", "/archive/luxemburg/the-crisis-in-the-german-social-democracy/"], ["Reform or Revolution", "/archive/luxemburg/reform-or-revolution/"]]
+  "read": [
+   [
+    "The Crisis in the German Social-Democracy",
+    "/archive/luxemburg/the-crisis-in-the-german-social-democracy/"
+   ],
+   [
+    "Reform or Revolution",
+    "/archive/luxemburg/reform-or-revolution/"
+   ]
+  ],
+  "sources": [
+   [
+    "German revolution of 1918–1919, Wikipedia",
+    "https://www.wikiwand.com/en/German_revolution"
+   ],
+   [
+    "German Revolution, Britannica",
+    "https://www.britannica.com/place/German-Empire/The-last-year-of-the-German-Empire"
+   ]
+  ]
  },
  {
   "slug": "turin-1920",
   "title": "The Occupation of the Factories",
   "dates": "August – September 1920",
   "colour": "#4DA3FF",
-  "lede": "At the height of Italy's two red years, around half a million metalworkers occupied their factories and kept them running. In a month it was over, settled by the union leaders and the prime minister.",
+  "lede": "At the height of Italy's two red years, around half a million workers, most of them metalworkers, occupied their factories and kept them running. In a month it was over, settled by the union leaders and the prime minister.",
   "places": {
-   "turin": ["Turin", 45.0703, 7.6869],
-   "milan": ["Milan", 45.4642, 9.1900],
-   "genoa": ["Genoa", 44.4056, 8.9463],
-   "livorno": ["Livorno", 43.5485, 10.3106],
-   "rome": ["Rome", 41.9028, 12.4964]
+   "turin": [
+    "Turin",
+    45.0703,
+    7.6869
+   ],
+   "milan": [
+    "Milan",
+    45.4642,
+    9.19
+   ],
+   "genoa": [
+    "Genoa",
+    44.4056,
+    8.9463
+   ],
+   "livorno": [
+    "Livorno",
+    43.5485,
+    10.3106
+   ],
+   "rome": [
+    "Rome",
+    41.9028,
+    12.4964
+   ]
   },
   "events": [
-   ["April", "turin", "The clock-hands strike", "In Turin a dispute over the factory councils, which began over putting the clocks forward, becomes a general strike across Piedmont. The Socialist Party and the unions do not spread it, and it ends in defeat."],
-   ["August", "milan", "The metalworkers' dispute", "The metalworkers' union asks for higher wages; the employers refuse to negotiate and the union starts a go-slow."],
-   ["30 August", "milan", "Alfa Romeo", "The employers lock out the workers at Alfa Romeo in Milan. The union replies by calling on metalworkers to occupy their plants."],
-   ["Early September", "turin", "The occupations spread", "Factories are occupied across Milan, Turin and Genoa and beyond, around 400,000 workers by the end, more counting other trades. Factory councils keep production going, and Red Guards defend the plants."],
-   ["10–11 September", "milan", "The vote", "Meeting in Milan, the national council of the CGL union federation votes, against the proposal to turn the movement into a political revolution, for union control of industry. The Socialist Party leadership accepts the decision."],
-   ["19 September", "rome", "The settlement", "Prime Minister Giolitti brokers an agreement: wage rises, and a promised law on workers' control that never comes. By the end of the month the factories are handed back."],
-   ["1921", "livorno", "Livorno", "In January 1921 the communist wing walks out of the Socialist congress at Livorno and founds the Communist Party of Italy, led by Amadeo Bordiga. Fascist squads are already attacking the workers' organisations that the occupation had frightened the employers with."]
+   [
+    "April",
+    "turin",
+    "The clock-hands strike",
+    "In Turin, metalworkers led by the Fiat plants strike for recognition of their factory councils. The dispute, which began over putting the clocks forward, becomes a general strike across Piedmont. The Socialist Party and the CGL union federation do not back it, and it ends in defeat."
+   ],
+   [
+    "August",
+    "milan",
+    "The metalworkers' dispute",
+    "The metalworkers' union asks for higher wages; the employers refuse to negotiate and the union starts a go-slow."
+   ],
+   [
+    "30 August",
+    "milan",
+    "Alfa Romeo",
+    "The employers lock out the workers at Alfa Romeo in Milan. The union replies by calling on metalworkers to occupy their plants."
+   ],
+   [
+    "Early September",
+    "turin",
+    "The occupations spread",
+    "Factories are occupied across Milan, Turin and Genoa and beyond: some 400,000 metalworkers and around 100,000 others. By 3 September 185 metalworking plants are occupied in Turin alone. Factory councils keep production going, and Red Guards defend the plants."
+   ],
+   [
+    "10–11 September",
+    "milan",
+    "The vote",
+    "Meeting in Milan, the national council of the CGL union federation votes, against the proposal to turn the movement into a political revolution, for union control of industry. The Socialist Party leadership accepts the decision."
+   ],
+   [
+    "19 September",
+    "rome",
+    "The settlement",
+    "Prime Minister Giolitti brokers an agreement: wage rises, and a promised law on workers' control that never comes. By the end of the month the factories are handed back."
+   ],
+   [
+    "1921",
+    "livorno",
+    "Livorno",
+    "In January 1921 the communist wing walks out of the Socialist congress at Livorno and founds the Communist Party of Italy, led by Amadeo Bordiga. Fascist squads are already attacking the workers' organisations that the occupation had frightened the employers with."
+   ]
   ],
   "lesson": "Gramsci and L'Ordine Nuovo in Turin saw in the factory councils the cells of a future workers' state. Bordiga and the abstentionist faction argued that councils and occupations cannot take power by themselves: without a communist party ready to fight for political power, the occupation would end as it did, in a deal. The two positions met again in the party they founded together.",
-  "read": [["Party and Class", "/archive/bordiga/"], ["The Revolution Against 'Capital'", "/archive/gramsci/"]]
+  "read": [
+   [
+    "Party and Class",
+    "/archive/bordiga/"
+   ],
+   [
+    "The Revolution Against 'Capital'",
+    "/archive/gramsci/"
+   ]
+  ],
+  "sources": [
+   [
+    "Biennio Rosso, Wikipedia",
+    "https://www.wikiwand.com/en/articles/Biennio_Rosso"
+   ],
+   [
+    "The Italian factory occupations, libcom",
+    "https://libcom.org/history/italian-factory-occupations-biennio-rosso"
+   ]
+  ]
  }
 ]

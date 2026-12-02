@@ -2996,7 +2996,7 @@ def build_network(authors, byslug, nm, works):
   <section class="dk-hero ab-wrap">
     <p class="dk-kick">{dm()}Influence map{dm()}</p>
     <h1 class="dk-h1">Who learned from whom</h1>
-    <p class="dk-lede">{len(nodes)} writers, from Heraclitus to Xi, and {len(links)} links between them: who shaped whom, who worked together, who wrote against whom and who broke with whom. Pick a writer to see their links, with the people before them on the left and those after them on the right.</p>
+    <p class="dk-lede">{len(nodes)} writers, from Heraclitus to Xi, and {len(links)} links between them: who shaped whom, who worked together, who wrote against whom and who broke with whom. Pick a writer to see their links, with the people before them on the left and those after them on the right. The notes are short summaries written by TIA; follow the linked texts for the arguments themselves.</p>
   </section>
   <section class="ab-wrap nw-webw" aria-label="The web of links"><div class="nw-web" id="nw-web"><svg id="nw-svg" role="img" aria-label="Web of links between the writers"></svg><p class="nw-tip">Drag to move · scroll or pinch to zoom · click a name to open it below</p></div></section>
   <div class="nw-key ab-wrap">{key}</div>
@@ -3702,6 +3702,8 @@ def build_uprisings():
 .up2-lesson p { margin: 0; font-family: var(--serif); font-size: 18px; line-height: 1.6; color: #EDE6DC; }
 .up2-lesson .r { margin-top: 12px; font-family: var(--mono); font-size: 13px; }
 .up2-lesson .r a { color: #FFFFFF; margin-right: 16px; }
+.up2-src { margin: 16px 0 0; max-width: 52em; font-family: var(--serif); font-size: 14px; line-height: 1.55; color: #6E6660; }
+.up2-src a { color: #ABA097; }
 .up2-idx { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
 .up2-card { display: block; padding: 22px; border: 1px solid #262626; border-top: 4px solid var(--c); background: #0D0D0D; color: #EDE6DC; }
 .up2-card:hover { border-color: var(--c); }
@@ -3754,7 +3756,8 @@ def build_uprisings():
     <ol class="up2-tl" id="up-tl">{evs}</ol>
     <aside class="up2-map" id="up-map">{svg}<p class="up2-cap">Places in the story, laid out by their real positions. Scroll the timeline.</p></aside>
   </div>
-  <section class="dk-sec ab-wrap"><div class="up2-lesson"><p>{esc(u['lesson'])}</p><div class="r">{reads}</div></div></section>
+  <section class="dk-sec ab-wrap"><div class="up2-lesson"><p>{esc(u['lesson'])}</p><div class="r">{reads}</div></div>
+    <p class="up2-src">A summary written by TIA from standard histories; dates are New Style for France, Germany and Italy and Old Style for Russia. Read the texts and check the sources: {' · '.join(f'<a href="{attr(s[1])}" target="_blank" rel="noopener">{esc(s[0])} ↗</a>' for s in u.get('sources', []))}</p></section>
 </div>"""
         out = page(f"{u['title']} · Anatomy of an uprising · TIA", f"{u['title']}, {u['dates']}: the events, place by place and day by day, and what the movement concluded from them.",
                    f"/uprisings/{u['slug']}/", body, css=css, script=False, active='Archive', scripts='<script src="/assets/uprisings.js?v=' + _v('assets/uprisings.js') + '" defer></script>\n')
@@ -3805,7 +3808,7 @@ def build_tools():
 .up2-card:hover { border-color: var(--c); }
 .up2-card b { display: block; margin-bottom: 8px; font-family: var(--head); font-weight: 400; font-size: 22px; color: #FFFFFF; }
 .up2-card span { font-family: var(--serif); font-size: 16px; line-height: 1.5; }"""
-    out = page('Tools · Technical Invariance Authority', 'Tools for printing, sharing, organising and working things out.', '/toolkit/', body, css=css, script=False, active=None)
+    out = page('Tools · Technical Invariance Authority', 'Tools for printing, sharing, organising and working things out.', '/toolkit/', body, css=css, script=False, active='Tools')
     p = ROOT / 'toolkit'
     p.mkdir(exist_ok=True)
     (p / 'index.html').write_text(out, encoding='utf-8')
@@ -5194,7 +5197,7 @@ def build_atlas(items):
       <button type="button" class="chip on" data-k="party" aria-pressed="true" style="--k: #34CFB0"><i class="k pa" aria-hidden="true"></i>Parties <span>{n['party']}</span></button>
       <button type="button" class="chip on" data-k="person" aria-pressed="true" style="--k: #FF2A2A"><i class="k pe" aria-hidden="true"></i>People <span>{n['person']}</span></button>
       <button type="button" class="chip on" data-k="terr" aria-pressed="true" style="--k: #FF9F43"><i class="k te" aria-hidden="true"></i>Territories <span>{n['terr']}</span></button>
-      <button type="button" class="chip on" data-k="trav" aria-pressed="true" style="--k: #4DA3FF" title="The main places where fourteen of the writers lived"><i class="k jo" aria-hidden="true"></i>Journeys <span>14</span></button>
+      <button type="button" class="chip on" data-k="trav" aria-pressed="true" style="--k: #4DA3FF" title="The main places where fourteen of the writers lived (years approximate)"><i class="k jo" aria-hidden="true"></i>Journeys <span>14</span></button>
       <div class="at-view" role="group" aria-label="View"><button type="button" data-view="globe" aria-pressed="true">Globe</button><button type="button" data-view="map" aria-pressed="false">Map</button></div>
       <div class="at-search"><label for="at-q" class="sr">Search the atlas</label><input id="at-q" type="search" placeholder="Search the atlas" autocomplete="off" data-at-search aria-controls="at-res"><ul id="at-res" class="at-res" data-at-results hidden></ul></div>
     </div>
