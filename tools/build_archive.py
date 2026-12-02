@@ -1737,14 +1737,14 @@ def build_search_index(authors, works, nm=None):
     for r in json.loads((ROOT / 'assets' / 'atlas_regions.json').read_text(encoding='utf-8')):
         out.append({'t': r['n'], 's': f"{r['y0']}–{'today' if r['y1'] >= 2026 else r['y1']}", 'y': str(r['y0']), 'u': '/atlas/#t-' + r['id'], 'c': r['c'], 'g': 'Territories'})
     for t, u in [('Archive · Index of Marxists', '/archive/'), ('Atlas', '/atlas/'), ('Watch', '/watch/'), ('Dispatches', '/dispatches/'), ('Arcade', '/arcade/'),
-                 ('Shop', '/shop/'), ('Posters', '/#posters'), ('The world revolution, imagined', '/atlas/#revolution'), ('German originals of Marx and Engels', WK_URL)]:
+                 ('Shop', '/shop/'), ('About', '/about/'), ('Posters', '/#posters'), ('The world revolution, imagined', '/atlas/#revolution'), ('German originals of Marx and Engels', WK_URL)]:
         out.append({'t': t, 's': '', 'y': '', 'u': u, 'c': RED, 'g': 'Pages'})
     (ROOT / 'assets' / 'search.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     return len(out)
 
 
 def build_sitemap(authors, works, cols, ws=(), nm=None):
-    urls = ['/', '/archive/', '/atlas/', '/watch/', '/dispatches/', '/arcade/', '/arcade/plan1/', '/arcade/behind-jupiter/', '/arcade/red-moon/', '/arcade/wither/', '/arcade/all-power/', '/shop/']
+    urls = ['/', '/archive/', '/atlas/', '/watch/', '/dispatches/', '/arcade/', '/arcade/plan1/', '/arcade/behind-jupiter/', '/arcade/red-moon/', '/arcade/wither/', '/arcade/all-power/', '/shop/', '/about/']
     urls += [a['url'] for a in authors]
     urls += [a['url'] + 'works/' for a in authors if a.get('bib')]
     urls += [w['path'] for w in sorted(works.values(), key=lambda w: w['id']) if w['kind'] == 'hosted']
@@ -1990,6 +1990,97 @@ def build_dispatches():
                '/dispatches/', body, css=DSP_CSS, script=False, active='Dispatches',
                scripts='<script src="/assets/dispatches.js" defer></script>\n')
     d = ROOT / 'dispatches'
+    d.mkdir(exist_ok=True)
+    (d / 'index.html').write_text(out, encoding='utf-8')
+
+
+ABOUT_CSS = """
+.ab-wrap { max-width: 1100px; margin: 0 auto; }
+.ab-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; margin-top: 26px; }
+.ab-card { background: #0D0D0D; border: 1px solid #262626; padding: 26px 26px 28px; background-image: linear-gradient(135deg, var(--c, var(--red)) 0 10px, transparent 10px); background-repeat: no-repeat; }
+.ab-card h3 { margin: 0 0 10px; font-size: 26px; line-height: 1.1; color: #FFFFFF; }
+.ab-card .k { display: block; margin-bottom: 14px; font-family: var(--mono); font-size: 12px; color: var(--c, var(--red)); }
+.ab-card p, .ab-prose p { margin: 0 0 12px; font-family: var(--serif); font-weight: 400; font-size: 18px; line-height: 1.6; color: #D9D2C9; }
+.ab-card p:last-child, .ab-prose p:last-child { margin-bottom: 0; }
+.ab-prose { max-width: 44em; margin-top: 22px; }
+.ab-prose a, .ab-card a { color: #FFFFFF; border-bottom: 1px solid #4A403C; }
+.ab-prose a:hover, .ab-card a:hover { border-color: #FFFFFF; }
+.ab-look { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 26px; }
+.ab-look figure { margin: 0; background: #0D0D0D; border: 1px solid #262626; }
+.ab-look .sw { position: relative; height: 150px; overflow: hidden; border-bottom: 1px solid #262626; background: #000000; }
+.ab-look figcaption { padding: 20px 22px 24px; }
+.ab-look figcaption b { display: block; margin-bottom: 8px; font-family: var(--head); font-weight: 400; font-size: 22px; color: #FFFFFF; }
+.ab-look figcaption span { display: block; font-family: var(--serif); font-weight: 400; font-size: 17px; line-height: 1.55; color: #D9D2C9; }
+.sw-poster { background: #FF2A2A !important; }
+.sw-poster i { position: absolute; background: #000000; }
+.sw-poster i:nth-child(1) { left: -10%; top: 58%; width: 120%; height: 26px; transform: rotate(-14deg); }
+.sw-poster i:nth-child(2) { left: 18%; top: 14%; width: 70px; height: 70px; border-radius: 50%; background: #F2ECE4; }
+.sw-poster i:nth-child(3) { right: 12%; top: 0; width: 18px; height: 100%; transform: skewX(-18deg); }
+.sw-pulsar img { position: absolute; left: 50%; top: 50%; width: 230px; max-width: none; transform: translate(-50%, -50%); opacity: 0.95; }
+.sw-cut img { position: absolute; left: 50%; top: 50%; width: 120px; transform: translate(-50%, -50%); }
+.ab-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+@media (max-width: 900px) { .ab-grid, .ab-look { grid-template-columns: minmax(0, 1fr); } }
+"""
+
+ABOUT_POSITIONS = [
+    ('#FF2A2A', 'Invariance', 'Marxism is one theory, whole since 1848', [
+        'Marxism appeared as a complete theory with the Communist Manifesto of 1848. We do not treat it as a science to be revised, updated or creatively developed by each generation. The world changes; the theory exists to explain that change, and it does not change with it.',
+        'That is where our name comes from. The archive sets every text in date order so that readers can follow the theory as one body and see for themselves where later writers kept to it and where they left it.']),
+    ('#F2C14E', 'Russia', 'The revolution was defeated, and what followed was capitalism', [
+        'October 1917 was a proletarian revolution. Left isolated after the defeat of the revolution in Germany, it was overturned from within by the middle of the 1920s, under the banner of socialism in one country.',
+        "What was built afterwards in the USSR was capitalism: wage labour, commodity production and accumulation, run largely by the state. We hold the same view of the states later ruled in the movement's name. The atlas maps them because their history is the movement's history, defeat included, and not because we call them socialist."]),
+    ('#34CFB0', 'Elections', 'We reject parliament and the vote', [
+        'Parliament is an organ of bourgeois rule. We do not stand candidates, call for votes or treat elections as a road to socialism. This is the abstentionism of the Italian left, which organised as an abstentionist fraction of the Socialist Party in 1919, before it founded the Communist Party of Italy at Livorno in 1921.',
+        'Power passes to the working class through class struggle led by its party, and through revolution, not through the ballot box.']),
+    ('#FF6B3D', 'Popular fronts', 'No alliance with bourgeois parties, anti-fascist ones included', [
+        'Democracy and fascism are two ways for capital to govern. The popular fronts of the 1930s bound workers to their own exploiters in the name of defending democracy, and led them into the Second World War.',
+        'We oppose every bloc with bourgeois parties, whatever the cause it claims. The working class has to act as a class, on its own programme.']),
+]
+
+
+def build_about():
+    cards = ''
+    for c, k, h, ps in ABOUT_POSITIONS:
+        paras = ''.join(f'<p>{esc(x)}</p>' for x in ps)
+        cards += f'<article class="ab-card" style="--c: {c}"><span class="k">{esc(k)}</span><h3>{esc(h)}</h3>{paras}</article>'
+    body = f"""<div class="dk-main">
+  <section class="dk-hero">
+    <p class="dk-kick">{dm()}About{dm()}</p>
+    <h1 class="dk-h1">About the Authority</h1>
+    <p class="dk-lede">The Technical Invariance Authority is an open archive of world Marxism and a workshop for communist technology. It stands in the communist left: the current of the Italian left and of Amadeo Bordiga.</p>
+  </section>
+  <section class="dk-sec ab-wrap">
+    {sec_head('I', 'What we stand for', 'Four positions that shape the archive.', RED)}
+    <div class="ab-grid">{cards}</div>
+    <div class="ab-prose">
+      <p>Communism is a classless, stateless world society. It cannot be built in one country or reached step by step through reforms. It comes through the international revolution of the working class, led by its party on a programme that does not change. The International Proletarian Republic at the end of the atlas is our picture of that outcome.</p>
+    </div>
+  </section>
+  <section class="dk-sec ab-wrap">
+    {sec_head('II', 'Why the archive holds everyone', 'Reading the whole movement, including the currents we oppose.', '#4DA3FF')}
+    <div class="ab-prose">
+      <p>The archive hosts Lenin, Trotsky, Luxemburg, Gramsci, the council communists, anarchists and the philosophers who came before Marx, alongside the communist left. The history of the movement can only be understood by reading it whole, and positions can only be judged against what was actually written.</p>
+      <p>Hosting a text is not an endorsement. Every text is given in full, in date order and without commentary, in a public-domain or freely licensed edition. Works still in copyright, Bordiga's among them, are linked to where they are legally published.</p>
+    </div>
+  </section>
+  <section class="dk-sec ab-wrap">
+    {sec_head('III', 'How it looks', 'The three sources of the design.', '#F2C14E')}
+    <div class="ab-look">
+      <figure><div class="sw sw-poster" aria-hidden="true"><i></i><i></i><i></i></div><figcaption><b>Soviet constructivism</b><span>Flat red, black and white, monumental type and the poster as a tool of agitation, from the ROSTA windows to Lissitzky and Klutsis: design made to be produced cheaply and read from across a street.</span></figcaption></figure>
+      <figure><div class="sw sw-pulsar" aria-hidden="true"><img src="/assets/pulsar.svg" alt=""></div><figcaption><b>The space age</b><span>The pulsar map comes from the plaques sent out on Pioneer 10 and 11 in 1972 and 1973: a message to anyone able to read physics. The globe and emblems recall the internationalist broadcasting emblems of the 1960s. We use them for a theory meant for the whole world.</span></figcaption></figure>
+      <figure><div class="sw sw-cut" aria-hidden="true"><img src="/assets/emblem_globe.webp" alt=""></div><figcaption><b>Cut geometry</b><span>The T, I and A of our logo are built from flat shapes split by thin channels. The same cuts mark the corners, buttons and progress lines of the site, and Monogrid, our own font, is drawn square by square on a grid.</span></figcaption></figure>
+    </div>
+    <div class="ab-prose"><p>The background is as black as a screen allows, so that the red reads as a signal.</p></div>
+  </section>
+  <section class="dk-sec ab-wrap">
+    {sec_head('IV', 'Elsewhere', 'Videos, posts and written dispatches.', RED)}
+    <div class="ab-links"><a class="dk-btn" href="/archive/">Open the archive</a><a class="dk-btn alt" href="{SUBSTACK}/" target="_blank" rel="noopener">Substack ↗</a><a class="dk-btn alt" href="https://www.youtube.com/@Invariance_Tech" target="_blank" rel="noopener">YouTube ↗</a><a class="dk-btn alt" href="https://x.com/Invariance_Tech" target="_blank" rel="noopener">X ↗</a></div>
+  </section>
+</div>"""
+    out = page('About · Technical Invariance Authority',
+               'What the Technical Invariance Authority stands for: the communist left, the invariance of Marxism, and the design of the archive.',
+               '/about/', body, css=ABOUT_CSS, script=False, active='About')
+    d = ROOT / 'about'
     d.mkdir(exist_ok=True)
     (d / 'index.html').write_text(out, encoding='utf-8')
 
@@ -3542,6 +3633,7 @@ def main():
     build_home(authors, works, cols, nm)
     build_watch()
     build_dispatches()
+    build_about()
     build_arcade()
     build_404()
     build_shop()

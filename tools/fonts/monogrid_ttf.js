@@ -10,10 +10,80 @@ var MG = (function () {
 
   function unit(st) { return Math.floor(1000 / (st.capRows + st.descRows + 1)); }
 
+  /* Without a pixel gap, merge the cells of a glyph into clean outlines: each cell is four quarter
+     triangles meeting at its centre, a half-square is two of them, and only edges that no two
+     quarters share are kept. Works on a half-unit grid, y down. */
+  var QUARTERS = { '#': ['t', 'r', 'b', 'l'], '7': ['t', 'l'], '9': ['t', 'r'], '3': ['r', 'b'], '1': ['b', 'l'] };
+  function mergedLoops(rows) {
+    var edges = {}, key = function (a, b) { return a[0] + ',' + a[1] + '>' + b[0] + ',' + b[1]; };
+    function add(a, b) {
+      var rk = key(b, a);
+      if (edges[rk]) { delete edges[rk]; return; }
+      edges[key(a, b)] = [a, b];
+    }
+    for (var r = 0; r < rows.length; r++) for (var c = 0; c < rows[r].length; c++) {
+      var q = QUARTERS[rows[r][c]]; if (!q) continue;
+      var X = 2 * c, Y = 2 * r, C = [X + 1, Y + 1], TL = [X, Y], TR = [X + 2, Y], BR = [X + 2, Y + 2], BL = [X, Y + 2];
+      q.forEach(function (s) {
+        var tri = s === 't' ? [TL, TR, C] : s === 'r' ? [TR, BR, C] : s === 'b' ? [BR, BL, C] : [BL, TL, C];
+        add(tri[0], tri[1]); add(tri[1], tri[2]); add(tri[2], tri[0]);
+      });
+    }
+    var from = {};
+    Object.keys(edges).forEach(function (k) { var e = edges[k], s = e[0].join(); (from[s] = from[s] || []).push(e); });
+    var loops = [];
+    Object.keys(edges).forEach(function () {});
+    var left = Object.keys(edges).length;
+    while (left > 0) {
+      var startKey = Object.keys(from).find(function (s) { return from[s].length; });
+      if (!startKey) break;
+      var e = from[startKey].pop(); left--;
+      var loop = [e[0]], cur = e[1];
+      var guard = 0;
+      while (cur.join() !== loop[0].join() && guard++ < 10000) {
+        loop.push(cur);
+        var outs = from[cur.join()];
+        if (!outs || !outs.length) break;
+        var prev = loop[loop.length - 2], best = 0;
+        if (outs.length > 1) {
+          // at a pinch point take the sharpest right turn so loops stay simple
+          var din = Math.atan2(cur[1] - prev[1], cur[0] - prev[0]), bestA = 99;
+          outs.forEach(function (o, i) {
+            var a = Math.atan2(o[1][1] - cur[1], o[1][0] - cur[0]) - din;
+            while (a <= -Math.PI) a += 2 * Math.PI; while (a > Math.PI) a -= 2 * Math.PI;
+            var turn = -a; if (turn < bestA) { bestA = turn; best = i; }
+          });
+        }
+        var nx = outs.splice(best, 1)[0]; left--;
+        cur = nx[1];
+      }
+      // drop points in the middle of straight runs
+      var clean = loop.filter(function (p, i) {
+        var a = loop[(i - 1 + loop.length) % loop.length], b = loop[(i + 1) % loop.length];
+        return (p[0] - a[0]) * (b[1] - p[1]) - (p[1] - a[1]) * (b[0] - p[0]) !== 0;
+      });
+      if (clean.length >= 3) loops.push(clean);
+    }
+    return loops;
+  }
+
   /* cell shapes of one glyph in font units, y up, baseline 0 */
   function glyphPolys(st, rows) {
     var u = unit(st), out = [];
     var off = st.spacing * u / 2, gap = st.gap, tan = Math.tan(st.slant * Math.PI / 180);
+    if (!(gap > 0)) {
+      var loops = mergedLoops(rows).map(function (lp) {
+        return lp.map(function (p) {
+          var x = off + p[0] / 2 * u, y = (st.capRows - p[1] / 2) * u;
+          return [Math.round(x + y * tan), Math.round(y)];
+        });
+      });
+      if (!loops.length) return [];
+      // outer outlines clockwise, counters the other way: flip all if the largest runs the wrong way
+      var big = loops.reduce(function (m, l) { return Math.abs(area(l)) > Math.abs(area(m)) ? l : m; }, loops[0]);
+      if (area(big) > 0) loops = loops.map(function (l) { return l.slice().reverse(); });
+      return loops;
+    }
     for (var r = 0; r < rows.length; r++) {
       for (var c = 0; c < rows[r].length; c++) {
         var ch = rows[r][c];

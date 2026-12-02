@@ -150,7 +150,7 @@ def footer():
   <div class="dk-foot-in">
     <p class="dk-foot-n"><img src="/assets/emblem_globe.webp" alt="" width="54" height="28"><span>Technical Invariance Authority</span></p>
     <p class="dk-foot-s">An open archive of world Marxism. Texts are in the public domain or under free licences.</p>
-    <nav aria-label="Elsewhere" class="dk-foot-nav"><a href="/archive/">Archive</a><a href="/atlas/">Atlas</a><a href="/watch/">Watch</a><a href="/dispatches/">Dispatches</a><a href="/arcade/">Arcade</a><a href="/#posters">Posters</a><a href="/shop/">Shop</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a><a href="https://technicalinvariance.substack.com" rel="noopener">Substack ↗</a></nav>
+    <nav aria-label="Elsewhere" class="dk-foot-nav"><a href="/archive/">Archive</a><a href="/atlas/">Atlas</a><a href="/watch/">Watch</a><a href="/dispatches/">Dispatches</a><a href="/arcade/">Arcade</a><a href="/#posters">Posters</a><a href="/shop/">Shop</a><a href="/about/">About</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a><a href="https://technicalinvariance.substack.com" rel="noopener">Substack ↗</a></nav>
   </div>
 </footer>"""
 
@@ -160,7 +160,7 @@ FRAME = (f'<div class="dk-frame" aria-hidden="true">{corner_svg("tl")}{corner_sv
 
 
 # ---------------------------------------------------------------- the stylesheet
-CSS = r"""@font-face { font-family: "Monogrid"; src: url("/assets/fonts/Monogrid.woff") format("woff"), url("/assets/fonts/Monogrid.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+CSS = r"""@font-face { font-family: "Monogrid"; src: url("/assets/fonts/Monogrid.woff?v=2") format("woff"), url("/assets/fonts/Monogrid.ttf?v=2") format("truetype"); font-weight: 100 900; font-display: swap; }
 
 :root { --bg: #000000; --red: #FF2A2A; --dim: #D9605A; --line: #5C0D0D; --faint: #3A0808; --slab: #1C0303; --panel: #0B0101; --ivory: #F2ECE4;
   --font: Rajdhani, 'Arial Narrow', 'Roboto Condensed', sans-serif; --step: polygon(0 8px, 8px 8px, 8px 0, calc(100% - 8px) 0, calc(100% - 8px) 8px, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 8px), 0 calc(100% - 8px)); }
@@ -648,6 +648,14 @@ html .dk-btn, html .btn, html .rd-chip, html .rd-grp, html .rd-find input, html 
 html .dk-btn.alt, html .rd-chip, html .rd-find input, html .dk-find, html .at-view { background-image: linear-gradient(225deg, transparent 0 6.1px, var(--cut-edge, #4A403C) 6.1px 7.6px, transparent 7.6px) !important; background-repeat: no-repeat !important; background-origin: border-box !important; }
 html .rd-chip, html .rd-find input, html .dk-find { --cut-edge: var(--line); }
 html .rd-chip:hover, html .rd-chip[aria-expanded="true"], html .dk-btn.alt:hover { --cut-edge: var(--ink); }
+
+
+/* Monogrid, our own grid font, for headings and the interface; reading text stays in the serif */
+:root { --head: 'Monogrid', ui-monospace, monospace; --font: 'Monogrid', ui-monospace, monospace; }
+h1, h2, h3, h4, .dk-h1, .rd-h1, .hm-h1, .au-h1, .dk-sh h2, .dk-sh h1, .dh { font-stretch: normal !important; font-weight: 400 !important; letter-spacing: 0 !important; }
+html .dk-logo span, html .dk-foot-n span { font-family: 'Monogrid', ui-monospace, monospace !important; text-transform: uppercase !important; letter-spacing: 0.02em !important; font-weight: 400 !important; }
+.dk-btn, .btn, .dk-nav a, .chip, .dk-find { letter-spacing: 0 !important; }
+@media (max-width: 760px) { html body .hm-h1, html body .hm-t .hm-h1 { font-size: clamp(34px, 10.5vw, 52px) !important; line-height: 0.95 !important; } html .dk-logo span { font-size: 12px !important; } }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; } }
 """
