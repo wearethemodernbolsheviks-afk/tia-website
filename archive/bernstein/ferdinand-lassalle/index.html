@@ -11,6 +11,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon_512.png?v=3">
 <link rel="apple-touch-icon" href="/assets/favicon_180.png?v=3">
 <link rel="manifest" href="/manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="TIA Archive: new texts" href="/feed.xml">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TIA">
@@ -20,7 +21,7 @@
 <meta property="og:title" content="Ferdinand Lassalle: Eine Würdigung des Lehrers und Kämpfers · Eduard Bernstein · TIA Archive">
 <meta property="og:description" content="Full text of Ferdinand Lassalle: Eine Würdigung des Lehrers und Kämpfers (1919) by Eduard Bernstein. Berlin, Paul Cassirer, 1919. Free to read, listen to and download.">
 <meta property="og:url" content="https://invariancetech.info/archive/bernstein/ferdinand-lassalle/">
-<meta property="og:image" content="https://invariancetech.info/assets/og_tia.png">
+<meta property="og:image" content="https://invariancetech.info/assets/og_tia_v2.png">
 <link rel="alternate" type="application/rss+xml" title="TIA Dispatches" href="https://technicalinvariance.substack.com/feed">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -30,6 +31,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=Rajdhani:wght@500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/deco.css?v=d1d1d5ed">
+<link rel="stylesheet" href="/assets/study.css?v=8c4dd65f">
 <link rel="stylesheet" href="/assets/reader.css?v=7e48af94">
 <script>try{var r=localStorage.getItem('tia-read');if(r==='paper'||r==='ivory')document.documentElement.setAttribute('data-read',r);var z=parseInt(localStorage.getItem('tia-size'),10);if(z>=15&&z<=29)document.documentElement.style.setProperty('--rd-size',z+'px')}catch(e){}</script>
 </head>
@@ -72,7 +74,8 @@
       <span class="rd-mini-l"></span>
       <span class="rd-time" id="rd-time"></span>
       <span id="rd-rate" class="tts-only"></span>
-      <span class="rd-vw tts-only"><button type="button" class="rd-chip" data-a="voice" aria-expanded="false" aria-controls="rd-vpop">Voice</button><span class="rd-vpop" id="rd-vpop" hidden><label for="rd-voice">Voice</label><select id="rd-voice"></select></span></span>
+      <button type="button" class="rd-chip tts-only" data-sleep aria-pressed="false" title="Sleep timer">Sleep</button>
+      <span class="rd-vw tts-only"><button type="button" class="rd-chip" data-a="voice" aria-expanded="false" aria-controls="rd-vpop">Voice</button><span class="rd-vpop" id="rd-vpop" hidden><label for="rd-voice">Voice</label><select id="rd-voice"></select><label class="rd-auto"><input type="checkbox" id="rd-auto"> Go on to the next text at the end</label></span></span>
       <button type="button" class="rd-ib" data-a="bm" aria-pressed="false" aria-label="Bookmark this paragraph"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button>
     </div>
   </div>
@@ -87,7 +90,9 @@
         <ol class="rd-hits" id="rd-hits" aria-label="Search results" hidden></ol>
         <div class="rd-grp" role="group" aria-label="Text size"><button type="button" data-a="smaller" aria-label="Smaller text">A−</button><button type="button" data-a="bigger" aria-label="Larger text">A+</button></div>
         <div class="rd-grp" id="rd-mode" role="group" aria-label="Reading colours"><button type="button" data-m="red" aria-pressed="true">Red</button><button type="button" data-m="ivory" aria-pressed="false">Ivory</button><button type="button" data-m="paper" aria-pressed="false">Paper</button></div>
+        <div class="rd-grp rd-view" id="rd-view" role="group" aria-label="Reading view"><button type="button" data-v="focus" aria-pressed="false" title="Focus mode (F)">Focus</button><button type="button" data-v="pages" aria-pressed="false" title="Turn pages instead of scrolling">Pages</button><button type="button" data-v="justify" aria-pressed="false" title="Justified text with hyphenation">Justify</button></div>
       </div>
+      <div class="st-week" data-week aria-label="Your reading this week"></div>
       <div class="rd-legend" id="rd-legend"></div>
     </div>
   </section><nav class="rd-mine" id="rd-mine" aria-label="Your texts" hidden><p class="lb"><i class="dm" aria-hidden="true"></i>Your texts</p><ul></ul></nav><nav class="ent" aria-label="In this text"><p class="lb"><i class="dm" aria-hidden="true"></i>In this text</p><p class="ent-k">People</p><ul><li style="--c: #F3EDE5"><a href="/archive/lassalle/">Ferdinand Lassalle</a><button type="button" class="ent-j" data-at="p2 p3 p33 p35 p37 p39 p40 p41 p42 p43 p45 p46 p47 p48 p49 p50 p51 p52 p54 p55 p57 p58 p59 p60 p61 p64 p65 p66 p67 p69 p70 p73 p74 p81 p87 p92 p93 p95 p96 p97 p98 p99 p100 p102 p110 p111 p112 p114 p117 p118 p120 p121 p125 p131 p132 p133 p134 p137 p142 p143 p148 p151 p152 p153 p154 p155 p156 p158 p159 p162 p163 p165 p166 p170 p171 p172 p173 p175 p176 p177 p179 p180 p183 p184 p185 p189 p190 p191 p198 p200 p201 p202 p203 p204 p205 p206 p209 p210 p211 p212 p213 p214 p218 p219 p220 p221 p222 p223 p224 p225 p226 p227 p228 p229 p230 p237 p238 p243 p244 p245 p246 p247 p249 p250 p251 p252 p253 p254 p255 p256 p257 p258 p259 p261 p264 p265 p267 p268 p271 p272 p273 p275 p279 p281 p289 p290 p291 p294 p295 p296 p297 p298 p300 p301 p309 p311 p313 p314 p317 p318 p319 p320 p321 p322 p324 p325 p326 p328 p329 p331 p335 p337 p342 p343 p344 p345 p346 p347 p351 p352 p353 p355 p362 p363 p366 p367 p368 p369 p370 p371 p372 p373 p379 p380 p383 p386 p387 p388 p389 p390" aria-label="Find Ferdinand Lassalle in the text">562</button></li><li style="--c: #FF2A2A"><a href="/archive/marx/">Karl Marx</a><button type="button" class="ent-j" data-at="p16 p42 p48 p51 p54 p55 p93 p95 p97 p98 p112 p113 p114 p117 p118 p121 p127 p128 p133 p134 p142 p143 p149 p152 p153 p154 p166 p179 p180 p229 p230 p243 p244 p245 p247 p249 p275 p276 p277 p281 p298 p329 p368 p393" aria-label="Find Karl Marx in the text">91</button></li><li style="--c: #FF2A2A"><a href="/archive/engels/">Friedrich Engels</a><button type="button" class="ent-j" data-at="p95 p97 p98 p118 p121 p133 p134 p142 p150 p153 p159 p168 p190 p193 p195 p229 p234 p243 p244 p245" aria-label="Find Friedrich Engels in the text">27</button></li><li style="--c: #F3EDE5"><a href="/archive/hegel/">G. W. F. Hegel</a><button type="button" class="ent-j" data-at="p41 p58 p202 p203" aria-label="Find G. W. F. Hegel in the text">11</button></li><li style="--c: #F2C14E"><a href="/archive/bernstein/">Eduard Bernstein</a><button type="button" class="ent-j" data-at="p5 p330" aria-label="Find Eduard Bernstein in the text">2</button></li><li style="--c: #FF4FA3"><a href="/archive/liebknecht/">Karl Liebknecht</a><button type="button" class="ent-j" data-at="p54" aria-label="Find Karl Liebknecht in the text">1</button></li><li style="--c: #4DA3FF"><a href="/archive/ricardo/">David Ricardo</a><button type="button" class="ent-j" data-at="p318" aria-label="Find David Ricardo in the text">1</button></li><li style="--c: #B5ADA8"><a href="/archive/proudhon/">Pierre-Joseph Proudhon</a><button type="button" class="ent-j" data-at="p376" aria-label="Find Pierre-Joseph Proudhon in the text">1</button></li></ul><p class="ent-k">Places</p><ul><li style="--c: #F2C14E"><a href="/atlas/#e-1918-the-german-revolution">Berlin</a><button type="button" class="ent-j" data-at="p48 p49 p53 p57 p65 p74 p96 p143 p151 p177 p179 p180 p243 p244 p246 p247 p248 p256 p271 p275 p279 p281 p282 p286 p287 p299 p301 p375 p394 p412 p414 p415 p437 p450 p462 p476" aria-label="Find Berlin in the text">44</button></li><li style="--c: #F2C14E"><a href="/atlas/#e-1847-the-communist-league-is-founded">London</a><button type="button" class="ent-j" data-at="p1 p11 p48 p55 p95 p245 p247 p275 p277 p278 p281" aria-label="Find London in the text">12</button></li><li style="--c: #F2C14E"><a href="/atlas/#e-1789-the-storming-of-the-bastille">Paris</a><button type="button" class="ent-j" data-at="p11 p12 p42 p55 p128 p346" aria-label="Find Paris in the text">9</button></li><li style="--c: #F2C14E"><a href="/atlas/#e-1923-the-hamburg-uprising">Hamburg</a><button type="button" class="ent-j" data-at="p383 p387 p388 p471 p475 p487 p490" aria-label="Find Hamburg in the text">8</button></li><li style="--c: #F2C14E"><a href="/atlas/#e-1907-the-stuttgart-congress">Stuttgart</a><button type="button" class="ent-j" data-at="p97" aria-label="Find Stuttgart in the text">1</button></li></ul><p class="ent-n">Tap a number to step through the passages.</p></nav></aside>
@@ -663,13 +668,14 @@ Mein Ernst, beschlossene Sache war es nie!”</p>
   <div class="dk-foot-in">
     <p class="dk-foot-n"><img src="/assets/emblem_globe.webp" alt="" width="54" height="28"><span>Technical Invariance Authority</span></p>
     <p class="dk-foot-s">An open archive of world Marxism. Texts are in the public domain or under free licences.</p>
-    <nav aria-label="Elsewhere" class="dk-foot-nav"><a href="/archive/">Archive</a><a href="/atlas/">Atlas</a><a href="/watch/">Watch</a><a href="/dispatches/">Dispatches</a><a href="/arcade/">Arcade</a><a href="/#posters">Posters</a><a href="/shop/">Shop</a><a href="/about/">About</a><a href="/app/">App</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a><a href="https://technicalinvariance.substack.com" rel="noopener">Substack ↗</a></nav>
+    <nav aria-label="Elsewhere" class="dk-foot-nav"><a href="/archive/">Archive</a><a href="/atlas/">Atlas</a><a href="/watch/">Watch</a><a href="/dispatches/">Dispatches</a><a href="/arcade/">Arcade</a><a href="/#posters">Posters</a><a href="/shop/">Shop</a><a href="/timeline/">Timeline</a><a href="/circle/">Reading circles</a><a href="/about/">About</a><a href="/app/">App</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a><a href="https://technicalinvariance.substack.com" rel="noopener">Substack ↗</a></nav>
   </div>
 </footer>
 </div>
 <script src="/assets/archive.js?v=72f0db19" defer></script>
 <script src="/assets/deco.js?v=f78a4453" defer></script>
 <script src="/assets/app.js?v=da62e346" defer></script>
-<script src="/assets/tia-reader.js?v=ebfd2ffb" defer></script>
+<script src="/assets/tia-reader.js?v=f9542b61" defer></script>
+<script src="/assets/study.js?v=5e491006" defer></script>
 </body>
 </html>

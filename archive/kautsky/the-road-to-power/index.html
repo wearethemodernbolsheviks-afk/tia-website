@@ -11,6 +11,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon_512.png?v=3">
 <link rel="apple-touch-icon" href="/assets/favicon_180.png?v=3">
 <link rel="manifest" href="/manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="TIA Archive: new texts" href="/feed.xml">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TIA">
@@ -20,7 +21,7 @@
 <meta property="og:title" content="The Road to Power · Karl Kautsky · TIA Archive">
 <meta property="og:description" content="Full text of The Road to Power (1909) by Karl Kautsky. Translated by A. M. Simons. Chicago, Samuel A. Bloch, 1909. Free to read, listen to and download.">
 <meta property="og:url" content="https://invariancetech.info/archive/kautsky/the-road-to-power/">
-<meta property="og:image" content="https://invariancetech.info/assets/og_tia.png">
+<meta property="og:image" content="https://invariancetech.info/assets/og_tia_v2.png">
 <link rel="alternate" type="application/rss+xml" title="TIA Dispatches" href="https://technicalinvariance.substack.com/feed">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -30,6 +31,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=Rajdhani:wght@500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/deco.css?v=d1d1d5ed">
+<link rel="stylesheet" href="/assets/study.css?v=8c4dd65f">
 <link rel="stylesheet" href="/assets/reader.css?v=7e48af94">
 <script>try{var r=localStorage.getItem('tia-read');if(r==='paper'||r==='ivory')document.documentElement.setAttribute('data-read',r);var z=parseInt(localStorage.getItem('tia-size'),10);if(z>=15&&z<=29)document.documentElement.style.setProperty('--rd-size',z+'px')}catch(e){}</script>
 </head>
@@ -72,7 +74,8 @@
       <span class="rd-mini-l"></span>
       <span class="rd-time" id="rd-time"></span>
       <span id="rd-rate" class="tts-only"></span>
-      <span class="rd-vw tts-only"><button type="button" class="rd-chip" data-a="voice" aria-expanded="false" aria-controls="rd-vpop">Voice</button><span class="rd-vpop" id="rd-vpop" hidden><label for="rd-voice">Voice</label><select id="rd-voice"></select></span></span>
+      <button type="button" class="rd-chip tts-only" data-sleep aria-pressed="false" title="Sleep timer">Sleep</button>
+      <span class="rd-vw tts-only"><button type="button" class="rd-chip" data-a="voice" aria-expanded="false" aria-controls="rd-vpop">Voice</button><span class="rd-vpop" id="rd-vpop" hidden><label for="rd-voice">Voice</label><select id="rd-voice"></select><label class="rd-auto"><input type="checkbox" id="rd-auto"> Go on to the next text at the end</label></span></span>
       <button type="button" class="rd-ib" data-a="bm" aria-pressed="false" aria-label="Bookmark this paragraph"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button>
     </div>
   </div>
@@ -87,7 +90,9 @@
         <ol class="rd-hits" id="rd-hits" aria-label="Search results" hidden></ol>
         <div class="rd-grp" role="group" aria-label="Text size"><button type="button" data-a="smaller" aria-label="Smaller text">A−</button><button type="button" data-a="bigger" aria-label="Larger text">A+</button></div>
         <div class="rd-grp" id="rd-mode" role="group" aria-label="Reading colours"><button type="button" data-m="red" aria-pressed="true">Red</button><button type="button" data-m="ivory" aria-pressed="false">Ivory</button><button type="button" data-m="paper" aria-pressed="false">Paper</button></div>
+        <div class="rd-grp rd-view" id="rd-view" role="group" aria-label="Reading view"><button type="button" data-v="focus" aria-pressed="false" title="Focus mode (F)">Focus</button><button type="button" data-v="pages" aria-pressed="false" title="Turn pages instead of scrolling">Pages</button><button type="button" data-v="justify" aria-pressed="false" title="Justified text with hyphenation">Justify</button></div>
       </div>
+      <div class="st-week" data-week aria-label="Your reading this week"></div>
       <div class="rd-legend" id="rd-legend"></div>
     </div>
   </section><nav class="toc" aria-label="Contents"><p class="lb"><i class="dm" aria-hidden="true"></i>Contents · 9</p><ol><li><a href="#p3"><i class="k" aria-hidden="true"></i><span class="x">CHAPTER I THE CONQUEST OF POLITICAL POWER</span><span class="t"></span></a></li><li><a href="#p41"><i class="k" aria-hidden="true"></i><span class="x">CHAPTER II PROPHECIES OF THE REVOLUTION</span><span class="t"></span></a></li><li><a href="#p91"><i class="k" aria-hidden="true"></i><span class="x">CHAPTER III GROWING GRADUALLY INTO THE CO-OPERATIVE COMMONWEALTH</span><span class="t"></span></a></li><li><a href="#p125"><i class="k" aria-hidden="true"></i><span class="x">CHAPTER IV ECONOMIC EVOLUTION AND THE WILL</span><span class="t"></span></a></li><li><a href="#p175"><i class="k" aria-hidden="true"></i><span class="x">CHAPTER V NEITHER REVOLUTION NOR LEGALITY “AT ANY PRICE”</span><span class="t"></span></a></li><li><a href="#p226"><i class="k" aria-hidden="true"></i><span class="x">CHAPTER VI THE GROWTH OF REVOLUTIONARY ELEMENTS</span><span class="t"></span></a></li><li><a href="#p278"><i class="k" aria-hidden="true"></i><span class="x">CHAPTER VII THE SOFTENING OF CLASS ANTAGONISMS</span><span class="t"></span></a></li><li><a href="#p324"><i class="k" aria-hidden="true"></i><span class="x">CHAPTER VIII THE SHARPENING OF CLASS ANTAGONISMS</span><span class="t"></span></a></li><li><a href="#p415"><i class="k" aria-hidden="true"></i><span class="x">CHAPTER IX A NEW PERIOD OF REVOLUTION</span><span class="t"></span></a></li></ol></nav><nav class="rd-mine" id="rd-mine" aria-label="Your texts" hidden><p class="lb"><i class="dm" aria-hidden="true"></i>Your texts</p><ul></ul></nav><nav class="ent" aria-label="In this text"><p class="lb"><i class="dm" aria-hidden="true"></i>In this text</p><p class="ent-k">People</p><ul><li style="--c: #FF2A2A"><a href="/archive/engels/">Friedrich Engels</a><button type="button" class="ent-j" data-at="p7 p8 p13 p18 p21 p22 p23 p24 p30 p33 p37 p43 p46 p47 p49 p50 p51 p53 p76 p78 p82 p98 p177 p222 p229 p279 p396 p398 p454 p498" aria-label="Find Friedrich Engels in the text">38</button></li><li style="--c: #FF2A2A"><a href="/archive/marx/">Karl Marx</a><button type="button" class="ent-j" data-at="p7 p8 p13 p18 p21 p22 p30 p33 p37 p43 p45 p53 p98 p113 p120 p121 p126 p127 p225 p229 p396 p478 p498" aria-label="Find Karl Marx in the text">28</button></li><li style="--c: #F3EDE5"><a href="/archive/kautsky/">Karl Kautsky</a><button type="button" class="ent-j" data-at="p1 p49 p50 p177" aria-label="Find Karl Kautsky in the text">5</button></li><li style="--c: #B5ADA8"><a href="/archive/proudhon/">Pierre-Joseph Proudhon</a><button type="button" class="ent-j" data-at="p7 p44 p45" aria-label="Find Pierre-Joseph Proudhon in the text">3</button></li><li style="--c: #34CFB0"><a href="/archive/blanqui/">Auguste Blanqui</a><button type="button" class="ent-j" data-at="p8" aria-label="Find Auguste Blanqui in the text">2</button></li><li style="--c: #F2C14E"><a href="/archive/bernstein/">Eduard Bernstein</a><button type="button" class="ent-j" data-at="p49 p120" aria-label="Find Eduard Bernstein in the text">2</button></li><li style="--c: #B48CFF"><a href="/archive/kant/">Immanuel Kant</a><button type="button" class="ent-j" data-at="p120 p148" aria-label="Find Immanuel Kant in the text">2</button></li><li style="--c: #34CFB0"><a href="/archive/fourier/">Charles Fourier</a><button type="button" class="ent-j" data-at="p7" aria-label="Find Charles Fourier in the text">1</button></li><li style="--c: #FF4FA3"><a href="/archive/liebknecht/">Karl Liebknecht</a><button type="button" class="ent-j" data-at="p53" aria-label="Find Karl Liebknecht in the text">1</button></li></ul><p class="ent-k">Places</p><ul><li style="--c: #F2C14E"><a href="/atlas/#e-1886-the-haymarket-affair">Chicago</a><button type="button" class="ent-j" data-at="p1 p207 p209" aria-label="Find Chicago in the text">3</button></li><li style="--c: #F2C14E"><a href="/atlas/#e-1918-the-german-revolution">Berlin</a><button type="button" class="ent-j" data-at="p48 p68" aria-label="Find Berlin in the text">2</button></li><li style="--c: #F2C14E"><a href="/atlas/#e-1789-the-storming-of-the-bastille">Paris</a><button type="button" class="ent-j" data-at="p202 p240" aria-label="Find Paris in the text">2</button></li><li style="--c: #F2C14E"><a href="/atlas/#e-1935-the-communist-uprising-in-brazil">Natal</a><button type="button" class="ent-j" data-at="p301" aria-label="Find Natal in the text">1</button></li><li style="--c: #F2C14E"><a href="/atlas/#e-1865-the-abolition-of-slavery-in-the-united-s">Washington</a><button type="button" class="ent-j" data-at="p355" aria-label="Find Washington in the text">1</button></li></ul><p class="ent-n">Tap a number to step through the passages.</p></nav></aside>
@@ -663,13 +668,14 @@ Total · 4,607 · 9,356 · 28,193</p>
   <div class="dk-foot-in">
     <p class="dk-foot-n"><img src="/assets/emblem_globe.webp" alt="" width="54" height="28"><span>Technical Invariance Authority</span></p>
     <p class="dk-foot-s">An open archive of world Marxism. Texts are in the public domain or under free licences.</p>
-    <nav aria-label="Elsewhere" class="dk-foot-nav"><a href="/archive/">Archive</a><a href="/atlas/">Atlas</a><a href="/watch/">Watch</a><a href="/dispatches/">Dispatches</a><a href="/arcade/">Arcade</a><a href="/#posters">Posters</a><a href="/shop/">Shop</a><a href="/about/">About</a><a href="/app/">App</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a><a href="https://technicalinvariance.substack.com" rel="noopener">Substack ↗</a></nav>
+    <nav aria-label="Elsewhere" class="dk-foot-nav"><a href="/archive/">Archive</a><a href="/atlas/">Atlas</a><a href="/watch/">Watch</a><a href="/dispatches/">Dispatches</a><a href="/arcade/">Arcade</a><a href="/#posters">Posters</a><a href="/shop/">Shop</a><a href="/timeline/">Timeline</a><a href="/circle/">Reading circles</a><a href="/about/">About</a><a href="/app/">App</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a><a href="https://technicalinvariance.substack.com" rel="noopener">Substack ↗</a></nav>
   </div>
 </footer>
 </div>
 <script src="/assets/archive.js?v=72f0db19" defer></script>
 <script src="/assets/deco.js?v=f78a4453" defer></script>
 <script src="/assets/app.js?v=da62e346" defer></script>
-<script src="/assets/tia-reader.js?v=ebfd2ffb" defer></script>
+<script src="/assets/tia-reader.js?v=f9542b61" defer></script>
+<script src="/assets/study.js?v=5e491006" defer></script>
 </body>
 </html>

@@ -11,6 +11,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon_512.png?v=3">
 <link rel="apple-touch-icon" href="/assets/favicon_180.png?v=3">
 <link rel="manifest" href="/manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="TIA Archive: new texts" href="/feed.xml">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TIA">
@@ -20,7 +21,7 @@
 <meta property="og:title" content="The app · Technical Invariance Authority">
 <meta property="og:description" content="Install the Technical Invariance Authority archive as an app on your phone or computer, and save texts to read offline.">
 <meta property="og:url" content="https://invariancetech.info/app/">
-<meta property="og:image" content="https://invariancetech.info/assets/og_tia.png">
+<meta property="og:image" content="https://invariancetech.info/assets/og_tia_v2.png">
 <link rel="alternate" type="application/rss+xml" title="TIA Dispatches" href="https://technicalinvariance.substack.com/feed">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -30,6 +31,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=Rajdhani:wght@500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/deco.css?v=d1d1d5ed">
+<link rel="stylesheet" href="/assets/study.css?v=8c4dd65f">
 <style>
 
 .ap-wrap { max-width: 1100px; margin: 0 auto; }
@@ -113,8 +115,34 @@
       <div class="ap-step" style="--c: #34CFB0"><b>Always up to date</b><p>With a connection the app loads the current site, new texts and all. There is nothing to update by hand and no account to make.</p></div>
     </div>
   </section>
+  <section class="dk-sec ap-wrap" id="today">
+    <div class="dk-sh" style="--c: #FF2A2A"><span class="no" aria-hidden="true">03</span><h2>Today's reading</h2><p class="dk-sh-l">A new passage from the archive every day.</p></div>
+    <aside class="dly" data-daily hidden aria-label="Today's reading">
+  <span class="lab">Today's reading</span>
+  <blockquote data-q></blockquote>
+  <p class="src" data-src></p>
+  <a class="go" data-go href="/archive/">Continue in the full text →</a>
+</aside>
+  </section>
+  <section class="dk-sec ap-wrap" id="reading">
+    <div class="dk-sh" style="--c: #4DA3FF"><span class="no" aria-hidden="true">04</span><h2>Your reading</h2><p class="dk-sh-l">Time spent reading this week, and the texts you have started and finished. Kept on this device.</p></div>
+    <div class="st-week" data-week></div>
+    <div id="app-shelf"></div>
+  </section>
+  <section class="dk-sec ap-wrap" id="highlights">
+    <div class="dk-sh" style="--c: #F2C14E"><span class="no" aria-hidden="true">05</span><h2>Your highlights</h2><p class="dk-sh-l">Select any passage in a text to highlight it, add a note or make a quote card.</p></div>
+    <div id="app-hl"><div data-acts hidden><button type="button" class="dk-btn alt" data-export="md">Export as Markdown</button><button type="button" class="dk-btn alt" data-export="txt">Export as text</button></div><div data-list></div><p data-empty>No highlights yet. Select a passage in any text and pick a colour.</p></div>
+  </section>
+  <section class="dk-sec ap-wrap" id="together">
+    <div class="dk-sh" style="--c: #34CFB0"><span class="no" aria-hidden="true">06</span><h2>Read together</h2><p class="dk-sh-l">Reading circles and new texts.</p></div>
+    <div class="ap-steps">
+      <div class="ap-step" style="--c: #34CFB0"><b>Reading circles</b><p>Pick a text and a pace, and send the link to your group. Everyone follows the same schedule.</p><p><a class="dk-btn alt" href="/circle/">Start a circle</a></p></div>
+      <div class="ap-step" style="--c: #B48CFF"><b>New texts by email</b><p>Our Substack sends dispatches and news of texts added to the archive.</p><p><a class="dk-btn alt" href="https://technicalinvariance.substack.com/subscribe" target="_blank" rel="noopener">Subscribe ↗</a></p></div>
+      <div class="ap-step" style="--c: #F2C14E"><b>Feed</b><p>Follow new full texts in any feed reader.</p><p><a class="dk-btn alt" href="/feed.xml">RSS feed</a></p></div>
+    </div>
+  </section>
   <section class="dk-sec ap-wrap" id="saved">
-    <div class="dk-sh" style="--c: #34CFB0"><span class="no" aria-hidden="true">03</span><h2>Your saved texts</h2><p class="dk-sh-l">Kept on this device for reading without a connection.</p></div>
+    <div class="dk-sh" style="--c: #34CFB0"><span class="no" aria-hidden="true">07</span><h2>Your saved texts</h2><p class="dk-sh-l">Kept on this device for reading without a connection.</p></div>
     <div id="app-saved"><ul></ul><p data-empty>Nothing saved yet. Open a text and press <strong>Save offline</strong>.</p></div>
   </section>
 </div>
@@ -123,11 +151,12 @@
   <div class="dk-foot-in">
     <p class="dk-foot-n"><img src="/assets/emblem_globe.webp" alt="" width="54" height="28"><span>Technical Invariance Authority</span></p>
     <p class="dk-foot-s">An open archive of world Marxism. Texts are in the public domain or under free licences.</p>
-    <nav aria-label="Elsewhere" class="dk-foot-nav"><a href="/archive/">Archive</a><a href="/atlas/">Atlas</a><a href="/watch/">Watch</a><a href="/dispatches/">Dispatches</a><a href="/arcade/">Arcade</a><a href="/#posters">Posters</a><a href="/shop/">Shop</a><a href="/about/">About</a><a href="/app/">App</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a><a href="https://technicalinvariance.substack.com" rel="noopener">Substack ↗</a></nav>
+    <nav aria-label="Elsewhere" class="dk-foot-nav"><a href="/archive/">Archive</a><a href="/atlas/">Atlas</a><a href="/watch/">Watch</a><a href="/dispatches/">Dispatches</a><a href="/arcade/">Arcade</a><a href="/#posters">Posters</a><a href="/shop/">Shop</a><a href="/timeline/">Timeline</a><a href="/circle/">Reading circles</a><a href="/about/">About</a><a href="/app/">App</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a><a href="https://technicalinvariance.substack.com" rel="noopener">Substack ↗</a></nav>
   </div>
 </footer>
 </div>
 <script src="/assets/deco.js?v=f78a4453" defer></script>
 <script src="/assets/app.js?v=da62e346" defer></script>
+<script src="/assets/study.js?v=5e491006" defer></script>
 </body>
 </html>

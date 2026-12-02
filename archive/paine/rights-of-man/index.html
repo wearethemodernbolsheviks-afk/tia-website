@@ -11,6 +11,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon_512.png?v=3">
 <link rel="apple-touch-icon" href="/assets/favicon_180.png?v=3">
 <link rel="manifest" href="/manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="TIA Archive: new texts" href="/feed.xml">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TIA">
@@ -20,7 +21,7 @@
 <meta property="og:title" content="Rights of Man · Thomas Paine · TIA Archive">
 <meta property="og:description" content="Full text of Rights of Man (1791–1792) by Thomas Paine. From The Writings of Thomas Paine, edited by Moncure Daniel Conway. New York, Putnam, 1894. Free to read, listen to and download.">
 <meta property="og:url" content="https://invariancetech.info/archive/paine/rights-of-man/">
-<meta property="og:image" content="https://invariancetech.info/assets/og_tia.png">
+<meta property="og:image" content="https://invariancetech.info/assets/og_tia_v2.png">
 <link rel="alternate" type="application/rss+xml" title="TIA Dispatches" href="https://technicalinvariance.substack.com/feed">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -30,6 +31,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=Rajdhani:wght@500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/deco.css?v=d1d1d5ed">
+<link rel="stylesheet" href="/assets/study.css?v=8c4dd65f">
 <link rel="stylesheet" href="/assets/reader.css?v=7e48af94">
 <script>try{var r=localStorage.getItem('tia-read');if(r==='paper'||r==='ivory')document.documentElement.setAttribute('data-read',r);var z=parseInt(localStorage.getItem('tia-size'),10);if(z>=15&&z<=29)document.documentElement.style.setProperty('--rd-size',z+'px')}catch(e){}</script>
 </head>
@@ -72,7 +74,8 @@
       <span class="rd-mini-l"></span>
       <span class="rd-time" id="rd-time"></span>
       <span id="rd-rate" class="tts-only"></span>
-      <span class="rd-vw tts-only"><button type="button" class="rd-chip" data-a="voice" aria-expanded="false" aria-controls="rd-vpop">Voice</button><span class="rd-vpop" id="rd-vpop" hidden><label for="rd-voice">Voice</label><select id="rd-voice"></select></span></span>
+      <button type="button" class="rd-chip tts-only" data-sleep aria-pressed="false" title="Sleep timer">Sleep</button>
+      <span class="rd-vw tts-only"><button type="button" class="rd-chip" data-a="voice" aria-expanded="false" aria-controls="rd-vpop">Voice</button><span class="rd-vpop" id="rd-vpop" hidden><label for="rd-voice">Voice</label><select id="rd-voice"></select><label class="rd-auto"><input type="checkbox" id="rd-auto"> Go on to the next text at the end</label></span></span>
       <button type="button" class="rd-ib" data-a="bm" aria-pressed="false" aria-label="Bookmark this paragraph"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button>
     </div>
   </div>
@@ -87,7 +90,9 @@
         <ol class="rd-hits" id="rd-hits" aria-label="Search results" hidden></ol>
         <div class="rd-grp" role="group" aria-label="Text size"><button type="button" data-a="smaller" aria-label="Smaller text">A−</button><button type="button" data-a="bigger" aria-label="Larger text">A+</button></div>
         <div class="rd-grp" id="rd-mode" role="group" aria-label="Reading colours"><button type="button" data-m="red" aria-pressed="true">Red</button><button type="button" data-m="ivory" aria-pressed="false">Ivory</button><button type="button" data-m="paper" aria-pressed="false">Paper</button></div>
+        <div class="rd-grp rd-view" id="rd-view" role="group" aria-label="Reading view"><button type="button" data-v="focus" aria-pressed="false" title="Focus mode (F)">Focus</button><button type="button" data-v="pages" aria-pressed="false" title="Turn pages instead of scrolling">Pages</button><button type="button" data-v="justify" aria-pressed="false" title="Justified text with hyphenation">Justify</button></div>
       </div>
+      <div class="st-week" data-week aria-label="Your reading this week"></div>
       <div class="rd-legend" id="rd-legend"></div>
     </div>
   </section><nav class="toc" aria-label="Contents"><p class="lb"><i class="dm" aria-hidden="true"></i>Contents · 15</p><ol><li><a href="#p14"><i class="k" aria-hidden="true"></i><span class="x">PAINE'S PREFACE TO THE ENGLISH EDITION</span><span class="t"></span></a></li><li><a href="#p24"><i class="k" aria-hidden="true"></i><span class="x">PAINE'S PREFACE TO THE FRENCH EDITION</span><span class="t"></span></a></li><li><a href="#p298"><i class="k" aria-hidden="true"></i><span class="x">OBSERVATIONS ON THE DECLARATION OF RIGHTS</span><span class="t"></span></a></li><li><a href="#p306"><i class="k" aria-hidden="true"></i><span class="x">MISCELLANEOUS CHAPTER</span><span class="t"></span></a></li><li><a href="#p384"><i class="k" aria-hidden="true"></i><span class="x">CONCLUSION</span><span class="t"></span></a></li><li><a href="#p425"><i class="k" aria-hidden="true"></i><span class="x">TO · M. DE LA FAYETTE</span><span class="t"></span></a></li><li><a href="#p435"><i class="k" aria-hidden="true"></i><span class="x">PREFACE</span><span class="t"></span></a></li><li><a href="#p461"><i class="k" aria-hidden="true"></i><span class="x">RIGHTS OF MAN PART II · INTRODUCTION</span><span class="t"></span></a></li><li><a href="#p474"><i class="k" aria-hidden="true"></i><span class="x">CHAPTER I. OF SOCIETY AND CIVILISATION</span><span class="t"></span></a></li><li><a href="#p493"><i class="k" aria-hidden="true"></i><span class="x">CHAPTER II. OF THE ORIGIN OF THE PRESENT OLD GOVERNMENTS</span><span class="t"></span></a></li><li><a href="#p502"><i class="k" aria-hidden="true"></i><span class="x">CHAPTER III. OF THE OLD AND NEW SYSTEMS OF GOVERNMENT</span><span class="t"></span></a></li><li><a href="#p561"><i class="k" aria-hidden="true"></i><span class="x">CHAPTER IV. OF CONSTITUTIONS</span><span class="t"></span></a></li><li><a href="#p668"><i class="k" aria-hidden="true"></i><span class="x">CHAPTER V. WAYS AND MEANS OF IMPROVING THE CONDITION OF EUROPE · INTERSPERSED WITH MISCELLANEOUS OBSERVATIONS</span><span class="t"></span></a></li><li><a href="#p951"><i class="k" aria-hidden="true"></i><span class="x">APPENDIX</span><span class="t"></span></a></li><li><a href="#p968"><i class="k" aria-hidden="true"></i><span class="x">THE AUTHOR'S NOTES FOR PART ONE AND PART TWO</span><span class="t"></span></a></li></ol></nav><nav class="rd-mine" id="rd-mine" aria-label="Your texts" hidden><p class="lb"><i class="dm" aria-hidden="true"></i>Your texts</p><ul></ul></nav><nav class="ent" aria-label="In this text"><p class="lb"><i class="dm" aria-hidden="true"></i>In this text</p><p class="ent-k">People</p><ul><li style="--c: #FF8C42"><a href="/archive/paine/">Thomas Paine</a><button type="button" class="ent-j" data-at="p3 p13 p23 p419 p433 p967" aria-label="Find Thomas Paine in the text">6</button></li><li style="--c: #FF8C42"><a href="/archive/montesquieu/">Montesquieu</a><button type="button" class="ent-j" data-at="p224 p227 p228" aria-label="Find Montesquieu in the text">3</button></li><li style="--c: #FF8C42"><a href="/archive/voltaire/">Voltaire</a><button type="button" class="ent-j" data-at="p225 p228" aria-label="Find Voltaire in the text">2</button></li></ul><p class="ent-k">Places</p><ul><li style="--c: #F2C14E"><a href="/atlas/#e-1789-the-storming-of-the-bastille">Paris</a><button type="button" class="ent-j" data-at="p16 p79 p80 p81 p82 p84 p85 p88 p89 p94 p95 p97 p100 p101 p104 p106 p108 p109 p110 p111 p173 p218 p245 p246 p248 p253 p257 p272 p970 p972 p975 p988 p1011" aria-label="Find Paris in the text">47</button></li><li style="--c: #F2C14E"><a href="/atlas/#e-1847-the-communist-league-is-founded">London</a><button type="button" class="ent-j" data-at="p84 p97 p367 p376 p434 p460 p677 p698 p793 p816 p817 p818 p834 p883 p975 p998 p1015" aria-label="Find London in the text">24</button></li><li style="--c: #F2C14E"><a href="/atlas/#e-1865-the-abolition-of-slavery-in-the-united-s">Washington</a><button type="button" class="ent-j" data-at="p6 p556 p582 p587 p757 p1006 p1010 p1011" aria-label="Find Washington in the text">8</button></li><li style="--c: #F2C14E"><a href="/atlas/#e-1776-the-declaration-of-independence">Philadelphia</a><button type="button" class="ent-j" data-at="p567 p568 p582 p1000 p1006 p1011" aria-label="Find Philadelphia in the text">7</button></li><li style="--c: #F2C14E"><a href="/atlas/#e-1974-the-carnation-revolution">Lisbon</a><button type="button" class="ent-j" data-at="p372 p373 p376 p985" aria-label="Find Lisbon in the text">4</button></li><li style="--c: #F2C14E"><a href="/atlas/#e-1842-the-plug-plot-general-strike">Manchester</a><button type="button" class="ent-j" data-at="p155 p698 p975" aria-label="Find Manchester in the text">3</button></li><li style="--c: #F2C14E"><a href="/atlas/#e-1912-the-bread-and-roses-strike">Massachusetts</a><button type="button" class="ent-j" data-at="p586 p986" aria-label="Find Massachusetts in the text">3</button></li><li style="--c: #F2C14E"><a href="/atlas/#e-1984-the-miners-strike">Sheffield</a><button type="button" class="ent-j" data-at="p698 p975" aria-label="Find Sheffield in the text">2</button></li><li style="--c: #F2C14E"><a href="/atlas/#e-1951-the-waterfront-dispute">Auckland</a><button type="button" class="ent-j" data-at="p983" aria-label="Find Auckland in the text">1</button></li></ul><p class="ent-n">Tap a number to step through the passages.</p></nav></aside>
@@ -1275,13 +1280,14 @@
   <div class="dk-foot-in">
     <p class="dk-foot-n"><img src="/assets/emblem_globe.webp" alt="" width="54" height="28"><span>Technical Invariance Authority</span></p>
     <p class="dk-foot-s">An open archive of world Marxism. Texts are in the public domain or under free licences.</p>
-    <nav aria-label="Elsewhere" class="dk-foot-nav"><a href="/archive/">Archive</a><a href="/atlas/">Atlas</a><a href="/watch/">Watch</a><a href="/dispatches/">Dispatches</a><a href="/arcade/">Arcade</a><a href="/#posters">Posters</a><a href="/shop/">Shop</a><a href="/about/">About</a><a href="/app/">App</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a><a href="https://technicalinvariance.substack.com" rel="noopener">Substack ↗</a></nav>
+    <nav aria-label="Elsewhere" class="dk-foot-nav"><a href="/archive/">Archive</a><a href="/atlas/">Atlas</a><a href="/watch/">Watch</a><a href="/dispatches/">Dispatches</a><a href="/arcade/">Arcade</a><a href="/#posters">Posters</a><a href="/shop/">Shop</a><a href="/timeline/">Timeline</a><a href="/circle/">Reading circles</a><a href="/about/">About</a><a href="/app/">App</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a><a href="https://technicalinvariance.substack.com" rel="noopener">Substack ↗</a></nav>
   </div>
 </footer>
 </div>
 <script src="/assets/archive.js?v=72f0db19" defer></script>
 <script src="/assets/deco.js?v=f78a4453" defer></script>
 <script src="/assets/app.js?v=da62e346" defer></script>
-<script src="/assets/tia-reader.js?v=ebfd2ffb" defer></script>
+<script src="/assets/tia-reader.js?v=f9542b61" defer></script>
+<script src="/assets/study.js?v=5e491006" defer></script>
 </body>
 </html>

@@ -364,6 +364,7 @@
     if (best) voiceSel.value = best.voiceURI;
   }
   function setPlay(on) {
+    try { document.dispatchEvent(new CustomEvent('tia:play', { detail: { on: on } })); } catch (e) {}
     playBtns.forEach(function (b) { b.innerHTML = svg(on ? ICON.pause : ICON.play); b.setAttribute('aria-label', on ? 'Pause' : 'Read aloud'); });
   }
   function markCur() {
@@ -371,6 +372,7 @@
     if (speaking || paused) blocks[cur].classList.add('tts-cur');
   }
   function follow() {
+    if (root.classList.contains('rd-pages')) { blocks[cur].scrollIntoView({ block: 'nearest', inline: 'start' }); return; }
     var r = blocks[cur].getBoundingClientRect();
     if (r.top < 90 || r.bottom > innerHeight - 60) { lockScroll(); blocks[cur].scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); }
   }
@@ -379,6 +381,7 @@
     spoken = blocks[i].textContent.replace(/\[\d{1,3}\]/g, function (m) { return new Array(m.length + 1).join(' '); });
     sents = split(spoken);
     markCur(); draw(); save(); follow();
+    try { document.dispatchEvent(new CustomEvent('tia:para', { detail: { i: i, id: blocks[i].id } })); } catch (e) {}
   }
   var paused = false;
   function speakNext(g) {
@@ -386,7 +389,7 @@
     if (si >= sents.length) {
       var n = cur + 1;
       while (n < blocks.length && !readable(n)) n++;
-      if (n >= blocks.length) { stop(); say('End of the text'); return; }
+      if (n >= blocks.length) { stop(); say('End of the text'); try { document.dispatchEvent(new CustomEvent('tia:end')); } catch (e) {} return; }
       load(n);
       if (!sents.length) { speakNext(g); return; }
     }
@@ -632,5 +635,12 @@
   var rz = 0;
   addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(layout, 150); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
-  window.TIAReader = { go: go, startAt: startAt, pause: pause };
+  window.TIAReader = {
+    go: go, startAt: startAt, pause: pause, resume: resume, stop: stop, toggle: toggle,
+    setCur: function (i) { if (speaking) return; cur = clamp(i, 0, blocks.length - 1); frac = 0; touched = true; drawSoon(); save(); },
+    state: function () { return { cur: cur, speaking: speaking, paused: paused, chapters: chapters, blocks: blocks, words: words, pct: P() }; },
+    next: function () { if (speaking) startAt(nextReadable(cur)); },
+    prev: function () { if (speaking) startAt(prevReadable(cur)); }
+  };
+  try { document.dispatchEvent(new CustomEvent('tia:ready')); } catch (e) {}
 })();
