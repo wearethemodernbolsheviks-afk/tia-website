@@ -3,8 +3,24 @@
 (function () {
   'use strict';
   var root = document.documentElement, KEY = 'tia-ui';
-  function get() { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } }
-  function put(k, v) { var u = get(); u[k] = v; try { localStorage.setItem(KEY, JSON.stringify(u)); } catch (e) {} }
+  /* settings are kept twice: in this browser's storage, and in a cookie shared by every address of the site
+     (with and without www, the installed app), so a new tab or another address finds them too */
+  var DOM = /(^|\.)invariancetech\.info$/.test(location.hostname) ? '; domain=.invariancetech.info' : '';
+  function fromCookie() { var m = document.cookie.match(/(?:^|; )tia-ui=([^;]*)/); try { return m ? JSON.parse(decodeURIComponent(m[1])) : {}; } catch (e) { return {}; } }
+  function get() {
+    var a = {}, c = fromCookie();
+    try { a = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
+    var u = {}; [c, a].forEach(function (o) { for (var k in o) u[k] = o[k]; });
+    var f = (c.found || []).concat(a.found || []).filter(function (x, i, l) { return l.indexOf(x) === i; });
+    if (f.length) u.found = f;
+    return u;
+  }
+  function put(k, v) {
+    var u = get(); u[k] = v; var s = JSON.stringify(u);
+    try { localStorage.setItem(KEY, s); } catch (e) {}
+    document.cookie = 'tia-ui=' + encodeURIComponent(s) + '; max-age=34560000; path=/; samesite=lax' + DOM + (location.protocol === 'https:' ? '; secure' : '');
+  }
+  (function () { var u = get(); if (Object.keys(u).length) { try { localStorage.setItem(KEY, JSON.stringify(u)); } catch (e) {} } })();
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   var ui = get();
 
