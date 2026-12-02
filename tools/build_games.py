@@ -20,8 +20,8 @@ GAMES = [
     },
     {
         'slug': 'behind-jupiter', 'sim': 'SIM-02', 'title': 'BEHIND JUPITER',
-        'desc': 'Behind Jupiter: an arcade shooter from the world of USSR 2089. Carry the last box through the belt and past Helios-Orbital to the fleet behind Jupiter.',
-        'help': '<span><b>ARROWS / WASD</b> FLY</span><span><b>SPACE</b> FIRE</span><span><b>X</b> FORCE (CLEARS THE SCREEN)</span><span><b>P</b> PAUSE</span><span><b>PHONE</b> DRAG TO FLY · FIRES BY ITSELF</span>',
+        'desc': 'Behind Jupiter: a 3D tube shooter from the world of USSR 2089. Ride the rim of the transit tube through six sectors, each a different shape, past Helios-Orbital to the fleet behind Jupiter.',
+        'help': '<span><b>← → / A D</b> MOVE ROUND THE TUBE</span><span><b>SPACE</b> FIRE</span><span><b>X</b> FORCE (CLEARS THE TUBE)</span><span><b>P</b> PAUSE</span><span><b>PHONE</b> DRAG SIDEWAYS OR TAP A LANE · FIRES BY ITSELF</span>',
         'body': '<div class="bj" id="game"><canvas id="bj-cv" aria-label="Behind Jupiter game screen" role="img"></canvas></div>',
     },
     {

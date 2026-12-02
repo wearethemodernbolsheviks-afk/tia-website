@@ -4282,7 +4282,7 @@ ARCADE_CSS = """
 """
 ARCADE_LONG = {
     'plan1': ("Run an economy with no money. Every sector eats the output of the others; move workers where they're needed and keep every stockpile above zero for five years.", 'Mouse, keys 1–6 or touch · three minutes a run'),
-    'behind-jupiter': ('An arcade shooter from the world of USSR 2089. Carry the last box through the belt and past Helios-Orbital to the fleet.', 'Keyboard or touch · about four minutes'),
+    'behind-jupiter': ('A 3D tube shooter from the world of USSR 2089. Ride the rim of the transit tube through six sectors, each with a different number of sides, past Helios-Orbital to the fleet.', 'Keyboard, mouse or touch · about six minutes'),
     'red-moon': ('The Red Moon files, playable. Decode the packets from Entry 4471, unlock the crew logs and find what Helios-Orbital redacted.', 'A terminal · progress saved on your device'),
     'wither': ('Chair a planning committee and make the state wither away in twelve terms, one decree at a time.', 'Mouse or touch · one decree a term'),
     'all-power': ("An incremental game from Oppie's America: start with one rooftop panel in Berkeley, 1985, and collect sunlight until you have all of it.", 'Incremental · one second is an hour of grid time'),
