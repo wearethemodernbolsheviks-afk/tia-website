@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cybersyn · TIA Experiments</title>
+<meta name="description" content="A planning network for co-ops, kitchens and mutual-aid groups: report stocks, get early warnings that escalate when nobody acts, and transfers worked out by linear programming. After Chile&#x27;s Project Cybersyn.">
+<link rel="canonical" href="https://invariancetech.info/experiments/cybersyn/">
+<meta name="theme-color" content="#000000">
+<script>try{var m=document.cookie.match(/(?:^|; )tia-ui=([^;]*)/),u=JSON.parse(localStorage.getItem('tia-ui')||(m?decodeURIComponent(m[1]):'{}'));if(u.theme&&u.theme!=='dark')document.documentElement.setAttribute('data-theme',u.theme);if(u.font==='plain')document.documentElement.setAttribute('data-font','plain')}catch(e){}</script>
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon_32.png?v=3">
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon_512.png?v=3">
+<link rel="apple-touch-icon" href="/assets/favicon_180.png?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="TIA Archive: new texts" href="/feed.xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TIA">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Technical Invariance Authority">
+<meta property="og:title" content="Cybersyn · TIA Experiments">
+<meta property="og:description" content="A planning network for co-ops, kitchens and mutual-aid groups: report stocks, get early warnings that escalate when nobody acts, and transfers worked out by linear programming. After Chile&#x27;s Project Cybersyn.">
+<meta property="og:url" content="https://invariancetech.info/experiments/cybersyn/">
+<meta property="og:image" content="https://invariancetech.info/assets/og_tia_v2.png">
+<link rel="alternate" type="application/rss+xml" title="TIA Dispatches" href="https://technicalinvariance.substack.com/feed">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Invariance_Tech">
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=1">
+<link rel="stylesheet" href="/assets/deco.css?v=f328257c">
+<link rel="stylesheet" href="/assets/study.css?v=f832d1a4">
+<style>
+
+.ab-wrap { max-width: 1100px; margin: 0 auto; }
+.ab-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; margin-top: 26px; }
+.ab-card { background: #0D0D0D; border: 1px solid #262626; padding: 26px 26px 28px; background-image: linear-gradient(135deg, var(--c, var(--red)) 0 10px, transparent 10px); background-repeat: no-repeat; }
+.ab-card h3 { margin: 0 0 10px; font-size: 26px; line-height: 1.1; color: #FFFFFF; }
+.ab-card .k { display: block; margin-bottom: 14px; font-family: var(--mono); font-size: 12px; color: var(--c, var(--red)); }
+.ab-card p, .ab-prose p { margin: 0 0 12px; font-family: var(--serif); font-weight: 500; font-size: 18px; line-height: 1.6; color: #D9D2C9; }
+.ab-card p:last-child, .ab-prose p:last-child { margin-bottom: 0; }
+.ab-prose { max-width: 44em; margin-top: 22px; }
+.ab-prose a, .ab-card a { color: #FFFFFF; border-bottom: 1px solid #4A403C; }
+.ab-prose a:hover, .ab-card a:hover { border-color: #FFFFFF; }
+.ab-look { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 26px; }
+.ab-look figure { margin: 0; background: #0D0D0D; border: 1px solid #262626; }
+.ab-look .sw { position: relative; height: 150px; overflow: hidden; border-bottom: 1px solid #262626; background: #000000; }
+.ab-look figcaption { padding: 20px 22px 24px; }
+.ab-look figcaption b { display: block; margin-bottom: 8px; font-family: var(--head); font-weight: 500; font-size: 22px; color: #FFFFFF; }
+.ab-look figcaption span { display: block; font-family: var(--serif); font-weight: 500; font-size: 17px; line-height: 1.55; color: #D9D2C9; }
+.sw-poster { background: #FF2A2A !important; }
+.sw-poster i { position: absolute; background: #000000; }
+.sw-poster i:nth-child(1) { left: -10%; top: 58%; width: 120%; height: 26px; transform: rotate(-14deg); }
+.sw-poster i:nth-child(2) { left: 18%; top: 14%; width: 70px; height: 70px; border-radius: 50%; background: #FF2A2A; }
+.sw-poster i:nth-child(3) { right: 12%; top: 0; width: 18px; height: 100%; transform: skewX(-18deg); }
+.sw-pulsar img { position: absolute; left: 50%; top: 50%; width: 230px; max-width: none; transform: translate(-50%, -50%); opacity: 0.95; }
+.sw-cut img { position: absolute; left: 50%; top: 50%; width: 120px; transform: translate(-50%, -50%); }
+.ab-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+@media (max-width: 900px) { .ab-grid, .ab-look { grid-template-columns: minmax(0, 1fr); } }
+
+#cy-app { min-height: 420px; }
+#cy-app li { list-style: none; } #cy-app li::before, #cy-app li::marker { content: none !important; display: none !important; }
+.cy-ops { align-items: start; }
+.cy-alg { max-height: 760px; overflow-y: auto; }
+@media (max-width: 960px) { .cy-alg { max-height: 420px; } }
+.cy-two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+@media (max-width: 860px) { .cy-two { grid-template-columns: 1fr; } }
+.cy-card, .cy-panel { padding: 18px; border: 1px solid #262626; background: #0A0A0B; margin-bottom: 20px; }
+.cy-card h2, .cy-head h2 { margin: 0 0 8px; font-family: var(--head); font-weight: 500; font-size: 26px; color: #FFFFFF; }
+.cy-card p { font: 16px/1.55 var(--serif); color: #D9D2C9; }
+.cy-card label, .cy-f label { display: block; margin: 10px 0 4px; font: 12px var(--mono); color: #ABA097; }
+.cy-card label small, .cy-f label small { color: #6E6660; margin-left: 6px; }
+.cy-card input, .cy-card textarea, .cy-f input, .cy-f select, .cy-cp input { width: 100%; padding: 9px 10px; background: #000; color: #EDE6DC; border: 1px solid #333; font: 15px var(--serif); }
+.cy-f input[type=number] { width: 90px; } .cy-f .dk-btn { margin-top: 12px; }
+.cy-card .dk-btn { margin-top: 12px; }
+.cy-row { display: flex; gap: 8px; align-items: center; } .cy-row input { flex: 1; } .cy-row .dk-btn { margin: 0; }
+.cy-ll { display: flex; gap: 8px; }
+.cy-n { font: 14px/1.5 var(--serif); color: #D9605A; }
+.cy-err, .cy-flash { padding: 10px 14px; border-left: 3px solid #FF2A2A; background: #140707; font: 15px var(--serif); color: #F2D6D6; }
+.cy-flash { border-color: #34CFB0; background: #06120F; color: #CDEFE6; }
+.cy-list { list-style: none; margin: 10px 0 0; padding: 0; } .cy-list li { padding: 8px 0; border-bottom: 1px solid #1A1A1A; font: 15px var(--serif); color: #EDE6DC; }
+.cy-list small { font: 12px var(--mono); color: #D9605A; } .cy-list a { color: #FFFFFF; }
+.cy-x { margin-left: 8px; padding: 3px 8px; border: 1px solid #333; background: #0D0D0D; color: #CFC6BD; font: 11px var(--mono); cursor: pointer; }
+.cy-x:hover { border-color: #FF2A2A; color: #FFF; }
+.cy-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 10px; margin-bottom: 10px; }
+.cy-k { margin: 0; font: 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #FF6B3D; }
+.cy-live { font: 12px var(--mono); color: #D9605A; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.cy-live i { width: 8px; height: 8px; border-radius: 50%; background: #34CFB0; box-shadow: 0 0 8px #34CFB0; }
+.cy-tabs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 10px 0 16px; border-bottom: 1px solid #262626; }
+.cy-tabs [role=tab] { padding: 9px 14px; border: 1px solid #262626; border-bottom: 0; background: #0A0A0A; color: #CFC6BD; font: 13px var(--mono); cursor: pointer; }
+.cy-tabs [aria-selected=true] { background: #1A0B0B; color: #FFFFFF; border-color: #FF2A2A; }
+.cy-as { margin-left: auto; font: 12px var(--mono); color: #D9605A; } .cy-as select { margin-left: 6px; padding: 5px; background: #000; color: #EDE6DC; border: 1px solid #333; font: 12px var(--mono); }
+.cy-ops { display: grid; grid-template-columns: 300px 1fr; grid-template-areas: "alg nodes" "alg bal" "moves moves"; gap: 16px; }
+@media (max-width: 960px) { .cy-ops { grid-template-columns: 1fr; grid-template-areas: "alg" "nodes" "bal" "moves"; } }
+.cy-ops > * { min-width: 0; } .cy-bal { overflow-x: auto; }
+.cy-alg { grid-area: alg; } .cy-nodes { grid-area: nodes; } .cy-bal { grid-area: bal; } .cy-moves { grid-area: moves; }
+.cy-panel { margin: 0; } .cy-panel h3 { margin: 0 0 10px; font: 12px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #FFFFFF; }
+.cy-panel h3 small { margin-left: 6px; color: #D9605A; }
+.cy-alg ul, .cy-moves ul, .cy-mine { list-style: none; margin: 0 0 12px; padding: 0; }
+.cy-alg li, .cy-moves li, .cy-mine li { padding: 9px 10px; margin-bottom: 8px; border-left: 4px solid #444; background: #0F0F10; font: 15px/1.4 var(--serif); color: #EDE6DC; }
+.cy-alg li span, .cy-moves li span { display: block; font: 12px var(--mono); color: #D9605A; margin-top: 2px; }
+.cy-alg li em { display: block; font-size: 14px; color: #CFC6BD; margin-top: 3px; }
+.lv1 { border-left-color: #F2C14E !important; } .lv2 { border-left-color: #FF2A2A !important; background: #1A0808 !important; }
+.cy-alg li.lv2 span { color: #FF8A8A; }
+.cy-ack { margin-top: 6px; padding: 4px 9px; border: 1px solid #F2C14E; background: transparent; color: #F2C14E; font: 11px var(--mono); cursor: pointer; }
+.ok { display: block; color: #34CFB0; font: 11px var(--mono); margin-top: 4px; }
+.cy-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.cy-node { padding: 10px 12px; border: 1px solid #262626; border-top: 4px solid #34CFB0; background: #0F0F10; }
+.cy-node.lv1 { border-top-color: #F2C14E; border-left-color: #262626 !important; } .cy-node.lv2 { border-top-color: #FF2A2A; border-left-color: #262626 !important; }
+.cy-node.me { outline: 1px solid #FF6B3D; }
+.cy-node h4 { margin: 0; font: 600 15px var(--serif); color: #FFFFFF; } .cy-node p { margin: 2px 0 6px; font: 11px var(--mono); color: #D9605A; }
+.cy-node ul { list-style: none; margin: 0; padding: 0; } .cy-node li { display: flex; justify-content: space-between; font: 12px var(--mono); color: #CFC6BD; padding: 2px 0; }
+.r { color: #FF5A5A !important; } .a { color: #F2C14E !important; }
+.cy-bal table, .cy-rep { width: 100%; border-collapse: collapse; font: 13px var(--mono); color: #EDE6DC; }
+.cy-bal th, .cy-bal td, .cy-rep th, .cy-rep td { padding: 7px 8px; border-bottom: 1px solid #1C1C1C; text-align: right; }
+.cy-bal th:first-child, .cy-bal td:first-child, .cy-rep th:first-child, .cy-rep td:first-child { text-align: left; }
+.cy-bal thead th, .cy-rep thead th { font-size: 10px; color: #D9605A; text-transform: uppercase; letter-spacing: .06em; font-weight: 500; }
+.cy-bal small, .cy-rep small { color: #6E6660; }
+.cy-sp { color: #4DA3FF; vertical-align: middle; }
+.cy-rep input { width: 100px; padding: 6px; background: #000; color: #FFF; border: 1px solid #333; font: 14px var(--mono); text-align: right; }
+.cy-tw { overflow-x: auto; margin-bottom: 12px; }
+.cy-gaps { margin-top: 14px; padding: 12px; border: 1px solid #5C0D0D; background: #140707; } .cy-gaps h4 { margin: 0 0 6px; font: 12px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: #FF8A8A; }
+.cy-gaps ul { margin: 0; padding-left: 0; font: 14px/1.5 var(--serif); color: #F2D6D6; }
+.cy-moves li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; border-left-color: #4DA3FF; }
+.cy-moves li span { flex: 1 1 200px; } .cy-moves .dk-btn { margin: 0; padding: 6px 10px; font-size: 12px; }
+.st-sent { border-left-color: #B48CFF !important; }
+.cy-cp { display: flex; gap: 6px; margin: 6px 0 12px; } .cy-cp input { flex: 1; font: 12px var(--mono); } .cy-cp .dk-btn { margin: 0; }
+.cy-key { margin: 14px 0; padding: 12px; border: 1px solid #34CFB0; background: #06120F; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="dk-page">
+<header class="dk-head">
+  <nav aria-label="Main" class="dk-nav">
+    <div class="dk-nl" id="dk-menu-l"><a href="/archive/" style="--c: #FF2A2A"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">I</span>Archive</a><a href="/atlas/" style="--c: #F2C14E"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">II</span>Atlas</a><a href="/toolkit/" style="--c: #FF6B3D"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">III</span>Tools</a><span class="tri" aria-hidden="true"></span></div>
+    <a class="dk-logo" href="/"><img src="/assets/emblem_globe.webp" alt="" width="54" height="28"><span>Technical Invariance Authority</span></a>
+    <div class="dk-nr" id="dk-menu-r"><span class="tri" aria-hidden="true"></span><a href="/experiments/" aria-current="page" style="--c: #B48CFF"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">IV</span>Experiments</a><a href="/watch/" style="--c: #4DA3FF"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">V</span>Watch</a><a href="/dispatches/" style="--c: #34CFB0"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">VI</span>Dispatches</a><a href="/about/" style="--c: #EDE6DC"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">VII</span>About</a><button type="button" class="dk-find" data-find aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2"/></svg><span>Search</span><kbd>/</kbd></button><a class="dk-get" href="/app/" data-app-link><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><rect x="6" y="2.5" width="12" height="19" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.5 18h3" stroke="currentColor" stroke-width="2"/></svg><span>Get the app</span></a></div>
+    <div class="dk-mob"><button type="button" class="dk-find dk-find-m" data-find aria-label="Search"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2"/></svg></button><button type="button" class="dk-burger" aria-expanded="false" aria-controls="dk-menu-l dk-menu-r" aria-label="Menu"><i></i><i></i><i></i></button></div>
+  </nav>
+</header>
+<div class="dk-bar" aria-hidden="true" inert><a href="/" class="dk-bar-l" tabindex="-1"><img src="/assets/emblem_globe.webp" alt="" width="40" height="21"><span>TIA</span></a><nav><a href="/archive/" tabindex="-1" style="--c: #FF2A2A">Archive</a><a href="/atlas/" tabindex="-1" style="--c: #F2C14E">Atlas</a><a href="/toolkit/" tabindex="-1" style="--c: #FF6B3D">Tools</a><a href="/experiments/" tabindex="-1" style="--c: #B48CFF" class=on>Experiments</a><a href="/watch/" tabindex="-1" style="--c: #4DA3FF">Watch</a><a href="/dispatches/" tabindex="-1" style="--c: #34CFB0">Dispatches</a><a href="/about/" tabindex="-1" style="--c: #EDE6DC">About</a><button type="button" class="dk-find" data-find tabindex="-1"><span>Search</span><kbd>/</kbd></button></nav></div>
+<div class="dk-pal" id="dk-pal" role="dialog" aria-modal="true" aria-label="Search everything" hidden><div class="dk-pal-in">
+  <div class="dk-pal-q"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2"/></svg><input type="search" placeholder="Search authors, works, events, territories" aria-label="Search everything" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+  <ul class="dk-pal-r" role="listbox" aria-label="Results"></ul>
+  <p class="dk-pal-f"><span>↑ ↓ to move · Enter to open</span><a data-full href="/archive/">Search inside the full texts →</a></p>
+</div></div>
+<main id="main">
+<div class="dk-main">
+  <section class="dk-hero ab-wrap">
+    <p class="dk-kick" style="color: #B48CFF"><i class="dm" aria-hidden="true" style="--c: #B48CFF"></i>Experiments · Cybersyn<i class="dm" aria-hidden="true" style="--c: #B48CFF"></i></p>
+    <h1 class="dk-h1">Cybersyn</h1>
+    <p class="dk-lede">A planning network for co-ops, community kitchens, food banks, union branches and mutual-aid groups. Each group reports what it has, makes and needs. The network warns before anything runs out, raises the alarm when nobody acts, and works out who should send what to whom.</p>
+  </section>
+  <section class="dk-sec ab-wrap"><div id="cy-app"><p class="cy-n">Loading…</p></div></section>
+  <section class="dk-sec ab-wrap"><div class="ab-prose">
+    <h2>How it works</h2>
+    <p>Whoever starts a network adds the groups in it and the goods they want to track, and sends each group its own private link. There are no accounts and no email addresses: the link is the key. Once a week, or whenever things change, each group enters three numbers for each good: what it has, what it makes or receives in a week, and what it uses or gives out in a week.</p>
+    <p>From those numbers the network works out how long everything will last. When a group will run out of something within the warning time, it gets an amber signal. If nobody acknowledges it within the set number of hours, or the good will run out within two days, the signal turns red for the whole network. For each good, a linear programme works out the transfers that move the most from groups with more than they need to groups that will run short, keeping a week's margin, preferring short trips. A group can promise a transfer, mark it sent and received, and the stocks follow the goods.</p>
+    <h2>The original</h2>
+    <p>Project Cybersyn was built in Chile from 1971 to 1973, under the Popular Unity government of Salvador Allende, by a team led by the Chilean engineer Fernando Flores and the British cybernetician Stafford Beer. Factories in the nationalised sector sent daily figures by telex, over a network of telex machines the previous government had bought and never used, to software that looked for trouble. Problems went first to the workers who could fix them; if one level did not remedy a problem in time, the next level up was told. Beer called these alarms algedonic signals, from the Greek words for pain and pleasure. During the bosses' truck strike of October 1972 the network helped route fuel, food and raw materials around the blockade. The coup of 11 September 1973 ended it.</p>
+    <p>This version keeps the idea and drops the mainframe: it runs on the web, the arithmetic happens in your browser, and the escalation rule is the same one: act locally first, and if nobody acts, everyone hears about it.</p>
+    <h2>Privacy and limits</h2>
+    <p>The figures are stored on this site's server so that the groups can see each other's; nobody can read a network without one of its links, and the links are stored only in scrambled form. Don't put people's names, addresses or anything about individuals in it: it is built for stock levels, not people. It is new and experimental, so keep your own records too.</p>
+  </div></section>
+</div>
+</main>
+<footer class="dk-foot">
+  <div class="dk-foot-in">
+    <p class="dk-foot-n"><img src="/assets/emblem_globe.webp" alt="" width="54" height="28"><span>Technical Invariance Authority</span></p>
+    <p class="dk-foot-s">An open archive of world Marxism. Texts are in the public domain or under free licences.</p>
+    <nav aria-label="Site" class="dk-foot-nav dk-foot-cols"><div><b>Read</b><a href="/archive/">Archive</a><a href="/timeline/">Timeline</a><a href="/circle/">Reading circles</a><a href="/app/">The app</a></div><div><b>Explore</b><a href="/atlas/">Atlas</a><a href="/archive/network/">Influence map</a><a href="/uprisings/">Uprisings</a><a href="/archive/trends/">Word trends</a><a href="/watch/">Watch</a><a href="/dispatches/">Dispatches</a></div><div><b>Tools</b><a href="/toolkit/">All tools</a><a href="/press/">Print a booklet</a><a href="/labour/">Labour-time</a><a href="/unpaid/">Unpaid hours</a><a href="/strike/">Strike fund</a><a href="/safety/">Protest safety</a></div><div><b>Experiments</b><a href="/experiments/">All experiments</a><a href="/plan/">Planning engine</a><a href="/experiments/cybersyn/">Cybersyn</a><a href="/archive/galaxy/">The galaxy</a><a href="/experiments/drone/">Build a drone</a><a href="/arcade/whose-line/">Whose line?</a><a href="/make/">Poster maker</a><a href="/shop/">Shop</a></div><div><b>TIA</b><a href="/about/">About</a><a href="#do-settings" data-settings>Display and language</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a><a href="https://technicalinvariance.substack.com" rel="noopener">Substack ↗</a></div></nav>
+  </div>
+</footer>
+</div>
+<script src="/assets/deco.js?v=d2fbf8db" defer></script>
+<script src="/assets/app.js?v=da62e346" defer></script>
+<script src="/assets/lp.js?v=c2ec58ab" defer></script>
+<script type="module" src="/assets/cybersyn.js?v=f272b8a6"></script>
+<script src="/assets/study.js?v=abfe3ab1" defer></script>
+<script src="/assets/extras.js?v=48f7712e" defer></script>
+</body>
+</html>

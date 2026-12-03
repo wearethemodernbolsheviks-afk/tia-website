@@ -1,11 +1,14 @@
 // Cloudflare Worker for invariancetech.info.
 // Static files are served straight from the repository. This script only runs for
-// paths with no matching file: it answers /api/substack, counts visits (/api/hit), serves the
+// paths with no matching file: it answers /api/substack, runs the Cybersyn planning networks (/api/cyb/, see cybersyn.js), counts visits (/api/hit), serves the
 // private visitor statistics (/stats, read with the STATS_KEY secret) and the 404 page otherwise.
 //
 // Visits are counted without cookies and without keeping anyone's IP address: each page view adds one to
 // its page and day; a visitor is counted once a day by a salted hash of the day, address and browser,
 // which is thrown away after two days. Referring sites are kept by domain only, countries by code.
+
+import { cybRoute, Cybersyn } from './cybersyn.js';
+export { Cybersyn };
 
 const PUB = 'https://technicalinvariance.substack.com';
 
@@ -13,6 +16,7 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === '/api/substack') return substack(request, ctx);
+    if (url.pathname.startsWith('/api/cyb/')) return cybRoute(request, env, url);
     if (url.pathname === '/api/hit') return hit(request, env, ctx);
     if (url.pathname === '/api/stats') return statsApi(request, env);
     if (url.pathname === '/stats' || url.pathname === '/stats/') return new Response(STATS_PAGE, { headers: { 'content-type': 'text/html; charset=utf-8', 'x-robots-tag': 'noindex', 'cache-control': 'no-store' } });

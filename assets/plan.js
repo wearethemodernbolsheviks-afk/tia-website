@@ -107,6 +107,85 @@
     }
     run();
     if (shared) box.scrollIntoView({ block: 'start' });
+
+    /* ---- the best plan: Kantorovich's problem, solved as a linear programme ----
+       Choose how much of each kind of final use to make (s_g, as a share of today's), to get the most of what society
+       values most, without more working hours than allowed, without any industry growing faster than it can, and
+       within a ceiling on oil, gas and refining. Shops and distribution travel with the goods and food they deliver. */
+    (function optimiser() {
+      var ob = $('pl-opt'); if (!ob || !window.TIALP) return;
+      var gid = G.map(function (g) { return g[0]; }), TR = gid.indexOf('trade');
+      var base = G.map(function (g, gi) { var s = 0; for (var q = 0; q < n; q++) if (D.group[q] === gi) s += fd[q]; return s; });
+      var V = G.map(function (g, gi) { return gi; }).filter(function (gi) { return gi !== TR; });   // the decision variables
+      var carry = TR < 0 ? {} : { food: base[gid.indexOf('food')], goods: base[gid.indexOf('goods')] }, carryT = (carry.food || 0) + (carry.goods || 0);
+      // x for each variable's bundle at today's size: (I - A)^-1 y_g, with distribution margins attached to food and goods
+      var X = V.map(function (gi) {
+        var y = new Float64Array(n), extra = carry[gid[gi]] ? carry[gid[gi]] / carryT : 0;
+        for (var q = 0; q < n; q++) { if (D.group[q] === gi) y[q] += fd[q]; if (extra && D.group[q] === TR) y[q] += fd[q] * extra; }
+        return solve(y);
+      });
+      var FOSSIL = D.names.map(function (nm, q) { return /^(Oil and gas extraction|Petroleum and coal products)$/.test(nm) ? q : -1; }).filter(function (q) { return q >= 0; });
+      var fossil0 = FOSSIL.reduce(function (a, q) { return a + x0[q]; }, 0);
+      var DEF = { food: [4, 100], housing: [4, 100], health: [5, 100], public: [4, 100], transport: [3, 80], energy: [2, 70], goods: [3, 70], culture: [2, 50], finance: [0, 0], business: [0, 0], military: [0, 0], other: [2, 50] };
+      var pr = V.map(function (gi) { return (DEF[gid[gi]] || [1, 0])[0]; }), fl = V.map(function (gi) { return (DEF[gid[gi]] || [1, 0])[1]; });
+      var opt = { week: 32, grow: 25, fossil: 80 };
+      ob.querySelector('.pl-o-ctl').innerHTML =
+        '<label>Working week <b id="po-wv"></b><input type="range" id="po-week" min="16" max="48" step="1" value="' + opt.week + '"><small>Today: about 40 hours, for the same workforce</small></label>' +
+        '<label>How fast any industry can grow <b id="po-gv"></b><input type="range" id="po-grow" min="0" max="100" step="5" value="' + opt.grow + '"><small>Most above today\'s output any one industry can reach: new plants and training take time</small></label>' +
+        '<label>Oil, gas and refining <b id="po-fv"></b><input type="range" id="po-fossil" min="0" max="120" step="5" value="' + opt.fossil + '"><small>Ceiling, as a share of today\'s output</small></label>' +
+        '<div class="pl-o-tbl" role="group" aria-label="Priorities and minimums"><span class="h">Kind of use</span><span class="h">Priority</span><span class="h">At least</span>' +
+        V.map(function (gi, k) { var g = G[gi]; return '<span style="--c:' + g[2] + '" class="nm">' + esc(g[1]) + '</span><input type="range" min="0" max="5" step="1" value="' + pr[k] + '" data-pr="' + k + '" aria-label="' + esc(g[1]) + ' priority"><select data-fl="' + k + '" aria-label="' + esc(g[1]) + ' minimum">' + [0, 25, 50, 70, 80, 90, 100, 110, 125, 150].map(function (v) { return '<option value="' + v + '"' + (v === fl[k] ? ' selected' : '') + '>' + v + '%</option>'; }).join('') + '</select>'; }).join('') + '</div>';
+      ob.addEventListener('input', function (e) {
+        var t = e.target;
+        if (t.id === 'po-week') opt.week = +t.value; else if (t.id === 'po-grow') opt.grow = +t.value; else if (t.id === 'po-fossil') opt.fossil = +t.value;
+        else if (t.hasAttribute('data-pr')) pr[+t.getAttribute('data-pr')] = +t.value;
+        else if (t.hasAttribute('data-fl')) fl[+t.getAttribute('data-fl')] = +t.value;
+        go();
+      });
+      function go() {
+        $('po-wv').textContent = opt.week + ' h'; $('po-gv').textContent = '+' + opt.grow + '%'; $('po-fv').textContent = opt.fossil + '%';
+        var t0 = performance.now(), K = V.length, f = fl.map(function (v) { return v / 100; });
+        // rows: hours, fossil, every industry's capacity, and at most 300% of any kind of use
+        var rows = [], b = [], what = [];
+        var hrs = V.map(function (gi, k) { var s2 = 0; for (var q = 0; q < n; q++) s2 += LH[q] * X[k][q]; return s2; });
+        rows.push(hrs); b.push(L0 * opt.week / 40); what.push(['hours']);
+        rows.push(V.map(function (gi, k) { return FOSSIL.reduce(function (a, q) { return a + X[k][q]; }, 0); })); b.push(fossil0 * opt.fossil / 100); what.push(['fossil']);
+        for (var q = 0; q < n; q++) { if (x0[q] < 1000) continue; rows.push(V.map(function (gi, k) { return X[k][q]; })); b.push(x0[q] * (1 + opt.grow / 100)); what.push(['cap', q]); }
+        for (var k = 0; k < K; k++) { var r = V.map(function () { return 0; }); r[k] = 1; rows.push(r); b.push(3); what.push(['max', k]); }
+        // floors: s = f + t, t >= 0, so A t <= b - A f
+        var bb = b.map(function (bi, i) { return bi - rows[i].reduce(function (a, v, k2) { return a + v * f[k2]; }, 0); });
+        var c = V.map(function (gi, k2) { return pr[k2] * base[gi] / 1e6; });
+        var out = ob.querySelector('.pl-o-out');
+        var bad = bb.map(function (v, i) { return v < -1e-6 ? i : -1; }).filter(function (i) { return i >= 0; });
+        if (bad.length) {
+          out.innerHTML = '<p class="pl-big">No plan can meet those minimums.</p><p class="pl-sub">' + bad.slice(0, 4).map(function (i) { return label(what[i]); }).join('; ') + ' would be overrun even before anything extra is made. Lower some minimums, or allow more hours, growth or fuel.</p>';
+          return;
+        }
+        var R = TIALP.maximize(c, rows, bb), ms = performance.now() - t0;
+        if (R.status !== 'optimal') { out.innerHTML = '<p class="pl-sub">The solver stopped: ' + R.status + '.</p>'; return; }
+        var sv = R.x.map(function (t, k2) { return t + f[k2]; });
+        var xs = new Float64Array(n); for (k = 0; k < K; k++) for (q = 0; q < n; q++) xs[q] += X[k][q] * sv[k];
+        var Lh = 0; for (q = 0; q < n; q++) Lh += LH[q] * xs[q];
+        var value = c.reduce(function (a, v, k2) { return a + v * sv[k2]; }, 0), value0 = c.reduce(function (a, v) { return a + v; }, 0);
+        // what binds, and what loosening it is worth (shadow prices)
+        var binds = R.dual.map(function (y, i) { return [y, i]; }).filter(function (p) { return p[0] > 1e-9 && what[p[1]][0] !== 'max'; }).map(function (p) {
+          var w = what[p[1]], unit, gain;
+          if (w[0] === 'hours') { unit = 'one more hour a week'; gain = p[0] * L0 / 40; }
+          else if (w[0] === 'fossil') { unit = '5 points more fuel'; gain = p[0] * fossil0 * 0.05; }
+          else { unit = '5% more capacity'; gain = p[0] * x0[w[1]] * 0.05; }
+          return { label: label(w), unit: unit, pct: gain / value * 100 };
+        }).sort(function (a, z) { return z.pct - a.pct; });
+        ob.__last = { s: sv, value: value / value0 };
+        out.innerHTML = '<p class="pl-big">The best plan delivers <b>' + Math.round(value / value0 * 100) + '%</b> of what today\'s economy delivers, weighted by your priorities, on a <b>' + opt.week + '-hour</b> week.</p>' +
+          '<p class="pl-sub">Solved as a linear programme: ' + K + ' choices, ' + rows.length + ' limits, ' + R.iterations + ' steps, ' + (ms < 1 ? 'under a millisecond' : ms.toFixed(1) + ' ms') + '. It uses ' + (Lh / L0 * 100).toFixed(1) + '% of today\'s working hours.</p>' +
+          '<h3>What to make, against today</h3><ul class="pl-bars">' + V.map(function (gi, k2) { var g = G[gi], v = sv[k2] * 100; return '<li style="--c:' + g[2] + '"><span>' + esc(g[1]) + '</span><span class="tr"><i class="t" style="width:' + (100 / 3) + '%"></i><i class="p" style="width:' + Math.min(100, v / 3) + '%"></i></span><em>' + Math.round(v) + '%</em></li>'; }).join('') + '</ul>' +
+          '<p class="pl-key"><i class="t"></i> today <i class="p"></i> the best plan (bars run to 300%)</p>' +
+          '<h3>What holds it back</h3>' + (binds.length ? '<ol class="pl-o-b">' + binds.slice(0, 6).map(function (x) { return '<li><b>' + esc(x.label) + ':</b> ' + esc(x.unit) + ' would add <em>' + x.pct.toFixed(x.pct < 1 ? 2 : 1) + '%</em> to the plan</li>'; }).join('') + '</ol>' : '<p class="pl-n">Nothing: every kind of use is at its 300% cap.</p>') +
+          '<p class="pl-n">These are shadow prices, what Kantorovich called objectively determined valuations: what one more unit of a scarce thing is worth to the plan. Limits that are not reached are worth nothing at the margin.</p>';
+      }
+      function label(w) { return w[0] === 'hours' ? 'Working hours' : w[0] === 'fossil' ? 'Oil, gas and refining' : w[0] === 'cap' ? D.names[w[1]] + ' at its growth limit' : G[V[w[1]]][1] + ' at 300%'; }
+      go();
+    })();
     addEventListener('hashchange', function () { G.forEach(function (g, gi) { share[gi] = 100; }); fromHash(); G.forEach(function (g, gi) { $('pl-' + g[0]).value = share[gi]; }); run(); });
 
     // labour embodied per $100 of each product

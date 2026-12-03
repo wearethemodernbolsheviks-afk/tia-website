@@ -1752,7 +1752,7 @@ def build_search_index(authors, works, nm=None):
     for r in json.loads((ROOT / 'assets' / 'atlas_regions.json').read_text(encoding='utf-8')):
         out.append({'t': r['n'], 's': f"{r['y0']}–{'today' if r['y1'] >= 2026 else r['y1']}", 'y': str(r['y0']), 'u': '/atlas/#t-' + r['id'], 'c': r['c'], 'g': 'Territories'})
     for t, u in [('Archive · Index of Marxists', '/archive/'), ('Atlas', '/atlas/'), ('Watch', '/watch/'), ('Dispatches', '/dispatches/'), ('Experiments', '/experiments/'), ('Arcade games', '/experiments/#games'),
-                 ('Shop', '/shop/'), ('About', '/about/'), ('The app', '/app/'), ('Timeline', '/timeline/'), ('Reading circles', '/circle/'), ('Make a poster or wallpaper', '/make/'), ('Influence map', '/archive/network/'), ('Word trends', '/archive/trends/'), ("Whose line? The daily quote game", '/arcade/whose-line/'), ('Where would you have stood? The test', '/arcade/where-would-you-stand/'), ('How much of your day is unpaid? Calculator', '/unpaid/'), ('Tools', '/toolkit/'), ('Labour-time pricer', '/labour/'), ('Strike fund calculator', '/strike/'), ('Protest safety', '/safety/'), ('Samizdat press: print a booklet', '/press/'), ('Share a text offline', '/share/'), ('Anatomy of an uprising', '/uprisings/'), ('The Paris Commune, day by day', '/uprisings/paris-commune-1871/'), ('October 1917, hour by hour', '/uprisings/october-1917/'), ('The German Revolution, 1918–19', '/uprisings/german-revolution-1918/'), ('The occupation of the factories, 1920', '/uprisings/turin-1920/'), ('Planning engine: plan the economy', '/plan/'), ('Build a drone: TIA-3 camera drone', '/experiments/drone/'), ('The galaxy: every paragraph by meaning', '/archive/galaxy/'), ('Posters', '/#posters'), ('The world revolution, imagined', '/atlas/#revolution'), ('German originals of Marx and Engels', WK_URL)]:
+                 ('Shop', '/shop/'), ('About', '/about/'), ('The app', '/app/'), ('Timeline', '/timeline/'), ('Reading circles', '/circle/'), ('Make a poster or wallpaper', '/make/'), ('Influence map', '/archive/network/'), ('Word trends', '/archive/trends/'), ("Whose line? The daily quote game", '/arcade/whose-line/'), ('Where would you have stood? The test', '/arcade/where-would-you-stand/'), ('How much of your day is unpaid? Calculator', '/unpaid/'), ('Tools', '/toolkit/'), ('Labour-time pricer', '/labour/'), ('Strike fund calculator', '/strike/'), ('Protest safety', '/safety/'), ('Samizdat press: print a booklet', '/press/'), ('Share a text offline', '/share/'), ('Anatomy of an uprising', '/uprisings/'), ('The Paris Commune, day by day', '/uprisings/paris-commune-1871/'), ('October 1917, hour by hour', '/uprisings/october-1917/'), ('The German Revolution, 1918–19', '/uprisings/german-revolution-1918/'), ('The occupation of the factories, 1920', '/uprisings/turin-1920/'), ('Planning engine: plan the economy', '/plan/'), ('Build a drone: TIA-3 camera drone', '/experiments/drone/'), ('Cybersyn: a planning network for co-ops', '/experiments/cybersyn/'), ('Find the best plan: Kantorovich optimiser', '/plan/#best'), ('The galaxy: every paragraph by meaning', '/archive/galaxy/'), ('Posters', '/#posters'), ('The world revolution, imagined', '/atlas/#revolution'), ('German originals of Marx and Engels', WK_URL)]:
         out.append({'t': t, 's': '', 'y': '', 'u': u, 'c': RED, 'g': 'Pages'})
     for t, s, u in [('Dark theme', 'Setting', '#do-theme-dark'), ('Light theme', 'Setting', '#do-theme-light'), ('Paper theme', 'Setting', '#do-theme-paper'),
                     ('High contrast', 'Setting', '#do-theme-contrast'), ('Display and language', 'Setting', '#do-settings')] + \
@@ -1763,7 +1763,7 @@ def build_search_index(authors, works, nm=None):
 
 
 def build_sitemap(authors, works, cols, ws=(), nm=None):
-    urls = ['/', '/archive/', '/atlas/', '/watch/', '/dispatches/', '/experiments/', '/arcade/plan1/', '/arcade/behind-jupiter/', '/arcade/red-moon/', '/arcade/wither/', '/arcade/all-power/', '/shop/', '/about/', '/app/', '/timeline/', '/circle/', '/make/', '/archive/network/', '/archive/trends/', '/arcade/whose-line/', '/arcade/where-would-you-stand/', '/unpaid/', '/toolkit/', '/labour/', '/strike/', '/safety/', '/share/', '/uprisings/', '/uprisings/paris-commune-1871/', '/uprisings/october-1917/', '/uprisings/german-revolution-1918/', '/uprisings/turin-1920/', '/plan/', '/archive/galaxy/', '/experiments/drone/']
+    urls = ['/', '/archive/', '/atlas/', '/watch/', '/dispatches/', '/experiments/', '/arcade/plan1/', '/arcade/behind-jupiter/', '/arcade/red-moon/', '/arcade/wither/', '/arcade/all-power/', '/shop/', '/about/', '/app/', '/timeline/', '/circle/', '/make/', '/archive/network/', '/archive/trends/', '/arcade/whose-line/', '/arcade/where-would-you-stand/', '/unpaid/', '/toolkit/', '/labour/', '/strike/', '/safety/', '/share/', '/uprisings/', '/uprisings/paris-commune-1871/', '/uprisings/october-1917/', '/uprisings/german-revolution-1918/', '/uprisings/turin-1920/', '/plan/', '/archive/galaxy/', '/experiments/drone/', '/experiments/cybersyn/']
     urls += [a['url'] for a in authors]
     urls += [a['url'] + 'works/' for a in authors if a.get('bib')]
     urls += [w['path'] for w in sorted(works.values(), key=lambda w: w['id']) if w['kind'] == 'hosted']
@@ -3843,6 +3843,17 @@ PLAN_CSS = """
 @media (max-width: 860px) { .pl { grid-template-columns: 1fr; } }
 .pl-pre { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
 .pl-share { margin: 18px 0 0; }
+.pl-o-ctl label { display: block; margin-bottom: 14px; font: 13px/1.3 var(--mono, ui-monospace, monospace); color: #EDE6DC; }
+.pl-o-ctl label b { float: right; color: #FF2A2A; font-weight: 400; }
+.pl-o-ctl input[type=range] { display: block; width: 100%; accent-color: #FF2A2A; }
+.pl-o-ctl small { display: block; font-size: 12px; color: #8A7B75; }
+.pl-o-tbl { display: grid; grid-template-columns: 1fr 90px 74px; gap: 6px 10px; align-items: center; margin-top: 6px; font: 12px var(--mono, ui-monospace, monospace); color: #EDE6DC; }
+.pl-o-tbl .h { font-size: 11px; color: #8A7B75; text-transform: uppercase; letter-spacing: .06em; }
+.pl-o-tbl .nm { padding-left: 8px; border-left: 3px solid var(--c); }
+.pl-o-tbl input { width: 100%; accent-color: #FF2A2A; }
+.pl-o-tbl select { padding: 4px; background: #0D0D0D; color: #EDE6DC; border: 1px solid #3A3A3A; font: 12px var(--mono, ui-monospace, monospace); }
+.pl-o-b { margin: 0; padding-left: 20px; font: 15px/1.5 var(--serif); color: #EDE6DC; }
+.pl-o-b b { font-weight: 600; } .pl-o-b em { font-style: normal; font-family: var(--mono, ui-monospace, monospace); font-size: 13px; color: #34CFB0; }
 .pl-h { width: 100%; border-collapse: collapse; margin: 12px 0; font: 13px var(--mono, ui-monospace, monospace); color: #EDE6DC; }
 .pl-h th, .pl-h td { padding: 6px 8px; border-bottom: 1px solid #1F1F1F; text-align: right; white-space: nowrap; }
 .pl-h thead th { font-size: 11px; font-weight: 400; color: #8A7B75; text-transform: uppercase; letter-spacing: 0.06em; }
@@ -3914,6 +3925,11 @@ def build_plan():
     <p class="pl-n" id="pl-emb-note"></p>
     <div class="pl-emb" id="pl-emb"></div>
   </section>
+  <section class="dk-sec ab-wrap" id="best">
+    <h2 class="dk-h2">Find the best plan</h2>
+    <p class="pl-n">Above, you choose the plan and the engine counts what it costs. Here the engine chooses: set the limits and what matters most, and it finds the plan that gives the most of it. This is the problem Leonid Kantorovich solved for Soviet industry in 1939, and later won the Nobel prize for: linear programming.</p>
+    <div class="pl" id="pl-opt"><div class="pl-o-ctl"></div><div class="pl-out pl-o-out" aria-live="polite"></div></div>
+  </section>
   <section class="dk-sec ab-wrap">
     <h2 class="dk-h2">Try it by hand</h2>
     <p class="pl-n">A small economy where every good is made from the others. Balance it yourself so nothing runs short and nothing is wasted, then let the solver do it.</p>
@@ -3938,7 +3954,7 @@ def build_plan():
   </div></section>
 </div>"""
     out = page('Planning engine · TIA', 'Plan the real US economy: choose what to produce and see what every industry must make and how much labour it takes.',
-               '/plan/', body, css=ABOUT_CSS + PLAN_CSS, script=False, active='Experiments', scripts='<script src="/assets/plan.js?v=' + _v('assets/plan.js') + '" defer></script>\n')
+               '/plan/', body, css=ABOUT_CSS + PLAN_CSS, script=False, active='Experiments', scripts='<script src="/assets/lp.js?v=' + _v('assets/lp.js') + '" defer></script>\n<script src="/assets/plan.js?v=' + _v('assets/plan.js') + '" defer></script>\n')
     p = ROOT / 'plan'
     p.mkdir(exist_ok=True)
     (p / 'index.html').write_text(out, encoding='utf-8')
@@ -4956,6 +4972,11 @@ ARCADE_LONG = {
 }
 
 
+def build_cybersyn_page():
+    import cybersyn_page
+    cybersyn_page.build_cybersyn(page, dm, sec_head, esc, ABOUT_CSS, _v)
+
+
 def build_drone_page():
     sys.path.insert(0, str(ROOT / 'tools' / 'drone'))
     import page as drone_page
@@ -4971,6 +4992,7 @@ def build_experiments():
     NEW = [('/plan/', 'plan', 'P', '#FF2A2A', 'Planning engine', 'Plan the real US economy: 71 industries and every flow between them. Choose what society should make and see what every industry must produce and how many hours of work it takes. Share your plan as a link.', 'Real 2019 data · solves in under a millisecond', 'Plan the economy →'),
            ('/archive/galaxy/', 'galaxy', 'G', '#B48CFF', 'The galaxy', 'Eighteen thousand paragraphs from over a hundred texts, placed in 3D by what they are about. Fly through it, click a star to read it, and search by meaning. Every text now ends with the passages nearest to it.', '3D · search by meaning on your device', 'Enter the galaxy →'),
            ('/plan/#pl-hand', 'hand', 'H', '#F2C14E', 'Plan it by hand', 'A small economy where every good is made from the others. Balance it yourself so nothing runs short and nothing is wasted, then watch the solver do it in under a millisecond.', 'Puzzle · two levels · a few minutes', 'Try to balance it →'),
+           ('/experiments/cybersyn/', 'cybersyn', 'C', '#34CFB0', 'Cybersyn', 'A planning network for co-ops, kitchens and mutual-aid groups, after Chile\'s 1970s Project Cybersyn. Report stocks, get warnings that escalate when nobody acts, and transfers worked out by linear programming. Try the demo.', 'Live network · runs on this site · demo included', 'Open Cybersyn →'),
            ('/experiments/drone/', 'drone', 'D', '#FF6B3D', 'Build a drone', 'TIA-3: a small GPS camera drone under 250 g, built from bought parts and flat-printed plates. Free 3D files, a parts list, a planner for building them as a group, setup, and the law where you fly.', '3D files · under 250 g · roughly $' + str(_dc['lo']) + '–' + str(_dc['hi']) + ' in parts', 'See the design →'),
            ('/archive/marx/communist-manifesto/', 'voice', 'V', '#34CFB0', 'Natural voices', 'Read-aloud with a neural voice in place of your device\'s robotic one. Turn it on in the Voice menu of any English text. It downloads about 90 MB once, then runs on your device.', 'Experimental · opt-in · English only', 'Listen to the Manifesto →')]
     new_cards = ''.join(f"""
@@ -5640,7 +5662,7 @@ def main():
     print(f'  where would you stand: {build_stand(works, byslug)} questions')
     build_unpaid()
     build_title_index(works, byslug)
-    build_labour(); build_strike(); build_safety(); build_press_share(); build_plan(); build_galaxy_page(); build_drone_page(); build_tools()
+    build_labour(); build_strike(); build_safety(); build_press_share(); build_plan(); build_galaxy_page(); build_drone_page(); build_cybersyn_page(); build_tools()
     print(f'  share list: {build_share_list(works, nm)} texts; uprisings: {build_uprisings()}')
     print(f'  search index: {build_search_index(authors, works, nm)} entries')
     n = build_sitemap(authors, works, cols, ws, nm)

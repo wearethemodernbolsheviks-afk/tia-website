@@ -117,11 +117,13 @@ def build_drone(page, dm, sec_head, esc, attr, ABOUT_CSS, _v):
     meta = json.loads((ROOT / 'assets' / 'drone' / 'parts.json').read_text())
     # one download with everything
     z = ROOT / 'assets' / 'drone' / 'tia-3-parts.zip'
+    def add(zf, name, data):   # fixed dates, so the zip only changes when its contents do
+        zi = zipfile.ZipInfo(name, date_time=(2026, 12, 1, 0, 0, 0)); zi.compress_type = zipfile.ZIP_DEFLATED; zf.writestr(zi, data)
     with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED) as zf:
         for p in meta['parts']:
             for ext in (['stl', 'svg', 'dxf'] if p['cut'] else ['stl']):
-                zf.write(ROOT / 'assets' / 'drone' / f"{p['key']}.{ext}", f"tia-3/{p['key']}.{ext}")
-        zf.writestr('tia-3/README.txt', 'TIA-3: a 3.5-inch camera quadcopter under 250 g\nTechnical Invariance Authority, https://invariancetech.info/experiments/drone/\n\n' +
+                add(zf, f"tia-3/{p['key']}.{ext}", (ROOT / 'assets' / 'drone' / f"{p['key']}.{ext}").read_bytes())
+        add(zf, 'tia-3/README.txt', 'TIA-3: a 3.5-inch camera quadcopter under 250 g\nTechnical Invariance Authority, https://invariancetech.info/experiments/drone/\n\n' +
                     '\n'.join(f"{p['name']} x{p['count']}: {p['mat']}. {p['desc']}" for p in meta['parts']) +
                     '\n\nPrint flat, no supports. STL and DXF are in millimetres. The DXF and SVG are 1:1 cutting outlines for carbon fibre.\n' +
                     'Not yet flight-tested by us: check the fit with your own parts before you build.\nLicence: CC BY-SA 4.0.\n')

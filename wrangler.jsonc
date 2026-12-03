@@ -11,8 +11,9 @@
     "html_handling": "auto-trailing-slash"
   },
   // the private visitor counter (worker/index.js, class Stats): one SQLite-backed Durable Object
+  // and Cybersyn (worker/cybersyn.js): one SQLite-backed Durable Object per planning network
   "durable_objects": {
-    "bindings": [{ "name": "STATS", "class_name": "Stats" }]
+    "bindings": [{ "name": "STATS", "class_name": "Stats" }, { "name": "CYB", "class_name": "Cybersyn" }]
   },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Stats"] }]
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Stats"] }, { "tag": "v2", "new_sqlite_classes": ["Cybersyn"] }]
 }
