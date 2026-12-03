@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Build a drone · TIA Experiments</title>
+<meta name="description" content="TIA-3: build a small GPS camera drone under 250 g from bought parts and flat-printed or carbon-cut plates. Free 3D files, parts list, group-build planner, setup and the law.">
+<link rel="canonical" href="https://invariancetech.info/experiments/drone/">
+<meta name="theme-color" content="#000000">
+<script>try{var m=document.cookie.match(/(?:^|; )tia-ui=([^;]*)/),u=JSON.parse(localStorage.getItem('tia-ui')||(m?decodeURIComponent(m[1]):'{}'));if(u.theme&&u.theme!=='dark')document.documentElement.setAttribute('data-theme',u.theme);if(u.font==='plain')document.documentElement.setAttribute('data-font','plain')}catch(e){}</script>
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon_32.png?v=3">
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon_512.png?v=3">
+<link rel="apple-touch-icon" href="/assets/favicon_180.png?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="TIA Archive: new texts" href="/feed.xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TIA">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Technical Invariance Authority">
+<meta property="og:title" content="Build a drone · TIA Experiments">
+<meta property="og:description" content="TIA-3: build a small GPS camera drone under 250 g from bought parts and flat-printed or carbon-cut plates. Free 3D files, parts list, group-build planner, setup and the law.">
+<meta property="og:url" content="https://invariancetech.info/experiments/drone/">
+<meta property="og:image" content="https://invariancetech.info/assets/og_tia_v2.png">
+<link rel="alternate" type="application/rss+xml" title="TIA Dispatches" href="https://technicalinvariance.substack.com/feed">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Invariance_Tech">
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=1">
+<link rel="stylesheet" href="/assets/deco.css?v=f328257c">
+<link rel="stylesheet" href="/assets/study.css?v=f832d1a4">
+<style>
+
+.ab-wrap { max-width: 1100px; margin: 0 auto; }
+.ab-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; margin-top: 26px; }
+.ab-card { background: #0D0D0D; border: 1px solid #262626; padding: 26px 26px 28px; background-image: linear-gradient(135deg, var(--c, var(--red)) 0 10px, transparent 10px); background-repeat: no-repeat; }
+.ab-card h3 { margin: 0 0 10px; font-size: 26px; line-height: 1.1; color: #FFFFFF; }
+.ab-card .k { display: block; margin-bottom: 14px; font-family: var(--mono); font-size: 12px; color: var(--c, var(--red)); }
+.ab-card p, .ab-prose p { margin: 0 0 12px; font-family: var(--serif); font-weight: 500; font-size: 18px; line-height: 1.6; color: #D9D2C9; }
+.ab-card p:last-child, .ab-prose p:last-child { margin-bottom: 0; }
+.ab-prose { max-width: 44em; margin-top: 22px; }
+.ab-prose a, .ab-card a { color: #FFFFFF; border-bottom: 1px solid #4A403C; }
+.ab-prose a:hover, .ab-card a:hover { border-color: #FFFFFF; }
+.ab-look { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 26px; }
+.ab-look figure { margin: 0; background: #0D0D0D; border: 1px solid #262626; }
+.ab-look .sw { position: relative; height: 150px; overflow: hidden; border-bottom: 1px solid #262626; background: #000000; }
+.ab-look figcaption { padding: 20px 22px 24px; }
+.ab-look figcaption b { display: block; margin-bottom: 8px; font-family: var(--head); font-weight: 500; font-size: 22px; color: #FFFFFF; }
+.ab-look figcaption span { display: block; font-family: var(--serif); font-weight: 500; font-size: 17px; line-height: 1.55; color: #D9D2C9; }
+.sw-poster { background: #FF2A2A !important; }
+.sw-poster i { position: absolute; background: #000000; }
+.sw-poster i:nth-child(1) { left: -10%; top: 58%; width: 120%; height: 26px; transform: rotate(-14deg); }
+.sw-poster i:nth-child(2) { left: 18%; top: 14%; width: 70px; height: 70px; border-radius: 50%; background: #FF2A2A; }
+.sw-poster i:nth-child(3) { right: 12%; top: 0; width: 18px; height: 100%; transform: skewX(-18deg); }
+.sw-pulsar img { position: absolute; left: 50%; top: 50%; width: 230px; max-width: none; transform: translate(-50%, -50%); opacity: 0.95; }
+.sw-cut img { position: absolute; left: 50%; top: 50%; width: 120px; transform: translate(-50%, -50%); }
+.ab-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+@media (max-width: 900px) { .ab-grid, .ab-look { grid-template-columns: minmax(0, 1fr); } }
+
+.dr { display: grid; grid-template-columns: 1fr 360px; border: 1px solid #262626; background: #070708; }
+@media (max-width: 920px) { .dr { grid-template-columns: 1fr; } }
+.dr-stage { position: relative; height: min(70vh, 620px); min-height: 360px; touch-action: none; }
+.dr-stage canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+#dr-load { position: absolute; inset: 0; display: grid; place-items: center; font: 13px var(--mono); color: #D9605A; }
+#dr-load[hidden] { display: none; }
+#dr-solo { position: absolute; top: 10px; left: 10px; }
+#dr-solo[hidden] { display: none; }
+.dr-ctl { position: absolute; left: 12px; bottom: 10px; right: 12px; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; font: 12px var(--mono); color: #CFC6BD; }
+.dr-ctl input[type=checkbox], .dr-ctl input[type=range] { accent-color: #FF2A2A; vertical-align: -2px; }
+.dr-side { border-left: 1px solid #262626; padding: 14px; max-height: min(70vh, 620px); overflow-y: auto; }
+@media (max-width: 920px) { .dr-side { border-left: 0; border-top: 1px solid #262626; max-height: none; } }
+#dr-parts { list-style: none; margin: 0; padding: 0; }
+#dr-parts li { padding: 10px 0; border-bottom: 1px solid #1A1A1A; }
+.dr-pn { display: block; width: 100%; text-align: left; padding: 0; border: 0; background: none; color: #EDE6DC; cursor: pointer; }
+.dr-pn b { display: block; font: 600 15px var(--serif); } .dr-pn b i { font-style: normal; color: #FF2A2A; font-family: var(--mono); font-size: 12px; }
+.dr-pn[aria-pressed=true] b { color: #F2C14E; }
+.dr-pn small, .dr-mat { display: block; font: 12px var(--mono); color: #D9605A; }
+.dr-mat { margin-top: 3px; font-family: var(--serif); font-size: 13px; }
+.dr-fl { display: flex; gap: 12px; margin-top: 4px; font: 12px var(--mono); } .dr-fl a { color: #FF2A2A; }
+.dr-zip { display: block; margin-top: 12px; }
+.dr-tbl { width: 100%; border-collapse: collapse; font-size: 15px; }
+.dr-tbl th, .dr-tbl td { padding: 8px 10px; border-bottom: 1px solid #1F1F1F; text-align: left; vertical-align: top; color: #D9D2C9; font-family: var(--serif); }
+.dr-tbl thead th { font: 11px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: #D9605A; }
+.dr-tbl td.n { font-family: var(--mono); font-size: 13px; white-space: nowrap; text-align: right; }
+.dr-tbl td:first-child { color: #FFFFFF; white-space: nowrap; }
+.dr-tbl input { width: 64px; padding: 4px 6px; background: #000; color: #FFF; border: 1px solid #333; font: 13px var(--mono); text-align: right; }
+.dr-tw { overflow-x: auto; }
+.dr-sub { margin: 26px 0 10px; font: 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #D9605A; }
+.dr-wbar { position: relative; height: 22px; margin: 14px 0 6px; background: #141414; border: 1px solid #262626; }
+.dr-wbar i { position: absolute; left: 0; top: 0; bottom: 0; background: #34CFB0; transition: width .2s; }
+.dr-wbar.over i { background: #FF2A2A; }
+.dr-wbar b { position: absolute; right: 0; top: -18px; font: 11px var(--mono); color: #D9605A; font-weight: 500; }
+#dr-wout, #dr-gout { font: 17px/1.5 var(--serif); color: #EDE6DC; } #dr-wout b, #dr-gout b { color: #FFFFFF; }
+.dr-g { display: flex; flex-wrap: wrap; gap: 14px 24px; margin: 8px 0 14px; font: 13px var(--mono); color: #CFC6BD; }
+.dr-g input { width: 70px; margin-left: 8px; padding: 6px; background: #000; color: #FFF; border: 1px solid #333; font: 14px var(--mono); }
+.dr-steps { counter-reset: s; list-style: none; margin: 0; padding: 0; max-width: 46em; }
+.dr-steps li { counter-increment: s; position: relative; padding: 0 0 18px 46px; }
+.dr-steps li::before { content: counter(s, decimal-leading-zero); position: absolute; left: 0; top: 2px; font: 14px var(--mono); color: #FF2A2A; }
+.dr-steps b { display: block; margin-bottom: 3px; font: 600 18px var(--serif); color: #FFFFFF; }
+.dr-steps p { margin: 0; font: 17px/1.55 var(--serif); color: #D9D2C9; }
+.dr-law { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.dr-law div { padding: 16px; border: 1px solid #262626; background: #0A0A0A; }
+.dr-law h3 { margin: 0 0 6px; font: 600 18px var(--serif); color: #FFFFFF; }
+.dr-law p { margin: 0 0 8px; font: 15px/1.5 var(--serif); color: #D9D2C9; }
+.dr-law a { font: 12px var(--mono); color: #FF2A2A; }
+.dr-warn { max-width: 46em; padding: 14px 16px; border-left: 3px solid #F2C14E; background: #0E0C06; font: 16px/1.55 var(--serif); color: #E8DFC9; }
+.dr-warn b { color: #F2C14E; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="dk-page">
+<header class="dk-head">
+  <nav aria-label="Main" class="dk-nav">
+    <div class="dk-nl" id="dk-menu-l"><a href="/archive/" style="--c: #FF2A2A"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">I</span>Archive</a><a href="/atlas/" style="--c: #F2C14E"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">II</span>Atlas</a><a href="/toolkit/" style="--c: #FF6B3D"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">III</span>Tools</a><span class="tri" aria-hidden="true"></span></div>
+    <a class="dk-logo" href="/"><img src="/assets/emblem_globe.webp" alt="" width="54" height="28"><span>Technical Invariance Authority</span></a>
+    <div class="dk-nr" id="dk-menu-r"><span class="tri" aria-hidden="true"></span><a href="/experiments/" aria-current="page" style="--c: #B48CFF"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">IV</span>Experiments</a><a href="/watch/" style="--c: #4DA3FF"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">V</span>Watch</a><a href="/dispatches/" style="--c: #34CFB0"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">VI</span>Dispatches</a><a href="/about/" style="--c: #EDE6DC"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">VII</span>About</a><button type="button" class="dk-find" data-find aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2"/></svg><span>Search</span><kbd>/</kbd></button><a class="dk-get" href="/app/" data-app-link><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><rect x="6" y="2.5" width="12" height="19" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.5 18h3" stroke="currentColor" stroke-width="2"/></svg><span>Get the app</span></a></div>
+    <div class="dk-mob"><button type="button" class="dk-find dk-find-m" data-find aria-label="Search"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2"/></svg></button><button type="button" class="dk-burger" aria-expanded="false" aria-controls="dk-menu-l dk-menu-r" aria-label="Menu"><i></i><i></i><i></i></button></div>
+  </nav>
+</header>
+<div class="dk-bar" aria-hidden="true" inert><a href="/" class="dk-bar-l" tabindex="-1"><img src="/assets/emblem_globe.webp" alt="" width="40" height="21"><span>TIA</span></a><nav><a href="/archive/" tabindex="-1" style="--c: #FF2A2A">Archive</a><a href="/atlas/" tabindex="-1" style="--c: #F2C14E">Atlas</a><a href="/toolkit/" tabindex="-1" style="--c: #FF6B3D">Tools</a><a href="/experiments/" tabindex="-1" style="--c: #B48CFF" class=on>Experiments</a><a href="/watch/" tabindex="-1" style="--c: #4DA3FF">Watch</a><a href="/dispatches/" tabindex="-1" style="--c: #34CFB0">Dispatches</a><a href="/about/" tabindex="-1" style="--c: #EDE6DC">About</a><button type="button" class="dk-find" data-find tabindex="-1"><span>Search</span><kbd>/</kbd></button></nav></div>
+<div class="dk-pal" id="dk-pal" role="dialog" aria-modal="true" aria-label="Search everything" hidden><div class="dk-pal-in">
+  <div class="dk-pal-q"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2"/></svg><input type="search" placeholder="Search authors, works, events, territories" aria-label="Search everything" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+  <ul class="dk-pal-r" role="listbox" aria-label="Results"></ul>
+  <p class="dk-pal-f"><span>↑ ↓ to move · Enter to open</span><a data-full href="/archive/">Search inside the full texts →</a></p>
+</div></div>
+<main id="main">
+<div class="dk-main">
+  <section class="dk-hero ab-wrap">
+    <p class="dk-kick" style="color: #B48CFF"><i class="dm" aria-hidden="true" style="--c: #B48CFF"></i>Experiments · Build<i class="dm" aria-hidden="true" style="--c: #B48CFF"></i></p>
+    <h1 class="dk-h1">Build a drone</h1>
+    <p class="dk-lede">TIA-3 is a small camera drone you can build yourself: under 250 g, with GPS, position hold, return to home and HD recording. Everything it's made of is either bought off the shelf or printed flat from the files on this page. It costs roughly $240–520 in parts per drone, about what a cheap ready-made camera drone costs. The difference is that you can repair or replace every piece of it, and nothing is locked to a company's app or account.</p>
+  </section>
+  <section class="dk-sec ab-wrap">
+    <div class="dk-sh" style="--c: #B48CFF"><span class="no" aria-hidden="true">01</span><h2>The design</h2><p class="dk-sh-l">Drag to turn it, scroll or pinch to zoom. Pick a part to see it on its own and download it.</p></div>
+    <div class="dr">
+      <div class="dr-stage"><canvas id="dr-cv" aria-label="3D model of the TIA-3 drone"></canvas><div id="dr-load">Loading the model…</div>
+        <button type="button" class="dk-btn alt" id="dr-solo" hidden>← Whole drone</button>
+        <div class="dr-ctl"><label><input type="checkbox" id="dr-bought" checked> Bought parts</label><label><input type="checkbox" id="dr-feet" checked> Feet</label><label><input type="checkbox" id="dr-guards"> Propeller guards</label><label>Pull apart <input type="range" id="dr-ex" min="0" max="1" step="0.01" value="0"></label></div>
+      </div>
+      <div class="dr-side"><ul id="dr-parts"></ul><a class="dk-btn dr-zip" href="/assets/drone/tia-3-parts.zip" download>Download every file (353 KB)</a></div>
+    </div>
+    <div class="ab-prose">
+      <p>Every printed part is flat, so it prints with no supports on any printer, and the two plates can be cut from carbon fibre using the same outlines (the SVG and DXF files). Wheelbase 155 mm, for 3.5-inch propellers; the design leaves at least 2.6 mm between the propeller tips and anything in their way. The printed frame weighs about 35.0 g.</p>
+      <p class="dr-warn"><b>Not yet flight-tested by us.</b> The files are checked to be solid and correctly sized, and the clearances are worked out, but nobody has flown this exact frame yet. Print one first, check every part fits your motors and boards, and fly it gently in an open field before you trust it. Tell us how it goes.</p>
+    </div>
+  </section>
+  <section class="dk-sec ab-wrap">
+    <div class="dk-sh" style="--c: #FF2A2A"><span class="no" aria-hidden="true">02</span><h2>What to buy</h2><p class="dk-sh-l">Prices are rough, in US dollars, late 2026: check before you order. Change the weights to match your parts.</p></div>
+    <div class="dr-tw"><table class="dr-tbl"><thead><tr><th>Part</th><th>What to look for</th><th>Buy</th><th>Grams each, flying</th><th>Price</th></tr></thead><tbody><tr><td>Motors</td><td>1404 size, 3000–3800 KV for 4S batteries, M2 screws on a 9 mm square</td><td class="n">4</td><td class="n"><input type=number min=0 step=0.5 value=11 data-w=4 aria-label="Motors grams each"> × 4</td><td class="n">$12–18 each</td></tr><tr><td>Flight controller and ESC</td><td>All-in-one (AIO) board, 20 × 20 mm or 25.5 × 25.5 mm, F4 or F7, that runs INAV, with a barometer</td><td class="n">1</td><td class="n"><input type=number min=0 step=0.5 value=8 data-w=1 aria-label="Flight controller and ESC grams each"></td><td class="n">$40–70</td></tr><tr><td>Receiver</td><td>ExpressLRS 2.4 GHz, small ceramic-antenna type (or built into the AIO board)</td><td class="n">1</td><td class="n"><input type=number min=0 step=0.5 value=2 data-w=1 aria-label="Receiver grams each"></td><td class="n">$10–16</td></tr><tr><td>GPS and compass</td><td>M10 GPS module with a built-in compass (QMC5883 or similar), about 18 × 18 mm</td><td class="n">1</td><td class="n"><input type=number min=0 step=0.5 value=6 data-w=1 aria-label="GPS and compass grams each"></td><td class="n">$15–28</td></tr><tr><td>Camera system</td><td>A digital FPV camera and transmitter that records HD video on board, 19 mm camera; or an analog camera plus a light action camera</td><td class="n">1</td><td class="n"><input type=number min=0 step=0.5 value=20 data-w=1 aria-label="Camera system grams each"></td><td class="n">$60–200</td></tr><tr><td>Propellers</td><td>3.5-inch, three blades, 1.5 mm shaft fitting for your motors. Buy five sets: they break</td><td class="n">5 sets</td><td class="n"><input type=number min=0 step=0.5 value=1.6 data-w=4 aria-label="Propellers grams each"> × 4</td><td class="n">$3–5 a set of four</td></tr><tr><td>Batteries</td><td>4S LiPo, 650 mAh, XT30 plug. Three per drone gives a useful session</td><td class="n">3</td><td class="n"><input type=number min=0 step=0.5 value=78 data-w=1 aria-label="Batteries grams each"></td><td class="n">$12–18 each</td></tr><tr><td>Standoffs and screws</td><td>Four M2 × 20 mm standoffs, M2 screws in 6, 8, 10 and 12 mm, nylon lock nuts</td><td class="n">1</td><td class="n"><input type=number min=0 step=0.5 value=6 data-w=1 aria-label="Standoffs and screws grams each"></td><td class="n">$6–10</td></tr><tr><td>Wiring and strap</td><td>XT30 pigtail, silicone wire, heat-shrink, a 15 mm battery strap, grip pad</td><td class="n">1</td><td class="n"><input type=number min=0 step=0.5 value=10 data-w=1 aria-label="Wiring and strap grams each"></td><td class="n">$5–8</td></tr><tr><td>Frame</td><td>The printed parts below (under 60 g of PA-CF or PETG, plus a little TPU), or the two plates cut in carbon fibre</td><td class="n">1</td><td class="n"><input type=number min=0 step=0.5 value=35.0 data-w=1 aria-label="Frame grams each"></td><td class="n">$4–40</td></tr><tr><td>Radio transmitter</td><td>ExpressLRS 2.4 GHz handset that runs EdgeTX, one per pilot</td><td class="n">1</td><td class="n">—</td><td class="n">$60–120</td></tr><tr><td>LiPo charger</td><td>Balance charger for 1S–4S with a power supply; one can serve a group</td><td class="n">1</td><td class="n">—</td><td class="n">$40–75</td></tr><tr><td>Soldering kit</td><td>Iron with a fine tip (60 W or more), lead-free solder, flux, helping hands</td><td class="n">1</td><td class="n">—</td><td class="n">$30–80</td></tr><tr><td>Smoke stopper and meter</td><td>A smoke stopper or bench supply for the first power-up, and a multimeter</td><td class="n">1</td><td class="n">—</td><td class="n">$15–35</td></tr><tr><td>Hand tools</td><td>Hex drivers (1.5, 2 mm), M2 nut driver, wire strippers, side cutters, zip ties</td><td class="n">1</td><td class="n">—</td><td class="n">$15–30</td></tr><tr><td>Fire-safe battery bag</td><td>For charging and storing LiPos</td><td class="n">1</td><td class="n">—</td><td class="n">$8–15</td></tr></tbody></table></div>
+    <p class="dr-sub">Weight check</p>
+    <div class="dr-wbar" id="dr-wbar"><i></i><b>250 g</b></div>
+    <p id="dr-wout" aria-live="polite"></p>
+  </section>
+  <section class="dk-sec ab-wrap">
+    <div class="dk-sh" style="--c: #F2C14E"><span class="no" aria-hidden="true">03</span><h2>Build them together</h2><p class="dk-sh-l">Buying for a group cuts the cost: one set of tools and one charger serves everyone.</p></div>
+    <div class="dr-g"><label>Drones <input type="number" id="dr-nd" min="1" max="200" value="5"></label><label>Pilots <input type="number" id="dr-np" min="1" max="200" value="5"></label><label>Spare-parts share <input type="number" id="dr-sp" min="0" max="100" value="15">%</label></div>
+    <p id="dr-gout" aria-live="polite"></p>
+    <div class="ab-prose">
+      <p><b>How to run a group build.</b> One person checks the law and finds a practice field. One orders everything from as few shops as possible, so it arrives together; allow two to four weeks for shipping. One person who has soldered before runs the build days. Hold two sessions: one to print or cut the frames and fit the parts, one to solder and set up. Keep a shared box of spares (propellers, a motor or two, screws, a spare printed bottom plate) and a log of who has which batteries, because LiPos need care.</p>
+      <p>Pool the tools: a group needs one good soldering iron, one smoke stopper, one charger and a fire-safe bag, not one each. A makerspace or library with a 3D printer can print every frame for the cost of the plastic.</p>
+    </div>
+  </section>
+  <section class="dk-sec ab-wrap">
+    <div class="dk-sh" style="--c: #34CFB0"><span class="no" aria-hidden="true">04</span><h2>Put it together</h2><p class="dk-sh-l">About an afternoon for someone who has soldered before.</p></div>
+    <ol class="dr-steps"><li><b>Check the law where you will fly</b><p>Before you buy anything, read the rules for your country below, register if you have to, and find a legal place to practise: an open field away from people, roads and airports.</p></li><li><b>Make the frame</b><p>Print the parts flat on the bed, no supports: bottom plate in PA-CF or PETG at 4 walls and 60% infill, the feet and guards in TPU. Or send the DXF of the two plates to a carbon-fibre cutting service: 3 mm for the bottom plate, 1.5–2 mm for the top. Never cut or sand carbon fibre yourself without wet cutting and a proper dust mask: the dust is harmful.</p></li><li><b>Check the fit</b><p>Before soldering, bolt a motor to each arm with 6 mm screws (longer screws can touch the motor windings and short them), fit the standoffs and the top plate, and slide the camera plates into their slots. Ream any tight holes with a 2.2 mm drill.</p></li><li><b>Mount the motors and stack</b><p>Bolt the motors on with wires pointing to the centre. Mount the AIO board on soft rubber grommets over the stack holes, arrow forwards. Leave room to reach the USB port.</p></li><li><b>Solder</b><p>Shorten the motor wires to reach the pads, tin pads and wires, and solder them. Solder the XT30 lead to the battery pads, red to plus, with the capacitor that came with the board. Wire the receiver and the GPS to spare serial ports (UART) as the board's diagram shows, and the camera system to its plug or pads.</p></li><li><b>Smoke test</b><p>With no propellers fitted, power up through a smoke stopper or a current-limited bench supply. If anything gets hot or the current climbs, unplug at once and look for a short. Only then plug in a battery directly.</p></li><li><b>Fit the camera and GPS</b><p>Put the camera between the side plates, tilt it up about 10–20° and tighten the side screws. Stick the GPS module to the tray, sky side up, arrow forward, as far from the video transmitter as it will go, and zip-tie its wire.</p></li><li><b>Close it up</b><p>Fit the top plate, the grip pad and the battery strap, route the receiver antenna away from the propellers, and fit the feet. Weigh it with a battery: it must stay under 250 g.</p></li></ol>
+  </section>
+  <section class="dk-sec ab-wrap">
+    <div class="dk-sh" style="--c: #4DA3FF"><span class="no" aria-hidden="true">05</span><h2>Set it up and learn to fly</h2><p class="dk-sh-l">With INAV, free open-source flight software that does GPS position hold and return to home.</p></div>
+    <ol class="dr-steps"><li><b>Flash INAV</b><p>Install the INAV Configurator on a computer, connect the board by USB, and flash the latest INAV release for your board. INAV is free and open source, and it does GPS position hold and return to home.</p></li><li><b>Set up ports and receiver</b><p>In Ports, turn on Serial RX for the receiver's UART and GPS for the GPS UART. Bind the receiver to your radio with the same ExpressLRS binding phrase, and check every stick moves the right channel in the Receiver tab.</p></li><li><b>Calibrate</b><p>Calibrate the accelerometer on a level surface in six positions, then the compass by turning the drone through every direction outdoors, away from metal. Wrong compass setup is the main cause of drones that circle away in position hold.</p></li><li><b>Check the motors</b><p>Propellers off. In the Outputs tab, spin each motor and check its position and direction against the diagram for a quad X with props in. Swap direction in the ESC software if needed.</p></li><li><b>Set the modes</b><p>Put ANGLE (self-levelling) on a switch as the normal mode, POSHOLD on a second position, and RTH (return to home) on its own switch. Set the return height above the trees and buildings where you fly, typically 30–50 m and never above 120 m.</p></li><li><b>Set failsafe to return home</b><p>Set failsafe to RTH, then test it: hover a few metres up in an open field, switch off the radio, and watch it climb, come back and land. Arm only once the GPS shows a solid fix with eight or more satellites, so home is saved in the right place.</p></li><li><b>Learn to fly</b><p>Spend some hours in a drone simulator with your radio first. Then hover low in ANGLE mode in an empty field, then practise POSHOLD and RTH. Keep it in sight the whole time.</p></li></ol>
+    <p class="dr-warn"><b>Before every flight:</b> propellers tight and undamaged, battery strapped, GPS fix with eight or more satellites, return-to-home tested at this field, and nobody standing under where you will fly. LiPo batteries can catch fire if damaged or overcharged: charge them in a fire-safe bag, never unattended, and store them at storage charge.</p>
+  </section>
+  <section class="dk-sec ab-wrap">
+    <div class="dk-sh" style="--c: #FF6B3D"><span class="no" aria-hidden="true">06</span><h2>Fly it legally</h2><p class="dk-sh-l">The main rules for a drone under 250 g with a camera. Rules change: check the official page before you fly.</p></div>
+    <div class="dr-law"><div><h3>United Kingdom</h3><p>Under 250 g you may fly over uninvolved people, but never over crowds. You need a Flyer ID (free test) for any drone of 100 g or more, and an Operator ID if it weighs 100 g or more and has a camera. Max 120 m, in direct sight; flying by goggles (FPV) needs an observer beside you. Never in an airport's flight restriction zone.</p><a href="https://www.caa.co.uk/drones/open-category/drone-code/getting-what-you-need-to-fly-legally/">UK Civil Aviation Authority →</a></div><div><h3>European Union</h3><p>A privately built drone under 250 g flies in subcategory A1: no training required, but you must register as an operator if it has a camera. You may fly over uninvolved people but should avoid it, and never over assemblies of people. Max 120 m.</p><a href="https://www.easa.europa.eu/en/node/119320">EASA →</a></div><div><h3>United States</h3><p>Recreational flyers must pass the free TRUST test and carry proof. Under 250 g (0.55 lb) you need not register, and so need no Remote ID. Fly at or below 400 ft in uncontrolled airspace, in sight or with an observer next to you; controlled airspace needs authorisation through LAANC.</p><a href="https://faa.gov/uas/recreational_flyers">FAA →</a></div><div><h3>India</h3><p>Nano drones (250 g or less) need no remote pilot certificate and no type certificate. No permission is needed in green zones, up to 400 ft (120 m); yellow and red zones need permission. Check the zone on the Digital Sky airspace map before every flight, and check whether your drone must be registered there.</p><a href="https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=1749154">Ministry of Civil Aviation →</a></div></div>
+    <div class="ab-prose"><p>Everywhere: stay at or below 120 m (400 ft), keep it in sight, keep away from airports, emergency scenes and other aircraft, never fly over crowds, and respect people's privacy. Don't film into homes or gardens.</p></div>
+  </section>
+  <section class="dk-sec ab-wrap">
+    <div class="dk-sh" style="--c: #FF4FA3"><span class="no" aria-hidden="true">07</span><h2>What to use it for</h2><p class="dk-sh-l">Small drones are a cheap way to see and record from above.</p></div>
+    <ol class="dr-steps"><li><b>Photos and video from above</b><p>Film a march, a picket or a community event from the side and above, from somewhere you are allowed to fly. Never fly over a crowd: it is illegal almost everywhere and dangerous, even with a small drone. A wide shot from the edge shows the size of an event better anyway.</p></li><li><b>Counting a crowd</b><p>Police and press numbers for demonstrations are often disputed. A straight-down photo from the edge of a square, with a known area, lets you count people per square metre in sample patches and multiply: the standard method for crowd estimates.</p></li><li><b>Mapping</b><p>Fly a grid at a fixed height with overlapping photos (INAV can fly waypoint missions), then turn them into a measured map or a 3D model with free photogrammetry software such as OpenDroneMap. Useful for community gardens, co-op farms, land disputes, flood damage.</p></li><li><b>Housing and repairs</b><p>With the residents' agreement, check roofs, gutters and walls a landlord says are fine, and keep dated photos for a tenants' union case.</p></li><li><b>Helping after disasters</b><p>After floods or storms, volunteer groups use small drones to look at damage and blocked roads. Work with the emergency services: their aircraft may be flying, and areas are often closed to drones.</p></li></ol>
+    <p class="dr-warn"><b>Protect the people you film.</b> Faces in a photo of a demonstration can be used against the people in it. Blur faces before you post, ask before filming people up close, and keep the original files safe.</p>
+  </section>
+</div>
+</main>
+<footer class="dk-foot">
+  <div class="dk-foot-in">
+    <p class="dk-foot-n"><img src="/assets/emblem_globe.webp" alt="" width="54" height="28"><span>Technical Invariance Authority</span></p>
+    <p class="dk-foot-s">An open archive of world Marxism. Texts are in the public domain or under free licences.</p>
+    <nav aria-label="Site" class="dk-foot-nav dk-foot-cols"><div><b>Read</b><a href="/archive/">Archive</a><a href="/timeline/">Timeline</a><a href="/circle/">Reading circles</a><a href="/app/">The app</a></div><div><b>Explore</b><a href="/atlas/">Atlas</a><a href="/archive/network/">Influence map</a><a href="/uprisings/">Uprisings</a><a href="/archive/trends/">Word trends</a><a href="/watch/">Watch</a><a href="/dispatches/">Dispatches</a></div><div><b>Tools</b><a href="/toolkit/">All tools</a><a href="/press/">Print a booklet</a><a href="/labour/">Labour-time</a><a href="/unpaid/">Unpaid hours</a><a href="/strike/">Strike fund</a><a href="/safety/">Protest safety</a></div><div><b>Experiments</b><a href="/experiments/">All experiments</a><a href="/plan/">Planning engine</a><a href="/archive/galaxy/">The galaxy</a><a href="/experiments/drone/">Build a drone</a><a href="/arcade/whose-line/">Whose line?</a><a href="/make/">Poster maker</a><a href="/shop/">Shop</a></div><div><b>TIA</b><a href="/about/">About</a><a href="#do-settings" data-settings>Display and language</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a><a href="https://technicalinvariance.substack.com" rel="noopener">Substack ↗</a></div></nav>
+  </div>
+</footer>
+</div>
+<script src="/assets/deco.js?v=d2fbf8db" defer></script>
+<script src="/assets/app.js?v=da62e346" defer></script>
+<script>window.DR_BOM=[["Motors", 12, 18, 4, "drone"], ["Flight controller and ESC", 40, 70, 1, "drone"], ["Receiver", 10, 16, 1, "drone"], ["GPS and compass", 15, 28, 1, "drone"], ["Camera system", 60, 200, 1, "drone"], ["Propellers", 3, 5, 5, "drone"], ["Batteries", 12, 18, 3, "drone"], ["Standoffs and screws", 6, 10, 1, "drone"], ["Wiring and strap", 5, 8, 1, "drone"], ["Frame", 4, 40, 1, "drone"], ["Radio transmitter", 60, 120, 1, "pilot"], ["LiPo charger", 40, 75, 1, "shared"], ["Soldering kit", 30, 80, 1, "shared"], ["Smoke stopper and meter", 15, 35, 1, "shared"], ["Hand tools", 15, 30, 1, "shared"], ["Fire-safe battery bag", 8, 15, 1, "shared"]];</script>
+<script src="/assets/drone.js?v=12fd13a5" defer></script>
+<script src="/assets/drone-plan.js?v=4e3cd1d2" defer></script>
+<script src="/assets/study.js?v=abfe3ab1" defer></script>
+<script src="/assets/extras.js?v=48f7712e" defer></script>
+</body>
+</html>
