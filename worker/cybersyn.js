@@ -27,6 +27,11 @@ export async function cybRoute(request, env, url) {
   if (len > 65536) return err('too_large', 413);
   if (parts[0] === 'new' && parts.length === 1) {
     if (request.method !== 'POST') return err('method', 405);
+    // at most five new networks per address per day; the address is only ever kept as a salted hash of it and the day
+    const day = new Date().toISOString().slice(0, 10);
+    const who = await hash((env.STATS_KEY || 'cyb') + '|' + day + '|' + (request.headers.get('cf-connecting-ip') || ''));
+    const gate = await env.CYB.get(env.CYB.idFromName('gate:' + day)).fetch('https://cyb/gate', { method: 'POST', headers: { 'content-type': 'application/json', 'x-gate': '1' }, body: JSON.stringify({ h: who }) });
+    if (!gate.ok) return gate;
     const net = newId(12), stub = env.CYB.get(env.CYB.idFromName('net:' + net));
     const r = await stub.fetch('https://cyb/init', { method: 'POST', headers: { 'content-type': 'application/json' }, body: await request.text() });
     if (!r.ok) return r;
@@ -67,6 +72,13 @@ export class Cybersyn {
     const url = new URL(request.url), path = url.pathname.slice(1).split('/');
     let body = {};
     if (request.method === 'POST') { try { const t = await request.text(); if (t.length > 65536) return err('too_large', 413); body = t ? JSON.parse(t) : {}; } catch (e) { return err('bad_json'); } if (!body || typeof body !== 'object') return err('bad_json'); }
+    if (path[0] === 'gate' && request.headers.get('x-gate') === '1') {   // only the worker can send this header (cybRoute rebuilds them)
+      this.sql.exec('CREATE TABLE IF NOT EXISTS gate (h TEXT PRIMARY KEY, n INTEGER)');
+      const r = this.sql.exec('SELECT n FROM gate WHERE h = ?', String(body.h || '')).toArray()[0];
+      if (r && r.n >= 5) return err('too_many', 429);
+      this.sql.exec('INSERT INTO gate VALUES (?, 1) ON CONFLICT(h) DO UPDATE SET n = n + 1', String(body.h || ''));
+      return json({ ok: true });
+    }
     if (path[0] === 'init') return this.init(body);
     if (!this.meta('name')) return err('not_found', 404);
     const who = await this.role(request);

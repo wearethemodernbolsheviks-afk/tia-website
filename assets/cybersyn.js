@@ -134,7 +134,7 @@ function landing(problem) {
     const goods = $('cy-ng').value.split('\n').map((l) => l.split(',')).filter((p) => p[0].trim()).slice(0, 20).map((p) => ({ name: p[0].trim(), unit: (p[1] || '').trim() }));
     try {
       const r = await fetch('/api/cyb/new', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: $('cy-nn').value, goods }) });
-      const j = await r.json(); if (!r.ok) throw new Error(j.error);
+      const j = await r.json(); if (!r.ok) throw new Error(j.error === 'too_many' ? 'five networks a day is the limit from one connection; try again tomorrow' : j.error);
       remember(j.network, j.adminKey, j.name, 'admin'); store.set('cyb-view-' + j.network, j.viewKey);
       flash = 'Network started. Save your admin link now (Set up, below): it is the only way back in.';
       nextTab = 'setup'; location.hash = 'n=' + j.network + '&k=' + encodeURIComponent(j.adminKey);
