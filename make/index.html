@@ -67,6 +67,18 @@
 .mk-f .dk-btn { justify-self: start; margin-top: 8px; }
 .mk-f .mk-c { display: flex; align-items: center; gap: 8px; color: #EDE6DC; }
 .mk-f .mk-c input { accent-color: #FF2A2A; }
+.mk-f label small { color: #6E6660; margin-left: 6px; }
+.mk-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.mk-row .dk-btn { margin-top: 0; }
+.mk-file { position: relative; cursor: pointer; }
+.mk-file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+.mk-file:focus-within { outline: 2px solid #FF2A2A; outline-offset: 2px; }
+.mk-pn { font-family: var(--mono); font-size: 12px; color: #ABA097; overflow-wrap: anywhere; }
+.mk-pctl { display: grid; gap: 8px; padding: 4px 0 4px 12px; border-left: 2px solid #262626; }
+.mk-pctl[hidden] { display: none; }
+.mk-pctl input[type=range] { accent-color: #FF2A2A; }
+.mk-pv.drop { outline: 2px dashed #FF2A2A; outline-offset: -8px; }
+.mk-pv canvas.pan { touch-action: none; cursor: grab; }
 .mk-n { margin: 8px 0 0; font-family: var(--serif); font-size: 14px; color: #6E6660; }
 .mk-pv { position: sticky; top: 20px; display: grid; place-items: center; min-height: 420px; padding: 20px; background: #0D0D0D; border: 1px solid #262626; background-image: repeating-linear-gradient(45deg, #111 0 10px, #0D0D0D 10px 20px); }
 .mk-pv canvas { display: block; max-width: 100%; max-height: 72vh; box-shadow: 0 16px 40px #000000; }
@@ -101,20 +113,30 @@
   <section class="dk-hero ab-wrap">
     <p class="dk-kick"><i class="dm" aria-hidden="true"></i>Make<i class="dm" aria-hidden="true"></i></p>
     <h1 class="dk-h1">Make a poster</h1>
-    <p class="dk-lede">Put a line from the archive, or your own words, into a poster or a wallpaper in the style of the site, and download it. Everything is drawn in your browser.</p>
+    <p class="dk-lede">Put a line from the archive, or your own words and pictures, into a poster or a wallpaper in the style of the site, and download it. Everything is drawn in your browser; your pictures never leave your device.</p>
   </section>
   <section class="dk-sec ab-wrap" id="poster">
-    <div class="dk-sh" style="--c: #FF2A2A"><span class="no" aria-hidden="true">01</span><h2>Poster maker</h2><p class="dk-sh-l">Pick a layout and a size; the preview updates as you type.</p></div>
+    <div class="dk-sh" style="--c: #FF2A2A"><span class="no" aria-hidden="true">01</span><h2>Poster maker</h2><p class="dk-sh-l">Pick a layout and a size; the preview updates as you type. Drop a picture onto the preview, or paste one.</p></div>
     <div class="mk">
       <form class="mk-f" id="mk-f" onsubmit="return false">
-        <label for="mk-q">Words</label><textarea id="mk-q" rows="5" maxlength="420">Workers of all countries, unite!</textarea>
-        <label for="mk-a">Under it</label><input id="mk-a" type="text" maxlength="90" value="Karl Marx and Friedrich Engels, 1848">
-        <button type="button" class="dk-btn alt" id="mk-rand">Random passage</button>
+        <label for="mk-q">Words</label><textarea id="mk-q" rows="5" maxlength="800">Workers of all countries, unite!</textarea>
+        <div class="mk-row"><button type="button" class="dk-btn alt" id="mk-rand">Random passage</button><label class="dk-btn alt mk-file">Load a text file<input type="file" id="mk-tf" accept=".txt,.md,text/plain"></label></div>
+        <label for="mk-a">Under it</label><input id="mk-a" type="text" maxlength="120" value="Karl Marx and Friedrich Engels, 1848">
+        <label for="mk-sp">Small print <small>dates, places, a website; new lines are kept</small></label><textarea id="mk-sp" rows="2" maxlength="240" placeholder="Saturday 12 December, 2 pm · Town Hall steps"></textarea>
+        <label>Your picture <small>stays on your device</small></label>
+        <div class="mk-row"><label class="dk-btn alt mk-file">Choose a picture<input type="file" id="mk-pf" accept="image/*"></label><span class="mk-pn" id="mk-pn" aria-live="polite"></span></div>
+        <div class="mk-pctl" id="mk-pctl" hidden>
+          <label for="mk-pm">Place it</label><select id="mk-pm"><option value="behind">Behind the words</option><option value="top">As a photo above the words</option></select>
+          <label for="mk-px">Look</label><select id="mk-px"><option value="duo">Duotone, in the poster's colours</option><option value="bw">Black and white</option><option value="orig">Original colours</option></select>
+          <label for="mk-pz">Zoom <small>drag the picture on the preview to move it</small></label><input type="range" id="mk-pz" min="1" max="3" step="0.05" value="1">
+          <button type="button" class="dk-btn alt" id="mk-pr">Remove the picture</button>
+        </div>
         <label for="mk-l">Layout</label><select id="mk-l"><option value="mono">Monumental: red on black</option><option value="banner">Banner: black on red</option><option value="paper">Paper: black on ivory</option><option value="flag">The Flag</option><option value="pulsar">Pulsar: the map behind the words</option></select>
         <label for="mk-s">Size</label><select id="mk-s"><option value="a3">Poster, A3 (2480 × 3508)</option><option value="phone">Phone wallpaper (1179 × 2556)</option><option value="desktop">Computer wallpaper (2560 × 1440)</option><option value="square">Square post (2160 × 2160)</option><option value="story">Story (1080 × 1920)</option></select>
         <label class="mk-c"><input type="checkbox" id="mk-u" checked> Words in capitals</label>
+        <label class="mk-c"><input type="checkbox" id="mk-mk" checked> Show the TIA mark at the foot</label>
         <button type="button" class="dk-btn" id="mk-dl">Download</button>
-        <p class="mk-n">Only use words you have the right to use. Everything in the archive's full texts is in the public domain.</p>
+        <p class="mk-n">Only use words and pictures you have the right to use. Everything in the archive's full texts is in the public domain.</p>
       </form>
       <div class="mk-pv"><canvas id="mk-cv" aria-label="Preview of the poster" role="img"></canvas></div>
     </div>
@@ -139,7 +161,7 @@
 </div>
 <script src="/assets/deco.js?v=d2fbf8db" defer></script>
 <script src="/assets/app.js?v=da62e346" defer></script>
-<script src="/assets/make.js?v=d141aca3" defer></script>
+<script src="/assets/make.js?v=40e174eb" defer></script>
 <script src="/assets/study.js?v=abfe3ab1" defer></script>
 <script src="/assets/extras.js?v=48f7712e" defer></script>
 </body>
