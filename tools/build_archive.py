@@ -1752,7 +1752,7 @@ def build_search_index(authors, works, nm=None):
     for r in json.loads((ROOT / 'assets' / 'atlas_regions.json').read_text(encoding='utf-8')):
         out.append({'t': r['n'], 's': f"{r['y0']}–{'today' if r['y1'] >= 2026 else r['y1']}", 'y': str(r['y0']), 'u': '/atlas/#t-' + r['id'], 'c': r['c'], 'g': 'Territories'})
     for t, u in [('Archive · Index of Marxists', '/archive/'), ('Atlas', '/atlas/'), ('Watch', '/watch/'), ('Dispatches', '/dispatches/'), ('Experiments', '/experiments/'), ('Arcade games', '/experiments/#games'),
-                 ('Shop', '/shop/'), ('About', '/about/'), ('The app', '/app/'), ('Timeline', '/timeline/'), ('Reading circles', '/circle/'), ('Make a poster or wallpaper', '/make/'), ('Influence map', '/archive/network/'), ('Word trends', '/archive/trends/'), ("Whose line? The daily quote game", '/arcade/whose-line/'), ('Where would you have stood? The test', '/arcade/where-would-you-stand/'), ('How much of your day is unpaid? Calculator', '/unpaid/'), ('Tools', '/toolkit/'), ('Labour-time pricer', '/labour/'), ('Strike fund calculator', '/strike/'), ('Protest safety', '/safety/'), ('Samizdat press: print a booklet', '/press/'), ('Share a text offline', '/share/'), ('Anatomy of an uprising', '/uprisings/'), ('The Paris Commune, day by day', '/uprisings/paris-commune-1871/'), ('October 1917, hour by hour', '/uprisings/october-1917/'), ('The German Revolution, 1918–19', '/uprisings/german-revolution-1918/'), ('The occupation of the factories, 1920', '/uprisings/turin-1920/'), ('Planning engine: plan the economy', '/plan/'), ('Build a drone: TIA-3 camera drone', '/experiments/drone/'), ('Cybersyn: a planning network for co-ops', '/experiments/cybersyn/'), ('Find the best plan: Kantorovich optimiser', '/plan/#best'), ('The galaxy: every paragraph by meaning', '/archive/galaxy/'), ('Posters', '/#posters'), ('The world revolution, imagined', '/atlas/#revolution'), ('German originals of Marx and Engels', WK_URL)]:
+                 ('Shop', '/shop/'), ('About', '/about/'), ('The app', '/app/'), ('Timeline', '/timeline/'), ('Reading circles', '/circle/'), ('Make a poster or wallpaper', '/make/'), ('Influence map', '/archive/network/'), ('Word trends', '/archive/trends/'), ("Whose line? The daily quote game", '/arcade/whose-line/'), ('Where would you have stood? The test', '/arcade/where-would-you-stand/'), ('How much of your day is unpaid? Calculator', '/unpaid/'), ('Tools', '/toolkit/'), ('Labour-time pricer', '/labour/'), ('Strike fund calculator', '/strike/'), ('Protest safety', '/safety/'), ('Samizdat press: print a booklet', '/press/'), ('Share a text offline', '/share/'), ('Anatomy of an uprising', '/uprisings/'), ('The Paris Commune, day by day', '/uprisings/paris-commune-1871/'), ('October 1917, hour by hour', '/uprisings/october-1917/'), ('The German Revolution, 1918–19', '/uprisings/german-revolution-1918/'), ('The occupation of the factories, 1920', '/uprisings/turin-1920/'), ('Planning engine: plan the economy', '/plan/'), ('Build a drone: TIA-3 camera drone', '/experiments/drone/'), ('Cybersyn: a planning network for co-ops', '/experiments/cybersyn/'), ('Borders through time: the USSR, China, France and more', '/atlas/borders/'), ('Find the best plan: Kantorovich optimiser', '/plan/#best'), ('The galaxy: every paragraph by meaning', '/archive/galaxy/'), ('Posters', '/#posters'), ('The world revolution, imagined', '/atlas/#revolution'), ('German originals of Marx and Engels', WK_URL)]:
         out.append({'t': t, 's': '', 'y': '', 'u': u, 'c': RED, 'g': 'Pages'})
     for t, s, u in [('Dark theme', 'Setting', '#do-theme-dark'), ('Light theme', 'Setting', '#do-theme-light'), ('Paper theme', 'Setting', '#do-theme-paper'),
                     ('High contrast', 'Setting', '#do-theme-contrast'), ('Display and language', 'Setting', '#do-settings')] + \
@@ -1763,7 +1763,7 @@ def build_search_index(authors, works, nm=None):
 
 
 def build_sitemap(authors, works, cols, ws=(), nm=None):
-    urls = ['/', '/archive/', '/atlas/', '/watch/', '/dispatches/', '/experiments/', '/arcade/plan1/', '/arcade/behind-jupiter/', '/arcade/red-moon/', '/arcade/wither/', '/arcade/all-power/', '/shop/', '/about/', '/app/', '/timeline/', '/circle/', '/make/', '/archive/network/', '/archive/trends/', '/arcade/whose-line/', '/arcade/where-would-you-stand/', '/unpaid/', '/toolkit/', '/labour/', '/strike/', '/safety/', '/share/', '/uprisings/', '/uprisings/paris-commune-1871/', '/uprisings/october-1917/', '/uprisings/german-revolution-1918/', '/uprisings/turin-1920/', '/plan/', '/archive/galaxy/', '/experiments/drone/', '/experiments/cybersyn/']
+    urls = ['/', '/archive/', '/atlas/', '/watch/', '/dispatches/', '/experiments/', '/arcade/plan1/', '/arcade/behind-jupiter/', '/arcade/red-moon/', '/arcade/wither/', '/arcade/all-power/', '/shop/', '/about/', '/app/', '/timeline/', '/circle/', '/make/', '/archive/network/', '/archive/trends/', '/arcade/whose-line/', '/arcade/where-would-you-stand/', '/unpaid/', '/toolkit/', '/labour/', '/strike/', '/safety/', '/share/', '/uprisings/', '/uprisings/paris-commune-1871/', '/uprisings/october-1917/', '/uprisings/german-revolution-1918/', '/uprisings/turin-1920/', '/plan/', '/archive/galaxy/', '/experiments/drone/', '/experiments/cybersyn/', '/atlas/borders/']
     urls += [a['url'] for a in authors]
     urls += [a['url'] + 'works/' for a in authors if a.get('bib')]
     urls += [w['path'] for w in sorted(works.values(), key=lambda w: w['id']) if w['kind'] == 'hosted']
@@ -4972,6 +4972,11 @@ ARCADE_LONG = {
 }
 
 
+def build_borders_page():
+    import borders_page
+    borders_page.build_borders(page, dm, ABOUT_CSS, _v)
+
+
 def build_cybersyn_page():
     import cybersyn_page
     cybersyn_page.build_cybersyn(page, dm, sec_head, esc, ABOUT_CSS, _v)
@@ -5436,6 +5441,7 @@ def build_atlas(items):
     <p class="dk-kick" style="color: #F2C14E">{dm('#F2C14E')}II · Atlas{dm('#F2C14E')}</p>
     <h1 class="dk-h1">Atlas</h1>
     <p class="dk-lede">The movement on one globe: {n['event']} events, {n['war']} wars, {n['party']} parties, {n['person']} people and {n['terr']} territories, from the bourgeois revolutions of 1776 and 1789 to the states ruled in the movement's name, on every continent.</p>
+    <p><a class="dk-btn alt" href="/atlas/borders/">New: borders through time →</a></p>
   </section>
   <section class="dk-sec" data-atlas>
     <div class="at-tools">
@@ -5662,7 +5668,7 @@ def main():
     print(f'  where would you stand: {build_stand(works, byslug)} questions')
     build_unpaid()
     build_title_index(works, byslug)
-    build_labour(); build_strike(); build_safety(); build_press_share(); build_plan(); build_galaxy_page(); build_drone_page(); build_cybersyn_page(); build_tools()
+    build_labour(); build_strike(); build_safety(); build_press_share(); build_plan(); build_galaxy_page(); build_drone_page(); build_cybersyn_page(); build_borders_page(); build_tools()
     print(f'  share list: {build_share_list(works, nm)} texts; uprisings: {build_uprisings()}')
     print(f'  search index: {build_search_index(authors, works, nm)} entries')
     n = build_sitemap(authors, works, cols, ws, nm)
