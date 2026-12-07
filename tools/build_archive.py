@@ -45,7 +45,7 @@ DISPLAY = {'hegel': 'G. W. F. Hegel', 'marx': 'Karl Marx', 'engels': 'Friedrich 
            'lassalle': 'Ferdinand Lassalle', 'lafargue': 'Paul Lafargue', 'kautsky': 'Karl Kautsky', 'plekhanov': 'G. V. Plekhanov', 'lenin': 'V. I. Lenin', 'trotsky': 'Leon Trotsky',
            'luxemburg': 'Rosa Luxemburg', 'liebknecht': 'Karl Liebknecht', 'bukharin': 'N. I. Bukharin', 'lukacs': 'Georg Lukács', 'gramsci': 'Antonio Gramsci', 'bordiga': 'Amadeo Bordiga',
            'gegenstandpunkt': 'GegenStandpunkt', 'zetkin': 'Clara Zetkin', 'kollontai': 'Alexandra Kollontai',
-           'gorter': 'Herman Gorter', 'pannekoek': 'Anton Pannekoek', 'mattick': 'Paul Mattick', 'hilferding': 'Rudolf Hilferding', 'damen': 'Onorato Damen'}
+           'gorter': 'Herman Gorter', 'pannekoek': 'Anton Pannekoek', 'mattick': 'Paul Mattick', 'hilferding': 'Rudolf Hilferding', 'damen': 'Onorato Damen', 'icp': 'Internationalist Communist Party'}
 
 
 # Full-colour posters used as moving backgrounds (no duotone).
@@ -53,7 +53,7 @@ POSTER = {'hegel': 'p_hp_napoleon', 'marx': 'p_mon_marx_chemnitz', 'engels': 'p_
           'lassalle': 'p_hp_marianne', 'lafargue': 'p_rom_romantics', 'kautsky': 'p_share_the_land', 'plekhanov': 'p_nine_days', 'lenin': 'p_mon_lenin_head', 'trotsky': 'p_raise_it_higher',
           'luxemburg': 'p_rom_romantics', 'liebknecht': 'p_rom_come_back', 'bukharin': 'p_mon_worker_kolkhoz', 'lukacs': 'p_mon_motherland_bw', 'gramsci': 'p_mon_motherland_bw', 'bordiga': 'p_audit_no_country',
           'gegenstandpunkt': 'p_mon_towers', 'zetkin': 'p_hp_marianne', 'kollontai': 'p_mon_motherland_flags',
-          'gorter': 'p_mon_moon', 'pannekoek': 'p_rom_five_year', 'mattick': 'p_mon_towers', 'hilferding': 'p_share_the_land', 'damen': 'p_raise_it_higher'}
+          'gorter': 'p_mon_moon', 'pannekoek': 'p_rom_five_year', 'mattick': 'p_mon_towers', 'hilferding': 'p_share_the_land', 'damen': 'p_raise_it_higher', 'icp': 'p_audit_no_country'}
 AUTHOR_WALL = {
     'hegel': ['p_hp_marianne', 'p_hp_napoleon', 'p_mon_moon', 'p_mon_motherland_bw'],
     'marx': ['p_mon_magnitogorsk', 'p_mon_worker_kolkhoz', 'p_mon_motherland_bw', 'p_audit_no_country'],
@@ -393,7 +393,7 @@ def load():
             a['img'] = ''               # the portrait has not arrived yet
         a['img'] = lossless(a['img'])
         a['display'] = DISPLAY[a['slug']]
-        a['short'] = DISPLAY.get(a['slug'], a['slug']).split()[-1].upper()
+        a['short'] = 'ICP' if a['slug'] == 'icp' else DISPLAY.get(a['slug'], a['slug']).split()[-1].upper()
         a['nm'] = bool(a.get('filed'))     # a dossier filed among the non-Marxists (others.json group code)
         a['url'] = f"/archive/{a['slug']}/"
         a['works'].sort(key=lambda w: (year0(w['year']), w['title']))
@@ -1151,7 +1151,7 @@ def build_author(a, prev_a, next_a, byslug, cols):
     <div class="au-img">{bust_img(a, a['alt'])}<span class="dk-plinth"></span></div>
     <div style="min-width: 0">
       <span class="tag">{tag}</span>
-      <h1 class="dh au-h1">{a['name']}</h1>
+      <h1 class="dh au-h1"{' style="font-size: clamp(28px, 4.6vw, 66px) !important"' if max(len(x) for x in a['name'].split()) > 14 else ''}>{a['name']}</h1>
       <p class="src">{a['yr']}</p>
       <p class="au-role">{a['role']}</p>
       <div class="stats"><div><b>{len(a['bib']):,}</b><span>Items filed</span></div><div><b>{nh}</b><span>Full texts here</span></div><div><b>{bib_y0}</b><span>First item</span></div><div><b>{bib_y1}</b><span>Last item</span></div></div>

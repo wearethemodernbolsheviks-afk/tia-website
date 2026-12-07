@@ -1570,41 +1570,6 @@
       "mia": "https://www.marxists.org/archive/lenin/works/index.htm",
       "works": [
         {
-          "id": "lenin-1902-what-is-to-be-done",
-          "title": "What Is to Be Done?",
-          "year": "1902",
-          "kind": "link",
-          "key": true,
-          "url": "https://www.marxists.org/archive/lenin/works/1901/witbd/index.htm",
-          "cols": [
-            "second-international",
-            "lenin-and-october"
-          ]
-        },
-        {
-          "id": "lenin-1917-imperialism",
-          "title": "Imperialism, the Highest Stage of Capitalism",
-          "year": "1917",
-          "kind": "link",
-          "key": true,
-          "url": "https://www.marxists.org/archive/lenin/works/1916/imp-hsc/index.htm",
-          "cols": [
-            "lenin-and-october"
-          ]
-        },
-        {
-          "id": "lenin-1917-state-and-revolution",
-          "title": "The State and Revolution",
-          "year": "1917",
-          "kind": "link",
-          "key": true,
-          "url": "https://www.marxists.org/archive/lenin/works/1917/staterev/index.htm",
-          "cols": [
-            "the-programme",
-            "lenin-and-october"
-          ]
-        },
-        {
           "id": "lenin-1918-letter-american-workingmen",
           "slug": "letter-to-american-workingmen",
           "title": "A Letter to American Workingmen",
@@ -1616,6 +1581,59 @@
           "cols": [
             "lenin-and-october"
           ]
+        },
+        {
+          "id": "lenin-1917-imperialism",
+          "title": "Imperialism, the Highest Stage of Capitalism",
+          "year": "1917",
+          "kind": "hosted",
+          "key": true,
+          "cols": [
+            "lenin-and-october"
+          ],
+          "slug": "imperialism-the-highest-stage-of-capitalism",
+          "edition": "Written January–June 1916, first published in mid-1917 in pamphlet form, Petrograd. From Lenin's Selected Works, Progress Publishers, 1963, Volume 1. Hosted with permission.",
+          "lang": "en"
+        },
+        {
+          "id": "lenin-1917-state-and-revolution",
+          "title": "The State and Revolution",
+          "year": "1917",
+          "kind": "hosted",
+          "key": true,
+          "cols": [
+            "the-programme",
+            "lenin-and-october"
+          ],
+          "slug": "the-state-and-revolution",
+          "edition": "Written August–September 1917, first published 1918. From the Collected Works, Volume 25, pp. 381–492. Hosted with permission.",
+          "lang": "en"
+        },
+        {
+          "id": "lenin-1902-what-is-to-be-done",
+          "title": "What Is to Be Done?",
+          "year": "1902",
+          "kind": "hosted",
+          "key": true,
+          "cols": [
+            "second-international",
+            "lenin-and-october"
+          ],
+          "slug": "what-is-to-be-done",
+          "edition": "Burning Questions of Our Movement. Written 1901–February 1902, first published as a pamphlet in March 1902, Stuttgart. Hosted with permission.",
+          "lang": "en"
+        },
+        {
+          "id": "lenin-1920-left-wing-communism",
+          "title": "\"Left-Wing\" Communism, an Infantile Disorder",
+          "year": "1920",
+          "slug": "left-wing-communism-an-infantile-disorder",
+          "edition": "Written April–May 1920. Foreign Languages Press, Peking, 1970. Hosted with permission.",
+          "cols": [
+            "lenin-and-october"
+          ],
+          "kind": "hosted",
+          "lang": "en"
         }
       ]
     },
@@ -1957,13 +1975,10 @@
       "works": [
         {
           "id": "lukacs-1916-theory-of-the-novel",
-          "title": "Die Theorie des Romans",
+          "title": "The Theory of the Novel",
           "year": "1916",
-          "kind": "hosted",
-          "slug": "die-theorie-des-romans",
-          "subtitle": "The Theory of the Novel, in the German original",
-          "lang": "de",
-          "edition": "Berlin, Paul Cassirer, 1920. Hosted with permission."
+          "kind": "link",
+          "url": "https://www.marxists.org/archive/lukacs/works/theory-novel/index.htm"
         },
         {
           "id": "lukacs-1919-tactics-and-ethics",
@@ -2070,7 +2085,7 @@
     {
       "slug": "bordiga",
       "mia": "https://www.marxists.org/archive/bordiga/index.htm",
-      "note": "Bordiga's writings stay under copyright until the end of 2040. Until his publishers agree to hosting, these entries link to the Marxists Internet Archive.",
+      "note": "Hosted with permission. Bordiga's writings after 1943, written for the party and published unsigned, are filed under the Internationalist Communist Party.",
       "works": [
         {
           "id": "bordiga-1922-rome-theses",
@@ -2085,63 +2100,6 @@
           ]
         },
         {
-          "id": "bordiga-1926-lyon-theses",
-          "title": "The Lyon Theses",
-          "year": "1926",
-          "kind": "link",
-          "key": true,
-          "url": "https://www.marxists.org/archive/bordiga/works/1926/lyons-theses.htm",
-          "cols": [
-            "the-programme",
-            "the-communist-left"
-          ]
-        },
-        {
-          "id": "bordiga-1952-dialogue-with-stalin",
-          "title": "Dialogue with Stalin",
-          "year": "1952",
-          "kind": "link",
-          "key": true,
-          "url": "https://www.marxists.org/archive/bordiga/works/1952/stalin.htm",
-          "cols": [
-            "the-communist-left"
-          ]
-        },
-        {
-          "id": "bordiga-1920-abstentionist-theses",
-          "title": "Theses of the Abstentionist Communist Faction of the Socialist Party",
-          "year": "1920",
-          "kind": "link",
-          "key": true,
-          "url": "https://www.marxists.org/archive/bordiga/works/1920/abstentionists.htm",
-          "cols": [
-            "the-communist-left"
-          ]
-        },
-        {
-          "id": "bordiga-1921-party-and-class",
-          "title": "Party and Class",
-          "year": "1921",
-          "kind": "link",
-          "key": true,
-          "url": "https://www.marxists.org/archive/bordiga/works/1921/party-class.htm",
-          "cols": [
-            "the-programme",
-            "the-communist-left"
-          ]
-        },
-        {
-          "id": "bordiga-1922-democratic-principle",
-          "title": "The Democratic Principle",
-          "year": "1922",
-          "kind": "link",
-          "key": true,
-          "url": "https://www.marxists.org/archive/bordiga/works/1922/democratic-principle.htm",
-          "cols": [
-            "the-communist-left"
-          ]
-        },
-        {
           "id": "bordiga-1926-left-in-third-international",
           "title": "The Communist Left in the Third International",
           "year": "1926",
@@ -2152,179 +2110,276 @@
           ]
         },
         {
-          "id": "bordiga-1946-orientation",
-          "title": "The Fundamentals for a Marxist Orientation",
-          "year": "1946",
-          "kind": "link",
-          "url": "https://www.marxists.org/archive/bordiga/works/1946/orientation.htm",
-          "cols": [
-            "the-communist-left"
-          ]
-        },
-        {
-          "id": "bordiga-1951-theory-and-action",
-          "title": "Theory and Action in Marxist Doctrine",
-          "year": "1951",
-          "kind": "link",
-          "url": "https://libcom.org/library/theory-action-marxist-doctrine-amadeo-bordiga",
-          "cols": [
-            "the-communist-left"
-          ]
-        },
-        {
-          "id": "bordiga-1951-lessons-counter-revolutions",
-          "title": "Lessons of the Counter-Revolutions",
-          "year": "1951",
-          "kind": "link",
+          "id": "bordiga-1921-party-and-class",
+          "title": "Party and Class",
+          "year": "1921",
+          "kind": "hosted",
           "key": true,
-          "url": "https://libcom.org/article/lessons-counterrevolutions-amadeo-bordiga",
-          "cols": [
-            "the-communist-left"
-          ]
-        },
-        {
-          "id": "bordiga-1951-characteristic-theses",
-          "title": "Characteristic Theses of the Party",
-          "year": "1951",
-          "kind": "link",
-          "key": true,
-          "url": "https://www.marxists.org/archive/bordiga/works/1951/charthes.htm",
           "cols": [
             "the-programme",
             "the-communist-left"
-          ]
+          ],
+          "slug": "party-and-class",
+          "edition": "First Published: “Partito e classe”, Rassegna Comunista, no 2, April 15, 1921. Hosted with permission.",
+          "lang": "en"
         },
         {
-          "id": "bordiga-1951-murder-of-the-dead",
-          "title": "Murder of the Dead",
-          "year": "1951",
-          "kind": "link",
-          "url": "https://www.marxists.org/archive/bordiga/works/1951/murder.htm",
-          "cols": [
-            "the-communist-left"
-          ]
-        },
-        {
-          "id": "bordiga-1951-doctrine-body-possessed",
-          "title": "Doctrine of the Body Possessed by the Devil",
-          "year": "1951",
-          "kind": "link",
-          "url": "https://www.marxists.org/archive/bordiga/works/1951/doctrine.htm",
-          "cols": [
-            "the-communist-left"
-          ]
-        },
-        {
-          "id": "bordiga-1952-human-species-earths-crust",
-          "title": "The Human Species and the Earth's Crust",
-          "year": "1952",
-          "kind": "link",
+          "id": "bordiga-1926-lyon-theses",
+          "title": "The Lyon Theses",
+          "year": "1926",
+          "kind": "hosted",
           "key": true,
-          "url": "https://libcom.org/article/human-species-and-earths-crust-amadeo-bordiga",
-          "cols": [
-            "the-communist-left"
-          ]
-        },
-        {
-          "id": "bordiga-1953-race-and-nation",
-          "title": "Factors of Race and Nation in Marxist Theory",
-          "year": "1953",
-          "kind": "link",
-          "key": true,
-          "url": "https://www.international-communist-party.org/English/Texts/53FaRNen.htm",
-          "cols": [
-            "the-communist-left"
-          ]
-        },
-        {
-          "id": "bordiga-1957-fundamentals",
-          "title": "The Fundamentals of Revolutionary Communism",
-          "year": "1957",
-          "kind": "link",
-          "key": true,
-          "url": "https://www.marxists.org/archive/bordiga/works/1957/fundamentals.htm",
-          "cols": [
-            "the-communist-left"
-          ]
-        },
-        {
-          "id": "bordiga-1958-original-content",
-          "title": "The Original Content of the Communist Programme",
-          "year": "1958",
-          "kind": "link",
-          "url": "https://www.marxists.org/archive/bordiga/works/1958/marxism-property.htm",
-          "cols": [
-            "the-communist-left"
-          ]
-        },
-        {
-          "id": "bordiga-1965-naples-theses",
-          "title": "The Naples Theses",
-          "subtitle": "Theses on the Historic Task, Action and Structure of the World Communist Party",
-          "year": "1965",
-          "kind": "link",
-          "key": true,
-          "url": "https://www.international-communist-party.org/BasicTexts/English/65Naples.htm",
           "cols": [
             "the-programme",
             "the-communist-left"
-          ]
+          ],
+          "slug": "the-lyon-theses",
+          "edition": "First Published: Part One of the Lyon Theses, the “General Questions”, appeared in L'Unità on the 12, 14, 23 & 26 January; the complete text as a pamphlet with the title “Theses for the 3rd Congress”, Rome 1926. Hosted with permission.",
+          "lang": "en"
         },
         {
-          "id": "bordiga-1965-historically-unfavourable",
-          "title": "When the Party's General Situation Is Historically Unfavourable",
-          "subtitle": "Considerations on the party's organic activity",
-          "year": "1965",
-          "kind": "link",
-          "url": "https://www.marxists.org/archive/bordiga/works/1965/consider.htm",
+          "id": "bordiga-1912-the-balkan-war",
+          "title": "The Balkan War",
+          "year": "1912",
+          "slug": "the-balkan-war",
+          "edition": "English translation from The Amadeo Bordiga Collection. Hosted with permission.",
           "cols": [
             "the-communist-left"
-          ]
+          ],
+          "kind": "hosted",
+          "lang": "en"
+        },
+        {
+          "id": "bordiga-1919-is-this-the-time-to-form-soviets",
+          "title": "Is This the Time to Form “Soviets”?",
+          "year": "1919",
+          "slug": "is-this-the-time-to-form-soviets",
+          "edition": "English translation from The Amadeo Bordiga Collection. Hosted with permission.",
+          "cols": [
+            "the-communist-left"
+          ],
+          "kind": "hosted",
+          "lang": "en"
+        },
+        {
+          "id": "bordiga-1919-the-system-of-communist-representation",
+          "title": "The System of Communist Representation",
+          "year": "1919",
+          "slug": "the-system-of-communist-representation",
+          "edition": "English translation from The Amadeo Bordiga Collection. Hosted with permission.",
+          "cols": [
+            "the-communist-left"
+          ],
+          "kind": "hosted",
+          "lang": "en"
+        },
+        {
+          "id": "bordiga-1919-letters-to-the-third-international",
+          "title": "Letters to the Third International",
+          "year": "1919",
+          "slug": "letters-to-the-third-international",
+          "edition": "English translation from The Amadeo Bordiga Collection. Hosted with permission.",
+          "cols": [
+            "the-communist-left"
+          ],
+          "kind": "hosted",
+          "lang": "en"
+        },
+        {
+          "id": "bordiga-1919-socialism-and-anarchy",
+          "title": "Socialism and Anarchy",
+          "year": "1919",
+          "slug": "socialism-and-anarchy",
+          "edition": "English translation from The Amadeo Bordiga Collection. Hosted with permission.",
+          "cols": [
+            "the-communist-left"
+          ],
+          "kind": "hosted",
+          "lang": "en"
+        },
+        {
+          "id": "bordiga-1920-socialists-and-anarchists",
+          "title": "Socialists and Anarchists",
+          "year": "1920",
+          "slug": "socialists-and-anarchists",
+          "edition": "English translation from The Amadeo Bordiga Collection. Hosted with permission.",
+          "cols": [
+            "the-communist-left"
+          ],
+          "kind": "hosted",
+          "lang": "en"
+        },
+        {
+          "id": "bordiga-1920-towards-the-establishment-of-workers-cou",
+          "title": "Towards the Establishment of Workers’ Councils in Italy",
+          "year": "1920",
+          "slug": "towards-the-establishment-of-workers-councils-in-italy",
+          "edition": "English translation from The Amadeo Bordiga Collection. Hosted with permission.",
+          "cols": [
+            "the-communist-left"
+          ],
+          "kind": "hosted",
+          "lang": "en"
+        },
+        {
+          "id": "bordiga-1920-abstentionist-theses",
+          "title": "Theses of the Abstentionist Communist Fraction of the Italian Socialist Party",
+          "year": "1920",
+          "kind": "hosted",
+          "key": true,
+          "cols": [
+            "the-communist-left"
+          ],
+          "slug": "theses-of-the-abstentionist-communist-fraction-of-the-italia",
+          "edition": "English translation from The Amadeo Bordiga Collection. Hosted with permission.",
+          "lang": "en"
+        },
+        {
+          "id": "bordiga-1920-bolshevism-defamed-by-the-anarchists",
+          "title": "Bolshevism Defamed by the Anarchists",
+          "year": "1920",
+          "slug": "bolshevism-defamed-by-the-anarchists",
+          "edition": "English translation from The Amadeo Bordiga Collection. Hosted with permission.",
+          "cols": [
+            "the-communist-left"
+          ],
+          "kind": "hosted",
+          "lang": "en"
+        },
+        {
+          "id": "bordiga-1920-seize-power-or-seize-the-factory",
+          "title": "Seize Power or Seize the Factory?",
+          "year": "1920",
+          "slug": "seize-power-or-seize-the-factory",
+          "edition": "English translation from The Amadeo Bordiga Collection. Hosted with permission.",
+          "cols": [
+            "the-communist-left"
+          ],
+          "kind": "hosted",
+          "lang": "en"
+        },
+        {
+          "id": "bordiga-1921-party-and-class-action",
+          "title": "Party and Class Action",
+          "year": "1921",
+          "slug": "party-and-class-action",
+          "edition": "English translation from The Amadeo Bordiga Collection. Hosted with permission.",
+          "cols": [
+            "the-communist-left"
+          ],
+          "kind": "hosted",
+          "lang": "en"
+        },
+        {
+          "id": "bordiga-1922-democratic-principle",
+          "title": "The Democratic Principle",
+          "year": "1922",
+          "kind": "hosted",
+          "key": true,
+          "cols": [
+            "the-communist-left"
+          ],
+          "slug": "the-democratic-principle",
+          "edition": "English translation from The Amadeo Bordiga Collection. Hosted with permission.",
+          "lang": "en"
+        },
+        {
+          "id": "bordiga-1922-report-on-fascism-to-the-third-internati",
+          "title": "Report on Fascism to the Third International",
+          "year": "1922",
+          "slug": "report-on-fascism-to-the-third-international-1922",
+          "edition": "English translation from The Amadeo Bordiga Collection. Hosted with permission.",
+          "cols": [
+            "the-communist-left"
+          ],
+          "kind": "hosted",
+          "lang": "en"
+        },
+        {
+          "id": "bordiga-1924-communist-organization-and-discipline",
+          "title": "Communist Organization and Discipline",
+          "year": "1924",
+          "slug": "communist-organization-and-discipline",
+          "edition": "English translation from The Amadeo Bordiga Collection. Hosted with permission.",
+          "cols": [
+            "the-communist-left"
+          ],
+          "kind": "hosted",
+          "lang": "en"
+        },
+        {
+          "id": "bordiga-1924-report-on-fascism-to-the-third-internati",
+          "title": "Report on Fascism to the Third International",
+          "year": "1924",
+          "slug": "report-on-fascism-to-the-third-international-1924",
+          "edition": "English translation from The Amadeo Bordiga Collection. Hosted with permission.",
+          "cols": [
+            "the-communist-left"
+          ],
+          "kind": "hosted",
+          "lang": "en"
+        },
+        {
+          "id": "bordiga-1925-the-trotsky-question",
+          "title": "The Trotsky Question",
+          "year": "1925",
+          "slug": "the-trotsky-question",
+          "edition": "English translation from The Amadeo Bordiga Collection. Hosted with permission.",
+          "cols": [
+            "the-communist-left"
+          ],
+          "kind": "hosted",
+          "lang": "en"
+        },
+        {
+          "id": "bordiga-1926-intervention-at-the-6th-ecci-of-the-thir",
+          "title": "Intervention at the 6th ECCI of the Third International",
+          "year": "1926",
+          "slug": "intervention-at-the-6th-ecci-of-the-third-international",
+          "edition": "English translation from The Amadeo Bordiga Collection. Hosted with permission.",
+          "cols": [
+            "the-communist-left"
+          ],
+          "kind": "hosted",
+          "lang": "en"
+        },
+        {
+          "id": "bordiga-1926-correspondence-between-bordiga-and-trots",
+          "title": "Correspondence Between Bordiga and Trotsky",
+          "year": "1926",
+          "slug": "correspondence-between-bordiga-and-trotsky",
+          "edition": "English translation from The Amadeo Bordiga Collection. Hosted with permission.",
+          "cols": [
+            "the-communist-left"
+          ],
+          "kind": "hosted",
+          "lang": "en"
+        },
+        {
+          "id": "bordiga-1926-letter-from-amadeo-bordiga-to-karl-korsc",
+          "title": "Letter from Amadeo Bordiga to Karl Korsch",
+          "year": "1926",
+          "slug": "letter-from-amadeo-bordiga-to-karl-korsch",
+          "edition": "English translation from The Amadeo Bordiga Collection. Hosted with permission.",
+          "cols": [
+            "the-communist-left"
+          ],
+          "kind": "hosted",
+          "lang": "en"
         }
       ]
     },
     {
       "slug": "damen",
       "mia": "https://www.marxists.org/archive/damen/index.htm",
-      "note": "Damen died in 1979, so his writings stay under copyright until the end of 2049. These entries link to the Marxists Internet Archive.",
+      "note": "Hosted with permission.",
       "works": [
-        {
-          "id": "damen-1943-the-russia-we-love-and-defend",
-          "title": "The Russia We Love and Defend",
-          "year": "1943",
-          "kind": "link",
-          "url": "https://www.marxists.org/archive/damen/1943/love-russia.htm",
-          "cols": [
-            "the-communist-left"
-          ]
-        },
         {
           "id": "damen-1946-bourgeois-violence-and-proletarian-defen",
           "title": "Bourgeois Violence and Proletarian Defence",
           "year": "1946",
           "kind": "link",
           "url": "https://www.marxists.org/archive/damen/1946/bourgeois-violence.htm",
-          "cols": [
-            "the-communist-left"
-          ]
-        },
-        {
-          "id": "damen-1951-centralised-party-yes-centralism-over-th",
-          "title": "Centralised Party, Yes – Centralism over the Party, No!",
-          "year": "1951",
-          "kind": "link",
-          "key": true,
-          "url": "https://www.marxists.org/archive/damen/1951/centralised.htm",
-          "cols": [
-            "the-communist-left"
-          ]
-        },
-        {
-          "id": "damen-1952-five-letters-and-an-outline-of-the-disag",
-          "title": "Five Letters and an Outline of the Disagreement",
-          "year": "1952",
-          "kind": "link",
-          "url": "https://www.marxists.org/archive/damen/1952/five-letters.htm",
           "cols": [
             "the-communist-left"
           ]
@@ -2371,16 +2426,6 @@
           ]
         },
         {
-          "id": "damen-1970-amadeo-bordiga-beyond-the-myth-and-the-r",
-          "title": "Amadeo Bordiga – Beyond the Myth and the Rhetoric",
-          "year": "1970",
-          "kind": "link",
-          "url": "https://www.marxists.org/archive/damen/1970/bordiga-obituary.htm",
-          "cols": [
-            "the-communist-left"
-          ]
-        },
-        {
           "id": "damen-1972-the-irrational-in-the-world-of-the-super",
           "title": "The Irrational in the World of the Superstructure",
           "year": "1972",
@@ -2419,6 +2464,563 @@
           "url": "https://www.marxists.org/archive/damen/1975/absolutes.htm",
           "cols": [
             "the-communist-left"
+          ]
+        },
+        {
+          "id": "damen-1951-centralised-party-yes-centralism-over-th",
+          "title": "Centralised Party, Yes – Centralism over the Party, No!",
+          "year": "1951",
+          "kind": "hosted",
+          "key": true,
+          "cols": [
+            "the-communist-left"
+          ],
+          "slug": "centralised-party-yes-centralism-over-the-party-no",
+          "edition": "First published: in the book Bordiga, validita e limiti d'una esperienza nella storia della “sinistra italiana”. Translated: by J.S. Daborn. Hosted with permission.",
+          "lang": "en"
+        },
+        {
+          "id": "damen-1952-five-letters-and-an-outline-of-the-disag",
+          "title": "Five Letters and an Outline of the Disagreement",
+          "year": "1952",
+          "kind": "hosted",
+          "cols": [
+            "the-communist-left"
+          ],
+          "slug": "five-letters-and-an-outline-of-the-disagreement",
+          "edition": "First Published: as Cinque lettere e un profilo di dissenso in Prometeo 3 [First Series] April 1952. Translated: by Jock Daborn. Hosted with permission.",
+          "lang": "en"
+        },
+        {
+          "id": "damen-1943-the-russia-we-love-and-defend",
+          "title": "The Russia we Love and Defend",
+          "year": "1943",
+          "kind": "hosted",
+          "cols": [
+            "the-communist-left"
+          ],
+          "slug": "the-russia-we-love-and-defend",
+          "edition": "First Published: Prometeo, 1943. Hosted with permission.",
+          "lang": "en"
+        },
+        {
+          "id": "damen-1970-amadeo-bordiga-beyond-the-myth-and-the-r",
+          "title": "Amadeo Bordiga – Beyond the Myth and the Rhetoric",
+          "year": "1970",
+          "kind": "hosted",
+          "cols": [
+            "the-communist-left"
+          ],
+          "slug": "amadeo-bordiga-beyond-the-myth-and-the-rhetoric",
+          "edition": "First Published: in 1970, in Bordiga, Beyond the Myth and Rhetoric. Translated: by J. S. Daborn. Hosted with permission.",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "slug": "icp",
+      "mia": "https://www.leftcom.org/en",
+      "note": "Hosted with permission.",
+      "works": [
+        {
+          "id": "bordiga-1957-fundamentals",
+          "title": "The Fundamentals of Revolutionary Communism",
+          "year": "1957",
+          "kind": "hosted",
+          "key": true,
+          "cols": [
+            "the-communist-left"
+          ],
+          "slug": "the-fundamentals-of-revolutionary-communism",
+          "edition": "First published in Il programma comunista, nos. 13, 14, and 15, 1957. Hosted with permission.",
+          "with": [
+            "bordiga"
+          ],
+          "lang": "en"
+        },
+        {
+          "id": "bordiga-1946-orientation",
+          "title": "The Fundamentals of a Marxist Orientation",
+          "year": "1946",
+          "kind": "hosted",
+          "cols": [
+            "the-communist-left"
+          ],
+          "slug": "the-fundamentals-of-a-marxist-orientation",
+          "edition": "English translation from The Amadeo Bordiga Collection. Hosted with permission.",
+          "with": [
+            "bordiga"
+          ],
+          "lang": "en"
+        },
+        {
+          "id": "bordiga-1946-force-violence-and-dictatorship-in-the-c",
+          "title": "Force, Violence, and Dictatorship in the Class Struggle",
+          "year": "1946",
+          "slug": "force-violence-and-dictatorship-in-the-class-struggle",
+          "edition": "English translation from The Amadeo Bordiga Collection. Hosted with permission.",
+          "cols": [
+            "the-communist-left"
+          ],
+          "with": [
+            "bordiga"
+          ],
+          "kind": "hosted",
+          "lang": "en"
+        },
+        {
+          "id": "bordiga-1947-the-revolutionary-workers-movement-and-t",
+          "title": "The Revolutionary Workers Movement and the Agrarian Question",
+          "year": "1947",
+          "slug": "the-revolutionary-workers-movement-and-the-agrarian-question",
+          "edition": "English translation from The Amadeo Bordiga Collection. Hosted with permission.",
+          "cols": [
+            "the-communist-left"
+          ],
+          "with": [
+            "bordiga"
+          ],
+          "kind": "hosted",
+          "lang": "en"
+        },
+        {
+          "id": "bordiga-1949-appeal-for-the-international-reorganizat",
+          "title": "Appeal for the International Reorganization of the Revolutionary Marxist Movement",
+          "year": "1949",
+          "slug": "appeal-for-the-international-reorganization-of-the-revolutio",
+          "edition": "English translation from The Amadeo Bordiga Collection. Hosted with permission.",
+          "cols": [
+            "the-communist-left"
+          ],
+          "with": [
+            "bordiga"
+          ],
+          "kind": "hosted",
+          "lang": "en"
+        },
+        {
+          "id": "bordiga-1949-class-struggle-and-the-bosses-offensive",
+          "title": "Class Struggle and the “Bosses’ Offensive”",
+          "year": "1949",
+          "slug": "class-struggle-and-the-bosses-offensive",
+          "edition": "English translation from The Amadeo Bordiga Collection. Hosted with permission.",
+          "cols": [
+            "the-communist-left"
+          ],
+          "with": [
+            "bordiga"
+          ],
+          "kind": "hosted",
+          "lang": "en"
+        },
+        {
+          "id": "bordiga-1950-on-the-dialectical-method",
+          "title": "On the Dialectical Method",
+          "year": "1950",
+          "slug": "on-the-dialectical-method",
+          "edition": "English translation from The Amadeo Bordiga Collection. Hosted with permission.",
+          "cols": [
+            "the-communist-left"
+          ],
+          "with": [
+            "bordiga"
+          ],
+          "kind": "hosted",
+          "lang": "en"
+        },
+        {
+          "id": "bordiga-1951-the-filling-and-bursting-of-bourgeois-ci",
+          "title": "The Filling and Bursting of Bourgeois Civilization",
+          "year": "1951",
+          "slug": "the-filling-and-bursting-of-bourgeois-civilization",
+          "edition": "English translation from The Amadeo Bordiga Collection. Hosted with permission.",
+          "cols": [
+            "the-communist-left"
+          ],
+          "with": [
+            "bordiga"
+          ],
+          "kind": "hosted",
+          "lang": "en"
+        },
+        {
+          "id": "bordiga-1951-proletarian-dictatorship-and-class-party",
+          "title": "Proletarian Dictatorship and Class Party",
+          "year": "1951",
+          "slug": "proletarian-dictatorship-and-class-party",
+          "edition": "English translation from The Amadeo Bordiga Collection. Hosted with permission.",
+          "cols": [
+            "the-communist-left"
+          ],
+          "with": [
+            "bordiga"
+          ],
+          "kind": "hosted",
+          "lang": "en"
+        },
+        {
+          "id": "bordiga-1951-theory-and-action",
+          "title": "Theory and Action in Marxist Doctrine",
+          "year": "1951",
+          "kind": "hosted",
+          "cols": [
+            "the-communist-left"
+          ],
+          "slug": "theory-and-action-in-marxist-doctrine",
+          "edition": "English translation from The Amadeo Bordiga Collection. Hosted with permission.",
+          "with": [
+            "bordiga"
+          ],
+          "lang": "en"
+        },
+        {
+          "id": "bordiga-1951-doctrine-body-possessed",
+          "title": "Doctrine of the Body Possessed by the Devil",
+          "year": "1951",
+          "kind": "hosted",
+          "cols": [
+            "the-communist-left"
+          ],
+          "slug": "doctrine-of-the-body-possessed-by-the-devil",
+          "edition": "English translation from The Amadeo Bordiga Collection. Hosted with permission.",
+          "with": [
+            "bordiga"
+          ],
+          "lang": "en"
+        },
+        {
+          "id": "bordiga-1951-characteristic-theses",
+          "title": "Characteristic Theses of the Party",
+          "year": "1951",
+          "kind": "hosted",
+          "key": true,
+          "cols": [
+            "the-communist-left"
+          ],
+          "slug": "characteristic-theses-of-the-party",
+          "edition": "English translation from The Amadeo Bordiga Collection. Hosted with permission.",
+          "with": [
+            "bordiga"
+          ],
+          "lang": "en"
+        },
+        {
+          "id": "bordiga-1951-fundamental-theses-of-the-party",
+          "title": "Fundamental Theses of the Party",
+          "year": "1951",
+          "slug": "fundamental-theses-of-the-party",
+          "edition": "English translation from The Amadeo Bordiga Collection. Hosted with permission.",
+          "cols": [
+            "the-communist-left"
+          ],
+          "with": [
+            "bordiga"
+          ],
+          "kind": "hosted",
+          "lang": "en"
+        },
+        {
+          "id": "bordiga-1951-murder-of-the-dead",
+          "title": "Murder of the Dead",
+          "year": "1951",
+          "kind": "hosted",
+          "cols": [
+            "the-communist-left"
+          ],
+          "slug": "murder-of-the-dead",
+          "edition": "English translation from The Amadeo Bordiga Collection. Hosted with permission.",
+          "with": [
+            "bordiga"
+          ],
+          "lang": "en"
+        },
+        {
+          "id": "bordiga-1952-human-species-earths-crust",
+          "title": "The Human Species and the Earth’s Crust",
+          "year": "1952",
+          "kind": "hosted",
+          "key": true,
+          "cols": [
+            "the-communist-left"
+          ],
+          "slug": "the-human-species-and-the-earths-crust",
+          "edition": "English translation from The Amadeo Bordiga Collection. Hosted with permission.",
+          "with": [
+            "bordiga"
+          ],
+          "lang": "en"
+        },
+        {
+          "id": "bordiga-1952-the-historical-invariance-of-marxism",
+          "title": "The Historical “Invariance” of Marxism",
+          "year": "1952",
+          "slug": "the-historical-invariance-of-marxism",
+          "edition": "English translation from The Amadeo Bordiga Collection. Hosted with permission.",
+          "cols": [
+            "the-communist-left"
+          ],
+          "with": [
+            "bordiga"
+          ],
+          "kind": "hosted",
+          "lang": "en"
+        },
+        {
+          "id": "bordiga-1952-marxism-of-the-stammerers",
+          "title": "Marxism of the Stammerers",
+          "year": "1952",
+          "slug": "marxism-of-the-stammerers",
+          "edition": "English translation from The Amadeo Bordiga Collection. Hosted with permission.",
+          "cols": [
+            "the-communist-left"
+          ],
+          "with": [
+            "bordiga"
+          ],
+          "kind": "hosted",
+          "lang": "en"
+        },
+        {
+          "id": "bordiga-1952-straightening-the-dogs-legs",
+          "title": "Straightening the Dog’s Legs",
+          "year": "1952",
+          "slug": "straightening-the-dogs-legs",
+          "edition": "English translation from The Amadeo Bordiga Collection. Hosted with permission.",
+          "cols": [
+            "the-communist-left"
+          ],
+          "with": [
+            "bordiga"
+          ],
+          "kind": "hosted",
+          "lang": "en"
+        },
+        {
+          "id": "bordiga-1953-the-immediate-program-of-the-revolution",
+          "title": "The Immediate Program of the Revolution",
+          "year": "1953",
+          "slug": "the-immediate-program-of-the-revolution",
+          "edition": "English translation from The Amadeo Bordiga Collection. Hosted with permission.",
+          "cols": [
+            "the-communist-left"
+          ],
+          "with": [
+            "bordiga"
+          ],
+          "kind": "hosted",
+          "lang": "en"
+        },
+        {
+          "id": "bordiga-1953-race-and-nation",
+          "title": "The Factors of Race and Nation in Marxist Theory",
+          "year": "1953",
+          "kind": "hosted",
+          "key": true,
+          "cols": [
+            "the-communist-left"
+          ],
+          "slug": "the-factors-of-race-and-nation-in-marxist-theory",
+          "edition": "English translation from The Amadeo Bordiga Collection. Hosted with permission.",
+          "with": [
+            "bordiga"
+          ],
+          "lang": "en"
+        },
+        {
+          "id": "bordiga-1953-the-spirit-of-horse-power",
+          "title": "The Spirit of Horse-power",
+          "year": "1953",
+          "slug": "the-spirit-of-horse-power",
+          "edition": "English translation from The Amadeo Bordiga Collection. Hosted with permission.",
+          "cols": [
+            "the-communist-left"
+          ],
+          "with": [
+            "bordiga"
+          ],
+          "kind": "hosted",
+          "lang": "en"
+        },
+        {
+          "id": "bordiga-1953-the-guignol-in-history",
+          "title": "The Guignol in History",
+          "year": "1953",
+          "slug": "the-guignol-in-history",
+          "edition": "English translation from The Amadeo Bordiga Collection. Hosted with permission.",
+          "cols": [
+            "the-communist-left"
+          ],
+          "with": [
+            "bordiga"
+          ],
+          "kind": "hosted",
+          "lang": "en"
+        },
+        {
+          "id": "bordiga-1951-lessons-counter-revolutions",
+          "title": "Lessons of the Counter-Revolutions",
+          "year": "1953",
+          "kind": "hosted",
+          "key": true,
+          "cols": [
+            "the-communist-left"
+          ],
+          "slug": "lessons-of-the-counter-revolutions",
+          "edition": "English translation from The Amadeo Bordiga Collection. Hosted with permission.",
+          "with": [
+            "bordiga"
+          ],
+          "lang": "en"
+        },
+        {
+          "id": "bordiga-1953-the-anti-capitalist-revolution-in-the-we",
+          "title": "The Anti-Capitalist Revolution in the West",
+          "year": "1953",
+          "slug": "the-anti-capitalist-revolution-in-the-west",
+          "edition": "English translation from The Amadeo Bordiga Collection. Hosted with permission.",
+          "cols": [
+            "the-communist-left"
+          ],
+          "with": [
+            "bordiga"
+          ],
+          "kind": "hosted",
+          "lang": "en"
+        },
+        {
+          "id": "bordiga-1956-weird-and-wonderful-tales-of-modern-soci",
+          "title": "Weird and Wonderful Tales of Modern Social Decadence",
+          "year": "1956",
+          "slug": "weird-and-wonderful-tales-of-modern-social-decadence",
+          "edition": "English translation from The Amadeo Bordiga Collection. Hosted with permission.",
+          "cols": [
+            "the-communist-left"
+          ],
+          "with": [
+            "bordiga"
+          ],
+          "kind": "hosted",
+          "lang": "en"
+        },
+        {
+          "id": "bordiga-1957-the-revolutionary-program-of-communist-s",
+          "title": "The Revolutionary Program of Communist Society Eliminates All Forms of Ownership of Land, the Instruments of Production and the Products of Labor",
+          "year": "1957",
+          "slug": "the-revolutionary-program-of-communist-society-eliminates-al",
+          "edition": "English translation from The Amadeo Bordiga Collection. Hosted with permission.",
+          "cols": [
+            "the-communist-left"
+          ],
+          "with": [
+            "bordiga"
+          ],
+          "kind": "hosted",
+          "lang": "en"
+        },
+        {
+          "id": "bordiga-1957-maos-china-certified-copy-of-the-bourgeo",
+          "title": "Mao’s China, Certified Copy of the Bourgeois Capitalist Society",
+          "year": "1957",
+          "slug": "maos-china-certified-copy-of-the-bourgeois-capitalist-societ",
+          "edition": "English translation from The Amadeo Bordiga Collection. Hosted with permission.",
+          "cols": [
+            "the-communist-left"
+          ],
+          "with": [
+            "bordiga"
+          ],
+          "kind": "hosted",
+          "lang": "en"
+        },
+        {
+          "id": "bordiga-1963-the-legend-of-the-piave",
+          "title": "The Legend of the Piave",
+          "year": "1963",
+          "slug": "the-legend-of-the-piave",
+          "edition": "English translation from The Amadeo Bordiga Collection. Hosted with permission.",
+          "cols": [
+            "the-communist-left"
+          ],
+          "with": [
+            "bordiga"
+          ],
+          "kind": "hosted",
+          "lang": "en"
+        },
+        {
+          "id": "bordiga-1964-theses-on-the-chinese-question",
+          "title": "Theses on the Chinese Question",
+          "year": "1964",
+          "slug": "theses-on-the-chinese-question",
+          "edition": "English translation from The Amadeo Bordiga Collection. Hosted with permission.",
+          "cols": [
+            "the-communist-left"
+          ],
+          "with": [
+            "bordiga"
+          ],
+          "kind": "hosted",
+          "lang": "en"
+        },
+        {
+          "id": "bordiga-1965-historically-unfavourable",
+          "title": "Considerations on the Party’s General Activity When the General Situation is Historically Unfavorable",
+          "subtitle": "Considerations on the party's organic activity",
+          "year": "1965",
+          "kind": "hosted",
+          "cols": [
+            "the-communist-left"
+          ],
+          "slug": "considerations-on-the-partys-general-activity-when-the-gener",
+          "edition": "English translation from The Amadeo Bordiga Collection. Hosted with permission.",
+          "with": [
+            "bordiga"
+          ],
+          "lang": "en"
+        },
+        {
+          "id": "bordiga-1952-dialogue-with-stalin",
+          "title": "Dialogue with Stalin",
+          "year": "1952",
+          "kind": "hosted",
+          "key": true,
+          "cols": [
+            "the-communist-left"
+          ],
+          "slug": "dialogue-with-stalin",
+          "with": [
+            "bordiga"
+          ],
+          "edition": "Il programma comunista, 1952. English translation. Hosted with permission.",
+          "lang": "en"
+        },
+        {
+          "id": "bordiga-1958-original-content",
+          "title": "The Original Content of the Communist Programme",
+          "year": "1958",
+          "kind": "link",
+          "url": "https://www.marxists.org/archive/bordiga/works/1958/marxism-property.htm",
+          "cols": [
+            "the-communist-left"
+          ],
+          "with": [
+            "bordiga"
+          ]
+        },
+        {
+          "id": "bordiga-1965-naples-theses",
+          "title": "The Naples Theses",
+          "subtitle": "Theses on the Historic Task, Action and Structure of the World Communist Party",
+          "year": "1965",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.international-communist-party.org/BasicTexts/English/65Naples.htm",
+          "cols": [
+            "the-programme",
+            "the-communist-left"
+          ],
+          "with": [
+            "bordiga"
           ]
         }
       ]
@@ -2748,11 +3350,9 @@
           "id": "pannekoek-1909-marxism-darwinism",
           "title": "Marxism and Darwinism",
           "year": "1909",
-          "kind": "hosted",
+          "kind": "link",
           "key": true,
-          "slug": "marxism-and-darwinism",
-          "lang": "en",
-          "edition": "Translated by Nathan Weiser. Chicago, Charles H. Kerr & Company, 1912."
+          "url": "https://www.marxists.org/archive/pannekoe/1912/marxism-darwinism.htm"
         },
         {
           "id": "pannekoek-1912-tactics",
