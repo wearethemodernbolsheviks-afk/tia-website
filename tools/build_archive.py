@@ -4998,9 +4998,9 @@ def build_spectre_pages():
     ck = ROOT / 'assets' / 'chokepoints' / 'data.json'
     if ck.exists():
         spectre_page.build_chokepoints_page(page, dm, ABOUT_CSS, _v, json.loads(ck.read_text()))
-    sk = ROOT / 'assets' / 'strikes' / 'data.json'
-    if sk.exists():
-        spectre_page.build_strikes_page(page, dm, ABOUT_CSS, _v, json.loads(sk.read_text()))
+    sk, sw = ROOT / 'assets' / 'strikes' / 'data.json', ROOT / 'assets' / 'strikes' / 'world.json'
+    if sk.exists() and sw.exists():
+        spectre_page.build_strikes_page(page, dm, ABOUT_CSS, _v, json.loads(sk.read_text()), json.loads(sw.read_text()))
 
 
 def build_experiments():
@@ -5011,7 +5011,7 @@ def build_experiments():
     _dc = json.loads((ROOT / 'assets' / 'drone' / 'cost.json').read_text()) if (ROOT / 'assets' / 'drone' / 'cost.json').exists() else {'lo': 240, 'hi': 520}
     NEW = [('/spectre/', 'spectre', 'S', '#FF2A2A', 'Spectre', 'Everyone, every party, war, uprising, state, text and idea on the site, wired into one graph. Pull a thread, pin things to a board, and find the chain that connects any two of them. Then ask the archive what it says.', 'Link analysis · about a thousand files · runs in your browser', 'Open Spectre →'),
            ('/spectre/capital/', 'capital', '$', '#F2C14E', 'The map of capital', 'The 500 biggest US companies: what they made, what they kept, where they sit. Ten of them take over a third of all the profit. Every company is a file in Spectre.', 'Real filings · November 2026', 'Follow the money →'),
-           ('/spectre/strikes/', 'strikes', '!', '#FF2A2A', 'The class struggle monitor', 'Strike waves since 1947, fourteen thousand picket lines on a map that plays month by month, who is in a union state by state, and how much of what gets made goes back as wages.', 'Government strike records · 1947–2023', 'Watch the tide →'),
+           ('/spectre/strikes/', 'strikes', '!', '#FF2A2A', 'The class struggle monitor', 'Strikes in 127 countries since 1969 on a world map that plays year by year, two thousand labour protests and how governments answered them, who is in a union, and how much of what gets made goes back as wages.', 'ILO, protest and government records · 1947–2024', 'Watch the tide →'),
            ('/spectre/chokepoints/', 'chokepoints', 'X', '#FF4FA3', 'Chokepoints', 'Stop one industry in one country for a week: how much output vanishes downstream, and in which countries? Every industry in 44 economies, ranked. Taiwan\'s chip plants, Australia\'s mines, China\'s everything.', 'World input-output data · 1,448 chokepoints', 'Find the pressure points →'),
            ('/plan/', 'plan', 'P', '#FF2A2A', 'Planning engine', 'Plan the real US economy: 71 industries and every flow between them. Choose what society should make and see what every industry must produce and how many hours of work it takes. Share your plan as a link.', 'Real 2019 data · solves in under a millisecond', 'Plan the economy →'),
            ('/archive/galaxy/', 'galaxy', 'G', '#B48CFF', 'The galaxy', 'Eighteen thousand paragraphs from over a hundred texts, placed in 3D by what they are about. Fly through it, click a star to read it, and search by meaning. Every text now ends with the passages nearest to it.', '3D · search by meaning on your device', 'Enter the galaxy →'),

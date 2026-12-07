@@ -347,8 +347,8 @@ CS_CSS = """
 .cs-box h2 { margin: 0 0 4px } .cs-box > p { color: #A59A93; max-width: 820px; line-height: 1.55 }
 .cs-waves svg { width: 100%; height: auto; display: block } .cs-waves svg text { font-family: 'JetBrains Mono', monospace }
 .cs-waves rect.b:hover { fill: #FFF }
-#cs-stage { position: relative; aspect-ratio: 1.75; background: radial-gradient(ellipse at 50% 45%, #170909, #050202 70%); border: 1px solid #2A1414; overflow: hidden }
-#cs-stage::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px) }
+#cs-stage, #ws-stage { position: relative; aspect-ratio: 1.75; background: radial-gradient(ellipse at 50% 45%, #170909, #050202 70%); border: 1px solid #2A1414; overflow: hidden }
+#cs-stage::after, #ws-stage::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px) }
 #cs-map { position: absolute; inset: 0; width: 100%; height: 100%; display: block }
 .cs-clock { position: absolute; z-index: 2; left: 14px; top: 10px; pointer-events: none; font-family: 'JetBrains Mono', monospace }
 .cs-clock b { display: block; font: 900 clamp(34px, 6vw, 72px)/1 Inter, sans-serif; color: #F5EFE6; letter-spacing: -.02em; font-variant-numeric: tabular-nums }
@@ -372,7 +372,19 @@ CS_CSS = """
 .cs-tbl th { text-align: left; font: 11px 'JetBrains Mono', monospace; color: #8A7B75; text-transform: uppercase; letter-spacing: .06em; padding: 6px 8px; border-bottom: 1px solid #2A1414 }
 .cs-tbl td { padding: 7px 8px; border-bottom: 1px solid #151010; vertical-align: top } .cs-tbl td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap }
 .cs-tbl small { display: block; color: #8A7B75; font-size: 12px } .cs-tbl a { color: #FF6B3D }
-@media (max-width: 900px) { .cs-two { grid-template-columns: 1fr } #cs-stage { aspect-ratio: 1.3 } .cs-count { top: auto; bottom: 10px } .cs-tbl .h { display: none } }
+#ws-tip { position: absolute; z-index: 4; background: #0B0505; border: 1px solid #FF2A2A; padding: 8px 10px; max-width: 240px; font-size: 13px; pointer-events: none }
+#ws-tip b { display: block; color: #F5EFE6 } #ws-tip span { display: block; font: 11px 'JetBrains Mono', monospace; color: #A59A93; margin-top: 2px }
+.ws-stage { aspect-ratio: 2 !important }
+#ws-map { position: absolute; inset: 0; width: 100%; height: 100%; display: block }
+#ws-play { background: #FF2A2A; color: #000; border: 0; font: 700 13px 'JetBrains Mono', monospace; padding: 9px 16px; text-transform: uppercase; letter-spacing: .08em; cursor: pointer; min-width: 110px }
+#ws-slider { flex: 1; accent-color: #FF2A2A }
+.cs-heat { overflow-x: auto } .cs-heat svg { min-width: 640px; width: 100%; height: auto; display: block } .cs-heat svg text { font-family: 'JetBrains Mono', monospace }
+.cs-heat rect:hover { stroke: #fff; stroke-width: 1 }
+.ws-u em small { font-size: 10px }
+.ws-u li { grid-template-columns: 150px 1fr 70px !important }
+#ws-union details { margin-top: 8px } #ws-union summary { cursor: pointer; font: 12px 'JetBrains Mono', monospace; color: #8A7B75 }
+.cs-wagebox svg { width: 100%; height: auto; display: block; max-height: 460px } .cs-wagebox svg text { font-family: 'JetBrains Mono', monospace }
+@media (max-width: 900px) { .ws-stage { aspect-ratio: 1.6 !important } .cs-two { grid-template-columns: 1fr } #cs-stage { aspect-ratio: 1.3 } .cs-count { top: auto; bottom: 10px } .cs-tbl .h { display: none } }
 """
 
 WAVES = {1952: 'Steel strike: Truman seizes the mills', 1959: '116 days: half a million steelworkers out', 1970: 'GM strike and the postal wildcat', 1981: 'PATCO: Reagan fires the air traffic controllers',
@@ -413,42 +425,93 @@ def _waves(annual):
     return ''.join(s)
 
 
-def build_strikes_page(page, dm, ABOUT_CSS, _v, d):
+def build_strikes_page(page, dm, ABOUT_CSS, _v, d, w):
     C = '#FF2A2A'
     an = d['annual']; peak = max(an, key=lambda a: a[1]); last = an[-1]; prev = an[-2]
-    low = min((a for a in an if a[0] < 2020 or a[0] == 2009), key=lambda a: a[1])
+    low = min((a for a in an if a[0] < 2020), key=lambda a: a[1])
     decade = lambda a, b: sum(x[1] for x in an if a <= x[0] <= b) / len([x for x in an if a <= x[0] <= b])
-    ws = d['labsh'].get('USA'); ws_peak = max(ws, key=lambda p: p[1]); ws_last = ws[-1]
+    ws = d['labsh'].get('USA'); ws_peak = max(ws, key=lambda p: p[1])
     den = d['us_density']
-    mon = [(f"{last[1]}", f'major strikes began in {last[0]}, up from {prev[1]} the year before', '#FF2A2A'),
-           (f"{last[2]:,.0f}k", f'workers out in those {last[0]} strikes', '#F2C14E'),
-           (f"{peak[1]}", f'in {peak[0]}, the busiest year on record', '#B48CFF'),
-           (f"{den['2020']}%", 'of US workers in a union, 2020', '#34CFB0'),
-           (f"{ws_last[1]:.0f}%", f"of US output paid out as wages in {ws_last[0]}, down from {ws_peak[1]:.0f}% in {ws_peak[0]}", '#4DA3FF')]
+    # the world
+    big = max(((v['s'][y][0], v['n'], y) for v in w['countries'].values() for y in v['s'] if v['s'][y][0]))
+    force = sum(1 for m in w['mm'] if m[4] & 110); conc = sum(1 for m in w['mm'] if m[4] & 1)
+    nmm = w['mm_total']; nmmc = len({m[5] for m in w['mm']})
+    u = w['union']; nc = len(w['countries'])
+    mon = [(f"{nc}", 'countries with strike counts, 1969 to 2024', '#FF2A2A'),
+           (f"{big[0] / 1000:.1f}m", f'workers on strike in {big[1]} in {big[2]}, the biggest year in the data', '#F2C14E'),
+           (f"{round(100 * force / nmm)}%", f'of {nmm:,} labour protests against governments were met with force', '#FF6B3D'),
+           (f"{u[0][2]:.0f}%", f'of workers in a union in {u[0][0]}, the most organised country', '#34CFB0'),
+           (f"{last[1]}", f'major US strikes began in {last[0]}, up from {prev[1]}', '#B48CFF')]
     tiles = ''.join(f'<div style="--c: {c}"><b>{v}</b><span>{_esc(l)}</span></div>' for v, l, c in mon)
     bigs = ''.join(f'<tr><td>{_esc(b[0])}<small>{_esc(b[2])}</small></td><td class="h">{_esc(b[1])}</td><td class="n">{b[3]:,}</td><td class="n h">{_esc(b[4][:7])}</td></tr>' for b in d['bigs'][:12])
     recent = sorted(d['majors'], key=lambda m: -m['w'])[:14]
-    rec = ''.join(f'<tr><td>{_esc(m["e"])}{"".join(f" <a href=\"/spectre/#e={c}\">on the map of capital →</a>" for c in m.get("co", [])[:1])}<small>{_esc(m["a"] or m["st"])}</small></td><td class="h">{_esc(m["u"])}</td><td class="n">{m["w"]:,}</td><td class="n h">{_esc(m["b"][:7])}</td></tr>' for m in recent)
+    def corow(m):
+        link = ''.join(f' <a href="/spectre/#e={c}">on the map of capital →</a>' for c in m.get('co', [])[:1])
+        return f'<tr><td>{_esc(m["e"])}{link}<small>{_esc(m["a"] or m["st"])}</small></td><td class="h">{_esc(m["u"])}</td><td class="n">{m["w"]:,}</td><td class="n h">{_esc(m["b"][:7])}</td></tr>'
+    rec = ''.join(corow(m) for m in recent)
     nfm = len(d['fmcs'])
+    top_mm = ', '.join(f'{n} ({k})' for n, k in w['mm_top'][:5])
     body = f"""<div class="dk-main">
   <section class="dk-hero" style="padding-bottom: 18px">
     <p class="dk-kick" style="color: {C}">{dm(C)}Experiments · Spectre{dm(C)}</p>
     <h1 class="dk-h1">The class struggle monitor</h1>
-    <p class="dk-lede">Every strike is somebody deciding they've had enough. Put enough of them on one screen and you can see the tide: when it came in, when it went out, and the first signs it's turning again.</p>
+    <p class="dk-lede">Every strike is somebody deciding they've had enough. Put enough of them on one screen, from São Paulo to Seoul, and you can see the tide: where it came in, when it went out, and where it's turning again.</p>
   </section>
   <div class="sp-wrap" id="cs-app">
     <div class="cs-mon">{tiles}</div>
-    <div id="cs-tick" aria-label="Recent major strikes"></div>
+    <div id="cs-tick" aria-label="Recent strikes and labour protests"></div>
+
+    <section class="cs-box">
+      <h2 class="dk-h2">The world on strike, 1969–2024</h2>
+      <p>Red is strikes: every country that reports them to the International Labour Organization, sized by how many workers walked out that year. Gold sparks are labour protests aimed at governments, from 1990 to 2020: {nmm:,} of them in {nmmc} countries. Watch Italy's long seventies, Brazil and Spain at the end of their dictatorships, South Korea in 1987, Argentina that never really stops.</p>
+      <div id="ws-stage" class="ws-stage">
+        <canvas id="ws-map" aria-label="World map of strikes and labour protests by year"></canvas>
+        <div class="cs-clock"><span>Year</span><b id="ws-yr">1969</b></div>
+        <div class="cs-count">Countries reporting<b id="ws-c">0</b>Workers on strike<b id="ws-w">0</b>Labour protests, last 12 months<b id="ws-p">—</b></div>
+        <div id="ws-tip" class="cs-tipw" hidden></div>
+      </div>
+      <div class="cs-ctl"><button type="button" id="ws-play" class="cs-playb">Play</button><input type="range" id="ws-slider" aria-label="Month"></div>
+      <p class="sp-n">Countries don't all report every year, and fewer report now than in the 1980s, so a quiet map can mean a missing count rather than calm. Hover a country for its numbers. Circles sit at each country's centre, not where the strike was.</p>
+    </section>
+
+    <section class="cs-box">
+      <h2 class="dk-h2">Waves, country by country</h2>
+      <p>Each row is a country, each square a year. The brighter the square, the closer that year came to the country's own biggest strike year. Rows are ordered by when that peak came, so you can read the history of the world's labour movements from top to bottom: the post-1968 explosions, the debt-crisis strikes, the struggles against austerity. Dark squares are years with no figure.</p>
+      <div id="ws-heat" class="cs-heat"></div>
+    </section>
+
+    <div class="cs-two">
+      <div>
+        <h2 class="dk-h2">How states answer</h2>
+        <p class="ck-n">When workers take a wage dispute to the government's door, this is what the government did, across {nmm:,} protests from 1990 to 2020. Most were ignored. About one in {round(nmm / max(force, 1))} was met with force. Only {round(100 * conc / nmm)}% won any kind of concession on the day. The most active: {_esc(top_mm)}.</p>
+        <div id="ws-resp"></div>
+      </div>
+      <div>
+        <h2 class="dk-h2">Who's organised</h2>
+        <p class="ck-n">The share of workers who belong to a union, latest year for each country, with the change since the earliest figure. Denmark, Sweden, Finland and Belgium pay unemployment benefit through the unions (the Ghent system), which goes a long way to explain their numbers. In China, Vietnam and Cuba, membership means the official party-led federations, which is not the same thing as a union workers built for themselves.</p>
+        <div id="ws-union"></div>
+      </div>
+    </div>
+
+    <section class="cs-box">
+      <h2 class="dk-h2">The wage share</h2>
+      <p>Out of everything a country produces in a year, the part that goes to the people who work for a living, as wages and benefits. The rest goes to profit, interest and rent. In almost every country here it's lower now than at its peak. In the US it topped out at {ws_peak[1]:.0f}% in {ws_peak[0]}. Tap a country to add it.</p>
+      <div id="cs-wage" class="cs-wagebox"></div>
+      <div class="cs-chips" id="cs-wtoggles" style="margin-top: 10px"></div>
+    </section>
+
+    <h2 class="dk-h2" style="margin: 36px 0 12px">Close-up: the United States</h2>
+    <p class="ck-n" style="max-width: 820px">The US keeps the longest and most detailed strike records, down to individual picket lines, so it gets a closer look.</p>
 
     <section class="cs-box cs-waves">
       <h2 class="dk-h2">Strike waves, {an[0][0]}–{an[-1][0]}</h2>
-      <p>Every year's major strikes and lockouts in the United States, meaning the ones with a thousand or more workers. The 1950s and 1970s averaged {decade(1950, 1959):.0f} and {decade(1970, 1979):.0f} a year. By the 2010s it was {decade(2010, 2019):.0f}. The floor came in {low[0]}, with {low[1]}. Then teachers, nurses, car workers and actors started walking out again. Red bars count the strikes; the gold line is how many people were on them.</p>
+      <p>Every year's major strikes and lockouts, meaning those with a thousand or more workers. The 1950s and 1970s averaged {decade(1950, 1959):.0f} and {decade(1970, 1979):.0f} a year. By the 2010s it was {decade(2010, 2019):.0f}. The floor came in {low[0]}, with {low[1]}. Then teachers, nurses, car workers and actors started walking out again. Red bars count the strikes; the gold line is how many people were on them.</p>
       {_waves(an)}
     </section>
 
     <section class="cs-box">
       <h2 class="dk-h2">Every strike the mediators heard about</h2>
-      <p>US law says that when a contract runs out and a strike is coming, the federal mediation service has to be told. Those notices cover strikes of every size, not just the big ones. Here are all {nfm:,} of them from 1984 to 2020, month by month. Each dot is a picket line, and the bigger the dot, the more people on it. Watch the Rust Belt light up in the eighties and go dark.</p>
+      <p>US law says that when a contract runs out and a strike is coming, the federal mediation service has to be told. Those notices cover strikes of every size, not just the big ones. Here are all {nfm:,} of them from 1984 to 2020, month by month. The bigger the dot, the more people on the line. Watch the Rust Belt light up in the eighties and go dark.</p>
       <div id="cs-stage">
         <canvas id="cs-map" aria-label="Map of US work stoppages, 1984 to 2020"></canvas>
         <div class="cs-clock"><span id="cs-mo">January</span><b id="cs-yr">1984</b></div>
@@ -457,43 +520,37 @@ def build_strikes_page(page, dm, ABOUT_CSS, _v, d):
       </div>
       <div class="cs-ctl"><button type="button" id="cs-play" aria-pressed="false">Play</button><input type="range" id="cs-slider" aria-label="Month"></div>
       <div class="cs-chips" id="cs-legend"></div>
-      <p class="sp-n" style="margin-top: 10px">Dots are placed by city where we know it and by state where we don't, so read the map at the level of a region, not a street. Hover a big one for the employer and union. Alaska and Hawaii are left off the map but not the counts.</p>
+      <p class="sp-n" style="margin-top: 10px">Dots are placed by city where we know it and by state where we don't. Hover a big one for the employer and union. Alaska and Hawaii are left off the map but not the counts.</p>
     </section>
 
     <div class="cs-two">
       <div>
-        <h2 class="dk-h2">Who's organised</h2>
-        <p class="ck-n">The share of workers who are union members, state by state, in 2020. Nationally it was {den['2020']}%. Highest: <span id="cs-dens-top"></span>. Lowest: <span id="cs-dens-low"></span>. The map of the strike wave and the map of the unions are, roughly, the same map.</p>
+        <h2 class="dk-h2">Union members by state</h2>
+        <p class="ck-n">2020. Nationally it was {den['2020']}%. Highest: <span id="cs-dens-top"></span>. Lowest: <span id="cs-dens-low"></span>. The map of the strikes and the map of the unions are, roughly, the same map.</p>
         <div id="cs-tiles"></div>
       </div>
-      <div>
-        <h2 class="dk-h2">The wage share</h2>
-        <p class="ck-n">Out of everything a country produces in a year, the part that goes to the people who work for a living, as wages and benefits. The rest goes to profit, interest and rent. In the US it peaked at {ws_peak[1]:.0f}% in {ws_peak[0]} and has been sliding since. Tap a country to add it.</p>
-        <div id="cs-wage"></div>
-        <div class="cs-chips" id="cs-wtoggles" style="margin-top: 10px"></div>
+      <div id="majors">
+        <h2 class="dk-h2">The biggest recent strikes</h2>
+        <p class="ck-n">From the government's list of major stoppages, 2020 to 2023. Where the employer is on the map of capital, the strike is wired into Spectre too.</p>
+        <table class="cs-tbl"><thead><tr><th>Employer</th><th class="h">Union</th><th style="text-align: right">Workers</th><th class="h" style="text-align: right">Began</th></tr></thead><tbody>{rec}</tbody></table>
       </div>
     </div>
 
-    <section class="cs-box" id="majors">
-      <h2 class="dk-h2">The biggest recent strikes</h2>
-      <p>From the government's own list of major stoppages, 2020 to 2023. Where the employer is one of the 500 on the map of capital, the strike is wired into Spectre too.</p>
-      <table class="cs-tbl"><thead><tr><th>Employer</th><th class="h">Union</th><th style="text-align: right">Workers</th><th class="h" style="text-align: right">Began</th></tr></thead><tbody>{rec}</tbody></table>
-    </section>
-
     <section class="cs-box">
-      <h2 class="dk-h2">The biggest since 1984</h2>
+      <h2 class="dk-h2">The biggest US strikes since 1984</h2>
       <table class="cs-tbl"><thead><tr><th>Employer</th><th class="h">Union</th><th style="text-align: right">Workers</th><th class="h" style="text-align: right">Began</th></tr></thead><tbody>{bigs}</tbody></table>
     </section>
 
     <section class="cs-box">
       <h2 class="dk-h2">Where the numbers come from, and what's missing</h2>
-      <p>The long series and the recent list are the Bureau of Labor Statistics' counts of major work stoppages. The map is the Federal Mediation and Conciliation Service's record of strike notices, which a public-records project put online. Union membership is worked out from the Current Population Survey. The wage share is the Penn World Table's labour share of GDP (version 10.01, CC BY 4.0), which stops in 2019 and only includes countries where it isn't just an estimate.</p>
-      <p>What we can't show yet: the strikes of 2024 to 2026, and the thousands of small actions (walkouts, sick-outs, short stoppages) that none of these counts include. Cornell's <a href="https://striketracker.ilr.cornell.edu/" rel="noopener">Labor Action Tracker</a> follows those. Outside the US, strike statistics are patchy and published in a dozen different ways. That's the next thing to wire in.</p>
-      <p class="sp-n">Employers and unions only. Nobody's name is shown unless it's the name of a company, a public body or a union.</p>
+      <p>The world strike figures and union membership are from ILOSTAT, the International Labour Organization's database (CC BY 4.0): workers involved, days not worked and number of strikes, as each country reports them. Countries count differently, some stopped reporting, and a handful of figures that couldn't be right (more strikers than a third of the population) are left out. The labour protests are from the Mass Mobilization project (David Clark and Patrick Regan, Harvard Dataverse), which records protests aimed at governments, 1990 to 2020; we keep those with a labour or wage demand. It doesn't cover ordinary strikes against a private employer.</p>
+      <p>The wage share is the Penn World Table's labour share of GDP (version 10.01, CC BY 4.0), which stops in 2019; each line starts where the real numbers do, not the flat early estimates. For the US: the Bureau of Labor Statistics' major work stoppages, the Federal Mediation and Conciliation Service's strike notices (put online by a public-records project), and union membership from the Current Population Survey.</p>
+      <p>What's still missing: most of 2025 and 2026, China (which publishes no strike statistics; independent trackers have counted thousands of disputes a year), and the small, fast actions that no official count includes. Cornell's <a href="https://striketracker.ilr.cornell.edu/" rel="noopener">Labor Action Tracker</a> follows those in the US.</p>
+      <p class="sp-n">Employers, unions and countries only. Nobody's name is shown unless it's the name of a company, a public body or a union.</p>
     </section>
   </div>
 </div>"""
-    out = page('The class struggle monitor · Spectre · TIA', 'Strike waves in the US since 1947, every strike notice from 1984 to 2020 on a map, union membership by state, and the wage share since 1950.',
+    out = page('The class struggle monitor · Spectre · TIA', 'Strikes in 127 countries since 1969 on a map that plays year by year, labour protests and how states answered them, union membership worldwide, the wage share, and a close-up of the US.',
                '/spectre/strikes/', body, css=ABOUT_CSS + SP_CSS + CK_CSS + CS_CSS, script=False, active='Experiments',
                scripts=f'<script src="/assets/strikes.js?v={_v("assets/strikes.js")}" defer></script>\n')
     dd = ROOT / 'spectre' / 'strikes'; dd.mkdir(parents=True, exist_ok=True)

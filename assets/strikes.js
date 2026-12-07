@@ -137,3 +137,110 @@
   });
   addEventListener('resize', function () { if (D) size(); });
 })();
+
+/* ================================================================ worldwide: the strike map, the heat strip, how states answer, union density */
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  if (!$('ws-map')) return;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function k(v) { return v >= 1000 ? (v / 1000).toFixed(v >= 10000 ? 0 : 1) + ' million' : Math.round(v).toLocaleString() + ',000'; }
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, W, land = [], C = [];
+  var A1 = 1.340264, A2 = -0.081106, A3 = 0.000893, A4 = 0.003796, M = Math.sqrt(3) / 2;
+  function ee(lon, lat) { var l = lon * Math.PI / 180, p = lat * Math.PI / 180, th = Math.asin(M * Math.sin(p)), t2 = th * th, t6 = t2 * t2 * t2; return [l * Math.cos(th) / (M * (A1 + 3 * A2 * t2 + t6 * (7 * A3 + 9 * A4 * t2))), th * (A1 + A2 * t2 + t6 * (A3 + A4 * t2))]; }
+  var XM = ee(180, 0)[0], YM = ee(0, 80)[1], YS = ee(0, -56)[1];
+  var cv = $('ws-map'), ctx = cv.getContext('2d'), cw, ch, dpr, bg = document.createElement('canvas'), bctx = bg.getContext('2d');
+  function P(lon, lat) { var q = ee(lon, lat); return [(q[0] + XM) / (2 * XM) * cw, (YM - q[1]) / (YM - YS) * ch]; }
+  var t = 0, T0 = 1969 * 12, T1 = 2024 * 12 + 11, playing = false, last = 0, mmP = [];
+  function size() {
+    var r = cv.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1); cw = r.width; ch = r.height;
+    cv.width = cw * dpr; cv.height = ch * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    bg.width = cv.width; bg.height = cv.height; bctx.setTransform(dpr, 0, 0, dpr, 0, 0); bctx.clearRect(0, 0, cw, ch);
+    bctx.fillStyle = '#140C0C'; bctx.strokeStyle = '#2E1C1C'; bctx.lineWidth = .6;
+    land.forEach(function (poly) { bctx.beginPath(); poly.forEach(function (ring) { for (var i = 0; i < ring.length; i += 2) { var q = P(ring[i] / 100, Math.max(-56, Math.min(80, ring[i + 1] / 100))); i ? bctx.lineTo(q[0], q[1]) : bctx.moveTo(q[0], q[1]); } bctx.closePath(); }); bctx.fill('evenodd'); bctx.stroke(); });
+    C.forEach(function (c) { c.p = P(c.lo, c.la); });
+    mmP = W.mm.map(function (m) { return P(m[1], m[2]); });
+    paint();
+  }
+  function rr(v) { return Math.max(2, Math.sqrt(v) * .55 * Math.max(.6, cw / 1100)); }
+  function paint() {
+    ctx.clearRect(0, 0, cw, ch); ctx.drawImage(bg, 0, 0, cw, ch);
+    var y = Math.floor(t / 12), sy = String(y), tot = 0, n = 0, pr = 0, ph = (t % 12) / 12;
+    ctx.globalCompositeOperation = 'lighter';
+    C.forEach(function (c) {
+      var v = c.s[sy]; if (!v || !v[0]) return; tot += v[0]; n++;
+      var r = rr(v[0]), g = ctx.createRadialGradient(c.p[0], c.p[1], 0, c.p[0], c.p[1], r);
+      g.addColorStop(0, 'rgba(255,60,60,.85)'); g.addColorStop(.6, 'rgba(255,42,42,.35)'); g.addColorStop(1, 'rgba(255,42,42,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(c.p[0], c.p[1], r, 0, 7); ctx.fill();
+      if (!reduce) { ctx.strokeStyle = 'rgba(255,90,90,' + (.6 * (1 - ph)).toFixed(2) + ')'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(c.p[0], c.p[1], r * (.5 + ph * .7), 0, 7); ctx.stroke(); }
+    });
+    for (var i = 0; i < W.mm.length; i++) {
+      var m = W.mm[i]; if (m[0] > t) break; var age = t - m[0]; if (age > 12) continue; pr++;
+      var a = Math.max(0, 1 - age / 12), s = 1.5 + Math.sqrt(m[3]) * .045;
+      ctx.fillStyle = 'rgba(242,193,78,' + a.toFixed(2) + ')'; ctx.beginPath(); ctx.arc(mmP[i][0], mmP[i][1], s, 0, 7); ctx.fill();
+      if (age < 1.2) { ctx.strokeStyle = 'rgba(255,230,150,' + (1 - age / 1.2).toFixed(2) + ')'; ctx.beginPath(); ctx.arc(mmP[i][0], mmP[i][1], s + 3 + age * 10, 0, 7); ctx.stroke(); }
+    }
+    ctx.globalCompositeOperation = 'source-over';
+    $('ws-yr').textContent = y; $('ws-c').textContent = n; $('ws-w').textContent = tot ? k(tot) : '—'; $('ws-p').textContent = y >= 1990 && y <= 2020 ? pr : '—';
+    $('ws-slider').value = t;
+  }
+  function tick(now) { if (!playing) return; if (now - last > 70) { t = Math.min(T1, t + 1); last = now; paint(); if (t >= T1) { stop(); return; } } requestAnimationFrame(tick); }
+  function play() { if (t >= T1) t = T0; playing = true; $('ws-play').textContent = 'Pause'; requestAnimationFrame(tick); }
+  function stop() { playing = false; $('ws-play').textContent = t >= T1 ? 'Play again' : 'Play'; }
+  function hover(e) {
+    var r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, sy = String(Math.floor(t / 12)), best = null, bd = 1e9;
+    C.forEach(function (c) { var d = Math.hypot(c.p[0] - x, c.p[1] - y); if (d < bd) { bd = d; best = c; } });
+    var tip = $('ws-tip'); if (!best || bd > 26) { tip.hidden = true; return; }
+    var v = best.s[sy], yrs = Object.keys(best.s), pk = yrs.reduce(function (a, b) { return (best.s[b][0] || 0) > (best.s[a][0] || 0) ? b : a; }, yrs[0]);
+    tip.innerHTML = '<b>' + esc(best.n) + ' · ' + sy + '</b>' + (v ? (v[0] ? '<span>' + k(v[0]) + ' workers on strike</span>' : '') + (v[2] ? '<span>' + Math.round(v[2]).toLocaleString() + ' strikes and lockouts</span>' : '') + (v[1] ? '<span>' + k(v[1]) + ' days of work lost</span>' : '') : '<span>No figures reported this year</span>') +
+      (best.s[pk][0] ? '<span>Biggest year on record here: ' + pk + ', ' + k(best.s[pk][0]) + '</span>' : '');
+    tip.hidden = false; tip.style.left = Math.min(x + 14, cw - 250) + 'px'; tip.style.top = (y + 14) + 'px';
+  }
+
+  function heat() {
+    var rows = C.filter(function (c) { return Object.keys(c.s).filter(function (y) { return c.s[y][0]; }).length >= 22; });
+    rows.forEach(function (c) { var mx = 0, py = 0; Object.keys(c.s).forEach(function (y) { if ((c.s[y][0] || 0) > mx) { mx = c.s[y][0]; py = +y; } }); c.mx = mx; c.py = py; });
+    rows.sort(function (a, b) { return a.py - b.py; }); rows = rows.slice(0, 44);
+    var y0 = 1969, y1 = 2024, L = 116, cwid = 11, rh = 13, Wd = L + (y1 - y0 + 1) * cwid + 8, H = rows.length * rh + 24;
+    var s = '<svg viewBox="0 0 ' + Wd + ' ' + H + '" role="img" aria-label="Workers on strike each year, by country, as a share of that country\'s own peak">';
+    for (var yy = 1970; yy <= y1; yy += 10) s += '<text x="' + (L + (yy - y0) * cwid + cwid / 2) + '" y="' + (H - 6) + '" font-size="10" fill="#8A7B75" text-anchor="middle">' + yy + '</text>';
+    rows.forEach(function (c, i) {
+      var y = i * rh;
+      s += '<text x="' + (L - 6) + '" y="' + (y + 10) + '" font-size="10" fill="#CFC6BE" text-anchor="end">' + esc(c.n.length > 16 ? c.n.slice(0, 15) + '…' : c.n) + '</text>';
+      for (var yr = y0; yr <= y1; yr++) {
+        var v = c.s[yr], f = v && v[0] ? v[0] / c.mx : -1;
+        var col = f < 0 ? '#0E0B0B' : 'rgba(255,' + Math.round(42 + 180 * Math.pow(f, 1.6)) + ',' + Math.round(42 + 100 * Math.pow(f, 3)) + ',' + (.15 + .85 * Math.sqrt(f)).toFixed(2) + ')';
+        s += '<rect x="' + (L + (yr - y0) * cwid) + '" y="' + y + '" width="' + (cwid - 1) + '" height="' + (rh - 1) + '" fill="' + col + '">' + (f >= 0 ? '<title>' + esc(c.n) + ', ' + yr + ': ' + k(v[0]) + ' workers on strike</title>' : '') + '</rect>';
+      }
+    });
+    $('ws-heat').innerHTML = s + '</svg>';
+  }
+  function answers() {
+    var tot = W.mm_total, mx = Math.max.apply(null, W.resp.map(function (r) { return r[1]; }));
+    var order = W.resp.slice().sort(function (a, b) { return b[1] - a[1]; });
+    $('ws-resp').innerHTML = '<ul class="ck-bars ck-wide">' + order.map(function (r) { var bad = /Kill|Shoot|Beat|Arrest|broken/.test(r[0]); return '<li><span>' + esc(r[0]) + '</span><i><b style="width:' + (100 * r[1] / mx).toFixed(1) + '%;background:' + (bad ? '#FF2A2A' : r[0] === 'Concessions' ? '#34CFB0' : '#8A93B8') + '"></b></i><em>' + Math.round(100 * r[1] / tot) + '%</em></li>'; }).join('') + '</ul>';
+  }
+  function unions() {
+    var u = W.union, top = u.slice(0, 15), mx = top[0][2];
+    function li(x) { var ch = x[1] !== x[3] ? x[2] - x[4] : null; return '<li><span>' + esc(x[0]) + '</span><i><b style="width:' + (100 * x[2] / mx).toFixed(1) + '%;background:#34CFB0"></b></i><em>' + x[2].toFixed(0) + '%' + (ch != null ? ' <small style="color:' + (ch < 0 ? '#FF6B6B' : '#7FE3B0') + '">' + (ch > 0 ? '+' : '') + ch.toFixed(0) + '</small>' : '') + '</em></li>'; }
+    $('ws-union').innerHTML = '<ul class="ck-bars ck-wide ws-u">' + top.map(li).join('') + '</ul><details><summary>All ' + u.length + ' countries</summary><ul class="ck-bars ck-wide ws-u">' + u.slice(15).map(li).join('') + '</ul></details>';
+  }
+  function ticker() {
+    var el = $('cs-tick'); if (!el) return;
+    var m = W.mm.slice(-40).reverse();
+    var add = m.map(function (x) { return '<span><b>' + Math.floor(x[0] / 12) + '-' + String(x[0] % 12 + 1).padStart(2, '0') + '</b> ' + esc(x[5]) + (x[6] && x[6] !== 'National' ? ' · ' + esc(x[6]) : '') + ' · ' + (x[3] >= 10000 ? '10,000+' : x[3] >= 1000 ? 'thousands' : 'hundreds') + ' out' + (x[4] & 110 ? ' <em>met with force</em>' : '') + '</span>'; }).join('');
+    var tries = 0, iv = setInterval(function () { var d = el.querySelector('div'); if (d || ++tries > 40) { clearInterval(iv); if (d) { var h = d.innerHTML.slice(0, d.innerHTML.length / 2); d.innerHTML = add + h + add + h; } } }, 150);
+  }
+  Promise.all([fetch('/assets/strikes/world.json').then(function (r) { return r.json(); }), fetch('/assets/borders/world-2010.json').then(function (r) { return r.json(); }).catch(function () { return { f: [] }; })]).then(function (b) {
+    W = b[0]; land = b[1].f.map(function (f) { return typeof f.p === 'string' ? JSON.parse(f.p) : f.p; }).reduce(function (a, p) { return a.concat(p); }, []);
+    C = Object.keys(W.countries).map(function (a) { return W.countries[a]; });
+    t = reduce ? 2019 * 12 : T0;
+    var sl = $('ws-slider'); sl.min = T0; sl.max = T1; sl.value = t;
+    sl.addEventListener('input', function () { stop(); t = +sl.value; paint(); });
+    $('ws-play').addEventListener('click', function () { playing ? stop() : play(); });
+    cv.addEventListener('mousemove', hover); cv.addEventListener('mouseleave', function () { $('ws-tip').hidden = true; });
+    size(); heat(); answers(); unions(); ticker();
+    if (!reduce && 'IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); setTimeout(play, 500); } }, { threshold: .5 }); io.observe(cv); }
+  });
+  addEventListener('resize', function () { if (W) size(); });
+})();
