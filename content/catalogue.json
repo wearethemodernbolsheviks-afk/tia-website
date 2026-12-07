@@ -1948,23 +1948,27 @@
           "title": "The ABC of Communism",
           "subtitle": "With Evgenii Preobrazhensky",
           "year": "1919",
-          "kind": "link",
+          "kind": "hosted",
           "key": true,
-          "url": "https://www.marxists.org/archive/bukharin/works/1920/abc/index.htm",
           "cols": [
             "lenin-and-october"
-          ]
+          ],
+          "slug": "the-abc-of-communism",
+          "edition": "A Popular Explanation of the Program of the Communist Party of Russia, 1919. Translated by Eden and Cedar Paul. The Communist Party of Great Britain, 1922. Hosted with permission.",
+          "lang": "en"
         },
         {
           "id": "bukharin-1920-economics-transformation",
-          "title": "The Economics of the Transformation Period",
+          "title": "The Politics and Economics of the Transition Period",
           "year": "1920",
-          "kind": "link",
+          "kind": "hosted",
           "key": true,
-          "url": "https://www.marxists.org/archive/bukharin/library.htm",
           "cols": [
             "lenin-and-october"
-          ]
+          ],
+          "slug": "the-politics-and-economics-of-the-transition-period",
+          "edition": "The Theory of the Dictatorship of the Proletariat (1919) and The Economics of the Transition Period (1920). Translated by Oliver Field, edited by Kenneth J. Tarbuck. Routledge, 1979. Hosted with permission.",
+          "lang": "en"
         }
       ]
     },
