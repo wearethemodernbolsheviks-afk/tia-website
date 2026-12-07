@@ -47,8 +47,8 @@
   var news = document.querySelector('.dk-news');
   if (news) {
     var closed = get('tia-news-closed', '');
-    if (new Date().toISOString().slice(0, 10) < news.getAttribute('data-until') && closed !== news.getAttribute('data-until')) news.hidden = false;
-    news.querySelector('button').addEventListener('click', function () { news.hidden = true; try { localStorage.setItem('tia-news-closed', JSON.stringify(news.getAttribute('data-until'))); } catch (e) {} });
+    if (new Date().toISOString().slice(0, 10) < news.getAttribute('data-news-until') && closed !== news.getAttribute('data-news-until')) news.hidden = false;
+    news.querySelector('button').addEventListener('click', function () { news.hidden = true; try { localStorage.setItem('tia-news-closed', JSON.stringify(news.getAttribute('data-news-until'))); } catch (e) {} });
   }
 
   /* the menu on phones */

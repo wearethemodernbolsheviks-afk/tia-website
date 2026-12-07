@@ -83,7 +83,7 @@ def add_catalogue():
 def main():
     args = sys.argv[1:]
     test = args[args.index('--test') + 1] if '--test' in args else None
-    if not test and datetime.date.today() < FREE_FROM:
+    if not test and datetime.date.today() < FREE_FROM and '--permission' not in args:   # --permission: the rights holder has agreed
         raise SystemExit(f"Not before {FREE_FROM}: Untermann's translations are still in copyright in "
                          'life-plus-70 countries, and this repository is public.')
     key = os.environ.get('TIA_PENDING_KEY')

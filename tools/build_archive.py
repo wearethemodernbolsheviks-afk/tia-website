@@ -79,7 +79,7 @@ COL_WALL = {
 # One poster per collection and one for the index; none is used twice.
 COL_POSTER = {'the-programme': 'p_mon_motherland_bw', 'marx-and-engels': 'p_rom_five_year',
               'second-international': 'p_hp_marianne', 'lenin-and-october': 'p_nine_days',
-              'the-german-left': 'p_mon_motherland_sunset', 'the-communist-left': 'p_mon_towers'}
+              'the-german-left': 'p_mon_motherland_sunset', 'the-communist-left': 'p_mon_towers', 'collected-works': 'p_mon_magnitogorsk'}
 INDEX_POSTER = 'p_mon_motherland_flags'
 
 
@@ -5597,8 +5597,10 @@ def news_banner(works):
     if not up:
         return ''
     links = ' · '.join(f'<a href="{w["path"]}">{esc(w["title"])}</a>' for w in up)
+    if any(i.startswith('marx-engels-mecw-') and w['kind'] == 'hosted' for i, w in works.items()):
+        links += ' · <a href="/archive/collections/collected-works/">the Collected Works of Marx and Engels, all fifty volumes</a>'
     lead = 'Capital is now complete here' if any('capital' in w['id'] for w in up) else 'New in the archive'
-    return (f'<aside class="dk-news" data-until="2027-02-15" hidden><span class="k">New · 1 January 2027</span>'
+    return (f'<aside class="dk-news" data-news-until="2027-02-15" hidden><span class="k">New in the archive</span>'
             f'<b>{lead}.</b> <span>Free to read, hear and download: {links}.</span>'
             '<button type="button" aria-label="Close">×</button></aside>')
 

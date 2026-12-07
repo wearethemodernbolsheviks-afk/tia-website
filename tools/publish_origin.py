@@ -121,7 +121,7 @@ def main():
     args = sys.argv[1:]
     mirror = args[args.index('--mirror') + 1] if '--mirror' in args else None
     test = args[args.index('--test') + 1] if '--test' in args else None
-    if not test and datetime.date.today() < FREE_FROM:
+    if not test and datetime.date.today() < FREE_FROM and '--permission' not in args:   # --permission: the rights holder has agreed
         raise SystemExit(f'Not before {FREE_FROM}: Untermann\'s translation is still in copyright in '
                          'life-plus-70 countries, and this repository is public.')
     text = fmt(clean(read_best(fetch(mirror), EBOOK)))

@@ -1,13 +1,63 @@
 {
   "_about": "TIA archive catalogue. kind=hosted: the full text is on this site (content/texts/<id>.txt, public domain in the US and in life+70 countries). A hosted work with rights=cc-by-sa is a public-domain original in a translation made for the Marxists Internet Archive, which licenses its volunteers' work CC BY-SA; give the translator and source URL in edition and in the text. kind=link: the work is still under copyright here or not yet transcribed, so we point to where it is legally hosted. key=true puts the work on the author's card. cols lists the collections a work belongs to. Run tools/build_archive.py after editing.",
   "collections": [
-    {"slug": "the-programme", "code": "COL-01", "title": "THE PROGRAMME", "span": "1848 —", "desc": "The communist programme as it was first written down and then defended against every revision: the Manifesto, the critique of Gotha, the Erfurt commentary, The State and Revolution and the theses of the Communist Left. Read in order, they state one programme."},
-    {"slug": "marx-and-engels", "code": "COL-02", "title": "MARX AND ENGELS", "span": "1843 — 1895", "desc": "The work of the two founders, from Engels's study of Manchester to the last prefaces he wrote in London."},
-    {"slug": "second-international", "code": "COL-03", "title": "SECOND INTERNATIONAL", "span": "1889 — 1914", "desc": "The mass parties of the Second International, their theory and the arguments that split them, ending with the collapse of August 1914."},
-    {"slug": "lenin-and-october", "code": "COL-04", "title": "LENIN AND OCTOBER", "span": "1894 — 1924", "desc": "The Bolshevik party, the revolutions of 1905 and 1917, and the first years of the Soviet republic, in the words of the people who led them."},
-    {"slug": "the-german-left", "code": "COL-05", "title": "THE GERMAN LEFT", "span": "1898 — 1919", "desc": "Rosa Luxemburg against revisionism, against the party bureaucracy and against the war, up to the Spartacus uprising."},
-    {"slug": "the-communist-left", "code": "COL-06", "title": "THE COMMUNIST LEFT", "span": "1912 — 1970", "desc": "The Italian Communist Left: the founding theses of the Communist Party of Italy, the fight inside the Communist International and the post-war work of restoring the programme."},
-    {"slug": "beyond-europe", "code": "COL-07", "title": "BEYOND EUROPE", "span": "1919 —", "status": "compiling", "desc": "Marxism in Asia, Africa and the Americas."}
+    {
+      "slug": "the-programme",
+      "code": "COL-01",
+      "title": "THE PROGRAMME",
+      "span": "1848 —",
+      "desc": "The communist programme as it was first written down and then defended against every revision: the Manifesto, the critique of Gotha, the Erfurt commentary, The State and Revolution and the theses of the Communist Left. Read in order, they state one programme."
+    },
+    {
+      "slug": "marx-and-engels",
+      "code": "COL-02",
+      "title": "MARX AND ENGELS",
+      "span": "1843 — 1895",
+      "desc": "The work of the two founders, from Engels's study of Manchester to the last prefaces he wrote in London."
+    },
+    {
+      "slug": "second-international",
+      "code": "COL-03",
+      "title": "SECOND INTERNATIONAL",
+      "span": "1889 — 1914",
+      "desc": "The mass parties of the Second International, their theory and the arguments that split them, ending with the collapse of August 1914."
+    },
+    {
+      "slug": "lenin-and-october",
+      "code": "COL-04",
+      "title": "LENIN AND OCTOBER",
+      "span": "1894 — 1924",
+      "desc": "The Bolshevik party, the revolutions of 1905 and 1917, and the first years of the Soviet republic, in the words of the people who led them."
+    },
+    {
+      "slug": "the-german-left",
+      "code": "COL-05",
+      "title": "THE GERMAN LEFT",
+      "span": "1898 — 1919",
+      "desc": "Rosa Luxemburg against revisionism, against the party bureaucracy and against the war, up to the Spartacus uprising."
+    },
+    {
+      "slug": "the-communist-left",
+      "code": "COL-06",
+      "title": "THE COMMUNIST LEFT",
+      "span": "1912 — 1970",
+      "desc": "The Italian Communist Left: the founding theses of the Communist Party of Italy, the fight inside the Communist International and the post-war work of restoring the programme."
+    },
+    {
+      "slug": "beyond-europe",
+      "code": "COL-07",
+      "title": "BEYOND EUROPE",
+      "span": "1919 —",
+      "status": "compiling",
+      "desc": "Marxism in Asia, Africa and the Americas."
+    },
+    {
+      "slug": "collected-works",
+      "code": "COL-08",
+      "title": "THE COLLECTED WORKS",
+      "span": "1835 — 1924",
+      "desc": "Everything: the fifty volumes of the Marx-Engels Collected Works in English, every article, manuscript and letter, and the collected works of Lenin."
+    }
   ],
   "authors": [
     {
@@ -15,44 +65,1161 @@
       "filed": "NM-01",
       "mia": "https://www.marxists.org/reference/archive/hegel/index.htm",
       "works": [
-        {"id": "hegel-1807-phenomenology", "title": "The Phenomenology of Spirit", "year": "1807", "kind": "link", "key": true, "url": "https://www.marxists.org/reference/archive/hegel/phindex.htm"},
-        {"id": "hegel-1812-science-of-logic", "title": "The Science of Logic", "year": "1812–1816", "kind": "link", "key": true, "url": "https://www.marxists.org/reference/archive/hegel/hl_index.htm"},
-        {"id": "hegel-1817-logic", "slug": "logic", "title": "The Logic of Hegel", "subtitle": "The first part of the Encyclopaedia of the Philosophical Sciences", "year": "1817", "kind": "hosted", "key": true, "lang": "en", "edition": "Translated by William Wallace. Second edition, revised and augmented. Oxford, 1892.", "pg": 55108},
-        {"id": "hegel-1820-philosophy-of-right", "title": "The Philosophy of Right", "year": "1820", "kind": "link", "url": "https://www.marxists.org/reference/archive/hegel/works/pr/index.htm"},
-        {"id": "hegel-1807-phaenomenologie", "slug": "phaenomenologie-des-geistes", "title": "Phänomenologie des Geistes", "subtitle": "The Phenomenology of Spirit in the original German, with Hegel's own announcement of the book", "year": "1807", "kind": "hosted", "lang": "de", "edition": "German text of the first edition, Bamberg and Würzburg, 1807.", "pg": 6698},
-        {"id": "hegel-1812-wissenschaft-der-logik-1", "slug": "wissenschaft-der-logik-1", "title": "Wissenschaft der Logik, Erster Teil", "subtitle": "The Science of Logic, part one: The Objective Logic, in the original German", "year": "1812–1813", "kind": "hosted", "lang": "de", "edition": "Edited by Leopold von Henning, Berlin, 1841.", "pg": 6729},
-        {"id": "hegel-1812-wissenschaft-der-logik-2", "slug": "wissenschaft-der-logik-2", "title": "Wissenschaft der Logik, Zweiter Teil", "subtitle": "The Science of Logic, part two: The Subjective Logic, or the Doctrine of the Concept, in the original German", "year": "1816", "kind": "hosted", "lang": "de", "edition": "Edited by Leopold von Henning, Berlin, 1841.", "pg": 6834},
-        {"id": "hegel-1817-philosophy-of-mind", "slug": "philosophy-of-mind", "title": "Hegel's Philosophy of Mind", "subtitle": "The third part of the Encyclopaedia of the Philosophical Sciences, with five introductory essays by William Wallace", "year": "1817", "kind": "hosted", "lang": "en", "edition": "Translated by William Wallace. Oxford, Clarendon Press, 1894.", "pg": 39064},
-        {"id": "hegel-1805-history-of-philosophy-1", "slug": "history-of-philosophy-1", "title": "Lectures on the History of Philosophy, Volume One", "subtitle": "Greek philosophy to Plato", "year": "1805–1831", "kind": "hosted", "lang": "en", "edition": "Translated by E. S. Haldane. London, 1892.", "pg": 51635},
-        {"id": "hegel-1805-history-of-philosophy-2", "slug": "history-of-philosophy-2", "title": "Lectures on the History of Philosophy, Volume Two", "subtitle": "Plato to the Neo-Platonists", "year": "1805–1831", "kind": "hosted", "lang": "en", "edition": "Translated by E. S. Haldane and Frances H. Simson. London, 1894.", "pg": 51636},
-        {"id": "hegel-1805-history-of-philosophy-3", "slug": "history-of-philosophy-3", "title": "Lectures on the History of Philosophy, Volume Three", "subtitle": "Medieval and modern philosophy", "year": "1805–1831", "kind": "hosted", "lang": "en", "edition": "Translated by E. S. Haldane and Frances H. Simson. London, 1896.", "pg": 58169}
+        {
+          "id": "hegel-1807-phenomenology",
+          "title": "The Phenomenology of Spirit",
+          "year": "1807",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.marxists.org/reference/archive/hegel/phindex.htm"
+        },
+        {
+          "id": "hegel-1812-science-of-logic",
+          "title": "The Science of Logic",
+          "year": "1812–1816",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.marxists.org/reference/archive/hegel/hl_index.htm"
+        },
+        {
+          "id": "hegel-1817-logic",
+          "slug": "logic",
+          "title": "The Logic of Hegel",
+          "subtitle": "The first part of the Encyclopaedia of the Philosophical Sciences",
+          "year": "1817",
+          "kind": "hosted",
+          "key": true,
+          "lang": "en",
+          "edition": "Translated by William Wallace. Second edition, revised and augmented. Oxford, 1892.",
+          "pg": 55108
+        },
+        {
+          "id": "hegel-1820-philosophy-of-right",
+          "title": "The Philosophy of Right",
+          "year": "1820",
+          "kind": "link",
+          "url": "https://www.marxists.org/reference/archive/hegel/works/pr/index.htm"
+        },
+        {
+          "id": "hegel-1807-phaenomenologie",
+          "slug": "phaenomenologie-des-geistes",
+          "title": "Phänomenologie des Geistes",
+          "subtitle": "The Phenomenology of Spirit in the original German, with Hegel's own announcement of the book",
+          "year": "1807",
+          "kind": "hosted",
+          "lang": "de",
+          "edition": "German text of the first edition, Bamberg and Würzburg, 1807.",
+          "pg": 6698
+        },
+        {
+          "id": "hegel-1812-wissenschaft-der-logik-1",
+          "slug": "wissenschaft-der-logik-1",
+          "title": "Wissenschaft der Logik, Erster Teil",
+          "subtitle": "The Science of Logic, part one: The Objective Logic, in the original German",
+          "year": "1812–1813",
+          "kind": "hosted",
+          "lang": "de",
+          "edition": "Edited by Leopold von Henning, Berlin, 1841.",
+          "pg": 6729
+        },
+        {
+          "id": "hegel-1812-wissenschaft-der-logik-2",
+          "slug": "wissenschaft-der-logik-2",
+          "title": "Wissenschaft der Logik, Zweiter Teil",
+          "subtitle": "The Science of Logic, part two: The Subjective Logic, or the Doctrine of the Concept, in the original German",
+          "year": "1816",
+          "kind": "hosted",
+          "lang": "de",
+          "edition": "Edited by Leopold von Henning, Berlin, 1841.",
+          "pg": 6834
+        },
+        {
+          "id": "hegel-1817-philosophy-of-mind",
+          "slug": "philosophy-of-mind",
+          "title": "Hegel's Philosophy of Mind",
+          "subtitle": "The third part of the Encyclopaedia of the Philosophical Sciences, with five introductory essays by William Wallace",
+          "year": "1817",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Translated by William Wallace. Oxford, Clarendon Press, 1894.",
+          "pg": 39064
+        },
+        {
+          "id": "hegel-1805-history-of-philosophy-1",
+          "slug": "history-of-philosophy-1",
+          "title": "Lectures on the History of Philosophy, Volume One",
+          "subtitle": "Greek philosophy to Plato",
+          "year": "1805–1831",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Translated by E. S. Haldane. London, 1892.",
+          "pg": 51635
+        },
+        {
+          "id": "hegel-1805-history-of-philosophy-2",
+          "slug": "history-of-philosophy-2",
+          "title": "Lectures on the History of Philosophy, Volume Two",
+          "subtitle": "Plato to the Neo-Platonists",
+          "year": "1805–1831",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Translated by E. S. Haldane and Frances H. Simson. London, 1894.",
+          "pg": 51636
+        },
+        {
+          "id": "hegel-1805-history-of-philosophy-3",
+          "slug": "history-of-philosophy-3",
+          "title": "Lectures on the History of Philosophy, Volume Three",
+          "subtitle": "Medieval and modern philosophy",
+          "year": "1805–1831",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Translated by E. S. Haldane and Frances H. Simson. London, 1896.",
+          "pg": 58169
+        }
       ]
     },
     {
       "slug": "marx",
       "mia": "https://www.marxists.org/archive/marx/works/index.htm",
       "works": [
-        {"id": "marx-engels-1848-manifesto", "slug": "communist-manifesto", "title": "Manifesto of the Communist Party", "with": ["engels"], "year": "1848", "kind": "hosted", "key": true, "lang": "en", "edition": "English edition of 1888, translated by Samuel Moore and edited by Friedrich Engels.", "pg": 61, "de": "04-459", "cols": ["the-programme", "marx-and-engels"]},
-        {"id": "marx-1852-eighteenth-brumaire", "slug": "eighteenth-brumaire", "title": "The Eighteenth Brumaire of Louis Bonaparte", "year": "1852", "kind": "hosted", "key": true, "lang": "en", "edition": "Translated by Daniel De Leon. New York, 1898.", "pg": 1346, "de": "08-111", "cols": ["marx-and-engels"]},
-        {"id": "marx-1859-contribution", "title": "A Contribution to the Critique of Political Economy", "year": "1859", "kind": "link", "url": "https://www.marxists.org/archive/marx/works/1859/critique-pol-economy/index.htm", "cols": ["marx-and-engels"]},
-        {"id": "marx-1867-capital-1", "slug": "capital-volume-one", "title": "Capital, Volume I", "subtitle": "A Critique of Political Economy: The Process of Capitalist Production", "year": "1867", "kind": "hosted", "key": true, "lang": "en", "edition": "Translated from the third German edition by Samuel Moore and Edward Aveling, edited by Frederick Engels. London, Swan Sonnenschein, 1887.", "de": "23-000", "cols": ["marx-and-engels"]},
-        {"id": "marx-1885-capital-2", "title": "Capital, Volume II", "subtitle": "The Process of Circulation of Capital", "year": "1885", "kind": "link", "url": "https://www.marxists.org/archive/marx/works/1885-c2/index.htm", "de": "24-000", "soon": "2027-01-01", "soon_ed": "Ernest Untermann's translation, Chicago, 1907", "cols": ["marx-and-engels"]},
-        {"id": "marx-1894-capital-3", "title": "Capital, Volume III", "subtitle": "The Process of Capitalist Production as a Whole", "year": "1894", "kind": "link", "url": "https://www.marxists.org/archive/marx/works/1894-c3/index.htm", "de": "25-000", "soon": "2027-01-01", "soon_ed": "Ernest Untermann's translation, Chicago, 1909", "cols": ["marx-and-engels"]},
-        {"id": "marx-1875-gotha", "slug": "critique-of-the-gotha-programme", "title": "Critique of the Gotha Programme", "subtitle": "Marginal notes on the programme of the German Workers' Party, with the letter to Bracke and Engels's foreword of 1891", "year": "1875", "kind": "hosted", "key": true, "lang": "en", "edition": "A new translation from the German, made for the TIA archive in 2026 from the text of the Marx-Engels Werke (vols. 19 and 22). It follows Marx's manuscript, so it includes the passages Engels cut when he first published the notes in 1891.", "de": "19-013", "cols": ["the-programme", "marx-and-engels"], "see": ["lassalle"]},
-        {"id": "marx-engels-1844-briefwechsel-1", "slug": "briefwechsel-1", "title": "Der Briefwechsel zwischen Friedrich Engels und Karl Marx, Erster Band", "subtitle": "Their letters from 1844 to 1853, in the original German", "with": ["engels"], "year": "1844–1853", "kind": "hosted", "lang": "de", "edition": "Edited by August Bebel and Eduard Bernstein. Stuttgart, Dietz, 1921 (first published 1913).", "cols": ["marx-and-engels"], "pg": 64327},
-        {"id": "marx-engels-1848-demands", "slug": "demands-of-the-communist-party-in-germany", "title": "Demands of the Communist Party in Germany", "with": ["engels"], "year": "1848", "kind": "hosted", "lang": "en", "rights": "cc-by-sa", "edition": "Translated from the German by Einde O'Callaghan for the Marxists Internet Archive, 2014.", "source": "https://www.marxists.org/archive/marx/works/1848/03/24.htm", "de": "05-003", "cols": ["the-programme", "marx-and-engels"]}
+        {
+          "id": "marx-engels-1848-manifesto",
+          "slug": "communist-manifesto",
+          "title": "Manifesto of the Communist Party",
+          "with": [
+            "engels"
+          ],
+          "year": "1848",
+          "kind": "hosted",
+          "key": true,
+          "lang": "en",
+          "edition": "English edition of 1888, translated by Samuel Moore and edited by Friedrich Engels.",
+          "pg": 61,
+          "de": "04-459",
+          "cols": [
+            "the-programme",
+            "marx-and-engels"
+          ]
+        },
+        {
+          "id": "marx-1852-eighteenth-brumaire",
+          "slug": "eighteenth-brumaire",
+          "title": "The Eighteenth Brumaire of Louis Bonaparte",
+          "year": "1852",
+          "kind": "hosted",
+          "key": true,
+          "lang": "en",
+          "edition": "Translated by Daniel De Leon. New York, 1898.",
+          "pg": 1346,
+          "de": "08-111",
+          "cols": [
+            "marx-and-engels"
+          ]
+        },
+        {
+          "id": "marx-1859-contribution",
+          "title": "A Contribution to the Critique of Political Economy",
+          "year": "1859",
+          "kind": "link",
+          "url": "https://www.marxists.org/archive/marx/works/1859/critique-pol-economy/index.htm",
+          "cols": [
+            "marx-and-engels"
+          ]
+        },
+        {
+          "id": "marx-1867-capital-1",
+          "slug": "capital-volume-one",
+          "title": "Capital, Volume I",
+          "subtitle": "A Critique of Political Economy: The Process of Capitalist Production",
+          "year": "1867",
+          "kind": "hosted",
+          "key": true,
+          "lang": "en",
+          "edition": "Translated from the third German edition by Samuel Moore and Edward Aveling, edited by Frederick Engels. London, Swan Sonnenschein, 1887.",
+          "de": "23-000",
+          "cols": [
+            "marx-and-engels"
+          ]
+        },
+        {
+          "id": "marx-1885-capital-2",
+          "slug": "capital-volume-two",
+          "title": "Capital, Volume II",
+          "subtitle": "A Critique of Political Economy: The Process of Circulation of Capital",
+          "year": "1885",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Edited by Frederick Engels. Translated from the second German edition by Ernest Untermann. Chicago, Charles H. Kerr & Company, 1907.",
+          "de": "24-000",
+          "cols": [
+            "marx-and-engels"
+          ]
+        },
+        {
+          "id": "marx-1894-capital-3",
+          "slug": "capital-volume-three",
+          "title": "Capital, Volume III",
+          "subtitle": "A Critique of Political Economy: The Process of Capitalist Production as a Whole",
+          "year": "1894",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Edited by Frederick Engels. Translated by Ernest Untermann. Chicago, Charles H. Kerr & Company, 1909.",
+          "de": "25-000",
+          "cols": [
+            "marx-and-engels"
+          ]
+        },
+        {
+          "id": "marx-1875-gotha",
+          "slug": "critique-of-the-gotha-programme",
+          "title": "Critique of the Gotha Programme",
+          "subtitle": "Marginal notes on the programme of the German Workers' Party, with the letter to Bracke and Engels's foreword of 1891",
+          "year": "1875",
+          "kind": "hosted",
+          "key": true,
+          "lang": "en",
+          "edition": "A new translation from the German, made for the TIA archive in 2026 from the text of the Marx-Engels Werke (vols. 19 and 22). It follows Marx's manuscript, so it includes the passages Engels cut when he first published the notes in 1891.",
+          "de": "19-013",
+          "cols": [
+            "the-programme",
+            "marx-and-engels"
+          ],
+          "see": [
+            "lassalle"
+          ]
+        },
+        {
+          "id": "marx-engels-1844-briefwechsel-1",
+          "slug": "briefwechsel-1",
+          "title": "Der Briefwechsel zwischen Friedrich Engels und Karl Marx, Erster Band",
+          "subtitle": "Their letters from 1844 to 1853, in the original German",
+          "with": [
+            "engels"
+          ],
+          "year": "1844–1853",
+          "kind": "hosted",
+          "lang": "de",
+          "edition": "Edited by August Bebel and Eduard Bernstein. Stuttgart, Dietz, 1921 (first published 1913).",
+          "cols": [
+            "marx-and-engels"
+          ],
+          "pg": 64327
+        },
+        {
+          "id": "marx-engels-1848-demands",
+          "slug": "demands-of-the-communist-party-in-germany",
+          "title": "Demands of the Communist Party in Germany",
+          "with": [
+            "engels"
+          ],
+          "year": "1848",
+          "kind": "hosted",
+          "lang": "en",
+          "rights": "cc-by-sa",
+          "edition": "Translated from the German by Einde O'Callaghan for the Marxists Internet Archive, 2014.",
+          "source": "https://www.marxists.org/archive/marx/works/1848/03/24.htm",
+          "de": "05-003",
+          "cols": [
+            "the-programme",
+            "marx-and-engels"
+          ]
+        },
+        {
+          "id": "marx-engels-mecw-10",
+          "slug": "collected-works-10",
+          "title": "Collected Works, Volume 10",
+          "subtitle": "1849–1851: The Class Struggles in France 1848-1850, The Peasant War in Germany",
+          "with": [
+            "engels"
+          ],
+          "year": "1849",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Marx & Engels Collected Works, Volume 10. Progress Publishers, Lawrence & Wishart and International Publishers, 1975-2004. Hosted with permission.",
+          "cols": [
+            "collected-works"
+          ]
+        },
+        {
+          "id": "marx-engels-mecw-01",
+          "slug": "collected-works-1",
+          "title": "Collected Works, Volume 1",
+          "subtitle": "1835–1843: Early writings of Marx, including doctoral dissertation The Difference Between the Democritean and Epicurean Philosophy of Nature",
+          "with": [
+            "engels"
+          ],
+          "year": "1835",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Marx & Engels Collected Works, Volume 1. Progress Publishers, Lawrence & Wishart and International Publishers, 1975-2004. Hosted with permission.",
+          "cols": [
+            "collected-works"
+          ]
+        },
+        {
+          "id": "marx-engels-mecw-02",
+          "slug": "collected-works-2",
+          "title": "Collected Works, Volume 2",
+          "subtitle": "1838–1842: Early writings of Engel",
+          "with": [
+            "engels"
+          ],
+          "year": "1838",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Marx & Engels Collected Works, Volume 2. Progress Publishers, Lawrence & Wishart and International Publishers, 1975-2004. Hosted with permission.",
+          "cols": [
+            "collected-works"
+          ]
+        },
+        {
+          "id": "marx-engels-mecw-03",
+          "slug": "collected-works-3",
+          "title": "Collected Works, Volume 3",
+          "subtitle": "1843–1844: Early writings of both, including the Economic and Philosophic Manuscripts of 1844",
+          "with": [
+            "engels"
+          ],
+          "year": "1843",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Marx & Engels Collected Works, Volume 3. Progress Publishers, Lawrence & Wishart and International Publishers, 1975-2004. Hosted with permission.",
+          "cols": [
+            "collected-works"
+          ]
+        },
+        {
+          "id": "marx-engels-mecw-04",
+          "slug": "collected-works-4",
+          "title": "Collected Works, Volume 4",
+          "subtitle": "1844–1845: The Holy Family, The Condition of the Working Class in England",
+          "with": [
+            "engels"
+          ],
+          "year": "1844",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Marx & Engels Collected Works, Volume 4. Progress Publishers, Lawrence & Wishart and International Publishers, 1975-2004. Hosted with permission.",
+          "cols": [
+            "collected-works"
+          ]
+        },
+        {
+          "id": "marx-engels-mecw-05",
+          "slug": "collected-works-5",
+          "title": "Collected Works, Volume 5",
+          "subtitle": "1845–1847: The German Ideology, Theses on Feuerbach",
+          "with": [
+            "engels"
+          ],
+          "year": "1845",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Marx & Engels Collected Works, Volume 5. Progress Publishers, Lawrence & Wishart and International Publishers, 1975-2004. Hosted with permission.",
+          "cols": [
+            "collected-works"
+          ]
+        },
+        {
+          "id": "marx-engels-mecw-06",
+          "slug": "collected-works-6",
+          "title": "Collected Works, Volume 6",
+          "subtitle": "1845–1848: The Communist Manifesto, The Poverty of Philosophy, Principles of Communism",
+          "with": [
+            "engels"
+          ],
+          "year": "1845",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Marx & Engels Collected Works, Volume 6. Progress Publishers, Lawrence & Wishart and International Publishers, 1975-2004. Hosted with permission.",
+          "cols": [
+            "collected-works"
+          ]
+        },
+        {
+          "id": "marx-engels-mecw-07",
+          "slug": "collected-works-7",
+          "title": "Collected Works, Volume 7",
+          "subtitle": "1848: Articles for Neue Rheinische Zeitung",
+          "with": [
+            "engels"
+          ],
+          "year": "1848",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Marx & Engels Collected Works, Volume 7. Progress Publishers, Lawrence & Wishart and International Publishers, 1975-2004. Hosted with permission.",
+          "cols": [
+            "collected-works"
+          ]
+        },
+        {
+          "id": "marx-engels-mecw-08",
+          "slug": "collected-works-8",
+          "title": "Collected Works, Volume 8",
+          "subtitle": "1848–1849",
+          "with": [
+            "engels"
+          ],
+          "year": "1848",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Marx & Engels Collected Works, Volume 8. Progress Publishers, Lawrence & Wishart and International Publishers, 1975-2004. Hosted with permission.",
+          "cols": [
+            "collected-works"
+          ]
+        },
+        {
+          "id": "marx-engels-mecw-09",
+          "slug": "collected-works-9",
+          "title": "Collected Works, Volume 9",
+          "subtitle": "1849",
+          "with": [
+            "engels"
+          ],
+          "year": "1849",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Marx & Engels Collected Works, Volume 9. Progress Publishers, Lawrence & Wishart and International Publishers, 1975-2004. Hosted with permission.",
+          "cols": [
+            "collected-works"
+          ]
+        },
+        {
+          "id": "marx-engels-mecw-11",
+          "slug": "collected-works-11",
+          "title": "Collected Works, Volume 11",
+          "subtitle": "1851–1853: The Eighteenth Brumaire of Louis Napoleon, Revolution and Counter-Revolution in Germany",
+          "with": [
+            "engels"
+          ],
+          "year": "1851",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Marx & Engels Collected Works, Volume 11. Progress Publishers, Lawrence & Wishart and International Publishers, 1975-2004. Hosted with permission.",
+          "cols": [
+            "collected-works"
+          ]
+        },
+        {
+          "id": "marx-engels-mecw-12",
+          "slug": "collected-works-12",
+          "title": "Collected Works, Volume 12",
+          "subtitle": "1853–1854: Newspaper articles concerning global politics and other writings, including The Civil War in the United States",
+          "with": [
+            "engels"
+          ],
+          "year": "1853",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Marx & Engels Collected Works, Volume 12. Progress Publishers, Lawrence & Wishart and International Publishers, 1975-2004. Hosted with permission.",
+          "cols": [
+            "collected-works"
+          ]
+        },
+        {
+          "id": "marx-engels-mecw-13",
+          "slug": "collected-works-13",
+          "title": "Collected Works, Volume 13",
+          "subtitle": "1854–1855",
+          "with": [
+            "engels"
+          ],
+          "year": "1854",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Marx & Engels Collected Works, Volume 13. Progress Publishers, Lawrence & Wishart and International Publishers, 1975-2004. Hosted with permission.",
+          "cols": [
+            "collected-works"
+          ]
+        },
+        {
+          "id": "marx-engels-mecw-14",
+          "slug": "collected-works-14",
+          "title": "Collected Works, Volume 14",
+          "subtitle": "1855–1856",
+          "with": [
+            "engels"
+          ],
+          "year": "1855",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Marx & Engels Collected Works, Volume 14. Progress Publishers, Lawrence & Wishart and International Publishers, 1975-2004. Hosted with permission.",
+          "cols": [
+            "collected-works"
+          ]
+        },
+        {
+          "id": "marx-engels-mecw-15",
+          "slug": "collected-works-15",
+          "title": "Collected Works, Volume 15",
+          "subtitle": "1856–1858",
+          "with": [
+            "engels"
+          ],
+          "year": "1856",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Marx & Engels Collected Works, Volume 15. Progress Publishers, Lawrence & Wishart and International Publishers, 1975-2004. Hosted with permission.",
+          "cols": [
+            "collected-works"
+          ]
+        },
+        {
+          "id": "marx-engels-mecw-16",
+          "slug": "collected-works-16",
+          "title": "Collected Works, Volume 16",
+          "subtitle": "1858–1860",
+          "with": [
+            "engels"
+          ],
+          "year": "1858",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Marx & Engels Collected Works, Volume 16. Progress Publishers, Lawrence & Wishart and International Publishers, 1975-2004. Hosted with permission.",
+          "cols": [
+            "collected-works"
+          ]
+        },
+        {
+          "id": "marx-engels-mecw-17",
+          "slug": "collected-works-17",
+          "title": "Collected Works, Volume 17",
+          "subtitle": "1859–1860",
+          "with": [
+            "engels"
+          ],
+          "year": "1859",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Marx & Engels Collected Works, Volume 17. Progress Publishers, Lawrence & Wishart and International Publishers, 1975-2004. Hosted with permission.",
+          "cols": [
+            "collected-works"
+          ]
+        },
+        {
+          "id": "marx-engels-mecw-18",
+          "slug": "collected-works-18",
+          "title": "Collected Works, Volume 18",
+          "subtitle": "1857–1862",
+          "with": [
+            "engels"
+          ],
+          "year": "1857",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Marx & Engels Collected Works, Volume 18. Progress Publishers, Lawrence & Wishart and International Publishers, 1975-2004. Hosted with permission.",
+          "cols": [
+            "collected-works"
+          ]
+        },
+        {
+          "id": "marx-engels-mecw-19",
+          "slug": "collected-works-19",
+          "title": "Collected Works, Volume 19",
+          "subtitle": "1861–1864",
+          "with": [
+            "engels"
+          ],
+          "year": "1861",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Marx & Engels Collected Works, Volume 19. Progress Publishers, Lawrence & Wishart and International Publishers, 1975-2004. Hosted with permission.",
+          "cols": [
+            "collected-works"
+          ]
+        },
+        {
+          "id": "marx-engels-mecw-20",
+          "slug": "collected-works-20",
+          "title": "Collected Works, Volume 20",
+          "subtitle": "1864–1868: Articles and writings concerning the First International, Value, Price and Profit",
+          "with": [
+            "engels"
+          ],
+          "year": "1864",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Marx & Engels Collected Works, Volume 20. Progress Publishers, Lawrence & Wishart and International Publishers, 1975-2004. Hosted with permission.",
+          "cols": [
+            "collected-works"
+          ]
+        },
+        {
+          "id": "marx-engels-mecw-21",
+          "slug": "collected-works-21",
+          "title": "Collected Works, Volume 21",
+          "subtitle": "1867–1870",
+          "with": [
+            "engels"
+          ],
+          "year": "1867",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Marx & Engels Collected Works, Volume 21. Progress Publishers, Lawrence & Wishart and International Publishers, 1975-2004. Hosted with permission.",
+          "cols": [
+            "collected-works"
+          ]
+        },
+        {
+          "id": "marx-engels-mecw-22",
+          "slug": "collected-works-22",
+          "title": "Collected Works, Volume 22",
+          "subtitle": "1870–1871",
+          "with": [
+            "engels"
+          ],
+          "year": "1870",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Marx & Engels Collected Works, Volume 22. Progress Publishers, Lawrence & Wishart and International Publishers, 1975-2004. Hosted with permission.",
+          "cols": [
+            "collected-works"
+          ]
+        },
+        {
+          "id": "marx-engels-mecw-23",
+          "slug": "collected-works-23",
+          "title": "Collected Works, Volume 23",
+          "subtitle": "1871–1874",
+          "with": [
+            "engels"
+          ],
+          "year": "1871",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Marx & Engels Collected Works, Volume 23. Progress Publishers, Lawrence & Wishart and International Publishers, 1975-2004. Hosted with permission.",
+          "cols": [
+            "collected-works"
+          ]
+        },
+        {
+          "id": "marx-engels-mecw-24",
+          "slug": "collected-works-24",
+          "title": "Collected Works, Volume 24",
+          "subtitle": "1874–1883: Critique of the Gotha Program, Socialism: Utopian and Scientific",
+          "with": [
+            "engels"
+          ],
+          "year": "1874",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Marx & Engels Collected Works, Volume 24. Progress Publishers, Lawrence & Wishart and International Publishers, 1975-2004. Hosted with permission.",
+          "cols": [
+            "collected-works"
+          ]
+        },
+        {
+          "id": "marx-engels-mecw-25",
+          "slug": "collected-works-25",
+          "title": "Collected Works, Volume 25",
+          "subtitle": "1873–1883: Anti-Dühring, Dialectics of Nature",
+          "with": [
+            "engels"
+          ],
+          "year": "1873",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Marx & Engels Collected Works, Volume 25. Progress Publishers, Lawrence & Wishart and International Publishers, 1975-2004. Hosted with permission.",
+          "cols": [
+            "collected-works"
+          ]
+        },
+        {
+          "id": "marx-engels-mecw-26",
+          "slug": "collected-works-26",
+          "title": "Collected Works, Volume 26",
+          "subtitle": "1882–1889: Origin of the Family, Ludwig Feuerbach and the End of Classical German Philosophy",
+          "with": [
+            "engels"
+          ],
+          "year": "1882",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Marx & Engels Collected Works, Volume 26. Progress Publishers, Lawrence & Wishart and International Publishers, 1975-2004. Hosted with permission.",
+          "cols": [
+            "collected-works"
+          ]
+        },
+        {
+          "id": "marx-engels-mecw-27",
+          "slug": "collected-works-27",
+          "title": "Collected Works, Volume 27",
+          "subtitle": "1890–1895: Late political writings of Engels",
+          "with": [
+            "engels"
+          ],
+          "year": "1890",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Marx & Engels Collected Works, Volume 27. Progress Publishers, Lawrence & Wishart and International Publishers, 1975-2004. Hosted with permission.",
+          "cols": [
+            "collected-works"
+          ]
+        },
+        {
+          "id": "marx-engels-mecw-28",
+          "slug": "collected-works-28",
+          "title": "Collected Works, Volume 28",
+          "subtitle": "1857–1861: Grundrisse, A Contribution to the Critique of Political Economy",
+          "with": [
+            "engels"
+          ],
+          "year": "1857",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Marx & Engels Collected Works, Volume 28. Progress Publishers, Lawrence & Wishart and International Publishers, 1975-2004. Hosted with permission.",
+          "cols": [
+            "collected-works"
+          ]
+        },
+        {
+          "id": "marx-engels-mecw-29",
+          "slug": "collected-works-29",
+          "title": "Collected Works, Volume 29",
+          "subtitle": "1857–1861: Grundrisse, A Contribution to the Critique of Political Economy",
+          "with": [
+            "engels"
+          ],
+          "year": "1857",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Marx & Engels Collected Works, Volume 29. Progress Publishers, Lawrence & Wishart and International Publishers, 1975-2004. Hosted with permission.",
+          "cols": [
+            "collected-works"
+          ]
+        },
+        {
+          "id": "marx-engels-mecw-30",
+          "slug": "collected-works-30",
+          "title": "Collected Works, Volume 30",
+          "subtitle": "1861–1863: Theories of Surplus Value, Volume I",
+          "with": [
+            "engels"
+          ],
+          "year": "1861",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Marx & Engels Collected Works, Volume 30. Progress Publishers, Lawrence & Wishart and International Publishers, 1975-2004. Hosted with permission.",
+          "cols": [
+            "collected-works"
+          ]
+        },
+        {
+          "id": "marx-engels-mecw-31",
+          "slug": "collected-works-31",
+          "title": "Collected Works, Volume 31",
+          "subtitle": "1861–1863: Theories of Surplus Value, Volume II",
+          "with": [
+            "engels"
+          ],
+          "year": "1861",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Marx & Engels Collected Works, Volume 31. Progress Publishers, Lawrence & Wishart and International Publishers, 1975-2004. Hosted with permission.",
+          "cols": [
+            "collected-works"
+          ]
+        },
+        {
+          "id": "marx-engels-mecw-32",
+          "slug": "collected-works-32",
+          "title": "Collected Works, Volume 32",
+          "subtitle": "1861–1863: Theories of Surplus Value, Volume III",
+          "with": [
+            "engels"
+          ],
+          "year": "1861",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Marx & Engels Collected Works, Volume 32. Progress Publishers, Lawrence & Wishart and International Publishers, 1975-2004. Hosted with permission.",
+          "cols": [
+            "collected-works"
+          ]
+        },
+        {
+          "id": "marx-engels-mecw-33",
+          "slug": "collected-works-33",
+          "title": "Collected Works, Volume 33",
+          "subtitle": "1861–1863: Economic Manuscripts of 1861-1863, remaining parts",
+          "with": [
+            "engels"
+          ],
+          "year": "1861",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Marx & Engels Collected Works, Volume 33. Progress Publishers, Lawrence & Wishart and International Publishers, 1975-2004. Hosted with permission.",
+          "cols": [
+            "collected-works"
+          ]
+        },
+        {
+          "id": "marx-engels-mecw-34",
+          "slug": "collected-works-34",
+          "title": "Collected Works, Volume 34",
+          "subtitle": "1861–1864: Economic Manuscripts of 1861-1863, remaining parts",
+          "with": [
+            "engels"
+          ],
+          "year": "1861",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Marx & Engels Collected Works, Volume 34. Progress Publishers, Lawrence & Wishart and International Publishers, 1975-2004. Hosted with permission.",
+          "cols": [
+            "collected-works"
+          ]
+        },
+        {
+          "id": "marx-engels-mecw-35",
+          "slug": "collected-works-35",
+          "title": "Collected Works, Volume 35",
+          "subtitle": "1867: Capital, Volume I",
+          "with": [
+            "engels"
+          ],
+          "year": "1867",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Marx & Engels Collected Works, Volume 35. Progress Publishers, Lawrence & Wishart and International Publishers, 1975-2004. Hosted with permission.",
+          "cols": [
+            "collected-works"
+          ]
+        },
+        {
+          "id": "marx-engels-mecw-36",
+          "slug": "collected-works-36",
+          "title": "Collected Works, Volume 36",
+          "subtitle": "1885: Capital, Volume II",
+          "with": [
+            "engels"
+          ],
+          "year": "1885",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Marx & Engels Collected Works, Volume 36. Progress Publishers, Lawrence & Wishart and International Publishers, 1975-2004. Hosted with permission.",
+          "cols": [
+            "collected-works"
+          ]
+        },
+        {
+          "id": "marx-engels-mecw-37",
+          "slug": "collected-works-37",
+          "title": "Collected Works, Volume 37",
+          "subtitle": "1894: Capital, Volume III",
+          "with": [
+            "engels"
+          ],
+          "year": "1894",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Marx & Engels Collected Works, Volume 37. Progress Publishers, Lawrence & Wishart and International Publishers, 1975-2004. Hosted with permission.",
+          "cols": [
+            "collected-works"
+          ]
+        },
+        {
+          "id": "marx-engels-mecw-38",
+          "slug": "collected-works-38",
+          "title": "Collected Works, Volume 38",
+          "subtitle": "Letters: 1844-1851",
+          "with": [
+            "engels"
+          ],
+          "year": "",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Marx & Engels Collected Works, Volume 38. Progress Publishers, Lawrence & Wishart and International Publishers, 1975-2004. Hosted with permission.",
+          "cols": [
+            "collected-works"
+          ]
+        },
+        {
+          "id": "marx-engels-mecw-39",
+          "slug": "collected-works-39",
+          "title": "Collected Works, Volume 39",
+          "subtitle": "Letters: 1852-1855",
+          "with": [
+            "engels"
+          ],
+          "year": "",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Marx & Engels Collected Works, Volume 39. Progress Publishers, Lawrence & Wishart and International Publishers, 1975-2004. Hosted with permission.",
+          "cols": [
+            "collected-works"
+          ]
+        },
+        {
+          "id": "marx-engels-mecw-40",
+          "slug": "collected-works-40",
+          "title": "Collected Works, Volume 40",
+          "subtitle": "Letters: 1856-1859",
+          "with": [
+            "engels"
+          ],
+          "year": "",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Marx & Engels Collected Works, Volume 40. Progress Publishers, Lawrence & Wishart and International Publishers, 1975-2004. Hosted with permission.",
+          "cols": [
+            "collected-works"
+          ]
+        },
+        {
+          "id": "marx-engels-mecw-41",
+          "slug": "collected-works-41",
+          "title": "Collected Works, Volume 41",
+          "subtitle": "Letters: 1860-1864",
+          "with": [
+            "engels"
+          ],
+          "year": "",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Marx & Engels Collected Works, Volume 41. Progress Publishers, Lawrence & Wishart and International Publishers, 1975-2004. Hosted with permission.",
+          "cols": [
+            "collected-works"
+          ]
+        },
+        {
+          "id": "marx-engels-mecw-42",
+          "slug": "collected-works-42",
+          "title": "Collected Works, Volume 42",
+          "subtitle": "Letters: 1864-1868",
+          "with": [
+            "engels"
+          ],
+          "year": "",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Marx & Engels Collected Works, Volume 42. Progress Publishers, Lawrence & Wishart and International Publishers, 1975-2004. Hosted with permission.",
+          "cols": [
+            "collected-works"
+          ]
+        },
+        {
+          "id": "marx-engels-mecw-43",
+          "slug": "collected-works-43",
+          "title": "Collected Works, Volume 43",
+          "subtitle": "Letters: 1868-1870",
+          "with": [
+            "engels"
+          ],
+          "year": "",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Marx & Engels Collected Works, Volume 43. Progress Publishers, Lawrence & Wishart and International Publishers, 1975-2004. Hosted with permission.",
+          "cols": [
+            "collected-works"
+          ]
+        },
+        {
+          "id": "marx-engels-mecw-44",
+          "slug": "collected-works-44",
+          "title": "Collected Works, Volume 44",
+          "subtitle": "Letters: 1870-1873",
+          "with": [
+            "engels"
+          ],
+          "year": "",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Marx & Engels Collected Works, Volume 44. Progress Publishers, Lawrence & Wishart and International Publishers, 1975-2004. Hosted with permission.",
+          "cols": [
+            "collected-works"
+          ]
+        },
+        {
+          "id": "marx-engels-mecw-45",
+          "slug": "collected-works-45",
+          "title": "Collected Works, Volume 45",
+          "subtitle": "Letters: 1874-1879",
+          "with": [
+            "engels"
+          ],
+          "year": "",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Marx & Engels Collected Works, Volume 45. Progress Publishers, Lawrence & Wishart and International Publishers, 1975-2004. Hosted with permission.",
+          "cols": [
+            "collected-works"
+          ]
+        },
+        {
+          "id": "marx-engels-mecw-46",
+          "slug": "collected-works-46",
+          "title": "Collected Works, Volume 46",
+          "subtitle": "Letters: 1880-1883",
+          "with": [
+            "engels"
+          ],
+          "year": "",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Marx & Engels Collected Works, Volume 46. Progress Publishers, Lawrence & Wishart and International Publishers, 1975-2004. Hosted with permission.",
+          "cols": [
+            "collected-works"
+          ]
+        },
+        {
+          "id": "marx-engels-mecw-47",
+          "slug": "collected-works-47",
+          "title": "Collected Works, Volume 47",
+          "subtitle": "Letters: 1883-1886",
+          "with": [
+            "engels"
+          ],
+          "year": "",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Marx & Engels Collected Works, Volume 47. Progress Publishers, Lawrence & Wishart and International Publishers, 1975-2004. Hosted with permission.",
+          "cols": [
+            "collected-works"
+          ]
+        },
+        {
+          "id": "marx-engels-mecw-48",
+          "slug": "collected-works-48",
+          "title": "Collected Works, Volume 48",
+          "subtitle": "Letters: 1887-1890",
+          "with": [
+            "engels"
+          ],
+          "year": "",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Marx & Engels Collected Works, Volume 48. Progress Publishers, Lawrence & Wishart and International Publishers, 1975-2004. Hosted with permission.",
+          "cols": [
+            "collected-works"
+          ]
+        },
+        {
+          "id": "marx-engels-mecw-49",
+          "slug": "collected-works-49",
+          "title": "Collected Works, Volume 49",
+          "subtitle": "Letters: 1890-1892",
+          "with": [
+            "engels"
+          ],
+          "year": "",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Marx & Engels Collected Works, Volume 49. Progress Publishers, Lawrence & Wishart and International Publishers, 1975-2004. Hosted with permission.",
+          "cols": [
+            "collected-works"
+          ]
+        },
+        {
+          "id": "marx-engels-mecw-50",
+          "slug": "collected-works-50",
+          "title": "Collected Works, Volume 50",
+          "subtitle": "Letters: 1892-1895",
+          "with": [
+            "engels"
+          ],
+          "year": "",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Marx & Engels Collected Works, Volume 50. Progress Publishers, Lawrence & Wishart and International Publishers, 1975-2004. Hosted with permission.",
+          "cols": [
+            "collected-works"
+          ]
+        }
       ]
     },
     {
       "slug": "engels",
       "mia": "https://www.marxists.org/archive/marx/works/index.htm",
       "works": [
-        {"id": "engels-1845-condition-working-class", "slug": "condition-of-the-working-class", "title": "The Condition of the Working Class in England in 1844", "year": "1845", "kind": "hosted", "key": true, "lang": "en", "edition": "Translated by Florence Kelley Wischnewetzky, with Engels's preface of 1892. London, 1892.", "pg": 17306, "de": "02-229", "cols": ["marx-and-engels"]},
-        {"id": "engels-1852-revolution-counter-revolution", "slug": "revolution-and-counter-revolution", "title": "Revolution and Counter-Revolution in Germany", "year": "1851–1852", "kind": "hosted", "lang": "en", "edition": "Written in English for the New York Daily Tribune and first published under Marx's name. Edited by Eleanor Marx Aveling, 1896.", "pg": 32966, "cols": ["marx-and-engels"]},
-        {"id": "engels-1878-landmarks-anti-duhring", "slug": "anti-duhring", "title": "Anti-Dühring", "subtitle": "Published in English as Landmarks of Scientific Socialism", "year": "1878", "kind": "hosted", "key": true, "lang": "en", "edition": "Selections translated and edited by Austin Lewis. Chicago, 1907. Abridged.", "pg": 31933, "de": "20-001", "cols": ["marx-and-engels"]},
-        {"id": "engels-1880-socialism-utopian-scientific", "slug": "socialism-utopian-and-scientific", "title": "Socialism: Utopian and Scientific", "year": "1880", "kind": "hosted", "lang": "en", "edition": "Translated by Edward Aveling, 1892, with Engels's special introduction.", "pg": 39257, "de": "19-177", "cols": ["the-programme", "marx-and-engels"]},
-        {"id": "engels-1884-origin-family", "title": "The Origin of the Family, Private Property and the State", "year": "1884", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/marx/works/1884/origin-family/index.htm", "de": "21-025", "soon": "2027-01-01", "soon_ed": "Ernest Untermann's translation, Chicago, 1902", "cols": ["marx-and-engels"]},
-        {"id": "engels-1886-feuerbach", "slug": "ludwig-feuerbach", "title": "Ludwig Feuerbach and the End of Classical German Philosophy", "subtitle": "Published in English as Feuerbach: The Roots of the Socialist Philosophy", "year": "1886", "kind": "hosted", "lang": "en", "edition": "Translated by Austin Lewis. Chicago, 1903.", "pg": 27814, "de": "21-259", "cols": ["marx-and-engels"]}
+        {
+          "id": "engels-1845-condition-working-class",
+          "slug": "condition-of-the-working-class",
+          "title": "The Condition of the Working Class in England in 1844",
+          "year": "1845",
+          "kind": "hosted",
+          "key": true,
+          "lang": "en",
+          "edition": "Translated by Florence Kelley Wischnewetzky, with Engels's preface of 1892. London, 1892.",
+          "pg": 17306,
+          "de": "02-229",
+          "cols": [
+            "marx-and-engels"
+          ]
+        },
+        {
+          "id": "engels-1852-revolution-counter-revolution",
+          "slug": "revolution-and-counter-revolution",
+          "title": "Revolution and Counter-Revolution in Germany",
+          "year": "1851–1852",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Written in English for the New York Daily Tribune and first published under Marx's name. Edited by Eleanor Marx Aveling, 1896.",
+          "pg": 32966,
+          "cols": [
+            "marx-and-engels"
+          ]
+        },
+        {
+          "id": "engels-1878-landmarks-anti-duhring",
+          "slug": "anti-duhring",
+          "title": "Anti-Dühring",
+          "subtitle": "Published in English as Landmarks of Scientific Socialism",
+          "year": "1878",
+          "kind": "hosted",
+          "key": true,
+          "lang": "en",
+          "edition": "Selections translated and edited by Austin Lewis. Chicago, 1907. Abridged.",
+          "pg": 31933,
+          "de": "20-001",
+          "cols": [
+            "marx-and-engels"
+          ]
+        },
+        {
+          "id": "engels-1880-socialism-utopian-scientific",
+          "slug": "socialism-utopian-and-scientific",
+          "title": "Socialism: Utopian and Scientific",
+          "year": "1880",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Translated by Edward Aveling, 1892, with Engels's special introduction.",
+          "pg": 39257,
+          "de": "19-177",
+          "cols": [
+            "the-programme",
+            "marx-and-engels"
+          ]
+        },
+        {
+          "id": "engels-1884-origin-family",
+          "slug": "origin-of-the-family",
+          "title": "The Origin of the Family, Private Property and the State",
+          "year": "1884",
+          "kind": "hosted",
+          "key": true,
+          "lang": "en",
+          "edition": "Translated by Ernest Untermann. Chicago, Charles H. Kerr & Company, 1902.",
+          "pg": 33111,
+          "de": "21-025",
+          "cols": [
+            "marx-and-engels"
+          ]
+        },
+        {
+          "id": "engels-1886-feuerbach",
+          "slug": "ludwig-feuerbach",
+          "title": "Ludwig Feuerbach and the End of Classical German Philosophy",
+          "subtitle": "Published in English as Feuerbach: The Roots of the Socialist Philosophy",
+          "year": "1886",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Translated by Austin Lewis. Chicago, 1903.",
+          "pg": 27814,
+          "de": "21-259",
+          "cols": [
+            "marx-and-engels"
+          ]
+        }
       ]
     },
     {
@@ -60,15 +1227,93 @@
       "filed": "NM-06",
       "mia": "https://www.marxists.org/archive/lassalle/index.htm",
       "works": [
-        {"id": "lassalle-1862-working-mans-programme", "slug": "the-working-mans-programme", "title": "The Working Man's Programme", "subtitle": "The Berlin lecture of April 1862 on the working class and the idea of the state", "year": "1862", "kind": "hosted", "key": true, "lang": "en", "edition": "Translated by Edward Peters, with his note on Lassalle's life. London, The Modern Press, 1884."},
-        {"id": "lassalle-1862-verfassungswesen", "slug": "ueber-verfassungswesen", "title": "Über Verfassungswesen", "subtitle": "On the Essence of Constitutions: a constitution is the real relation of forces in a country. In the original German", "year": "1862", "kind": "hosted", "key": true, "lang": "de", "edition": "German text of the Berlin lecture of April 1862."},
-        {"id": "lassalle-1863-wissenschaft-und-arbeiter", "slug": "die-wissenschaft-und-die-arbeiter", "title": "Die Wissenschaft und die Arbeiter", "subtitle": "Science and the Workingmen: his defence before the Berlin criminal court, January 1863. In the original German", "year": "1863", "kind": "hosted", "lang": "de", "edition": "German text of the Zurich reprint of 1887–88, with notes from Eduard Bernstein's edition, Berlin, 1919."},
-        {"id": "lassalle-1863-offenes-antwortschreiben", "slug": "offenes-antwortschreiben", "title": "Offenes Antwortschreiben", "subtitle": "The Open Letter of 1 March 1863 to the Leipzig workers' committee, from which the General German Workers' Association grew. In the original German", "year": "1863", "kind": "hosted", "key": true, "lang": "de", "edition": "German text from Eduard Bernstein's edition of the Gesammelte Reden und Schriften, vol. 3, Berlin, 1919, with his notes."},
-        {"id": "lassalle-1863-zur-arbeiterfrage", "slug": "zur-arbeiterfrage", "title": "Zur Arbeiterfrage", "subtitle": "His speech to the Leipzig workers' meeting of 16 April 1863. In the original German", "year": "1863", "kind": "hosted", "lang": "de", "edition": "German text from Eduard Bernstein's edition of the Reden und Schriften, Berlin, 1892–93, with Lassalle's own footnotes."},
-        {"id": "lassalle-1863-national-workshops", "slug": "the-french-national-workshops-of-1848", "title": "The French National Workshops of 1848", "subtitle": "A reply to the liberal press on what the Paris workshops of 1848 really were", "year": "1863", "kind": "hosted", "lang": "en", "edition": "An anonymous translation, with an editorial introduction, from the Social Democrat (London), April 1906."},
-        {"id": "lassalle-1863-voices-of-revolt", "title": "Voices of Revolt: Speeches", "year": "1862–1863", "kind": "link", "url": "https://www.marxists.org/archive/lassalle/revolt/index.html"},
-        {"id": "lassalle-1864-what-is-capital", "title": "What is Capital?", "year": "1864", "kind": "link", "url": "https://www.marxists.org/archive/lassalle/works/whatiscapital.htm"},
-        {"id": "lassalle-1875-gotha-programme", "slug": "the-gotha-programme", "title": "The Gotha Programme", "subtitle": "The 1875 unity programme that carried his ideas into the new Socialist Workers' Party, eleven years after his death. Not written by Lassalle", "year": "1875", "kind": "hosted", "lang": "en", "edition": "Translated by May Wood Simons, in Wilhelm Liebknecht, Socialism: What It Is and What It Seeks to Accomplish. Chicago, Charles H. Kerr, 1901 printing."}
+        {
+          "id": "lassalle-1862-working-mans-programme",
+          "slug": "the-working-mans-programme",
+          "title": "The Working Man's Programme",
+          "subtitle": "The Berlin lecture of April 1862 on the working class and the idea of the state",
+          "year": "1862",
+          "kind": "hosted",
+          "key": true,
+          "lang": "en",
+          "edition": "Translated by Edward Peters, with his note on Lassalle's life. London, The Modern Press, 1884."
+        },
+        {
+          "id": "lassalle-1862-verfassungswesen",
+          "slug": "ueber-verfassungswesen",
+          "title": "Über Verfassungswesen",
+          "subtitle": "On the Essence of Constitutions: a constitution is the real relation of forces in a country. In the original German",
+          "year": "1862",
+          "kind": "hosted",
+          "key": true,
+          "lang": "de",
+          "edition": "German text of the Berlin lecture of April 1862."
+        },
+        {
+          "id": "lassalle-1863-wissenschaft-und-arbeiter",
+          "slug": "die-wissenschaft-und-die-arbeiter",
+          "title": "Die Wissenschaft und die Arbeiter",
+          "subtitle": "Science and the Workingmen: his defence before the Berlin criminal court, January 1863. In the original German",
+          "year": "1863",
+          "kind": "hosted",
+          "lang": "de",
+          "edition": "German text of the Zurich reprint of 1887–88, with notes from Eduard Bernstein's edition, Berlin, 1919."
+        },
+        {
+          "id": "lassalle-1863-offenes-antwortschreiben",
+          "slug": "offenes-antwortschreiben",
+          "title": "Offenes Antwortschreiben",
+          "subtitle": "The Open Letter of 1 March 1863 to the Leipzig workers' committee, from which the General German Workers' Association grew. In the original German",
+          "year": "1863",
+          "kind": "hosted",
+          "key": true,
+          "lang": "de",
+          "edition": "German text from Eduard Bernstein's edition of the Gesammelte Reden und Schriften, vol. 3, Berlin, 1919, with his notes."
+        },
+        {
+          "id": "lassalle-1863-zur-arbeiterfrage",
+          "slug": "zur-arbeiterfrage",
+          "title": "Zur Arbeiterfrage",
+          "subtitle": "His speech to the Leipzig workers' meeting of 16 April 1863. In the original German",
+          "year": "1863",
+          "kind": "hosted",
+          "lang": "de",
+          "edition": "German text from Eduard Bernstein's edition of the Reden und Schriften, Berlin, 1892–93, with Lassalle's own footnotes."
+        },
+        {
+          "id": "lassalle-1863-national-workshops",
+          "slug": "the-french-national-workshops-of-1848",
+          "title": "The French National Workshops of 1848",
+          "subtitle": "A reply to the liberal press on what the Paris workshops of 1848 really were",
+          "year": "1863",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "An anonymous translation, with an editorial introduction, from the Social Democrat (London), April 1906."
+        },
+        {
+          "id": "lassalle-1863-voices-of-revolt",
+          "title": "Voices of Revolt: Speeches",
+          "year": "1862–1863",
+          "kind": "link",
+          "url": "https://www.marxists.org/archive/lassalle/revolt/index.html"
+        },
+        {
+          "id": "lassalle-1864-what-is-capital",
+          "title": "What is Capital?",
+          "year": "1864",
+          "kind": "link",
+          "url": "https://www.marxists.org/archive/lassalle/works/whatiscapital.htm"
+        },
+        {
+          "id": "lassalle-1875-gotha-programme",
+          "slug": "the-gotha-programme",
+          "title": "The Gotha Programme",
+          "subtitle": "The 1875 unity programme that carried his ideas into the new Socialist Workers' Party, eleven years after his death. Not written by Lassalle",
+          "year": "1875",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Translated by May Wood Simons, in Wilhelm Liebknecht, Socialism: What It Is and What It Seeks to Accomplish. Chicago, Charles H. Kerr, 1901 printing."
+        }
       ]
     },
     {
@@ -76,15 +1321,86 @@
       "mia": "https://www.marxists.org/archive/lafargue/index.htm",
       "note": "Lafargue died in 1911 and his writings are in the public domain. Charles H. Kerr's 1907 translation of The Right to Be Lazy and Other Studies is here in full; his other works link to the Marxists Internet Archive.",
       "works": [
-        {"id": "lafargue-1880-right-to-be-lazy", "slug": "the-right-to-be-lazy", "title": "The Right to Be Lazy", "subtitle": "With Socialism and the Intellectuals, The Bankruptcy of Capitalism, The Woman Question, The Socialist Ideal and The Rights of the Horse and the Rights of Man", "year": "1880", "kind": "hosted", "key": true, "lang": "en", "edition": "Translated by Charles H. Kerr. Chicago, Charles H. Kerr & Company, 1907. The title essay first ran in L'Égalité in 1880 and came out as a pamphlet in 1883, with the preface Lafargue wrote in Sainte-Pélagie prison.", "pg": 52984, "cols": ["second-international"]},
-        {"id": "lafargue-1880-droit-a-la-paresse", "slug": "le-droit-a-la-paresse", "title": "Le Droit à la paresse", "subtitle": "The Right to Be Lazy in the original French, with La Religion du capital, L'Appétit vendu and Pie IX au paradis", "year": "1880", "kind": "hosted", "lang": "fr", "edition": "Pamphlets socialistes. Paris, V. Giard et E. Brière, 1900. Le Droit à la paresse first ran in L'Égalité in 1880 and came out as a pamphlet in 1883.", "cols": ["second-international"]},
-        {"id": "lafargue-1887-morrow-of-revolution", "title": "The Morrow of the Revolution", "year": "1887", "kind": "link", "url": "https://www.marxists.org/archive/lafargue/1887/morrow.htm"},
-        {"id": "lafargue-1890-evolution-of-property", "title": "The Evolution of Property from Savagery to Civilization", "year": "1890", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/lafargue/1890/property/index.html"},
-        {"id": "lafargue-1890-reminiscences-of-marx", "title": "Reminiscences of Marx", "year": "1890", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/lafargue/1890/xx/marx.htm"},
-        {"id": "lafargue-1895-idealism-materialism", "title": "Idealism and Materialism in the Conception of History", "year": "1895", "kind": "link", "url": "https://www.marxists.org/archive/lafargue/1895/xx/idealism.htm"},
-        {"id": "lafargue-1903-historical-method", "title": "The Historical Method of Karl Marx", "year": "1903", "kind": "link", "url": "https://www.marxists.org/archive/lafargue/1903/xx/histmeth.htm"},
-        {"id": "lafargue-1905-recollections-of-engels", "title": "Personal Recollections of Engels", "year": "1905", "kind": "link", "url": "https://www.marxists.org/archive/lafargue/1905/08/engels.htm"},
-        {"id": "lafargue-1906-social-philosophical-studies", "title": "Social and Philosophical Studies", "subtitle": "The causes of belief in God and the origin of abstract ideas", "year": "1906", "kind": "link", "url": "https://www.marxists.org/archive/lafargue/1906/socphil/index.html"}
+        {
+          "id": "lafargue-1880-right-to-be-lazy",
+          "slug": "the-right-to-be-lazy",
+          "title": "The Right to Be Lazy",
+          "subtitle": "With Socialism and the Intellectuals, The Bankruptcy of Capitalism, The Woman Question, The Socialist Ideal and The Rights of the Horse and the Rights of Man",
+          "year": "1880",
+          "kind": "hosted",
+          "key": true,
+          "lang": "en",
+          "edition": "Translated by Charles H. Kerr. Chicago, Charles H. Kerr & Company, 1907. The title essay first ran in L'Égalité in 1880 and came out as a pamphlet in 1883, with the preface Lafargue wrote in Sainte-Pélagie prison.",
+          "pg": 52984,
+          "cols": [
+            "second-international"
+          ]
+        },
+        {
+          "id": "lafargue-1880-droit-a-la-paresse",
+          "slug": "le-droit-a-la-paresse",
+          "title": "Le Droit à la paresse",
+          "subtitle": "The Right to Be Lazy in the original French, with La Religion du capital, L'Appétit vendu and Pie IX au paradis",
+          "year": "1880",
+          "kind": "hosted",
+          "lang": "fr",
+          "edition": "Pamphlets socialistes. Paris, V. Giard et E. Brière, 1900. Le Droit à la paresse first ran in L'Égalité in 1880 and came out as a pamphlet in 1883.",
+          "cols": [
+            "second-international"
+          ]
+        },
+        {
+          "id": "lafargue-1887-morrow-of-revolution",
+          "title": "The Morrow of the Revolution",
+          "year": "1887",
+          "kind": "link",
+          "url": "https://www.marxists.org/archive/lafargue/1887/morrow.htm"
+        },
+        {
+          "id": "lafargue-1890-evolution-of-property",
+          "title": "The Evolution of Property from Savagery to Civilization",
+          "year": "1890",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.marxists.org/archive/lafargue/1890/property/index.html"
+        },
+        {
+          "id": "lafargue-1890-reminiscences-of-marx",
+          "title": "Reminiscences of Marx",
+          "year": "1890",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.marxists.org/archive/lafargue/1890/xx/marx.htm"
+        },
+        {
+          "id": "lafargue-1895-idealism-materialism",
+          "title": "Idealism and Materialism in the Conception of History",
+          "year": "1895",
+          "kind": "link",
+          "url": "https://www.marxists.org/archive/lafargue/1895/xx/idealism.htm"
+        },
+        {
+          "id": "lafargue-1903-historical-method",
+          "title": "The Historical Method of Karl Marx",
+          "year": "1903",
+          "kind": "link",
+          "url": "https://www.marxists.org/archive/lafargue/1903/xx/histmeth.htm"
+        },
+        {
+          "id": "lafargue-1905-recollections-of-engels",
+          "title": "Personal Recollections of Engels",
+          "year": "1905",
+          "kind": "link",
+          "url": "https://www.marxists.org/archive/lafargue/1905/08/engels.htm"
+        },
+        {
+          "id": "lafargue-1906-social-philosophical-studies",
+          "title": "Social and Philosophical Studies",
+          "subtitle": "The causes of belief in God and the origin of abstract ideas",
+          "year": "1906",
+          "kind": "link",
+          "url": "https://www.marxists.org/archive/lafargue/1906/socphil/index.html"
+        }
       ]
     },
     {
@@ -92,12 +1408,88 @@
       "filed": "NM-07",
       "mia": "https://www.marxists.org/archive/kautsky/index.htm",
       "works": [
-        {"id": "kautsky-1887-frederick-engels", "slug": "frederick-engels", "title": "Frederick Engels: His Life, His Work and His Writings", "year": "1887", "kind": "hosted", "key": true, "lang": "en", "edition": "Translated by May Wood Simons. Library of Progress No. 32, Charles H. Kerr & Company, Chicago, 1899. Kautsky's portrait of 1887, framed by an account of Engels's last years written after his death in 1895.", "cols": ["marx-and-engels", "second-international"]},
-        {"id": "kautsky-1892-class-struggle", "title": "The Class Struggle (Erfurt Program)", "year": "1892", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/kautsky/1892/erfurt/index.htm", "cols": ["the-programme", "second-international"]},
-        {"id": "kautsky-1899-agrarian-question", "title": "The Agrarian Question", "subtitle": "Linked in the German original, Die Agrarfrage", "year": "1899", "kind": "link", "key": true, "url": "https://www.marxists.org/deutsch/archiv/kautsky/1899/agrar/index.html", "cols": ["second-international"]},
-        {"id": "kautsky-1909-road-to-power", "slug": "the-road-to-power", "title": "The Road to Power", "subtitle": "Political reflections on growing into the revolution", "year": "1909", "kind": "hosted", "key": true, "lang": "en", "edition": "Translated by A. M. Simons. Chicago, Samuel A. Bloch, 1909.", "cols": ["second-international"]},
-        {"id": "kautsky-1895-short-writings", "slug": "short-writings-1895-1912", "title": "Short Writings, 1895–1912", "subtitle": "On Sorge and the American movement, a letter to the Belgian Marxist papers, and War and Revolution", "year": "1895–1912", "kind": "hosted", "lang": "en", "rights": "cc-by-sa", "edition": "Translated for the Marxists Internet Archive by Daniel Gaido (from the German) and Mitch Abidor (from the French).", "source": "https://www.marxists.org/archive/kautsky/index.htm", "cols": ["second-international"]},
-        {"id": "kautsky-1912-gold-paper-currency", "slug": "gold-paper-currency-and-commodity", "title": "Gold, Paper Currency and Commodity", "subtitle": "Against Hilferding's theory of paper money and the value of gold", "year": "1912", "kind": "hosted", "lang": "en", "rights": "cc-by-sa", "edition": "Translated from the German by Daniel Gaido for the Marxists Internet Archive, with his notes.", "source": "https://www.marxists.org/archive/kautsky/1912/xx/gpcc.htm", "cols": ["second-international"]}
+        {
+          "id": "kautsky-1887-frederick-engels",
+          "slug": "frederick-engels",
+          "title": "Frederick Engels: His Life, His Work and His Writings",
+          "year": "1887",
+          "kind": "hosted",
+          "key": true,
+          "lang": "en",
+          "edition": "Translated by May Wood Simons. Library of Progress No. 32, Charles H. Kerr & Company, Chicago, 1899. Kautsky's portrait of 1887, framed by an account of Engels's last years written after his death in 1895.",
+          "cols": [
+            "marx-and-engels",
+            "second-international"
+          ]
+        },
+        {
+          "id": "kautsky-1892-class-struggle",
+          "title": "The Class Struggle (Erfurt Program)",
+          "year": "1892",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.marxists.org/archive/kautsky/1892/erfurt/index.htm",
+          "cols": [
+            "the-programme",
+            "second-international"
+          ]
+        },
+        {
+          "id": "kautsky-1899-agrarian-question",
+          "title": "The Agrarian Question",
+          "subtitle": "Linked in the German original, Die Agrarfrage",
+          "year": "1899",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.marxists.org/deutsch/archiv/kautsky/1899/agrar/index.html",
+          "cols": [
+            "second-international"
+          ]
+        },
+        {
+          "id": "kautsky-1909-road-to-power",
+          "slug": "the-road-to-power",
+          "title": "The Road to Power",
+          "subtitle": "Political reflections on growing into the revolution",
+          "year": "1909",
+          "kind": "hosted",
+          "key": true,
+          "lang": "en",
+          "edition": "Translated by A. M. Simons. Chicago, Samuel A. Bloch, 1909.",
+          "cols": [
+            "second-international"
+          ]
+        },
+        {
+          "id": "kautsky-1895-short-writings",
+          "slug": "short-writings-1895-1912",
+          "title": "Short Writings, 1895–1912",
+          "subtitle": "On Sorge and the American movement, a letter to the Belgian Marxist papers, and War and Revolution",
+          "year": "1895–1912",
+          "kind": "hosted",
+          "lang": "en",
+          "rights": "cc-by-sa",
+          "edition": "Translated for the Marxists Internet Archive by Daniel Gaido (from the German) and Mitch Abidor (from the French).",
+          "source": "https://www.marxists.org/archive/kautsky/index.htm",
+          "cols": [
+            "second-international"
+          ]
+        },
+        {
+          "id": "kautsky-1912-gold-paper-currency",
+          "slug": "gold-paper-currency-and-commodity",
+          "title": "Gold, Paper Currency and Commodity",
+          "subtitle": "Against Hilferding's theory of paper money and the value of gold",
+          "year": "1912",
+          "kind": "hosted",
+          "lang": "en",
+          "rights": "cc-by-sa",
+          "edition": "Translated from the German by Daniel Gaido for the Marxists Internet Archive, with his notes.",
+          "source": "https://www.marxists.org/archive/kautsky/1912/xx/gpcc.htm",
+          "cols": [
+            "second-international"
+          ]
+        }
       ]
     },
     {
@@ -105,70 +1497,457 @@
       "filed": "NM-07",
       "mia": "https://www.marxists.org/archive/plekhanov/index.htm",
       "works": [
-        {"id": "plekhanov-1883-political-struggle", "title": "Socialism and the Political Struggle", "year": "1883", "kind": "link", "url": "https://www.marxists.org/archive/plekhanov/1883/struggle/index.htm", "cols": ["second-international"]},
-        {"id": "plekhanov-1885-our-differences", "title": "Our Differences", "year": "1885", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/plekhanov/1885/ourdiff/index.html", "cols": ["second-international"]},
-        {"id": "plekhanov-1895-monist-view", "title": "The Development of the Monist View of History", "year": "1895", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/plekhanov/1895/monist/index.htm", "cols": ["second-international"]},
-        {"id": "plekhanov-1895-anarchism-socialism", "slug": "anarchism-and-socialism", "title": "Anarchism and Socialism", "year": "1895", "kind": "hosted", "key": true, "lang": "en", "edition": "Translated by Eleanor Marx Aveling. Minneapolis, New Times Socialist Publishing Co., 1895.", "cols": ["second-international"]},
-        {"id": "plekhanov-1898-individual", "title": "On the Role of the Individual in History", "year": "1898", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/plekhanov/1898/xx/individual.html", "cols": ["second-international"]},
-        {"id": "plekhanov-1907-fundamental-problems", "title": "Fundamental Problems of Marxism", "year": "1907", "kind": "link", "url": "https://www.marxists.org/archive/plekhanov/1907/fundamental-problems.htm", "cols": ["second-international"]}
+        {
+          "id": "plekhanov-1883-political-struggle",
+          "title": "Socialism and the Political Struggle",
+          "year": "1883",
+          "kind": "link",
+          "url": "https://www.marxists.org/archive/plekhanov/1883/struggle/index.htm",
+          "cols": [
+            "second-international"
+          ]
+        },
+        {
+          "id": "plekhanov-1885-our-differences",
+          "title": "Our Differences",
+          "year": "1885",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.marxists.org/archive/plekhanov/1885/ourdiff/index.html",
+          "cols": [
+            "second-international"
+          ]
+        },
+        {
+          "id": "plekhanov-1895-monist-view",
+          "title": "The Development of the Monist View of History",
+          "year": "1895",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.marxists.org/archive/plekhanov/1895/monist/index.htm",
+          "cols": [
+            "second-international"
+          ]
+        },
+        {
+          "id": "plekhanov-1895-anarchism-socialism",
+          "slug": "anarchism-and-socialism",
+          "title": "Anarchism and Socialism",
+          "year": "1895",
+          "kind": "hosted",
+          "key": true,
+          "lang": "en",
+          "edition": "Translated by Eleanor Marx Aveling. Minneapolis, New Times Socialist Publishing Co., 1895.",
+          "cols": [
+            "second-international"
+          ]
+        },
+        {
+          "id": "plekhanov-1898-individual",
+          "title": "On the Role of the Individual in History",
+          "year": "1898",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.marxists.org/archive/plekhanov/1898/xx/individual.html",
+          "cols": [
+            "second-international"
+          ]
+        },
+        {
+          "id": "plekhanov-1907-fundamental-problems",
+          "title": "Fundamental Problems of Marxism",
+          "year": "1907",
+          "kind": "link",
+          "url": "https://www.marxists.org/archive/plekhanov/1907/fundamental-problems.htm",
+          "cols": [
+            "second-international"
+          ]
+        }
       ]
     },
     {
       "slug": "lenin",
       "mia": "https://www.marxists.org/archive/lenin/works/index.htm",
       "works": [
-        {"id": "lenin-1902-what-is-to-be-done", "title": "What Is to Be Done?", "year": "1902", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/lenin/works/1901/witbd/index.htm", "cols": ["second-international", "lenin-and-october"]},
-        {"id": "lenin-1917-imperialism", "title": "Imperialism, the Highest Stage of Capitalism", "year": "1917", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/lenin/works/1916/imp-hsc/index.htm", "cols": ["lenin-and-october"]},
-        {"id": "lenin-1917-state-and-revolution", "title": "The State and Revolution", "year": "1917", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/lenin/works/1917/staterev/index.htm", "cols": ["the-programme", "lenin-and-october"]},
-        {"id": "lenin-1918-letter-american-workingmen", "slug": "letter-to-american-workingmen", "title": "A Letter to American Workingmen", "year": "1918", "kind": "hosted", "lang": "en", "edition": "Pamphlet edition, Socialist Publication Society, New York, December 1918.", "pg": 35232, "cols": ["lenin-and-october"]}
+        {
+          "id": "lenin-1902-what-is-to-be-done",
+          "title": "What Is to Be Done?",
+          "year": "1902",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.marxists.org/archive/lenin/works/1901/witbd/index.htm",
+          "cols": [
+            "second-international",
+            "lenin-and-october"
+          ]
+        },
+        {
+          "id": "lenin-1917-imperialism",
+          "title": "Imperialism, the Highest Stage of Capitalism",
+          "year": "1917",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.marxists.org/archive/lenin/works/1916/imp-hsc/index.htm",
+          "cols": [
+            "lenin-and-october"
+          ]
+        },
+        {
+          "id": "lenin-1917-state-and-revolution",
+          "title": "The State and Revolution",
+          "year": "1917",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.marxists.org/archive/lenin/works/1917/staterev/index.htm",
+          "cols": [
+            "the-programme",
+            "lenin-and-october"
+          ]
+        },
+        {
+          "id": "lenin-1918-letter-american-workingmen",
+          "slug": "letter-to-american-workingmen",
+          "title": "A Letter to American Workingmen",
+          "year": "1918",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Pamphlet edition, Socialist Publication Society, New York, December 1918.",
+          "pg": 35232,
+          "cols": [
+            "lenin-and-october"
+          ]
+        }
       ]
     },
     {
       "slug": "trotsky",
       "mia": "https://www.marxists.org/archive/trotsky/works/index.htm",
       "works": [
-        {"id": "trotsky-1918-our-revolution", "slug": "our-revolution", "title": "Our Revolution", "subtitle": "Essays on Working-Class and International Revolution, 1904–1917, including Prospects of a Labor Dictatorship", "year": "1904–1917", "kind": "hosted", "key": false, "lang": "en", "edition": "Collected, translated and annotated by Moissaye J. Olgin. New York, 1918.", "pg": 36303, "cols": ["lenin-and-october"]},
-        {"id": "trotsky-1906-results-and-prospects", "title": "Results and Prospects", "year": "1906", "kind": "link", "url": "https://www.marxists.org/archive/trotsky/1931/tpr/rp-index.htm", "cols": ["lenin-and-october"]},
-        {"id": "trotsky-1914-bolsheviki-world-peace", "slug": "the-war-and-the-international", "title": "The War and the International", "subtitle": "Published in English as The Bolsheviki and World Peace", "year": "1914", "kind": "hosted", "lang": "en", "edition": "English edition, New York, 1918, with an introduction by Lincoln Steffens.", "pg": 40273, "cols": ["second-international"]},
-        {"id": "trotsky-1930-history-russian-revolution", "title": "The History of the Russian Revolution", "year": "1930–1932", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/trotsky/1930/hrr/index.htm", "cols": ["lenin-and-october"]},
-        {"id": "trotsky-1936-revolution-betrayed", "title": "The Revolution Betrayed", "year": "1936", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/trotsky/1936/revbet/index.htm"},
-        {"id": "trotsky-1920-terrorism-communism", "slug": "terrorism-and-communism", "title": "Terrorism and Communism", "subtitle": "A Reply to Karl Kautsky. Published in English as Dictatorship vs. Democracy", "year": "1920", "kind": "hosted", "key": true, "lang": "en", "edition": "English edition, Workers Party of America, New York, 1922. The foreword and preface added to that edition by other writers are left out.", "cols": ["lenin-and-october"], "pg": 38982},
-        {"id": "trotsky-1922-between-red-and-white", "slug": "between-red-and-white", "title": "Between Red and White", "subtitle": "A Study of Some Fundamental Questions of Revolution, with Particular Reference to Georgia", "year": "1922", "kind": "hosted", "lang": "en", "edition": "Communist Party of Great Britain, London, 1922; the translator is not named.", "cols": ["lenin-and-october"]},
-        {"id": "trotsky-1925-lenin", "slug": "lenin", "title": "Lenin", "subtitle": "A memoir of Lenin, from the old Iskra to his death", "year": "1924", "kind": "hosted", "key": true, "lang": "en", "edition": "Authorised translation, New York, 1925; the translator is not named.", "cols": ["lenin-and-october"]}
+        {
+          "id": "trotsky-1918-our-revolution",
+          "slug": "our-revolution",
+          "title": "Our Revolution",
+          "subtitle": "Essays on Working-Class and International Revolution, 1904–1917, including Prospects of a Labor Dictatorship",
+          "year": "1904–1917",
+          "kind": "hosted",
+          "key": false,
+          "lang": "en",
+          "edition": "Collected, translated and annotated by Moissaye J. Olgin. New York, 1918.",
+          "pg": 36303,
+          "cols": [
+            "lenin-and-october"
+          ]
+        },
+        {
+          "id": "trotsky-1906-results-and-prospects",
+          "title": "Results and Prospects",
+          "year": "1906",
+          "kind": "link",
+          "url": "https://www.marxists.org/archive/trotsky/1931/tpr/rp-index.htm",
+          "cols": [
+            "lenin-and-october"
+          ]
+        },
+        {
+          "id": "trotsky-1914-bolsheviki-world-peace",
+          "slug": "the-war-and-the-international",
+          "title": "The War and the International",
+          "subtitle": "Published in English as The Bolsheviki and World Peace",
+          "year": "1914",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "English edition, New York, 1918, with an introduction by Lincoln Steffens.",
+          "pg": 40273,
+          "cols": [
+            "second-international"
+          ]
+        },
+        {
+          "id": "trotsky-1930-history-russian-revolution",
+          "title": "The History of the Russian Revolution",
+          "year": "1930–1932",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.marxists.org/archive/trotsky/1930/hrr/index.htm",
+          "cols": [
+            "lenin-and-october"
+          ]
+        },
+        {
+          "id": "trotsky-1936-revolution-betrayed",
+          "title": "The Revolution Betrayed",
+          "year": "1936",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.marxists.org/archive/trotsky/1936/revbet/index.htm"
+        },
+        {
+          "id": "trotsky-1920-terrorism-communism",
+          "slug": "terrorism-and-communism",
+          "title": "Terrorism and Communism",
+          "subtitle": "A Reply to Karl Kautsky. Published in English as Dictatorship vs. Democracy",
+          "year": "1920",
+          "kind": "hosted",
+          "key": true,
+          "lang": "en",
+          "edition": "English edition, Workers Party of America, New York, 1922. The foreword and preface added to that edition by other writers are left out.",
+          "cols": [
+            "lenin-and-october"
+          ],
+          "pg": 38982
+        },
+        {
+          "id": "trotsky-1922-between-red-and-white",
+          "slug": "between-red-and-white",
+          "title": "Between Red and White",
+          "subtitle": "A Study of Some Fundamental Questions of Revolution, with Particular Reference to Georgia",
+          "year": "1922",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Communist Party of Great Britain, London, 1922; the translator is not named.",
+          "cols": [
+            "lenin-and-october"
+          ]
+        },
+        {
+          "id": "trotsky-1925-lenin",
+          "slug": "lenin",
+          "title": "Lenin",
+          "subtitle": "A memoir of Lenin, from the old Iskra to his death",
+          "year": "1924",
+          "kind": "hosted",
+          "key": true,
+          "lang": "en",
+          "edition": "Authorised translation, New York, 1925; the translator is not named.",
+          "cols": [
+            "lenin-and-october"
+          ]
+        }
       ]
     },
     {
       "slug": "luxemburg",
       "mia": "https://www.marxists.org/archive/luxemburg/index.htm",
       "works": [
-        {"id": "luxemburg-1899-reform-or-revolution", "title": "Reform or Revolution", "year": "1899", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/luxemburg/1900/reform-revolution/index.htm", "cols": ["second-international", "the-german-left"]},
-        {"id": "luxemburg-1906-massenstreik", "slug": "massenstreik", "title": "Massenstreik, Partei und Gewerkschaften", "subtitle": "The Mass Strike, the Political Party and the Trade Unions, in the original German", "year": "1906", "kind": "hosted", "key": true, "lang": "de", "edition": "First edition, Hamburg, 1906.", "pg": 31614, "cols": ["second-international", "the-german-left"]},
-        {"id": "luxemburg-1906-mass-strike-english", "title": "The Mass Strike (English translation)", "year": "1906", "kind": "link", "url": "https://www.marxists.org/archive/luxemburg/1906/mass-strike/index.htm", "cols": ["the-german-left"]},
-        {"id": "luxemburg-1913-accumulation", "title": "The Accumulation of Capital", "year": "1913", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/luxemburg/1913/accumulation-capital/index.htm", "cols": ["the-german-left"]},
-        {"id": "luxemburg-1915-junius-pamphlet", "slug": "junius-pamphlet", "title": "The Crisis in the German Social-Democracy", "subtitle": "The Junius Pamphlet, written in prison in 1915", "year": "1915", "kind": "hosted", "key": true, "lang": "en", "edition": "The Socialist Publication Society, New York, 1919. The translator is not named.", "cols": ["the-german-left"]},
-        {"id": "luxemburg-1916-briefe-aus-dem-gefaengnis", "slug": "briefe-aus-dem-gefaengnis", "title": "Briefe aus dem Gefängnis", "subtitle": "Letters from prison to Sophie Liebknecht, 1916–1918, in the original German", "year": "1916–1918", "kind": "hosted", "lang": "de", "edition": "Berlin, Verlag der Jugendinternationale, 1922.", "cols": ["the-german-left"], "pg": 26964},
-        {"id": "luxemburg-1893-short-writings", "slug": "short-writings-1893-1911", "title": "Short Writings, 1893–1911", "subtitle": "The Zurich report and protest of 1893, and five pieces for the French socialist press", "year": "1893–1911", "kind": "hosted", "lang": "en", "rights": "cc-by-sa", "edition": "Translated for the Marxists Internet Archive by Graham Seaman (from the German) and Mitch Abidor (from the French).", "source": "https://www.marxists.org/archive/luxemburg/index.htm", "cols": ["second-international", "the-german-left"]}
+        {
+          "id": "luxemburg-1899-reform-or-revolution",
+          "title": "Reform or Revolution",
+          "year": "1899",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.marxists.org/archive/luxemburg/1900/reform-revolution/index.htm",
+          "cols": [
+            "second-international",
+            "the-german-left"
+          ]
+        },
+        {
+          "id": "luxemburg-1906-massenstreik",
+          "slug": "massenstreik",
+          "title": "Massenstreik, Partei und Gewerkschaften",
+          "subtitle": "The Mass Strike, the Political Party and the Trade Unions, in the original German",
+          "year": "1906",
+          "kind": "hosted",
+          "key": true,
+          "lang": "de",
+          "edition": "First edition, Hamburg, 1906.",
+          "pg": 31614,
+          "cols": [
+            "second-international",
+            "the-german-left"
+          ]
+        },
+        {
+          "id": "luxemburg-1906-mass-strike-english",
+          "title": "The Mass Strike (English translation)",
+          "year": "1906",
+          "kind": "link",
+          "url": "https://www.marxists.org/archive/luxemburg/1906/mass-strike/index.htm",
+          "cols": [
+            "the-german-left"
+          ]
+        },
+        {
+          "id": "luxemburg-1913-accumulation",
+          "title": "The Accumulation of Capital",
+          "year": "1913",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.marxists.org/archive/luxemburg/1913/accumulation-capital/index.htm",
+          "cols": [
+            "the-german-left"
+          ]
+        },
+        {
+          "id": "luxemburg-1915-junius-pamphlet",
+          "slug": "junius-pamphlet",
+          "title": "The Crisis in the German Social-Democracy",
+          "subtitle": "The Junius Pamphlet, written in prison in 1915",
+          "year": "1915",
+          "kind": "hosted",
+          "key": true,
+          "lang": "en",
+          "edition": "The Socialist Publication Society, New York, 1919. The translator is not named.",
+          "cols": [
+            "the-german-left"
+          ]
+        },
+        {
+          "id": "luxemburg-1916-briefe-aus-dem-gefaengnis",
+          "slug": "briefe-aus-dem-gefaengnis",
+          "title": "Briefe aus dem Gefängnis",
+          "subtitle": "Letters from prison to Sophie Liebknecht, 1916–1918, in the original German",
+          "year": "1916–1918",
+          "kind": "hosted",
+          "lang": "de",
+          "edition": "Berlin, Verlag der Jugendinternationale, 1922.",
+          "cols": [
+            "the-german-left"
+          ],
+          "pg": 26964
+        },
+        {
+          "id": "luxemburg-1893-short-writings",
+          "slug": "short-writings-1893-1911",
+          "title": "Short Writings, 1893–1911",
+          "subtitle": "The Zurich report and protest of 1893, and five pieces for the French socialist press",
+          "year": "1893–1911",
+          "kind": "hosted",
+          "lang": "en",
+          "rights": "cc-by-sa",
+          "edition": "Translated for the Marxists Internet Archive by Graham Seaman (from the German) and Mitch Abidor (from the French).",
+          "source": "https://www.marxists.org/archive/luxemburg/index.htm",
+          "cols": [
+            "second-international",
+            "the-german-left"
+          ]
+        }
       ]
     },
     {
       "slug": "liebknecht",
       "mia": "https://www.marxists.org/archive/liebknecht-k/index.htm",
       "works": [
-        {"id": "liebknecht-1905-party-and-unions", "slug": "the-party-and-the-trade-unions", "title": "The Party and the Trade Unions", "subtitle": "Speech in the May Day debate at the Jena party congress, 21 September 1905", "year": "1905", "kind": "hosted", "lang": "en", "rights": "cc-by-sa", "edition": "Translated from the German by V. Mirkader for the Marxists Internet Archive, 2025.", "source": "https://www.marxists.org/archive/liebknecht-k/works/1905/09/party-unions.html", "cols": ["second-international", "the-german-left"]},
-        {"id": "liebknecht-1907-militarism", "title": "Militarism and Anti-Militarism", "year": "1907", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/liebknecht-k/works/1907/militarism-antimilitarism/index.htm", "cols": ["the-german-left"]},
-        {"id": "liebknecht-1915-main-enemy", "slug": "the-main-enemy-is-at-home", "title": "The Main Enemy Is at Home!", "subtitle": "The illegal leaflet of May 1915, written as Italy entered the war", "year": "1915", "kind": "hosted", "key": true, "lang": "en", "rights": "cc-by-sa", "edition": "Translated from the German by John Wagner for the Marxists Internet Archive.", "source": "https://www.marxists.org/archive/liebknecht-k/works/1915/05/main-enemy-home.htm", "cols": ["the-german-left"]},
-        {"id": "liebknecht-1919-in-spite-of-everything", "title": "In Spite of Everything!", "year": "1919", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/liebknecht-k/works/1919/01/inspite.html", "cols": ["the-german-left"]}
+        {
+          "id": "liebknecht-1905-party-and-unions",
+          "slug": "the-party-and-the-trade-unions",
+          "title": "The Party and the Trade Unions",
+          "subtitle": "Speech in the May Day debate at the Jena party congress, 21 September 1905",
+          "year": "1905",
+          "kind": "hosted",
+          "lang": "en",
+          "rights": "cc-by-sa",
+          "edition": "Translated from the German by V. Mirkader for the Marxists Internet Archive, 2025.",
+          "source": "https://www.marxists.org/archive/liebknecht-k/works/1905/09/party-unions.html",
+          "cols": [
+            "second-international",
+            "the-german-left"
+          ]
+        },
+        {
+          "id": "liebknecht-1907-militarism",
+          "title": "Militarism and Anti-Militarism",
+          "year": "1907",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.marxists.org/archive/liebknecht-k/works/1907/militarism-antimilitarism/index.htm",
+          "cols": [
+            "the-german-left"
+          ]
+        },
+        {
+          "id": "liebknecht-1915-main-enemy",
+          "slug": "the-main-enemy-is-at-home",
+          "title": "The Main Enemy Is at Home!",
+          "subtitle": "The illegal leaflet of May 1915, written as Italy entered the war",
+          "year": "1915",
+          "kind": "hosted",
+          "key": true,
+          "lang": "en",
+          "rights": "cc-by-sa",
+          "edition": "Translated from the German by John Wagner for the Marxists Internet Archive.",
+          "source": "https://www.marxists.org/archive/liebknecht-k/works/1915/05/main-enemy-home.htm",
+          "cols": [
+            "the-german-left"
+          ]
+        },
+        {
+          "id": "liebknecht-1919-in-spite-of-everything",
+          "title": "In Spite of Everything!",
+          "year": "1919",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.marxists.org/archive/liebknecht-k/works/1919/01/inspite.html",
+          "cols": [
+            "the-german-left"
+          ]
+        }
       ]
     },
     {
       "slug": "bukharin",
       "mia": "https://www.marxists.org/archive/bukharin/library.htm",
       "works": [
-        {"id": "bukharin-1915-imperialism-world-economy", "slug": "imperialism-and-world-economy", "title": "Imperialism and World Economy", "year": "1915", "kind": "hosted", "key": true, "lang": "en", "edition": "International Publishers, New York, 1929, with an introduction by Lenin; the translator is not named.", "cols": ["lenin-and-october"]},
-        {"id": "bukharin-1914-leisure-class", "slug": "economic-theory-of-the-leisure-class", "title": "The Economic Theory of the Leisure Class", "year": "1914", "kind": "hosted", "lang": "en", "edition": "International Publishers, New York, 1927; the translator is not named.", "cols": []},
-        {"id": "bukharin-1921-historical-materialism", "slug": "historical-materialism", "title": "Historical Materialism", "subtitle": "A System of Sociology", "year": "1921", "kind": "hosted", "key": true, "lang": "en", "edition": "International Publishers, New York, 1925, from the third Russian edition; the translator is not named.", "cols": ["lenin-and-october"]},
-        {"id": "bukharin-1919-abc-of-communism", "title": "The ABC of Communism", "subtitle": "With Evgenii Preobrazhensky", "year": "1919", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/bukharin/works/1920/abc/index.htm", "cols": ["lenin-and-october"]},
-        {"id": "bukharin-1920-economics-transformation", "title": "The Economics of the Transformation Period", "year": "1920", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/bukharin/library.htm", "cols": ["lenin-and-october"]}
+        {
+          "id": "bukharin-1915-imperialism-world-economy",
+          "slug": "imperialism-and-world-economy",
+          "title": "Imperialism and World Economy",
+          "year": "1915",
+          "kind": "hosted",
+          "key": true,
+          "lang": "en",
+          "edition": "International Publishers, New York, 1929, with an introduction by Lenin; the translator is not named.",
+          "cols": [
+            "lenin-and-october"
+          ]
+        },
+        {
+          "id": "bukharin-1914-leisure-class",
+          "slug": "economic-theory-of-the-leisure-class",
+          "title": "The Economic Theory of the Leisure Class",
+          "year": "1914",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "International Publishers, New York, 1927; the translator is not named.",
+          "cols": []
+        },
+        {
+          "id": "bukharin-1921-historical-materialism",
+          "slug": "historical-materialism",
+          "title": "Historical Materialism",
+          "subtitle": "A System of Sociology",
+          "year": "1921",
+          "kind": "hosted",
+          "key": true,
+          "lang": "en",
+          "edition": "International Publishers, New York, 1925, from the third Russian edition; the translator is not named.",
+          "cols": [
+            "lenin-and-october"
+          ]
+        },
+        {
+          "id": "bukharin-1919-abc-of-communism",
+          "title": "The ABC of Communism",
+          "subtitle": "With Evgenii Preobrazhensky",
+          "year": "1919",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.marxists.org/archive/bukharin/works/1920/abc/index.htm",
+          "cols": [
+            "lenin-and-october"
+          ]
+        },
+        {
+          "id": "bukharin-1920-economics-transformation",
+          "title": "The Economics of the Transformation Period",
+          "year": "1920",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.marxists.org/archive/bukharin/library.htm",
+          "cols": [
+            "lenin-and-october"
+          ]
+        }
       ]
     },
     {
@@ -176,11 +1955,47 @@
       "mia": "https://www.marxists.org/archive/lukacs/index.htm",
       "note": "Lukács died in 1971, so his writings stay under copyright in most countries until the end of 2041. Until then these entries link to the Marxists Internet Archive.",
       "works": [
-        {"id": "lukacs-1916-theory-of-the-novel", "title": "The Theory of the Novel", "year": "1916", "kind": "link", "url": "https://www.marxists.org/archive/lukacs/works/theory-novel/index.htm"},
-        {"id": "lukacs-1919-tactics-and-ethics", "title": "Tactics and Ethics", "year": "1919", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/lukacs/works/1919/tactics-ethics.htm"},
-        {"id": "lukacs-1923-history-and-class-consciousness", "title": "History and Class Consciousness", "year": "1923", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/lukacs/works/history/index.htm"},
-        {"id": "lukacs-1924-lenin", "title": "Lenin: A Study on the Unity of His Thought", "year": "1924", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/lukacs/works/1924/lenin/index.htm"},
-        {"id": "lukacs-1926-moses-hess", "title": "Moses Hess and the Problems of Idealist Dialectics", "year": "1926", "kind": "link", "url": "https://www.marxists.org/archive/lukacs/works/1926/moses-hess.htm"}
+        {
+          "id": "lukacs-1916-theory-of-the-novel",
+          "title": "Die Theorie des Romans",
+          "year": "1916",
+          "kind": "hosted",
+          "slug": "die-theorie-des-romans",
+          "subtitle": "The Theory of the Novel, in the German original",
+          "lang": "de",
+          "edition": "Berlin, Paul Cassirer, 1920. Hosted with permission."
+        },
+        {
+          "id": "lukacs-1919-tactics-and-ethics",
+          "title": "Tactics and Ethics",
+          "year": "1919",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.marxists.org/archive/lukacs/works/1919/tactics-ethics.htm"
+        },
+        {
+          "id": "lukacs-1923-history-and-class-consciousness",
+          "title": "History and Class Consciousness",
+          "year": "1923",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.marxists.org/archive/lukacs/works/history/index.htm"
+        },
+        {
+          "id": "lukacs-1924-lenin",
+          "title": "Lenin: A Study on the Unity of His Thought",
+          "year": "1924",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.marxists.org/archive/lukacs/works/1924/lenin/index.htm"
+        },
+        {
+          "id": "lukacs-1926-moses-hess",
+          "title": "Moses Hess and the Problems of Idealist Dialectics",
+          "year": "1926",
+          "kind": "link",
+          "url": "https://www.marxists.org/archive/lukacs/works/1926/moses-hess.htm"
+        }
       ]
     },
     {
@@ -189,13 +2004,67 @@
       "mia": "https://www.marxists.org/archive/gramsci/index.htm",
       "note": "Gramsci's own writings are in the public domain in Italian. Thirty-one of the English translations on the Marxists Internet Archive are freely licensed (CC BY-SA) and are here in full as his Short Writings; the other entries link to the Marxists Internet Archive.",
       "works": [
-        {"id": "gramsci-1916-short-writings", "slug": "short-writings-1916-1936", "title": "Short Writings, 1916–1936", "subtitle": "Articles, speeches and letters, from the war years and L'Ordine Nuovo to the letters from prison", "year": "1916–1936", "kind": "hosted", "key": true, "lang": "en", "rights": "cc-by-sa", "edition": "Translated for the Marxists Internet Archive by Mitchell Abidor, Natalie Campbell, Michael Carley and Mark Camilleri.", "source": "https://www.marxists.org/archive/gramsci/index.htm"},
-        {"id": "gramsci-1917-revolution-against-capital", "title": "The Revolution Against 'Capital'", "year": "1917", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/gramsci/1917/12/revolution-against-capital.htm"},
-        {"id": "gramsci-1919-workers-democracy", "title": "Workers' Democracy", "year": "1919", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/gramsci/1919/06/workers-democracy.htm"},
-        {"id": "gramsci-1919-unions-councils", "title": "Unions and Councils", "year": "1919", "kind": "link", "url": "https://www.marxists.org/archive/gramsci/1919/10/unions-councils.htm"},
-        {"id": "gramsci-1921-turin-councils", "title": "The Turin Factory Council Movement", "year": "1921", "kind": "link", "url": "https://www.marxists.org/archive/gramsci/1921/03/turin_councils.htm"},
-        {"id": "gramsci-1929-modern-prince", "title": "The Modern Prince", "subtitle": "From the Prison Notebooks", "year": "1929–1935", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/gramsci/prison_notebooks/modern_prince/index.htm"},
-        {"id": "gramsci-1929-state-civil-society", "title": "State and Civil Society", "subtitle": "From the Prison Notebooks", "year": "1929–1935", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/gramsci/prison_notebooks/state_civil/index.htm"}
+        {
+          "id": "gramsci-1916-short-writings",
+          "slug": "short-writings-1916-1936",
+          "title": "Short Writings, 1916–1936",
+          "subtitle": "Articles, speeches and letters, from the war years and L'Ordine Nuovo to the letters from prison",
+          "year": "1916–1936",
+          "kind": "hosted",
+          "key": true,
+          "lang": "en",
+          "rights": "cc-by-sa",
+          "edition": "Translated for the Marxists Internet Archive by Mitchell Abidor, Natalie Campbell, Michael Carley and Mark Camilleri.",
+          "source": "https://www.marxists.org/archive/gramsci/index.htm"
+        },
+        {
+          "id": "gramsci-1917-revolution-against-capital",
+          "title": "The Revolution Against 'Capital'",
+          "year": "1917",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.marxists.org/archive/gramsci/1917/12/revolution-against-capital.htm"
+        },
+        {
+          "id": "gramsci-1919-workers-democracy",
+          "title": "Workers' Democracy",
+          "year": "1919",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.marxists.org/archive/gramsci/1919/06/workers-democracy.htm"
+        },
+        {
+          "id": "gramsci-1919-unions-councils",
+          "title": "Unions and Councils",
+          "year": "1919",
+          "kind": "link",
+          "url": "https://www.marxists.org/archive/gramsci/1919/10/unions-councils.htm"
+        },
+        {
+          "id": "gramsci-1921-turin-councils",
+          "title": "The Turin Factory Council Movement",
+          "year": "1921",
+          "kind": "link",
+          "url": "https://www.marxists.org/archive/gramsci/1921/03/turin_councils.htm"
+        },
+        {
+          "id": "gramsci-1929-modern-prince",
+          "title": "The Modern Prince",
+          "subtitle": "From the Prison Notebooks",
+          "year": "1929–1935",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.marxists.org/archive/gramsci/prison_notebooks/modern_prince/index.htm"
+        },
+        {
+          "id": "gramsci-1929-state-civil-society",
+          "title": "State and Civil Society",
+          "subtitle": "From the Prison Notebooks",
+          "year": "1929–1935",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.marxists.org/archive/gramsci/prison_notebooks/state_civil/index.htm"
+        }
       ]
     },
     {
@@ -203,25 +2072,215 @@
       "mia": "https://www.marxists.org/archive/bordiga/index.htm",
       "note": "Bordiga's writings stay under copyright until the end of 2040. Until his publishers agree to hosting, these entries link to the Marxists Internet Archive.",
       "works": [
-        {"id": "bordiga-1922-rome-theses", "title": "The Rome Theses", "year": "1922", "kind": "link", "key": true, "url": "https://www.international-communist-party.org/BasicTexts/English/22TeRome.htm", "cols": ["the-programme", "the-communist-left"]},
-        {"id": "bordiga-1926-lyon-theses", "title": "The Lyon Theses", "year": "1926", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/bordiga/works/1926/lyons-theses.htm", "cols": ["the-programme", "the-communist-left"]},
-        {"id": "bordiga-1952-dialogue-with-stalin", "title": "Dialogue with Stalin", "year": "1952", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/bordiga/works/1952/stalin.htm", "cols": ["the-communist-left"]},
-        {"id": "bordiga-1920-abstentionist-theses", "title": "Theses of the Abstentionist Communist Faction of the Socialist Party", "year": "1920", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/bordiga/works/1920/abstentionists.htm", "cols": ["the-communist-left"]},
-        {"id": "bordiga-1921-party-and-class", "title": "Party and Class", "year": "1921", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/bordiga/works/1921/party-class.htm", "cols": ["the-programme", "the-communist-left"]},
-        {"id": "bordiga-1922-democratic-principle", "title": "The Democratic Principle", "year": "1922", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/bordiga/works/1922/democratic-principle.htm", "cols": ["the-communist-left"]},
-        {"id": "bordiga-1926-left-in-third-international", "title": "The Communist Left in the Third International", "year": "1926", "kind": "link", "url": "https://www.marxists.org/archive/bordiga/works/1926/comintern.htm", "cols": ["the-communist-left"]},
-        {"id": "bordiga-1946-orientation", "title": "The Fundamentals for a Marxist Orientation", "year": "1946", "kind": "link", "url": "https://www.marxists.org/archive/bordiga/works/1946/orientation.htm", "cols": ["the-communist-left"]},
-        {"id": "bordiga-1951-theory-and-action", "title": "Theory and Action in Marxist Doctrine", "year": "1951", "kind": "link", "url": "https://libcom.org/library/theory-action-marxist-doctrine-amadeo-bordiga", "cols": ["the-communist-left"]},
-        {"id": "bordiga-1951-lessons-counter-revolutions", "title": "Lessons of the Counter-Revolutions", "year": "1951", "kind": "link", "key": true, "url": "https://libcom.org/article/lessons-counterrevolutions-amadeo-bordiga", "cols": ["the-communist-left"]},
-        {"id": "bordiga-1951-characteristic-theses", "title": "Characteristic Theses of the Party", "year": "1951", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/bordiga/works/1951/charthes.htm", "cols": ["the-programme", "the-communist-left"]},
-        {"id": "bordiga-1951-murder-of-the-dead", "title": "Murder of the Dead", "year": "1951", "kind": "link", "url": "https://www.marxists.org/archive/bordiga/works/1951/murder.htm", "cols": ["the-communist-left"]},
-        {"id": "bordiga-1951-doctrine-body-possessed", "title": "Doctrine of the Body Possessed by the Devil", "year": "1951", "kind": "link", "url": "https://www.marxists.org/archive/bordiga/works/1951/doctrine.htm", "cols": ["the-communist-left"]},
-        {"id": "bordiga-1952-human-species-earths-crust", "title": "The Human Species and the Earth's Crust", "year": "1952", "kind": "link", "key": true, "url": "https://libcom.org/article/human-species-and-earths-crust-amadeo-bordiga", "cols": ["the-communist-left"]},
-        {"id": "bordiga-1953-race-and-nation", "title": "Factors of Race and Nation in Marxist Theory", "year": "1953", "kind": "link", "key": true, "url": "https://www.international-communist-party.org/English/Texts/53FaRNen.htm", "cols": ["the-communist-left"]},
-        {"id": "bordiga-1957-fundamentals", "title": "The Fundamentals of Revolutionary Communism", "year": "1957", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/bordiga/works/1957/fundamentals.htm", "cols": ["the-communist-left"]},
-        {"id": "bordiga-1958-original-content", "title": "The Original Content of the Communist Programme", "year": "1958", "kind": "link", "url": "https://www.marxists.org/archive/bordiga/works/1958/marxism-property.htm", "cols": ["the-communist-left"]},
-        {"id": "bordiga-1965-naples-theses", "title": "The Naples Theses", "subtitle": "Theses on the Historic Task, Action and Structure of the World Communist Party", "year": "1965", "kind": "link", "key": true, "url": "https://www.international-communist-party.org/BasicTexts/English/65Naples.htm", "cols": ["the-programme", "the-communist-left"]},
-        {"id": "bordiga-1965-historically-unfavourable", "title": "When the Party's General Situation Is Historically Unfavourable", "subtitle": "Considerations on the party's organic activity", "year": "1965", "kind": "link", "url": "https://www.marxists.org/archive/bordiga/works/1965/consider.htm", "cols": ["the-communist-left"]}
+        {
+          "id": "bordiga-1922-rome-theses",
+          "title": "The Rome Theses",
+          "year": "1922",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.international-communist-party.org/BasicTexts/English/22TeRome.htm",
+          "cols": [
+            "the-programme",
+            "the-communist-left"
+          ]
+        },
+        {
+          "id": "bordiga-1926-lyon-theses",
+          "title": "The Lyon Theses",
+          "year": "1926",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.marxists.org/archive/bordiga/works/1926/lyons-theses.htm",
+          "cols": [
+            "the-programme",
+            "the-communist-left"
+          ]
+        },
+        {
+          "id": "bordiga-1952-dialogue-with-stalin",
+          "title": "Dialogue with Stalin",
+          "year": "1952",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.marxists.org/archive/bordiga/works/1952/stalin.htm",
+          "cols": [
+            "the-communist-left"
+          ]
+        },
+        {
+          "id": "bordiga-1920-abstentionist-theses",
+          "title": "Theses of the Abstentionist Communist Faction of the Socialist Party",
+          "year": "1920",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.marxists.org/archive/bordiga/works/1920/abstentionists.htm",
+          "cols": [
+            "the-communist-left"
+          ]
+        },
+        {
+          "id": "bordiga-1921-party-and-class",
+          "title": "Party and Class",
+          "year": "1921",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.marxists.org/archive/bordiga/works/1921/party-class.htm",
+          "cols": [
+            "the-programme",
+            "the-communist-left"
+          ]
+        },
+        {
+          "id": "bordiga-1922-democratic-principle",
+          "title": "The Democratic Principle",
+          "year": "1922",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.marxists.org/archive/bordiga/works/1922/democratic-principle.htm",
+          "cols": [
+            "the-communist-left"
+          ]
+        },
+        {
+          "id": "bordiga-1926-left-in-third-international",
+          "title": "The Communist Left in the Third International",
+          "year": "1926",
+          "kind": "link",
+          "url": "https://www.marxists.org/archive/bordiga/works/1926/comintern.htm",
+          "cols": [
+            "the-communist-left"
+          ]
+        },
+        {
+          "id": "bordiga-1946-orientation",
+          "title": "The Fundamentals for a Marxist Orientation",
+          "year": "1946",
+          "kind": "link",
+          "url": "https://www.marxists.org/archive/bordiga/works/1946/orientation.htm",
+          "cols": [
+            "the-communist-left"
+          ]
+        },
+        {
+          "id": "bordiga-1951-theory-and-action",
+          "title": "Theory and Action in Marxist Doctrine",
+          "year": "1951",
+          "kind": "link",
+          "url": "https://libcom.org/library/theory-action-marxist-doctrine-amadeo-bordiga",
+          "cols": [
+            "the-communist-left"
+          ]
+        },
+        {
+          "id": "bordiga-1951-lessons-counter-revolutions",
+          "title": "Lessons of the Counter-Revolutions",
+          "year": "1951",
+          "kind": "link",
+          "key": true,
+          "url": "https://libcom.org/article/lessons-counterrevolutions-amadeo-bordiga",
+          "cols": [
+            "the-communist-left"
+          ]
+        },
+        {
+          "id": "bordiga-1951-characteristic-theses",
+          "title": "Characteristic Theses of the Party",
+          "year": "1951",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.marxists.org/archive/bordiga/works/1951/charthes.htm",
+          "cols": [
+            "the-programme",
+            "the-communist-left"
+          ]
+        },
+        {
+          "id": "bordiga-1951-murder-of-the-dead",
+          "title": "Murder of the Dead",
+          "year": "1951",
+          "kind": "link",
+          "url": "https://www.marxists.org/archive/bordiga/works/1951/murder.htm",
+          "cols": [
+            "the-communist-left"
+          ]
+        },
+        {
+          "id": "bordiga-1951-doctrine-body-possessed",
+          "title": "Doctrine of the Body Possessed by the Devil",
+          "year": "1951",
+          "kind": "link",
+          "url": "https://www.marxists.org/archive/bordiga/works/1951/doctrine.htm",
+          "cols": [
+            "the-communist-left"
+          ]
+        },
+        {
+          "id": "bordiga-1952-human-species-earths-crust",
+          "title": "The Human Species and the Earth's Crust",
+          "year": "1952",
+          "kind": "link",
+          "key": true,
+          "url": "https://libcom.org/article/human-species-and-earths-crust-amadeo-bordiga",
+          "cols": [
+            "the-communist-left"
+          ]
+        },
+        {
+          "id": "bordiga-1953-race-and-nation",
+          "title": "Factors of Race and Nation in Marxist Theory",
+          "year": "1953",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.international-communist-party.org/English/Texts/53FaRNen.htm",
+          "cols": [
+            "the-communist-left"
+          ]
+        },
+        {
+          "id": "bordiga-1957-fundamentals",
+          "title": "The Fundamentals of Revolutionary Communism",
+          "year": "1957",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.marxists.org/archive/bordiga/works/1957/fundamentals.htm",
+          "cols": [
+            "the-communist-left"
+          ]
+        },
+        {
+          "id": "bordiga-1958-original-content",
+          "title": "The Original Content of the Communist Programme",
+          "year": "1958",
+          "kind": "link",
+          "url": "https://www.marxists.org/archive/bordiga/works/1958/marxism-property.htm",
+          "cols": [
+            "the-communist-left"
+          ]
+        },
+        {
+          "id": "bordiga-1965-naples-theses",
+          "title": "The Naples Theses",
+          "subtitle": "Theses on the Historic Task, Action and Structure of the World Communist Party",
+          "year": "1965",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.international-communist-party.org/BasicTexts/English/65Naples.htm",
+          "cols": [
+            "the-programme",
+            "the-communist-left"
+          ]
+        },
+        {
+          "id": "bordiga-1965-historically-unfavourable",
+          "title": "When the Party's General Situation Is Historically Unfavourable",
+          "subtitle": "Considerations on the party's organic activity",
+          "year": "1965",
+          "kind": "link",
+          "url": "https://www.marxists.org/archive/bordiga/works/1965/consider.htm",
+          "cols": [
+            "the-communist-left"
+          ]
+        }
       ]
     },
     {
@@ -229,19 +2288,139 @@
       "mia": "https://www.marxists.org/archive/damen/index.htm",
       "note": "Damen died in 1979, so his writings stay under copyright until the end of 2049. These entries link to the Marxists Internet Archive.",
       "works": [
-        {"id": "damen-1943-the-russia-we-love-and-defend", "title": "The Russia We Love and Defend", "year": "1943", "kind": "link", "url": "https://www.marxists.org/archive/damen/1943/love-russia.htm", "cols": ["the-communist-left"]},
-        {"id": "damen-1946-bourgeois-violence-and-proletarian-defen", "title": "Bourgeois Violence and Proletarian Defence", "year": "1946", "kind": "link", "url": "https://www.marxists.org/archive/damen/1946/bourgeois-violence.htm", "cols": ["the-communist-left"]},
-        {"id": "damen-1951-centralised-party-yes-centralism-over-th", "title": "Centralised Party, Yes – Centralism over the Party, No!", "year": "1951", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/damen/1951/centralised.htm", "cols": ["the-communist-left"]},
-        {"id": "damen-1952-five-letters-and-an-outline-of-the-disag", "title": "Five Letters and an Outline of the Disagreement", "year": "1952", "kind": "link", "url": "https://www.marxists.org/archive/damen/1952/five-letters.htm", "cols": ["the-communist-left"]},
-        {"id": "damen-1952-points-of-disagreement-with-the-1952-pla", "title": "Points of Disagreement with the 1952 Platform", "year": "1952", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/damen/1952/disagreement.htm", "cols": ["the-communist-left"]},
-        {"id": "damen-1953-crisis-of-bordigism-maybe-but-not-a-cris", "title": "Crisis of Bordigism? Maybe, But Not a Crisis of the Italian Left", "year": "1953", "kind": "link", "url": "https://www.marxists.org/archive/damen/1953/crisis.htm", "cols": ["the-communist-left"]},
-        {"id": "damen-1966-bologna-1919-a-page-from-history", "title": "Bologna 1919: A Page From History", "year": "1966", "kind": "link", "url": "https://www.marxists.org/archive/damen/1966/bologna.htm", "cols": ["the-communist-left"]},
-        {"id": "damen-1966-we-defend-the-italian-left", "title": "We Defend the Italian Left", "year": "1966", "kind": "link", "url": "https://www.marxists.org/archive/damen/1966/defend.htm", "cols": ["the-communist-left"]},
-        {"id": "damen-1970-amadeo-bordiga-beyond-the-myth-and-the-r", "title": "Amadeo Bordiga – Beyond the Myth and the Rhetoric", "year": "1970", "kind": "link", "url": "https://www.marxists.org/archive/damen/1970/bordiga-obituary.htm", "cols": ["the-communist-left"]},
-        {"id": "damen-1972-the-irrational-in-the-world-of-the-super", "title": "The Irrational in the World of the Superstructure", "year": "1972", "kind": "link", "url": "https://www.marxists.org/archive/damen/1972/irrational.htm", "cols": ["the-communist-left"]},
-        {"id": "damen-1972-you-can-t-build-the-party-playing-with-p", "title": "You Can't Build the Party Playing with Paradoxes", "year": "1972", "kind": "link", "url": "https://www.marxists.org/archive/damen/1972/party-paradoxes.htm", "cols": ["the-communist-left"]},
-        {"id": "damen-1974-axioms-of-revolutionary-theory-and-pract", "title": "Axioms of Revolutionary Theory and Practice", "year": "1974", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/damen/1974/axioms.htm", "cols": ["the-communist-left"]},
-        {"id": "damen-1975-the-absolutes-of-neo-idealism", "title": "The \"Absolutes\" of Neo-Idealism", "year": "1975", "kind": "link", "url": "https://www.marxists.org/archive/damen/1975/absolutes.htm", "cols": ["the-communist-left"]}
+        {
+          "id": "damen-1943-the-russia-we-love-and-defend",
+          "title": "The Russia We Love and Defend",
+          "year": "1943",
+          "kind": "link",
+          "url": "https://www.marxists.org/archive/damen/1943/love-russia.htm",
+          "cols": [
+            "the-communist-left"
+          ]
+        },
+        {
+          "id": "damen-1946-bourgeois-violence-and-proletarian-defen",
+          "title": "Bourgeois Violence and Proletarian Defence",
+          "year": "1946",
+          "kind": "link",
+          "url": "https://www.marxists.org/archive/damen/1946/bourgeois-violence.htm",
+          "cols": [
+            "the-communist-left"
+          ]
+        },
+        {
+          "id": "damen-1951-centralised-party-yes-centralism-over-th",
+          "title": "Centralised Party, Yes – Centralism over the Party, No!",
+          "year": "1951",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.marxists.org/archive/damen/1951/centralised.htm",
+          "cols": [
+            "the-communist-left"
+          ]
+        },
+        {
+          "id": "damen-1952-five-letters-and-an-outline-of-the-disag",
+          "title": "Five Letters and an Outline of the Disagreement",
+          "year": "1952",
+          "kind": "link",
+          "url": "https://www.marxists.org/archive/damen/1952/five-letters.htm",
+          "cols": [
+            "the-communist-left"
+          ]
+        },
+        {
+          "id": "damen-1952-points-of-disagreement-with-the-1952-pla",
+          "title": "Points of Disagreement with the 1952 Platform",
+          "year": "1952",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.marxists.org/archive/damen/1952/disagreement.htm",
+          "cols": [
+            "the-communist-left"
+          ]
+        },
+        {
+          "id": "damen-1953-crisis-of-bordigism-maybe-but-not-a-cris",
+          "title": "Crisis of Bordigism? Maybe, But Not a Crisis of the Italian Left",
+          "year": "1953",
+          "kind": "link",
+          "url": "https://www.marxists.org/archive/damen/1953/crisis.htm",
+          "cols": [
+            "the-communist-left"
+          ]
+        },
+        {
+          "id": "damen-1966-bologna-1919-a-page-from-history",
+          "title": "Bologna 1919: A Page From History",
+          "year": "1966",
+          "kind": "link",
+          "url": "https://www.marxists.org/archive/damen/1966/bologna.htm",
+          "cols": [
+            "the-communist-left"
+          ]
+        },
+        {
+          "id": "damen-1966-we-defend-the-italian-left",
+          "title": "We Defend the Italian Left",
+          "year": "1966",
+          "kind": "link",
+          "url": "https://www.marxists.org/archive/damen/1966/defend.htm",
+          "cols": [
+            "the-communist-left"
+          ]
+        },
+        {
+          "id": "damen-1970-amadeo-bordiga-beyond-the-myth-and-the-r",
+          "title": "Amadeo Bordiga – Beyond the Myth and the Rhetoric",
+          "year": "1970",
+          "kind": "link",
+          "url": "https://www.marxists.org/archive/damen/1970/bordiga-obituary.htm",
+          "cols": [
+            "the-communist-left"
+          ]
+        },
+        {
+          "id": "damen-1972-the-irrational-in-the-world-of-the-super",
+          "title": "The Irrational in the World of the Superstructure",
+          "year": "1972",
+          "kind": "link",
+          "url": "https://www.marxists.org/archive/damen/1972/irrational.htm",
+          "cols": [
+            "the-communist-left"
+          ]
+        },
+        {
+          "id": "damen-1972-you-can-t-build-the-party-playing-with-p",
+          "title": "You Can't Build the Party Playing with Paradoxes",
+          "year": "1972",
+          "kind": "link",
+          "url": "https://www.marxists.org/archive/damen/1972/party-paradoxes.htm",
+          "cols": [
+            "the-communist-left"
+          ]
+        },
+        {
+          "id": "damen-1974-axioms-of-revolutionary-theory-and-pract",
+          "title": "Axioms of Revolutionary Theory and Practice",
+          "year": "1974",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.marxists.org/archive/damen/1974/axioms.htm",
+          "cols": [
+            "the-communist-left"
+          ]
+        },
+        {
+          "id": "damen-1975-the-absolutes-of-neo-idealism",
+          "title": "The \"Absolutes\" of Neo-Idealism",
+          "year": "1975",
+          "kind": "link",
+          "url": "https://www.marxists.org/archive/damen/1975/absolutes.htm",
+          "cols": [
+            "the-communist-left"
+          ]
+        }
       ]
     },
     {
@@ -250,17 +2429,104 @@
       "mia": "https://de.gegenstandpunkt.com/",
       "note": "GegenStandpunkt's books and journal are in copyright, so nothing of theirs is hosted here: every entry links to the publisher's own website.",
       "works": [
-        {"id": "gsp-1981-psychology", "title": "Psychology of the Private Individual", "subtitle": "Critique of Bourgeois Consciousness", "year": "1981", "kind": "link", "key": true, "edition": "First published by the Marxistische Gruppe in 1981 as Die Psychologie des bürgerlichen Individuums; the English edition on GegenStandpunkt's site.", "url": "https://en.gegenstandpunkt.com/books/psychology-private-individual"},
-        {"id": "gsp-1989-victory-morality", "title": "The Victory of Morality over Socialism", "year": "1989", "kind": "link", "key": true, "edition": "Karl Held and Audrey Hill.", "url": "https://en.gegenstandpunkt.com/books/victory-morality-over-socialism"},
-        {"id": "gsp-1992-programme", "title": "Unser Programm", "year": "1992", "kind": "link", "key": true, "edition": "The journal's programme, from its first issue (GegenStandpunkt 1-92, March 1992).", "url": "https://de.gegenstandpunkt.com/artikel/unser-programm"},
-        {"id": "gsp-1992-journal", "title": "GegenStandpunkt: Politische Vierteljahreszeitschrift", "year": "1992", "kind": "link", "key": true, "edition": "The quarterly journal, every issue since 1992 with its contents.", "url": "https://de.gegenstandpunkt.com/publikationen/zeitschrift"},
-        {"id": "gsp-1993-democratic-state", "title": "The Democratic State", "subtitle": "Critique of Bourgeois Sovereignty", "year": "1993", "kind": "link", "key": true, "edition": "Karl Held and Audrey Hill. English edition of Der bürgerliche Staat.", "url": "https://en.gegenstandpunkt.com/books/democratic-state"},
-        {"id": "gsp-1996-fascism", "title": "Fascism and How Democracy Comes to Terms with It", "year": "1996", "kind": "link", "key": true, "edition": "Konrad Hecker, Der Faschismus und seine demokratische Bewältigung (1996); English edition revised 2023.", "url": "https://en.gegenstandpunkt.com/books/fascism"},
-        {"id": "gsp-2002-proletariat", "title": "Das Proletariat", "year": "2002", "kind": "link", "edition": "Peter Decker and Konrad Hecker.", "url": "https://de.gegenstandpunkt.com/publikationen/buecher/proletariat"},
-        {"id": "gsp-2007-geld", "title": "Das Geld", "year": "2007", "kind": "link", "edition": "Wolfgang Möhl and Theo Wentzke.", "url": "https://de.gegenstandpunkt.com/publikationen/buecher/geld"},
-        {"id": "gsp-2013-demokratie", "title": "Demokratie: Die perfekte Form bürgerlicher Herrschaft", "year": "2013", "kind": "link", "edition": "Edited by Peter Decker.", "url": "https://de.gegenstandpunkt.com/publikationen/buecher/demokratie"},
-        {"id": "gsp-2014-work-wealth", "title": "Work and Wealth", "year": "2014", "kind": "link", "key": true, "edition": "English edition of Arbeit und Reichtum.", "url": "https://en.gegenstandpunkt.com/books/work-and-wealth-2nd-revised-edition"},
-        {"id": "gsp-2016-finance-capital", "title": "Finance Capital", "year": "2016", "kind": "link", "key": true, "edition": "Peter Decker, Konrad Hecker and Joseph Patrick. English edition of Das Finanzkapital.", "url": "https://en.gegenstandpunkt.com/books/finance-capital-2nd-revised-edition"}
+        {
+          "id": "gsp-1981-psychology",
+          "title": "Psychology of the Private Individual",
+          "subtitle": "Critique of Bourgeois Consciousness",
+          "year": "1981",
+          "kind": "link",
+          "key": true,
+          "edition": "First published by the Marxistische Gruppe in 1981 as Die Psychologie des bürgerlichen Individuums; the English edition on GegenStandpunkt's site.",
+          "url": "https://en.gegenstandpunkt.com/books/psychology-private-individual"
+        },
+        {
+          "id": "gsp-1989-victory-morality",
+          "title": "The Victory of Morality over Socialism",
+          "year": "1989",
+          "kind": "link",
+          "key": true,
+          "edition": "Karl Held and Audrey Hill.",
+          "url": "https://en.gegenstandpunkt.com/books/victory-morality-over-socialism"
+        },
+        {
+          "id": "gsp-1992-programme",
+          "title": "Unser Programm",
+          "year": "1992",
+          "kind": "link",
+          "key": true,
+          "edition": "The journal's programme, from its first issue (GegenStandpunkt 1-92, March 1992).",
+          "url": "https://de.gegenstandpunkt.com/artikel/unser-programm"
+        },
+        {
+          "id": "gsp-1992-journal",
+          "title": "GegenStandpunkt: Politische Vierteljahreszeitschrift",
+          "year": "1992",
+          "kind": "link",
+          "key": true,
+          "edition": "The quarterly journal, every issue since 1992 with its contents.",
+          "url": "https://de.gegenstandpunkt.com/publikationen/zeitschrift"
+        },
+        {
+          "id": "gsp-1993-democratic-state",
+          "title": "The Democratic State",
+          "subtitle": "Critique of Bourgeois Sovereignty",
+          "year": "1993",
+          "kind": "link",
+          "key": true,
+          "edition": "Karl Held and Audrey Hill. English edition of Der bürgerliche Staat.",
+          "url": "https://en.gegenstandpunkt.com/books/democratic-state"
+        },
+        {
+          "id": "gsp-1996-fascism",
+          "title": "Fascism and How Democracy Comes to Terms with It",
+          "year": "1996",
+          "kind": "link",
+          "key": true,
+          "edition": "Konrad Hecker, Der Faschismus und seine demokratische Bewältigung (1996); English edition revised 2023.",
+          "url": "https://en.gegenstandpunkt.com/books/fascism"
+        },
+        {
+          "id": "gsp-2002-proletariat",
+          "title": "Das Proletariat",
+          "year": "2002",
+          "kind": "link",
+          "edition": "Peter Decker and Konrad Hecker.",
+          "url": "https://de.gegenstandpunkt.com/publikationen/buecher/proletariat"
+        },
+        {
+          "id": "gsp-2007-geld",
+          "title": "Das Geld",
+          "year": "2007",
+          "kind": "link",
+          "edition": "Wolfgang Möhl and Theo Wentzke.",
+          "url": "https://de.gegenstandpunkt.com/publikationen/buecher/geld"
+        },
+        {
+          "id": "gsp-2013-demokratie",
+          "title": "Demokratie: Die perfekte Form bürgerlicher Herrschaft",
+          "year": "2013",
+          "kind": "link",
+          "edition": "Edited by Peter Decker.",
+          "url": "https://de.gegenstandpunkt.com/publikationen/buecher/demokratie"
+        },
+        {
+          "id": "gsp-2014-work-wealth",
+          "title": "Work and Wealth",
+          "year": "2014",
+          "kind": "link",
+          "key": true,
+          "edition": "English edition of Arbeit und Reichtum.",
+          "url": "https://en.gegenstandpunkt.com/books/work-and-wealth-2nd-revised-edition"
+        },
+        {
+          "id": "gsp-2016-finance-capital",
+          "title": "Finance Capital",
+          "year": "2016",
+          "kind": "link",
+          "key": true,
+          "edition": "Peter Decker, Konrad Hecker and Joseph Patrick. English edition of Das Finanzkapital.",
+          "url": "https://en.gegenstandpunkt.com/books/finance-capital-2nd-revised-edition"
+        }
       ]
     },
     {
@@ -268,12 +2534,70 @@
       "mia": "https://www.marxists.org/archive/zetkin/index.htm",
       "note": "Zetkin died in 1933 and her writings are in the public domain. The English versions printed in her lifetime are here in full; later translations, such as those in John Riddell's editions of the Comintern congresses, link to the Marxists Internet Archive.",
       "works": [
-        {"id": "zetkin-1896-proletarian-woman", "title": "Only in Conjunction With the Proletarian Woman Will Socialism Be Victorious", "subtitle": "Speech at the party congress at Gotha", "year": "1896", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/zetkin/1896/10/women.htm"},
-        {"id": "zetkin-1899-articles-speeches", "slug": "articles-and-speeches-1899-1924", "title": "Articles and Speeches, 1899–1924", "subtitle": "From the women's movement before 1914 to the Communist International", "year": "1899–1924", "kind": "hosted", "lang": "en", "edition": "Twenty-seven pieces as they were printed in English at the time, in Justice, The Labour Woman, The British Socialist, The Communist International, International Press Correspondence and other papers; the translators are not named.", "source": "https://www.marxists.org/archive/zetkin/index.htm", "cols": ["the-german-left"]},
-        {"id": "zetkin-1906-woman-suffrage", "slug": "social-democracy-and-woman-suffrage", "title": "Social-Democracy and Woman Suffrage", "year": "1906", "kind": "hosted", "key": true, "lang": "en", "edition": "Translated by \"Jacques Bonhomme\", London, 1906.", "source": "https://www.marxists.org/archive/zetkin/1906/xx/womansuffrage.htm", "cols": ["second-international"]},
-        {"id": "zetkin-1919-dictatorship-democracy", "title": "Through Dictatorship to Democracy", "year": "1919", "kind": "link", "url": "https://www.marxists.org/archive/zetkin/1919/xx/dictdem.htm"},
-        {"id": "zetkin-1923-struggle-against-fascism", "slug": "the-struggle-against-fascism", "title": "The Struggle Against Fascism", "subtitle": "Report to the enlarged Executive of the Communist International, June 1923", "year": "1923", "kind": "hosted", "key": true, "lang": "en", "edition": "International Press Correspondence, 12 July 1923; the translator is not named.", "source": "https://www.marxists.org/archive/zetkin/1923/06/ecci-fascism.htm"},
-        {"id": "zetkin-1924-reminiscences-lenin", "title": "Reminiscences of Lenin", "year": "1924", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/zetkin/1924/reminiscences-of-lenin.htm"}
+        {
+          "id": "zetkin-1896-proletarian-woman",
+          "title": "Only in Conjunction With the Proletarian Woman Will Socialism Be Victorious",
+          "subtitle": "Speech at the party congress at Gotha",
+          "year": "1896",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.marxists.org/archive/zetkin/1896/10/women.htm"
+        },
+        {
+          "id": "zetkin-1899-articles-speeches",
+          "slug": "articles-and-speeches-1899-1924",
+          "title": "Articles and Speeches, 1899–1924",
+          "subtitle": "From the women's movement before 1914 to the Communist International",
+          "year": "1899–1924",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Twenty-seven pieces as they were printed in English at the time, in Justice, The Labour Woman, The British Socialist, The Communist International, International Press Correspondence and other papers; the translators are not named.",
+          "source": "https://www.marxists.org/archive/zetkin/index.htm",
+          "cols": [
+            "the-german-left"
+          ]
+        },
+        {
+          "id": "zetkin-1906-woman-suffrage",
+          "slug": "social-democracy-and-woman-suffrage",
+          "title": "Social-Democracy and Woman Suffrage",
+          "year": "1906",
+          "kind": "hosted",
+          "key": true,
+          "lang": "en",
+          "edition": "Translated by \"Jacques Bonhomme\", London, 1906.",
+          "source": "https://www.marxists.org/archive/zetkin/1906/xx/womansuffrage.htm",
+          "cols": [
+            "second-international"
+          ]
+        },
+        {
+          "id": "zetkin-1919-dictatorship-democracy",
+          "title": "Through Dictatorship to Democracy",
+          "year": "1919",
+          "kind": "link",
+          "url": "https://www.marxists.org/archive/zetkin/1919/xx/dictdem.htm"
+        },
+        {
+          "id": "zetkin-1923-struggle-against-fascism",
+          "slug": "the-struggle-against-fascism",
+          "title": "The Struggle Against Fascism",
+          "subtitle": "Report to the enlarged Executive of the Communist International, June 1923",
+          "year": "1923",
+          "kind": "hosted",
+          "key": true,
+          "lang": "en",
+          "edition": "International Press Correspondence, 12 July 1923; the translator is not named.",
+          "source": "https://www.marxists.org/archive/zetkin/1923/06/ecci-fascism.htm"
+        },
+        {
+          "id": "zetkin-1924-reminiscences-lenin",
+          "title": "Reminiscences of Lenin",
+          "year": "1924",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.marxists.org/archive/zetkin/1924/reminiscences-of-lenin.htm"
+        }
       ]
     },
     {
@@ -281,14 +2605,79 @@
       "mia": "https://www.marxists.org/archive/kollonta/index.htm",
       "note": "Kollontai died in 1952 and her writings are in the public domain, but most English translations of them were made in the 1970s and 1980s and are still under copyright. Those printed in her lifetime are here in full; the rest link to the Marxists Internet Archive.",
       "works": [
-        {"id": "kollontai-1909-social-basis", "title": "The Social Basis of the Woman Question", "year": "1909", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/kollonta/1909/social-basis.htm"},
-        {"id": "kollontai-1916-articles-letters", "slug": "articles-and-letters-1916-1921", "title": "Articles and Letters, 1916–1921", "year": "1916–1921", "kind": "hosted", "lang": "en", "edition": "As printed in English at the time, in the International Socialist Review, The Communist, The Workers' Dreadnought and International Press Correspondence; the translators are not named.", "source": "https://www.marxists.org/archive/kollonta/index.htm"},
-        {"id": "kollontai-1920-communism-family", "title": "Communism and the Family", "year": "1920", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/kollonta/1920/communism-family.htm"},
-        {"id": "kollontai-1921-workers-opposition", "slug": "the-workers-opposition", "title": "The Workers' Opposition", "year": "1921", "kind": "hosted", "key": true, "lang": "en", "edition": "Industrial Workers of the World, Chicago, 1921, with the publishers' introduction; the translator is not named.", "source": "https://www.marxists.org/archive/kollonta/1921/workers-opp-alt/index.html", "cols": ["lenin-and-october"]},
-        {"id": "kollontai-1921-sexual-relations", "title": "Sexual Relations and the Class Struggle", "year": "1921", "kind": "link", "url": "https://www.marxists.org/archive/kollonta/1921/sex-class-struggle.htm"},
-        {"id": "kollontai-1923-winged-eros", "title": "Make Way for Winged Eros", "subtitle": "A letter to working youth", "year": "1923", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/kollonta/1923/winged-eros.htm"},
-        {"id": "kollontai-1926-autobiography", "title": "The Autobiography of a Sexually Emancipated Communist Woman", "year": "1926", "kind": "link", "url": "https://www.marxists.org/archive/kollonta/1926/autobiography.htm"},
-        {"id": "kollontai-1923-red-love", "slug": "red-love", "title": "Red Love", "subtitle": "Her novel of love and the Party after the civil war (Vasilisa Malygina)", "year": "1923", "kind": "hosted", "lang": "en", "edition": "Authorized translation, with Kollontai’s foreword to the English edition; the translator is not named. New York, Seven Arts Publishing, 1927."}
+        {
+          "id": "kollontai-1909-social-basis",
+          "title": "The Social Basis of the Woman Question",
+          "year": "1909",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.marxists.org/archive/kollonta/1909/social-basis.htm"
+        },
+        {
+          "id": "kollontai-1916-articles-letters",
+          "slug": "articles-and-letters-1916-1921",
+          "title": "Articles and Letters, 1916–1921",
+          "year": "1916–1921",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "As printed in English at the time, in the International Socialist Review, The Communist, The Workers' Dreadnought and International Press Correspondence; the translators are not named.",
+          "source": "https://www.marxists.org/archive/kollonta/index.htm"
+        },
+        {
+          "id": "kollontai-1920-communism-family",
+          "title": "Communism and the Family",
+          "year": "1920",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.marxists.org/archive/kollonta/1920/communism-family.htm"
+        },
+        {
+          "id": "kollontai-1921-workers-opposition",
+          "slug": "the-workers-opposition",
+          "title": "The Workers' Opposition",
+          "year": "1921",
+          "kind": "hosted",
+          "key": true,
+          "lang": "en",
+          "edition": "Industrial Workers of the World, Chicago, 1921, with the publishers' introduction; the translator is not named.",
+          "source": "https://www.marxists.org/archive/kollonta/1921/workers-opp-alt/index.html",
+          "cols": [
+            "lenin-and-october"
+          ]
+        },
+        {
+          "id": "kollontai-1921-sexual-relations",
+          "title": "Sexual Relations and the Class Struggle",
+          "year": "1921",
+          "kind": "link",
+          "url": "https://www.marxists.org/archive/kollonta/1921/sex-class-struggle.htm"
+        },
+        {
+          "id": "kollontai-1923-winged-eros",
+          "title": "Make Way for Winged Eros",
+          "subtitle": "A letter to working youth",
+          "year": "1923",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.marxists.org/archive/kollonta/1923/winged-eros.htm"
+        },
+        {
+          "id": "kollontai-1926-autobiography",
+          "title": "The Autobiography of a Sexually Emancipated Communist Woman",
+          "year": "1926",
+          "kind": "link",
+          "url": "https://www.marxists.org/archive/kollonta/1926/autobiography.htm"
+        },
+        {
+          "id": "kollontai-1923-red-love",
+          "slug": "red-love",
+          "title": "Red Love",
+          "subtitle": "Her novel of love and the Party after the civil war (Vasilisa Malygina)",
+          "year": "1923",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Authorized translation, with Kollontai’s foreword to the English edition; the translator is not named. New York, Seven Arts Publishing, 1927."
+        }
       ]
     },
     {
@@ -296,12 +2685,58 @@
       "mia": "https://www.marxists.org/archive/gorter/index.htm",
       "note": "Gorter died in 1927 and his writings are in the public domain. The English versions printed in his lifetime are here in full; later translations link to the Marxists Internet Archive.",
       "works": [
-        {"id": "gorter-1903-articles", "slug": "articles-1903-1924", "title": "Articles, 1903–1924", "year": "1903–1924", "kind": "hosted", "lang": "en", "edition": "Seven articles as printed in English in the International Socialist Review (1903, translated by A. M. Simons) and The Workers' Dreadnought (1920–1924), whose translators are not named.", "source": "https://www.marxists.org/archive/gorter/index.htm"},
-        {"id": "gorter-1914-imperialism", "title": "Imperialism, the World War and Social Democracy", "year": "1914", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/gorter/1914/imperialism.htm"},
-        {"id": "gorter-1918-world-revolution", "title": "The World Revolution", "year": "1918", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/gorter/1918/world-revolution.htm"},
-        {"id": "gorter-1920-open-letter", "slug": "open-letter-to-comrade-lenin", "title": "Open Letter to Comrade Lenin", "subtitle": "A reply to \"Left-Wing\" Communism, an Infantile Disorder", "year": "1920", "kind": "hosted", "key": true, "lang": "en", "edition": "The Workers' Dreadnought, London, 12 March to 11 June 1921; the translator is not named.", "source": "https://www.marxists.org/archive/gorter/1920/open-letter.htm"},
-        {"id": "gorter-1920-historical-materialism", "title": "Historical Materialism", "year": "1920", "kind": "link", "url": "https://www.marxists.org/archive/gorter/1920/historical-materialism.htm"},
-        {"id": "gorter-1921-class-struggle", "title": "The Organisation of the Proletariat's Class Struggle", "year": "1921", "kind": "link", "url": "https://www.marxists.org/archive/gorter/1921/class-struggle.htm"}
+        {
+          "id": "gorter-1903-articles",
+          "slug": "articles-1903-1924",
+          "title": "Articles, 1903–1924",
+          "year": "1903–1924",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "Seven articles as printed in English in the International Socialist Review (1903, translated by A. M. Simons) and The Workers' Dreadnought (1920–1924), whose translators are not named.",
+          "source": "https://www.marxists.org/archive/gorter/index.htm"
+        },
+        {
+          "id": "gorter-1914-imperialism",
+          "title": "Imperialism, the World War and Social Democracy",
+          "year": "1914",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.marxists.org/archive/gorter/1914/imperialism.htm"
+        },
+        {
+          "id": "gorter-1918-world-revolution",
+          "title": "The World Revolution",
+          "year": "1918",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.marxists.org/archive/gorter/1918/world-revolution.htm"
+        },
+        {
+          "id": "gorter-1920-open-letter",
+          "slug": "open-letter-to-comrade-lenin",
+          "title": "Open Letter to Comrade Lenin",
+          "subtitle": "A reply to \"Left-Wing\" Communism, an Infantile Disorder",
+          "year": "1920",
+          "kind": "hosted",
+          "key": true,
+          "lang": "en",
+          "edition": "The Workers' Dreadnought, London, 12 March to 11 June 1921; the translator is not named.",
+          "source": "https://www.marxists.org/archive/gorter/1920/open-letter.htm"
+        },
+        {
+          "id": "gorter-1920-historical-materialism",
+          "title": "Historical Materialism",
+          "year": "1920",
+          "kind": "link",
+          "url": "https://www.marxists.org/archive/gorter/1920/historical-materialism.htm"
+        },
+        {
+          "id": "gorter-1921-class-struggle",
+          "title": "The Organisation of the Proletariat's Class Struggle",
+          "year": "1921",
+          "kind": "link",
+          "url": "https://www.marxists.org/archive/gorter/1921/class-struggle.htm"
+        }
       ]
     },
     {
@@ -309,12 +2744,55 @@
       "mia": "https://www.marxists.org/archive/pannekoe/index.htm",
       "note": "Pannekoek died in 1960, so his writings stay under copyright in most countries until the end of 2030. Until then these entries link to the Marxists Internet Archive.",
       "works": [
-        {"id": "pannekoek-1909-marxism-darwinism", "title": "Marxism and Darwinism", "year": "1909", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/pannekoe/1912/marxism-darwinism.htm"},
-        {"id": "pannekoek-1912-tactics", "title": "Marxist Theory and Revolutionary Tactics", "year": "1912", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/pannekoe/1912/tactics.htm"},
-        {"id": "pannekoek-1920-world-revolution", "title": "World Revolution and Communist Tactics", "year": "1920", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/pannekoe/1920/communist-tactics.htm"},
-        {"id": "pannekoek-1936-party-working-class", "title": "Party and Working Class", "year": "1936", "kind": "link", "url": "https://www.marxists.org/archive/pannekoe/1936/party-working-class.htm"},
-        {"id": "pannekoek-1938-lenin-philosopher", "title": "Lenin as Philosopher", "year": "1938", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/pannekoe/1938/lenin/index.htm"},
-        {"id": "pannekoek-1947-workers-councils", "title": "Workers' Councils", "year": "1947", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/pannekoe/1947/workers-councils.htm"}
+        {
+          "id": "pannekoek-1909-marxism-darwinism",
+          "title": "Marxism and Darwinism",
+          "year": "1909",
+          "kind": "hosted",
+          "key": true,
+          "slug": "marxism-and-darwinism",
+          "lang": "en",
+          "edition": "Translated by Nathan Weiser. Chicago, Charles H. Kerr & Company, 1912."
+        },
+        {
+          "id": "pannekoek-1912-tactics",
+          "title": "Marxist Theory and Revolutionary Tactics",
+          "year": "1912",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.marxists.org/archive/pannekoe/1912/tactics.htm"
+        },
+        {
+          "id": "pannekoek-1920-world-revolution",
+          "title": "World Revolution and Communist Tactics",
+          "year": "1920",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.marxists.org/archive/pannekoe/1920/communist-tactics.htm"
+        },
+        {
+          "id": "pannekoek-1936-party-working-class",
+          "title": "Party and Working Class",
+          "year": "1936",
+          "kind": "link",
+          "url": "https://www.marxists.org/archive/pannekoe/1936/party-working-class.htm"
+        },
+        {
+          "id": "pannekoek-1938-lenin-philosopher",
+          "title": "Lenin as Philosopher",
+          "year": "1938",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.marxists.org/archive/pannekoe/1938/lenin/index.htm"
+        },
+        {
+          "id": "pannekoek-1947-workers-councils",
+          "title": "Workers' Councils",
+          "year": "1947",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.marxists.org/archive/pannekoe/1947/workers-councils.htm"
+        }
       ]
     },
     {
@@ -322,12 +2800,53 @@
       "mia": "https://www.marxists.org/archive/mattick-paul/index.htm",
       "note": "Mattick died in 1981, so his writings are under copyright. These entries link to the Marxists Internet Archive.",
       "works": [
-        {"id": "mattick-1935-lenin-legend", "title": "The Lenin Legend", "year": "1935", "kind": "link", "url": "https://www.marxists.org/archive/mattick-paul/1935/lenin-legend.htm"},
-        {"id": "mattick-1939-council-communism", "title": "Council Communism", "year": "1939", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/mattick-paul/1939/council-communism.htm"},
-        {"id": "mattick-1969-marx-keynes", "title": "Marx and Keynes", "subtitle": "The Limits of the Mixed Economy", "year": "1969", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/mattick-paul/1969/marx-keynes/index.htm"},
-        {"id": "mattick-1974-economic-crisis", "title": "Economic Crisis and Crisis Theory", "year": "1974", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/mattick-paul/1974/crisis/index.htm"},
-        {"id": "mattick-1978-anti-bolshevik", "title": "Anti-Bolshevik Communism", "year": "1978", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/mattick-paul/1978/introduction.htm"},
-        {"id": "mattick-1983-bourgeois-economics", "title": "Marxism and Bourgeois Economics", "year": "1983", "kind": "link", "url": "https://www.marxists.org/archive/mattick-paul/1983/bourgeois-economics/index.htm"}
+        {
+          "id": "mattick-1935-lenin-legend",
+          "title": "The Lenin Legend",
+          "year": "1935",
+          "kind": "link",
+          "url": "https://www.marxists.org/archive/mattick-paul/1935/lenin-legend.htm"
+        },
+        {
+          "id": "mattick-1939-council-communism",
+          "title": "Council Communism",
+          "year": "1939",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.marxists.org/archive/mattick-paul/1939/council-communism.htm"
+        },
+        {
+          "id": "mattick-1969-marx-keynes",
+          "title": "Marx and Keynes",
+          "subtitle": "The Limits of the Mixed Economy",
+          "year": "1969",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.marxists.org/archive/mattick-paul/1969/marx-keynes/index.htm"
+        },
+        {
+          "id": "mattick-1974-economic-crisis",
+          "title": "Economic Crisis and Crisis Theory",
+          "year": "1974",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.marxists.org/archive/mattick-paul/1974/crisis/index.htm"
+        },
+        {
+          "id": "mattick-1978-anti-bolshevik",
+          "title": "Anti-Bolshevik Communism",
+          "year": "1978",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.marxists.org/archive/mattick-paul/1978/introduction.htm"
+        },
+        {
+          "id": "mattick-1983-bourgeois-economics",
+          "title": "Marxism and Bourgeois Economics",
+          "year": "1983",
+          "kind": "link",
+          "url": "https://www.marxists.org/archive/mattick-paul/1983/bourgeois-economics/index.htm"
+        }
       ]
     },
     {
@@ -335,10 +2854,44 @@
       "mia": "https://www.marxists.org/archive/hilferding/index.htm",
       "note": "Hilferding died in 1941 and his writings are in the public domain, but the English translations of Finance Capital and of his critique of Böhm-Bawerk are still under copyright. Those entries link to the Marxists Internet Archive.",
       "works": [
-        {"id": "hilferding-1904-bohm-bawerk", "title": "Böhm-Bawerk's Criticism of Marx", "year": "1904", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/hilferding/1904/criticism/index.htm"},
-        {"id": "hilferding-1905-parliamentarianism-general-strike", "slug": "parliamentarianism-and-the-general-strike", "title": "Parliamentarianism and the General Strike", "year": "1905", "kind": "hosted", "lang": "en", "edition": "The Social Democrat, London, November 1905, an English version partly summarised and partly translated by \"Jacques Bonhomme\".", "source": "https://www.marxists.org/archive/hilferding/1905/11/parliamentarianism-strike.htm", "cols": ["second-international"]},
-        {"id": "hilferding-1910-finance-capital", "title": "Finance Capital", "subtitle": "A Study of the Latest Phase of Capitalist Development", "year": "1910", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/hilferding/1910/finkap/index.htm"},
-        {"id": "hilferding-1940-state-capitalism", "title": "State Capitalism or Totalitarian State Economy", "year": "1940", "kind": "link", "key": true, "url": "https://www.marxists.org/archive/hilferding/1940/statecapitalism.htm"}
+        {
+          "id": "hilferding-1904-bohm-bawerk",
+          "title": "Böhm-Bawerk's Criticism of Marx",
+          "year": "1904",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.marxists.org/archive/hilferding/1904/criticism/index.htm"
+        },
+        {
+          "id": "hilferding-1905-parliamentarianism-general-strike",
+          "slug": "parliamentarianism-and-the-general-strike",
+          "title": "Parliamentarianism and the General Strike",
+          "year": "1905",
+          "kind": "hosted",
+          "lang": "en",
+          "edition": "The Social Democrat, London, November 1905, an English version partly summarised and partly translated by \"Jacques Bonhomme\".",
+          "source": "https://www.marxists.org/archive/hilferding/1905/11/parliamentarianism-strike.htm",
+          "cols": [
+            "second-international"
+          ]
+        },
+        {
+          "id": "hilferding-1910-finance-capital",
+          "title": "Finance Capital",
+          "subtitle": "A Study of the Latest Phase of Capitalist Development",
+          "year": "1910",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.marxists.org/archive/hilferding/1910/finkap/index.htm"
+        },
+        {
+          "id": "hilferding-1940-state-capitalism",
+          "title": "State Capitalism or Totalitarian State Economy",
+          "year": "1940",
+          "kind": "link",
+          "key": true,
+          "url": "https://www.marxists.org/archive/hilferding/1940/statecapitalism.htm"
+        }
       ]
     }
   ]

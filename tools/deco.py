@@ -23,7 +23,7 @@ GROUP_C = {'philosophers': '#B48CFF', 'bourgeois-revolutions': '#FF8C42', 'econo
            'anarchists': '#B5ADA8', 'revisionists': '#F2C14E', 'orthodox-centre': IVORY, 'stalinist-line': '#C9824A',
            'chinese-line': '#FF6FB5', 'national-liberation': '#4CC96B'}
 COL_C = {'the-programme': IVORY, 'marx-and-engels': '#FF2A2A', 'second-international': '#F2C14E',
-         'lenin-and-october': '#FF6B3D', 'the-german-left': '#FF4FA3', 'the-communist-left': '#4DA3FF', 'beyond-europe': '#4CC96B'}
+         'lenin-and-october': '#FF6B3D', 'the-german-left': '#FF4FA3', 'the-communist-left': '#4DA3FF', 'beyond-europe': '#4CC96B', 'collected-works': '#E8C27A'}
 GAME_C = {'plan1': '#4CC96B', 'behind-jupiter': '#4DA3FF', 'red-moon': '#FF2A2A', 'wither': '#B48CFF', 'all-power': '#F2C14E'}
 NAV = [('I', 'Archive', '/archive/', RED), ('II', 'Atlas', '/atlas/', '#F2C14E'), ('III', 'Tools', '/toolkit/', '#FF6B3D'), ('IV', 'Experiments', '/experiments/', '#B48CFF'),
        ('V', 'Watch', '/watch/', '#4DA3FF'), ('VI', 'Dispatches', '/dispatches/', '#34CFB0'), ('VII', 'About', '/about/', '#EDE6DC')]
