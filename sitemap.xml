@@ -56,7 +56,6 @@
   <url><loc>https://invariancetech.info/archive/zetkin/</loc></url>
   <url><loc>https://invariancetech.info/archive/bukharin/</loc></url>
   <url><loc>https://invariancetech.info/archive/kollontai/</loc></url>
-  <url><loc>https://invariancetech.info/archive/lukacs/</loc></url>
   <url><loc>https://invariancetech.info/archive/gramsci/</loc></url>
   <url><loc>https://invariancetech.info/archive/gorter/</loc></url>
   <url><loc>https://invariancetech.info/archive/pannekoek/</loc></url>
@@ -80,7 +79,6 @@
   <url><loc>https://invariancetech.info/archive/zetkin/works/</loc></url>
   <url><loc>https://invariancetech.info/archive/bukharin/works/</loc></url>
   <url><loc>https://invariancetech.info/archive/kollontai/works/</loc></url>
-  <url><loc>https://invariancetech.info/archive/lukacs/works/</loc></url>
   <url><loc>https://invariancetech.info/archive/gramsci/works/</loc></url>
   <url><loc>https://invariancetech.info/archive/gorter/works/</loc></url>
   <url><loc>https://invariancetech.info/archive/pannekoek/works/</loc></url>
@@ -102,6 +100,7 @@
   <url><loc>https://invariancetech.info/archive/bordiga/party-and-class-action/</loc></url>
   <url><loc>https://invariancetech.info/archive/bordiga/the-democratic-principle/</loc></url>
   <url><loc>https://invariancetech.info/archive/bordiga/report-on-fascism-to-the-third-international-1922/</loc></url>
+  <url><loc>https://invariancetech.info/archive/bordiga/the-rome-theses/</loc></url>
   <url><loc>https://invariancetech.info/archive/bordiga/communist-organization-and-discipline/</loc></url>
   <url><loc>https://invariancetech.info/archive/bordiga/report-on-fascism-to-the-third-international-1924/</loc></url>
   <url><loc>https://invariancetech.info/archive/bordiga/the-trotsky-question/</loc></url>
@@ -137,16 +136,27 @@
   <url><loc>https://invariancetech.info/archive/icp/the-fundamentals-of-revolutionary-communism/</loc></url>
   <url><loc>https://invariancetech.info/archive/icp/maos-china-certified-copy-of-the-bourgeois-capitalist-societ/</loc></url>
   <url><loc>https://invariancetech.info/archive/icp/the-revolutionary-program-of-communist-society-eliminates-al/</loc></url>
+  <url><loc>https://invariancetech.info/archive/icp/the-original-content-of-the-communist-programme/</loc></url>
   <url><loc>https://invariancetech.info/archive/icp/the-legend-of-the-piave/</loc></url>
   <url><loc>https://invariancetech.info/archive/icp/theses-on-the-chinese-question/</loc></url>
   <url><loc>https://invariancetech.info/archive/icp/considerations-on-the-partys-general-activity-when-the-gener/</loc></url>
+  <url><loc>https://invariancetech.info/archive/icp/the-naples-theses/</loc></url>
   <url><loc>https://invariancetech.info/archive/bukharin/economic-theory-of-the-leisure-class/</loc></url>
   <url><loc>https://invariancetech.info/archive/bukharin/imperialism-and-world-economy/</loc></url>
   <url><loc>https://invariancetech.info/archive/bukharin/historical-materialism/</loc></url>
   <url><loc>https://invariancetech.info/archive/damen/the-russia-we-love-and-defend/</loc></url>
+  <url><loc>https://invariancetech.info/archive/damen/bourgeois-violence-and-proletarian-defence/</loc></url>
   <url><loc>https://invariancetech.info/archive/damen/centralised-party-yes-centralism-over-the-party-no/</loc></url>
   <url><loc>https://invariancetech.info/archive/damen/five-letters-and-an-outline-of-the-disagreement/</loc></url>
+  <url><loc>https://invariancetech.info/archive/damen/points-of-disagreement-with-the-1952-platform-drafted-by-bor/</loc></url>
+  <url><loc>https://invariancetech.info/archive/damen/crisis-of-bordigism-maybe-but-not-a-crisis-of-the-italian-le/</loc></url>
+  <url><loc>https://invariancetech.info/archive/damen/bologna-1919-a-page-from-history/</loc></url>
+  <url><loc>https://invariancetech.info/archive/damen/we-defend-the-italian-left/</loc></url>
   <url><loc>https://invariancetech.info/archive/damen/amadeo-bordiga-beyond-the-myth-and-the-rhetoric/</loc></url>
+  <url><loc>https://invariancetech.info/archive/damen/the-irrational-in-the-world-of-the-superstructure/</loc></url>
+  <url><loc>https://invariancetech.info/archive/damen/you-cant-build-the-party-playing-with-paradoxes/</loc></url>
+  <url><loc>https://invariancetech.info/archive/damen/axioms-of-revolutionary-theory-and-practice/</loc></url>
+  <url><loc>https://invariancetech.info/archive/damen/the-absolutes-of-neo-idealism/</loc></url>
   <url><loc>https://invariancetech.info/archive/engels/condition-of-the-working-class/</loc></url>
   <url><loc>https://invariancetech.info/archive/engels/revolution-and-counter-revolution/</loc></url>
   <url><loc>https://invariancetech.info/archive/engels/anti-duhring/</loc></url>

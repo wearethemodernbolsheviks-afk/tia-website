@@ -1,5 +1,6 @@
 {
  "places": {
+  "MILAN": [45.46, 9.19],
   "STUTTGART": [
    48.78,
    9.18
@@ -628,7 +629,7 @@
    "Budapest",
    47.5,
    19.04,
-   "A council republic rules Hungary for 133 days; Lukács is a people's commissar."
+   "A council republic rules Hungary for 133 days."
   ],
   [
    1919,

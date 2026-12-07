@@ -43,7 +43,7 @@ CHIPS = [('all', 'ALL'), ('precursor', 'PRECURSOR'), ('founders', 'FOUNDERS'),
          ('council', 'COUNCIL COMMUNISM'), ('mg', 'MARXISTISCHE GRUPPE')]
 DISPLAY = {'hegel': 'G. W. F. Hegel', 'marx': 'Karl Marx', 'engels': 'Friedrich Engels',
            'lassalle': 'Ferdinand Lassalle', 'lafargue': 'Paul Lafargue', 'kautsky': 'Karl Kautsky', 'plekhanov': 'G. V. Plekhanov', 'lenin': 'V. I. Lenin', 'trotsky': 'Leon Trotsky',
-           'luxemburg': 'Rosa Luxemburg', 'liebknecht': 'Karl Liebknecht', 'bukharin': 'N. I. Bukharin', 'lukacs': 'Georg Lukács', 'gramsci': 'Antonio Gramsci', 'bordiga': 'Amadeo Bordiga',
+           'luxemburg': 'Rosa Luxemburg', 'liebknecht': 'Karl Liebknecht', 'bukharin': 'N. I. Bukharin', 'gramsci': 'Antonio Gramsci', 'bordiga': 'Amadeo Bordiga',
            'gegenstandpunkt': 'GegenStandpunkt', 'zetkin': 'Clara Zetkin', 'kollontai': 'Alexandra Kollontai',
            'gorter': 'Herman Gorter', 'pannekoek': 'Anton Pannekoek', 'mattick': 'Paul Mattick', 'hilferding': 'Rudolf Hilferding', 'damen': 'Onorato Damen', 'icp': 'Internationalist Communist Party'}
 
@@ -51,7 +51,7 @@ DISPLAY = {'hegel': 'G. W. F. Hegel', 'marx': 'Karl Marx', 'engels': 'Friedrich 
 # Full-colour posters used as moving backgrounds (no duotone).
 POSTER = {'hegel': 'p_hp_napoleon', 'marx': 'p_mon_marx_chemnitz', 'engels': 'p_mon_magnitogorsk',
           'lassalle': 'p_hp_marianne', 'lafargue': 'p_rom_romantics', 'kautsky': 'p_share_the_land', 'plekhanov': 'p_nine_days', 'lenin': 'p_mon_lenin_head', 'trotsky': 'p_raise_it_higher',
-          'luxemburg': 'p_rom_romantics', 'liebknecht': 'p_rom_come_back', 'bukharin': 'p_mon_worker_kolkhoz', 'lukacs': 'p_mon_motherland_bw', 'gramsci': 'p_mon_motherland_bw', 'bordiga': 'p_audit_no_country',
+          'luxemburg': 'p_rom_romantics', 'liebknecht': 'p_rom_come_back', 'bukharin': 'p_mon_worker_kolkhoz', 'gramsci': 'p_mon_motherland_bw', 'bordiga': 'p_audit_no_country',
           'gegenstandpunkt': 'p_mon_towers', 'zetkin': 'p_hp_marianne', 'kollontai': 'p_mon_motherland_flags',
           'gorter': 'p_mon_moon', 'pannekoek': 'p_rom_five_year', 'mattick': 'p_mon_towers', 'hilferding': 'p_share_the_land', 'damen': 'p_raise_it_higher', 'icp': 'p_audit_no_country'}
 AUTHOR_WALL = {
@@ -65,7 +65,6 @@ AUTHOR_WALL = {
     'luxemburg': ['p_rom_romantics', 'p_hp_marianne', 'p_rom_come_back', 'p_raise_it_higher'],
     'liebknecht': ['p_rom_come_back', 'p_raise_it_higher', 'p_hp_marianne', 'p_nine_days'],
     'bukharin': ['p_rom_five_year', 'p_mon_worker_kolkhoz', 'p_mon_towers', 'p_share_the_land'],
-    'lukacs': ['p_mon_motherland_bw', 'p_rom_five_year', 'p_mon_moon', 'p_hp_napoleon'],
     'bordiga': ['p_audit_no_country', 'p_mon_towers', 'p_mon_motherland_sunset', 'p_mon_moon'],
 }
 COL_WALL = {
@@ -1789,7 +1788,6 @@ BIB_BASE = {
     'trotsky': 'https://www.marxists.org/archive/trotsky/',
     'liebknecht': 'https://www.marxists.org/archive/liebknecht-k/',
     'lassalle': 'https://www.marxists.org/archive/lassalle/',
-    'lukacs': 'https://www.marxists.org/archive/lukacs/',
     'plekhanov': 'https://www.marxists.org/archive/plekhanov/',
     'pannekoek': 'https://www.marxists.org/archive/pannekoe/',
     'mattick': 'https://www.marxists.org/archive/mattick-paul/',
@@ -1809,7 +1807,6 @@ BIB_SOURCE = {
     'luxemburg': 'Every work in the Luxemburg section of the Marxists Internet Archive.',
     'liebknecht': 'Every work in the Liebknecht section of the Marxists Internet Archive.',
     'lassalle': 'Every work in the Lassalle section of the Marxists Internet Archive, English and German.',
-    'lukacs': 'Every work in the Lukács section of the Marxists Internet Archive.',
     'bukharin': 'Every work in the Bukharin library of the Marxists Internet Archive.',
     'zetkin': 'Every work in the Zetkin section of the Marxists Internet Archive. Those printed in English in her lifetime are here in full, most of them in her Articles and Speeches.',
     'kollontai': 'Every work in the Kollontai section of the Marxists Internet Archive.',
@@ -5599,6 +5596,7 @@ def news_banner(works):
     links = ' · '.join(f'<a href="{w["path"]}">{esc(w["title"])}</a>' for w in up)
     if any(i.startswith('marx-engels-mecw-') and w['kind'] == 'hosted' for i, w in works.items()):
         links += ' · <a href="/archive/collections/collected-works/">the Collected Works of Marx and Engels, all fifty volumes</a>'
+    links += '. And every theme is open now, from Sputnik to Full Communism: <a href="#do-settings" data-settings>try them under Display</a>'
     lead = 'Capital is now complete here' if any('capital' in w['id'] for w in up) else 'New in the archive'
     return (f'<aside class="dk-news" data-news-until="2027-02-15" hidden><span class="k">New in the archive</span>'
             f'<b>{lead}.</b> <span>Free to read, hear and download: {links}.</span>'

@@ -1969,51 +1969,6 @@
       ]
     },
     {
-      "slug": "lukacs",
-      "mia": "https://www.marxists.org/archive/lukacs/index.htm",
-      "note": "Lukács died in 1971, so his writings stay under copyright in most countries until the end of 2041. Until then these entries link to the Marxists Internet Archive.",
-      "works": [
-        {
-          "id": "lukacs-1916-theory-of-the-novel",
-          "title": "The Theory of the Novel",
-          "year": "1916",
-          "kind": "link",
-          "url": "https://www.marxists.org/archive/lukacs/works/theory-novel/index.htm"
-        },
-        {
-          "id": "lukacs-1919-tactics-and-ethics",
-          "title": "Tactics and Ethics",
-          "year": "1919",
-          "kind": "link",
-          "key": true,
-          "url": "https://www.marxists.org/archive/lukacs/works/1919/tactics-ethics.htm"
-        },
-        {
-          "id": "lukacs-1923-history-and-class-consciousness",
-          "title": "History and Class Consciousness",
-          "year": "1923",
-          "kind": "link",
-          "key": true,
-          "url": "https://www.marxists.org/archive/lukacs/works/history/index.htm"
-        },
-        {
-          "id": "lukacs-1924-lenin",
-          "title": "Lenin: A Study on the Unity of His Thought",
-          "year": "1924",
-          "kind": "link",
-          "key": true,
-          "url": "https://www.marxists.org/archive/lukacs/works/1924/lenin/index.htm"
-        },
-        {
-          "id": "lukacs-1926-moses-hess",
-          "title": "Moses Hess and the Problems of Idealist Dialectics",
-          "year": "1926",
-          "kind": "link",
-          "url": "https://www.marxists.org/archive/lukacs/works/1926/moses-hess.htm"
-        }
-      ]
-    },
-    {
       "slug": "gramsci",
       "filed": "NM-08",
       "mia": "https://www.marxists.org/archive/gramsci/index.htm",
@@ -2087,18 +2042,6 @@
       "mia": "https://www.marxists.org/archive/bordiga/index.htm",
       "note": "Hosted with permission. Bordiga's writings after 1943, written for the party and published unsigned, are filed under the Internationalist Communist Party.",
       "works": [
-        {
-          "id": "bordiga-1922-rome-theses",
-          "title": "The Rome Theses",
-          "year": "1922",
-          "kind": "link",
-          "key": true,
-          "url": "https://www.international-communist-party.org/BasicTexts/English/22TeRome.htm",
-          "cols": [
-            "the-programme",
-            "the-communist-left"
-          ]
-        },
         {
           "id": "bordiga-1926-left-in-third-international",
           "title": "The Communist Left in the Third International",
@@ -2366,6 +2309,20 @@
           ],
           "kind": "hosted",
           "lang": "en"
+        },
+        {
+          "id": "bordiga-1922-rome-theses",
+          "title": "The Rome Theses",
+          "year": "1922",
+          "kind": "hosted",
+          "key": true,
+          "cols": [
+            "the-programme",
+            "the-communist-left"
+          ],
+          "slug": "the-rome-theses",
+          "edition": "Theses on tactics and on the agrarian question, presented by the Left and adopted at the Second Congress of the Communist Party of Italy, Rome, March 1922. Hosted with permission.",
+          "lang": "en"
         }
       ]
     },
@@ -2374,98 +2331,6 @@
       "mia": "https://www.marxists.org/archive/damen/index.htm",
       "note": "Hosted with permission.",
       "works": [
-        {
-          "id": "damen-1946-bourgeois-violence-and-proletarian-defen",
-          "title": "Bourgeois Violence and Proletarian Defence",
-          "year": "1946",
-          "kind": "link",
-          "url": "https://www.marxists.org/archive/damen/1946/bourgeois-violence.htm",
-          "cols": [
-            "the-communist-left"
-          ]
-        },
-        {
-          "id": "damen-1952-points-of-disagreement-with-the-1952-pla",
-          "title": "Points of Disagreement with the 1952 Platform",
-          "year": "1952",
-          "kind": "link",
-          "key": true,
-          "url": "https://www.marxists.org/archive/damen/1952/disagreement.htm",
-          "cols": [
-            "the-communist-left"
-          ]
-        },
-        {
-          "id": "damen-1953-crisis-of-bordigism-maybe-but-not-a-cris",
-          "title": "Crisis of Bordigism? Maybe, But Not a Crisis of the Italian Left",
-          "year": "1953",
-          "kind": "link",
-          "url": "https://www.marxists.org/archive/damen/1953/crisis.htm",
-          "cols": [
-            "the-communist-left"
-          ]
-        },
-        {
-          "id": "damen-1966-bologna-1919-a-page-from-history",
-          "title": "Bologna 1919: A Page From History",
-          "year": "1966",
-          "kind": "link",
-          "url": "https://www.marxists.org/archive/damen/1966/bologna.htm",
-          "cols": [
-            "the-communist-left"
-          ]
-        },
-        {
-          "id": "damen-1966-we-defend-the-italian-left",
-          "title": "We Defend the Italian Left",
-          "year": "1966",
-          "kind": "link",
-          "url": "https://www.marxists.org/archive/damen/1966/defend.htm",
-          "cols": [
-            "the-communist-left"
-          ]
-        },
-        {
-          "id": "damen-1972-the-irrational-in-the-world-of-the-super",
-          "title": "The Irrational in the World of the Superstructure",
-          "year": "1972",
-          "kind": "link",
-          "url": "https://www.marxists.org/archive/damen/1972/irrational.htm",
-          "cols": [
-            "the-communist-left"
-          ]
-        },
-        {
-          "id": "damen-1972-you-can-t-build-the-party-playing-with-p",
-          "title": "You Can't Build the Party Playing with Paradoxes",
-          "year": "1972",
-          "kind": "link",
-          "url": "https://www.marxists.org/archive/damen/1972/party-paradoxes.htm",
-          "cols": [
-            "the-communist-left"
-          ]
-        },
-        {
-          "id": "damen-1974-axioms-of-revolutionary-theory-and-pract",
-          "title": "Axioms of Revolutionary Theory and Practice",
-          "year": "1974",
-          "kind": "link",
-          "key": true,
-          "url": "https://www.marxists.org/archive/damen/1974/axioms.htm",
-          "cols": [
-            "the-communist-left"
-          ]
-        },
-        {
-          "id": "damen-1975-the-absolutes-of-neo-idealism",
-          "title": "The \"Absolutes\" of Neo-Idealism",
-          "year": "1975",
-          "kind": "link",
-          "url": "https://www.marxists.org/archive/damen/1975/absolutes.htm",
-          "cols": [
-            "the-communist-left"
-          ]
-        },
         {
           "id": "damen-1951-centralised-party-yes-centralism-over-th",
           "title": "Centralised Party, Yes – Centralism over the Party, No!",
@@ -2513,6 +2378,116 @@
           ],
           "slug": "amadeo-bordiga-beyond-the-myth-and-the-rhetoric",
           "edition": "First Published: in 1970, in Bordiga, Beyond the Myth and Rhetoric. Translated: by J. S. Daborn. Hosted with permission.",
+          "lang": "en"
+        },
+        {
+          "id": "damen-1946-bourgeois-violence-and-proletarian-defen",
+          "title": "Bourgeois Violence and Proletarian Defence",
+          "year": "1946",
+          "kind": "hosted",
+          "cols": [
+            "the-communist-left"
+          ],
+          "slug": "bourgeois-violence-and-proletarian-defence",
+          "edition": "First Published: Battaglia Comunista, June 1946. Hosted with permission.",
+          "lang": "en"
+        },
+        {
+          "id": "damen-1952-points-of-disagreement-with-the-1952-pla",
+          "title": "Points of Disagreement with the 1952 \"Platform\" Drafted by Bordiga",
+          "year": "1952",
+          "kind": "hosted",
+          "key": true,
+          "cols": [
+            "the-communist-left"
+          ],
+          "slug": "points-of-disagreement-with-the-1952-platform-drafted-by-bor",
+          "edition": "Originally published: Battaglia Comunista, no. 5, March 1952. English translation: in Bordiga Beyond the Myth, 2016, pp. 68-73. Hosted with permission.",
+          "lang": "en"
+        },
+        {
+          "id": "damen-1953-crisis-of-bordigism-maybe-but-not-a-cris",
+          "title": "Crisis of Bordigism? Maybe, But Not a Crisis of the Italian Left",
+          "year": "1953",
+          "kind": "hosted",
+          "cols": [
+            "the-communist-left"
+          ],
+          "slug": "crisis-of-bordigism-maybe-but-not-a-crisis-of-the-italian-le",
+          "edition": "Originally published: Prometeo, no. 4/5, 1953. English translation: in Bordiga Beyond the Myth, 2016, pp. 75-85. Hosted with permission.",
+          "lang": "en"
+        },
+        {
+          "id": "damen-1966-bologna-1919-a-page-from-history",
+          "title": "Bologna 1919: A Page From History",
+          "year": "1966",
+          "kind": "hosted",
+          "cols": [
+            "the-communist-left"
+          ],
+          "slug": "bologna-1919-a-page-from-history",
+          "edition": ". Hosted with permission.",
+          "lang": "en"
+        },
+        {
+          "id": "damen-1966-we-defend-the-italian-left",
+          "title": "We Defend the Italian Left",
+          "year": "1966",
+          "kind": "hosted",
+          "cols": [
+            "the-communist-left"
+          ],
+          "slug": "we-defend-the-italian-left",
+          "edition": "Originally published: Battaglia Comunista, 1966. English translation: in Bordiga Beyond the Myth, 2016, pp. 105-120. Also online at leftcom. Hosted with permission.",
+          "lang": "en"
+        },
+        {
+          "id": "damen-1972-the-irrational-in-the-world-of-the-super",
+          "title": "The Irrational in the World of the Superstructure",
+          "year": "1972",
+          "kind": "hosted",
+          "cols": [
+            "the-communist-left"
+          ],
+          "slug": "the-irrational-in-the-world-of-the-superstructure",
+          "edition": "Originally published: Prometeo, no. 19-20, first quarter 1973. English translation: in Bordiga Beyond the Myth, 2016, pp. 86-91. Hosted with permission.",
+          "lang": "en"
+        },
+        {
+          "id": "damen-1972-you-can-t-build-the-party-playing-with-p",
+          "title": "You Can't Build the Party Playing with Paradoxes",
+          "year": "1972",
+          "kind": "hosted",
+          "cols": [
+            "the-communist-left"
+          ],
+          "slug": "you-cant-build-the-party-playing-with-paradoxes",
+          "edition": "Published: Prometeo 18, first half 1972. Source: Internationalist Communist Tendency. Hosted with permission.",
+          "lang": "en"
+        },
+        {
+          "id": "damen-1974-axioms-of-revolutionary-theory-and-pract",
+          "title": "Axioms of Revolutionary Theory and Practice",
+          "year": "1974",
+          "kind": "hosted",
+          "key": true,
+          "cols": [
+            "the-communist-left"
+          ],
+          "slug": "axioms-of-revolutionary-theory-and-practice",
+          "edition": "Originally published: Prometeo, no. 21/22, first quarter 1974. English translation: in Bordiga Beyond the Myth, 2016, pp. 92-98. Hosted with permission.",
+          "lang": "en"
+        },
+        {
+          "id": "damen-1975-the-absolutes-of-neo-idealism",
+          "title": "The \"Absolutes\" of Neo-Idealism",
+          "year": "1975",
+          "kind": "hosted",
+          "cols": [
+            "the-communist-left"
+          ],
+          "slug": "the-absolutes-of-neo-idealism",
+          "edition": "Originally published: Prometeo, no. 23, second quarter 1975. English translation: in Bordiga Beyond the Myth, 2016, pp. 99-104. Hosted with permission.",
           "lang": "en"
         }
       ]
@@ -2998,30 +2973,34 @@
           "id": "bordiga-1958-original-content",
           "title": "The Original Content of the Communist Programme",
           "year": "1958",
-          "kind": "link",
-          "url": "https://www.marxists.org/archive/bordiga/works/1958/marxism-property.htm",
+          "kind": "hosted",
           "cols": [
             "the-communist-left"
           ],
           "with": [
             "bordiga"
-          ]
+          ],
+          "slug": "the-original-content-of-the-communist-programme",
+          "edition": "First published in Italian as \"Contenuto originale del programma comunista...\" in Il Programma Comunista nos. 21 and 22, November-December 1958. Translated by AnythingForProximity. Hosted with permission.",
+          "lang": "en"
         },
         {
           "id": "bordiga-1965-naples-theses",
           "title": "The Naples Theses",
           "subtitle": "Theses on the Historic Task, Action and Structure of the World Communist Party",
           "year": "1965",
-          "kind": "link",
+          "kind": "hosted",
           "key": true,
-          "url": "https://www.international-communist-party.org/BasicTexts/English/65Naples.htm",
           "cols": [
             "the-programme",
             "the-communist-left"
           ],
           "with": [
             "bordiga"
-          ]
+          ],
+          "slug": "the-naples-theses",
+          "edition": "Theses presented at the general meeting in Naples, 17-18 July 1965. Il Programma Comunista no. 14, 1965. Hosted with permission.",
+          "lang": "en"
         }
       ]
     },

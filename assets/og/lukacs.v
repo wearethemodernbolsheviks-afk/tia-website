@@ -1,1 +1,0 @@
-2|Georg Lukács|1885 — 1971 · BUDAPEST|1796673955

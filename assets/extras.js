@@ -142,9 +142,9 @@
     dlg.innerHTML = '<div class="ex-box"><div class="ex-hd"><b>Display and language</b><button type="button" class="ex-x" aria-label="Close">×</button></div>' +
       '<p class="ex-l">Theme</p><div class="ex-row" data-g="theme">' + THEMES.map(function (t) { return '<button type="button" data-v="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>' +
       '<p class="ex-l">Font</p><div class="ex-row" data-g="font"><button type="button" data-v="grid">Monogrid</button><button type="button" data-v="plain" class="ex-plain">Plain</button></div>' +
-      '<p class="ex-l">Hidden themes · ' + found().length + ' of ' + EGGS.length + ' found</p><div class="ex-row" data-g="theme">' + EGGS.map(function (e) {
-        return found().indexOf(e[0]) >= 0 ? '<button type="button" data-v="' + e[0] + '" class="ex-egg ex-egg-' + e[0] + '" data-no-tr>' + esc(e[1]) + '</button>' : '<span class="ex-lock" title="' + esc(e[3]) + '">?</span>';
-      }).join('') + '</div><ul class="ex-hints">' + EGGS.filter(function (e) { return found().indexOf(e[0]) < 0; }).map(function (e) { return '<li>' + esc(e[3]) + '</li>'; }).join('') + '</ul>' +
+      '<p class="ex-l">More themes · ' + EGGS.length + '</p><div class="ex-row" data-g="theme">' + EGGS.map(function (e) {
+        return '<button type="button" data-v="' + e[0] + '" class="ex-egg ex-egg-' + e[0] + '" data-no-tr>' + esc(e[1]) + '</button>';
+      }).join('') + '</div><p class="ex-hints" style="list-style:none">Every theme is open to everyone now. The old secret codes still work, if you know them.</p>' +
       '<p class="ex-l">Language</p><div class="ex-row" data-g="lang">' + Object.keys(LANGS).map(function (k) { return '<button type="button" data-v="' + k + '" lang="' + k + '" data-no-tr>' + LANGS[k] + '</button>'; }).join('') + '</div>' +
       '<p class="ex-note">Menus and buttons change language; the texts stay as they are.</p>' +
       '<p class="ex-l">Keyboard shortcuts</p><dl class="ex-keys">' + KEYS.map(function (k) { return '<dt><kbd>' + k[0].split(' ').join('</kbd> <kbd>') + '</kbd></dt><dd>' + esc(k[1]) + '</dd>'; }).join('') + '</dl></div>';
