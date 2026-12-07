@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The class struggle monitor · Spectre · TIA</title>
+<meta name="description" content="Strike waves in the US since 1947, every strike notice from 1984 to 2020 on a map, union membership by state, and the wage share since 1950.">
+<link rel="canonical" href="https://invariancetech.info/spectre/strikes/">
+<meta name="theme-color" content="#000000">
+<script>try{var m=document.cookie.match(/(?:^|; )tia-ui=([^;]*)/),u=JSON.parse(localStorage.getItem('tia-ui')||(m?decodeURIComponent(m[1]):'{}'));if(u.theme&&u.theme!=='dark')document.documentElement.setAttribute('data-theme',u.theme);if(u.font==='plain')document.documentElement.setAttribute('data-font','plain')}catch(e){}</script>
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon_32.png?v=3">
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon_512.png?v=3">
+<link rel="apple-touch-icon" href="/assets/favicon_180.png?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="TIA Archive: new texts" href="/feed.xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TIA">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Technical Invariance Authority">
+<meta property="og:title" content="The class struggle monitor · Spectre · TIA">
+<meta property="og:description" content="Strike waves in the US since 1947, every strike notice from 1984 to 2020 on a map, union membership by state, and the wage share since 1950.">
+<meta property="og:url" content="https://invariancetech.info/spectre/strikes/">
+<meta property="og:image" content="https://invariancetech.info/assets/og_tia_v2.png">
+<link rel="alternate" type="application/rss+xml" title="TIA Dispatches" href="https://technicalinvariance.substack.com/feed">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Invariance_Tech">
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=1">
+<link rel="stylesheet" href="/assets/deco.css?v=f328257c">
+<link rel="stylesheet" href="/assets/study.css?v=f832d1a4">
+<style>
+
+.ab-wrap { max-width: 1100px; margin: 0 auto; }
+.ab-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; margin-top: 26px; }
+.ab-card { background: #0D0D0D; border: 1px solid #262626; padding: 26px 26px 28px; background-image: linear-gradient(135deg, var(--c, var(--red)) 0 10px, transparent 10px); background-repeat: no-repeat; }
+.ab-card h3 { margin: 0 0 10px; font-size: 26px; line-height: 1.1; color: #FFFFFF; }
+.ab-card .k { display: block; margin-bottom: 14px; font-family: var(--mono); font-size: 12px; color: var(--c, var(--red)); }
+.ab-card p, .ab-prose p { margin: 0 0 12px; font-family: var(--serif); font-weight: 500; font-size: 18px; line-height: 1.6; color: #D9D2C9; }
+.ab-card p:last-child, .ab-prose p:last-child { margin-bottom: 0; }
+.ab-prose { max-width: 44em; margin-top: 22px; }
+.ab-prose a, .ab-card a { color: #FFFFFF; border-bottom: 1px solid #4A403C; }
+.ab-prose a:hover, .ab-card a:hover { border-color: #FFFFFF; }
+.ab-look { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 26px; }
+.ab-look figure { margin: 0; background: #0D0D0D; border: 1px solid #262626; }
+.ab-look .sw { position: relative; height: 150px; overflow: hidden; border-bottom: 1px solid #262626; background: #000000; }
+.ab-look figcaption { padding: 20px 22px 24px; }
+.ab-look figcaption b { display: block; margin-bottom: 8px; font-family: var(--head); font-weight: 500; font-size: 22px; color: #FFFFFF; }
+.ab-look figcaption span { display: block; font-family: var(--serif); font-weight: 500; font-size: 17px; line-height: 1.55; color: #D9D2C9; }
+.sw-poster { background: #FF2A2A !important; }
+.sw-poster i { position: absolute; background: #000000; }
+.sw-poster i:nth-child(1) { left: -10%; top: 58%; width: 120%; height: 26px; transform: rotate(-14deg); }
+.sw-poster i:nth-child(2) { left: 18%; top: 14%; width: 70px; height: 70px; border-radius: 50%; background: #FF2A2A; }
+.sw-poster i:nth-child(3) { right: 12%; top: 0; width: 18px; height: 100%; transform: skewX(-18deg); }
+.sw-pulsar img { position: absolute; left: 50%; top: 50%; width: 230px; max-width: none; transform: translate(-50%, -50%); opacity: 0.95; }
+.sw-cut img { position: absolute; left: 50%; top: 50%; width: 120px; transform: translate(-50%, -50%); }
+.ab-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+@media (max-width: 900px) { .ab-grid, .ab-look { grid-template-columns: minmax(0, 1fr); } }
+
+.sp-wrap { max-width: 1320px; margin: 0 auto; padding: 0 20px 40px }
+.sp-top { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 10px }
+.sp-search { position: relative; flex: 1 1 320px }
+#sp-q { width: 100%; box-sizing: border-box; background: #050505; color: #EDE6DC; border: 1px solid #333; padding: 12px 14px 12px 38px; font: 500 16px/1.2 Archivo, 'Helvetica Neue', Arial, sans-serif; border-radius: 2px }
+#sp-q:focus { outline: none; border-color: #FF2A2A; box-shadow: 0 0 0 1px #FF2A2A, 0 0 24px rgba(255,42,42,.25) }
+.sp-search::before { content: '⌕'; position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: #FF2A2A; font-size: 18px }
+#sp-res { position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 4px); background: #0A0A0A; border: 1px solid #333; max-height: 360px; overflow: auto; margin: 0; padding: 4px 0; list-style: none; box-shadow: 0 18px 40px rgba(0,0,0,.6) }
+#sp-res li { padding: 0 !important; margin: 0 }
+#sp-res li::before, .sp-dos li::before, #sp-board li::before { display: none !important }
+#sp-res button { all: unset; box-sizing: border-box; width: 100%; display: flex; gap: 10px; align-items: center; padding: 9px 12px; color: #EDE6DC; cursor: pointer; font: 500 15px Archivo, 'Helvetica Neue', Arial, sans-serif }
+#sp-res button:hover, #sp-res button:focus-visible { background: #1A0A0A }
+#sp-res small { margin-left: auto; font: 11px 'JetBrains Mono', monospace; color: #D9605A; letter-spacing: .04em; white-space: nowrap }
+#sp-res i, .sp-dos li i, #sp-board i { flex: none; width: 8px; height: 8px; border-radius: 50%; display: inline-block }
+.sp-count { font: 12px 'JetBrains Mono', monospace; color: #D9605A; letter-spacing: .06em; text-transform: uppercase }
+#sp-bt { background: #FF6B3D; color: #000; border: 0; font: 700 13px 'JetBrains Mono', monospace; padding: 12px 14px; cursor: pointer; letter-spacing: .06em; text-transform: uppercase }
+#sp-bt b { background: #000; color: #FF6B3D; padding: 1px 6px; margin-left: 6px }
+.sp-types { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px }
+.sp-types button { background: transparent; border: 1px solid #2A2A2A; color: #B8ADA6; font: 12px 'JetBrains Mono', monospace; padding: 5px 9px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center }
+.sp-types button[aria-pressed="true"] { border-color: #EDE6DC; color: #EDE6DC; background: #151515 }
+.sp-types i { width: 8px; height: 8px; border-radius: 50%; display: inline-block }
+.sp { display: grid; grid-template-columns: 1fr 380px; gap: 12px; align-items: stretch }
+.sp-stage { position: relative; height: 70vh; min-height: 460px; background: radial-gradient(ellipse at 50% 45%, #140707 0%, #050505 60%, #000 100%); border: 1px solid #222; overflow: hidden; touch-action: none }
+.sp-stage::before { content: ''; position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 48px 48px }
+.sp-stage::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px); mix-blend-mode: multiply }
+#sp-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab }
+.sp-hud { position: absolute; z-index: 2; left: 12px; right: 12px; top: 10px; display: flex; justify-content: space-between; align-items: center; font: 11px 'JetBrains Mono', monospace; color: #D9605A; letter-spacing: .1em; text-transform: uppercase; pointer-events: none }
+.sp-hud b { color: #FF2A2A; font-weight: 500 }
+.sp-hud b::before { content: '●'; margin-right: 6px; animation: sp-blink 1.6s steps(2) infinite }
+@keyframes sp-blink { 50% { opacity: .2 } }
+.sp-hud button { pointer-events: auto; background: rgba(0,0,0,.6); color: #EDE6DC; border: 1px solid #333; font: inherit; padding: 5px 9px; cursor: pointer; letter-spacing: .1em; text-transform: uppercase }
+.sp-help { position: absolute; z-index: 2; left: 12px; bottom: 10px; font: 11px 'JetBrains Mono', monospace; color: #5E5450; pointer-events: none }
+.sp-dos { background: #070707; border: 1px solid #222; border-top: 2px solid #FF2A2A; padding: 16px 18px; height: 70vh; min-height: 460px; overflow: auto; box-sizing: border-box }
+.sp-dos h2 { font: 800 26px/1.1 Archivo, 'Helvetica Neue', Arial, sans-serif; margin: 6px 0 8px; color: #F5EFE6 }
+.sp-t { font: 11px 'JetBrains Mono', monospace; letter-spacing: .12em; text-transform: uppercase; display: inline-flex; gap: 6px; align-items: center }
+.sp-meta { font: 12px 'JetBrains Mono', monospace; color: #D9605A; margin: 0 0 10px }
+.sp-d { color: #D6CEC6; line-height: 1.55; margin: 0 0 12px }
+.sp-facts { list-style: none; margin: 0 0 14px !important; padding: 0; display: grid; gap: 0 }
+.sp-facts li { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0 !important; border-bottom: 1px solid #161616; font-size: 14px }
+.sp-facts span { font: 11px 'JetBrains Mono', monospace; color: #D9605A; text-transform: uppercase; letter-spacing: .06em; padding-top: 2px }
+.sp-facts b { color: #EDE6DC; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums }
+.sp-acts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px }
+.sp-acts .dk-btn { padding: 8px 12px; font-size: 13px }
+.sp-dos details { border-top: 1px solid #1E1E1E; padding: 8px 0 }
+.sp-dos summary { cursor: pointer; font: 12px 'JetBrains Mono', monospace; color: #B8ADA6; text-transform: uppercase; letter-spacing: .08em }
+.sp-dos ul { list-style: none; margin: 6px 0 0; padding: 0 }
+.sp-dos li { padding: 0 !important; font-size: 14px }
+.sp-dos li button { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: grid; grid-template-columns: 8px auto 1fr; column-gap: 8px; align-items: baseline; padding: 5px 4px; color: #EDE6DC; border-bottom: 1px solid #141414; line-height: 1.4 }
+.sp-dos li button:hover, .sp-dos li button:focus-visible { background: #140808; color: #fff }
+.sp-dos li button i { align-self: center }
+.sp-dos li button small { font: 11px 'JetBrains Mono', monospace; color: #D9605A }
+.sp-dos li button em { grid-column: 2 / -1; font-style: normal; color: #D9605A; font-size: 13px }
+.sp-dos li.none { color: #5E5450; padding: 5px 4px !important }
+.sp-pass li a { color: #EDE6DC; text-decoration: none; display: block }
+.sp-pass { margin-top: 12px }
+.sp-pass h3 { font: 700 15px Archivo, 'Helvetica Neue', Arial, sans-serif; margin: 6px 0 }
+.sp-pass li { border-left: 2px solid #B48CFF; padding: 6px 0 6px 10px !important; margin: 0 0 8px; color: #CFC6BE; line-height: 1.5 }
+.sp-x { background: transparent; border: 1px dashed #B48CFF; color: #B48CFF; font: 12px 'JetBrains Mono', monospace; padding: 8px 10px; cursor: pointer; width: 100%; text-align: left }
+.sp-x:hover { background: rgba(180,140,255,.08) }
+.sp-n { color: #D9605A; font-size: 13px; line-height: 1.5 }
+.sp-under { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; margin-top: 12px }
+.sp-under > div { background: #070707; border: 1px solid #222; padding: 12px 14px; min-width: 0 }
+.sp-under h3 { margin: 0 0 8px; font: 11px 'JetBrains Mono', monospace; color: #D9605A; letter-spacing: .12em; text-transform: uppercase }
+#sp-tl { overflow-x: auto }
+#sp-map { width: 100%; height: 200px; display: block }
+.sp-bw { background: #0B0603; border: 1px solid #3A1D10; border-left: 3px solid #FF6B3D; padding: 14px 16px; margin: 0 0 12px }
+.sp-bw h3 { margin: 0 0 6px; font: 800 18px Archivo, 'Helvetica Neue', Arial, sans-serif }
+#sp-board ul { list-style: none; padding: 0; margin: 8px 0; display: flex; flex-wrap: wrap; gap: 8px }
+#sp-board li { background: #140A05; border: 1px solid #3A1D10; padding: 4px 6px !important; display: flex; gap: 6px; align-items: center; font-size: 14px }
+#sp-board li button { all: unset; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; color: #EDE6DC }
+#sp-board li button[data-unpin] { color: #D9605A; padding: 0 4px }
+#sp-board li button:hover { color: #FF6B3D }
+.sp-why { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 18px 0 }
+.sp-why div { border: 1px solid #1E1E1E; padding: 14px; background: #060606 }
+.sp-why b { display: block; font: 11px 'JetBrains Mono', monospace; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 6px }
+.sp-why p { margin: 0; color: #CFC6BE; line-height: 1.5; font-size: 15px }
+@media (max-width: 900px) { .sp { grid-template-columns: 1fr } .sp-stage { height: 56vh; min-height: 340px } .sp-dos { height: auto; max-height: none } .sp-under { grid-template-columns: 1fr } }
+
+#ck-app { display: grid; grid-template-columns: 1fr 400px; gap: 12px; align-items: stretch; scroll-margin-top: 80px }
+.ck-left { position: relative; display: flex; flex-direction: column; min-width: 0 }
+.ck-stage { flex: 1; position: relative; background: radial-gradient(ellipse at 50% 40%, #120814 0%, #050307 65%, #000 100%); border: 1px solid #221A26; min-height: 520px; overflow: hidden }
+.ck-stage::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,.2) 0 1px, transparent 1px 3px) }
+#ck-map { position: absolute; inset: 0; width: 100%; height: 100%; display: block }
+.ck-hud { position: absolute; z-index: 2; top: 10px; left: 12px; right: 12px; display: flex; justify-content: space-between; font: 11px 'JetBrains Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: #D9605A; pointer-events: none }
+.ck-hud b { color: #FF4FA3; font-weight: 500 }
+.ck-hud b::before { content: '◉ '; }
+.ck-pick { position: absolute; z-index: 3; left: 12px; bottom: 12px; display: flex; flex-wrap: wrap; gap: 6px }
+.ck-pick select { background: rgba(0,0,0,.75); color: #EDE6DC; border: 1px solid #3A2A40; font: 13px 'JetBrains Mono', monospace; padding: 8px 10px; max-width: 46vw }
+.ck-pick select:focus { outline: none; border-color: #FF4FA3 }
+#ck-read { background: #07040A; border: 1px solid #221A26; border-top: 2px solid #FF4FA3; padding: 16px 18px; max-height: 720px; overflow: auto }
+.ck-kick { font: 11px 'JetBrains Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: #FF4FA3; margin: 0 }
+#ck-read h2 { font: 800 26px/1.1 Archivo, 'Helvetica Neue', Arial, sans-serif; margin: 6px 0 10px; color: #F5EFE6 }
+#ck-read h2 span { display: block; font-size: 15px; font-weight: 500; color: #7FE3FF; margin-top: 4px }
+.ck-big { color: #CFC6BE; margin: 0 0 12px; line-height: 1.45 }
+.ck-big b { display: block; font: 900 clamp(38px, 5vw, 56px)/1 Archivo, 'Helvetica Neue', Arial, sans-serif; color: #FF4FA3; text-shadow: none; font-variant-numeric: tabular-nums; margin-bottom: 4px }
+.ck-chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 0 0 14px }
+.ck-chips div { border: 1px solid #221A26; padding: 8px; background: #0B0710 }
+.ck-chips b { display: block; font: 800 20px Archivo, 'Helvetica Neue', Arial, sans-serif; color: #F5EFE6 }
+.ck-chips span { display: block; font: 10px/1.3 'JetBrains Mono', monospace; color: #D9605A; margin-top: 3px }
+#ck-read h3, .ck-sec h3 { font: 11px 'JetBrains Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: #D9605A; margin: 12px 0 6px }
+.ck-bars { list-style: none; padding: 0; margin: 0 }
+.ck-bars li { display: grid; grid-template-columns: 130px 1fr 66px; gap: 8px; align-items: center; padding: 3px 0 !important; font-size: 13px }
+.ck-bars li::before, #ck-board li::before { display: none !important }
+.ck-bars span { color: #CFC6BE; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.ck-bars i { display: block; height: 8px; background: #140E18 }
+.ck-bars i b { display: block; height: 100% }
+.ck-bars em { font: normal 11px 'JetBrains Mono', monospace; color: #D9605A; text-align: right }
+.ck-wide li { grid-template-columns: 220px 1fr 60px }
+.ck-n { color: #A59A93; font-size: 14px; line-height: 1.55 }
+.ck-n a { color: #7FE3FF }
+.ck-sec { margin: 28px 0 }
+#ck-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px }
+#ck-tabs button { background: transparent; border: 1px solid #2A2030; color: #B8ADA6; font: 12px 'JetBrains Mono', monospace; padding: 7px 10px; cursor: pointer; text-transform: uppercase; letter-spacing: .06em }
+#ck-tabs button[aria-pressed="true"] { border-color: #FF4FA3; color: #FF4FA3; background: rgba(255,79,163,.07) }
+#ck-board { list-style: none; padding: 0; margin: 0; columns: 2; column-gap: 16px }
+#ck-board li { break-inside: avoid; padding: 0 !important }
+#ck-board button { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: grid; grid-template-columns: 26px 1fr 90px 64px; gap: 8px; align-items: center; padding: 7px 6px; border-bottom: 1px solid #16101A }
+#ck-board button:hover, #ck-board button[aria-current="true"] { background: #120A14 }
+#ck-board button[aria-current="true"] .ck-i { color: #FF4FA3 }
+.ck-i { font: 11px 'JetBrains Mono', monospace; color: #5E5450 }
+.ck-nm { font-size: 14px; color: #EDE6DC; line-height: 1.25 } .ck-nm small { display: block; color: #7FE3FF; font-size: 12px }
+#ck-board i { display: block; height: 6px; background: #140E18 } #ck-board i b { display: block; height: 100%; background: linear-gradient(90deg, #7FE3FF, #FF4FA3) }
+#ck-board em { font: normal 12px 'JetBrains Mono', monospace; color: #CFC6BE; text-align: right }
+.ck-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px }
+.ck-two > div { background: #060408; border: 1px solid #1E1622; padding: 14px 16px; min-width: 0 }
+.ck-two h3 { font: 800 18px Archivo, 'Helvetica Neue', Arial, sans-serif !important; color: #F5EFE6 !important; text-transform: none !important; letter-spacing: 0 !important; margin: 0 0 4px !important }
+.ck-two svg { width: 100%; height: auto; display: block } .ck-two svg text { font-family: 'JetBrains Mono', monospace }
+@media (max-width: 960px) { #ck-app { grid-template-columns: minmax(0, 1fr) } .ck-stage { min-height: 0; aspect-ratio: 1.6; flex: none } .ck-pick { position: static; margin-top: 8px } .ck-pick select { flex: 1; max-width: none } .ck-hud span { display: none } #ck-read { max-height: none } #ck-board { columns: 1 } .ck-two { grid-template-columns: 1fr } .ck-wide li { grid-template-columns: 150px 1fr 54px } }
+@media (max-width: 480px) { .dk-hero .dk-h1 { font-size: 15vw } }
+
+.cs-mon { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin: 0 0 12px }
+.cs-mon div { background: #070505; border: 1px solid #221616; border-left: 3px solid var(--c, #FF2A2A); padding: 12px 14px; position: relative; overflow: hidden }
+.cs-mon div::after { content: ''; position: absolute; top: 10px; right: 10px; width: 7px; height: 7px; border-radius: 50%; background: var(--c, #FF2A2A); box-shadow: 0 0 10px var(--c, #FF2A2A); animation: sp-blink 2s steps(2) infinite }
+.cs-mon b { display: block; font: 900 clamp(26px, 3.6vw, 40px)/1 Archivo, 'Helvetica Neue', Arial, sans-serif; color: #F5EFE6; font-variant-numeric: tabular-nums }
+.cs-mon span { display: block; font: 11px/1.4 'JetBrains Mono', monospace; color: #D9605A; letter-spacing: .06em; text-transform: uppercase; margin-top: 8px }
+#cs-tick { overflow: hidden; border-top: 1px solid #2A1414; border-bottom: 1px solid #2A1414; background: #0A0404; padding: 8px 0; margin: 0 0 24px; font: 12px 'JetBrains Mono', monospace; color: #CFC6BE; white-space: nowrap; mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent) }
+#cs-tick > div { display: inline-block; animation: cs-scroll 160s linear infinite }
+#cs-tick:hover > div { animation-play-state: paused }
+#cs-tick span { margin-right: 34px } #cs-tick b { color: #FF2A2A; font-weight: 500 } #cs-tick em { color: #F2C14E; font-style: normal }
+@keyframes cs-scroll { to { transform: translateX(-50%) } }
+@media (prefers-reduced-motion: reduce) { #cs-tick > div { animation: none } }
+.cs-box { background: #060404; border: 1px solid #1E1414; padding: 16px 18px; margin: 0 0 18px; position: relative }
+.cs-box h2 { margin: 0 0 4px } .cs-box > p { color: #A59A93; max-width: 820px; line-height: 1.55 }
+.cs-waves svg { width: 100%; height: auto; display: block } .cs-waves svg text { font-family: 'JetBrains Mono', monospace }
+.cs-waves rect.b:hover { fill: #FFF }
+#cs-stage { position: relative; aspect-ratio: 1.75; background: radial-gradient(ellipse at 50% 45%, #170909, #050202 70%); border: 1px solid #2A1414; overflow: hidden }
+#cs-stage::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px) }
+#cs-map { position: absolute; inset: 0; width: 100%; height: 100%; display: block }
+.cs-clock { position: absolute; z-index: 2; left: 14px; top: 10px; pointer-events: none; font-family: 'JetBrains Mono', monospace }
+.cs-clock b { display: block; font: 900 clamp(34px, 6vw, 72px)/1 Archivo, 'Helvetica Neue', Arial, sans-serif; color: #F5EFE6; letter-spacing: -.02em; font-variant-numeric: tabular-nums }
+.cs-clock span { font-size: 12px; color: #FF2A2A; letter-spacing: .12em; text-transform: uppercase }
+.cs-count { position: absolute; z-index: 2; right: 14px; top: 12px; text-align: right; font: 11px 'JetBrains Mono', monospace; color: #D9605A; text-transform: uppercase; letter-spacing: .08em; pointer-events: none }
+.cs-count b { display: block; font: 800 22px Archivo, 'Helvetica Neue', Arial, sans-serif; color: #F5EFE6; letter-spacing: 0 }
+#cs-tip { position: absolute; z-index: 4; background: #0B0505; border: 1px solid #FF2A2A; padding: 8px 10px; max-width: 250px; font-size: 13px; pointer-events: none }
+#cs-tip b { display: block; color: #F5EFE6 } #cs-tip span { display: block; font: 11px 'JetBrains Mono', monospace; color: #A59A93; margin-top: 2px }
+.cs-ctl { display: flex; gap: 10px; align-items: center; margin: 10px 0 }
+#cs-play { background: #FF2A2A; color: #000; border: 0; font: 700 13px 'JetBrains Mono', monospace; padding: 9px 16px; text-transform: uppercase; letter-spacing: .08em; cursor: pointer; min-width: 110px }
+#cs-slider { flex: 1; accent-color: #FF2A2A }
+.cs-chips { display: flex; flex-wrap: wrap; gap: 6px }
+.cs-chips button { background: transparent; border: 1px solid #2A2020; color: #CFC6BE; font: 12px 'JetBrains Mono', monospace; padding: 5px 9px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center }
+.cs-chips button i { width: 8px; height: 8px; border-radius: 50%; background: var(--c) }
+.cs-chips button[aria-pressed="false"] { opacity: .35 }
+.cs-two { display: grid; grid-template-columns: 1fr 1.35fr; gap: 18px; margin: 0 0 18px }
+.cs-two > div { background: #060404; border: 1px solid #1E1414; padding: 16px 18px; min-width: 0 }
+.cs-two svg { width: 100%; height: auto; display: block } .cs-two svg text { font-family: 'JetBrains Mono', monospace }
+#cs-tiles g { cursor: default } #cs-tiles g:focus rect, #cs-tiles g:hover rect { stroke: #fff; stroke-width: 2 }
+.cs-tbl { width: 100%; border-collapse: collapse; font-size: 14px }
+.cs-tbl th { text-align: left; font: 11px 'JetBrains Mono', monospace; color: #D9605A; text-transform: uppercase; letter-spacing: .06em; padding: 6px 8px; border-bottom: 1px solid #2A1414 }
+.cs-tbl td { padding: 7px 8px; border-bottom: 1px solid #151010; vertical-align: top } .cs-tbl td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap }
+.cs-tbl small { display: block; color: #D9605A; font-size: 12px } .cs-tbl a { color: #FF6B3D }
+@media (max-width: 900px) { .cs-two { grid-template-columns: 1fr } #cs-stage { aspect-ratio: 1.3 } .cs-count { top: auto; bottom: 10px } .cs-tbl .h { display: none } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="dk-page">
+<header class="dk-head">
+  <nav aria-label="Main" class="dk-nav">
+    <div class="dk-nl" id="dk-menu-l"><a href="/archive/" style="--c: #FF2A2A"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">I</span>Archive</a><a href="/atlas/" style="--c: #F2C14E"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">II</span>Atlas</a><a href="/toolkit/" style="--c: #FF6B3D"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">III</span>Tools</a><span class="tri" aria-hidden="true"></span></div>
+    <a class="dk-logo" href="/"><img src="/assets/emblem_globe.webp" alt="" width="54" height="28"><span>Technical Invariance Authority</span></a>
+    <div class="dk-nr" id="dk-menu-r"><span class="tri" aria-hidden="true"></span><a href="/experiments/" aria-current="page" style="--c: #B48CFF"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">IV</span>Experiments</a><a href="/watch/" style="--c: #4DA3FF"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">V</span>Watch</a><a href="/dispatches/" style="--c: #34CFB0"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">VI</span>Dispatches</a><a href="/about/" style="--c: #EDE6DC"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">VII</span>About</a><button type="button" class="dk-find" data-find aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2"/></svg><span>Search</span><kbd>/</kbd></button><a class="dk-get" href="/app/" data-app-link><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><rect x="6" y="2.5" width="12" height="19" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.5 18h3" stroke="currentColor" stroke-width="2"/></svg><span>Get the app</span></a></div>
+    <div class="dk-mob"><button type="button" class="dk-find dk-find-m" data-find aria-label="Search"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2"/></svg></button><button type="button" class="dk-burger" aria-expanded="false" aria-controls="dk-menu-l dk-menu-r" aria-label="Menu"><i></i><i></i><i></i></button></div>
+  </nav>
+</header>
+<div class="dk-bar" aria-hidden="true" inert><a href="/" class="dk-bar-l" tabindex="-1"><img src="/assets/emblem_globe.webp" alt="" width="40" height="21"><span>TIA</span></a><nav><a href="/archive/" tabindex="-1" style="--c: #FF2A2A">Archive</a><a href="/atlas/" tabindex="-1" style="--c: #F2C14E">Atlas</a><a href="/toolkit/" tabindex="-1" style="--c: #FF6B3D">Tools</a><a href="/experiments/" tabindex="-1" style="--c: #B48CFF" class=on>Experiments</a><a href="/watch/" tabindex="-1" style="--c: #4DA3FF">Watch</a><a href="/dispatches/" tabindex="-1" style="--c: #34CFB0">Dispatches</a><a href="/about/" tabindex="-1" style="--c: #EDE6DC">About</a><button type="button" class="dk-find" data-find tabindex="-1"><span>Search</span><kbd>/</kbd></button></nav></div>
+<div class="dk-pal" id="dk-pal" role="dialog" aria-modal="true" aria-label="Search everything" hidden><div class="dk-pal-in">
+  <div class="dk-pal-q"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2"/></svg><input type="search" placeholder="Search authors, works, events, territories" aria-label="Search everything" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+  <ul class="dk-pal-r" role="listbox" aria-label="Results"></ul>
+  <p class="dk-pal-f"><span>↑ ↓ to move · Enter to open</span><a data-full href="/archive/">Search inside the full texts →</a></p>
+</div></div>
+<main id="main">
+<div class="dk-main">
+  <section class="dk-hero" style="padding-bottom: 18px">
+    <p class="dk-kick" style="color: #FF2A2A"><i class="dm" aria-hidden="true" style="--c: #FF2A2A"></i>Experiments · Spectre<i class="dm" aria-hidden="true" style="--c: #FF2A2A"></i></p>
+    <h1 class="dk-h1">The class struggle monitor</h1>
+    <p class="dk-lede">Every strike is somebody deciding they've had enough. Put enough of them on one screen and you can see the tide: when it came in, when it went out, and the first signs it's turning again.</p>
+  </section>
+  <div class="sp-wrap" id="cs-app">
+    <div class="cs-mon"><div style="--c: #FF2A2A"><b>30</b><span>major strikes began in 2023, up from 23 the year before</span></div><div style="--c: #F2C14E"><b>464k</b><span>workers out in those 2023 strikes</span></div><div style="--c: #B48CFF"><b>470</b><span>in 1952, the busiest year on record</span></div><div style="--c: #34CFB0"><b>10.8%</b><span>of US workers in a union, 2020</span></div><div style="--c: #4DA3FF"><b>60%</b><span>of US output paid out as wages in 2019, down from 65% in 1970</span></div></div>
+    <div id="cs-tick" aria-label="Recent major strikes"></div>
+
+    <section class="cs-box cs-waves">
+      <h2 class="dk-h2">Strike waves, 1947–2023</h2>
+      <p>Every year's major strikes and lockouts in the United States, meaning the ones with a thousand or more workers. The 1950s and 1970s averaged 352 and 289 a year. By the 2010s it was 15. The floor came in 2009, with 5. Then teachers, nurses, car workers and actors started walking out again. Red bars count the strikes; the gold line is how many people were on them.</p>
+      <svg viewBox="0 0 1100 360" role="img" aria-label="Major US work stoppages each year, 1947 to 2023"><defs><linearGradient id="cs-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF2A2A"/><stop offset="1" stop-color="#5A0A0A"/></linearGradient></defs><line x1="46" x2="1090" y1="330.0" y2="330.0" stroke="#1C1414"/><text x="40" y="334.0" fill="#5E5450" font-size="10" text-anchor="end">0</text><line x1="46" x2="1090" y1="278.5" y2="278.5" stroke="#1C1414"/><text x="40" y="282.5" fill="#5E5450" font-size="10" text-anchor="end">100</text><line x1="46" x2="1090" y1="227.0" y2="227.0" stroke="#1C1414"/><text x="40" y="231.0" fill="#5E5450" font-size="10" text-anchor="end">200</text><line x1="46" x2="1090" y1="175.5" y2="175.5" stroke="#1C1414"/><text x="40" y="179.5" fill="#5E5450" font-size="10" text-anchor="end">300</text><line x1="46" x2="1090" y1="124.0" y2="124.0" stroke="#1C1414"/><text x="40" y="128.0" fill="#5E5450" font-size="10" text-anchor="end">400</text><rect class="b" x="47.0" y="191.0" width="11.6" height="139.0" fill="url(#cs-g)"><title>1947: 270 major strikes and lockouts, 1,629 thousand workers</title></rect><rect class="b" x="60.6" y="203.9" width="11.6" height="126.1" fill="url(#cs-g)"><title>1948: 245 major strikes and lockouts, 1,435 thousand workers</title></rect><rect class="b" x="74.1" y="195.1" width="11.6" height="134.9" fill="url(#cs-g)"><title>1949: 262 major strikes and lockouts, 2,537 thousand workers</title></rect><rect class="b" x="87.7" y="111.7" width="11.6" height="218.3" fill="url(#cs-g)"><title>1950: 424 major strikes and lockouts, 1,698 thousand workers</title></rect><text x="93.5" y="350" fill="#D9605A" font-size="11" text-anchor="middle">1950</text><rect class="b" x="101.2" y="116.3" width="11.6" height="213.7" fill="url(#cs-g)"><title>1951: 415 major strikes and lockouts, 1,462 thousand workers</title></rect><rect class="b" x="114.8" y="88.0" width="11.6" height="242.0" fill="url(#cs-g)"><title>1952: 470 major strikes and lockouts, 2,746 thousand workers</title></rect><rect class="b" x="128.4" y="105.0" width="11.6" height="225.0" fill="url(#cs-g)"><title>1953: 437 major strikes and lockouts, 1,623 thousand workers</title></rect><rect class="b" x="141.9" y="193.6" width="11.6" height="136.4" fill="url(#cs-g)"><title>1954: 265 major strikes and lockouts, 1,075 thousand workers</title></rect><rect class="b" x="155.5" y="143.1" width="11.6" height="186.9" fill="url(#cs-g)"><title>1955: 363 major strikes and lockouts, 2,055 thousand workers</title></rect><rect class="b" x="169.0" y="182.2" width="11.6" height="147.8" fill="url(#cs-g)"><title>1956: 287 major strikes and lockouts, 1,370 thousand workers</title></rect><rect class="b" x="182.6" y="186.3" width="11.6" height="143.7" fill="url(#cs-g)"><title>1957: 279 major strikes and lockouts, 887 thousand workers</title></rect><rect class="b" x="196.1" y="159.1" width="11.6" height="170.9" fill="url(#cs-g)"><title>1958: 332 major strikes and lockouts, 1,587 thousand workers</title></rect><rect class="b" x="209.7" y="203.9" width="11.6" height="126.1" fill="url(#cs-g)"><title>1959: 245 major strikes and lockouts, 1,381 thousand workers</title></rect><rect class="b" x="223.3" y="215.7" width="11.6" height="114.3" fill="url(#cs-g)"><title>1960: 222 major strikes and lockouts, 896 thousand workers</title></rect><text x="229.0" y="350" fill="#D9605A" font-size="11" text-anchor="middle">1960</text><rect class="b" x="236.8" y="229.6" width="11.6" height="100.4" fill="url(#cs-g)"><title>1961: 195 major strikes and lockouts, 1,031 thousand workers</title></rect><rect class="b" x="250.4" y="221.4" width="11.6" height="108.6" fill="url(#cs-g)"><title>1962: 211 major strikes and lockouts, 793 thousand workers</title></rect><rect class="b" x="263.9" y="236.8" width="11.6" height="93.2" fill="url(#cs-g)"><title>1963: 181 major strikes and lockouts, 512 thousand workers</title></rect><rect class="b" x="277.5" y="203.3" width="11.6" height="126.7" fill="url(#cs-g)"><title>1964: 246 major strikes and lockouts, 1,183 thousand workers</title></rect><rect class="b" x="291.1" y="192.0" width="11.6" height="138.0" fill="url(#cs-g)"><title>1965: 268 major strikes and lockouts, 999 thousand workers</title></rect><rect class="b" x="304.6" y="164.7" width="11.6" height="165.3" fill="url(#cs-g)"><title>1966: 321 major strikes and lockouts, 1,300 thousand workers</title></rect><rect class="b" x="318.2" y="133.8" width="11.6" height="196.2" fill="url(#cs-g)"><title>1967: 381 major strikes and lockouts, 2,192 thousand workers</title></rect><rect class="b" x="331.7" y="128.2" width="11.6" height="201.8" fill="url(#cs-g)"><title>1968: 392 major strikes and lockouts, 1,855 thousand workers</title></rect><rect class="b" x="345.3" y="117.9" width="11.6" height="212.1" fill="url(#cs-g)"><title>1969: 412 major strikes and lockouts, 1,576 thousand workers</title></rect><rect class="b" x="358.8" y="133.8" width="11.6" height="196.2" fill="url(#cs-g)"><title>1970: 381 major strikes and lockouts, 2,468 thousand workers</title></rect><text x="364.6" y="350" fill="#D9605A" font-size="11" text-anchor="middle">1970</text><rect class="b" x="372.4" y="176.6" width="11.6" height="153.4" fill="url(#cs-g)"><title>1971: 298 major strikes and lockouts, 2,516 thousand workers</title></rect><rect class="b" x="386.0" y="201.3" width="11.6" height="128.7" fill="url(#cs-g)"><title>1972: 250 major strikes and lockouts, 975 thousand workers</title></rect><rect class="b" x="399.5" y="166.8" width="11.6" height="163.2" fill="url(#cs-g)"><title>1973: 317 major strikes and lockouts, 1,400 thousand workers</title></rect><rect class="b" x="413.1" y="111.7" width="11.6" height="218.3" fill="url(#cs-g)"><title>1974: 424 major strikes and lockouts, 1,796 thousand workers</title></rect><rect class="b" x="426.6" y="209.0" width="11.6" height="121.0" fill="url(#cs-g)"><title>1975: 235 major strikes and lockouts, 965 thousand workers</title></rect><rect class="b" x="440.2" y="211.1" width="11.6" height="118.9" fill="url(#cs-g)"><title>1976: 231 major strikes and lockouts, 1,519 thousand workers</title></rect><rect class="b" x="453.8" y="176.6" width="11.6" height="153.4" fill="url(#cs-g)"><title>1977: 298 major strikes and lockouts, 1,212 thousand workers</title></rect><rect class="b" x="467.3" y="217.2" width="11.6" height="112.8" fill="url(#cs-g)"><title>1978: 219 major strikes and lockouts, 1,006 thousand workers</title></rect><rect class="b" x="480.9" y="209.0" width="11.6" height="121.0" fill="url(#cs-g)"><title>1979: 235 major strikes and lockouts, 1,021 thousand workers</title></rect><rect class="b" x="494.4" y="233.7" width="11.6" height="96.3" fill="url(#cs-g)"><title>1980: 187 major strikes and lockouts, 795 thousand workers</title></rect><text x="500.2" y="350" fill="#D9605A" font-size="11" text-anchor="middle">1980</text><rect class="b" x="508.0" y="255.3" width="11.6" height="74.7" fill="url(#cs-g)"><title>1981: 145 major strikes and lockouts, 729 thousand workers</title></rect><rect class="b" x="521.5" y="280.6" width="11.6" height="49.4" fill="url(#cs-g)"><title>1982: 96 major strikes and lockouts, 656 thousand workers</title></rect><rect class="b" x="535.1" y="288.3" width="11.6" height="41.7" fill="url(#cs-g)"><title>1983: 81 major strikes and lockouts, 909 thousand workers</title></rect><rect class="b" x="548.7" y="298.1" width="11.6" height="31.9" fill="url(#cs-g)"><title>1984: 62 major strikes and lockouts, 376 thousand workers</title></rect><rect class="b" x="562.2" y="302.2" width="11.6" height="27.8" fill="url(#cs-g)"><title>1985: 54 major strikes and lockouts, 324 thousand workers</title></rect><rect class="b" x="575.8" y="294.5" width="11.6" height="35.5" fill="url(#cs-g)"><title>1986: 69 major strikes and lockouts, 533 thousand workers</title></rect><rect class="b" x="589.3" y="306.3" width="11.6" height="23.7" fill="url(#cs-g)"><title>1987: 46 major strikes and lockouts, 174 thousand workers</title></rect><rect class="b" x="602.9" y="309.4" width="11.6" height="20.6" fill="url(#cs-g)"><title>1988: 40 major strikes and lockouts, 118 thousand workers</title></rect><rect class="b" x="616.5" y="303.7" width="11.6" height="26.3" fill="url(#cs-g)"><title>1989: 51 major strikes and lockouts, 452 thousand workers</title></rect><rect class="b" x="630.0" y="307.3" width="11.6" height="22.7" fill="url(#cs-g)"><title>1990: 44 major strikes and lockouts, 185 thousand workers</title></rect><text x="635.8" y="350" fill="#D9605A" font-size="11" text-anchor="middle">1990</text><rect class="b" x="643.6" y="309.4" width="11.6" height="20.6" fill="url(#cs-g)"><title>1991: 40 major strikes and lockouts, 392 thousand workers</title></rect><rect class="b" x="657.1" y="312.0" width="11.6" height="18.0" fill="url(#cs-g)"><title>1992: 35 major strikes and lockouts, 364 thousand workers</title></rect><rect class="b" x="670.7" y="312.0" width="11.6" height="18.0" fill="url(#cs-g)"><title>1993: 35 major strikes and lockouts, 182 thousand workers</title></rect><rect class="b" x="684.2" y="306.8" width="11.6" height="23.2" fill="url(#cs-g)"><title>1994: 45 major strikes and lockouts, 322 thousand workers</title></rect><rect class="b" x="697.8" y="314.0" width="11.6" height="16.0" fill="url(#cs-g)"><title>1995: 31 major strikes and lockouts, 192 thousand workers</title></rect><rect class="b" x="711.4" y="310.9" width="11.6" height="19.1" fill="url(#cs-g)"><title>1996: 37 major strikes and lockouts, 273 thousand workers</title></rect><rect class="b" x="724.9" y="315.1" width="11.6" height="14.9" fill="url(#cs-g)"><title>1997: 29 major strikes and lockouts, 339 thousand workers</title></rect><rect class="b" x="738.5" y="312.5" width="11.6" height="17.5" fill="url(#cs-g)"><title>1998: 34 major strikes and lockouts, 387 thousand workers</title></rect><rect class="b" x="752.0" y="321.2" width="11.6" height="8.8" fill="url(#cs-g)"><title>1999: 17 major strikes and lockouts, 73 thousand workers</title></rect><rect class="b" x="765.6" y="309.9" width="11.6" height="20.1" fill="url(#cs-g)"><title>2000: 39 major strikes and lockouts, 394 thousand workers</title></rect><text x="771.4" y="350" fill="#D9605A" font-size="11" text-anchor="middle">2000</text><rect class="b" x="779.2" y="315.1" width="11.6" height="14.9" fill="url(#cs-g)"><title>2001: 29 major strikes and lockouts, 99 thousand workers</title></rect><rect class="b" x="792.7" y="320.2" width="11.6" height="9.8" fill="url(#cs-g)"><title>2002: 19 major strikes and lockouts, 46 thousand workers</title></rect><rect class="b" x="806.3" y="322.8" width="11.6" height="7.2" fill="url(#cs-g)"><title>2003: 14 major strikes and lockouts, 129 thousand workers</title></rect><rect class="b" x="819.8" y="321.2" width="11.6" height="8.8" fill="url(#cs-g)"><title>2004: 17 major strikes and lockouts, 171 thousand workers</title></rect><rect class="b" x="833.4" y="318.7" width="11.6" height="11.3" fill="url(#cs-g)"><title>2005: 22 major strikes and lockouts, 100 thousand workers</title></rect><rect class="b" x="846.9" y="319.7" width="11.6" height="10.3" fill="url(#cs-g)"><title>2006: 20 major strikes and lockouts, 70 thousand workers</title></rect><rect class="b" x="860.5" y="319.2" width="11.6" height="10.8" fill="url(#cs-g)"><title>2007: 21 major strikes and lockouts, 189 thousand workers</title></rect><rect class="b" x="874.1" y="322.3" width="11.6" height="7.7" fill="url(#cs-g)"><title>2008: 15 major strikes and lockouts, 72 thousand workers</title></rect><rect class="b" x="887.6" y="327.4" width="11.6" height="2.6" fill="url(#cs-g)"><title>2009: 5 major strikes and lockouts, 12 thousand workers</title></rect><rect class="b" x="901.2" y="324.3" width="11.6" height="5.7" fill="url(#cs-g)"><title>2010: 11 major strikes and lockouts, 44 thousand workers</title></rect><text x="907.0" y="350" fill="#D9605A" font-size="11" text-anchor="middle">2010</text><rect class="b" x="914.7" y="320.2" width="11.6" height="9.8" fill="url(#cs-g)"><title>2011: 19 major strikes and lockouts, 112 thousand workers</title></rect><rect class="b" x="928.3" y="320.2" width="11.6" height="9.8" fill="url(#cs-g)"><title>2012: 19 major strikes and lockouts, 148 thousand workers</title></rect><rect class="b" x="941.9" y="322.3" width="11.6" height="7.7" fill="url(#cs-g)"><title>2013: 15 major strikes and lockouts, 54 thousand workers</title></rect><rect class="b" x="955.4" y="324.3" width="11.6" height="5.7" fill="url(#cs-g)"><title>2014: 11 major strikes and lockouts, 34 thousand workers</title></rect><rect class="b" x="969.0" y="323.8" width="11.6" height="6.2" fill="url(#cs-g)"><title>2015: 12 major strikes and lockouts, 47 thousand workers</title></rect><rect class="b" x="982.5" y="322.3" width="11.6" height="7.7" fill="url(#cs-g)"><title>2016: 15 major strikes and lockouts, 99 thousand workers</title></rect><rect class="b" x="996.1" y="326.4" width="11.6" height="3.6" fill="url(#cs-g)"><title>2017: 7 major strikes and lockouts, 25 thousand workers</title></rect><rect class="b" x="1009.6" y="319.7" width="11.6" height="10.3" fill="url(#cs-g)"><title>2018: 20 major strikes and lockouts, 485 thousand workers</title></rect><rect class="b" x="1023.2" y="317.1" width="11.6" height="12.9" fill="url(#cs-g)"><title>2019: 25 major strikes and lockouts, 426 thousand workers</title></rect><rect class="b" x="1036.8" y="325.9" width="11.6" height="4.1" fill="url(#cs-g)"><title>2020: 8 major strikes and lockouts, 27 thousand workers</title></rect><text x="1042.5" y="350" fill="#D9605A" font-size="11" text-anchor="middle">2020</text><rect class="b" x="1050.3" y="321.8" width="11.6" height="8.2" fill="url(#cs-g)"><title>2021: 16 major strikes and lockouts, 81 thousand workers</title></rect><rect class="b" x="1063.9" y="318.2" width="11.6" height="11.8" fill="url(#cs-g)"><title>2022: 23 major strikes and lockouts, 121 thousand workers</title></rect><rect class="b" x="1077.4" y="314.6" width="11.6" height="15.4" fill="url(#cs-g)"><title>2023: 30 major strikes and lockouts, 464 thousand workers</title></rect><path d="M52.8,186.4 L66.3,203.5 L79.9,106.4 L93.5,180.4 L107.0,201.2 L120.6,88.0 L134.1,187.0 L147.7,235.3 L161.2,148.9 L174.8,209.3 L188.4,251.8 L201.9,190.1 L215.5,208.3 L229.0,251.0 L242.6,239.1 L256.2,260.1 L269.7,284.9 L283.3,225.7 L296.8,242.0 L310.4,215.4 L323.9,136.8 L337.5,166.5 L351.1,191.1 L364.6,112.5 L378.2,108.3 L391.7,244.1 L405.3,206.6 L418.9,171.7 L432.4,245.0 L446.0,196.1 L459.5,223.2 L473.1,241.3 L486.6,240.0 L500.2,259.9 L513.8,265.8 L527.3,272.2 L540.9,249.9 L554.4,296.9 L568.0,301.5 L581.6,283.0 L595.1,314.6 L608.7,319.6 L622.2,290.2 L635.8,313.7 L649.4,295.5 L662.9,297.9 L676.5,314.0 L690.0,301.6 L703.6,313.1 L717.1,306.0 L730.7,300.2 L744.3,295.9 L757.8,323.6 L771.4,295.3 L784.9,321.3 L798.5,326.0 L812.1,318.6 L825.6,315.0 L839.2,321.2 L852.7,323.8 L866.3,313.3 L879.8,323.6 L893.4,328.9 L907.0,326.1 L920.5,320.1 L934.1,316.9 L947.6,325.2 L961.2,327.0 L974.8,325.8 L988.3,321.2 L1001.9,327.8 L1015.4,287.2 L1029.0,292.5 L1042.5,327.6 L1056.1,322.9 L1069.7,319.4 L1083.2,289.1" fill="none" stroke="#F2C14E" stroke-width="1.6" opacity=".9"/><line x1="120.6" x2="120.6" y1="20" y2="82.0" stroke="#FF2A2A" stroke-dasharray="2 3" opacity=".7"/><circle cx="120.6" cy="82.0" r="2.5" fill="#FF2A2A"/><text x="124.6" y="16.0" fill="#EDE6DC" font-size="11" text-anchor="start">1952 · Steel strike: Truman seizes the mills</text><line x1="215.5" x2="215.5" y1="37" y2="197.9" stroke="#FF2A2A" stroke-dasharray="2 3" opacity=".7"/><circle cx="215.5" cy="197.9" r="2.5" fill="#FF2A2A"/><text x="219.5" y="33.0" fill="#EDE6DC" font-size="11" text-anchor="start">1959 · 116 days: half a million steelworkers out</text><line x1="364.6" x2="364.6" y1="54" y2="106.5" stroke="#FF2A2A" stroke-dasharray="2 3" opacity=".7"/><circle cx="364.6" cy="106.5" r="2.5" fill="#FF2A2A"/><text x="368.6" y="50.0" fill="#EDE6DC" font-size="11" text-anchor="start">1970 · GM strike and the postal wildcat</text><line x1="513.8" x2="513.8" y1="20" y2="249.3" stroke="#FF2A2A" stroke-dasharray="2 3" opacity=".7"/><circle cx="513.8" cy="249.3" r="2.5" fill="#FF2A2A"/><text x="517.8" y="16.0" fill="#EDE6DC" font-size="11" text-anchor="start">1981 · PATCO: Reagan fires the air traffic controllers</text><line x1="730.7" x2="730.7" y1="37" y2="294.2" stroke="#FF2A2A" stroke-dasharray="2 3" opacity=".7"/><circle cx="730.7" cy="294.2" r="2.5" fill="#FF2A2A"/><text x="734.7" y="33.0" fill="#EDE6DC" font-size="11" text-anchor="start">1997 · UPS: 185,000 Teamsters</text><line x1="1015.4" x2="1015.4" y1="71" y2="281.2" stroke="#FF2A2A" stroke-dasharray="2 3" opacity=".7"/><circle cx="1015.4" cy="281.2" r="2.5" fill="#FF2A2A"/><text x="1011.4" y="67.0" fill="#EDE6DC" font-size="11" text-anchor="end">2018 · Teachers walk out in West Virginia, Oklahoma, Arizona</text><line x1="1083.2" x2="1083.2" y1="54" y2="283.1" stroke="#FF2A2A" stroke-dasharray="2 3" opacity=".7"/><circle cx="1083.2" cy="283.1" r="2.5" fill="#FF2A2A"/><text x="1079.2" y="50.0" fill="#EDE6DC" font-size="11" text-anchor="end">2023 · UAW stand-up strike; Hollywood shuts down</text></svg>
+    </section>
+
+    <section class="cs-box">
+      <h2 class="dk-h2">Every strike the mediators heard about</h2>
+      <p>US law says that when a contract runs out and a strike is coming, the federal mediation service has to be told. Those notices cover strikes of every size, not just the big ones. Here are all 14,080 of them from 1984 to 2020, month by month. Each dot is a picket line, and the bigger the dot, the more people on it. Watch the Rust Belt light up in the eighties and go dark.</p>
+      <div id="cs-stage">
+        <canvas id="cs-map" aria-label="Map of US work stoppages, 1984 to 2020"></canvas>
+        <div class="cs-clock"><span id="cs-mo">January</span><b id="cs-yr">1984</b></div>
+        <div class="cs-count">Strikes this year<b id="cs-n">0</b>Workers out<b id="cs-w">0</b></div>
+        <div id="cs-tip" hidden></div>
+      </div>
+      <div class="cs-ctl"><button type="button" id="cs-play" aria-pressed="false">Play</button><input type="range" id="cs-slider" aria-label="Month"></div>
+      <div class="cs-chips" id="cs-legend"></div>
+      <p class="sp-n" style="margin-top: 10px">Dots are placed by city where we know it and by state where we don't, so read the map at the level of a region, not a street. Hover a big one for the employer and union. Alaska and Hawaii are left off the map but not the counts.</p>
+    </section>
+
+    <div class="cs-two">
+      <div>
+        <h2 class="dk-h2">Who's organised</h2>
+        <p class="ck-n">The share of workers who are union members, state by state, in 2020. Nationally it was 10.8%. Highest: <span id="cs-dens-top"></span>. Lowest: <span id="cs-dens-low"></span>. The map of the strike wave and the map of the unions are, roughly, the same map.</p>
+        <div id="cs-tiles"></div>
+      </div>
+      <div>
+        <h2 class="dk-h2">The wage share</h2>
+        <p class="ck-n">Out of everything a country produces in a year, the part that goes to the people who work for a living, as wages and benefits. The rest goes to profit, interest and rent. In the US it peaked at 65% in 1970 and has been sliding since. Tap a country to add it.</p>
+        <div id="cs-wage"></div>
+        <div class="cs-chips" id="cs-wtoggles" style="margin-top: 10px"></div>
+      </div>
+    </div>
+
+    <section class="cs-box" id="majors">
+      <h2 class="dk-h2">The biggest recent strikes</h2>
+      <p>From the government's own list of major stoppages, 2020 to 2023. Where the employer is one of the 500 on the map of capital, the strike is wired into Spectre too.</p>
+      <table class="cs-tbl"><thead><tr><th>Employer</th><th class="h">Union</th><th style="text-align: right">Workers</th><th class="h" style="text-align: right">Began</th></tr></thead><tbody><tr><td>The Alliance of Motion Picture and Television Producers<small>Los Angeles, New York City</small></td><td class="h">Screen Actors Guild - American Federation of Television and Radio Artists </td><td class="n">160,000</td><td class="n h">2023-07</td></tr><tr><td>Kaiser Permanente<small>Statewide</small></td><td class="h">Service Employees International Union; Office and Professional Employees International Union; Engineers and Scientists of California</td><td class="n">75,600</td><td class="n h">2023-10</td></tr><tr><td>Los Angeles Unified School District<small>Los Angeles</small></td><td class="h">Service Employees International Union</td><td class="n">65,000</td><td class="n h">2023-03</td></tr><tr><td>Ford Motor Co., General Motors Co., Mack Trucks, and Stellantis <a href="/spectre/#e=co:37996">on the map of capital →</a><small>Statewide CA; Statewide CO; Orlando and Jacksonville FL; Morrow, GA; Statewide IL; Louisville, KY; Mansfield, MA; Hagerstown and Balitmore, MD; Statewide MI; Plymouth, MN; Wentzville, MO; Charlotte, NC; Reno, NV; Tappan, NY; Statewide OH; Beaverton, OR; Statwide PA; Memphis, TN; Statewide TX; Winchester, VA; Statewide WI; Martinsburg, WV</small></td><td class="h">United Auto Workers</td><td class="n">53,700</td><td class="n h">2023-09</td></tr><tr><td>University of California<small>Statewide</small></td><td class="h">United Auto Workers</td><td class="n">48,000</td><td class="n h">2022-11</td></tr><tr><td>Kellogg'S<small>Multiple</small></td><td class="h">Bakery, Confectionery, Tobacco Workers, and Grain Millers International</td><td class="n">44,551</td><td class="n h">1899-12</td></tr><tr><td>Fred Meyer - Kroger <a href="/spectre/#e=co:56873">on the map of capital →</a><small>Portland, Bend, Newburg and Klamath</small></td><td class="h">United Food and Commercial Workers</td><td class="n">44,547</td><td class="n h">1899-12</td></tr><tr><td>Kaiser Permanente<small>Oakland, CA</small></td><td class="h">Service Employees International Union-United Healthcare Workers West (SEIU-UHW) Local 20 and Local 29, the California Nurses Association and National Union of Healthcare Workers (NUHW)</td><td class="n">44,519</td><td class="n h">1899-12</td></tr><tr><td>John Deere<small>Multiple</small></td><td class="h">United Auto Workers</td><td class="n">44,517</td><td class="n h">1899-12</td></tr><tr><td>Mercy Hospital<small>Buffalo</small></td><td class="h">Communications Workers of America</td><td class="n">44,509</td><td class="n h">1899-12</td></tr><tr><td>Harvard University<small>Cambridge, MA</small></td><td class="h">Harvard Graduate Students Union-United Auto Workers</td><td class="n">44,498</td><td class="n h">1899-12</td></tr><tr><td>Associated General Contractors of Washington<small>Multiple</small></td><td class="h">Northwest Carpenters Union</td><td class="n">44,480</td><td class="n h">1899-12</td></tr><tr><td>Nabisco<small>Multiple</small></td><td class="h">Bakery, Confectionery, Tobacco Workers, and Grain Millers International</td><td class="n">44,457</td><td class="n h">1899-12</td></tr><tr><td>University of Southern California<small>Los Angeles</small></td><td class="h">California Nurses Association/National Nurses Organizing Committee (CNA/NNOC)</td><td class="n">44,391</td><td class="n h">1899-12</td></tr></tbody></table>
+    </section>
+
+    <section class="cs-box">
+      <h2 class="dk-h2">The biggest since 1984</h2>
+      <table class="cs-tbl"><thead><tr><th>Employer</th><th class="h">Union</th><th style="text-align: right">Workers</th><th class="h" style="text-align: right">Began</th></tr></thead><tbody><tr><td>United Parcel Service Master Agreement (UPS)<small>Milwaukee, WI</small></td><td class="h">IBT MULTI</td><td class="n">185,000</td><td class="n h">1997-08</td></tr><tr><td>AT&amp;T Technologies Inc<small>Washington, DC</small></td><td class="h">CWA</td><td class="n">155,000</td><td class="n h">1986-06</td></tr><tr><td>SBC<small>San Antonio, TX</small></td><td class="h">CWA VARIOUS</td><td class="n">100,000</td><td class="n h">2004-05</td></tr><tr><td>Joint TV Commercials (1997 Comm Contracts) Areawide<small>New York, NY</small></td><td class="h">SAG</td><td class="n">97,000</td><td class="n h">2000-05</td></tr><tr><td>General Motors Corporation<small>Detroit, MI</small></td><td class="h">UAW Local Various</td><td class="n">73,000</td><td class="n h">2007-09</td></tr><tr><td>New York-new England Telephone Cos.<small>New York, NY</small></td><td class="h">CWA</td><td class="n">70,000</td><td class="n h">1986-08</td></tr><tr><td>Master National Freight Agreement IBT Multi Locals<small>Washington, DC</small></td><td class="h">IBT MULTI</td><td class="n">70,000</td><td class="n h">1994-04</td></tr><tr><td>Grocery Stores<small>Southern Ca, CA</small></td><td class="h">UFCW MULTI</td><td class="n">70,000</td><td class="n h">2003-10</td></tr><tr><td>Aftra National TV &amp; Radio Recorded Commercials Contr<small>New York, NY</small></td><td class="h">AFTRA</td><td class="n">67,000</td><td class="n h">1988-03</td></tr><tr><td>Chrysler Corp/st Louis Et Al<small>Detroit, MI</small></td><td class="h">UAW</td><td class="n">60,000</td><td class="n h">1985-10</td></tr><tr><td>Bell Atlantic Network Services<small>Arlington, VA</small></td><td class="h">CWA DIST 2</td><td class="n">60,000</td><td class="n h">1989-08</td></tr><tr><td>Boeing Company The<small>Seattle, WA</small></td><td class="h">IAM 751</td><td class="n">55,000</td><td class="n h">1989-10</td></tr></tbody></table>
+    </section>
+
+    <section class="cs-box">
+      <h2 class="dk-h2">Where the numbers come from, and what's missing</h2>
+      <p>The long series and the recent list are the Bureau of Labor Statistics' counts of major work stoppages. The map is the Federal Mediation and Conciliation Service's record of strike notices, which a public-records project put online. Union membership is worked out from the Current Population Survey. The wage share is the Penn World Table's labour share of GDP (version 10.01, CC BY 4.0), which stops in 2019 and only includes countries where it isn't just an estimate.</p>
+      <p>What we can't show yet: the strikes of 2024 to 2026, and the thousands of small actions (walkouts, sick-outs, short stoppages) that none of these counts include. Cornell's <a href="https://striketracker.ilr.cornell.edu/" rel="noopener">Labor Action Tracker</a> follows those. Outside the US, strike statistics are patchy and published in a dozen different ways. That's the next thing to wire in.</p>
+      <p class="sp-n">Employers and unions only. Nobody's name is shown unless it's the name of a company, a public body or a union.</p>
+    </section>
+  </div>
+</div>
+</main>
+<footer class="dk-foot">
+  <div class="dk-foot-in">
+    <p class="dk-foot-n"><img src="/assets/emblem_globe.webp" alt="" width="54" height="28"><span>Technical Invariance Authority</span></p>
+    <p class="dk-foot-s">An open archive of world Marxism. Texts are in the public domain or under free licences.</p>
+    <nav aria-label="Site" class="dk-foot-nav dk-foot-cols"><div><b>Read</b><a href="/archive/">Archive</a><a href="/timeline/">Timeline</a><a href="/circle/">Reading circles</a><a href="/app/">The app</a></div><div><b>Explore</b><a href="/atlas/">Atlas</a><a href="/atlas/borders/">Borders through time</a><a href="/archive/network/">Influence map</a><a href="/uprisings/">Uprisings</a><a href="/archive/trends/">Word trends</a><a href="/watch/">Watch</a><a href="/dispatches/">Dispatches</a></div><div><b>Tools</b><a href="/toolkit/">All tools</a><a href="/press/">Print a booklet</a><a href="/labour/">Labour-time</a><a href="/unpaid/">Unpaid hours</a><a href="/strike/">Strike fund</a><a href="/safety/">Protest safety</a></div><div><b>Experiments</b><a href="/experiments/">All experiments</a><a href="/spectre/">Spectre</a><a href="/spectre/capital/">The map of capital</a><a href="/spectre/chokepoints/">Chokepoints</a><a href="/spectre/strikes/">Class struggle monitor</a><a href="/plan/">Planning engine</a><a href="/experiments/cybersyn/">Cybersyn</a><a href="/archive/galaxy/">The galaxy</a><a href="/experiments/drone/">Build a drone</a><a href="/arcade/whose-line/">Whose line?</a><a href="/make/">Poster maker</a><a href="/shop/">Shop</a></div><div><b>TIA</b><a href="/about/">About</a><a href="#do-settings" data-settings>Display and language</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a><a href="https://technicalinvariance.substack.com" rel="noopener">Substack ↗</a></div></nav>
+  </div>
+</footer>
+</div>
+<script src="/assets/deco.js?v=d2fbf8db" defer></script>
+<script src="/assets/app.js?v=da62e346" defer></script>
+<script src="/assets/strikes.js?v=a09a545f" defer></script>
+<script src="/assets/study.js?v=abfe3ab1" defer></script>
+<script src="/assets/extras.js?v=48f7712e" defer></script>
+</body>
+</html>

@@ -57,7 +57,11 @@ class R:
 
 
 def load(path):
-    b = gzip.open(path).read()
+    raw = open(path, 'rb').read()
+    if raw[:2] == b'\x1f\x8b': b = gzip.decompress(raw)
+    elif raw[:2] == b'\xfd7': import lzma; b = lzma.decompress(raw)
+    elif raw[:3] == b'BZh': import bz2; b = bz2.decompress(raw)
+    else: b = raw
     assert b[:5] in (b'RDX2\n', b'RDX3\n'), b[:5]
     r = R(b); r.p = 7
     ver = r.i(); r.i(); r.i()

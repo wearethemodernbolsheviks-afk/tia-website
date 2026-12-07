@@ -15,7 +15,7 @@
   var G, N = {}, ADJ = {}, T, REL, ws = {}, sel = null, board = store.get('spectre-board', []), filt = {};
   var EC = { wrote: '#8A7B75', influence: '#F2C14E', partner: '#34CFB0', polemic: '#FF2A2A', debate: '#4DA3FF', break: '#B48CFF', at: '#3E6FA8', born: '#3E6FA8', founded: '#3E6FA8', site: '#3E6FA8',
     within: '#6B4FA8', read: '#FF4FA3', involves: '#E05A7A', names: '#5A5450', naming: '#C9A44E', uses: '#5E8F48', director: '#4DA3FF', owner: '#FF9F43', ceo: '#FF2A2A', chair: '#FF2A2A', parent: '#FF9F43',
-    sector: '#5A5450', hq: '#3E6FA8', feeds: '#FF6B3D' };
+    sector: '#5A5450', hq: '#3E6FA8', feeds: '#FF6B3D', led: '#34CFB0', struck: '#FF2A2A' };
 
   Promise.all([fetch('/assets/spectre/graph.json').then(function (r) { return r.json(); })].concat(
     (root.getAttribute('data-layers') || '').split(' ').filter(Boolean).map(function (u) { return fetch(u).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); })
@@ -37,7 +37,7 @@
   function score(n, s) { var a = n.n.toLowerCase(); if (a === s) return n.t === 'work' ? 85 : 100; if (a.slice(-s.length - 1) === ' ' + s) return 92; if (a.indexOf(s) === 0) return 80; if (a.indexOf(' ' + s) >= 0) return 60; if (a.indexOf(s) >= 0) return 40; if ((n.d || '').toLowerCase().indexOf(s) >= 0) return 10; return 0; }
   q.addEventListener('input', function () {
     var s = q.value.trim().toLowerCase(); if (s.length < 2) { res.hidden = true; return; }
-    var hits = G.nodes.filter(function (n) { return filt[n.t]; }).map(function (n) { return [score(n, s) + Math.min(10, ADJ[n.i].length / 3), n]; }).filter(function (x) { return x[0] >= 10; }).sort(function (a, b) { return b[0] - a[0]; }).slice(0, 12);
+    var hits = G.nodes.filter(function (n) { return filt[n.t]; }).map(function (n) { var sc = score(n, s); return [sc ? sc + Math.min(10, ADJ[n.i].length / 3) : 0, n]; }).filter(function (x) { return x[0] >= 10; }).sort(function (a, b) { return b[0] - a[0]; }).slice(0, 12);
     res.innerHTML = hits.length ? hits.map(function (x) { var n = x[1]; return '<li><button type="button" data-open="' + esc(n.i) + '"><i style="background:' + T[n.t][1] + '"></i><b>' + esc(n.n) + '</b><small>' + esc(T[n.t][0]) + (yr(n) ? ' · ' + yr(n) : '') + ' · ' + ADJ[n.i].length + ' links</small></button></li>'; }).join('') : '<li class="none">Nothing found.</li>';
     res.hidden = false;
   });
@@ -140,10 +140,10 @@
   cv.addEventListener('pointerleave', function () { hover = null; draw(); });
 
   /* ------------------------------------------------------------ the dossier */
-  var LINK_LABEL = { work: 'Read it', person: 'Open the archive dossier', event: 'See it on the Atlas', party: 'See it on the Atlas', war: 'See it on the Atlas', uprising: 'Open the uprising', state: 'See its borders through time', concept: 'In the glossary', company: 'Its SEC filings', fund: 'On Wikidata', executive: 'On Wikidata', industry: 'In the chokepoint finder', country: 'In the chokepoint finder' };
+  var LINK_LABEL = { work: 'Read it', person: 'Open the archive dossier', event: 'See it on the Atlas', party: 'See it on the Atlas', war: 'See it on the Atlas', uprising: 'Open the uprising', state: 'See its borders through time', concept: 'In the glossary', company: 'Its SEC filings', fund: 'On Wikidata', executive: 'On Wikidata', industry: 'In the chokepoint finder', country: 'In the chokepoint finder', strike: 'In the class struggle monitor', union: '' };
   function backLabel(rel) {
     return { wrote: 'Written by', influence: 'Shaped by', partner: 'Worked with', polemic: 'Attacked by', debate: 'Debated with', break: 'Broken with by', at: 'Scene of', born: 'Birthplace of', founded: 'Where these were founded', site: 'Part of', within: 'Inside it', read: 'Recommended for',
-      names: 'Named in', uses: 'Used most in', naming: 'Named often by', involves: 'Took part in or appears in', director: 'Directors', owner: 'Owned by', ceo: 'Run by', chair: 'Chaired by', parent: 'Part of', sector: 'Companies in it', hq: 'Headquarters of', feeds: 'Fed by' }[rel] || ('← ' + (REL[rel] || rel));
+      names: 'Named in', uses: 'Used most in', naming: 'Named often by', involves: 'Took part in or appears in', director: 'Directors', owner: 'Owned by', ceo: 'Run by', chair: 'Chaired by', parent: 'Part of', sector: 'Companies in it', hq: 'Headquarters of', feeds: 'Fed by', led: 'Led by', struck: 'Struck by' }[rel] || ('← ' + (REL[rel] || rel));
   }
   function dossier(id) {
     var n = N[id], groups = {};

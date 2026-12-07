@@ -127,6 +127,7 @@ def build_spectre_pages(page, dm, ABOUT_CSS, _v, layers):
       <div><b style="color: #B48CFF">The archive talks back</b><p>Open any file and ask what the archive says about it. Spectre searches every paragraph by meaning and brings back the closest passages, with a link straight to the page.</p></div>
       <div><b style="color: #FF6B3D">Connect the dots</b><p>Pin two files to your board and Spectre finds the shortest chain between them. It skips the big hubs, so you get a real path and not just "both used the word capital".</p></div>
       <div><b style="color: #4DA3FF">Capital is in here too</b><p>The 500 biggest US companies, their sectors and headquarters, are wired into the same graph. See <a href="/spectre/capital/">the map of capital</a>.</p></div>
+      <div><b style="color: #FF2A2A">And the picket lines</b><p>The big US strikes of 2020 to 2023 and the unions that led them, tied to the companies they struck. More in <a href="/spectre/strikes/">the class struggle monitor</a>.</p></div>
       <div><b style="color: #FF4FA3">And the pressure points</b><p>Forty-four economies and their 120 biggest <a href="/spectre/chokepoints/">chokepoints</a>, linked to the countries that would feel a stoppage first.</p></div>
     </div>
     <p class="sp-n">Spectre only holds institutions, capital, historical figures and public figures in their public roles. It does not profile or track private people, and it never will. Your board lives in your browser and goes nowhere else.</p>
@@ -328,3 +329,172 @@ def build_chokepoints_page(page, dm, ABOUT_CSS, _v, data):
 
 
 def esc_(s): return _esc(s)
+
+
+CS_CSS = """
+.cs-mon { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin: 0 0 12px }
+.cs-mon div { background: #070505; border: 1px solid #221616; border-left: 3px solid var(--c, #FF2A2A); padding: 12px 14px; position: relative; overflow: hidden }
+.cs-mon div::after { content: ''; position: absolute; top: 10px; right: 10px; width: 7px; height: 7px; border-radius: 50%; background: var(--c, #FF2A2A); box-shadow: 0 0 10px var(--c, #FF2A2A); animation: sp-blink 2s steps(2) infinite }
+.cs-mon b { display: block; font: 900 clamp(26px, 3.6vw, 40px)/1 Inter, sans-serif; color: #F5EFE6; font-variant-numeric: tabular-nums }
+.cs-mon span { display: block; font: 11px/1.4 'JetBrains Mono', monospace; color: #8A7B75; letter-spacing: .06em; text-transform: uppercase; margin-top: 8px }
+#cs-tick { overflow: hidden; border-top: 1px solid #2A1414; border-bottom: 1px solid #2A1414; background: #0A0404; padding: 8px 0; margin: 0 0 24px; font: 12px 'JetBrains Mono', monospace; color: #CFC6BE; white-space: nowrap; mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent) }
+#cs-tick > div { display: inline-block; animation: cs-scroll 160s linear infinite }
+#cs-tick:hover > div { animation-play-state: paused }
+#cs-tick span { margin-right: 34px } #cs-tick b { color: #FF2A2A; font-weight: 500 } #cs-tick em { color: #F2C14E; font-style: normal }
+@keyframes cs-scroll { to { transform: translateX(-50%) } }
+@media (prefers-reduced-motion: reduce) { #cs-tick > div { animation: none } }
+.cs-box { background: #060404; border: 1px solid #1E1414; padding: 16px 18px; margin: 0 0 18px; position: relative }
+.cs-box h2 { margin: 0 0 4px } .cs-box > p { color: #A59A93; max-width: 820px; line-height: 1.55 }
+.cs-waves svg { width: 100%; height: auto; display: block } .cs-waves svg text { font-family: 'JetBrains Mono', monospace }
+.cs-waves rect.b:hover { fill: #FFF }
+#cs-stage { position: relative; aspect-ratio: 1.75; background: radial-gradient(ellipse at 50% 45%, #170909, #050202 70%); border: 1px solid #2A1414; overflow: hidden }
+#cs-stage::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px) }
+#cs-map { position: absolute; inset: 0; width: 100%; height: 100%; display: block }
+.cs-clock { position: absolute; z-index: 2; left: 14px; top: 10px; pointer-events: none; font-family: 'JetBrains Mono', monospace }
+.cs-clock b { display: block; font: 900 clamp(34px, 6vw, 72px)/1 Inter, sans-serif; color: #F5EFE6; letter-spacing: -.02em; font-variant-numeric: tabular-nums }
+.cs-clock span { font-size: 12px; color: #FF2A2A; letter-spacing: .12em; text-transform: uppercase }
+.cs-count { position: absolute; z-index: 2; right: 14px; top: 12px; text-align: right; font: 11px 'JetBrains Mono', monospace; color: #8A7B75; text-transform: uppercase; letter-spacing: .08em; pointer-events: none }
+.cs-count b { display: block; font: 800 22px Inter, sans-serif; color: #F5EFE6; letter-spacing: 0 }
+#cs-tip { position: absolute; z-index: 4; background: #0B0505; border: 1px solid #FF2A2A; padding: 8px 10px; max-width: 250px; font-size: 13px; pointer-events: none }
+#cs-tip b { display: block; color: #F5EFE6 } #cs-tip span { display: block; font: 11px 'JetBrains Mono', monospace; color: #A59A93; margin-top: 2px }
+.cs-ctl { display: flex; gap: 10px; align-items: center; margin: 10px 0 }
+#cs-play { background: #FF2A2A; color: #000; border: 0; font: 700 13px 'JetBrains Mono', monospace; padding: 9px 16px; text-transform: uppercase; letter-spacing: .08em; cursor: pointer; min-width: 110px }
+#cs-slider { flex: 1; accent-color: #FF2A2A }
+.cs-chips { display: flex; flex-wrap: wrap; gap: 6px }
+.cs-chips button { background: transparent; border: 1px solid #2A2020; color: #CFC6BE; font: 12px 'JetBrains Mono', monospace; padding: 5px 9px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center }
+.cs-chips button i { width: 8px; height: 8px; border-radius: 50%; background: var(--c) }
+.cs-chips button[aria-pressed="false"] { opacity: .35 }
+.cs-two { display: grid; grid-template-columns: 1fr 1.35fr; gap: 18px; margin: 0 0 18px }
+.cs-two > div { background: #060404; border: 1px solid #1E1414; padding: 16px 18px; min-width: 0 }
+.cs-two svg { width: 100%; height: auto; display: block } .cs-two svg text { font-family: 'JetBrains Mono', monospace }
+#cs-tiles g { cursor: default } #cs-tiles g:focus rect, #cs-tiles g:hover rect { stroke: #fff; stroke-width: 2 }
+.cs-tbl { width: 100%; border-collapse: collapse; font-size: 14px }
+.cs-tbl th { text-align: left; font: 11px 'JetBrains Mono', monospace; color: #8A7B75; text-transform: uppercase; letter-spacing: .06em; padding: 6px 8px; border-bottom: 1px solid #2A1414 }
+.cs-tbl td { padding: 7px 8px; border-bottom: 1px solid #151010; vertical-align: top } .cs-tbl td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap }
+.cs-tbl small { display: block; color: #8A7B75; font-size: 12px } .cs-tbl a { color: #FF6B3D }
+@media (max-width: 900px) { .cs-two { grid-template-columns: 1fr } #cs-stage { aspect-ratio: 1.3 } .cs-count { top: auto; bottom: 10px } .cs-tbl .h { display: none } }
+"""
+
+WAVES = {1952: 'Steel strike: Truman seizes the mills', 1959: '116 days: half a million steelworkers out', 1970: 'GM strike and the postal wildcat', 1981: 'PATCO: Reagan fires the air traffic controllers',
+         1997: 'UPS: 185,000 Teamsters', 2018: 'Teachers walk out in West Virginia, Oklahoma, Arizona', 2023: 'UAW stand-up strike; Hollywood shuts down'}
+
+
+def _waves(annual):
+    W, H, L, B, T = 1100, 360, 46, 30, 88
+    yrs = [a[0] for a in annual]; y0, y1 = yrs[0], yrs[-1]; bw = (W - L - 10) / (y1 - y0 + 1)
+    mx = max(a[1] for a in annual); mw = max(a[2] for a in annual)
+    X = lambda y: L + (y - y0) * bw
+    Y = lambda v: H - B - (H - B - T) * v / mx
+    YW = lambda v: H - B - (H - B - T) * v / mw
+    peak = max(annual, key=lambda a: a[1])
+    s = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Major US work stoppages each year, {y0} to {y1}">',
+         '<defs><linearGradient id="cs-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF2A2A"/><stop offset="1" stop-color="#5A0A0A"/></linearGradient></defs>']
+    for v in range(0, mx + 1, 100):
+        s.append(f'<line x1="{L}" x2="{W - 10}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" stroke="#1C1414"/><text x="{L - 6}" y="{Y(v) + 4:.1f}" fill="#5E5450" font-size="10" text-anchor="end">{v}</text>')
+    for a in annual:
+        y, n, w = a[0], a[1], a[2]
+        s.append(f'<rect class="b" x="{X(y) + 1:.1f}" y="{Y(n):.1f}" width="{bw - 2:.1f}" height="{H - B - Y(n):.1f}" fill="url(#cs-g)"><title>{y}: {n} major strikes and lockouts, {w:,.0f} thousand workers</title></rect>')
+        if y % 10 == 0: s.append(f'<text x="{X(y) + bw / 2:.1f}" y="{H - 10}" fill="#8A7B75" font-size="11" text-anchor="middle">{y}</text>')
+    s.append('<path d="' + ' '.join(('M' if i == 0 else 'L') + f'{X(a[0]) + bw / 2:.1f},{YW(a[2]):.1f}' for i, a in enumerate(annual)) + '" fill="none" stroke="#F2C14E" stroke-width="1.6" opacity=".9"/>')
+    lab = dict(WAVES); lab.setdefault(peak[0], f'The high-water mark: {peak[1]} major strikes')
+    rows_end = [-1e9] * 4
+    for y, txt in sorted(lab.items()):
+        a = next((a for a in annual if a[0] == y), None)
+        if not a: continue
+        top = min(Y(a[1]), YW(a[2])) - 6
+        anchor = 'end' if y > y1 - 14 else 'start'
+        wpx = 6.7 * len(f'{y} · {txt}') + 10; cx = X(y) + bw / 2
+        x0 = cx - wpx if anchor == 'end' else cx
+        row = next((r for r in range(4) if rows_end[r] < x0), 3); rows_end[row] = x0 + wpx
+        ly = 16 + row * 17
+        s.append(f'<line x1="{X(y) + bw / 2:.1f}" x2="{X(y) + bw / 2:.1f}" y1="{ly + 4}" y2="{top:.1f}" stroke="#FF2A2A" stroke-dasharray="2 3" opacity=".7"/><circle cx="{X(y) + bw / 2:.1f}" cy="{top:.1f}" r="2.5" fill="#FF2A2A"/>'
+                 f'<text x="{X(y) + bw / 2 + (-4 if anchor == "end" else 4):.1f}" y="{ly:.1f}" fill="#EDE6DC" font-size="11" text-anchor="{anchor}">{y} · {_esc(txt)}</text>')
+    s.append('</svg>')
+    return ''.join(s)
+
+
+def build_strikes_page(page, dm, ABOUT_CSS, _v, d):
+    C = '#FF2A2A'
+    an = d['annual']; peak = max(an, key=lambda a: a[1]); last = an[-1]; prev = an[-2]
+    low = min((a for a in an if a[0] < 2020 or a[0] == 2009), key=lambda a: a[1])
+    decade = lambda a, b: sum(x[1] for x in an if a <= x[0] <= b) / len([x for x in an if a <= x[0] <= b])
+    ws = d['labsh'].get('USA'); ws_peak = max(ws, key=lambda p: p[1]); ws_last = ws[-1]
+    den = d['us_density']
+    mon = [(f"{last[1]}", f'major strikes began in {last[0]}, up from {prev[1]} the year before', '#FF2A2A'),
+           (f"{last[2]:,.0f}k", f'workers out in those {last[0]} strikes', '#F2C14E'),
+           (f"{peak[1]}", f'in {peak[0]}, the busiest year on record', '#B48CFF'),
+           (f"{den['2020']}%", 'of US workers in a union, 2020', '#34CFB0'),
+           (f"{ws_last[1]:.0f}%", f"of US output paid out as wages in {ws_last[0]}, down from {ws_peak[1]:.0f}% in {ws_peak[0]}", '#4DA3FF')]
+    tiles = ''.join(f'<div style="--c: {c}"><b>{v}</b><span>{_esc(l)}</span></div>' for v, l, c in mon)
+    bigs = ''.join(f'<tr><td>{_esc(b[0])}<small>{_esc(b[2])}</small></td><td class="h">{_esc(b[1])}</td><td class="n">{b[3]:,}</td><td class="n h">{_esc(b[4][:7])}</td></tr>' for b in d['bigs'][:12])
+    recent = sorted(d['majors'], key=lambda m: -m['w'])[:14]
+    rec = ''.join(f'<tr><td>{_esc(m["e"])}{"".join(f" <a href=\"/spectre/#e={c}\">on the map of capital →</a>" for c in m.get("co", [])[:1])}<small>{_esc(m["a"] or m["st"])}</small></td><td class="h">{_esc(m["u"])}</td><td class="n">{m["w"]:,}</td><td class="n h">{_esc(m["b"][:7])}</td></tr>' for m in recent)
+    nfm = len(d['fmcs'])
+    body = f"""<div class="dk-main">
+  <section class="dk-hero" style="padding-bottom: 18px">
+    <p class="dk-kick" style="color: {C}">{dm(C)}Experiments · Spectre{dm(C)}</p>
+    <h1 class="dk-h1">The class struggle monitor</h1>
+    <p class="dk-lede">Every strike is somebody deciding they've had enough. Put enough of them on one screen and you can see the tide: when it came in, when it went out, and the first signs it's turning again.</p>
+  </section>
+  <div class="sp-wrap" id="cs-app">
+    <div class="cs-mon">{tiles}</div>
+    <div id="cs-tick" aria-label="Recent major strikes"></div>
+
+    <section class="cs-box cs-waves">
+      <h2 class="dk-h2">Strike waves, {an[0][0]}–{an[-1][0]}</h2>
+      <p>Every year's major strikes and lockouts in the United States, meaning the ones with a thousand or more workers. The 1950s and 1970s averaged {decade(1950, 1959):.0f} and {decade(1970, 1979):.0f} a year. By the 2010s it was {decade(2010, 2019):.0f}. The floor came in {low[0]}, with {low[1]}. Then teachers, nurses, car workers and actors started walking out again. Red bars count the strikes; the gold line is how many people were on them.</p>
+      {_waves(an)}
+    </section>
+
+    <section class="cs-box">
+      <h2 class="dk-h2">Every strike the mediators heard about</h2>
+      <p>US law says that when a contract runs out and a strike is coming, the federal mediation service has to be told. Those notices cover strikes of every size, not just the big ones. Here are all {nfm:,} of them from 1984 to 2020, month by month. Each dot is a picket line, and the bigger the dot, the more people on it. Watch the Rust Belt light up in the eighties and go dark.</p>
+      <div id="cs-stage">
+        <canvas id="cs-map" aria-label="Map of US work stoppages, 1984 to 2020"></canvas>
+        <div class="cs-clock"><span id="cs-mo">January</span><b id="cs-yr">1984</b></div>
+        <div class="cs-count">Strikes this year<b id="cs-n">0</b>Workers out<b id="cs-w">0</b></div>
+        <div id="cs-tip" hidden></div>
+      </div>
+      <div class="cs-ctl"><button type="button" id="cs-play" aria-pressed="false">Play</button><input type="range" id="cs-slider" aria-label="Month"></div>
+      <div class="cs-chips" id="cs-legend"></div>
+      <p class="sp-n" style="margin-top: 10px">Dots are placed by city where we know it and by state where we don't, so read the map at the level of a region, not a street. Hover a big one for the employer and union. Alaska and Hawaii are left off the map but not the counts.</p>
+    </section>
+
+    <div class="cs-two">
+      <div>
+        <h2 class="dk-h2">Who's organised</h2>
+        <p class="ck-n">The share of workers who are union members, state by state, in 2020. Nationally it was {den['2020']}%. Highest: <span id="cs-dens-top"></span>. Lowest: <span id="cs-dens-low"></span>. The map of the strike wave and the map of the unions are, roughly, the same map.</p>
+        <div id="cs-tiles"></div>
+      </div>
+      <div>
+        <h2 class="dk-h2">The wage share</h2>
+        <p class="ck-n">Out of everything a country produces in a year, the part that goes to the people who work for a living, as wages and benefits. The rest goes to profit, interest and rent. In the US it peaked at {ws_peak[1]:.0f}% in {ws_peak[0]} and has been sliding since. Tap a country to add it.</p>
+        <div id="cs-wage"></div>
+        <div class="cs-chips" id="cs-wtoggles" style="margin-top: 10px"></div>
+      </div>
+    </div>
+
+    <section class="cs-box" id="majors">
+      <h2 class="dk-h2">The biggest recent strikes</h2>
+      <p>From the government's own list of major stoppages, 2020 to 2023. Where the employer is one of the 500 on the map of capital, the strike is wired into Spectre too.</p>
+      <table class="cs-tbl"><thead><tr><th>Employer</th><th class="h">Union</th><th style="text-align: right">Workers</th><th class="h" style="text-align: right">Began</th></tr></thead><tbody>{rec}</tbody></table>
+    </section>
+
+    <section class="cs-box">
+      <h2 class="dk-h2">The biggest since 1984</h2>
+      <table class="cs-tbl"><thead><tr><th>Employer</th><th class="h">Union</th><th style="text-align: right">Workers</th><th class="h" style="text-align: right">Began</th></tr></thead><tbody>{bigs}</tbody></table>
+    </section>
+
+    <section class="cs-box">
+      <h2 class="dk-h2">Where the numbers come from, and what's missing</h2>
+      <p>The long series and the recent list are the Bureau of Labor Statistics' counts of major work stoppages. The map is the Federal Mediation and Conciliation Service's record of strike notices, which a public-records project put online. Union membership is worked out from the Current Population Survey. The wage share is the Penn World Table's labour share of GDP (version 10.01, CC BY 4.0), which stops in 2019 and only includes countries where it isn't just an estimate.</p>
+      <p>What we can't show yet: the strikes of 2024 to 2026, and the thousands of small actions (walkouts, sick-outs, short stoppages) that none of these counts include. Cornell's <a href="https://striketracker.ilr.cornell.edu/" rel="noopener">Labor Action Tracker</a> follows those. Outside the US, strike statistics are patchy and published in a dozen different ways. That's the next thing to wire in.</p>
+      <p class="sp-n">Employers and unions only. Nobody's name is shown unless it's the name of a company, a public body or a union.</p>
+    </section>
+  </div>
+</div>"""
+    out = page('The class struggle monitor · Spectre · TIA', 'Strike waves in the US since 1947, every strike notice from 1984 to 2020 on a map, union membership by state, and the wage share since 1950.',
+               '/spectre/strikes/', body, css=ABOUT_CSS + SP_CSS + CK_CSS + CS_CSS, script=False, active='Experiments',
+               scripts=f'<script src="/assets/strikes.js?v={_v("assets/strikes.js")}" defer></script>\n')
+    dd = ROOT / 'spectre' / 'strikes'; dd.mkdir(parents=True, exist_ok=True)
+    (dd / 'index.html').write_text(out, encoding='utf-8')
