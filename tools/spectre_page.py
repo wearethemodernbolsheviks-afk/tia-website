@@ -112,7 +112,7 @@ def _script(_v):
     return f'<script src="/assets/spectre.js?v={_v("assets/spectre.js")}" defer></script>\n'
 
 
-def build_spectre_pages(page, dm, ABOUT_CSS, _v, capital_ok):
+def build_spectre_pages(page, dm, ABOUT_CSS, _v, layers):
     C = '#FF2A2A'
     body = f"""<div class="dk-main">
   <section class="dk-hero" style="padding-bottom: 18px">
@@ -121,12 +121,13 @@ def build_spectre_pages(page, dm, ABOUT_CSS, _v, capital_ok):
     <p class="dk-lede">Everyone, every party, every war, every uprising, every text and every idea on this site, wired together. Pick a thread and pull. Who argued with whom, who was in the room, which states rose and fell around them, and what the archive actually says about it.</p>
   </section>
   <div class="sp-wrap">
-    {app('marx', '/assets/spectre/capital.json' if capital_ok else '')}
+    {app('marx', layers)}
     <div class="sp-why">
       <div><b style="color: #F2C14E">The lines</b><p>Gold is influence, red is a polemic, teal is a partnership. Blue lines tie people to places and states. Thin grey lines are texts and who wrote them.</p></div>
       <div><b style="color: #B48CFF">The archive talks back</b><p>Open any file and ask what the archive says about it. Spectre searches every paragraph by meaning and brings back the closest passages, with a link straight to the page.</p></div>
       <div><b style="color: #FF6B3D">Connect the dots</b><p>Pin two files to your board and Spectre finds the shortest chain between them. It skips the big hubs, so you get a real path and not just "both used the word capital".</p></div>
       <div><b style="color: #4DA3FF">Capital is in here too</b><p>The 500 biggest US companies, their sectors and headquarters, are wired into the same graph. See <a href="/spectre/capital/">the map of capital</a>.</p></div>
+      <div><b style="color: #FF4FA3">And the pressure points</b><p>Forty-four economies and their 120 biggest <a href="/spectre/chokepoints/">chokepoints</a>, linked to the countries that would feel a stoppage first.</p></div>
     </div>
     <p class="sp-n">Spectre only holds institutions, capital, historical figures and public figures in their public roles. It does not profile or track private people, and it never will. Your board lives in your browser and goes nowhere else.</p>
   </div>
@@ -216,3 +217,114 @@ def build_capital_page(page, dm, ABOUT_CSS, _v, stats):
                '/spectre/capital/', body, css=ABOUT_CSS + SP_CSS + CAP_CSS, script=False, active='Experiments', scripts=_script(_v))
     d = ROOT / 'spectre' / 'capital'; d.mkdir(parents=True, exist_ok=True)
     (d / 'index.html').write_text(out, encoding='utf-8')
+
+
+CK_CSS = """
+#ck-app { display: grid; grid-template-columns: 1fr 400px; gap: 12px; align-items: stretch; scroll-margin-top: 80px }
+.ck-left { position: relative; display: flex; flex-direction: column; min-width: 0 }
+.ck-stage { flex: 1; position: relative; background: radial-gradient(ellipse at 50% 40%, #120814 0%, #050307 65%, #000 100%); border: 1px solid #221A26; min-height: 520px; overflow: hidden }
+.ck-stage::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,.2) 0 1px, transparent 1px 3px) }
+#ck-map { position: absolute; inset: 0; width: 100%; height: 100%; display: block }
+.ck-hud { position: absolute; z-index: 2; top: 10px; left: 12px; right: 12px; display: flex; justify-content: space-between; font: 11px 'JetBrains Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: #8A7B75; pointer-events: none }
+.ck-hud b { color: #FF4FA3; font-weight: 500 }
+.ck-hud b::before { content: '◉ '; }
+.ck-pick { position: absolute; z-index: 3; left: 12px; bottom: 12px; display: flex; flex-wrap: wrap; gap: 6px }
+.ck-pick select { background: rgba(0,0,0,.75); color: #EDE6DC; border: 1px solid #3A2A40; font: 13px 'JetBrains Mono', monospace; padding: 8px 10px; max-width: 46vw }
+.ck-pick select:focus { outline: none; border-color: #FF4FA3 }
+#ck-read { background: #07040A; border: 1px solid #221A26; border-top: 2px solid #FF4FA3; padding: 16px 18px; max-height: 720px; overflow: auto }
+.ck-kick { font: 11px 'JetBrains Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: #FF4FA3; margin: 0 }
+#ck-read h2 { font: 800 26px/1.1 Inter, sans-serif; margin: 6px 0 10px; color: #F5EFE6 }
+#ck-read h2 span { display: block; font-size: 15px; font-weight: 500; color: #7FE3FF; margin-top: 4px }
+.ck-big { color: #CFC6BE; margin: 0 0 12px; line-height: 1.45 }
+.ck-big b { display: block; font: 900 clamp(38px, 5vw, 56px)/1 Inter, sans-serif; color: #FF4FA3; text-shadow: 0 0 28px rgba(255,79,163,.35); font-variant-numeric: tabular-nums; margin-bottom: 4px }
+.ck-chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 0 0 14px }
+.ck-chips div { border: 1px solid #221A26; padding: 8px; background: #0B0710 }
+.ck-chips b { display: block; font: 800 20px Inter, sans-serif; color: #F5EFE6 }
+.ck-chips span { display: block; font: 10px/1.3 'JetBrains Mono', monospace; color: #8A7B75; margin-top: 3px }
+#ck-read h3, .ck-sec h3 { font: 11px 'JetBrains Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: #8A7B75; margin: 12px 0 6px }
+.ck-bars { list-style: none; padding: 0; margin: 0 }
+.ck-bars li { display: grid; grid-template-columns: 130px 1fr 66px; gap: 8px; align-items: center; padding: 3px 0 !important; font-size: 13px }
+.ck-bars li::before, #ck-board li::before { display: none !important }
+.ck-bars span { color: #CFC6BE; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.ck-bars i { display: block; height: 8px; background: #140E18 }
+.ck-bars i b { display: block; height: 100% }
+.ck-bars em { font: normal 11px 'JetBrains Mono', monospace; color: #8A7B75; text-align: right }
+.ck-wide li { grid-template-columns: 220px 1fr 60px }
+.ck-n { color: #A59A93; font-size: 14px; line-height: 1.55 }
+.ck-n a { color: #7FE3FF }
+.ck-sec { margin: 28px 0 }
+#ck-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px }
+#ck-tabs button { background: transparent; border: 1px solid #2A2030; color: #B8ADA6; font: 12px 'JetBrains Mono', monospace; padding: 7px 10px; cursor: pointer; text-transform: uppercase; letter-spacing: .06em }
+#ck-tabs button[aria-pressed="true"] { border-color: #FF4FA3; color: #FF4FA3; background: rgba(255,79,163,.07) }
+#ck-board { list-style: none; padding: 0; margin: 0; columns: 2; column-gap: 16px }
+#ck-board li { break-inside: avoid; padding: 0 !important }
+#ck-board button { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: grid; grid-template-columns: 26px 1fr 90px 64px; gap: 8px; align-items: center; padding: 7px 6px; border-bottom: 1px solid #16101A }
+#ck-board button:hover, #ck-board button[aria-current="true"] { background: #120A14 }
+#ck-board button[aria-current="true"] .ck-i { color: #FF4FA3 }
+.ck-i { font: 11px 'JetBrains Mono', monospace; color: #5E5450 }
+.ck-nm { font-size: 14px; color: #EDE6DC; line-height: 1.25 } .ck-nm small { display: block; color: #7FE3FF; font-size: 12px }
+#ck-board i { display: block; height: 6px; background: #140E18 } #ck-board i b { display: block; height: 100%; background: linear-gradient(90deg, #7FE3FF, #FF4FA3) }
+#ck-board em { font: normal 12px 'JetBrains Mono', monospace; color: #CFC6BE; text-align: right }
+.ck-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px }
+.ck-two > div { background: #060408; border: 1px solid #1E1622; padding: 14px 16px; min-width: 0 }
+.ck-two h3 { font: 800 18px Inter, sans-serif !important; color: #F5EFE6 !important; text-transform: none !important; letter-spacing: 0 !important; margin: 0 0 4px !important }
+.ck-two svg { width: 100%; height: auto; display: block } .ck-two svg text { font-family: 'JetBrains Mono', monospace }
+@media (max-width: 960px) { #ck-app { grid-template-columns: minmax(0, 1fr) } .ck-stage { min-height: 0; aspect-ratio: 1.6; flex: none } .ck-pick { position: static; margin-top: 8px } .ck-pick select { flex: 1; max-width: none } .ck-hud span { display: none } #ck-read { max-height: none } #ck-board { columns: 1 } .ck-two { grid-template-columns: 1fr } .ck-wide li { grid-template-columns: 150px 1fr 54px } }
+@media (max-width: 480px) { .dk-hero .dk-h1 { font-size: 15vw } }
+"""
+
+
+def build_chokepoints_page(page, dm, ABOUT_CSS, _v, data):
+    C = '#FF4FA3'
+    S = data['sectors']; rows = data['rows']; cc = {c['c']: c for c in data['cc']}
+    tw = next((r for r in rows if r['k'] == 'TWN-16'), None)
+    top = rows[0]
+    chn, usa = cc['CHN'], cc['USA']
+    tw_line = (f"Stop the electronics plants in Taiwan for a week and about ${tw['r']:.1f} billion of output disappears downstream, {tw['a']:.0f}% of it outside Taiwan, most of it in China. " if tw else '')
+    body = f"""<div class="dk-main">
+  <section class="dk-hero" style="padding-bottom: 18px">
+    <p class="dk-kick" style="color: {C}">{dm(C)}Experiments · Spectre{dm(C)}</p>
+    <h1 class="dk-h1">Chokepoints</h1>
+    <p class="dk-lede">Every economy runs on a few things that everything else needs. When the people who make them stop, the stoppage doesn't stay put. It runs down the supply chain, across borders, into factories that have never heard of the place it started. This map shows where that ripple is biggest, and so where workers hold the most cards.</p>
+  </section>
+  <div class="sp-wrap">
+    <div id="ck-app">
+      <div class="ck-left">
+        <div class="ck-stage">
+          <canvas id="ck-map" aria-label="World map: arcs show where the lost output lands"></canvas>
+          <div class="ck-hud"><b>Ripple map · one-week stoppage</b><span>WIOD · 2014 · USD</span></div>
+        </div>
+        <div class="ck-pick"><select id="ck-c" aria-label="Country"></select><select id="ck-s" aria-label="Industry"></select></div>
+      </div>
+      <aside id="ck-read" aria-live="polite"><p class="ck-n">Loading the world economy…</p></aside>
+    </div>
+
+    <section class="ck-sec">
+      <h2 class="dk-h2">The leaderboard</h2>
+      <p class="ck-n">All <span id="ck-total">1,400-odd</span> industry-and-country pairs we can measure, ranked four ways. Click one to put it on the map.</p>
+      <div id="ck-tabs"><button type="button" data-m="r" aria-pressed="true">Biggest ripple</button><button type="button" data-m="m" aria-pressed="false">Most leverage per dollar</button><button type="button" data-m="a" aria-pressed="false">Hits abroad hardest</button><button type="button" data-m="g" aria-pressed="false">Grew fastest since 2000</button></div>
+      <ol id="ck-board"></ol>
+    </section>
+
+    <section class="ck-sec ck-two">
+      <div><h3>The centre of gravity moved</h3><p class="ck-n">Add up every industry's weekly ripple, country by country. In 2000 the United States was far out in front. By 2014 China had gone from ${chn['r0']:,.0f} billion to ${chn['r']:,.0f} billion, past the US at ${usa['r']:,.0f} billion. The factory of the world is also the place where a strike would be felt most widely.</p><div id="ck-slope"></div></div>
+      <div><h3>Where a dollar of work reaches furthest</h3><p class="ck-n">Worldwide, how much output each dollar of value added in an industry holds up downstream. Mining, steel, chemicals and energy sit at the top, which is why miners, dockers and power workers have so often been the ones that governments feared.</p><div id="ck-ind"></div></div>
+    </section>
+
+    <section class="ck-sec">
+      <h2 class="dk-h2">How it's worked out</h2>
+      <p>The data is the World Input-Output Database (2016 release): 43 countries plus a "rest of the world", 56 industries each, and every sale from each one to every other, in dollars, for 2014. It is the most detailed free picture of the world economy there is. It's also from 2014, so newer things (the post-2020 chip build-out, the war in Ukraine, the rerouting of Red Sea shipping) aren't in it.</p>
+      <p>For each industry we take the value it adds in an average week and push it downstream through the table using what economists call the Ghosh model: if the steel stops, the car plants that buy that steel lose it, and so do the people who buy the cars' parts, and so on. Which gives the ripple. It assumes nobody has stockpiles and nobody can switch supplier, which is roughly true for the first week or two of a stoppage and less true after that. So read the numbers as the size of the first punch, not the whole fight.</p>
+      <p>{esc_(tw_line)}The biggest single ripple in the table is {S[top['s']].lower()} in {'the rest of the world' if top['c'] == 'RoW' else data['countries'][top['c']][0]}, at about ${top['r']:.0f} billion a week.</p>
+      <p class="sp-n">Source: Timmer, Dietzenbacher, Los, Stehrer and de Vries, "An Illustrated User Guide to the World Input-Output Database", Review of International Economics, 2015. WIOD data are CC BY 4.0. Ports sit inside "ports and warehousing" (WIOD doesn't split them out), and shipping is its own industry. Every economy here is also a file in <a href="/spectre/">Spectre</a>.</p>
+    </section>
+  </div>
+</div>"""
+    out = page('Chokepoints · where a stoppage ripples furthest · TIA', 'A map of the world economy\'s chokepoints: for every industry in 44 economies, how much output goes missing downstream if it stops for a week, and who feels it.',
+               '/spectre/chokepoints/', body, css=ABOUT_CSS + SP_CSS + CK_CSS, script=False, active='Experiments',
+               scripts=f'<script src="/assets/chokepoints.js?v={_v("assets/chokepoints.js")}" defer></script>\n')
+    d = ROOT / 'spectre' / 'chokepoints'; d.mkdir(parents=True, exist_ok=True)
+    (d / 'index.html').write_text(out, encoding='utf-8')
+
+
+def esc_(s): return _esc(s)
