@@ -1752,7 +1752,7 @@ def build_search_index(authors, works, nm=None):
     for r in json.loads((ROOT / 'assets' / 'atlas_regions.json').read_text(encoding='utf-8')):
         out.append({'t': r['n'], 's': f"{r['y0']}–{'today' if r['y1'] >= 2026 else r['y1']}", 'y': str(r['y0']), 'u': '/atlas/#t-' + r['id'], 'c': r['c'], 'g': 'Territories'})
     for t, u in [('Archive · Index of Marxists', '/archive/'), ('Atlas', '/atlas/'), ('Watch', '/watch/'), ('Dispatches', '/dispatches/'), ('Experiments', '/experiments/'), ('Arcade games', '/experiments/#games'),
-                 ('Shop', '/shop/'), ('About', '/about/'), ('The app', '/app/'), ('Timeline', '/timeline/'), ('Reading circles', '/circle/'), ('Make a poster or wallpaper', '/make/'), ('Influence map', '/archive/network/'), ('Word trends', '/archive/trends/'), ("Whose line? The daily quote game", '/arcade/whose-line/'), ('Where would you have stood? The test', '/arcade/where-would-you-stand/'), ('How much of your day is unpaid? Calculator', '/unpaid/'), ('Tools', '/toolkit/'), ('Labour-time pricer', '/labour/'), ('Strike fund calculator', '/strike/'), ('Protest safety', '/safety/'), ('Samizdat press: print a booklet', '/press/'), ('Share a text offline', '/share/'), ('Anatomy of an uprising', '/uprisings/'), ('The Paris Commune, day by day', '/uprisings/paris-commune-1871/'), ('October 1917, hour by hour', '/uprisings/october-1917/'), ('The German Revolution, 1918–19', '/uprisings/german-revolution-1918/'), ('The occupation of the factories, 1920', '/uprisings/turin-1920/'), ('Planning engine: plan the economy', '/plan/'), ('Build a drone: TIA-3 camera drone', '/experiments/drone/'), ('Cybersyn: a planning network for co-ops', '/experiments/cybersyn/'), ('Borders through time: the USSR, China, France and more', '/atlas/borders/'), ('Find the best plan: Kantorovich optimiser', '/plan/#best'), ('The galaxy: every paragraph by meaning', '/archive/galaxy/'), ('Posters', '/#posters'), ('The world revolution, imagined', '/atlas/#revolution'), ('German originals of Marx and Engels', WK_URL)]:
+                 ('Shop', '/shop/'), ('About', '/about/'), ('The app', '/app/'), ('Timeline', '/timeline/'), ('Reading circles', '/circle/'), ('Make a poster or wallpaper', '/make/'), ('Influence map', '/archive/network/'), ('Word trends', '/archive/trends/'), ("Whose line? The daily quote game", '/arcade/whose-line/'), ('Where would you have stood? The test', '/arcade/where-would-you-stand/'), ('How much of your day is unpaid? Calculator', '/unpaid/'), ('Tools', '/toolkit/'), ('Labour-time pricer', '/labour/'), ('Strike fund calculator', '/strike/'), ('Protest safety', '/safety/'), ('Samizdat press: print a booklet', '/press/'), ('Share a text offline', '/share/'), ('Anatomy of an uprising', '/uprisings/'), ('The Paris Commune, day by day', '/uprisings/paris-commune-1871/'), ('October 1917, hour by hour', '/uprisings/october-1917/'), ('The German Revolution, 1918–19', '/uprisings/german-revolution-1918/'), ('The occupation of the factories, 1920', '/uprisings/turin-1920/'), ('Planning engine: plan the economy', '/plan/'), ('Build a drone: TIA-3 camera drone', '/experiments/drone/'), ('Cybersyn: a planning network for co-ops', '/experiments/cybersyn/'), ('Borders through time: the USSR, China, France and more', '/atlas/borders/'), ('Spectre: link analysis of the archive', '/spectre/'), ('The map of capital: the 500 biggest US companies', '/spectre/capital/'), ('Find the best plan: Kantorovich optimiser', '/plan/#best'), ('The galaxy: every paragraph by meaning', '/archive/galaxy/'), ('Posters', '/#posters'), ('The world revolution, imagined', '/atlas/#revolution'), ('German originals of Marx and Engels', WK_URL)]:
         out.append({'t': t, 's': '', 'y': '', 'u': u, 'c': RED, 'g': 'Pages'})
     for t, s, u in [('Dark theme', 'Setting', '#do-theme-dark'), ('Light theme', 'Setting', '#do-theme-light'), ('Paper theme', 'Setting', '#do-theme-paper'),
                     ('High contrast', 'Setting', '#do-theme-contrast'), ('Display and language', 'Setting', '#do-settings')] + \
@@ -1763,7 +1763,7 @@ def build_search_index(authors, works, nm=None):
 
 
 def build_sitemap(authors, works, cols, ws=(), nm=None):
-    urls = ['/', '/archive/', '/atlas/', '/watch/', '/dispatches/', '/experiments/', '/arcade/plan1/', '/arcade/behind-jupiter/', '/arcade/red-moon/', '/arcade/wither/', '/arcade/all-power/', '/shop/', '/about/', '/app/', '/timeline/', '/circle/', '/make/', '/archive/network/', '/archive/trends/', '/arcade/whose-line/', '/arcade/where-would-you-stand/', '/unpaid/', '/toolkit/', '/labour/', '/strike/', '/safety/', '/share/', '/uprisings/', '/uprisings/paris-commune-1871/', '/uprisings/october-1917/', '/uprisings/german-revolution-1918/', '/uprisings/turin-1920/', '/plan/', '/archive/galaxy/', '/experiments/drone/', '/experiments/cybersyn/', '/atlas/borders/']
+    urls = ['/', '/archive/', '/atlas/', '/watch/', '/dispatches/', '/experiments/', '/arcade/plan1/', '/arcade/behind-jupiter/', '/arcade/red-moon/', '/arcade/wither/', '/arcade/all-power/', '/shop/', '/about/', '/app/', '/timeline/', '/circle/', '/make/', '/archive/network/', '/archive/trends/', '/arcade/whose-line/', '/arcade/where-would-you-stand/', '/unpaid/', '/toolkit/', '/labour/', '/strike/', '/safety/', '/share/', '/uprisings/', '/uprisings/paris-commune-1871/', '/uprisings/october-1917/', '/uprisings/german-revolution-1918/', '/uprisings/turin-1920/', '/plan/', '/archive/galaxy/', '/experiments/drone/', '/experiments/cybersyn/', '/atlas/borders/', '/spectre/', '/spectre/capital/']
     urls += [a['url'] for a in authors]
     urls += [a['url'] + 'works/' for a in authors if a.get('bib')]
     urls += [w['path'] for w in sorted(works.values(), key=lambda w: w['id']) if w['kind'] == 'hosted']
@@ -4988,13 +4988,24 @@ def build_drone_page():
     drone_page.build_drone(page, dm, sec_head, esc, attr, ABOUT_CSS, _v)
 
 
+def build_spectre_pages():
+    import spectre_page
+    cap = ROOT / 'assets' / 'spectre' / 'capital.json'
+    spectre_page.build_spectre_pages(page, dm, ABOUT_CSS, _v, cap.exists())
+    st = ROOT / 'assets' / 'spectre' / 'capital-stats.json'
+    if cap.exists() and st.exists():
+        spectre_page.build_capital_page(page, dm, ABOUT_CSS, _v, json.loads(st.read_text()))
+
+
 def build_experiments():
     rows = ''.join(f"""      <a class="ac-card" href="/arcade/{s}/" style="--c: {GAME_C[s]}">
         <span class="ac-shot"><img src="/assets/games/thumb_{s}.webp" alt="" width="800" height="450" loading="lazy"><span class="ac-rn" aria-hidden="true">{rn}</span></span>
         <span class="in"><b>{n}</b><span class="d">{esc(ARCADE_LONG[s][0])}</span><span class="m">{esc(ARCADE_LONG[s][1])}</span><span class="go">Play {n} →</span></span>
       </a>""" for s, rn, n, _, _ in GAMES_LIST)
     _dc = json.loads((ROOT / 'assets' / 'drone' / 'cost.json').read_text()) if (ROOT / 'assets' / 'drone' / 'cost.json').exists() else {'lo': 240, 'hi': 520}
-    NEW = [('/plan/', 'plan', 'P', '#FF2A2A', 'Planning engine', 'Plan the real US economy: 71 industries and every flow between them. Choose what society should make and see what every industry must produce and how many hours of work it takes. Share your plan as a link.', 'Real 2019 data · solves in under a millisecond', 'Plan the economy →'),
+    NEW = [('/spectre/', 'spectre', 'S', '#FF2A2A', 'Spectre', 'Everyone, every party, war, uprising, state, text and idea on the site, wired into one graph. Pull a thread, pin things to a board, and find the chain that connects any two of them. Then ask the archive what it says.', 'Link analysis · about a thousand files · runs in your browser', 'Open Spectre →'),
+           ('/spectre/capital/', 'capital', '$', '#F2C14E', 'The map of capital', 'The 500 biggest US companies: what they made, what they kept, where they sit. Ten of them take over a third of all the profit. Every company is a file in Spectre.', 'Real filings · November 2026', 'Follow the money →'),
+           ('/plan/', 'plan', 'P', '#FF2A2A', 'Planning engine', 'Plan the real US economy: 71 industries and every flow between them. Choose what society should make and see what every industry must produce and how many hours of work it takes. Share your plan as a link.', 'Real 2019 data · solves in under a millisecond', 'Plan the economy →'),
            ('/archive/galaxy/', 'galaxy', 'G', '#B48CFF', 'The galaxy', 'Eighteen thousand paragraphs from over a hundred texts, placed in 3D by what they are about. Fly through it, click a star to read it, and search by meaning. Every text now ends with the passages nearest to it.', '3D · search by meaning on your device', 'Enter the galaxy →'),
            ('/plan/#pl-hand', 'hand', 'H', '#F2C14E', 'Plan it by hand', 'A small economy where every good is made from the others. Balance it yourself so nothing runs short and nothing is wasted, then watch the solver do it in under a millisecond.', 'Puzzle · two levels · a few minutes', 'Try to balance it →'),
            ('/experiments/cybersyn/', 'cybersyn', 'C', '#34CFB0', 'Cybersyn', 'A planning network for co-ops, kitchens and mutual-aid groups, after Chile\'s 1970s Project Cybersyn. Report stocks, get warnings that escalate when nobody acts, and transfers worked out by linear programming. Try the demo.', 'Live network · runs on this site · demo included', 'Open Cybersyn →'),
@@ -5638,7 +5649,10 @@ def main():
         if c.get('url', '').startswith('/'):
             build_collection(c, byslug, cols)
     build_index(authors, byslug, works, cols, nm)
-    build_atlas(build_atlas_json(authors, byslug, nm))
+    _atlas_items = build_atlas_json(authors, byslug, nm)
+    build_atlas(_atlas_items)
+    import spectre
+    spectre.build(_atlas_items, authors, byslug, nm)
     build_home(authors, works, cols, nm)
     build_watch()
     build_dispatches()
@@ -5668,7 +5682,7 @@ def main():
     print(f'  where would you stand: {build_stand(works, byslug)} questions')
     build_unpaid()
     build_title_index(works, byslug)
-    build_labour(); build_strike(); build_safety(); build_press_share(); build_plan(); build_galaxy_page(); build_drone_page(); build_cybersyn_page(); build_borders_page(); build_tools()
+    build_labour(); build_strike(); build_safety(); build_press_share(); build_plan(); build_galaxy_page(); build_drone_page(); build_cybersyn_page(); build_borders_page(); build_spectre_pages(); build_tools()
     print(f'  share list: {build_share_list(works, nm)} texts; uprisings: {build_uprisings()}')
     print(f'  search index: {build_search_index(authors, works, nm)} entries')
     n = build_sitemap(authors, works, cols, ws, nm)
