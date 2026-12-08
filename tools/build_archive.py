@@ -3992,12 +3992,18 @@ GALAXY_CSS = """
 
 
 def build_galaxy_page():
+    try:
+        _gm = json.loads((ROOT / 'assets' / 'galaxy' / 'meta.json').read_text(encoding='utf-8'))
+        gn, gt = _gm['n'], len(_gm['texts'])
+    except Exception:
+        gn, gt = 30000, 231
+    gwords = {30000: 'Thirty thousand', 18000: 'Eighteen thousand'}.get(gn, f'{gn:,}')
     tries = ['the working day and overtime', 'the soul and the body', 'what money is', 'war and the nation', 'the state withering away', 'women and the family']
     body = f"""<div class="dk-main">
   <section class="dk-hero ab-wrap">
     <p class="dk-kick">{dm()}Every idea in the archive, as a star{dm()}</p>
     <h1 class="dk-h1">The galaxy</h1>
-    <p class="dk-lede">Eighteen thousand paragraphs from over a hundred texts, placed in space by what they are about. Passages on the same subject cluster together, whoever wrote them and whenever. Drag to turn it, scroll or pinch to zoom, click a star to read it.</p>
+    <p class="dk-lede">{gwords} paragraphs from {gt} texts, placed in space by what they are about. Passages on the same subject cluster together, whoever wrote them and whenever. Drag to turn it, scroll or pinch to zoom, click a star to read it.</p>
   </section>
   <section class="dk-sec ab-wrap">
     <div class="gx">
@@ -4019,7 +4025,7 @@ def build_galaxy_page():
     <p>The archive takes in Aristotle and Kant as well as Marx and Lenin, so the map shows how far Marxism's subjects reach back into older philosophy, and where they are new.</p>
   </div></section>
 </div>"""
-    out = page('The galaxy · TIA', 'Eighteen thousand paragraphs of Marxist and philosophical writing, placed in 3D by meaning. Fly through it and search by meaning.',
+    out = page('The galaxy · TIA', gwords + ' paragraphs of Marxist and philosophical writing, placed in 3D by meaning. Fly through it and search by meaning.',
                '/archive/galaxy/', body, css=ABOUT_CSS + GALAXY_CSS, script=False, active='Experiments', scripts='<script src="/assets/galaxy.js?v=' + _v('assets/galaxy.js') + '" defer></script>\n')
     p = ROOT / 'archive' / 'galaxy'
     p.mkdir(parents=True, exist_ok=True)
@@ -5011,7 +5017,7 @@ def build_experiments():
            ('/spectre/strikes/', 'strikes', '!', '#FF2A2A', 'The class struggle monitor', 'Strikes in 127 countries since 1969 on a world map that plays year by year, two thousand labour protests and how governments answered them, who is in a union, and how much of what gets made goes back as wages.', 'ILO, protest and government records · 1947–2024', 'Watch the tide →'),
            ('/spectre/chokepoints/', 'chokepoints', 'X', '#FF4FA3', 'Chokepoints', 'Stop one industry in one country for a week: how much output vanishes downstream, and in which countries? Every industry in 44 economies, ranked. Taiwan\'s chip plants, Australia\'s mines, China\'s everything.', 'World input-output data · 1,448 chokepoints', 'Find the pressure points →'),
            ('/plan/', 'plan', 'P', '#FF2A2A', 'Planning engine', 'Plan the real US economy: 71 industries and every flow between them. Choose what society should make and see what every industry must produce and how many hours of work it takes. Share your plan as a link.', 'Real 2019 data · solves in under a millisecond', 'Plan the economy →'),
-           ('/archive/galaxy/', 'galaxy', 'G', '#B48CFF', 'The galaxy', 'Eighteen thousand paragraphs from over a hundred texts, placed in 3D by what they are about. Fly through it, click a star to read it, and search by meaning. Every text now ends with the passages nearest to it.', '3D · search by meaning on your device', 'Enter the galaxy →'),
+           ('/archive/galaxy/', 'galaxy', 'G', '#B48CFF', 'The galaxy', 'Thirty thousand paragraphs from 231 texts, placed in 3D by what they are about. Fly through it, click a star to read it, and search by meaning. Every text now ends with the passages nearest to it.', '3D · search by meaning on your device', 'Enter the galaxy →'),
            ('/plan/#pl-hand', 'hand', 'H', '#F2C14E', 'Plan it by hand', 'A small economy where every good is made from the others. Balance it yourself so nothing runs short and nothing is wasted, then watch the solver do it in under a millisecond.', 'Puzzle · two levels · a few minutes', 'Try to balance it →'),
            ('/experiments/cybersyn/', 'cybersyn', 'C', '#34CFB0', 'Cybersyn', 'A planning network for co-ops, kitchens and mutual-aid groups, after Chile\'s 1970s Project Cybersyn. Report stocks, get warnings that escalate when nobody acts, and transfers worked out by linear programming. Try the demo.', 'Live network · runs on this site · demo included', 'Open Cybersyn →'),
            ('/experiments/drone/', 'drone', 'D', '#FF6B3D', 'Build a drone', 'TIA-3: a small GPS camera drone under 250 g, built from bought parts and flat-printed plates. Free 3D files, a parts list, a planner for building them as a group, setup, and the law where you fly.', '3D files · under 250 g · roughly $' + str(_dc['lo']) + '–' + str(_dc['hi']) + ' in parts', 'See the design →'),

@@ -1,4 +1,4 @@
-/* The galaxy: 18,000 paragraphs placed in 3D by meaning (latent semantic analysis + t-SNE, worked out ahead of time).
+/* The galaxy: 30,000 paragraphs placed in 3D by meaning (latent semantic analysis + t-SNE, worked out ahead of time).
    Drag to turn, scroll or pinch to zoom, click a star to read it. Search by meaning runs here too, on this device. */
 (function () {
   'use strict';

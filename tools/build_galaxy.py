@@ -43,8 +43,22 @@ for ti, (w, by, slug, col) in enumerate(sorted(rows, key=lambda r: r[0]['id'])):
             docs.append(t); meta.append((k, int(pid[1:])))
 print(len(texts), 'texts,', len(docs), 'paragraphs')
 rng = np.random.default_rng(1848)
-CAP = 18000
-idx = np.arange(len(docs)) if len(docs) <= CAP else np.sort(rng.choice(len(docs), CAP, replace=False))
+CAP, PER = 30000, 450   # at most PER paragraphs from any one text, so the 50 MECW volumes don't drown everyone else
+by = {}
+for i, (k, _) in enumerate(meta):
+    by.setdefault(k, []).append(i)
+MECW = 4500   # the 50 Collected Works volumes count as one group
+mecw = [k for k, t in enumerate(texts) if '/collected-works-' in t[2]]
+pool = []
+for k, ii in by.items():
+    if k not in mecw:
+        pool += ii if len(ii) <= PER else list(rng.choice(ii, PER, replace=False))
+mi = [i for k in mecw for i in by.get(k, [])]
+pool += mi if len(mi) <= MECW else list(rng.choice(mi, MECW, replace=False))
+print('mecw volumes', len(mecw), 'non-mecw pool', len(pool) - min(len(mi), MECW))
+pool = np.array(sorted(pool))
+idx = pool if len(pool) <= CAP else np.sort(rng.choice(pool, CAP, replace=False))
+print('max para id', max(p for _, p in meta))
 docs = [docs[i] for i in idx]; meta = [meta[i] for i in idx]
 t0 = time.time()
 tf = TfidfVectorizer(stop_words='english', max_features=16000, min_df=3, max_df=0.4, sublinear_tf=True, token_pattern=r"(?u)\b[a-zA-Z][a-zA-Z\-]{2,}\b")
