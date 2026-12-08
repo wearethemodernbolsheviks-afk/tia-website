@@ -48,6 +48,40 @@
 .tl-p a:hover text, .tl-p a:focus text { fill: #FFFFFF; }
 #ar-results { padding-top: 40px; scroll-margin-top: 30px; }
 #ar-results[hidden] { display: none; }
+
+.tr-f { display: flex; gap: 10px; max-width: 620px; margin-top: 22px; }
+.tr-f input { flex: 1; min-width: 0; }
+.tr-try { margin: 14px 0 0; font-family: var(--mono); font-size: 13px; color: #6E6660; }
+.tr-try button { margin: 0 0 0 10px; padding: 0; border: 0; background: none; color: #ABA097; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.tr-try button:hover { color: #FFFFFF; }
+.tr-sum { margin: 0 0 22px; font-family: var(--serif); font-size: 20px; color: #EDE6DC; }
+.tr-sum b { color: #FFFFFF; }
+.tr-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 28px; }
+.tr-box { padding: 18px 20px; background: #0D0D0D; border: 1px solid #262626; }
+.tr-box h2 { margin: 0 0 14px; font-size: 16px; color: #FF2A2A; }
+.tr-dec { display: flex; align-items: flex-end; gap: 6px; height: 200px; padding-bottom: 22px; position: relative; }
+.tr-dec span { position: relative; flex: 1; min-width: 0; background: #FF2A2A; min-height: 1px; }
+.tr-dec span.z { background: #262626; }
+.tr-dec span small { position: absolute; left: 50%; bottom: -20px; transform: translateX(-50%); font-family: var(--mono); font-size: 10px; color: #6E6660; white-space: nowrap; }
+.tr-dec span:nth-child(even) small { display: none; }
+.tr-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.tr-bars li { display: grid; grid-template-columns: 130px minmax(0, 1fr) 54px; gap: 10px; align-items: center; font-family: var(--mono); font-size: 12px; color: #EDE6DC; }
+.tr-bars i { display: block; height: 12px; background: var(--c); }
+.tr-bars em { font-style: normal; color: #ABA097; text-align: right; }
+.tr-list { list-style: none; margin: 26px 0 0; padding: 0; }
+.tr-list li { display: grid; grid-template-columns: 60px minmax(0, 1fr) auto; gap: 14px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid #1A1A1A; }
+.tr-list .y { font-family: var(--mono); font-size: 13px; color: #FF2A2A; }
+.tr-list a { font-family: var(--serif); font-size: 17px; color: #EDE6DC; } .tr-list a:hover { color: #FFFFFF; }
+.tr-list small { display: block; font-family: var(--mono); font-size: 11px; color: #6E6660; }
+.tr-list .n { font-family: var(--mono); font-size: 13px; color: #ABA097; }
+@media (max-width: 800px) { .tr-grid { grid-template-columns: 1fr; } .tr-bars li { grid-template-columns: 96px minmax(0, 1fr) 48px; } }
+
+.ar-tabs { display: flex; gap: 6px; margin: 22px 0 0; }
+.ar-tabs button { min-height: 40px; padding: 0 16px; border: 1px solid #5C0D0D; background: none; color: #EDE6DC; font-family: var(--font); font-size: 14px; letter-spacing: 0.06em; cursor: pointer; }
+.ar-tabs button[aria-selected="true"] { background: #EDE6DC; color: #000000; border-color: #EDE6DC; }
+.ar-pane[hidden], #tr-out[hidden] { display: none; }
+.ar-tr-l { margin: 18px 0 0; max-width: 640px; font-family: var(--serif); font-size: 18px; line-height: 1.55; color: var(--mute); }
+#tr-out { max-width: 1180px; margin: 0 auto; }
 </style>
 </head>
 <body>
@@ -73,14 +107,24 @@
     <p class="dk-kick"><i class="dm" aria-hidden="true"></i>I · Archive<i class="dm" aria-hidden="true"></i></p>
     <h1 class="dk-h1">Archive</h1>
     <p class="dk-lede">Every writer's works listed by date, with the full text wherever copyright allows.</p>
+    <div class="ar-tabs" role="tablist" aria-label="Search"><button type="button" role="tab" aria-selected="true" data-pane="find">Search</button><button type="button" role="tab" aria-selected="false" data-pane="trends">Word trends</button></div>
+    <div class="ar-pane" data-pane="find">
     <form role="search" id="ar-form" class="ar-form" action="/archive/" method="get">
       <label for="ar-q" class="sr">Search the archive</label>
       <input id="ar-q" name="q" type="search" class="dk-input" autocomplete="off" placeholder="Name, work, year or phrase">
       <button type="submit" class="dk-btn">Search</button>
     </form>
     <p class="lb ar-note">Searches 11,612 titles and the full text of 245 works</p>
+    </div>
+    <div class="ar-pane" data-pane="trends" id="trends" hidden>
+    <p class="ar-tr-l">Type a word to see how often the Marxists in the archive used it, by decade and by writer, with a link to its first use in each English full text.</p>
+    <form class="tr-f" id="tr-f" role="search"><label for="tr-q" class="sr">Word</label><input id="tr-q" class="dk-input" type="search" autocomplete="off" placeholder="dictatorship, party, value…" maxlength="40"><button class="dk-btn" type="submit">Show</button></form>
+    <p class="tr-try">Try: <button type="button" data-w="dictatorship">dictatorship</button><button type="button" data-w="party">party</button><button type="button" data-w="imperialism">imperialism</button><button type="button" data-w="democracy">democracy</button><button type="button" data-w="socialism">socialism</button><button type="button" data-w="value">value</button></p>
+    </div>
     <div class="dk-chips" role="group" aria-label="Filter by tendency"><button type="button" class="chip on" data-f="all" aria-pressed="true" style="--c: #FF2A2A">All<span>63</span></button><button type="button" class="chip" data-f="founders" aria-pressed="false" style="--c: #FF2A2A"><i class="dm" aria-hidden="true"></i>FOUNDERS<span>2</span></button><button type="button" class="chip" data-f="second" aria-pressed="false" style="--c: #F2C14E"><i class="dm" aria-hidden="true"></i>SECOND INTERNATIONAL<span>2</span></button><button type="button" class="chip" data-f="bolsheviks" aria-pressed="false" style="--c: #FF6B3D"><i class="dm" aria-hidden="true"></i>BOLSHEVIKS<span>4</span></button><button type="button" class="chip" data-f="spartacists" aria-pressed="false" style="--c: #FF4FA3"><i class="dm" aria-hidden="true"></i>SPARTACISTS<span>3</span></button><button type="button" class="chip" data-f="left" aria-pressed="false" style="--c: #4DA3FF"><i class="dm" aria-hidden="true"></i>COMMUNIST LEFT<span>3</span></button><button type="button" class="chip" data-f="council" aria-pressed="false" style="--c: #34CFB0"><i class="dm" aria-hidden="true"></i>COUNCIL COMMUNISM<span>3</span></button><button type="button" class="chip" data-f="mg" aria-pressed="false" style="--c: #F3EDE5"><i class="dm" aria-hidden="true"></i>MARXISTISCHE GRUPPE<span>1</span></button><span class="chip-br" aria-hidden="true"></span><button type="button" class="chip" data-f="nm" aria-pressed="false" style="--c: #F3EDE5"><i class="dm" aria-hidden="true"></i>Other thinkers<span>45</span></button><button type="button" class="chip" data-f="philosophers" aria-pressed="false" style="--c: #B48CFF"><i class="dm" aria-hidden="true"></i>Philosophers<span>11</span></button><button type="button" class="chip" data-f="bourgeois-revolutions" aria-pressed="false" style="--c: #FF8C42"><i class="dm" aria-hidden="true"></i>Bourgeois Revolutions<span>7</span></button><button type="button" class="chip" data-f="economists" aria-pressed="false" style="--c: #4DA3FF"><i class="dm" aria-hidden="true"></i>Economists<span>3</span></button><button type="button" class="chip" data-f="utopians" aria-pressed="false" style="--c: #34CFB0"><i class="dm" aria-hidden="true"></i>Early Socialists<span>4</span></button><button type="button" class="chip" data-f="anarchists" aria-pressed="false" style="--c: #B5ADA8"><i class="dm" aria-hidden="true"></i>Anarchists<span>5</span></button><button type="button" class="chip" data-f="revisionists" aria-pressed="false" style="--c: #F2C14E"><i class="dm" aria-hidden="true"></i>Revisionists<span>2</span></button><button type="button" class="chip" data-f="orthodox-centre" aria-pressed="false" style="--c: #F3EDE5"><i class="dm" aria-hidden="true"></i>Orthodox Centre<span>2</span></button><button type="button" class="chip" data-f="stalinist-line" aria-pressed="false" style="--c: #C9824A"><i class="dm" aria-hidden="true"></i>Stalinist Line<span>4</span></button><button type="button" class="chip" data-f="chinese-line" aria-pressed="false" style="--c: #FF6FB5"><i class="dm" aria-hidden="true"></i>Chinese Line<span>3</span></button><button type="button" class="chip" data-f="national-liberation" aria-pressed="false" style="--c: #4CC96B"><i class="dm" aria-hidden="true"></i>National Liberation<span>4</span></button></div>
   </section>
+
+  <section class="dk-sec" id="tr-out" aria-live="polite" hidden></section>
 
   <section id="ar-results" hidden>
     <div class="res-box" aria-live="polite">
@@ -105,7 +149,7 @@
           <p class="yr">1818 — 1883 · TRIER → LONDON</p>
           <p class="role">Founded scientific socialism with Engels. Spent his last decades on Capital.</p>
           <ul><li><a href="/archive/marx/communist-manifesto/">Manifesto of the Communist Party</a> (1848)<span class="h">TXT</span></li><li><a href="/archive/marx/eighteenth-brumaire/">The Eighteenth Brumaire of Louis Bonaparte</a> (1852)<span class="h">TXT</span></li><li><a href="/archive/marx/capital-volume-one/">Capital, Volume I</a> (1867)<span class="h">TXT</span></li><li><a href="/archive/marx/critique-of-the-gotha-programme/">Critique of the Gotha Programme</a> (1875)<span class="h">TXT</span></li></ul>
-          <p class="cnt"><b>58 FULL TEXTS</b> · <a href="/archive/marx/works/" style="color: inherit">3,080 ITEMS FILED</a></p>
+          <p class="cnt"><b>58 FULL TEXTS</b>  · <a href="/archive/marx/works/" style="color: inherit">3,080 ITEMS FILED</a></p>
           <a href="/archive/marx/" class="open">Open the dossier →</a>
         </div>
       </article>
@@ -117,7 +161,7 @@
           <p class="yr">1820 — 1895 · BARMEN → LONDON</p>
           <p class="role">Marx's partner for forty years. Edited volumes II and III of Capital after Marx died.</p>
           <ul><li><a href="/archive/engels/condition-of-the-working-class/">The Condition of the Working Class in England in 1844</a> (1845)<span class="h">TXT</span></li><li><a href="/archive/engels/anti-duhring/">Anti-Dühring</a> (1878)<span class="h">TXT</span></li><li><a href="/archive/engels/origin-of-the-family/">The Origin of the Family, Private Property and the State</a> (1884)<span class="h">TXT</span></li></ul>
-          <p class="cnt"><b>6 FULL TEXTS</b> · <a href="/archive/engels/works/" style="color: inherit">3,461 ITEMS FILED</a></p>
+          <p class="cnt"><b>6 FULL TEXTS</b>  · <a href="/archive/engels/works/" style="color: inherit">3,461 ITEMS FILED</a></p>
           <a href="/archive/engels/" class="open">Open the dossier →</a>
         </div>
       </article>
@@ -129,7 +173,7 @@
           <p class="yr">1842 — 1911 · SANTIAGO DE CUBA → DRAVEIL</p>
           <p class="role">Marx's son-in-law, a Communard, and with Jules Guesde the founder of the French Workers' Party. Wrote The Right to Be Lazy in 1880 and was elected deputy for Lille from prison in 1891.</p>
           <ul><li><a href="/archive/lafargue/the-right-to-be-lazy/">The Right to Be Lazy</a> (1880)<span class="h">TXT</span></li><li><a href="https://www.marxists.org/archive/lafargue/1890/xx/marx.htm" target="_blank" rel="noopener">Reminiscences of Marx</a> (1890)</li><li><a href="https://www.marxists.org/archive/lafargue/1890/property/index.html" target="_blank" rel="noopener">The Evolution of Property from Savagery to Civilization</a> (1890)</li></ul>
-          <p class="cnt"><b>2 FULL TEXTS</b> · <a href="/archive/lafargue/works/" style="color: inherit">39 ITEMS FILED</a></p>
+          <p class="cnt"><b>2 FULL TEXTS</b>  · <a href="/archive/lafargue/works/" style="color: inherit">39 ITEMS FILED</a></p>
           <a href="/archive/lafargue/" class="open">Open the dossier →</a>
         </div>
       </article>
@@ -141,7 +185,7 @@
           <p class="yr">1877 — 1941 · VIENNA → PARIS</p>
           <p class="role">Austro-Marxist economist and author of Finance Capital; twice finance minister of the Weimar Republic. He died in Gestapo custody in Paris in 1941.</p>
           <ul><li><a href="https://www.marxists.org/archive/hilferding/1904/criticism/index.htm" target="_blank" rel="noopener">Böhm-Bawerk's Criticism of Marx</a> (1904)</li><li><a href="https://www.marxists.org/archive/hilferding/1910/finkap/index.htm" target="_blank" rel="noopener">Finance Capital</a> (1910)</li><li><a href="https://www.marxists.org/archive/hilferding/1940/statecapitalism.htm" target="_blank" rel="noopener">State Capitalism or Totalitarian State Economy</a> (1940)</li></ul>
-          <p class="cnt"><b>1 FULL TEXT</b> · <a href="/archive/hilferding/works/" style="color: inherit">5 ITEMS FILED</a></p>
+          <p class="cnt"><b>1 FULL TEXT</b>  · <a href="/archive/hilferding/works/" style="color: inherit">5 ITEMS FILED</a></p>
           <a href="/archive/hilferding/" class="open">Open the dossier →</a>
         </div>
       </article>
@@ -153,7 +197,7 @@
           <p class="yr">1870 — 1924 · SIMBIRSK → GORKI</p>
           <p class="role">Led the Bolshevik party and the October Revolution of 1917.</p>
           <ul><li><a href="/archive/lenin/what-is-to-be-done/">What Is to Be Done?</a> (1902)<span class="h">TXT</span></li><li><a href="/archive/lenin/imperialism-the-highest-stage-of-capitalism/">Imperialism, the Highest Stage of Capitalism</a> (1917)<span class="h">TXT</span></li><li><a href="/archive/lenin/the-state-and-revolution/">The State and Revolution</a> (1917)<span class="h">TXT</span></li></ul>
-          <p class="cnt"><b>5 FULL TEXTS</b> · <a href="/archive/lenin/works/" style="color: inherit">3,350 ITEMS FILED</a></p>
+          <p class="cnt"><b>5 FULL TEXTS</b>  · <a href="/archive/lenin/works/" style="color: inherit">3,350 ITEMS FILED</a></p>
           <a href="/archive/lenin/" class="open">Open the dossier →</a>
         </div>
       </article>
@@ -165,7 +209,7 @@
           <p class="yr">1879 — 1940 · YANOVKA → COYOACÁN</p>
           <p class="role">Chaired the Petrograd Soviet in 1905 and 1917 and organised the Red Army.</p>
           <ul><li><a href="/archive/trotsky/terrorism-and-communism/">Terrorism and Communism</a> (1920)<span class="h">TXT</span></li><li><a href="/archive/trotsky/lenin/">Lenin</a> (1924)<span class="h">TXT</span></li><li><a href="https://www.marxists.org/archive/trotsky/1930/hrr/index.htm" target="_blank" rel="noopener">The History of the Russian Revolution</a> (1930–1932)</li><li><a href="https://www.marxists.org/archive/trotsky/1936/revbet/index.htm" target="_blank" rel="noopener">The Revolution Betrayed</a> (1936)</li></ul>
-          <p class="cnt"><b>5 FULL TEXTS</b> · <a href="/archive/trotsky/works/" style="color: inherit">746 ITEMS FILED</a></p>
+          <p class="cnt"><b>5 FULL TEXTS</b>  · <a href="/archive/trotsky/works/" style="color: inherit">746 ITEMS FILED</a></p>
           <a href="/archive/trotsky/" class="open">Open the dossier →</a>
         </div>
       </article>
@@ -177,7 +221,7 @@
           <p class="yr">1871 — 1919 · ZAMOŚĆ → BERLIN</p>
           <p class="role">Co-founded the Spartacus League. Murdered in Berlin in January 1919.</p>
           <ul><li><a href="https://www.marxists.org/archive/luxemburg/1900/reform-revolution/index.htm" target="_blank" rel="noopener">Reform or Revolution</a> (1899)</li><li><a href="/archive/luxemburg/massenstreik/">Massenstreik, Partei und Gewerkschaften</a> (1906)<span class="h">TXT</span></li><li><a href="https://www.marxists.org/archive/luxemburg/1913/accumulation-capital/index.htm" target="_blank" rel="noopener">The Accumulation of Capital</a> (1913)</li><li><a href="/archive/luxemburg/junius-pamphlet/">The Crisis in the German Social-Democracy</a> (1915)<span class="h">TXT</span></li></ul>
-          <p class="cnt"><b>4 FULL TEXTS</b> · <a href="/archive/luxemburg/works/" style="color: inherit">82 ITEMS FILED</a></p>
+          <p class="cnt"><b>4 FULL TEXTS</b>  · <a href="/archive/luxemburg/works/" style="color: inherit">82 ITEMS FILED</a></p>
           <a href="/archive/luxemburg/" class="open">Open the dossier →</a>
         </div>
       </article>
@@ -189,7 +233,7 @@
           <p class="yr">1871 — 1919 · LEIPZIG → BERLIN</p>
           <p class="role">The only deputy to vote against war credits in December 1914. Murdered with Luxemburg in January 1919.</p>
           <ul><li><a href="https://www.marxists.org/archive/liebknecht-k/works/1907/militarism-antimilitarism/index.htm" target="_blank" rel="noopener">Militarism and Anti-Militarism</a> (1907)</li><li><a href="/archive/liebknecht/the-main-enemy-is-at-home/">The Main Enemy Is at Home!</a> (1915)<span class="h">TXT</span></li><li><a href="https://www.marxists.org/archive/liebknecht-k/works/1919/01/inspite.html" target="_blank" rel="noopener">In Spite of Everything!</a> (1919)</li></ul>
-          <p class="cnt"><b>2 FULL TEXTS</b> · <a href="/archive/liebknecht/works/" style="color: inherit">13 ITEMS FILED</a></p>
+          <p class="cnt"><b>2 FULL TEXTS</b>  · <a href="/archive/liebknecht/works/" style="color: inherit">13 ITEMS FILED</a></p>
           <a href="/archive/liebknecht/" class="open">Open the dossier →</a>
         </div>
       </article>
@@ -201,7 +245,7 @@
           <p class="yr">1857 — 1933 · WIEDERAU → ARKHANGELSKOYE</p>
           <p class="role">Edited Die Gleichheit and proposed International Women's Day in 1910. A founder of the German Communist Party, she opened the Reichstag as its oldest member in 1932.</p>
           <ul><li><a href="https://www.marxists.org/archive/zetkin/1896/10/women.htm" target="_blank" rel="noopener">Only in Conjunction With the Proletarian Woman Will Socialism Be Victorious</a> (1896)</li><li><a href="/archive/zetkin/social-democracy-and-woman-suffrage/">Social-Democracy and Woman Suffrage</a> (1906)<span class="h">TXT</span></li><li><a href="/archive/zetkin/the-struggle-against-fascism/">The Struggle Against Fascism</a> (1923)<span class="h">TXT</span></li><li><a href="https://www.marxists.org/archive/zetkin/1924/reminiscences-of-lenin.htm" target="_blank" rel="noopener">Reminiscences of Lenin</a> (1924)</li></ul>
-          <p class="cnt"><b>3 FULL TEXTS</b> · <a href="/archive/zetkin/works/" style="color: inherit">53 ITEMS FILED</a></p>
+          <p class="cnt"><b>3 FULL TEXTS</b>  · <a href="/archive/zetkin/works/" style="color: inherit">53 ITEMS FILED</a></p>
           <a href="/archive/zetkin/" class="open">Open the dossier →</a>
         </div>
       </article>
@@ -213,7 +257,7 @@
           <p class="yr">1888 — 1938 · MOSCOW → MOSCOW</p>
           <p class="role">Bolshevik theorist and editor of Pravda. Shot in 1938 after the third Moscow trial. In USSR 2089, he lives.</p>
           <ul><li><a href="/archive/bukharin/imperialism-and-world-economy/">Imperialism and World Economy</a> (1915)<span class="h">TXT</span></li><li><a href="/archive/bukharin/the-abc-of-communism/">The ABC of Communism</a> (1919)<span class="h">TXT</span></li><li><a href="/archive/bukharin/the-politics-and-economics-of-the-transition-period/">The Politics and Economics of the Transition Period</a> (1920)<span class="h">TXT</span></li><li><a href="/archive/bukharin/historical-materialism/">Historical Materialism</a> (1921)<span class="h">TXT</span></li></ul>
-          <p class="cnt"><b>5 FULL TEXTS</b> · <a href="/archive/bukharin/works/" style="color: inherit">61 ITEMS FILED</a></p>
+          <p class="cnt"><b>5 FULL TEXTS</b>  · <a href="/archive/bukharin/works/" style="color: inherit">61 ITEMS FILED</a></p>
           <a href="/archive/bukharin/" class="open">Open the dossier →</a>
         </div>
       </article>
@@ -225,7 +269,7 @@
           <p class="yr">1872 — 1952 · ST PETERSBURG → MOSCOW</p>
           <p class="role">People's Commissar for Social Welfare in the first Soviet government and a leader of the Workers' Opposition in 1921; later Soviet envoy to Norway, Mexico and Sweden.</p>
           <ul><li><a href="https://www.marxists.org/archive/kollonta/1909/social-basis.htm" target="_blank" rel="noopener">The Social Basis of the Woman Question</a> (1909)</li><li><a href="https://www.marxists.org/archive/kollonta/1920/communism-family.htm" target="_blank" rel="noopener">Communism and the Family</a> (1920)</li><li><a href="/archive/kollontai/the-workers-opposition/">The Workers' Opposition</a> (1921)<span class="h">TXT</span></li><li><a href="https://www.marxists.org/archive/kollonta/1923/winged-eros.htm" target="_blank" rel="noopener">Make Way for Winged Eros</a> (1923)</li></ul>
-          <p class="cnt"><b>3 FULL TEXTS</b> · <a href="/archive/kollontai/works/" style="color: inherit">45 ITEMS FILED</a></p>
+          <p class="cnt"><b>3 FULL TEXTS</b>  · <a href="/archive/kollontai/works/" style="color: inherit">45 ITEMS FILED</a></p>
           <a href="/archive/kollontai/" class="open">Open the dossier →</a>
         </div>
       </article>
@@ -237,7 +281,7 @@
           <p class="yr">1864 — 1927 · WORMERVEER → BRUSSELS</p>
           <p class="role">Dutch poet and Marxist of the Tribunist left. He answered Lenin's Left-Wing Communism in 1920 and helped found the Communist Workers' International.</p>
           <ul><li><a href="https://www.marxists.org/archive/gorter/1914/imperialism.htm" target="_blank" rel="noopener">Imperialism, the World War and Social Democracy</a> (1914)</li><li><a href="https://www.marxists.org/archive/gorter/1918/world-revolution.htm" target="_blank" rel="noopener">The World Revolution</a> (1918)</li><li><a href="/archive/gorter/open-letter-to-comrade-lenin/">Open Letter to Comrade Lenin</a> (1920)<span class="h">TXT</span></li></ul>
-          <p class="cnt"><b>2 FULL TEXTS</b> · <a href="/archive/gorter/works/" style="color: inherit">20 ITEMS FILED</a></p>
+          <p class="cnt"><b>2 FULL TEXTS</b>  · <a href="/archive/gorter/works/" style="color: inherit">20 ITEMS FILED</a></p>
           <a href="/archive/gorter/" class="open">Open the dossier →</a>
         </div>
       </article>
@@ -249,7 +293,7 @@
           <p class="yr">1873 — 1960 · VAASSEN → WAGENINGEN</p>
           <p class="role">Astronomer and theorist of the Dutch and German left; his writings on workers' councils became the core of council communism.</p>
           <ul><li><a href="https://www.marxists.org/archive/pannekoe/1912/marxism-darwinism.htm" target="_blank" rel="noopener">Marxism and Darwinism</a> (1909)</li><li><a href="https://www.marxists.org/archive/pannekoe/1912/tactics.htm" target="_blank" rel="noopener">Marxist Theory and Revolutionary Tactics</a> (1912)</li><li><a href="https://www.marxists.org/archive/pannekoe/1920/communist-tactics.htm" target="_blank" rel="noopener">World Revolution and Communist Tactics</a> (1920)</li><li><a href="https://www.marxists.org/archive/pannekoe/1938/lenin/index.htm" target="_blank" rel="noopener">Lenin as Philosopher</a> (1938)</li></ul>
-          <p class="cnt">NO FULL TEXTS YET · <a href="/archive/pannekoek/works/" style="color: inherit">77 ITEMS FILED</a></p>
+          <p class="cnt">NO FULL TEXTS YET  · <a href="/archive/pannekoek/works/" style="color: inherit">77 ITEMS FILED</a></p>
           <a href="/archive/pannekoek/" class="open">Open the dossier →</a>
         </div>
       </article>
@@ -261,7 +305,7 @@
           <p class="yr">1904 — 1981 · STOLP → CAMBRIDGE, MASSACHUSETTS</p>
           <p class="role">A young worker in the council movement of the German revolution, he emigrated to the United States in 1926, edited Living Marxism and wrote Marx and Keynes.</p>
           <ul><li><a href="https://www.marxists.org/archive/mattick-paul/1939/council-communism.htm" target="_blank" rel="noopener">Council Communism</a> (1939)</li><li><a href="https://www.marxists.org/archive/mattick-paul/1969/marx-keynes/index.htm" target="_blank" rel="noopener">Marx and Keynes</a> (1969)</li><li><a href="https://www.marxists.org/archive/mattick-paul/1974/crisis/index.htm" target="_blank" rel="noopener">Economic Crisis and Crisis Theory</a> (1974)</li><li><a href="https://www.marxists.org/archive/mattick-paul/1978/introduction.htm" target="_blank" rel="noopener">Anti-Bolshevik Communism</a> (1978)</li></ul>
-          <p class="cnt">NO FULL TEXTS YET · <a href="/archive/mattick/works/" style="color: inherit">128 ITEMS FILED</a></p>
+          <p class="cnt">NO FULL TEXTS YET  · <a href="/archive/mattick/works/" style="color: inherit">128 ITEMS FILED</a></p>
           <a href="/archive/mattick/" class="open">Open the dossier →</a>
         </div>
       </article>
@@ -273,7 +317,7 @@
           <p class="yr">1889 — 1970 · RESINA → FORMIA</p>
           <p class="role">First leader of the Communist Party of Italy in 1921, and the leading figure of the Italian Communist Left.</p>
           <ul><li><a href="/archive/bordiga/theses-of-the-abstentionist-communist-fraction-of-the-italia/">Theses of the Abstentionist Communist Fraction of the Italian Socialist Party</a> (1920)<span class="h">TXT</span></li><li><a href="/archive/bordiga/party-and-class/">Party and Class</a> (1921)<span class="h">TXT</span></li><li><a href="/archive/bordiga/the-democratic-principle/">The Democratic Principle</a> (1922)<span class="h">TXT</span></li><li><a href="/archive/bordiga/the-rome-theses/">The Rome Theses</a> (1922)<span class="h">TXT</span></li></ul>
-          <p class="cnt"><b>22 FULL TEXTS</b> · <a href="/archive/bordiga/works/" style="color: inherit">75 ITEMS FILED</a></p>
+          <p class="cnt"><b>22 FULL TEXTS</b>  · <a href="/archive/bordiga/works/" style="color: inherit">75 ITEMS FILED</a></p>
           <a href="/archive/bordiga/" class="open">Open the dossier →</a>
         </div>
       </article>
@@ -285,7 +329,7 @@
           <p class="yr">1893 — 1979 · MONTE SAN PIETRANGELI → MILAN</p>
           <p class="role">A founder of the Communist Party of Italy in 1921 and its deputy for Florence; jailed or confined by the fascist regime for most of 1926–43, he founded the Internationalist Communist Party in 1943 and led its Battaglia Comunista wing after the split of 1951–52.</p>
           <ul><li><a href="/archive/damen/centralised-party-yes-centralism-over-the-party-no/">Centralised Party, Yes – Centralism over the Party, No!</a> (1951)<span class="h">TXT</span></li><li><a href="/archive/damen/points-of-disagreement-with-the-1952-platform-drafted-by-bor/">Points of Disagreement with the 1952 "Platform" Drafted by Bordiga</a> (1952)<span class="h">TXT</span></li><li><a href="/archive/damen/axioms-of-revolutionary-theory-and-practice/">Axioms of Revolutionary Theory and Practice</a> (1974)<span class="h">TXT</span></li></ul>
-          <p class="cnt"><b>13 FULL TEXTS</b> · <a href="/archive/damen/works/" style="color: inherit">13 ITEMS FILED</a></p>
+          <p class="cnt"><b>13 FULL TEXTS</b>  · <a href="/archive/damen/works/" style="color: inherit">13 ITEMS FILED</a></p>
           <a href="/archive/damen/" class="open">Open the dossier →</a>
         </div>
       </article>
@@ -297,7 +341,7 @@
           <p class="yr">1943 — TODAY · MILAN</p>
           <p class="role">The party of the Italian communist left, founded in 1943 by Onorato Damen and his comrades. Bordiga's postwar theses and reports were written for it and published unsigned. The 1952 split left two parties with the name: Battaglia Comunista with Damen, Il programma comunista with Bordiga.</p>
           <ul><li><a href="/archive/icp/characteristic-theses-of-the-party/">Characteristic Theses of the Party</a> (1951)<span class="h">TXT</span></li><li><a href="/archive/icp/dialogue-with-stalin/">Dialogue with Stalin</a> (1952)<span class="h">TXT</span></li><li><a href="/archive/icp/the-human-species-and-the-earths-crust/">The Human Species and the Earth’s Crust</a> (1952)<span class="h">TXT</span></li><li><a href="/archive/icp/lessons-of-the-counter-revolutions/">Lessons of the Counter-Revolutions</a> (1953)<span class="h">TXT</span></li></ul>
-          <p class="cnt"><b>33 FULL TEXTS</b> · <a href="/archive/icp/works/" style="color: inherit">0 ITEMS FILED</a></p>
+          <p class="cnt"><b>33 FULL TEXTS</b> </p>
           <a href="/archive/icp/" class="open">Open the dossier →</a>
         </div>
       </article>
@@ -309,7 +353,7 @@
           <p class="yr">1992 — TODAY · MUNICH</p>
           <p class="role">Quarterly journal and publishing house, founded in 1992 by Karl Held after the Marxistische Gruppe dissolved; its analyses of the state, capital and imperialism continue the group's work.</p>
           <ul><li><a href="https://en.gegenstandpunkt.com/books/psychology-private-individual" target="_blank" rel="noopener">Psychology of the Private Individual</a> (1981)</li><li><a href="https://en.gegenstandpunkt.com/books/victory-morality-over-socialism" target="_blank" rel="noopener">The Victory of Morality over Socialism</a> (1989)</li><li><a href="https://de.gegenstandpunkt.com/publikationen/zeitschrift" target="_blank" rel="noopener">GegenStandpunkt: Politische Vierteljahreszeitschrift</a> (1992)</li><li><a href="https://de.gegenstandpunkt.com/artikel/unser-programm" target="_blank" rel="noopener">Unser Programm</a> (1992)</li></ul>
-          <p class="cnt">LINKED WORKS · <a href="/archive/gegenstandpunkt/works/" style="color: inherit">119 ITEMS FILED</a></p>
+          <p class="cnt">LINKED WORKS  · <a href="/archive/gegenstandpunkt/works/" style="color: inherit">119 ITEMS FILED</a></p>
           <a href="/archive/gegenstandpunkt/" class="open">Open the dossier →</a>
         </div>
       </article>
@@ -1153,14 +1197,16 @@
   <div class="dk-foot-in">
     <p class="dk-foot-n"><img src="/assets/emblem_globe.webp" alt="" width="54" height="28"><span>Technical Invariance Authority</span></p>
     <p class="dk-foot-s">An open archive of world Marxism. Texts are in the public domain or under free licences.</p>
-    <nav aria-label="Site" class="dk-foot-nav dk-foot-cols"><div><b>Read</b><a href="/archive/">Archive</a><a href="/timeline/">Timeline</a><a href="/app/">The app</a></div><div><b>Explore</b><a href="/atlas/">Atlas</a><a href="/atlas/borders/">Borders through time</a><a href="/archive/network/">Influence map</a><a href="/uprisings/">Uprisings</a><a href="/archive/trends/">Word trends</a><a href="/dispatches/">Dispatches and films</a></div><div><b>Tools</b><a href="/toolkit/">All tools</a><a href="/press/">Print a booklet</a><a href="/calculators/">Calculators</a><a href="/safety/">Protest safety</a></div><div><b>Experiments</b><a href="/experiments/">All experiments</a><a href="/spectre/">Spectre</a><a href="/spectre/capital/">The map of capital</a><a href="/spectre/chokepoints/">Chokepoints</a><a href="/spectre/strikes/">Class struggle monitor</a><a href="/plan/">Planning engine</a><a href="/experiments/cybersyn/">Cybersyn</a><a href="/archive/galaxy/">The galaxy</a><a href="/experiments/drone/">Build a drone</a><a href="/arcade/whose-line/">Whose line?</a><a href="/make/">Poster maker</a><a href="/shop/">Shop</a></div><div><b>TIA</b><a href="/about/">About</a><a href="#do-settings" data-settings>Display and language</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a><a href="https://technicalinvariance.substack.com" rel="noopener">Substack ↗</a></div></nav>
+    <nav aria-label="Site" class="dk-foot-nav dk-foot-cols"><div><b>Read</b><a href="/archive/">Archive</a><a href="/timeline/">Timeline</a><a href="/app/">The app</a></div><div><b>Explore</b><a href="/atlas/">Atlas</a><a href="/atlas/borders/">Borders through time</a><a href="/uprisings/">Uprisings</a><a href="/dispatches/">Dispatches and films</a></div><div><b>Tools</b><a href="/toolkit/">All tools</a><a href="/calculators/">Calculators</a><a href="/safety/">Protest safety</a></div><div><b>Experiments</b><a href="/experiments/">All experiments</a><a href="/spectre/">Spectre</a><a href="/spectre/capital/">The map of capital</a><a href="/spectre/chokepoints/">Chokepoints</a><a href="/spectre/strikes/">Class struggle monitor</a><a href="/plan/">Planning engine</a><a href="/experiments/cybersyn/">Cybersyn</a><a href="/archive/galaxy/">The galaxy</a><a href="/experiments/drone/">Build a drone</a><a href="/arcade/whose-line/">Whose line?</a><a href="/make/">Poster maker</a><a href="/shop/">Shop</a></div><div><b>TIA</b><a href="/about/">About</a><a href="#do-settings" data-settings>Display and language</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a><a href="https://technicalinvariance.substack.com" rel="noopener">Substack ↗</a></div></nav>
   </div>
 </footer>
 </div>
 <script src="/assets/archive.js?v=72f0db19" defer></script>
 <script src="/assets/deco.js?v=e3fa5033" defer></script>
 <script src="/assets/app.js?v=da62e346" defer></script>
+<script src="/assets/trends.js?v=72571593" defer></script>
+<script src="/assets/ar-tabs.js?v=6420cd27" defer></script>
 <script src="/assets/study.js?v=abfe3ab1" defer></script>
-<script src="/assets/extras.js?v=f2eee0ac" defer></script>
+<script src="/assets/extras.js?v=024881f5" defer></script>
 </body>
 </html>

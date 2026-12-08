@@ -834,7 +834,7 @@ def dossier_card(a, i):
           <p class="yr">{a['yr']}</p>
           <p class="role">{a['role']}</p>
           <ul>{''.join(lis)}</ul>
-          <p class="cnt">{f'<b>{len(hosted)} FULL TEXT{"S" if len(hosted) != 1 else ""}</b>' if hosted else ('LINKED WORKS' if a.get('links_only') else 'NO FULL TEXTS YET')} · <a href="{a['url']}works/" style="color: inherit">{len(a.get('bib', [])):,} ITEMS FILED</a></p>
+          <p class="cnt">{f'<b>{len(hosted)} FULL TEXT{"S" if len(hosted) != 1 else ""}</b>' if hosted else ('LINKED WORKS' if a.get('links_only') else 'NO FULL TEXTS YET')} {f' · <a href="{a["url"]}works/" style="color: inherit">{len(a["bib"]):,} ITEMS FILED</a>' if a.get('bib') else ''}</p>
           <a href="{a['url']}" class="open">Open the dossier →</a>
         </div>
       </article>"""
@@ -1269,14 +1269,24 @@ def build_index(authors, byslug, works, cols, nm=None):
     <p class="dk-kick">{dm()}I · Archive{dm()}</p>
     <h1 class="dk-h1">Archive</h1>
     <p class="dk-lede">Every writer's works listed by date, with the full text wherever copyright allows.</p>
+    <div class="ar-tabs" role="tablist" aria-label="Search"><button type="button" role="tab" aria-selected="true" data-pane="find">Search</button><button type="button" role="tab" aria-selected="false" data-pane="trends">Word trends</button></div>
+    <div class="ar-pane" data-pane="find">
     <form role="search" id="ar-form" class="ar-form" action="/archive/" method="get">
       <label for="ar-q" class="sr">Search the archive</label>
       <input id="ar-q" name="q" type="search" class="dk-input" autocomplete="off" placeholder="Name, work, year or phrase">
       <button type="submit" class="dk-btn">Search</button>
     </form>
     <p class="lb ar-note">Searches {ntitles:,} titles and the full text of {nh} works</p>
+    </div>
+    <div class="ar-pane" data-pane="trends" id="trends" hidden>
+    <p class="ar-tr-l">Type a word to see how often the Marxists in the archive used it, by decade and by writer, with a link to its first use in each English full text.</p>
+    <form class="tr-f" id="tr-f" role="search"><label for="tr-q" class="sr">Word</label><input id="tr-q" class="dk-input" type="search" autocomplete="off" placeholder="dictatorship, party, value…" maxlength="40"><button class="dk-btn" type="submit">Show</button></form>
+    <p class="tr-try">Try: <button type="button" data-w="dictatorship">dictatorship</button><button type="button" data-w="party">party</button><button type="button" data-w="imperialism">imperialism</button><button type="button" data-w="democracy">democracy</button><button type="button" data-w="socialism">socialism</button><button type="button" data-w="value">value</button></p>
+    </div>
     <div class="dk-chips" role="group" aria-label="Filter by tendency">{''.join(chips)}</div>
   </section>
+
+  <section class="dk-sec" id="tr-out" aria-live="polite" hidden></section>
 
   <section id="ar-results" hidden>
     <div class="res-box" aria-live="polite">
@@ -1323,7 +1333,8 @@ def build_index(authors, byslug, works, cols, nm=None):
 </div>"""
     out = page('Index of Marxists · TIA Archive',
                'Every major Marxist, filed by tendency, with complete works by date, full texts to read, hear and download, and a timeline of everyone in the archive.',
-               '/archive/', body, css=INDEX_CSS)
+               '/archive/', body, css=INDEX_CSS + TRENDS_CSS + AR_TABS_CSS,
+               scripts='<script src="/assets/trends.js?v=' + _v('assets/trends.js') + '" defer></script>\n<script src="/assets/ar-tabs.js?v=' + _v('assets/ar-tabs.js') + '" defer></script>\n')
     (ROOT / 'archive' / 'index.html').write_text(out, encoding='utf-8')
 
 
@@ -1526,9 +1537,7 @@ DECO_POSTERS = [('lenin', 'Lenin'), ('motherland', 'The Motherland Calls'), ('ro
                 ('raise', 'Raise It Higher'), ('kolkhoz', 'Worker and Kolkhoz Woman'), ('rear', 'Rear to Front')]
 GAMES_LIST = [('plan1', 'I', 'Plan/1', 'Run an economy without money for five years.', 'Three minutes'),
               ('behind-jupiter', 'II', 'Behind Jupiter', 'An arcade shooter set in the world of USSR 2089.', 'Four minutes'),
-              ('red-moon', 'III', 'Red Moon Terminal', 'Decode seven packets and recover the missing log.', 'Saved on your device'),
-              ('wither', 'IV', 'Wither', 'Make the state wither away in twelve terms.', 'One decree a term'),
-              ('all-power', 'V', 'All Power', 'Collect sunlight, from one rooftop panel to the whole universe.', 'Incremental')]
+              ('wither', 'III', 'Wither', 'Make the state wither away in twelve terms.', 'One decree a term')]
 
 
 def poster_wall(full=True):
@@ -1737,7 +1746,7 @@ def build_search_index(authors, works, nm=None):
     for r in json.loads((ROOT / 'assets' / 'atlas_regions.json').read_text(encoding='utf-8')):
         out.append({'t': r['n'], 's': f"{r['y0']}–{'today' if r['y1'] >= 2026 else r['y1']}", 'y': str(r['y0']), 'u': '/atlas/#t-' + r['id'], 'c': r['c'], 'g': 'Territories'})
     for t, u in [('Archive · Index of Marxists', '/archive/'), ('Atlas', '/atlas/'), ('Dispatches and films', '/dispatches/'), ('Films', '/dispatches/#video'), ('Experiments', '/experiments/'), ('Arcade games', '/experiments/#games'),
-                 ('Shop', '/shop/'), ('About', '/about/'), ('The app', '/app/'), ('Timeline', '/timeline/'), ('Make a poster or wallpaper', '/make/'), ('Influence map', '/archive/network/'), ('Word trends', '/archive/trends/'), ("Whose line? The daily quote game", '/arcade/whose-line/'), ('Where would you have stood? The test', '/arcade/where-would-you-stand/'), ('How much of your day is unpaid? Calculator', '/calculators/#unpaid'), ('Tools', '/toolkit/'), ('Labour-time pricer', '/calculators/#labour'), ('Strike fund calculator', '/calculators/#strike'), ('Protest safety', '/safety/'), ('Samizdat press: print a booklet', '/press/'), ('Share a text offline', '/share/'), ('Anatomy of an uprising', '/uprisings/'), ('The Paris Commune, day by day', '/uprisings/paris-commune-1871/'), ('October 1917, hour by hour', '/uprisings/october-1917/'), ('The German Revolution, 1918–19', '/uprisings/german-revolution-1918/'), ('The occupation of the factories, 1920', '/uprisings/turin-1920/'), ('Planning engine: plan the economy', '/plan/'), ('Build a drone: TIA-3 camera drone', '/experiments/drone/'), ('Cybersyn: a planning network for co-ops', '/experiments/cybersyn/'), ('Borders through time: the USSR, China, France and more', '/atlas/borders/'), ('Spectre: link analysis of the archive', '/spectre/'), ('The map of capital: the 500 biggest US companies', '/spectre/capital/'), ('Chokepoints: where a strike ripples furthest', '/spectre/chokepoints/'), ('The class struggle monitor: strikes, unions, wages', '/spectre/strikes/'), ('Find the best plan: Kantorovich optimiser', '/plan/#best'), ('The galaxy: every paragraph by meaning', '/archive/galaxy/'), ('Posters', '/#posters'), ('The world revolution, imagined', '/atlas/#revolution'), ('German originals of Marx and Engels', WK_URL)]:
+                 ('Shop', '/shop/'), ('About', '/about/'), ('The app', '/app/'), ('Timeline', '/timeline/'), ('Make a poster or wallpaper', '/make/'), ('Influence map: who shaped whom (in Spectre)', '/spectre/'), ('Word trends', '/archive/#trends'), ("Whose line? The daily quote game", '/arcade/whose-line/'), ('Where would you have stood? The test', '/arcade/where-would-you-stand/'), ('How much of your day is unpaid? Calculator', '/calculators/#unpaid'), ('Tools', '/toolkit/'), ('Labour-time pricer', '/calculators/#labour'), ('Strike fund calculator', '/calculators/#strike'), ('Protest safety', '/safety/'), ('Receive a text shared offline', '/share/'), ('Anatomy of an uprising', '/uprisings/'), ('The Paris Commune, day by day', '/uprisings/paris-commune-1871/'), ('October 1917, hour by hour', '/uprisings/october-1917/'), ('The German Revolution, 1918–19', '/uprisings/german-revolution-1918/'), ('The occupation of the factories, 1920', '/uprisings/turin-1920/'), ('Planning engine: plan the economy', '/plan/'), ('Build a drone: TIA-3 camera drone', '/experiments/drone/'), ('Cybersyn: a planning network for co-ops', '/experiments/cybersyn/'), ('Borders through time: the USSR, China, France and more', '/atlas/borders/'), ('Spectre: link analysis of the archive', '/spectre/'), ('The map of capital: the 500 biggest US companies', '/spectre/capital/'), ('Chokepoints: where a strike ripples furthest', '/spectre/chokepoints/'), ('The class struggle monitor: strikes, unions, wages', '/spectre/strikes/'), ('Find the best plan: Kantorovich optimiser', '/plan/#best'), ('The galaxy: every paragraph by meaning', '/archive/galaxy/'), ('Posters', '/#posters'), ('The world revolution, imagined', '/atlas/#revolution'), ('German originals of Marx and Engels', WK_URL)]:
         out.append({'t': t, 's': '', 'y': '', 'u': u, 'c': RED, 'g': 'Pages'})
     for t, s, u in [('Dark theme', 'Setting', '#do-theme-dark'), ('Light theme', 'Setting', '#do-theme-light'), ('Paper theme', 'Setting', '#do-theme-paper'),
                     ('High contrast', 'Setting', '#do-theme-contrast'), ('Display and language', 'Setting', '#do-settings')] + \
@@ -1748,7 +1757,7 @@ def build_search_index(authors, works, nm=None):
 
 
 def build_sitemap(authors, works, cols, ws=(), nm=None):
-    urls = ['/', '/archive/', '/atlas/', '/dispatches/', '/experiments/', '/arcade/plan1/', '/arcade/behind-jupiter/', '/arcade/red-moon/', '/arcade/wither/', '/arcade/all-power/', '/shop/', '/about/', '/app/', '/timeline/', '/make/', '/archive/network/', '/archive/trends/', '/arcade/whose-line/', '/arcade/where-would-you-stand/', '/toolkit/', '/calculators/', '/safety/', '/share/', '/uprisings/', '/uprisings/paris-commune-1871/', '/uprisings/october-1917/', '/uprisings/german-revolution-1918/', '/uprisings/turin-1920/', '/plan/', '/archive/galaxy/', '/experiments/drone/', '/experiments/cybersyn/', '/atlas/borders/', '/spectre/', '/spectre/capital/', '/spectre/chokepoints/', '/spectre/strikes/']
+    urls = ['/', '/archive/', '/atlas/', '/dispatches/', '/experiments/', '/arcade/plan1/', '/arcade/behind-jupiter/', '/arcade/wither/', '/shop/', '/about/', '/app/', '/timeline/', '/make/', '/arcade/whose-line/', '/arcade/where-would-you-stand/', '/toolkit/', '/calculators/', '/safety/', '/uprisings/', '/uprisings/paris-commune-1871/', '/uprisings/october-1917/', '/uprisings/german-revolution-1918/', '/uprisings/turin-1920/', '/plan/', '/archive/galaxy/', '/experiments/drone/', '/experiments/cybersyn/', '/atlas/borders/', '/spectre/', '/spectre/capital/', '/spectre/chokepoints/', '/spectre/strikes/']
     urls += [a['url'] for a in authors]
     urls += [a['url'] + 'works/' for a in authors if a.get('bib')]
     urls += [w['path'] for w in sorted(works.values(), key=lambda w: w['id']) if w['kind'] == 'hosted']
@@ -2260,8 +2269,9 @@ def build_app():
     <div id="app-hl"><div data-acts hidden><button type="button" class="dk-btn alt" data-export="md">Export as Markdown</button><button type="button" class="dk-btn alt" data-export="txt">Export as text</button></div><div data-list></div><p data-empty>No highlights yet. Select a passage in any text and pick a colour.</p></div>
   </section>
   <section class="dk-sec ap-wrap" id="together">
-    {sec_head('VI', 'Keep up', 'New texts by email, feed or calendar.', '#34CFB0')}
+    {sec_head('VI', 'Pass it on, keep up', 'Texts from phone to phone, and new texts by email, feed or calendar.', '#34CFB0')}
     <div class="ap-steps">
+      <div class="ap-step" style="--c: #34CFB0"><b>Phone to phone, no internet</b><p>Open any text and press Share offline: your screen plays a stream of codes. On the other phone, receive it here with the camera.</p><p><a class="dk-btn alt" href="/share/#receive">Receive a text</a></p></div>
       <div class="ap-step" style="--c: #B48CFF"><b>New texts by email</b><p>Our Substack sends dispatches and news of texts added to the archive.</p><p><a class="dk-btn alt" href="{SUBSTACK}/subscribe" target="_blank" rel="noopener">Subscribe ↗</a></p></div>
       <div class="ap-step" style="--c: #F2C14E"><b>Feed</b><p>Follow new full texts in any feed reader.</p><p><a class="dk-btn alt" href="/feed.xml">RSS feed</a></p></div>
       <div class="ap-step" style="--c: #FF2A2A"><b>Anniversaries calendar</b><p>One date a day from the works and letters of the Marxists, in Google, Apple or Outlook Calendar.</p><p><a class="dk-btn alt" href="webcal://invariancetech.info/calendar.ics">Subscribe</a> <a class="dk-btn alt" href="https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2Finvariancetech.info%2Fcalendar.ics" target="_blank" rel="noopener">Google Calendar ↗</a></p></div>
@@ -2862,133 +2872,6 @@ def build_quizzes(works, byslug, nm):
 
 # ---------------------------------------------------------------- influence map
 
-NET_LANES = [('Before Marx', ['philosophers', 'bourgeois-revolutions', 'precursor']), ('Economists and utopians', ['economists', 'utopians']),
-             ('Anarchists', ['anarchists']), ('Founders', ['founders']), ('Second International', ['second', 'revisionists', 'orthodox-centre']),
-             ('Bolsheviks', ['bolsheviks']), ('Spartacists', ['spartacists']), ('Western Marxism', ['western']), ('Council communism', ['council']),
-             ('Communist left', ['left']), ('Stalin and after', ['stalinist-line', 'chinese-line', 'national-liberation'])]
-NET_C = {'influence': '#F2C14E', 'partner': '#34CFB0', 'polemic': '#FF2A2A', 'debate': '#4DA3FF', 'break': '#B48CFF'}
-NET_N = {'influence': 'Shaped', 'partner': 'Worked with', 'polemic': 'Wrote against', 'debate': 'Debated', 'break': 'Broke with'}
-
-
-def build_network(authors, byslug, nm, works):
-    edges = json.loads((CONTENT / 'network.json').read_text(encoding='utf-8'))
-    people = {}
-    for a in authors:
-        m = re.match(r'(\d{3,4})', a.get('yr', ''))
-        g = a.get('tendency') or (a.get('grp') or {}).get('slug', '')
-        people[a['slug']] = {'n': a['display'], 'u': a['url'], 'g': g, 'y': int(m.group(1)) if m else 1900, 'c': colour_of(a['slug'], byslug)}
-    for p in (nm['people'] if nm else []):
-        if p['slug'] in people:
-            continue
-        m = re.match(r'c?\.?\s*(\d{3,4})\s*(BC)?', p.get('years') or '')
-        y = (-int(m.group(1)) if m.group(2) else int(m.group(1))) if m else 1800
-        people[p['slug']] = {'n': p['name'], 'u': p['url'], 'g': p['grp']['slug'], 'y': y, 'c': GROUP_C.get(p['grp']['slug'], IVORY)}
-    used = sorted({s for e in edges for s in e[:2] if s in people})
-    lane_of = {g: i for i, (_, gs) in enumerate(NET_LANES) for g in gs}
-    used = [s for s in used if people[s]['g'] in lane_of]
-    order = sorted(used, key=lambda s: people[s]['y'])
-    LH, X0, GAP = 92, 200, 62
-    xs = {s: X0 + 18 * i for i, s in enumerate(order)}
-    lastx = {}
-    for s in order:   # keep names in the same lane apart, then keep the order of birth across lanes
-        ln = lane_of[people[s]['g']]
-        xs[s] = max(xs[s], lastx.get(ln, -1e9) + GAP)
-        lastx[ln] = xs[s]
-        for s2 in order[order.index(s) + 1:]:
-            xs[s2] = max(xs[s2], xs[s] + 8)
-    W = int(max(xs.values()) + 90)
-    nodes, seen_l = [], {}
-    for s in order:
-        p = people[s]
-        ln = lane_of[p['g']]
-        seen_l[ln] = seen_l.get(ln, 0) + 1
-        nodes.append({'id': s, 'n': p['n'], 'u': p['u'], 'c': p['c'], 'y': p['y'], 'x': round(xs[s]), 'yy': 50 + LH * ln, 'ly': 22 if seen_l[ln] % 2 else -13, 'ln': ln})
-    pos = {n['id']: n for n in nodes}
-    links = []
-    for e in edges:
-        f, t, k, note = e[0], e[1], e[2], e[3]
-        if f not in pos or t not in pos:
-            continue
-        href = ''
-        if len(e) > 4 and e[4]:
-            for w in works.values():
-                if w['title'] == e[4] and ({f, t} & set(w.get('authors', [w['author']]))):
-                    href = w['path'] if w['kind'] == 'hosted' else w.get('url', '')
-                    break
-            for s in (f, t):
-                if not href and s in byslug:
-                    href = next((w.get('path') or w.get('url', '') for w in byslug[s]['works'] if w['title'] == e[4]), '')
-        links.append({'f': f, 't': t, 'k': k, 'n': note, 'w': e[4] if len(e) > 4 else '', 'h': href})
-    H = 50 + LH * len(NET_LANES)
-    lanes = ''.join(f'<text class="nl" x="16" y="{54 + LH * i}">{esc(n.upper())}</text><line class="nr" x1="16" x2="{W - 16}" y1="{50 + LH * i + 30}" y2="{50 + LH * i + 30}"/>' for i, (n, _) in enumerate(NET_LANES))
-    paths = ''
-    for i, l in enumerate(links):
-        a, b = pos[l['f']], pos[l['t']]
-        mx, my = (a['x'] + b['x']) / 2, (a['yy'] + b['yy']) / 2 - 28 - abs(a['x'] - b['x']) * 0.08
-        paths += f'<path class="ne k-{l["k"]}" data-i="{i}" d="M{a["x"]} {a["yy"]}Q{mx:.0f} {my:.0f} {b["x"]} {b["yy"]}" stroke="{NET_C[l["k"]]}"/>'
-    circles = ''.join(f'<g class="nn" data-id="{n["id"]}" tabindex="0" role="button" aria-label="{attr(n["n"])}"><circle cx="{n["x"]}" cy="{n["yy"]}" r="7" fill="{n["c"]}"/>'
-                      f'<text x="{n["x"]}" y="{n["yy"] + n["ly"]}">{esc(n["n"] if len(n["n"]) <= 13 else n["n"].split()[-1])}</text></g>' for n in nodes)
-    key = ''.join(f'<span style="--c: {NET_C[k]}"><i></i>{NET_N[k]}</span>' for k in NET_C)
-    data = json.dumps({'nodes': nodes, 'links': links, 'names': NET_N, 'colours': NET_C, 'lanes': [n for n, _ in NET_LANES]}, ensure_ascii=False).replace('<', '\\u003c')
-    body = f"""<div class="dk-main">
-  <section class="dk-hero ab-wrap">
-    <p class="dk-kick">{dm()}Influence map{dm()}</p>
-    <h1 class="dk-h1">Who learned from whom</h1>
-    <p class="dk-lede">{len(nodes)} writers, from Heraclitus to Xi, and {len(links)} links between them: who shaped whom, who worked together, who wrote against whom and who broke with whom. Pick a writer to see their links, with the people before them on the left and those after them on the right. The notes are short summaries written by TIA; follow the linked texts for the arguments themselves.</p>
-  </section>
-  <section class="ab-wrap nw-webw" aria-label="The web of links"><div class="nw-web" id="nw-web"><svg id="nw-svg" role="img" aria-label="Web of links between the writers"></svg><p class="nw-tip">Drag to move · scroll or pinch to zoom · click a name to open it below</p></div></section>
-  <div class="nw-key ab-wrap">{key}</div>
-  <section class="ab-wrap nw-pick" id="nw-pick" aria-label="Pick a writer"></section>
-  <section class="ab-wrap nw-ego" id="nw-ego" aria-live="polite"></section>
-</div>
-<script id="nw-data" type="application/json">{data}</script>"""
-    out = page('Influence map · Technical Invariance Authority', 'Who shaped whom in the history of Marxism: influences, partnerships, polemics and splits, from Hegel to the communist left.',
-               '/archive/network/', body, css=ABOUT_CSS + NET_CSS, script=False, active='Archive', scripts='<script src="/assets/network.js?v=' + _v('assets/network.js') + '" defer></script>\n')
-    d = ROOT / 'archive' / 'network'
-    d.mkdir(parents=True, exist_ok=True)
-    (d / 'index.html').write_text(out, encoding='utf-8')
-    return len(nodes), len(links)
-
-
-NET_CSS = """
-.nw-web { position: relative; height: min(78vh, 760px); border: 1px solid #262626; background: radial-gradient(circle at 50% 45%, #120708 0%, #050505 70%); overflow: hidden; touch-action: none; cursor: grab; }
-.nw-web svg { display: block; width: 100%; height: 100%; }
-.nw-tip { position: absolute; left: 12px; bottom: 8px; margin: 0; font-family: var(--mono); font-size: 11px; color: #6E6660; pointer-events: none; }
-.nw-web .e { fill: none; stroke-width: 1.2; opacity: 0.35; transition: opacity 0.15s; }
-.nw-web .e.k-polemic, .nw-web .e.k-break { stroke-dasharray: 5 4; }
-.nw-web .n { cursor: pointer; }
-.nw-web .n circle { stroke: #000000; stroke-width: 2; }
-.nw-web .n text { font-family: var(--mono); font-size: 11px; fill: #EDE6DC; text-anchor: middle; paint-order: stroke; stroke: #050505; stroke-width: 3px; pointer-events: none; }
-.nw-web.hov .e { opacity: 0.05; } .nw-web.hov .e.on { opacity: 0.95; stroke-width: 2.2; }
-.nw-web.hov .n { opacity: 0.25; } .nw-web.hov .n.on { opacity: 1; }
-.nw-web .n.sel circle { stroke: #FFFFFF; stroke-width: 3; }
-.nw-pick { display: grid; gap: 10px; margin-bottom: 18px; }
-.nw-pick .row { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 12px; align-items: baseline; }
-.nw-pick .ln { font-family: var(--mono); font-size: 11px; color: #6E6660; text-transform: uppercase; }
-.nw-pick .ch { display: flex; flex-wrap: wrap; gap: 6px; }
-.nw-pick button { padding: 5px 10px; border: 1px solid #262626; border-left: 3px solid var(--c); background: #0D0D0D; color: #EDE6DC; font-family: var(--font); font-size: 13px; cursor: pointer; }
-.nw-pick button:hover { color: #FFFFFF; border-color: var(--c); }
-.nw-pick button[aria-pressed="true"] { background: var(--c); color: #000000; border-color: var(--c); }
-.nw-key { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 6px auto 22px; font-family: var(--mono); font-size: 13px; color: #EDE6DC; }
-.nw-key span { display: inline-flex; align-items: center; gap: 8px; }
-.nw-key i { width: 22px; height: 3px; background: var(--c); }
-.nw-ego { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 260px) minmax(0, 1fr); gap: 44px; align-items: center; min-height: 300px; padding: 10px 0 30px; }
-.nw-ego svg.lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
-.nw-col { display: grid; gap: 10px; align-content: center; position: relative; z-index: 1; }
-.nw-col h3 { margin: 0 0 2px; font-family: var(--mono); font-weight: 400; font-size: 11px; color: #6E6660; text-transform: uppercase; }
-.nw-card { padding: 10px 12px; border: 1px solid #262626; border-left: 3px solid var(--k); background: #0D0D0D; }
-.nw-card b { display: block; font-family: var(--mono); font-weight: 400; font-size: 11px; color: var(--k); }
-.nw-card button { margin: 3px 0 4px; padding: 0; border: 0; background: none; color: #FFFFFF; font-family: var(--head); font-size: 17px; text-align: left; cursor: pointer; }
-.nw-card button:hover { text-decoration: underline; }
-.nw-card p { margin: 0; font-family: var(--serif); font-size: 14px; line-height: 1.45; color: #ABA097; }
-.nw-card a { color: #EDE6DC; }
-.nw-mid { position: relative; z-index: 1; padding: 22px 18px; text-align: center; border: 2px solid var(--c); background: #050505; }
-.nw-mid small { display: block; font-family: var(--mono); font-size: 12px; color: var(--c); }
-.nw-mid h2 { margin: 6px 0 10px; font-size: 26px; color: #FFFFFF; }
-.nw-mid a { font-family: var(--mono); font-size: 12px; color: #EDE6DC; }
-.nw-none { font-family: var(--serif); font-size: 15px; color: #6E6660; }
-@media (max-width: 860px) { .nw-ego { grid-template-columns: 1fr; gap: 16px; } .nw-ego svg.lines { display: none; } .nw-mid { order: -1; } .nw-pick .row { grid-template-columns: 1fr; gap: 4px; } }
-"""
 
 
 # ---------------------------------------------------------------- word trends
@@ -3028,22 +2911,18 @@ def build_trends(works, byslug):
     for k, d in shards.items():
         (td / f'{k}.json').write_text(json.dumps(d, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     (td / 'texts.json').write_text(json.dumps(texts, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
-    body = f"""<div class="dk-main">
-  <section class="dk-hero ab-wrap">
-    <p class="dk-kick">{dm()}Word trends{dm()}</p>
-    <h1 class="dk-h1">Who said it, and when</h1>
-    <p class="dk-lede">Type a word to see how often it appears across the {len(texts)} English full texts of the Marxists in the archive, by decade and by writer, with a link to its first use in each text.</p>
-    <form class="tr-f" id="tr-f" role="search"><label for="tr-q" class="sr">Word</label><input id="tr-q" class="dk-input" type="search" autocomplete="off" placeholder="dictatorship, party, value…" maxlength="40"><button class="dk-btn" type="submit">Show</button></form>
-    <p class="tr-try">Try: <button type="button" data-w="dictatorship">dictatorship</button><button type="button" data-w="party">party</button><button type="button" data-w="imperialism">imperialism</button><button type="button" data-w="democracy">democracy</button><button type="button" data-w="soviet">soviet</button><button type="button" data-w="value">value</button></p>
-  </section>
-  <section class="dk-sec ab-wrap" id="tr-out" aria-live="polite"></section>
-</div>"""
-    out = page('Word trends · Technical Invariance Authority', 'How often a word appears across the Marxist full texts in the archive, by decade and by writer.',
-               '/archive/trends/', body, css=ABOUT_CSS + TRENDS_CSS, script=False, active='Archive', scripts='<script src="/assets/trends.js?v=' + _v('assets/trends.js') + '" defer></script>\n')
-    d = ROOT / 'archive' / 'trends'
-    d.mkdir(parents=True, exist_ok=True)
-    (d / 'index.html').write_text(out, encoding='utf-8')
+    redirect_stub('/archive/trends/', '/archive/#trends', 'Word trends', keep_query=True)
     return len(texts), len(post)
+
+
+AR_TABS_CSS = """
+.ar-tabs { display: flex; gap: 6px; margin: 22px 0 0; }
+.ar-tabs button { min-height: 40px; padding: 0 16px; border: 1px solid #3A2326; background: none; color: #EDE6DC; font-family: var(--font); font-size: 14px; letter-spacing: 0.06em; cursor: pointer; }
+.ar-tabs button[aria-selected="true"] { background: #EDE6DC; color: #000000; border-color: #EDE6DC; }
+.ar-pane[hidden], #tr-out[hidden] { display: none; }
+.ar-tr-l { margin: 18px 0 0; max-width: 640px; font-family: var(--serif); font-size: 18px; line-height: 1.55; color: var(--mute); }
+#tr-out { max-width: 1180px; margin: 0 auto; }
+"""
 
 
 TRENDS_CSS = """
@@ -3653,7 +3532,7 @@ def build_press_share():
                '/share/', body, css=css2, script=False, active=None, scripts=scripts)
     p = ROOT / 'share'
     p.mkdir(exist_ok=True)
-    (p / 'index.html').write_text(out, encoding='utf-8')
+    (p / 'index.html').write_text(out.replace('<link rel="canonical"', '<meta name="robots" content="noindex">\n<link rel="canonical"'), encoding='utf-8')
 
 
 def build_share_list(works, nm):
@@ -3782,15 +3661,13 @@ def build_uprisings():
 
 
 TOOLS = [('/make/', 'Poster maker', 'A line from the archive or your own words, as a poster or wallpaper.', '#FF2A2A'),
-         ('/press/', 'Samizdat press', 'Print any text as a folded A5 booklet with a cover.', '#EDE6DC'),
-         ('/share/', 'Share offline', 'Pass a text from phone to phone with no internet, through a stream of codes.', '#34CFB0'),
          ('/calculators/#labour', 'Labour-time pricer', 'What a price stands for in hours of work, country by country.', '#F2C14E'),
          ('/calculators/#unpaid', 'Unpaid hours', 'How much of your working day you are paid for.', '#FF2A2A'),
          ('/calculators/#strike', 'Strike fund calculator', 'What a strike costs the workers and the employer, and the fund it takes.', '#4DA3FF'),
          ('/safety/', 'Protest safety', 'Looking after yourself, your phone and the people around you.', '#B48CFF'),
          ('/uprisings/', 'Anatomy of an uprising', 'The Commune, October, Germany 1918 and Turin 1920, day by day.', '#FF6B3D'),
-         ('/archive/trends/', 'Word trends', 'How often a word appears across the texts, by decade and writer.', '#F2C14E'),
-         ('/archive/network/', 'Influence map', 'Who shaped whom, who broke with whom.', '#4DA3FF'),
+         ('/archive/#trends', 'Word trends', 'How often a word appears across the texts, by decade and writer.', '#F2C14E'),
+         ('/spectre/', 'Spectre', 'Who shaped whom, who broke with whom, and everything else the site knows, in one graph.', '#4DA3FF'),
          ('/timeline/', 'Timeline', 'Every text and event by year.', '#EDE6DC')]
 
 
@@ -4564,7 +4441,7 @@ def nm_card(p, i):
         </article>"""
 
 
-def redirect_stub(old, new, title):
+def redirect_stub(old, new, title, keep_query=False):
     """A page left at an old address that sends readers to the new one."""
     d = ROOT / old.strip('/')
     d.mkdir(parents=True, exist_ok=True)
@@ -4572,7 +4449,7 @@ def redirect_stub(old, new, title):
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)} · TIA Archive</title><link rel="canonical" href="{SITE}{new}"><meta name="robots" content="noindex">
 <meta http-equiv="refresh" content="0; url={new}"><style>body {{ margin: 0; background: #000000; color: #FF2A2A; font: 500 19px/1.5 Rajdhani, 'Arial Narrow', sans-serif; }} a {{ color: #FF2A2A; }} p {{ margin: 40px 24px; }}</style></head>
-<body><p>{esc(title)} has moved: <a href="{new}">{SITE}{new}</a></p><script>location.replace({json.dumps(new)} + location.hash.replace(/^#$/, ''));</script></body></html>
+<body><p>{esc(title)} has moved: <a href="{new}">{SITE}{new}</a></p><script>{(f"location.replace({json.dumps(new.split('#')[0])} + location.search + {json.dumps('#' + new.split('#')[1] if '#' in new else '')});") if keep_query else f"location.replace({json.dumps(new)} + location.hash.replace(/^#$/, ''));"}</script></body></html>
 """, encoding='utf-8')
 
 
@@ -4949,9 +4826,7 @@ ARCADE_CSS = """
 ARCADE_LONG = {
     'plan1': ("Run an economy with no money. Every sector eats the output of the others; move workers where they're needed and keep every stockpile above zero for five years.", 'Mouse, keys 1–6 or touch · three minutes a run'),
     'behind-jupiter': ('A 3D tube shooter from the world of USSR 2089. Ride the rim of the transit tube through six sectors, each with a different number of sides, past Helios-Orbital to the fleet.', 'Keyboard, mouse or touch · about six minutes'),
-    'red-moon': ('The Red Moon files, playable. Decode the packets from Entry 4471, unlock the crew logs and find what Helios-Orbital redacted.', 'A terminal · progress saved on your device'),
     'wither': ('Chair a planning committee and make the state wither away in twelve terms, one decree at a time.', 'Mouse or touch · one decree a term'),
-    'all-power': ("An incremental game from Oppie's America: start with one rooftop panel in Berkeley, 1985, and collect sunlight until you have all of it.", 'Incremental · one second is an hour of grid time'),
 }
 
 
@@ -5696,7 +5571,9 @@ def main():
     build_make()
     print(f'  whose line: {build_whoseline(works, byslug)} writers')
     print(f'  quizzes: {build_quizzes(works, byslug, nm)} texts')
-    print('  influence map: %d writers, %d links' % build_network(authors, byslug, nm, works))
+    redirect_stub('/archive/network/', '/spectre/', 'Influence map')
+    for g, t in [('red-moon', 'Red Moon Terminal'), ('all-power', 'All Power')]:   # retired games
+        redirect_stub(f'/arcade/{g}/', '/experiments/#games', t)   # Spectre holds every link the old map had
     print('  word trends: %d texts, %d words' % build_trends(works, byslug))
     print(f'  calendar: {build_calendar()} days')
     build_embed()

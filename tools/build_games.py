@@ -25,19 +25,7 @@ GAMES = [
         'body': '<div class="bj" id="game"><canvas id="bj-cv" aria-label="Behind Jupiter game screen" role="img"></canvas></div>',
     },
     {
-        'slug': 'red-moon', 'sim': 'SIM-03', 'title': 'RED MOON TERMINAL',
-        'desc': 'Red Moon Terminal: the Red Moon files, playable. Decode the packets from Entry 4471, unlock the crew logs and find what Helios-Orbital redacted.',
-        'help': '<span><b>HELP</b> LIST COMMANDS</span><span><b>TAB</b> COMPLETE</span><span><b>↑ ↓</b> HISTORY</span><span><b>TAP</b> ANY UNDERLINED NAME TO RUN IT</span>',
-        'body': '<h1 class="sr-only">Red Moon Terminal</h1><div class="rm" id="game"></div>',
-    },
-    {
-        'slug': 'all-power', 'sim': 'SIM-05', 'title': 'ALL POWER', 'js': 'allpower', 'pre': ['allpower-model'],
-        'desc': 'All Power: an incremental game from Oppie\'s America. Start with one rooftop panel in Berkeley, 1985, and collect sunlight until you have all of it: the continent, the Sun, the galaxy, the universe.',
-        'help': '<span><b>C</b> COLLECT SUNLIGHT</span><span><b>CLICK / TAP</b> TO BUILD AND PLAN</span><span><b>1 SECOND</b> = 1 HOUR OF GRID TIME</span>',
-        'body': '<div class="ap" id="game"></div>',
-    },
-    {
-        'slug': 'wither', 'sim': 'SIM-04', 'title': 'WITHER',
+        'slug': 'wither', 'sim': 'SIM-03', 'title': 'WITHER',
         'desc': 'Wither: from Oppie\'s America 1985. Chair a world planning committee whose members no longer age, and make the state wither away before it decides to live forever.',
         'help': '<span><b>1 2 3</b> CHOOSE A DECREE</span><span><b>CLICK / TAP</b> A CARD</span><span><b>12 TERMS</b> 1950–1985</span>',
         'body': '<div class="wi" id="game"></div>',
@@ -91,7 +79,7 @@ def main():
         pre = ''.join(f'<script src="/assets/games/{p}.js" defer></script>\n' for p in g.get('pre', []))
         out = SHELL.format(site=SITE, slug=g['slug'], js=g.get('js', g['slug']), pre=pre, sim=g['sim'], title_txt=html.escape(g['title']),
                            desc=html.escape(g['desc'], quote=True), body=g['body'], help=g['help'],
-                           colour={'plan1': '#4CC96B', 'behind-jupiter': '#4DA3FF', 'red-moon': '#FF2A2A', 'wither': '#B48CFF', 'all-power': '#F2C14E'}[g['slug']])
+                           colour={'plan1': '#4CC96B', 'behind-jupiter': '#4DA3FF', 'wither': '#B48CFF'}[g['slug']])
         d = ROOT / 'arcade' / g['slug']
         d.mkdir(parents=True, exist_ok=True)
         (d / 'index.html').write_text(out, encoding='utf-8')
