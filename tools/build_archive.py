@@ -136,7 +136,7 @@ def words(n):
 
 ARCH_TPL = (TPL / 'archive_index.html').read_text(encoding='utf-8')
 HOME_TPL = (TPL / 'home_index.html').read_text(encoding='utf-8')
-NAV_EXTRA = '<a href="/watch/">WATCH</a>\n      <a href="/dispatches/">DISPATCHES</a>'
+NAV_EXTRA = '<a href="/dispatches/">DISPATCHES</a>'
 ARCH_TPL = ARCH_TPL.replace('<a href="/#watch">WATCH</a>', NAV_EXTRA, 1)
 SUBSTACK = 'https://technicalinvariance.substack.com'
 DISPATCH_POSTER = 'p_rom_come_back'
@@ -1340,7 +1340,7 @@ def home_head(t, title, desc, path):
     t = t.replace('<title>Technical Invariance Authority</title>', f'<title>{esc(title)}</title>')
     t = t.replace('<meta property="og:title" content="Technical Invariance Authority">', f'<meta property="og:title" content="{attr(title)}">')
     # the films have their own page; every menu points there
-    t = t.replace('<a href="#watch">WATCH</a>', '<a href="/watch/">WATCH</a>\n      <a href="/dispatches/">DISPATCHES</a>', 1)
+    t = t.replace('<a href="#watch">WATCH</a>', '<a href="/dispatches/">DISPATCHES</a>', 1)
     # no technology in the ticker
     t = t.replace('/// COMMUNIST TECHNOLOGY /// SIM-01 PLAN/1 ///', '///')
     return t
@@ -1660,44 +1660,30 @@ WATCH_CSS = """
 """
 
 
-def build_watch():
-    """The films, on a page of their own."""
+def watch_sections():
+    """The films: now a part of the Dispatches page."""
     yt = 'https://www.youtube.com/@Invariance_Tech'
     eps = [('I', 'The divergence'), ('II', 'The party of forty'), ('III', 'Administration of things'), ('IV', 'Behind Jupiter'), ('·', "Oppie's America, 1985")]
     ep_rows = ''.join(f'<a class="row" href="{yt}" style="--c: #4DA3FF"><span class="y" style="min-width: 44px">{n}</span><span class="ti">{t}</span><span class="ld"></span><span class="st" style="color: #4DA3FF">[PLAY ↗]</span></a>' for n, t in eps)
     more = [('thumb_audit_crisis.jpg', 'File', 'The Audit: Crisis', '#4DA3FF'), ('thumb_mamdani.jpg', 'Essay', 'The Three Betrayals of Zohran Mamdani', '#F2C14E'),
             ('thumb_remember.jpg', 'Edit', 'Remember, Remember', '#FF4FA3'), ('thumb_hearing.jpg', 'File', 'The Hearing', '#4DA3FF')]
     grid = ''.join(f'<a href="{yt}" style="--c: {c}"><span class="wt-frame"><img loading="lazy" decoding="async" src="/assets/{img}" alt=""></span><span class="k">{k}</span><b>{t}</b></a>' for img, k, t, c in more)
-    body = f"""<div class="dk-main">
-  <section class="dk-hero">
-    <p class="dk-kick" style="color: #4DA3FF">{dm('#4DA3FF')}IV · Watch{dm('#4DA3FF')}</p>
-    <h1 class="dk-h1">Watch</h1>
-    <p class="dk-lede">Edits, essays and a serial, published on YouTube.</p>
-    <a class="dk-btn" href="{yt}" style="background: #4DA3FF">Subscribe on YouTube</a>
-  </section>
-  <section class="dk-sec">
-    {sec_head('I', 'Fear and Delight', 'The proletariat and the revolution, told as a love story, cut to the beat.', '#FF4FA3')}
+    return f"""<section class="dk-sec" id="video">
+    {sec_head('II', 'Films', 'Edits, essays and a serial, published on YouTube.', '#4DA3FF', ('Subscribe on YouTube', yt))}
     <div class="wt-feat" style="--c: #FF4FA3"><a class="wt-frame" href="{yt}"><img loading="lazy" decoding="async" src="/assets/thumb_fear_delight.jpg" alt="Fear and Delight, video thumbnail"></a>
-      <div><h3>Fear &amp; Delight</h3><p>A history edit from the barricades to the stars. Three minutes sixteen.</p><p><a class="dk-btn" href="{yt}" style="background: #FF4FA3">Watch now</a></p></div></div>
+      <div><h3>Fear &amp; Delight</h3><p>The proletariat and the revolution, told as a love story, cut to the beat. A history edit from the barricades to the stars, three minutes sixteen.</p><p><a class="dk-btn" href="{yt}" style="background: #FF4FA3">Watch now</a></p></div></div>
   </section>
   <section class="dk-sec">
-    {sec_head('II', "Bukharin's USSR 2089", 'A serial set in a Soviet Union where Bukharin survived 1938.', '#4DA3FF')}
+    {sec_head('III', "Bukharin's USSR 2089", 'A serial set in a Soviet Union where Bukharin survived 1938.', '#4DA3FF')}
     <div class="wt-serial">
       <div class="dk-panel" style="--c: #4DA3FF"><div class="dk-flute"></div><div class="in"><h3>USSR 2089</h3><p>In our world, Stalin won and Bukharin was shot in 1938. In another world, he lived. In 2119, a physicist in Pasadena opened a channel between the worlds and received their history.</p><p><a class="dk-btn" href="{yt}" style="background: #4DA3FF">Watch the serial</a></p></div></div>
       <div><a class="wt-frame" href="{yt}" style="--c: #4DA3FF"><img loading="lazy" decoding="async" src="/assets/thumb_ussr_trailer.jpg" alt="USSR 2089 trailer thumbnail" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover"></a><div style="margin-top: 14px">{ep_rows}</div></div>
     </div>
   </section>
   <section class="dk-sec">
-    {sec_head('III', 'More films', 'Files, essays and edits.', '#F2C14E')}
+    {sec_head('IV', 'More films', 'Files, essays and edits.', '#F2C14E')}
     <div class="wt-grid">{grid}</div>
-  </section>
-</div>"""
-    out = page('Watch · Technical Invariance Authority',
-               'Edits, essays and the USSR 2089 serial from the Technical Invariance Authority, on YouTube.', '/watch/', body,
-               css=WATCH_CSS, script=False, active='Watch')
-    d = ROOT / 'watch'
-    d.mkdir(exist_ok=True)
-    (d / 'index.html').write_text(out, encoding='utf-8')
+  </section>"""
 
 
 def build_catalogue_json(authors, byslug, works, cols, nm=None):
@@ -1750,8 +1736,8 @@ def build_search_index(authors, works, nm=None):
             out.append({'t': i['t'], 's': i['p'], 'y': str(i['y']), 'u': '/atlas/#' + i['id'], 'c': kc[i['k']], 'g': 'Atlas'})
     for r in json.loads((ROOT / 'assets' / 'atlas_regions.json').read_text(encoding='utf-8')):
         out.append({'t': r['n'], 's': f"{r['y0']}–{'today' if r['y1'] >= 2026 else r['y1']}", 'y': str(r['y0']), 'u': '/atlas/#t-' + r['id'], 'c': r['c'], 'g': 'Territories'})
-    for t, u in [('Archive · Index of Marxists', '/archive/'), ('Atlas', '/atlas/'), ('Watch', '/watch/'), ('Dispatches', '/dispatches/'), ('Experiments', '/experiments/'), ('Arcade games', '/experiments/#games'),
-                 ('Shop', '/shop/'), ('About', '/about/'), ('The app', '/app/'), ('Timeline', '/timeline/'), ('Reading circles', '/circle/'), ('Make a poster or wallpaper', '/make/'), ('Influence map', '/archive/network/'), ('Word trends', '/archive/trends/'), ("Whose line? The daily quote game", '/arcade/whose-line/'), ('Where would you have stood? The test', '/arcade/where-would-you-stand/'), ('How much of your day is unpaid? Calculator', '/unpaid/'), ('Tools', '/toolkit/'), ('Labour-time pricer', '/labour/'), ('Strike fund calculator', '/strike/'), ('Protest safety', '/safety/'), ('Samizdat press: print a booklet', '/press/'), ('Share a text offline', '/share/'), ('Anatomy of an uprising', '/uprisings/'), ('The Paris Commune, day by day', '/uprisings/paris-commune-1871/'), ('October 1917, hour by hour', '/uprisings/october-1917/'), ('The German Revolution, 1918–19', '/uprisings/german-revolution-1918/'), ('The occupation of the factories, 1920', '/uprisings/turin-1920/'), ('Planning engine: plan the economy', '/plan/'), ('Build a drone: TIA-3 camera drone', '/experiments/drone/'), ('Cybersyn: a planning network for co-ops', '/experiments/cybersyn/'), ('Borders through time: the USSR, China, France and more', '/atlas/borders/'), ('Spectre: link analysis of the archive', '/spectre/'), ('The map of capital: the 500 biggest US companies', '/spectre/capital/'), ('Chokepoints: where a strike ripples furthest', '/spectre/chokepoints/'), ('The class struggle monitor: strikes, unions, wages', '/spectre/strikes/'), ('Find the best plan: Kantorovich optimiser', '/plan/#best'), ('The galaxy: every paragraph by meaning', '/archive/galaxy/'), ('Posters', '/#posters'), ('The world revolution, imagined', '/atlas/#revolution'), ('German originals of Marx and Engels', WK_URL)]:
+    for t, u in [('Archive · Index of Marxists', '/archive/'), ('Atlas', '/atlas/'), ('Dispatches and films', '/dispatches/'), ('Films', '/dispatches/#video'), ('Experiments', '/experiments/'), ('Arcade games', '/experiments/#games'),
+                 ('Shop', '/shop/'), ('About', '/about/'), ('The app', '/app/'), ('Timeline', '/timeline/'), ('Make a poster or wallpaper', '/make/'), ('Influence map', '/archive/network/'), ('Word trends', '/archive/trends/'), ("Whose line? The daily quote game", '/arcade/whose-line/'), ('Where would you have stood? The test', '/arcade/where-would-you-stand/'), ('How much of your day is unpaid? Calculator', '/calculators/#unpaid'), ('Tools', '/toolkit/'), ('Labour-time pricer', '/calculators/#labour'), ('Strike fund calculator', '/calculators/#strike'), ('Protest safety', '/safety/'), ('Samizdat press: print a booklet', '/press/'), ('Share a text offline', '/share/'), ('Anatomy of an uprising', '/uprisings/'), ('The Paris Commune, day by day', '/uprisings/paris-commune-1871/'), ('October 1917, hour by hour', '/uprisings/october-1917/'), ('The German Revolution, 1918–19', '/uprisings/german-revolution-1918/'), ('The occupation of the factories, 1920', '/uprisings/turin-1920/'), ('Planning engine: plan the economy', '/plan/'), ('Build a drone: TIA-3 camera drone', '/experiments/drone/'), ('Cybersyn: a planning network for co-ops', '/experiments/cybersyn/'), ('Borders through time: the USSR, China, France and more', '/atlas/borders/'), ('Spectre: link analysis of the archive', '/spectre/'), ('The map of capital: the 500 biggest US companies', '/spectre/capital/'), ('Chokepoints: where a strike ripples furthest', '/spectre/chokepoints/'), ('The class struggle monitor: strikes, unions, wages', '/spectre/strikes/'), ('Find the best plan: Kantorovich optimiser', '/plan/#best'), ('The galaxy: every paragraph by meaning', '/archive/galaxy/'), ('Posters', '/#posters'), ('The world revolution, imagined', '/atlas/#revolution'), ('German originals of Marx and Engels', WK_URL)]:
         out.append({'t': t, 's': '', 'y': '', 'u': u, 'c': RED, 'g': 'Pages'})
     for t, s, u in [('Dark theme', 'Setting', '#do-theme-dark'), ('Light theme', 'Setting', '#do-theme-light'), ('Paper theme', 'Setting', '#do-theme-paper'),
                     ('High contrast', 'Setting', '#do-theme-contrast'), ('Display and language', 'Setting', '#do-settings')] + \
@@ -1762,7 +1748,7 @@ def build_search_index(authors, works, nm=None):
 
 
 def build_sitemap(authors, works, cols, ws=(), nm=None):
-    urls = ['/', '/archive/', '/atlas/', '/watch/', '/dispatches/', '/experiments/', '/arcade/plan1/', '/arcade/behind-jupiter/', '/arcade/red-moon/', '/arcade/wither/', '/arcade/all-power/', '/shop/', '/about/', '/app/', '/timeline/', '/circle/', '/make/', '/archive/network/', '/archive/trends/', '/arcade/whose-line/', '/arcade/where-would-you-stand/', '/unpaid/', '/toolkit/', '/labour/', '/strike/', '/safety/', '/share/', '/uprisings/', '/uprisings/paris-commune-1871/', '/uprisings/october-1917/', '/uprisings/german-revolution-1918/', '/uprisings/turin-1920/', '/plan/', '/archive/galaxy/', '/experiments/drone/', '/experiments/cybersyn/', '/atlas/borders/', '/spectre/', '/spectre/capital/', '/spectre/chokepoints/', '/spectre/strikes/']
+    urls = ['/', '/archive/', '/atlas/', '/dispatches/', '/experiments/', '/arcade/plan1/', '/arcade/behind-jupiter/', '/arcade/red-moon/', '/arcade/wither/', '/arcade/all-power/', '/shop/', '/about/', '/app/', '/timeline/', '/make/', '/archive/network/', '/archive/trends/', '/arcade/whose-line/', '/arcade/where-would-you-stand/', '/toolkit/', '/calculators/', '/safety/', '/share/', '/uprisings/', '/uprisings/paris-commune-1871/', '/uprisings/october-1917/', '/uprisings/german-revolution-1918/', '/uprisings/turin-1920/', '/plan/', '/archive/galaxy/', '/experiments/drone/', '/experiments/cybersyn/', '/atlas/borders/', '/spectre/', '/spectre/capital/', '/spectre/chokepoints/', '/spectre/strikes/']
     urls += [a['url'] for a in authors]
     urls += [a['url'] + 'works/' for a in authors if a.get('bib')]
     urls += [w['path'] for w in sorted(works.values(), key=lambda w: w['id']) if w['kind'] == 'hosted']
@@ -1992,7 +1978,7 @@ def build_dispatches():
   <section class="dk-hero">
     <p class="dk-kick" style="color: #34CFB0">{dm('#34CFB0')}V · Dispatches{dm('#34CFB0')}</p>
     <h1 class="dk-h1">Dispatches</h1>
-    <p class="dk-lede">Written dispatches on Substack, newest first.</p>
+    <p class="dk-lede">Written dispatches on Substack, newest first, and our films on YouTube.</p>
     <p class="src" data-dispatches-count style="margin: 0">Technical Invariance Authority on Substack</p>
     <div class="hm-act" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px"><a class="dk-btn" href="{SUBSTACK}/subscribe" target="_blank" rel="noopener" style="background: #34CFB0">Subscribe by email</a><a class="dk-btn alt" href="{SUBSTACK}/" target="_blank" rel="noopener">Open on Substack ↗</a></div>
   </section>
@@ -2000,10 +1986,11 @@ def build_dispatches():
     {sec_head('I', 'The file', 'Every post, newest first.', '#34CFB0')}
     <div class="dsp-grid" data-dispatches aria-busy="true">{DSP_WAIT}</div>
   </section>
+  {watch_sections()}
 </div>"""
     out = page('Dispatches · Technical Invariance Authority',
-               'Written dispatches from the Technical Invariance Authority on Substack: analysis, history and the programme, newest first.',
-               '/dispatches/', body, css=DSP_CSS, script=False, active='Dispatches',
+               'Written dispatches and films from the Technical Invariance Authority: analysis, history and the programme on Substack, and the USSR 2089 serial and edits on YouTube.',
+               '/dispatches/', body, css=DSP_CSS + WATCH_CSS, script=False, active='Dispatches',
                scripts='<script src="/assets/dispatches.js" defer></script>\n')
     d = ROOT / 'dispatches'
     d.mkdir(exist_ok=True)
@@ -2273,9 +2260,8 @@ def build_app():
     <div id="app-hl"><div data-acts hidden><button type="button" class="dk-btn alt" data-export="md">Export as Markdown</button><button type="button" class="dk-btn alt" data-export="txt">Export as text</button></div><div data-list></div><p data-empty>No highlights yet. Select a passage in any text and pick a colour.</p></div>
   </section>
   <section class="dk-sec ap-wrap" id="together">
-    {sec_head('VI', 'Read together', 'Reading circles and new texts.', '#34CFB0')}
+    {sec_head('VI', 'Keep up', 'New texts by email, feed or calendar.', '#34CFB0')}
     <div class="ap-steps">
-      <div class="ap-step" style="--c: #34CFB0"><b>Reading circles</b><p>Pick a text and a pace, and send the link to your group. Everyone follows the same schedule.</p><p><a class="dk-btn alt" href="/circle/">Start a circle</a></p></div>
       <div class="ap-step" style="--c: #B48CFF"><b>New texts by email</b><p>Our Substack sends dispatches and news of texts added to the archive.</p><p><a class="dk-btn alt" href="{SUBSTACK}/subscribe" target="_blank" rel="noopener">Subscribe ↗</a></p></div>
       <div class="ap-step" style="--c: #F2C14E"><b>Feed</b><p>Follow new full texts in any feed reader.</p><p><a class="dk-btn alt" href="/feed.xml">RSS feed</a></p></div>
       <div class="ap-step" style="--c: #FF2A2A"><b>Anniversaries calendar</b><p>One date a day from the works and letters of the Marxists, in Google, Apple or Outlook Calendar.</p><p><a class="dk-btn alt" href="webcal://invariancetech.info/calendar.ics">Subscribe</a> <a class="dk-btn alt" href="https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2Finvariancetech.info%2Fcalendar.ics" target="_blank" rel="noopener">Google Calendar ↗</a></p></div>
@@ -2358,75 +2344,6 @@ DAILY_BLOCK = """<aside class="dly" data-daily hidden aria-label="Today's readin
 
 
 H2_RE = re.compile(r'<h2[^>]*id="(p\d+)"[^>]*>(.*?)</h2>', re.S)
-
-
-def build_circles(works, byslug, nm):
-    """Data for reading circles: every hosted text with its chapters."""
-    data = {}
-    allw = [(w, byslug.get(w['author'], {})) for w in works.values() if w['kind'] == 'hosted']
-    if nm:
-        for p in nm['people']:
-            for w in p['works']:
-                if w['kind'] == 'hosted' and w.get('path'):
-                    allw.append((w, p))
-    for w, a in allw:
-        if w['id'] in data:
-            continue
-        h = built_html(w['path'])
-        chs = [[strip_tags(t)[:80] or 'Untitled', pid] for pid, t in H2_RE.findall(h)]
-        if len(chs) < 2:
-            chs = [['The whole text', 'p1']]
-        data[w['id']] = [w['title'], a.get('display', ''), w['path'], chs]
-    (ROOT / 'assets' / 'circle.json').write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
-
-    body = f"""<div class="dk-main">
-  <section class="dk-hero ab-wrap">
-    <p class="dk-kick">{dm()}Reading circles{dm()}</p>
-    <h1 class="dk-h1">Read it together</h1>
-    <p class="dk-lede">Pick a text and a pace, and share the link. Everyone who opens it sees the same schedule, with their own progress marked against it. No accounts: each reader's progress stays on their own device.</p>
-  </section>
-  <section class="dk-sec ab-wrap" id="cc-app">
-    <form class="cc-form" id="cc-form" hidden>
-      <label for="cc-w">Text</label><select id="cc-w" required></select>
-      <label for="cc-t">Name of the circle</label><input id="cc-t" type="text" maxlength="60" placeholder="Tuesday study group">
-      <div class="cc-two"><div><label for="cc-s">First session</label><input id="cc-s" type="date" required></div>
-      <div><label for="cc-p">Pace</label><select id="cc-p"><option value="1w">One chapter a week</option><option value="2w">Two chapters a week</option><option value="1d">One chapter a day</option></select></div></div>
-      <button type="submit" class="dk-btn">Make the schedule</button>
-    </form>
-    <div class="cc-view" id="cc-view" hidden></div>
-  </section>
-</div>"""
-    out = page('Reading circles · Technical Invariance Authority', 'Read a text together: pick a pace, share the link, and follow the same schedule.',
-               '/circle/', body, css=ABOUT_CSS + CIRCLE_CSS, script=False, active='App', scripts='<script src="/assets/circle.js?v=' + _v('assets/circle.js') + '" defer></script>\n')
-    d = ROOT / 'circle'
-    d.mkdir(exist_ok=True)
-    (d / 'index.html').write_text(out, encoding='utf-8')
-    return len(data)
-
-
-CIRCLE_CSS = """
-.cc-form { display: grid; gap: 8px; max-width: 560px; }
-.cc-form[hidden], .cc-view[hidden] { display: none; }
-.cc-form label { margin-top: 10px; font-family: var(--mono); font-size: 12px; color: #ABA097; }
-.cc-form select, .cc-form input { height: 44px; padding: 0 12px; background: #000000; color: #EDE6DC; border: 1px solid #262626; font-family: var(--serif); font-size: 17px; }
-.cc-form .cc-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.cc-form .cc-two div { display: grid; gap: 8px; }
-.cc-form .dk-btn { margin-top: 18px; justify-self: start; }
-.cc-view h2 { margin: 0; font-size: clamp(28px, 4vw, 44px); color: #FFFFFF; }
-.cc-sub { margin: 8px 0 0; font-family: var(--serif); font-size: 18px; color: #ABA097; }
-.cc-now { margin: 22px 0; padding: 20px 22px; background: #0D0D0D; border: 1px solid #262626; background-image: linear-gradient(135deg, var(--red) 0 10px, transparent 10px); background-repeat: no-repeat; }
-.cc-now b { display: block; font-family: var(--mono); font-weight: 400; font-size: 12px; color: var(--red); margin-bottom: 6px; }
-.cc-now p { margin: 0; font-family: var(--serif); font-size: 19px; color: #EDE6DC; }
-.cc-list { list-style: none; margin: 0; padding: 0; }
-.cc-list li { display: grid; grid-template-columns: 110px minmax(0, 1fr) auto; gap: 14px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid #1A1A1A; }
-.cc-list .d { font-family: var(--mono); font-size: 13px; color: #ABA097; }
-.cc-list a { font-family: var(--serif); font-size: 17px; color: #EDE6DC; }
-.cc-list a:hover { color: #FFFFFF; }
-.cc-list .s { font-family: var(--mono); font-size: 12px; color: #6E6660; }
-.cc-list li.done .s { color: #34CFB0; } .cc-list li.now { background: rgba(255, 42, 42, 0.06); } .cc-list li.now .s { color: var(--red); } .cc-list li.behind .s { color: #F2C14E; }
-.cc-acts { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0; }
-@media (max-width: 600px) { .cc-list li { grid-template-columns: 1fr; gap: 2px; } .cc-form .cc-two { grid-template-columns: 1fr; } }
-"""
 
 
 def build_timeline_page(works, byslug, nm):
@@ -3337,11 +3254,7 @@ def build_unpaid():
     </div>
   </section>
 </div>"""
-    out = page('How much of your day is unpaid? · TIA', 'A calculator for the rate of surplus value: how much of your working day you are paid for, by the method of Capital.',
-               '/unpaid/', body, css=ABOUT_CSS + UNPAID_CSS, script=False, active=None, scripts='<script src="/assets/unpaid.js?v=' + _v('assets/unpaid.js') + '" defer></script>\n')
-    p = ROOT / 'unpaid'
-    p.mkdir(exist_ok=True)
-    (p / 'index.html').write_text(out, encoding='utf-8')
+    return body
 
 
 UNPAID_CSS = """
@@ -3459,11 +3372,7 @@ def build_labour():
   </section>
 </div>
 <script id="lt-data" type="application/json">{data}</script>"""
-    out = page('What does it cost in hours? · TIA', 'A labour-time pricer: how many hours of average work a price stands for, country by country.',
-               '/labour/', body, css=ABOUT_CSS + TOOL_CSS, script=False, active=None, scripts='<script src="/assets/labour.js?v=' + _v('assets/labour.js') + '" defer></script>\n')
-    p = ROOT / 'labour'
-    p.mkdir(exist_ok=True)
-    (p / 'index.html').write_text(out, encoding='utf-8')
+    return body
 
 
 def build_strike():
@@ -3496,11 +3405,69 @@ def build_strike():
     </div>
   </section>
 </div>"""
-    out = page('Strike fund calculator · TIA', 'What a strike costs the workers and the employer each day, and how big a strike fund it takes.',
-               '/strike/', body, css=ABOUT_CSS + TOOL_CSS, script=False, active=None, scripts='<script src="/assets/strike.js?v=' + _v('assets/strike.js') + '" defer></script>\n')
-    p = ROOT / 'strike'
+    return body
+
+
+
+CALC_CSS = """
+.cx-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 0; }
+.cx-tabs a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid #5A2226; color: #EDE6DC; font-weight: 600; letter-spacing: 0.08em; text-decoration: none; }
+.cx-tabs a[aria-selected="true"] { background: var(--red, #E8222A); border-color: var(--red, #E8222A); color: #000; }
+.cx-p > .cx-head { padding-top: 34px; }
+.cx-p > .cx-head h2 { margin: 0; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.05; }
+.cx-p > .cx-head p { margin: 14px 0 0; max-width: 760px; font-family: var(--serif); font-size: 19px; line-height: 1.55; letter-spacing: 0; text-transform: none; color: var(--mute) !important; }
+html.js .cx-p[hidden] { display: none; }
+"""
+
+CALC_JS = """(function () {
+  var tabs = [].slice.call(document.querySelectorAll('.cx-tabs a')), ps = [].slice.call(document.querySelectorAll('.cx-p'));
+  function show(id) {
+    if (!ps.some(function (p) { return p.id === id; })) id = ps[0].id;
+    ps.forEach(function (p) { p.hidden = p.id !== id; });
+    tabs.forEach(function (t) { t.setAttribute('aria-selected', t.hash === '#' + id ? 'true' : 'false'); });
+  }
+  tabs.forEach(function (t) { t.addEventListener('click', function (e) { e.preventDefault(); history.replaceState(null, '', t.hash); show(t.hash.slice(1)); }); });
+  window.addEventListener('hashchange', function () { show(location.hash.slice(1)); });
+  show(location.hash.slice(1));
+})();
+"""
+
+
+def build_calculators():
+    """Three small calculators on one page, one tab each: the unpaid part of the day, labour time in a price, and a strike fund."""
+    parts = [('unpaid', 'Unpaid hours', build_unpaid()), ('labour', 'Labour time', build_labour()), ('strike', 'Strike fund', build_strike())]
+    panels, tabs = [], []
+    for pid, label, body in parts:
+        h1 = re.search(r'<h1 class="dk-h1">(.*?)</h1>', body, re.S).group(1)
+        lede = re.search(r'<p class="dk-lede">(.*?)</p>', body, re.S).group(1)
+        rest = body[body.index('</section>') + len('</section>'):]
+        tail = ''
+        if '<script id=' in rest:
+            i = rest.index('<script id=')
+            rest, tail = rest[:i], rest[i:]
+        rest = rest.rstrip()
+        assert rest.endswith('</div>')
+        rest = rest[:-len('</div>')]
+        panels.append(f'<div class="cx-p" id="{pid}" role="tabpanel"><div class="cx-head ab-wrap"><h2>{h1}</h2><p class="dk-lede" style="font-size: 19px">{lede}</p></div>{rest}</div>{tail}')
+        tabs.append(f'<a href="#{pid}" role="tab" aria-controls="{pid}">{label}</a>')
+    body = f"""<div class="dk-main">
+  <section class="dk-hero ab-wrap">
+    <p class="dk-kick">{dm()}Tools{dm()}</p>
+    <h1 class="dk-h1">Calculators</h1>
+    <p class="dk-lede">Put your own numbers on it: how much of your working day you are paid for, how many hours of work a price stands for, and what a strike costs each side. Nothing you type leaves your browser.</p>
+    <nav class="cx-tabs" role="tablist" aria-label="Calculators">{''.join(tabs)}</nav>
+  </section>
+  {''.join(panels)}
+</div>"""
+    (ROOT / 'assets' / 'calc.js').write_text(CALC_JS, encoding='utf-8')
+    js = ''.join(f'<script src="/assets/{n}.js?v={_v(f"assets/{n}.js")}" defer></script>\n' for n in ('unpaid', 'labour', 'strike', 'calc'))
+    out = page('Calculators · TIA', 'How much of your working day is unpaid, how many hours of work a price stands for, and what a strike costs: three calculators.',
+               '/calculators/', body, css=ABOUT_CSS + UNPAID_CSS + TOOL_CSS + CALC_CSS, script=False, active=None, scripts=js)
+    p = ROOT / 'calculators'
     p.mkdir(exist_ok=True)
     (p / 'index.html').write_text(out, encoding='utf-8')
+    for pid, label, _ in parts:
+        redirect_stub(f'/{pid}/', f'/calculators/#{pid}', label)
 
 
 SAFETY = [
@@ -3552,7 +3519,7 @@ def build_safety():
     <h2>Read more</h2>
     <p><a href="https://ssd.eff.org/module/attending-protest" target="_blank" rel="noopener">Attending a protest ↗</a>, EFF Surveillance Self-Defense, with phone settings step by step. <a href="https://ssd.eff.org/module/attending-protests-international" target="_blank" rel="noopener">The international version ↗</a>.</p>
     <p><a href="https://www.amnesty.org.au/?p=669075" target="_blank" rel="noopener">How to stay safe at a protest ↗</a>, Amnesty International Australia.</p>
-    <p><a href="/strike/">Strike fund calculator</a> · <a href="{title_href('The Mass Strike (English translation)') or title_href('Massenstreik, Partei und Gewerkschaften')}">The Mass Strike</a>, by Rosa Luxemburg</p>
+    <p><a href="/calculators/#strike">Strike fund calculator</a> · <a href="{title_href('The Mass Strike (English translation)') or title_href('Massenstreik, Partei und Gewerkschaften')}">The Mass Strike</a>, by Rosa Luxemburg</p>
     <p class="sg-print"><button type="button" class="dk-btn alt" onclick="window.print()">Print this page</button></p>
   </div></section>
 </div>"""
@@ -3699,7 +3666,10 @@ def build_share_list(works, nm):
 
 
 def build_uprisings():
+    global UPRISING_MAPS
     ups = json.loads((CONTENT / 'uprisings.json').read_text(encoding='utf-8'))
+    p_ = CONTENT / 'uprising_maps.json'
+    UPRISING_MAPS = json.loads(p_.read_text(encoding='utf-8')) if p_.exists() else {}
     css = ABOUT_CSS + """
 .up2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 36px; align-items: start; }
 .up2-tl { list-style: none; margin: 0; padding: 0; border-left: 2px solid #262626; }
@@ -3713,11 +3683,11 @@ def build_uprisings():
 .up2-tl p { margin: 6px 0 0; font-family: var(--serif); font-size: 18px; line-height: 1.6; color: #EDE6DC; }
 .up2-map { position: sticky; top: 24px; padding: 14px; border: 1px solid #262626; background: #050505; }
 .up2-map svg { display: block; width: 100%; height: auto; }
-.up2-map text { font-family: var(--mono); font-size: 11px; fill: #6E6660; }
-.up2-map .pt circle { fill: #262626; transition: r 0.3s, fill 0.3s; }
+.up2-map text { font-family: var(--mono); font-size: 11px; fill: #A39A92; paint-order: stroke; stroke: #000; stroke-width: 3px; stroke-linejoin: round; }
+.up2-map .pt circle { fill: #4A4440; stroke: #000; stroke-width: 1.5px; transition: r 0.3s, fill 0.3s; }
 .up2-map .pt.on circle { fill: var(--c); }
 .up2-map .pt.on text { fill: #FFFFFF; }
-.up2-map .pt.was circle { fill: #5A5250; }
+.up2-map .pt.was circle { fill: #8A807A; }
 .up2-cap { margin: 10px 0 0; font-family: var(--mono); font-size: 11px; color: #6E6660; }
 .up2-lesson { margin-top: 30px; padding: 22px 24px; border: 1px solid #262626; border-left: 5px solid var(--c); background: #0D0D0D; }
 .up2-lesson p { margin: 0; font-family: var(--serif); font-size: 18px; line-height: 1.6; color: #EDE6DC; }
@@ -3756,10 +3726,21 @@ def build_uprisings():
                 else:
                     break
             boxes.append((x0, ly, tw))
-            lead = f'<line x1="{x:.1f}" y1="{y:.1f}" x2="{x0 + (tw if anchor == "end" else 0):.1f}" y2="{ly - 4:.1f}" stroke="#2A2A2A"/>' if abs(ly - y - 4) > 1 else ''
+            lead = f'<line x1="{x:.1f}" y1="{y:.1f}" x2="{x0 + (tw if anchor == "end" else 0):.1f}" y2="{ly - 4:.1f}" stroke="#5A5250"/>' if abs(ly - y - 4) > 1 else ''
             pts += f'<g class="pt" data-k="{key}">{lead}<circle cx="{x:.1f}" cy="{y:.1f}" r="6"/><text x="{x + (-10 if anchor == "end" else 10):.1f}" y="{ly:.1f}" text-anchor="{anchor}">{esc(name)}</text></g>'
-        grid = ''.join(f'<line x1="0" x2="{Wm}" y1="{y}" y2="{y}" stroke="#141414"/>' for y in range(0, int(Hm), 40)) + ''.join(f'<line y1="0" y2="{Hm:.0f}" x1="{x}" x2="{x}" stroke="#141414"/>' for x in range(0, Wm, 40))
-        svg = f'<svg viewBox="0 0 {Wm} {Hm:.0f}" role="img" aria-label="Schematic map of the places in this story">{grid}{pts}</svg>'
+        grid = ''.join(f'<line x1="0" x2="{Wm}" y1="{y}" y2="{y}" stroke="#ffffff" stroke-opacity="0.04"/>' for y in range(0, int(Hm), 40)) + ''.join(f'<line y1="0" y2="{Hm:.0f}" x1="{x}" x2="{x}" stroke="#ffffff" stroke-opacity="0.04"/>' for x in range(0, Wm, 40))
+        base = ''
+        bm = UPRISING_MAPS.get(u['slug'])
+        if bm:   # land and sea, built-up areas and rivers (Natural Earth; no borders, since today's would be wrong for the period)
+            def pth(pts_, close):
+                return 'M' + 'L'.join(f'{x:.1f},{y:.1f}' for x, y in (xy(la, lo) for lo, la in pts_)) + ('Z' if close else '')
+            city = (lo1 - lo0) < 1
+            base = (f'<rect width="{Wm}" height="{Hm:.0f}" fill="#0B1E2E"/>'
+                    + f'<path d="{"".join(pth(r, True) for r in bm["land"])}" fill="#1B1B1B" fill-rule="nonzero"/>'
+                    + (f'<path d="{"".join(pth(r, True) for r in bm["lakes"])}" fill="#0B1E2E"/>' if bm['lakes'] else '')
+                    + (f'<path d="{"".join(pth(r, True) for r in bm["urban"])}" fill="#262020"/>' if bm['urban'] else '')
+                    + f'<path d="{"".join(pth(r["p"], False) for r in bm["rivers"])}" fill="none" stroke="#2B5C86" stroke-width="{4 if city else 1.3}" stroke-linejoin="round" stroke-linecap="round"/>')
+        svg = f'<svg viewBox="0 0 {Wm} {Hm:.0f}" role="img" aria-label="Map of the places in this story">{base}{grid}{pts}</svg>'
         evs = ''.join(f'<li data-k="{e[1]}"><span class="d">{esc(e[0])}</span><h3>{esc(e[2])}</h3><span class="pl">{esc(pl[e[1]][0])}</span><p>{esc(e[3])}</p></li>' for e in u['events'])
         reads = ''
         for t, _ in u['read']:
@@ -3775,7 +3756,7 @@ def build_uprisings():
   </section>
   <div class="ab-wrap up2">
     <ol class="up2-tl" id="up-tl">{evs}</ol>
-    <aside class="up2-map" id="up-map">{svg}<p class="up2-cap">Places in the story, laid out by their real positions. Scroll the timeline.</p></aside>
+    <aside class="up2-map" id="up-map">{svg}<p class="up2-cap">Places in the story. Scroll the timeline. Rivers, coast and towns as they are today, roughly (Natural Earth).</p></aside>
   </div>
   <section class="dk-sec ab-wrap"><div class="up2-lesson"><p>{esc(u['lesson'])}</p><div class="r">{reads}</div></div>
     <p class="up2-src">A summary written by TIA from standard histories; dates are New Style for France, Germany and Italy and Old Style for Russia. Read the texts and check the sources: {' · '.join(f'<a href="{attr(s[1])}" target="_blank" rel="noopener">{esc(s[0])} ↗</a>' for s in u.get('sources', []))}</p></section>
@@ -3803,12 +3784,11 @@ def build_uprisings():
 TOOLS = [('/make/', 'Poster maker', 'A line from the archive or your own words, as a poster or wallpaper.', '#FF2A2A'),
          ('/press/', 'Samizdat press', 'Print any text as a folded A5 booklet with a cover.', '#EDE6DC'),
          ('/share/', 'Share offline', 'Pass a text from phone to phone with no internet, through a stream of codes.', '#34CFB0'),
-         ('/labour/', 'Labour-time pricer', 'What a price stands for in hours of work, country by country.', '#F2C14E'),
-         ('/unpaid/', 'Unpaid hours', 'How much of your working day you are paid for.', '#FF2A2A'),
-         ('/strike/', 'Strike fund calculator', 'What a strike costs the workers and the employer, and the fund it takes.', '#4DA3FF'),
+         ('/calculators/#labour', 'Labour-time pricer', 'What a price stands for in hours of work, country by country.', '#F2C14E'),
+         ('/calculators/#unpaid', 'Unpaid hours', 'How much of your working day you are paid for.', '#FF2A2A'),
+         ('/calculators/#strike', 'Strike fund calculator', 'What a strike costs the workers and the employer, and the fund it takes.', '#4DA3FF'),
          ('/safety/', 'Protest safety', 'Looking after yourself, your phone and the people around you.', '#B48CFF'),
          ('/uprisings/', 'Anatomy of an uprising', 'The Commune, October, Germany 1918 and Turin 1920, day by day.', '#FF6B3D'),
-         ('/circle/', 'Reading circles', 'A shared reading schedule for your group.', '#34CFB0'),
          ('/archive/trends/', 'Word trends', 'How often a word appears across the texts, by decade and writer.', '#F2C14E'),
          ('/archive/network/', 'Influence map', 'Who shaped whom, who broke with whom.', '#4DA3FF'),
          ('/timeline/', 'Timeline', 'Every text and event by year.', '#EDE6DC')]
@@ -5049,7 +5029,7 @@ def build_experiments():
         <span class="ac-shot"><img src="/assets/games/thumb_stand.webp" alt="" width="800" height="450" loading="lazy"><span class="ac-rn" aria-hidden="true">?</span></span>
         <span class="in"><b>Where would you have stood?</b><span class="d">Fifteen turning points from 1872 to 1945. Pick your side and find the current you are closest to.</span><span class="m">Test · five minutes · share your result</span><span class="go">Take the test →</span></span>
       </a>
-      <a class="ac-card" href="/unpaid/" style="--c: #FF2A2A">
+      <a class="ac-card" href="/calculators/#unpaid" style="--c: #FF2A2A">
         <span class="ac-shot"><img src="/assets/games/thumb_unpaid.webp" alt="" width="800" height="450" loading="lazy"><span class="ac-rn" aria-hidden="true">%</span></span>
         <span class="in"><b>How much of your day is unpaid?</b><span class="d">Your wage, your hours and the method of Capital: the paid and unpaid parts of your working day.</span><span class="m">Calculator · one minute · make it a poster</span><span class="go">Work it out →</span></span>
       </a>
@@ -5240,11 +5220,38 @@ def shop_card(sku, typ, img, alt, name, price, prices=None, contain=False):
             f'<div class="bd"><span class="nm">{esc(name)}</span><span class="pr">{pr}</span><button type="button" class="add">{btn}</button></div></div>')
 
 
+def shop_ready():
+    """The SKUs that can actually be bought: those with Fourthwall variant IDs, or a slug once the storefront token is set.
+    Items without them stay off the page until they are added to the Fourthwall shop."""
+    try:
+        cfg = json.loads((ROOT / 'shop' / 'fourthwall.json').read_text(encoding='utf-8'))
+    except Exception:
+        return set()
+    tok = bool(cfg.get('storefrontToken'))
+    return {k for k, v in (cfg.get('products') or {}).items() if any((v.get('variants') or {}).values()) or (tok and v.get('slug'))}
+
+
 def shop_cards(home=False):
-    return ('<h3 class="sh-h">T-shirts</h3><div class="sh-grid">' + ''.join(shop_card(k, 'tee', i, a, n, p, ps, True) for k, i, a, n, p, ps in SHOP_TEES) + '</div>'
-            '<h3 class="sh-h">Prints · A3</h3><div class="sh-grid">' + ''.join(shop_card(k, 'print', i, a, n, SHOP_PRICE) for k, i, a, n in SHOP_PRINTS) + '</div>'
-            '<h3 class="sh-h">Headwear</h3><div class="sh-grid">' + shop_card(SHOP_CAP[0], 'cap', SHOP_CAP[1], SHOP_CAP[2], SHOP_CAP[3], SHOP_PRICE, contain=True) + '</div>'
-            '<h3 class="sh-h">Flags · 3 × 5 ft</h3><div class="sh-grid">' + shop_card(SHOP_FLAG[0], 'flag', SHOP_FLAG[1], SHOP_FLAG[2], SHOP_FLAG[3], SHOP_PRICE) + '</div>')
+    ok = shop_ready()
+    groups = [('T-shirts', [shop_card(k, 'tee', i, a, n, p, ps, True) for k, i, a, n, p, ps in SHOP_TEES if k in ok]),
+              ('Prints · A3', [shop_card(k, 'print', i, a, n, SHOP_PRICE) for k, i, a, n in SHOP_PRINTS if k in ok]),
+              ('Headwear', [shop_card(SHOP_CAP[0], 'cap', SHOP_CAP[1], SHOP_CAP[2], SHOP_CAP[3], SHOP_PRICE, contain=True)] if SHOP_CAP[0] in ok else []),
+              ('Flags · 3 × 5 ft', [shop_card(SHOP_FLAG[0], 'flag', SHOP_FLAG[1], SHOP_FLAG[2], SHOP_FLAG[3], SHOP_PRICE)] if SHOP_FLAG[0] in ok else [])]
+    return ''.join(f'<h3 class="sh-h">{h}</h3><div class="sh-grid">{"".join(c)}</div>' for h, c in groups if c)
+
+
+def shop_line():
+    """What is on sale, in words, from what can actually be bought."""
+    ok = shop_ready()
+    nw = {1: 'One', 2: 'Two', 3: 'Three', 4: 'Four', 5: 'Five', 6: 'Six', 7: 'Seven', 8: 'Eight', 9: 'Nine', 10: 'Ten'}
+    n = lambda k, one, many: (f'{nw.get(k, k)} {one if k == 1 else many}') if k else ''
+    parts = [n(sum(t[0] in ok for t in SHOP_TEES), 'T-shirt', 'T-shirts'), n(sum(t[0] in ok for t in SHOP_PRINTS), 'poster as an A3 print', 'posters as A3 prints'),
+             'the emblem cap' if SHOP_CAP[0] in ok else '', 'the Flag of the International Proletarian Republic' if SHOP_FLAG[0] in ok else '']
+    parts = [p for p in parts if p]
+    if not parts:
+        return 'The store is opening soon.'
+    words = parts[0] if len(parts) == 1 else ', '.join(parts[:-1]) + ' and ' + parts[-1]
+    return words[0].upper() + words[1:] + ', made to order by Fourthwall. More is on the way.'
 
 
 def build_shop():
@@ -5252,7 +5259,7 @@ def build_shop():
   <section class="dk-hero">
     <p class="dk-kick" style="color: #FF8C42">{dm('#FF8C42')}VI · Shop{dm('#FF8C42')}</p>
     <h1 class="dk-h1">Shop</h1>
-    <p class="dk-lede">Four T-shirts, ten posters as A3 prints, the emblem cap and the Flag of the International Proletarian Republic, made to order by Fourthwall.</p>
+    <p class="dk-lede">{shop_line()}</p>
     <div class="sh-bar"><span id="shop-status"><span class="dot"></span>Store opening soon</span><a href="#cart" id="cart-btn" aria-haspopup="dialog">Cart · <span class="cart-count">0</span></a></div>
   </section>
   <section class="dk-sec">
@@ -5263,7 +5270,7 @@ def build_shop():
   </section>
 </div>"""
     out = page('Shop · Technical Invariance Authority',
-               'Four T-shirts, ten posters as A3 prints, the emblem cap and a flag from the Technical Invariance Authority, made to order.',
+               shop_line().replace(' More is on the way.', ''),
                '/shop/', body, css=SHOP_CSS, script=False, active='Shop',
                scripts=f'<script src="/assets/shop.js?v={_v("assets/shop.js")}" defer></script>\n')
     (ROOT / 'shop' / 'index.html').write_text(out, encoding='utf-8')
@@ -5668,7 +5675,7 @@ def main():
     import spectre
     spectre.build(_atlas_items, authors, byslug, nm)
     build_home(authors, works, cols, nm)
-    build_watch()
+    redirect_stub('/watch/', '/dispatches/#video', 'Watch')
     build_dispatches()
     build_about(byslug)
     build_app()
@@ -5682,7 +5689,7 @@ def main():
     nw = build_werke(ws, byslug, works)
     print(f'  german originals: {nw:,} texts')
     print(f'  daily readings from {build_daily(works, byslug)} texts')
-    print(f'  reading circles: {build_circles(works, byslug, nm)} texts')
+    redirect_stub('/circle/', '/archive/', 'Reading circles')
     print(f'  timeline: {build_timeline_page(works, byslug, nm)} years')
     print(f'  compare pages: {build_compare(works, byslug)}')
     print(f'  feed: {build_feed(works, byslug, nm)} items')
@@ -5694,9 +5701,8 @@ def main():
     print(f'  calendar: {build_calendar()} days')
     build_embed()
     print(f'  where would you stand: {build_stand(works, byslug)} questions')
-    build_unpaid()
     build_title_index(works, byslug)
-    build_labour(); build_strike(); build_safety(); build_press_share(); build_plan(); build_galaxy_page(); build_drone_page(); build_cybersyn_page(); build_borders_page(); build_spectre_pages(); build_tools()
+    build_calculators(); build_safety(); build_press_share(); build_plan(); build_galaxy_page(); build_drone_page(); build_cybersyn_page(); build_borders_page(); build_spectre_pages(); build_tools()
     print(f'  share list: {build_share_list(works, nm)} texts; uprisings: {build_uprisings()}')
     print(f'  search index: {build_search_index(authors, works, nm)} entries')
     n = build_sitemap(authors, works, cols, ws, nm)

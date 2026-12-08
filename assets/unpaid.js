@@ -29,7 +29,7 @@
     var line = 'Of my ' + h + '-hour working day, about ' + hm(unpaid) + ' is unpaid.';
     $('up-poster').href = '/make/?q=' + encodeURIComponent(line) + '&a=' + encodeURIComponent('Rate of surplus value: ' + Math.round(rate * 100) + '%');
     $('up-share-b').addEventListener('click', function () {
-      var b = this, txt = line + ' Rate of surplus value: ' + Math.round(rate * 100) + '%.\nWork yours out: invariancetech.info/unpaid/';
+      var b = this, txt = line + ' Rate of surplus value: ' + Math.round(rate * 100) + '%.\nWork yours out: invariancetech.info/calculators/#unpaid';
       if (navigator.share) navigator.share({ text: txt }).catch(function () {});
       else if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { b.textContent = 'Copied'; });
     });
