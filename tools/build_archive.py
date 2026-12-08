@@ -1660,12 +1660,12 @@ def build_home(authors, works, cols, nm=None):
 
   <section class="dk-sec" id="now">
     {sec_head('III', 'Capital, now', 'The same method, turned on today. Each tool comes with the texts that explain it.', '#FF6B3D', ('All analysis', '/analysis/'))}
-    <div class="hm-now">{''.join(f'<div class="hm-now-i" style="--c: {cc}"><a class="hm-now-a" href="{u}"><img src="/assets/games/thumb_{th}.webp" alt="" width="800" height="450" loading="lazy"><b>{esc(n)}</b><span>{esc(m)}</span></a><p>Theory: <a href="{THEORY[u][0][0]}">{esc(THEORY[u][0][1])}</a></p></div>' for _, _, _, items in ANALYSIS for u, th, _, cc, n, _, m in items if u in THEORY and u != '/spectre/')}</div>
+    <div class="hm-now">{''.join(f'<div class="hm-now-i" style="--c: {cc}"><a class="hm-now-a" href="{u}"><img src="/assets/games/hex/thumb_{th}.webp" alt="" width="800" height="450" loading="lazy"><b>{esc(n)}</b><span>{esc(m)}</span></a><p>Theory: <a href="{THEORY[u][0][0]}">{esc(THEORY[u][0][1])}</a></p></div>' for _, _, _, items in ANALYSIS for u, th, _, cc, n, _, m in items if u in THEORY and u != '/spectre/')}</div>
   </section>
 
   <section class="dk-sec" id="act">
     {sec_head('IV', 'What we make of it', 'Dispatches on Substack and films on YouTube.', '#34CFB0', ('Dispatches and films', '/dispatches/'))}
-    <div class="hm-act2"><a class="hm-act2-f" href="/dispatches/#video"><img src="/assets/thumb_fear_delight.jpg" alt="Fear and Delight, film still" width="1280" height="720" loading="lazy"></a>
+    <div class="hm-act2"><a class="hm-act2-f" href="/dispatches/#video"><img src="/assets/hex/thumb_fear_delight.webp" alt="Fear and Delight, film still" width="1280" height="720" loading="lazy"></a>
       <div><p>We write about the crisis, the war and the programme, and we make films: edits, essays and a serial set in a Soviet Union where Bukharin survived. New dispatches arrive on Substack; films go up on YouTube first.</p>
       <p class="hm-act2-b"><a class="dk-btn" href="/dispatches/">Read the dispatches</a><a class="dk-btn alt" href="/dispatches/#video">Watch the films</a></p></div></div>
   </section>
@@ -1704,17 +1704,17 @@ def watch_sections():
     ep_rows = ''.join(f'<a class="row" href="{yt}" style="--c: #4DA3FF"><span class="y" style="min-width: 44px">{n}</span><span class="ti">{t}</span><span class="ld"></span><span class="st" style="color: #4DA3FF">[PLAY ↗]</span></a>' for n, t in eps)
     more = [('thumb_audit_crisis.jpg', 'File', 'The Audit: Crisis', '#4DA3FF'), ('thumb_mamdani.jpg', 'Essay', 'The Three Betrayals of Zohran Mamdani', '#F2C14E'),
             ('thumb_remember.jpg', 'Edit', 'Remember, Remember', '#FF4FA3'), ('thumb_hearing.jpg', 'File', 'The Hearing', '#4DA3FF')]
-    grid = ''.join(f'<a href="{yt}" style="--c: {c}"><span class="wt-frame"><img loading="lazy" decoding="async" src="/assets/{img}" alt=""></span><span class="k">{k}</span><b>{t}</b></a>' for img, k, t, c in more)
+    grid = ''.join(f'<a href="{yt}" style="--c: {c}"><span class="wt-frame"><img loading="lazy" decoding="async" src="/assets/hex/{img.replace('.jpg', '.webp')}" alt=""></span><span class="k">{k}</span><b>{t}</b></a>' for img, k, t, c in more)
     return f"""<section class="dk-sec" id="video">
     {sec_head('II', 'Films', 'Edits, essays and a serial, published on YouTube.', '#4DA3FF', ('Subscribe on YouTube', yt))}
-    <div class="wt-feat" style="--c: #FF4FA3"><a class="wt-frame" href="{yt}"><img loading="lazy" decoding="async" src="/assets/thumb_fear_delight.jpg" alt="Fear and Delight, video thumbnail"></a>
+    <div class="wt-feat" style="--c: #FF4FA3"><a class="wt-frame" href="{yt}"><img loading="lazy" decoding="async" src="/assets/hex/thumb_fear_delight.webp" alt="Fear and Delight, video thumbnail"></a>
       <div><h3>Fear &amp; Delight</h3><p>The proletariat and the revolution, told as a love story, cut to the beat. A history edit from the barricades to the stars, three minutes sixteen.</p><p><a class="dk-btn" href="{yt}" style="background: #FF4FA3">Watch now</a></p></div></div>
   </section>
   <section class="dk-sec">
     {sec_head('III', "Bukharin's USSR 2089", 'A serial set in a Soviet Union where Bukharin survived 1938.', '#4DA3FF')}
     <div class="wt-serial">
       <div class="dk-panel" style="--c: #4DA3FF"><div class="dk-flute"></div><div class="in"><h3>USSR 2089</h3><p>In our world, Stalin won and Bukharin was shot in 1938. In another world, he lived. In 2119, a physicist in Pasadena opened a channel between the worlds and received their history.</p><p><a class="dk-btn" href="{yt}" style="background: #4DA3FF">Watch the serial</a></p></div></div>
-      <div><a class="wt-frame" href="{yt}" style="--c: #4DA3FF"><img loading="lazy" decoding="async" src="/assets/thumb_ussr_trailer.jpg" alt="USSR 2089 trailer thumbnail" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover"></a><div style="margin-top: 14px">{ep_rows}</div></div>
+      <div><a class="wt-frame" href="{yt}" style="--c: #4DA3FF"><img loading="lazy" decoding="async" src="/assets/hex/thumb_ussr_trailer.webp" alt="USSR 2089 trailer thumbnail" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover"></a><div style="margin-top: 14px">{ep_rows}</div></div>
     </div>
   </section>
   <section class="dk-sec">
@@ -4943,7 +4943,7 @@ THEORY_CSS = """
 
 def _ac_card(u, th, rn, c, n, d, m, go):
     return f"""<a class="ac-card" href="{u}" style="--c: {c}">
-        <span class="ac-shot"><img src="/assets/games/thumb_{th}.webp" alt="" width="800" height="450" loading="lazy"><span class="ac-rn" aria-hidden="true">{rn}</span></span>
+        <span class="ac-shot"><img src="/assets/games/hex/thumb_{th}.webp" alt="" width="800" height="450" loading="lazy"><span class="ac-rn" aria-hidden="true">{rn}</span></span>
         <span class="in"><b>{esc(n)}</b><span class="d">{esc(d)}</span><span class="m">{esc(m)}</span><span class="go">{esc(go)}</span></span>
       </a>"""
 

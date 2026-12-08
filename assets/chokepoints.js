@@ -1,5 +1,5 @@
 /* Chokepoints: where a stoppage ripples furthest. Data: assets/chokepoints/data.json (tools/build_chokepoints.py),
-   coastlines from assets/borders/world-2010.json. Equal Earth projection on a canvas; arcs carry the lost output. */
+   the world as hexagons from assets/hexworld.json (tools/build_hexworld.py). Equal Earth projection on a canvas; arcs carry the lost output. */
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
@@ -8,6 +8,8 @@
   function bn(v) { return v >= 100 ? '$' + Math.round(v).toLocaleString() + ' bn' : v >= 1 ? '$' + v.toFixed(1) + ' bn' : '$' + Math.round(v * 1000).toLocaleString() + ' m'; }
   var D, ROWS = {}, RANK = {}, W, cur = null, land = [], t0 = performance.now(), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var PINK = '#FF4FA3', CYAN = '#7FE3FF';
+  var HW = { r: 0, c: [] }, HX = [], byIso = {}, hrx = 3, hry = 3;
+  function hex(g, x, y, k) { k = k || 1; g.beginPath(); for (var i = 0; i < 6; i++) { var a = Math.PI / 6 + i * Math.PI / 3, px = x + hrx * k * Math.cos(a), py = y + hry * k * Math.sin(a); i ? g.lineTo(px, py) : g.moveTo(px, py); } g.closePath(); }
 
   // Equal Earth
   var A1 = 1.340264, A2 = -0.081106, A3 = 0.000893, A4 = 0.003796, M = Math.sqrt(3) / 2;
@@ -17,9 +19,12 @@
   }
   var XM = ee(180, 0)[0], YM = ee(0, 84)[1], YS = ee(0, -58)[1];
   var cv = $('ck-map'), ctx = cv.getContext('2d'), cw, ch, dpr;
-  function P(lon, lat) { var q = ee(lon, lat); return [(q[0] + XM) / (2 * XM) * cw, (YM - q[1]) / (YM - YS) * ch]; }
+  // one scale for both axes, so the world keeps its shape whatever the size of the box; centred in it
+  var sc = 1, ox = 0, oy = 0;
+  function P(lon, lat) { var q = ee(lon, lat); return [ox + (q[0] + XM) * sc, oy + (YM - q[1]) * sc]; }
   function size() {
     var r = cv.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1); cw = r.width; ch = r.height;
+    sc = Math.min(cw / (2 * XM), ch / (YM - YS)); ox = (cw - 2 * XM * sc) / 2; oy = (ch - (YM - YS) * sc) / 2;
     cv.width = cw * dpr; cv.height = ch * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); bake();
   }
   var bg = document.createElement('canvas'), bctx = bg.getContext('2d');
@@ -29,12 +34,10 @@
     bctx.strokeStyle = 'rgba(255,255,255,.04)'; bctx.lineWidth = 1;
     for (var lo = -180; lo <= 180; lo += 30) { bctx.beginPath(); for (var la = -58; la <= 84; la += 4) { var q = P(lo, la); la === -58 ? bctx.moveTo(q[0], q[1]) : bctx.lineTo(q[0], q[1]); } bctx.stroke(); }
     for (la = -45; la <= 75; la += 15) { bctx.beginPath(); for (lo = -180; lo <= 180; lo += 5) { q = P(lo, la); lo === -180 ? bctx.moveTo(q[0], q[1]) : bctx.lineTo(q[0], q[1]); } bctx.stroke(); }
-    bctx.fillStyle = '#15121A'; bctx.strokeStyle = '#2A2433'; bctx.lineWidth = .6;
-    land.forEach(function (poly) {
-      bctx.beginPath();
-      poly.forEach(function (ring) { for (var k = 0; k < ring.length; k += 2) { var q = P(ring[k] / 100, Math.max(-58, ring[k + 1] / 100)); k ? bctx.lineTo(q[0], q[1]) : bctx.moveTo(q[0], q[1]); } bctx.closePath(); });
-      bctx.fill('evenodd'); bctx.stroke();
-    });
+    HX = HW.c.map(function (h) { return [ox + (h[0] + XM) * sc, oy + (YM - h[1]) * sc, h[2].toUpperCase()]; });
+    hrx = hry = HW.r * sc * .94; byIso = {};
+    HX.forEach(function (h) { (byIso[h[2]] = byIso[h[2]] || []).push(h); });
+    HX.forEach(function (h) { bctx.fillStyle = D && D.countries[h[2]] ? '#221C2B' : '#16121B'; hex(bctx, h[0], h[1]); bctx.fill(); });
     if (!D) return;
     Object.keys(D.countries).forEach(function (c) { var k = D.countries[c]; if (k[1] == null) return; var q = P(k[2], k[1]); bctx.fillStyle = 'rgba(127,227,255,.55)'; bctx.fillRect(q[0] - 1.5, q[1] - 1.5, 3, 3); });
   }
@@ -47,6 +50,8 @@
     ctx.clearRect(0, 0, cw, ch); ctx.drawImage(bg, 0, 0, cw, ch);
     if (cur && D.countries[cur.c][1] != null) {
       var s = D.countries[cur.c], A = P(s[2], s[1]), mx = cur.bc[0][1];
+      // the hit, country by country, as lit hexagons under the arcs
+      cur.bc.forEach(function (x) { var f = Math.sqrt(x[1] / mx); ctx.fillStyle = x[0] === cur.c ? 'rgba(255,79,163,.9)' : 'rgba(127,227,255,' + (.12 + .6 * f).toFixed(2) + ')'; (byIso[x[0]] || []).forEach(function (h) { hex(ctx, h[0], h[1]); ctx.fill(); }); });
       cur.bc.forEach(function (x, k) {
         var c = D.countries[x[0]]; if (!c || c[1] == null || x[0] === cur.c) return;
         var B = P(c[2], c[1]), w = .6 + 5 * Math.sqrt(x[1] / mx);
@@ -134,8 +139,8 @@
     $('ck-ind').innerHTML = '<ul class="ck-bars ck-wide">' + ss.map(function (s) { return '<li><span>' + esc(D.sectors[s.s]) + '</span><i><b style="width:' + (100 * s.m / mx).toFixed(1) + '%;background:' + PINK + '"></b></i><em>$' + s.m.toFixed(2) + '</em></li>'; }).join('') + '</ul>';
   }
 
-  Promise.all([fetch('/assets/chokepoints/data.json').then(function (r) { return r.json(); }), fetch('/assets/borders/world-2010.json').then(function (r) { return r.json(); }).catch(function () { return { f: [] }; })]).then(function (b) {
-    D = b[0]; land = b[1].f.map(function (f) { return typeof f.p === 'string' ? JSON.parse(f.p) : f.p; }).reduce(function (a, p) { return a.concat(p); }, []);
+  Promise.all([fetch('/assets/chokepoints/data.json').then(function (r) { return r.json(); }), fetch('/assets/hexworld.json').then(function (r) { return r.json(); }).catch(function () { return { r: 0, c: [] }; })]).then(function (b) {
+    D = b[0]; HW = b[1];
     D.rows.forEach(function (r, i) { ROWS[r.k] = r; RANK[r.k] = i; });
     var cs = Object.keys(D.countries).sort(function (a, b) { return D.countries[a][0].localeCompare(D.countries[b][0]); });
     $('ck-c').innerHTML = cs.map(function (c) { return '<option value="' + c + '">' + esc(D.countries[c][0]) + '</option>'; }).join('');

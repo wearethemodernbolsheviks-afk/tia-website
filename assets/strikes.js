@@ -152,12 +152,18 @@
   var cv = $('ws-map'), ctx = cv.getContext('2d'), cw, ch, dpr, bg = document.createElement('canvas'), bctx = bg.getContext('2d');
   function P(lon, lat) { var q = ee(lon, lat); return [(q[0] + XM) / (2 * XM) * cw, (YM - q[1]) / (YM - YS) * ch]; }
   var t = 0, T0 = 1969 * 12, T1 = 2024 * 12 + 11, playing = false, last = 0, mmP = [];
+  var HW = { r: 0, c: [] }, HX = [], byIso = {}, hrx = 3, hry = 3, MX = 1;
+  function hex(g, x, y) { g.beginPath(); for (var i = 0; i < 6; i++) { var a = Math.PI / 6 + i * Math.PI / 3, px = x + hrx * Math.cos(a), py = y + hry * Math.sin(a); i ? g.lineTo(px, py) : g.moveTo(px, py); } g.closePath(); }
   function size() {
     var r = cv.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1); cw = r.width; ch = r.height;
     cv.width = cw * dpr; cv.height = ch * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     bg.width = cv.width; bg.height = cv.height; bctx.setTransform(dpr, 0, 0, dpr, 0, 0); bctx.clearRect(0, 0, cw, ch);
-    bctx.fillStyle = '#140C0C'; bctx.strokeStyle = '#2E1C1C'; bctx.lineWidth = .6;
-    land.forEach(function (poly) { bctx.beginPath(); poly.forEach(function (ring) { for (var i = 0; i < ring.length; i += 2) { var q = P(ring[i] / 100, Math.max(-56, Math.min(80, ring[i + 1] / 100))); i ? bctx.lineTo(q[0], q[1]) : bctx.moveTo(q[0], q[1]); } bctx.closePath(); }); bctx.fill('evenodd'); bctx.stroke(); });
+    // the world as hexagons (assets/hexworld.json): one cell per patch of land, tagged with its country
+    HX = HW.c.map(function (h) { return [(h[0] + XM) / (2 * XM) * cw, (YM - h[1]) / (YM - YS) * ch, h[2]]; });
+    hrx = HW.r / (2 * XM) * cw * .94; hry = HW.r / (YM - YS) * ch * .94; byIso = {};
+    HX.forEach(function (h) { (byIso[h[2]] = byIso[h[2]] || []).push(h); });
+    bctx.fillStyle = '#1A1010';
+    HX.forEach(function (h) { hex(bctx, h[0], h[1]); bctx.fill(); });
     C.forEach(function (c) { c.p = P(c.lo, c.la); });
     mmP = W.mm.map(function (m) { return P(m[1], m[2]); });
     paint();
@@ -166,14 +172,14 @@
   function paint() {
     ctx.clearRect(0, 0, cw, ch); ctx.drawImage(bg, 0, 0, cw, ch);
     var y = Math.floor(t / 12), sy = String(y), tot = 0, n = 0, pr = 0, ph = (t % 12) / 12;
-    ctx.globalCompositeOperation = 'lighter';
+    // each country's hexagons light up with the number of workers on strike that year (log scale)
     C.forEach(function (c) {
       var v = c.s[sy]; if (!v || !v[0]) return; tot += v[0]; n++;
-      var r = rr(v[0]), g = ctx.createRadialGradient(c.p[0], c.p[1], 0, c.p[0], c.p[1], r);
-      g.addColorStop(0, 'rgba(255,60,60,.85)'); g.addColorStop(.6, 'rgba(255,42,42,.35)'); g.addColorStop(1, 'rgba(255,42,42,0)');
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(c.p[0], c.p[1], r, 0, 7); ctx.fill();
-      if (!reduce) { ctx.strokeStyle = 'rgba(255,90,90,' + (.6 * (1 - ph)).toFixed(2) + ')'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(c.p[0], c.p[1], r * (.5 + ph * .7), 0, 7); ctx.stroke(); }
+      var f = Math.log(1 + v[0]) / Math.log(1 + MX), cells = byIso[c.iso] || [], pul = reduce ? 0 : .12 * Math.sin((ph + (c.la + 90) / 180) * 6.283);
+      ctx.fillStyle = 'rgba(255,' + Math.round(42 + 150 * f * f) + ',' + Math.round(42 + 60 * f * f * f) + ',' + Math.min(1, .3 + .7 * f + pul).toFixed(2) + ')';
+      cells.forEach(function (h) { hex(ctx, h[0], h[1]); ctx.fill(); });
     });
+    ctx.globalCompositeOperation = 'lighter';
     for (var i = 0; i < W.mm.length; i++) {
       var m = W.mm[i]; if (m[0] > t) break; var age = t - m[0]; if (age > 12) continue; pr++;
       var a = Math.max(0, 1 - age / 12), s = 1.5 + Math.sqrt(m[3]) * .045;
@@ -189,8 +195,9 @@
   function stop() { playing = false; $('ws-play').textContent = t >= T1 ? 'Play again' : 'Play'; }
   function hover(e) {
     var r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, sy = String(Math.floor(t / 12)), best = null, bd = 1e9;
-    C.forEach(function (c) { var d = Math.hypot(c.p[0] - x, c.p[1] - y); if (d < bd) { bd = d; best = c; } });
-    var tip = $('ws-tip'); if (!best || bd > 26) { tip.hidden = true; return; }
+    var hb = null; HX.forEach(function (h) { var d = Math.hypot(h[0] - x, h[1] - y); if (d < bd) { bd = d; hb = h; } });
+    if (hb && bd < hrx * 2.2) best = C.filter(function (c) { return c.iso === hb[2]; })[0] || null;
+    var tip = $('ws-tip'); if (!best) { tip.hidden = true; return; }
     var v = best.s[sy], yrs = Object.keys(best.s), pk = yrs.reduce(function (a, b) { return (best.s[b][0] || 0) > (best.s[a][0] || 0) ? b : a; }, yrs[0]);
     tip.innerHTML = '<b>' + esc(best.n) + ' · ' + sy + '</b>' + (v ? (v[0] ? '<span>' + k(v[0]) + ' workers on strike</span>' : '') + (v[2] ? '<span>' + Math.round(v[2]).toLocaleString() + ' strikes and lockouts</span>' : '') + (v[1] ? '<span>' + k(v[1]) + ' days of work lost</span>' : '') : '<span>No figures reported this year</span>') +
       (best.s[pk][0] ? '<span>Biggest year on record here: ' + pk + ', ' + k(best.s[pk][0]) + '</span>' : '');
@@ -231,9 +238,10 @@
     var add = m.map(function (x) { return '<span><b>' + Math.floor(x[0] / 12) + '-' + String(x[0] % 12 + 1).padStart(2, '0') + '</b> ' + esc(x[5]) + (x[6] && x[6] !== 'National' ? ' · ' + esc(x[6]) : '') + ' · ' + (x[3] >= 10000 ? '10,000+' : x[3] >= 1000 ? 'thousands' : 'hundreds') + ' out' + (x[4] & 110 ? ' <em>met with force</em>' : '') + '</span>'; }).join('');
     var tries = 0, iv = setInterval(function () { var d = el.querySelector('div'); if (d || ++tries > 40) { clearInterval(iv); if (d) { var h = d.innerHTML.slice(0, d.innerHTML.length / 2); d.innerHTML = add + h + add + h; } } }, 150);
   }
-  Promise.all([fetch('/assets/strikes/world.json').then(function (r) { return r.json(); }), fetch('/assets/borders/world-2010.json').then(function (r) { return r.json(); }).catch(function () { return { f: [] }; })]).then(function (b) {
-    W = b[0]; land = b[1].f.map(function (f) { return typeof f.p === 'string' ? JSON.parse(f.p) : f.p; }).reduce(function (a, p) { return a.concat(p); }, []);
-    C = Object.keys(W.countries).map(function (a) { return W.countries[a]; });
+  Promise.all([fetch('/assets/strikes/world.json').then(function (r) { return r.json(); }), fetch('/assets/hexworld.json').then(function (r) { return r.json(); }).catch(function () { return { r: 0, c: [] }; })]).then(function (b) {
+    W = b[0]; HW = b[1];
+    C = Object.keys(W.countries).map(function (a) { var c = W.countries[a]; c.iso = a; return c; });
+    C.forEach(function (c) { Object.keys(c.s).forEach(function (y) { if ((c.s[y][0] || 0) > MX) MX = c.s[y][0]; }); });
     t = reduce ? 2019 * 12 : T0;
     var sl = $('ws-slider'); sl.min = T0; sl.max = T1; sl.value = t;
     sl.addEventListener('input', function () { stop(); t = +sl.value; paint(); });

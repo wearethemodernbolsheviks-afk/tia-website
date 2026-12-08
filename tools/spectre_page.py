@@ -152,6 +152,10 @@ CAP_CSS = """
 .cp-two svg text { font-family: 'JetBrains Mono', monospace }
 .cp-il { list-style: none; padding: 0; margin: 0; font-size: 14px }
 .cp-il li { padding: 5px 0; border-bottom: 1px solid #161616 }
+.cp-hex { max-width: 900px; margin-top: 18px }
+.cp-hex svg { width: 100%; height: auto; display: block }
+.cp-hex svg text { font-family: 'JetBrains Mono', monospace; pointer-events: none }
+.cp-hex polygon:hover { stroke: #F2ECE4 }
 @media (max-width: 860px) { .cp-two { grid-template-columns: 1fr } }
 """
 
@@ -160,6 +164,80 @@ def _bn(v): return '$%.1f trillion' % (v / 1e12) if abs(v) >= 1e12 else '$%.0f b
 
 
 def _esc(s): return str(s).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+
+# a hexagon tile map of the US: one hexagon per state, odd rows shifted half a cell
+US_HEX = {'AK': (0, 0), 'ME': (0, 11), 'VT': (1, 9), 'NH': (1, 10),
+          'WA': (2, 1), 'ID': (2, 2), 'MT': (2, 3), 'ND': (2, 4), 'MN': (2, 5), 'WI': (2, 6), 'MI': (2, 7), 'NY': (2, 9), 'MA': (2, 10), 'RI': (2, 11),
+          'OR': (3, 1), 'NV': (3, 2), 'WY': (3, 3), 'SD': (3, 4), 'IA': (3, 5), 'IL': (3, 6), 'IN': (3, 7), 'OH': (3, 8), 'PA': (3, 9), 'NJ': (3, 10), 'CT': (3, 11),
+          'CA': (4, 1), 'UT': (4, 2), 'CO': (4, 3), 'NE': (4, 4), 'MO': (4, 5), 'KY': (4, 6), 'WV': (4, 7), 'VA': (4, 8), 'MD': (4, 9), 'DE': (4, 10),
+          'AZ': (5, 2), 'NM': (5, 3), 'KS': (5, 4), 'AR': (5, 5), 'TN': (5, 6), 'NC': (5, 7), 'SC': (5, 8), 'DC': (5, 9),
+          'TX': (6, 3), 'OK': (6, 4), 'LA': (6, 5), 'MS': (6, 6), 'AL': (6, 7), 'GA': (6, 8), 'HI': (7, 0), 'FL': (7, 8)}
+US_NAMES = {'Alabama': 'AL', 'Alaska': 'AK', 'Arizona': 'AZ', 'Arkansas': 'AR', 'California': 'CA', 'Colorado': 'CO', 'Connecticut': 'CT', 'Delaware': 'DE', 'District of Columbia': 'DC',
+            'Florida': 'FL', 'Georgia': 'GA', 'Hawaii': 'HI', 'Idaho': 'ID', 'Illinois': 'IL', 'Indiana': 'IN', 'Iowa': 'IA', 'Kansas': 'KS', 'Kentucky': 'KY', 'Louisiana': 'LA',
+            'Maine': 'ME', 'Maryland': 'MD', 'Massachusetts': 'MA', 'Michigan': 'MI', 'Minnesota': 'MN', 'Mississippi': 'MS', 'Missouri': 'MO', 'Montana': 'MT', 'Nebraska': 'NE',
+            'Nevada': 'NV', 'New Hampshire': 'NH', 'New Jersey': 'NJ', 'New Mexico': 'NM', 'New York': 'NY', 'North Carolina': 'NC', 'North Dakota': 'ND', 'Ohio': 'OH', 'Oklahoma': 'OK',
+            'Oregon': 'OR', 'Pennsylvania': 'PA', 'Rhode Island': 'RI', 'South Carolina': 'SC', 'South Dakota': 'SD', 'Tennessee': 'TN', 'Texas': 'TX', 'Utah': 'UT', 'Vermont': 'VT',
+            'Virginia': 'VA', 'Washington': 'WA', 'West Virginia': 'WV', 'Wisconsin': 'WI', 'Wyoming': 'WY', 'Washington, D.C.': 'DC', 'D.C.': 'DC'}
+
+
+def _money(v):
+    import re
+    m = re.match(r'(-?)\$([\d.,]+)\s*(trillion|billion|million|thousand)?', (v or '').replace('−', '-'))
+    if not m:
+        return None
+    x = float(m.group(2).replace(',', '')) * {'trillion': 1e12, 'billion': 1e9, 'million': 1e6, 'thousand': 1e3}.get(m.group(3), 1)
+    return -x if m.group(1) else x
+
+
+def capital_hexmap():
+    """Net profit of the S&P 500 by the state of each company's head office, as a hexagon tile map (SVG)."""
+    import json, math, re
+    from pathlib import Path
+    d = json.loads((Path(__file__).resolve().parents[1] / 'assets' / 'spectre' / 'capital.json').read_text(encoding='utf-8'))
+    agg, abroad = {}, 0
+    for n in d['nodes']:
+        if n.get('t') != 'company':
+            continue
+        m = re.search(r'headquartered in (.+?)\.?$', n.get('d', ''))
+        place = m.group(1) if m else ''
+        st = next((c for nm, c in sorted(US_NAMES.items(), key=lambda x: -len(x[0])) if place.endswith(nm)), None)
+        prof = _money(dict(n.get('facts', [])).get('Net profit'))
+        if not st:
+            abroad += place.lower() not in ('', 'none')
+            continue
+        a = agg.setdefault(st, [0, 0.0, None, 0.0])
+        a[0] += 1
+        if prof is not None:
+            a[1] += prof
+            if prof > a[3]:
+                a[2], a[3] = n['n'], prof
+    if not agg:
+        return ''
+    R = 30; w = math.sqrt(3) * R; mx = max(max(v[1], 1) for v in agg.values())
+    cells = []
+    for st, (r, c) in US_HEX.items():
+        cx = 20 + w / 2 + c * w + (w / 2 if r % 2 else 0); cy = 20 + R + r * 1.5 * R
+        pts = ' '.join(f'{cx + R * 0.96 * math.cos(math.radians(30 + 60 * i)):.1f},{cy + R * 0.96 * math.sin(math.radians(30 + 60 * i)):.1f}' for i in range(6))
+        v = agg.get(st)
+        if v and v[1] > 0:
+            f = math.log(1 + v[1] / 1e9) / math.log(1 + mx / 1e9)
+            fill = f'rgba(242,193,78,{0.18 + 0.82 * f:.2f})'; tc = '#000000' if f > 0.55 else '#FFFFFF'
+            tip = f'{st}: {v[0]} compan{"y" if v[0] == 1 else "ies"}, {_bn(v[1])} net profit' + (f'; biggest: {v[2]}' if v[2] else '')
+        else:
+            fill = '#161210'; tc = '#5E5450'; tip = f'{st}: no S&amp;P 500 head office' if not v else f'{st}: {v[0]} compan{"y" if v[0] == 1 else "ies"}, losses overall'
+        cells.append(f'<g><title>{_esc(tip)}</title><polygon points="{pts}" fill="{fill}" stroke="#000" stroke-width="1.5"/>'
+                     f'<text x="{cx:.1f}" y="{cy + 4:.1f}" fill="{tc}" font-size="12" text-anchor="middle">{st}</text></g>')
+    Wd = 20 + 12.5 * w + 20; Hd = 20 + 2 * R + 7 * 1.5 * R + 20
+    top = sorted(agg.items(), key=lambda kv: -kv[1][1])[:5]
+    tot = sum(v[1] for v in agg.values() if v[1] > 0)
+    lead = ', '.join(f'{st} {_bn(v[1])}' for st, v in top)
+    svg = (f'<svg viewBox="0 0 {Wd:.0f} {Hd:.0f}" role="img" aria-label="Hexagon map of the United States: net profit of S&amp;P 500 companies by head-office state">'
+           + ''.join(cells) + '</svg>')
+    return (f'<section class="dk-sec ab-wrap"><h2>Where the profit is booked</h2>'
+            f'<p class="sp-n">One hexagon per state, brighter the more net profit the S&amp;P 500 companies with head offices there reported in their last year (log scale). '
+            f'The five biggest: {_esc(lead)}. Profit is counted where the head office sits, not where the work is done: a Texas oil major\'s wells and a California '
+            f'phone maker\'s factories are mostly elsewhere, which is part of the point. {abroad} companies are run from outside the US. Hover a state for its numbers.</p>'
+            f'<div class="cp-hex">{svg}</div></section>')
 
 
 def build_capital_page(page, dm, ABOUT_CSS, _v, stats):
@@ -208,6 +286,7 @@ def build_capital_page(page, dm, ABOUT_CSS, _v, stats):
       <div><h3>The fifteen biggest earners</h3><p>Click a name to open its file below.</p>{topsvg}</div>
       <div>{inter}</div>
     </div>
+    {capital_hexmap().replace('<section class="dk-sec ab-wrap"><h2>', '<div class="cp-map"><h3 class="dk-h2" style="margin-top: 34px">').replace('</div></section>', '</div></div>')}
     {app('co:789019', '/assets/spectre/capital.json')}
     <h2 class="dk-h2" style="margin-top: 28px">Where this comes from</h2>
     <p>The company list and financials are from the S&amp;P 500 datasets on GitHub (CC BY-SA 4.0), current as of November 2026; the financials themselves are each company's latest annual report to the SEC, and every file links to its filings. Sectors are the standard GICS ones. Headquarters are placed by city or, failing that, by state. Figures are one year of reported net profit, which companies have every reason to dress up or down, so read them as a floor for what's extracted, not a ceiling.</p>
@@ -463,7 +542,7 @@ def build_strikes_page(page, dm, ABOUT_CSS, _v, d, w):
 
     <section class="cs-box">
       <h2 class="dk-h2">The world on strike, 1969–2024</h2>
-      <p>Red is strikes: every country that reports them to the International Labour Organization, sized by how many workers walked out that year. Gold sparks are labour protests aimed at governments, from 1990 to 2020: {nmm:,} of them in {nmmc} countries. Watch Italy's long seventies, Brazil and Spain at the end of their dictatorships, South Korea in 1987, Argentina that never really stops.</p>
+      <p>Red is strikes: every country that reports them to the International Labour Organization, its hexagons brighter the more workers walked out that year. Gold sparks are labour protests aimed at governments, from 1990 to 2020: {nmm:,} of them in {nmmc} countries. Watch Italy's long seventies, Brazil and Spain at the end of their dictatorships, South Korea in 1987, Argentina that never really stops.</p>
       <div id="ws-stage" class="ws-stage">
         <canvas id="ws-map" aria-label="World map of strikes and labour protests by year"></canvas>
         <div class="cs-clock"><span>Year</span><b id="ws-yr">1969</b></div>
@@ -471,7 +550,7 @@ def build_strikes_page(page, dm, ABOUT_CSS, _v, d, w):
         <div id="ws-tip" class="cs-tipw" hidden></div>
       </div>
       <div class="cs-ctl"><button type="button" id="ws-play" class="cs-playb">Play</button><input type="range" id="ws-slider" aria-label="Month"></div>
-      <p class="sp-n">Countries don't all report every year, and fewer report now than in the 1980s, so a quiet map can mean a missing count rather than calm. Hover a country for its numbers. Circles sit at each country's centre, not where the strike was.</p>
+      <p class="sp-n">Countries don't all report every year, and fewer report now than in the 1980s, so a quiet map can mean a missing count rather than calm. Hover a country for its numbers. Each hexagon is a patch of land; a country's hexagons glow brighter the more of its workers were on strike that year (on a log scale).</p>
     </section>
 
     <section class="cs-box">
