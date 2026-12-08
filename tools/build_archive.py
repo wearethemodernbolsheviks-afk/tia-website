@@ -20,6 +20,7 @@ import html
 import json
 import re
 import hashlib
+import os
 import math
 import shutil
 import sys
@@ -1063,7 +1064,7 @@ def make_og(a):
         return None
     out = ROOT / 'assets' / 'og' / f'{a["slug"]}.png'
     stamp = out.with_suffix('.v')
-    key = f'{OG_V}|{a["display"]}|{a["yr"]}|{src.stat().st_mtime:.0f}'
+    key = f'{OG_V}|{a["display"]}|{a["yr"]}|{hashlib.sha1(src.read_bytes()).hexdigest()[:10]}'   # content, not mtime: a fresh clone has new mtimes
     if not out.exists() or not stamp.exists() or stamp.read_text() != key:
         from PIL import Image, ImageDraw
         W, H = 1200, 630
@@ -2493,7 +2494,13 @@ COMPARE_CSS = """
 def build_feed(works, byslug, nm):
     """An RSS feed of the texts as they are added to the archive (first commit of each text file)."""
     import subprocess
-    added = {}
+    # when each text was added, from git; kept in content/added.json too, since the build on Cloudflare may run on a shallow clone
+    cache = CONTENT / 'added.json'
+    try:
+        added = json.loads(cache.read_text(encoding='utf-8'))
+    except Exception:
+        added = {}
+    known = dict(added)
     try:
         log = subprocess.run(['git', 'log', '--diff-filter=A', '--name-only', '--format=@%aI', '--', 'content/texts'], cwd=ROOT, capture_output=True, text=True, timeout=60).stdout
         when = None
@@ -2501,7 +2508,11 @@ def build_feed(works, byslug, nm):
             if line.startswith('@'):
                 when = line[1:]
             elif line.startswith('content/texts/') and line.endswith('.txt'):
-                added.setdefault(line[len('content/texts/'):-4], when)
+                k = line[len('content/texts/'):-4]
+                if k not in known:
+                    added.setdefault(k, when)
+        if not os.environ.get('WORKERS_CI'):
+            cache.write_text(json.dumps(dict(sorted(added.items())), indent=0), encoding='utf-8')
     except Exception:
         pass
     rows = [(w, byslug.get(w['author'], {})) for w in works.values() if w['kind'] == 'hosted']
@@ -5512,6 +5523,8 @@ def main():
         a['wk'] = sum(1 for w in ws if a['slug'] in w['authors']) if a['slug'] in ('marx', 'engels') else 0
     marxist_slugs = set(byslug)
     nm = nm_load(byslug)
+    (ROOT / 'archive').mkdir(exist_ok=True)
+    build_atlas_json(authors, byslug, nm)   # written first: the entity list, the home page and search all read it
     ENTS[:] = load_entities(authors, nm)
     if nm:
         taken = marxist_slugs | {'werke', 'text', 'collections', 'non-marxists', 'img', 'onthisday'}
@@ -5546,6 +5559,10 @@ def main():
             build_collection(c, byslug, cols)
     build_index(authors, byslug, works, cols, nm)
     _atlas_items = build_atlas_json(authors, byslug, nm)
+    import datetime
+    (ROOT / 'archive' / '_build.js').write_text('export const BUILT = ' + json.dumps({
+        'at': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+        'commit': os.environ.get('WORKERS_CI_COMMIT_SHA', ''), 'by': 'cloudflare' if os.environ.get('WORKERS_CI') else 'local'}) + ';\n', encoding='utf-8')
     build_atlas(_atlas_items)
     import spectre
     spectre.build(_atlas_items, authors, byslug, nm)

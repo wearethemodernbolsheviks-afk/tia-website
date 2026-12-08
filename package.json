@@ -1,0 +1,10 @@
+{
+  "name": "tia-website",
+  "private": true,
+  "type": "module",
+  "description": "invariancetech.info. Cloudflare installs this before deploying; postinstall builds the archive (tools/ci_build.sh).",
+  "scripts": {
+    "postinstall": "sh tools/ci_build.sh",
+    "build": "python3 tools/build_archive.py"
+  }
+}

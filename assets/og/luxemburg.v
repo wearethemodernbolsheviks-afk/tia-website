@@ -1,1 +1,1 @@
-2|Rosa Luxemburg|1871 — 1919 · ZAMOŚĆ → BERLIN|1796673955
+2|Rosa Luxemburg|1871 — 1919 · ZAMOŚĆ → BERLIN|e72d6eb991

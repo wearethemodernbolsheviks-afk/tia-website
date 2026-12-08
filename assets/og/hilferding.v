@@ -1,1 +1,1 @@
-2|Rudolf Hilferding|1877 — 1941 · VIENNA → PARIS|1796673955
+2|Rudolf Hilferding|1877 — 1941 · VIENNA → PARIS|3f71b91627

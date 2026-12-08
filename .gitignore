@@ -1,2 +1,6 @@
 __pycache__/
 *.pyc
+
+# built on Cloudflare at deploy time by tools/build_archive.py (see tools/ci_build.sh)
+/archive/
+node_modules/

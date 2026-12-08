@@ -1,1 +1,1 @@
-2|Alexandra Kollontai|1872 — 1952 · ST PETERSBURG → MOSCOW|1796673955
+2|Alexandra Kollontai|1872 — 1952 · ST PETERSBURG → MOSCOW|0170bcd31c

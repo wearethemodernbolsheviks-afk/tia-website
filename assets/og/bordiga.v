@@ -1,1 +1,1 @@
-2|Amadeo Bordiga|1889 — 1970 · RESINA → FORMIA|1796673955
+2|Amadeo Bordiga|1889 — 1970 · RESINA → FORMIA|ef1d0e48c9
