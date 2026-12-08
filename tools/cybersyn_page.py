@@ -77,7 +77,7 @@ CY_CSS = """
 def build_cybersyn(page, dm, sec_head, esc, ABOUT_CSS, _v):
     body = f"""<div class="dk-main">
   <section class="dk-hero ab-wrap">
-    <p class="dk-kick" style="color: #B48CFF">{dm('#B48CFF')}Experiments · Cybersyn{dm('#B48CFF')}</p>
+    <p class="dk-kick" style="color: #B48CFF">{dm('#B48CFF')}Lab · Cybersyn{dm('#B48CFF')}</p>
     <h1 class="dk-h1">Cybersyn</h1>
     <p class="dk-lede">A planning network for co-ops, community kitchens, food banks, union branches and mutual-aid groups. Each group reports what it has, makes and needs. The network warns before anything runs out, raises the alarm when nobody acts, and works out who should send what to whom.</p>
   </section>
@@ -93,8 +93,8 @@ def build_cybersyn(page, dm, sec_head, esc, ABOUT_CSS, _v):
     <p>The figures are stored on this site's server so that the groups can see each other's; nobody can read a network without one of its links, and the links are stored only in scrambled form. Don't put people's names, addresses or anything about individuals in it: it is built for stock levels, not people. It is new and experimental, so keep your own records too.</p>
   </div></section>
 </div>"""
-    out = page('Cybersyn · TIA Experiments', 'A planning network for co-ops, kitchens and mutual-aid groups: report stocks, get early warnings that escalate when nobody acts, and transfers worked out by linear programming. After Chile\'s Project Cybersyn.',
-               '/experiments/cybersyn/', body, css=ABOUT_CSS + CY_CSS, script=False, active='Experiments',
+    out = page('Cybersyn · TIA Lab', 'A planning network for co-ops, kitchens and mutual-aid groups: report stocks, get early warnings that escalate when nobody acts, and transfers worked out by linear programming. After Chile\'s Project Cybersyn.',
+               '/experiments/cybersyn/', body, css=ABOUT_CSS + CY_CSS, script=False, active=None,
                scripts=f'<script src="/assets/lp.js?v={_v("assets/lp.js")}" defer></script>\n<script type="module" src="/assets/cybersyn.js?v={_v("assets/cybersyn.js")}"></script>\n')
     d = ROOT / 'experiments' / 'cybersyn'
     d.mkdir(parents=True, exist_ok=True)

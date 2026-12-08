@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lab · Technical Invariance Authority</title>
+<meta name="description" content="Side projects from the Technical Invariance Authority: games, quizzes and prototypes.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://invariancetech.info/lab/">
+<meta name="theme-color" content="#000000">
+<script>try{var m=document.cookie.match(/(?:^|; )tia-ui=([^;]*)/),u=JSON.parse(localStorage.getItem('tia-ui')||(m?decodeURIComponent(m[1]):'{}'));if(u.theme&&u.theme!=='dark')document.documentElement.setAttribute('data-theme',u.theme);if(u.font==='plain')document.documentElement.setAttribute('data-font','plain')}catch(e){}</script>
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon_32.png?v=3">
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon_512.png?v=3">
+<link rel="apple-touch-icon" href="/assets/favicon_180.png?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="TIA Archive: new texts" href="/feed.xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TIA">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Technical Invariance Authority">
+<meta property="og:title" content="Lab · Technical Invariance Authority">
+<meta property="og:description" content="Side projects from the Technical Invariance Authority: games, quizzes and prototypes.">
+<meta property="og:url" content="https://invariancetech.info/lab/">
+<meta property="og:image" content="https://invariancetech.info/assets/og_tia_v2.png">
+<link rel="alternate" type="application/rss+xml" title="TIA Dispatches" href="https://technicalinvariance.substack.com/feed">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Invariance_Tech">
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=1">
+<link rel="stylesheet" href="/assets/deco.css?v=f328257c">
+<link rel="stylesheet" href="/assets/study.css?v=f832d1a4">
+<style>
+
+.ac-list { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; border-top: 0 !important; }
+.ac-card { display: flex; flex-direction: column; background: rgba(11, 4, 4, 0.82); border: 1px solid var(--line); border-top: 3px solid var(--c); color: var(--ink); transition: transform 0.2s, box-shadow 0.2s; }
+.ac-card:first-child { grid-column: 1 / -1; flex-direction: row; }
+.ac-card:first-child .ac-shot { flex: 1.4; } .ac-card:first-child .in { flex: 1; }
+.ac-card:hover { transform: translateY(-4px); box-shadow: 0 0 34px -8px var(--c); color: var(--ink); }
+.ac-shot { position: relative; display: block; overflow: hidden; border-bottom: 1px solid var(--line); }
+.ac-shot img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; transition: transform 0.4s; }
+.ac-card:hover .ac-shot img { transform: scale(1.03); }
+.ac-shot .ac-rn { position: absolute; left: 14px; top: 14px; width: 48px; height: 48px; font-size: 20px; }
+.ac-card .in { display: flex; flex-direction: column; gap: 10px; padding: 22px 24px 24px; }
+.ac-card b { font-weight: 700; font-size: 30px; line-height: 1; letter-spacing: 0.04em; text-transform: uppercase; color: #FFFFFF; }
+.ac-card .d { font-family: var(--serif); font-size: 17px; line-height: 1.5; color: var(--mute); }
+.ac-card .m { font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--c); }
+.ac-card .go { margin-top: auto; padding-top: 6px; font-family: var(--mono); font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--c); }
+@media (max-width: 860px) { .ac-list { grid-template-columns: 1fr; } .ac-card:first-child { flex-direction: column; } }
+.ac-list { border-top: 1px solid var(--line); }
+.ac-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 30px; padding: 26px 0; border-bottom: 1px solid var(--line); }
+.ac-rn { flex: none; width: 64px; height: 64px; display: flex; align-items: center; justify-content: center; background: var(--c); color: #000000; font-weight: 700; font-size: 26px; clip-path: var(--step); }
+.ac-row .in { flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.ac-row h2 { margin: 0; font-weight: 700; font-size: 32px; line-height: 1; letter-spacing: 0.06em; text-transform: uppercase; }
+.ac-row p { margin: 0; }
+.ac-row .m { font-weight: 600; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--c); }
+.ac-row .dk-btn { color: var(--c) !important; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="dk-page">
+<aside class="dk-news" data-news-until="2027-02-15" hidden><span class="k">New in the archive</span><b>Capital is now complete here.</b> <span>Free to read, hear and download: <a href="/archive/marx/capital-volume-two/">Capital, Volume II</a> · <a href="/archive/marx/capital-volume-three/">Capital, Volume III</a> · <a href="/archive/engels/origin-of-the-family/">The Origin of the Family, Private Property and the State</a> · <a href="/archive/collections/collected-works/">the Collected Works of Marx and Engels, all fifty volumes</a>. And every theme is open now, from Sputnik to Full Communism: <a href="#do-settings" data-settings>try them under Display</a>.</span><button type="button" aria-label="Close">×</button></aside><header class="dk-head">
+  <nav aria-label="Main" class="dk-nav">
+    <div class="dk-nl" id="dk-menu-l"><a href="/archive/" style="--c: #FF2A2A"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">I</span>Archive</a><a href="/atlas/" style="--c: #F2C14E"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">II</span>Atlas</a><a href="/analysis/" style="--c: #FF6B3D"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">III</span>Analysis</a><span class="tri" aria-hidden="true"></span></div>
+    <a class="dk-logo" href="/"><img src="/assets/emblem_globe.webp" alt="" width="54" height="28"><span>Technical Invariance Authority</span></a>
+    <div class="dk-nr" id="dk-menu-r"><span class="tri" aria-hidden="true"></span><a href="/dispatches/" style="--c: #34CFB0"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">IV</span>Dispatches</a><a href="/about/" style="--c: #EDE6DC"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">V</span>About</a><button type="button" class="dk-find" data-find aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2"/></svg><span>Search</span><kbd>/</kbd></button><a class="dk-get" href="/app/" data-app-link><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><rect x="6" y="2.5" width="12" height="19" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.5 18h3" stroke="currentColor" stroke-width="2"/></svg><span>Get the app</span></a></div>
+    <div class="dk-mob"><button type="button" class="dk-find dk-find-m" data-find aria-label="Search"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2"/></svg></button><button type="button" class="dk-burger" aria-expanded="false" aria-controls="dk-menu-l dk-menu-r" aria-label="Menu"><i></i><i></i><i></i></button></div>
+  </nav>
+</header>
+<div class="dk-bar" aria-hidden="true" inert><a href="/" class="dk-bar-l" tabindex="-1"><img src="/assets/emblem_globe.webp" alt="" width="40" height="21"><span>TIA</span></a><nav><a href="/archive/" tabindex="-1" style="--c: #FF2A2A">Archive</a><a href="/atlas/" tabindex="-1" style="--c: #F2C14E">Atlas</a><a href="/analysis/" tabindex="-1" style="--c: #FF6B3D">Analysis</a><a href="/dispatches/" tabindex="-1" style="--c: #34CFB0">Dispatches</a><a href="/about/" tabindex="-1" style="--c: #EDE6DC">About</a><button type="button" class="dk-find" data-find tabindex="-1"><span>Search</span><kbd>/</kbd></button></nav></div>
+<div class="dk-pal" id="dk-pal" role="dialog" aria-modal="true" aria-label="Search everything" hidden><div class="dk-pal-in">
+  <div class="dk-pal-q"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2"/></svg><input type="search" placeholder="Search authors, works, events, territories" aria-label="Search everything" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+  <ul class="dk-pal-r" role="listbox" aria-label="Results"></ul>
+  <p class="dk-pal-f"><span>↑ ↓ to move · Enter to open</span><a data-full href="/archive/">Search inside the full texts →</a></p>
+</div></div>
+<main id="main">
+<div class="dk-main">
+  <section class="dk-hero">
+    <p class="dk-kick" style="color: #B48CFF"><i class="dm" aria-hidden="true" style="--c: #B48CFF"></i>Lab<i class="dm" aria-hidden="true" style="--c: #B48CFF"></i></p>
+    <h1 class="dk-h1">Lab</h1>
+    <p class="dk-lede">Side projects: games, quizzes and prototypes. They are kept online but sit outside the site's main work, which is the <a href="/archive/">archive</a>, the <a href="/analysis/">analysis</a> and our <a href="/dispatches/">dispatches</a>.</p>
+  </section>
+  <section class="dk-sec">
+    <div class="dk-sh" style="--c: #B48CFF"><span class="no" aria-hidden="true">01</span><h2>Prototypes and quizzes</h2><p class="dk-sh-l">Unfinished, or just for fun.</p></div>
+    <div class="ac-list">
+      <a class="ac-card" href="/arcade/whose-line/" style="--c: #B48CFF">
+        <span class="ac-shot"><img src="/assets/games/thumb_whose-line.webp" alt="" width="800" height="450" loading="lazy"><span class="ac-rn" aria-hidden="true">D</span></span>
+        <span class="in"><b>Whose line?</b><span class="d">A passage from the archive: guess who wrote it in five tries, with a clue after every miss.</span><span class="m">Daily · one minute</span><span class="go">Play →</span></span>
+      </a>
+      <a class="ac-card" href="/arcade/where-would-you-stand/" style="--c: #B48CFF">
+        <span class="ac-shot"><img src="/assets/games/thumb_stand.webp" alt="" width="800" height="450" loading="lazy"><span class="ac-rn" aria-hidden="true">?</span></span>
+        <span class="in"><b>Where would you have stood?</b><span class="d">Fifteen turning points from 1872 to 1945. Pick your side and find the current you are closest to.</span><span class="m">Test · five minutes</span><span class="go">Start →</span></span>
+      </a>
+      <a class="ac-card" href="/experiments/cybersyn/" style="--c: #34CFB0">
+        <span class="ac-shot"><img src="/assets/games/thumb_cybersyn.webp" alt="" width="800" height="450" loading="lazy"><span class="ac-rn" aria-hidden="true">C</span></span>
+        <span class="in"><b>Cybersyn</b><span class="d">A planning network for co-ops, kitchens and mutual-aid groups, after Chile's 1970s Project Cybersyn.</span><span class="m">Prototype</span><span class="go">Open →</span></span>
+      </a>
+      <a class="ac-card" href="/experiments/drone/" style="--c: #FF6B3D">
+        <span class="ac-shot"><img src="/assets/games/thumb_drone.webp" alt="" width="800" height="450" loading="lazy"><span class="ac-rn" aria-hidden="true">D</span></span>
+        <span class="in"><b>Build a drone</b><span class="d">TIA-3: a small GPS camera drone under 250 g, from bought parts and flat-printed plates. Not yet flight-tested.</span><span class="m">Experimental</span><span class="go">Open →</span></span>
+      </a>
+    </div>
+  </section>
+  <section class="dk-sec" id="games">
+    <div class="dk-sh" style="--c: #B48CFF"><span class="no" aria-hidden="true">02</span><h2>Games</h2><p class="dk-sh-l">Each opens in this window.</p></div>
+    <div class="ac-list">
+      <a class="ac-card" href="/arcade/plan1/" style="--c: #4CC96B">
+        <span class="ac-shot"><img src="/assets/games/thumb_plan1.webp" alt="" width="800" height="450" loading="lazy"><span class="ac-rn" aria-hidden="true">I</span></span>
+        <span class="in"><b>Plan/1</b><span class="d">Run an economy with no money. Every sector eats the output of the others; move workers where they're needed and keep every stockpile above zero for five years.</span><span class="m">Mouse, keys 1–6 or touch · three minutes a run</span><span class="go">Play Plan/1 →</span></span>
+      </a>
+      <a class="ac-card" href="/arcade/behind-jupiter/" style="--c: #4DA3FF">
+        <span class="ac-shot"><img src="/assets/games/thumb_behind-jupiter.webp" alt="" width="800" height="450" loading="lazy"><span class="ac-rn" aria-hidden="true">II</span></span>
+        <span class="in"><b>Behind Jupiter</b><span class="d">A 3D tube shooter from the world of USSR 2089. Ride the rim of the transit tube through six sectors, each with a different number of sides, past Helios-Orbital to the fleet.</span><span class="m">Keyboard, mouse or touch · about six minutes</span><span class="go">Play Behind Jupiter →</span></span>
+      </a>
+      <a class="ac-card" href="/arcade/wither/" style="--c: #B48CFF">
+        <span class="ac-shot"><img src="/assets/games/thumb_wither.webp" alt="" width="800" height="450" loading="lazy"><span class="ac-rn" aria-hidden="true">III</span></span>
+        <span class="in"><b>Wither</b><span class="d">Chair a planning committee and make the state wither away in twelve terms, one decree at a time.</span><span class="m">Mouse or touch · one decree a term</span><span class="go">Play Wither →</span></span>
+      </a>
+    </div>
+  </section>
+</div>
+</main>
+<footer class="dk-foot">
+  <div class="dk-foot-in">
+    <p class="dk-foot-n"><img src="/assets/emblem_globe.webp" alt="" width="54" height="28"><span>Technical Invariance Authority</span></p>
+    <p class="dk-foot-s">Read the theory, see capital as it is now, act on it. An open archive of world Marxism, analysis of capital today, and our own dispatches.</p>
+    <nav aria-label="Site" class="dk-foot-nav dk-foot-cols"><div><b>Read the theory</b><a href="/archive/">Archive</a><a href="/archive/galaxy/">The galaxy</a><a href="/timeline/">Timeline</a><a href="/atlas/">Atlas</a><a href="/uprisings/">Uprisings</a><a href="/app/">The app</a></div><div><b>See capital now</b><a href="/analysis/">Analysis</a><a href="/spectre/capital/">The map of capital</a><a href="/spectre/chokepoints/">Chokepoints</a><a href="/spectre/strikes/">Class struggle monitor</a><a href="/plan/">Planning engine</a><a href="/calculators/">Calculators</a><a href="/spectre/">Spectre</a></div><div><b>Act on it</b><a href="/dispatches/">Dispatches and films</a><a href="/safety/">Protest safety</a><a href="/make/">Make a poster</a><a href="/shop/">Shop</a></div><div><b>TIA</b><a href="/about/">About</a><a href="#do-settings" data-settings>Display and language</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a><a href="https://technicalinvariance.substack.com" rel="noopener">Substack ↗</a><a href="/lab/" style="opacity: 0.7">Lab</a></div></nav>
+  </div>
+</footer>
+</div>
+<script src="/assets/deco.js?v=e3fa5033" defer></script>
+<script src="/assets/app.js?v=da62e346" defer></script>
+<script src="/assets/study.js?v=abfe3ab1" defer></script>
+<script src="/assets/extras.js?v=6f7e407c" defer></script>
+</body>
+</html>

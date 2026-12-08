@@ -145,7 +145,7 @@ def build_drone(page, dm, sec_head, esc, attr, ABOUT_CSS, _v):
     steps = lambda L: '<ol class="dr-steps">' + ''.join(f'<li><b>{esc(a)}</b><p>{esc(b)}</p></li>' for a, b in L) + '</ol>'
     body = f"""<div class="dk-main">
   <section class="dk-hero ab-wrap">
-    <p class="dk-kick" style="color: #B48CFF">{dm('#B48CFF')}Experiments · Build{dm('#B48CFF')}</p>
+    <p class="dk-kick" style="color: #B48CFF">{dm('#B48CFF')}Lab · Build{dm('#B48CFF')}</p>
     <h1 class="dk-h1">Build a drone</h1>
     <p class="dk-lede">TIA-3 is a small camera drone you can build yourself: under 250 g, with GPS, position hold, return to home and HD recording. Everything it's made of is either bought off the shelf or printed flat from the files on this page. It costs roughly ${lo}–{hi} in parts per drone, about what a cheap ready-made camera drone costs. The difference is that you can repair or replace every piece of it, and nothing is locked to a company's app or account.</p>
   </section>
@@ -200,8 +200,8 @@ def build_drone(page, dm, sec_head, esc, attr, ABOUT_CSS, _v):
   </section>
 </div>"""
     (ROOT / 'assets' / 'drone' / 'cost.json').write_text(json.dumps({'lo': lo, 'hi': hi}))
-    out = page('Build a drone · TIA Experiments', 'TIA-3: build a small GPS camera drone under 250 g from bought parts and flat-printed or carbon-cut plates. Free 3D files, parts list, group-build planner, setup and the law.',
-               '/experiments/drone/', body, css=ABOUT_CSS + DRONE_CSS, script=False, active='Experiments',
+    out = page('Build a drone · TIA Lab', 'TIA-3: build a small GPS camera drone under 250 g from bought parts and flat-printed or carbon-cut plates. Free 3D files, parts list, group-build planner, setup and the law.',
+               '/experiments/drone/', body, css=ABOUT_CSS + DRONE_CSS, script=False, active=None,
                scripts=f'<script>window.DR_BOM={json.dumps([[b[0], b[4], b[5], b[6], b[8]] for b in BOM])};</script>\n<script src="/assets/drone.js?v={_v("assets/drone.js")}" defer></script>\n<script src="/assets/drone-plan.js?v={_v("assets/drone-plan.js")}" defer></script>\n')
     d = ROOT / 'experiments' / 'drone'
     d.mkdir(parents=True, exist_ok=True)

@@ -37,7 +37,7 @@ SHELL = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{title_txt} · TIA Experiments</title>
+<title>{title_txt} · TIA Lab</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{site}/arcade/{slug}/">
 <meta name="theme-color" content="#000000">
@@ -46,7 +46,7 @@ SHELL = """<!doctype html>
 <link rel="apple-touch-icon" href="/assets/favicon_180.png?v=3">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Technical Invariance Authority">
-<meta property="og:title" content="{title_txt} · TIA Experiments">
+<meta property="og:title" content="{title_txt} · TIA Lab">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{site}/arcade/{slug}/">
 <meta property="og:image" content="{site}/assets/og_tia_v2.png">
@@ -58,7 +58,7 @@ SHELL = """<!doctype html>
 <body>
 <header class="g-top" style="--c: {colour}">
   <a href="/" aria-label="Technical Invariance Authority home"><img src="/assets/logo_tia_full.webp" alt=""></a>
-  <a class="g-back" href="/experiments/">← EXPERIMENTS</a>
+  <a class="g-back" href="/lab/">← LAB</a>
   <span class="g-title"><b>{sim}</b> · {title_txt}</span>
   <span class="g-sp"></span>
   <button type="button" id="g-sound" aria-pressed="true">SOUND ON</button>

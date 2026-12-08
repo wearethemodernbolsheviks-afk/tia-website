@@ -116,7 +116,7 @@ def build_spectre_pages(page, dm, ABOUT_CSS, _v, layers):
     C = '#FF2A2A'
     body = f"""<div class="dk-main">
   <section class="dk-hero" style="padding-bottom: 18px">
-    <p class="dk-kick" style="color: {C}">{dm(C)}Experiments · Spectre{dm(C)}</p>
+    <p class="dk-kick" style="color: {C}">{dm(C)}Analysis{dm(C)}</p>
     <h1 class="dk-h1">Spectre</h1>
     <p class="dk-lede">Everyone, every party, every war, every uprising, every text and every idea on this site, wired together. Pick a thread and pull. Who argued with whom, who was in the room, which states rose and fell around them, and what the archive actually says about it.</p>
   </section>
@@ -134,7 +134,7 @@ def build_spectre_pages(page, dm, ABOUT_CSS, _v, layers):
   </div>
 </div>"""
     out = page('Spectre · link analysis of the archive · TIA', 'An investigation board over everything on the site: people, parties, wars, uprisings, states, texts, ideas and capital, all linked. Search, open a file, find the chain between two things.',
-               '/spectre/', body, css=ABOUT_CSS + SP_CSS, script=False, active='Experiments', scripts=_script(_v))
+               '/spectre/', body, css=ABOUT_CSS + SP_CSS, script=False, active='Analysis', scripts=_script(_v))
     d = ROOT / 'spectre'; d.mkdir(exist_ok=True)
     (d / 'index.html').write_text(out, encoding='utf-8')
 
@@ -196,7 +196,7 @@ def build_capital_page(page, dm, ABOUT_CSS, _v, stats):
     tiles = ''.join(f'<div style="--c: {c}"><b>{v}</b><span>{l}</span></div>' for v, l, c in k)
     body = f"""<div class="dk-main">
   <section class="dk-hero" style="padding-bottom: 18px">
-    <p class="dk-kick" style="color: {C}">{dm(C)}Experiments · Spectre{dm(C)}</p>
+    <p class="dk-kick" style="color: {C}">{dm(C)}Analysis{dm(C)}</p>
     <h1 class="dk-h1">The map of capital</h1>
     <p class="dk-lede">The five hundred biggest companies in the United States, what they made last year, what they kept, and where they sit. Profit doesn't spread out. It piles up, in a few sectors and a handful of names.</p>
   </section>
@@ -215,7 +215,7 @@ def build_capital_page(page, dm, ABOUT_CSS, _v, stats):
   </div>
 </div>"""
     out = page('The map of capital · Spectre · TIA', 'The 500 biggest US companies: their profits, sectors and headquarters, how concentrated profit is, all wired into Spectre.',
-               '/spectre/capital/', body, css=ABOUT_CSS + SP_CSS + CAP_CSS, script=False, active='Experiments', scripts=_script(_v))
+               '/spectre/capital/', body, css=ABOUT_CSS + SP_CSS + CAP_CSS, script=False, active='Analysis', scripts=_script(_v))
     d = ROOT / 'spectre' / 'capital'; d.mkdir(parents=True, exist_ok=True)
     (d / 'index.html').write_text(out, encoding='utf-8')
 
@@ -284,7 +284,7 @@ def build_chokepoints_page(page, dm, ABOUT_CSS, _v, data):
     tw_line = (f"Stop the electronics plants in Taiwan for a week and about ${tw['r']:.1f} billion of output disappears downstream, {tw['a']:.0f}% of it outside Taiwan, most of it in China. " if tw else '')
     body = f"""<div class="dk-main">
   <section class="dk-hero" style="padding-bottom: 18px">
-    <p class="dk-kick" style="color: {C}">{dm(C)}Experiments · Spectre{dm(C)}</p>
+    <p class="dk-kick" style="color: {C}">{dm(C)}Analysis{dm(C)}</p>
     <h1 class="dk-h1">Chokepoints</h1>
     <p class="dk-lede">Every economy runs on a few things that everything else needs. When the people who make them stop, the stoppage doesn't stay put. It runs down the supply chain, across borders, into factories that have never heard of the place it started. This map shows where that ripple is biggest, and so where workers hold the most cards.</p>
   </section>
@@ -322,7 +322,7 @@ def build_chokepoints_page(page, dm, ABOUT_CSS, _v, data):
   </div>
 </div>"""
     out = page('Chokepoints · where a stoppage ripples furthest · TIA', 'A map of the world economy\'s chokepoints: for every industry in 44 economies, how much output goes missing downstream if it stops for a week, and who feels it.',
-               '/spectre/chokepoints/', body, css=ABOUT_CSS + SP_CSS + CK_CSS, script=False, active='Experiments',
+               '/spectre/chokepoints/', body, css=ABOUT_CSS + SP_CSS + CK_CSS, script=False, active='Analysis',
                scripts=f'<script src="/assets/chokepoints.js?v={_v("assets/chokepoints.js")}" defer></script>\n')
     d = ROOT / 'spectre' / 'chokepoints'; d.mkdir(parents=True, exist_ok=True)
     (d / 'index.html').write_text(out, encoding='utf-8')
@@ -453,7 +453,7 @@ def build_strikes_page(page, dm, ABOUT_CSS, _v, d, w):
     top_mm = ', '.join(f'{n} ({k})' for n, k in w['mm_top'][:5])
     body = f"""<div class="dk-main">
   <section class="dk-hero" style="padding-bottom: 18px">
-    <p class="dk-kick" style="color: {C}">{dm(C)}Experiments · Spectre{dm(C)}</p>
+    <p class="dk-kick" style="color: {C}">{dm(C)}Analysis{dm(C)}</p>
     <h1 class="dk-h1">The class struggle monitor</h1>
     <p class="dk-lede">Every strike is somebody deciding they've had enough. Put enough of them on one screen, from São Paulo to Seoul, and you can see the tide: where it came in, when it went out, and where it's turning again.</p>
   </section>
@@ -551,7 +551,7 @@ def build_strikes_page(page, dm, ABOUT_CSS, _v, d, w):
   </div>
 </div>"""
     out = page('The class struggle monitor · Spectre · TIA', 'Strikes in 127 countries since 1969 on a map that plays year by year, labour protests and how states answered them, union membership worldwide, the wage share, and a close-up of the US.',
-               '/spectre/strikes/', body, css=ABOUT_CSS + SP_CSS + CK_CSS + CS_CSS, script=False, active='Experiments',
+               '/spectre/strikes/', body, css=ABOUT_CSS + SP_CSS + CK_CSS + CS_CSS, script=False, active='Analysis',
                scripts=f'<script src="/assets/strikes.js?v={_v("assets/strikes.js")}" defer></script>\n')
     dd = ROOT / 'spectre' / 'strikes'; dd.mkdir(parents=True, exist_ok=True)
     (dd / 'index.html').write_text(out, encoding='utf-8')

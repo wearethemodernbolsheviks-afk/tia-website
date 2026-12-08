@@ -25,8 +25,8 @@ GROUP_C = {'philosophers': '#B48CFF', 'bourgeois-revolutions': '#FF8C42', 'econo
 COL_C = {'the-programme': IVORY, 'marx-and-engels': '#FF2A2A', 'second-international': '#F2C14E',
          'lenin-and-october': '#FF6B3D', 'the-german-left': '#FF4FA3', 'the-communist-left': '#4DA3FF', 'beyond-europe': '#4CC96B', 'collected-works': '#E8C27A'}
 GAME_C = {'plan1': '#4CC96B', 'behind-jupiter': '#4DA3FF', 'wither': '#B48CFF'}
-NAV = [('I', 'Archive', '/archive/', RED), ('II', 'Atlas', '/atlas/', '#F2C14E'), ('III', 'Tools', '/toolkit/', '#FF6B3D'), ('IV', 'Experiments', '/experiments/', '#B48CFF'),
-       ('V', 'Dispatches', '/dispatches/', '#34CFB0'), ('VI', 'About', '/about/', '#EDE6DC')]
+NAV = [('I', 'Archive', '/archive/', RED), ('II', 'Atlas', '/atlas/', '#F2C14E'), ('III', 'Analysis', '/analysis/', '#FF6B3D'),
+       ('IV', 'Dispatches', '/dispatches/', '#34CFB0'), ('V', 'About', '/about/', '#EDE6DC')]
 ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII']
 
 
@@ -151,8 +151,8 @@ def footer():
     return """<footer class="dk-foot">
   <div class="dk-foot-in">
     <p class="dk-foot-n"><img src="/assets/emblem_globe.webp" alt="" width="54" height="28"><span>Technical Invariance Authority</span></p>
-    <p class="dk-foot-s">An open archive of world Marxism. Texts are in the public domain or under free licences.</p>
-    <nav aria-label="Site" class="dk-foot-nav dk-foot-cols"><div><b>Read</b><a href="/archive/">Archive</a><a href="/timeline/">Timeline</a><a href="/app/">The app</a></div><div><b>Explore</b><a href="/atlas/">Atlas</a><a href="/atlas/borders/">Borders through time</a><a href="/uprisings/">Uprisings</a><a href="/dispatches/">Dispatches and films</a></div><div><b>Tools</b><a href="/toolkit/">All tools</a><a href="/calculators/">Calculators</a><a href="/safety/">Protest safety</a></div><div><b>Experiments</b><a href="/experiments/">All experiments</a><a href="/spectre/">Spectre</a><a href="/spectre/capital/">The map of capital</a><a href="/spectre/chokepoints/">Chokepoints</a><a href="/spectre/strikes/">Class struggle monitor</a><a href="/plan/">Planning engine</a><a href="/experiments/cybersyn/">Cybersyn</a><a href="/archive/galaxy/">The galaxy</a><a href="/experiments/drone/">Build a drone</a><a href="/arcade/whose-line/">Whose line?</a><a href="/make/">Poster maker</a><a href="/shop/">Shop</a></div><div><b>TIA</b><a href="/about/">About</a><a href="#do-settings" data-settings>Display and language</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a><a href="https://technicalinvariance.substack.com" rel="noopener">Substack ↗</a></div></nav>
+    <p class="dk-foot-s">Read the theory, see capital as it is now, act on it. An open archive of world Marxism, analysis of capital today, and our own dispatches.</p>
+    <nav aria-label="Site" class="dk-foot-nav dk-foot-cols"><div><b>Read the theory</b><a href="/archive/">Archive</a><a href="/archive/galaxy/">The galaxy</a><a href="/timeline/">Timeline</a><a href="/atlas/">Atlas</a><a href="/uprisings/">Uprisings</a><a href="/app/">The app</a></div><div><b>See capital now</b><a href="/analysis/">Analysis</a><a href="/spectre/capital/">The map of capital</a><a href="/spectre/chokepoints/">Chokepoints</a><a href="/spectre/strikes/">Class struggle monitor</a><a href="/plan/">Planning engine</a><a href="/calculators/">Calculators</a><a href="/spectre/">Spectre</a></div><div><b>Act on it</b><a href="/dispatches/">Dispatches and films</a><a href="/safety/">Protest safety</a><a href="/make/">Make a poster</a><a href="/shop/">Shop</a></div><div><b>TIA</b><a href="/about/">About</a><a href="#do-settings" data-settings>Display and language</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a><a href="https://technicalinvariance.substack.com" rel="noopener">Substack ↗</a><a href="/lab/" style="opacity: 0.7">Lab</a></div></nav>
   </div>
 </footer>"""
 

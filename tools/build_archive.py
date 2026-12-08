@@ -1339,8 +1339,8 @@ def build_index(authors, byslug, works, cols, nm=None):
     (ROOT / 'archive' / 'index.html').write_text(out, encoding='utf-8')
 
 
-HOME_DESC = ('An open archive of world Marxism: the classics in full, the complete works of each writer by date, '
-             'and the German originals of Marx and Engels.')
+HOME_DESC = ('Read the theory, see capital now, act on it: an open archive of world Marxism with the classics in full, '
+             'live analysis of capital today, and dispatches and films from the Technical Invariance Authority.')
 
 
 def home_head(t, title, desc, path):
@@ -1359,6 +1359,21 @@ def home_head(t, title, desc, path):
 
 
 HOME_CSS = """
+.hm-now { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.hm-now-i { border: 1px solid #262626; border-top: 4px solid var(--c); background: #0B0606; display: flex; flex-direction: column; }
+.hm-now-a { display: block; padding: 0 0 14px; color: #EDE6DC; }
+.hm-now-a img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.hm-now-a b { display: block; margin: 14px 16px 0; font-family: var(--head); font-weight: 400; font-size: 22px; color: #FFFFFF; }
+.hm-now-a span { display: block; margin: 4px 16px 0; font-family: var(--mono, monospace); font-size: 13px; letter-spacing: 0.08em; color: var(--c); }
+.hm-now-i p { margin: auto 0 0; padding: 10px 16px; border-top: 1px solid #241718; font-family: var(--serif); font-size: 15px; color: #A89C95; }
+.hm-now-i p a { color: #EDE6DC; text-decoration: underline; text-decoration-color: #5A2226; text-underline-offset: 3px; }
+.hm-act2 { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+.hm-act2-f { display: block; padding: 8px; border: 1px solid #34CFB0; }
+.hm-act2-f img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.hm-act2 p { margin: 0; font-family: var(--serif); font-size: 20px; line-height: 1.55; color: var(--ivory); }
+.hm-act2-b { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px !important; }
+@media (max-width: 760px) { .hm-act2 { grid-template-columns: 1fr; } }
+
 .hm-tele { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 26px 0 0; border: 1px solid var(--line); background: rgba(11, 4, 4, 0.7); }
 .hm-tele div { display: flex; flex-direction: column; gap: 4px; padding: 14px 18px; border-left: 1px solid var(--line); }
 .hm-tele div:first-child { border-left: 0; }
@@ -1620,8 +1635,8 @@ def build_home(authors, works, cols, nm=None):
       <div class="hm-g" data-atlas data-hero>{deco.pulsar_field()}<div class="at-globe hm-rev" role="img" aria-label="A globe on which the workers of the world rise city by city until the whole Earth is red: the imagined world revolution"></div></div>
       <div class="hm-t">
         <h1 class="hm-h1"><span>An open</span><span>archive of</span><span class="r">world Marxism</span></h1>
-        <p class="dk-lede">Read, listen to and download the public-domain texts of the movement, in date order, from Marx and Engels to the communist left.</p>
-        <div class="hm-act"><a class="dk-btn" href="#start">Start here</a><a class="dk-btn alt" href="/archive/">Browse the Marxists</a></div>
+        <p class="dk-lede">Read the theory, see capital as it is now, and hear what we make of it: every text of the movement in date order, live analysis of today's economy, and our own dispatches and films.</p>
+        <div class="hm-act"><a class="dk-btn" href="#start">Start reading</a><a class="dk-btn alt" href="/analysis/">See capital now</a></div>
         <form class="hm-q" role="search" action="/archive/" method="get"><label for="hm-q" class="sr">Search the archive</label><input id="hm-q" class="dk-input" name="q" type="search" autocomplete="off" placeholder="Search the archive"><button class="dk-btn alt" type="submit">Search</button></form>
         <p class="hm-links"><a href="/about/">What we stand for →</a><a href="/app/" data-app-link>Get the app: read offline →</a></p>
       </div>
@@ -1643,8 +1658,20 @@ def build_home(authors, works, cols, nm=None):
     </div>
   </section>
 
+  <section class="dk-sec" id="now">
+    {sec_head('III', 'Capital, now', 'The same method, turned on today. Each tool comes with the texts that explain it.', '#FF6B3D', ('All analysis', '/analysis/'))}
+    <div class="hm-now">{''.join(f'<div class="hm-now-i" style="--c: {cc}"><a class="hm-now-a" href="{u}"><img src="/assets/games/thumb_{th}.webp" alt="" width="800" height="450" loading="lazy"><b>{esc(n)}</b><span>{esc(m)}</span></a><p>Theory: <a href="{THEORY[u][0][0]}">{esc(THEORY[u][0][1])}</a></p></div>' for _, _, _, items in ANALYSIS for u, th, _, cc, n, _, m in items if u in THEORY and u != '/spectre/')}</div>
+  </section>
+
+  <section class="dk-sec" id="act">
+    {sec_head('IV', 'What we make of it', 'Dispatches on Substack and films on YouTube.', '#34CFB0', ('Dispatches and films', '/dispatches/'))}
+    <div class="hm-act2"><a class="hm-act2-f" href="/dispatches/#video"><img src="/assets/thumb_fear_delight.jpg" alt="Fear and Delight, film still" width="1280" height="720" loading="lazy"></a>
+      <div><p>We write about the crisis, the war and the programme, and we make films: edits, essays and a serial set in a Soviet Union where Bukharin survived. New dispatches arrive on Substack; films go up on YouTube first.</p>
+      <p class="hm-act2-b"><a class="dk-btn" href="/dispatches/">Read the dispatches</a><a class="dk-btn alt" href="/dispatches/#video">Watch the films</a></p></div></div>
+  </section>
+
   <section class="dk-sec" id="posters">
-    {sec_head('III', 'Posters', 'Free to download and share.', '#FF4FA3')}
+    {sec_head('V', 'Posters', 'Free to download and share. Prints and tees in the shop.', '#FF4FA3', ('Shop', '/shop/'))}
       {poster_wall(full=False)}
   </section>
 
@@ -1746,8 +1773,8 @@ def build_search_index(authors, works, nm=None):
             out.append({'t': i['t'], 's': i['p'], 'y': str(i['y']), 'u': '/atlas/#' + i['id'], 'c': kc[i['k']], 'g': 'Atlas'})
     for r in json.loads((ROOT / 'assets' / 'atlas_regions.json').read_text(encoding='utf-8')):
         out.append({'t': r['n'], 's': f"{r['y0']}–{'today' if r['y1'] >= 2026 else r['y1']}", 'y': str(r['y0']), 'u': '/atlas/#t-' + r['id'], 'c': r['c'], 'g': 'Territories'})
-    for t, u in [('Archive · Index of Marxists', '/archive/'), ('Atlas', '/atlas/'), ('Dispatches and films', '/dispatches/'), ('Films', '/dispatches/#video'), ('Experiments', '/experiments/'), ('Arcade games', '/experiments/#games'),
-                 ('Shop', '/shop/'), ('About', '/about/'), ('The app', '/app/'), ('Timeline', '/timeline/'), ('Make a poster or wallpaper', '/make/'), ('Influence map: who shaped whom (in Spectre)', '/spectre/'), ('Word trends', '/archive/#trends'), ("Whose line? The daily quote game", '/arcade/whose-line/'), ('Where would you have stood? The test', '/arcade/where-would-you-stand/'), ('How much of your day is unpaid? Calculator', '/calculators/#unpaid'), ('Tools', '/toolkit/'), ('Labour-time pricer', '/calculators/#labour'), ('Strike fund calculator', '/calculators/#strike'), ('Protest safety', '/safety/'), ('Receive a text shared offline', '/share/'), ('Anatomy of an uprising', '/uprisings/'), ('The Paris Commune, day by day', '/uprisings/paris-commune-1871/'), ('October 1917, hour by hour', '/uprisings/october-1917/'), ('The German Revolution, 1918–19', '/uprisings/german-revolution-1918/'), ('The occupation of the factories, 1920', '/uprisings/turin-1920/'), ('Planning engine: plan the economy', '/plan/'), ('Build a drone: TIA-3 camera drone', '/experiments/drone/'), ('Cybersyn: a planning network for co-ops', '/experiments/cybersyn/'), ('Borders through time: the USSR, China, France and more', '/atlas/borders/'), ('Spectre: link analysis of the archive', '/spectre/'), ('The map of capital: the 500 biggest US companies', '/spectre/capital/'), ('Chokepoints: where a strike ripples furthest', '/spectre/chokepoints/'), ('The class struggle monitor: strikes, unions, wages', '/spectre/strikes/'), ('Find the best plan: Kantorovich optimiser', '/plan/#best'), ('The galaxy: every paragraph by meaning', '/archive/galaxy/'), ('Posters', '/#posters'), ('The world revolution, imagined', '/atlas/#revolution'), ('German originals of Marx and Engels', WK_URL)]:
+    for t, u in [('Archive · Index of Marxists', '/archive/'), ('Atlas', '/atlas/'), ('Dispatches and films', '/dispatches/'), ('Films', '/dispatches/#video'), ('Analysis: capital now', '/analysis/'), ('The map of capital', '/spectre/capital/'), ('Chokepoints', '/spectre/chokepoints/'), ('Class struggle monitor: strikes worldwide', '/spectre/strikes/'), ('Planning engine', '/plan/'), ('Spectre', '/spectre/'), ('The galaxy', '/archive/galaxy/'),
+                 ('Shop', '/shop/'), ('About', '/about/'), ('The app', '/app/'), ('Timeline', '/timeline/'), ('Make a poster or wallpaper', '/make/'), ('Influence map: who shaped whom (in Spectre)', '/spectre/'), ('Word trends', '/archive/#trends'), ('How much of your day is unpaid? Calculator', '/calculators/#unpaid'), ('Labour-time pricer', '/calculators/#labour'), ('Strike fund calculator', '/calculators/#strike'), ('Protest safety', '/safety/'), ('Receive a text shared offline', '/share/'), ('Anatomy of an uprising', '/uprisings/'), ('The Paris Commune, day by day', '/uprisings/paris-commune-1871/'), ('October 1917, hour by hour', '/uprisings/october-1917/'), ('The German Revolution, 1918–19', '/uprisings/german-revolution-1918/'), ('The occupation of the factories, 1920', '/uprisings/turin-1920/'), ('Planning engine: plan the economy', '/plan/'), ('Build a drone: TIA-3 camera drone', '/experiments/drone/'), ('Cybersyn: a planning network for co-ops', '/experiments/cybersyn/'), ('Borders through time: the USSR, China, France and more', '/atlas/borders/'), ('Spectre: link analysis of the archive', '/spectre/'), ('The map of capital: the 500 biggest US companies', '/spectre/capital/'), ('Chokepoints: where a strike ripples furthest', '/spectre/chokepoints/'), ('The class struggle monitor: strikes, unions, wages', '/spectre/strikes/'), ('Find the best plan: Kantorovich optimiser', '/plan/#best'), ('The galaxy: every paragraph by meaning', '/archive/galaxy/'), ('Posters', '/#posters'), ('The world revolution, imagined', '/atlas/#revolution'), ('German originals of Marx and Engels', WK_URL)]:
         out.append({'t': t, 's': '', 'y': '', 'u': u, 'c': RED, 'g': 'Pages'})
     for t, s, u in [('Dark theme', 'Setting', '#do-theme-dark'), ('Light theme', 'Setting', '#do-theme-light'), ('Paper theme', 'Setting', '#do-theme-paper'),
                     ('High contrast', 'Setting', '#do-theme-contrast'), ('Display and language', 'Setting', '#do-settings')] + \
@@ -1758,7 +1785,7 @@ def build_search_index(authors, works, nm=None):
 
 
 def build_sitemap(authors, works, cols, ws=(), nm=None):
-    urls = ['/', '/archive/', '/atlas/', '/dispatches/', '/experiments/', '/arcade/plan1/', '/arcade/behind-jupiter/', '/arcade/wither/', '/shop/', '/about/', '/app/', '/timeline/', '/make/', '/arcade/whose-line/', '/arcade/where-would-you-stand/', '/toolkit/', '/calculators/', '/safety/', '/uprisings/', '/uprisings/paris-commune-1871/', '/uprisings/october-1917/', '/uprisings/german-revolution-1918/', '/uprisings/turin-1920/', '/plan/', '/archive/galaxy/', '/experiments/drone/', '/experiments/cybersyn/', '/atlas/borders/', '/spectre/', '/spectre/capital/', '/spectre/chokepoints/', '/spectre/strikes/']
+    urls = ['/', '/archive/', '/atlas/', '/dispatches/', '/analysis/', '/shop/', '/about/', '/app/', '/timeline/', '/make/', '/calculators/', '/safety/', '/uprisings/', '/uprisings/paris-commune-1871/', '/uprisings/october-1917/', '/uprisings/german-revolution-1918/', '/uprisings/turin-1920/', '/plan/', '/archive/galaxy/', '/atlas/borders/', '/spectre/', '/spectre/capital/', '/spectre/chokepoints/', '/spectre/strikes/']
     urls += [a['url'] for a in authors]
     urls += [a['url'] + 'works/' for a in authors if a.get('bib')]
     urls += [w['path'] for w in sorted(works.values(), key=lambda w: w['id']) if w['kind'] == 'hosted']
@@ -2206,7 +2233,7 @@ def build_app():
     make_app_icons()
     manifest = {
         'name': 'Technical Invariance Authority', 'short_name': 'TIA', 'id': '/',
-        'description': 'An open archive of world Marxism: read, listen to and download the public-domain texts of the movement.',
+        'description': 'An open archive of world Marxism: read, listen to and download the texts of the movement.',
         'start_url': '/?source=app', 'scope': '/', 'display': 'standalone', 'orientation': 'any',
         'background_color': '#000000', 'theme_color': '#000000', 'lang': 'en', 'categories': ['books', 'education'],
         'icons': [{'src': '/assets/app/icon-192.png', 'sizes': '192x192', 'type': 'image/png', 'purpose': 'any'},
@@ -2780,14 +2807,14 @@ def build_whoseline(works, byslug):
     (ROOT / 'assets' / 'whose.json').write_text(json.dumps({'a': authors, 'p': puzzles}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     body = f"""<div class="dk-main">
   <section class="dk-hero ab-wrap">
-    <p class="dk-kick" style="color: #B48CFF">{dm('#B48CFF')}Experiments · Daily{dm('#B48CFF')}</p>
+    <p class="dk-kick" style="color: #B48CFF">{dm('#B48CFF')}Lab · Daily{dm('#B48CFF')}</p>
     <h1 class="dk-h1">Whose line?</h1>
     <p class="dk-lede">A new passage from the archive every day. Guess who wrote it in five tries; every wrong guess gives you a clue.</p>
   </section>
   <section class="dk-sec ab-wrap"><div class="wl" id="wl"><p class="wl-load">Loading today's line…</p></div></section>
 </div>"""
-    out = page("Whose line? · TIA Experiments", 'A daily game: guess which Marxist wrote the passage, in five tries.', '/arcade/whose-line/', body,
-               css=ABOUT_CSS + WL_CSS, script=False, active='Experiments', scripts='<script src="/assets/whose.js?v=' + _v('assets/whose.js') + '" defer></script>\n')
+    out = page("Whose line? · TIA Lab", 'A daily game: guess which Marxist wrote the passage, in five tries.', '/arcade/whose-line/', body,
+               css=ABOUT_CSS + WL_CSS, script=False, active=None, scripts='<script src="/assets/whose.js?v=' + _v('assets/whose.js') + '" defer></script>\n')
     d = ROOT / 'arcade' / 'whose-line'
     d.mkdir(parents=True, exist_ok=True)
     (d / 'index.html').write_text(out, encoding='utf-8')
@@ -3060,7 +3087,7 @@ def build_stand(works, byslug):
     data = json.dumps({'cur': cur, 'q': qs}, ensure_ascii=False).replace('<', '\\u003c')
     body = f"""<div class="dk-main">
   <section class="dk-hero ab-wrap">
-    <p class="dk-kick" style="color: #B48CFF">{dm('#B48CFF')}Experiments · Test{dm('#B48CFF')}</p>
+    <p class="dk-kick" style="color: #B48CFF">{dm('#B48CFF')}Lab · Test{dm('#B48CFF')}</p>
     <h1 class="dk-h1">Where would you have stood?</h1>
     <p class="dk-lede">Fifteen turning points in the history of the movement, from the Hague in 1872 to the Second World War. Choose what you would have done, and see which current of Marxism (or anarchism) you are closest to. Every answer links to the texts in which it was argued.</p>
   </section>
@@ -3068,7 +3095,7 @@ def build_stand(works, byslug):
 </div>
 <script id="sd-data" type="application/json">{data}</script>"""
     out = page('Where would you have stood? · TIA', 'Fifteen turning points in the history of Marxism: choose your side and find the current you are closest to.',
-               '/arcade/where-would-you-stand/', body, css=ABOUT_CSS + STAND_CSS, script=False, active='Experiments', scripts='<script src="/assets/stand.js?v=' + _v('assets/stand.js') + '" defer></script>\n')
+               '/arcade/where-would-you-stand/', body, css=ABOUT_CSS + STAND_CSS, script=False, active=None, scripts='<script src="/assets/stand.js?v=' + _v('assets/stand.js') + '" defer></script>\n')
     p = ROOT / 'arcade' / 'where-would-you-stand'
     p.mkdir(parents=True, exist_ok=True)
     (p / 'index.html').write_text(out, encoding='utf-8')
@@ -3323,6 +3350,75 @@ CALC_JS = """(function () {
 """
 
 
+PLAN_CSS = """
+.pl { display: grid; grid-template-columns: minmax(260px, 340px) 1fr; gap: 28px; align-items: start; }
+@media (max-width: 860px) { .pl { grid-template-columns: 1fr; } }
+.pl-pre { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+.pl-share { margin: 18px 0 0; }
+.pl-o-ctl label { display: block; margin-bottom: 14px; font: 13px/1.3 var(--mono, ui-monospace, monospace); color: #EDE6DC; }
+.pl-o-ctl label b { float: right; color: #FF2A2A; font-weight: 400; }
+.pl-o-ctl input[type=range] { display: block; width: 100%; accent-color: #FF2A2A; }
+.pl-o-ctl small { display: block; font-size: 12px; color: #8A7B75; }
+.pl-o-tbl { display: grid; grid-template-columns: 1fr 90px 74px; gap: 6px 10px; align-items: center; margin-top: 6px; font: 12px var(--mono, ui-monospace, monospace); color: #EDE6DC; }
+.pl-o-tbl .h { font-size: 11px; color: #8A7B75; text-transform: uppercase; letter-spacing: .06em; }
+.pl-o-tbl .nm { padding-left: 8px; border-left: 3px solid var(--c); }
+.pl-o-tbl input { width: 100%; accent-color: #FF2A2A; }
+.pl-o-tbl select { padding: 4px; background: #0D0D0D; color: #EDE6DC; border: 1px solid #3A3A3A; font: 12px var(--mono, ui-monospace, monospace); }
+.pl-o-b { margin: 0; padding-left: 20px; font: 15px/1.5 var(--serif); color: #EDE6DC; }
+.pl-o-b b { font-weight: 600; } .pl-o-b em { font-style: normal; font-family: var(--mono, ui-monospace, monospace); font-size: 13px; color: #34CFB0; }
+.pl-h { width: 100%; border-collapse: collapse; margin: 12px 0; font: 13px var(--mono, ui-monospace, monospace); color: #EDE6DC; }
+.pl-h th, .pl-h td { padding: 6px 8px; border-bottom: 1px solid #1F1F1F; text-align: right; white-space: nowrap; }
+.pl-h thead th { font-size: 11px; font-weight: 400; color: #8A7B75; text-transform: uppercase; letter-spacing: 0.06em; }
+.pl-h tbody th { text-align: left; font-weight: 400; border-left: 3px solid var(--c); }
+.pl-h td button { width: 34px; height: 30px; margin: 0 1px; border: 1px solid #3A3A3A; background: #0D0D0D; color: #EDE6DC; font: 12px var(--mono, ui-monospace, monospace); cursor: pointer; }
+.pl-h input { width: 58px; height: 30px; margin: 0 2px; text-align: center; background: #000; color: #FFFFFF; border: 1px solid #3A3A3A; font: 14px var(--mono, ui-monospace, monospace); }
+.pl-h .b.ok { color: #34CFB0; } .pl-h .b.short { color: #FF2A2A; } .pl-h .b.over { color: #8A7B75; }
+@media (max-width: 700px) { .pl-h { display: block; overflow-x: auto; } .pl-h td button[data-d="-10"], .pl-h td button[data-d="10"] { display: none; } }
+.pl-hs { font: 16px/1.5 var(--serif); color: #CFC6BD; } .pl-hs b { color: #FFFFFF; font-weight: 600; }
+.pl-solve { padding: 9px 14px; border: 1px solid #FF2A2A; background: #FF2A2A; color: #000; font: 13px var(--mono, ui-monospace, monospace); cursor: pointer; }
+.pl-pre button[aria-pressed=true] { border-color: #FF2A2A; color: #FFFFFF; }
+.pl-unit { align-items: center; margin: 18px 0 0; }
+.pl-unit span { font: 12px var(--mono, ui-monospace, monospace); color: #A89C95; margin-right: 4px; }
+.pl-unit button[aria-pressed=true] { border-color: #FF2A2A; color: #FFFFFF; }
+#pl-copied { font: 12px var(--mono, ui-monospace, monospace); color: #34CFB0; }
+.pl-pre button, .pl-scale button, #pl-copy { padding: 7px 11px; border: 1px solid #3A3A3A; background: #0D0D0D; color: #EDE6DC; font: 12px/1.2 var(--mono, ui-monospace, monospace); letter-spacing: 0.04em; cursor: pointer; }
+.pl-pre button:hover, .pl-scale button:hover, #pl-copy:hover { border-color: #FF2A2A; color: #FFFFFF; }
+.pl-s { margin-bottom: 14px; padding-left: 10px; border-left: 3px solid var(--c); }
+.pl-s label { display: flex; justify-content: space-between; font: 13px/1.3 var(--mono, ui-monospace, monospace); color: #EDE6DC; }
+.pl-s label b { color: var(--c); font-weight: 400; }
+.pl-s input { width: 100%; accent-color: var(--c); }
+.pl-s small { display: block; font-size: 12px; color: #8A7B75; }
+.pl-out, .pl-scale-box { padding: 20px; border: 1px solid #262626; background: #0A0A0A; }
+.pl-big { margin: 0 0 6px; font-family: var(--head); font-size: clamp(24px, 4vw, 36px); line-height: 1.15; color: #FFFFFF; }
+.pl-big b { color: #FF2A2A; font-weight: 400; }
+.pl-sub { margin: 0 0 18px; font-family: var(--serif); font-size: 16px; line-height: 1.5; color: #CFC6BD; }
+.pl-out h3, .pl-emb h3 { margin: 18px 0 8px; font: 12px/1.3 var(--mono, ui-monospace, monospace); letter-spacing: 0.08em; text-transform: uppercase; color: #A89C95; }
+.pl-bars { list-style: none; margin: 0; padding: 0; }
+.pl-bars li { display: grid; grid-template-columns: 150px 1fr 48px; gap: 10px; align-items: center; margin: 4px 0; font: 13px/1.3 var(--mono, ui-monospace, monospace); color: #EDE6DC; }
+.pl-bars .tr { position: relative; height: 16px; }
+.pl-bars i { position: absolute; left: 0; display: block; height: 7px; }
+.pl-bars i.t { top: 0; background: #4A4A4A; }
+.pl-bars i.p { top: 8px; background: var(--c); transition: width .2s; }
+.pl-bars em { font-style: normal; text-align: right; color: #A89C95; }
+@media (max-width: 520px) { .pl-bars li { grid-template-columns: 96px 1fr 42px; font-size: 12px; } }
+.pl-key { font: 12px/1 var(--mono, ui-monospace, monospace); color: #8A7B75; }
+.pl-key i { display: inline-block; width: 14px; height: 7px; margin: 0 4px 0 10px; background: #4A4A4A; }
+.pl-key i.p { background: #FF2A2A; }
+.pl-two, .pl-emb { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 620px) { .pl-two, .pl-emb { grid-template-columns: 1fr; } }
+.pl-two ol, .pl-emb ol { margin: 0; padding-left: 20px; font-family: var(--serif); font-size: 15px; line-height: 1.45; color: #EDE6DC; }
+.pl-two b { font: 13px var(--mono, ui-monospace, monospace); color: #34CFB0; }
+.pl-two div:last-child b { color: #FF6B3D; }
+.pl-emb li { display: flex; justify-content: space-between; gap: 10px; }
+.pl-emb li b { font: 14px var(--mono, ui-monospace, monospace); color: #F2C14E; }
+.pl-n { font-family: var(--serif); font-size: 14px; line-height: 1.5; color: #8A7B75; }
+.pl-scale { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+.pl-scale select { padding: 7px; background: #0D0D0D; color: #EDE6DC; border: 1px solid #3A3A3A; font: 13px var(--mono, ui-monospace, monospace); }
+#pl-scale-out { font-family: var(--serif); font-size: 17px; line-height: 1.5; color: #EDE6DC; min-height: 1.5em; }
+#pl-scale-out b { color: #FFFFFF; }
+"""
+
+
 def build_calculators():
     """Three small calculators on one page, one tab each: the unpaid part of the day, labour time in a price, and a strike fund."""
     parts = [('unpaid', 'Unpaid hours', build_unpaid()), ('labour', 'Labour time', build_labour()), ('strike', 'Strike fund', build_strike())]
@@ -3342,7 +3438,7 @@ def build_calculators():
         tabs.append(f'<a href="#{pid}" role="tab" aria-controls="{pid}">{label}</a>')
     body = f"""<div class="dk-main">
   <section class="dk-hero ab-wrap">
-    <p class="dk-kick">{dm()}Tools{dm()}</p>
+    <p class="dk-kick">{dm()}Analysis{dm()}</p>
     <h1 class="dk-h1">Calculators</h1>
     <p class="dk-lede">Put your own numbers on it: how much of your working day you are paid for, how many hours of work a price stands for, and what a strike costs each side. Nothing you type leaves your browser.</p>
     <nav class="cx-tabs" role="tablist" aria-label="Calculators">{''.join(tabs)}</nav>
@@ -3352,7 +3448,7 @@ def build_calculators():
     (ROOT / 'assets' / 'calc.js').write_text(CALC_JS, encoding='utf-8')
     js = ''.join(f'<script src="/assets/{n}.js?v={_v(f"assets/{n}.js")}" defer></script>\n' for n in ('unpaid', 'labour', 'strike', 'calc'))
     out = page('Calculators · TIA', 'How much of your working day is unpaid, how many hours of work a price stands for, and what a strike costs: three calculators.',
-               '/calculators/', body, css=ABOUT_CSS + UNPAID_CSS + TOOL_CSS + CALC_CSS, script=False, active=None, scripts=js)
+               '/calculators/', body, css=ABOUT_CSS + UNPAID_CSS + TOOL_CSS + CALC_CSS, script=False, active='Analysis', scripts=js)
     p = ROOT / 'calculators'
     p.mkdir(exist_ok=True)
     (p / 'index.html').write_text(out, encoding='utf-8')
@@ -3671,105 +3767,6 @@ def build_uprisings():
     return len(ups)
 
 
-TOOLS = [('/make/', 'Poster maker', 'A line from the archive or your own words, as a poster or wallpaper.', '#FF2A2A'),
-         ('/calculators/#labour', 'Labour-time pricer', 'What a price stands for in hours of work, country by country.', '#F2C14E'),
-         ('/calculators/#unpaid', 'Unpaid hours', 'How much of your working day you are paid for.', '#FF2A2A'),
-         ('/calculators/#strike', 'Strike fund calculator', 'What a strike costs the workers and the employer, and the fund it takes.', '#4DA3FF'),
-         ('/safety/', 'Protest safety', 'Looking after yourself, your phone and the people around you.', '#B48CFF'),
-         ('/uprisings/', 'Anatomy of an uprising', 'The Commune, October, Germany 1918 and Turin 1920, day by day.', '#FF6B3D'),
-         ('/archive/#trends', 'Word trends', 'How often a word appears across the texts, by decade and writer.', '#F2C14E'),
-         ('/spectre/', 'Spectre', 'Who shaped whom, who broke with whom, and everything else the site knows, in one graph.', '#4DA3FF'),
-         ('/timeline/', 'Timeline', 'Every text and event by year.', '#EDE6DC')]
-
-
-def build_tools():
-    cards = ''.join(f'<a class="up2-card" href="{u}" style="--c: {c}"><b>{esc(n)}</b><span>{esc(d)}</span></a>' for u, n, d, c in TOOLS)
-    body = f"""<div class="dk-main">
-  <section class="dk-hero ab-wrap">
-    <p class="dk-kick">{dm()}Tools{dm()}</p>
-    <h1 class="dk-h1">Tools</h1>
-    <p class="dk-lede">For printing, sharing, organising and working things out. Everything runs in your browser; nothing you type is sent anywhere.</p>
-  </section>
-  <section class="dk-sec ab-wrap"><div class="up2-idx">{cards}</div></section>
-</div>"""
-    css = ABOUT_CSS + """.up2-idx { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-.up2-card { display: block; padding: 20px; border: 1px solid #262626; border-top: 4px solid var(--c); background: #0D0D0D; color: #EDE6DC; }
-.up2-card:hover { border-color: var(--c); }
-.up2-card b { display: block; margin-bottom: 8px; font-family: var(--head); font-weight: 400; font-size: 22px; color: #FFFFFF; }
-.up2-card span { font-family: var(--serif); font-size: 16px; line-height: 1.5; }"""
-    out = page('Tools · Technical Invariance Authority', 'Tools for printing, sharing, organising and working things out.', '/toolkit/', body, css=css, script=False, active='Tools')
-    p = ROOT / 'toolkit'
-    p.mkdir(exist_ok=True)
-    (p / 'index.html').write_text(out, encoding='utf-8')
-
-
-PLAN_CSS = """
-.pl { display: grid; grid-template-columns: minmax(260px, 340px) 1fr; gap: 28px; align-items: start; }
-@media (max-width: 860px) { .pl { grid-template-columns: 1fr; } }
-.pl-pre { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
-.pl-share { margin: 18px 0 0; }
-.pl-o-ctl label { display: block; margin-bottom: 14px; font: 13px/1.3 var(--mono, ui-monospace, monospace); color: #EDE6DC; }
-.pl-o-ctl label b { float: right; color: #FF2A2A; font-weight: 400; }
-.pl-o-ctl input[type=range] { display: block; width: 100%; accent-color: #FF2A2A; }
-.pl-o-ctl small { display: block; font-size: 12px; color: #8A7B75; }
-.pl-o-tbl { display: grid; grid-template-columns: 1fr 90px 74px; gap: 6px 10px; align-items: center; margin-top: 6px; font: 12px var(--mono, ui-monospace, monospace); color: #EDE6DC; }
-.pl-o-tbl .h { font-size: 11px; color: #8A7B75; text-transform: uppercase; letter-spacing: .06em; }
-.pl-o-tbl .nm { padding-left: 8px; border-left: 3px solid var(--c); }
-.pl-o-tbl input { width: 100%; accent-color: #FF2A2A; }
-.pl-o-tbl select { padding: 4px; background: #0D0D0D; color: #EDE6DC; border: 1px solid #3A3A3A; font: 12px var(--mono, ui-monospace, monospace); }
-.pl-o-b { margin: 0; padding-left: 20px; font: 15px/1.5 var(--serif); color: #EDE6DC; }
-.pl-o-b b { font-weight: 600; } .pl-o-b em { font-style: normal; font-family: var(--mono, ui-monospace, monospace); font-size: 13px; color: #34CFB0; }
-.pl-h { width: 100%; border-collapse: collapse; margin: 12px 0; font: 13px var(--mono, ui-monospace, monospace); color: #EDE6DC; }
-.pl-h th, .pl-h td { padding: 6px 8px; border-bottom: 1px solid #1F1F1F; text-align: right; white-space: nowrap; }
-.pl-h thead th { font-size: 11px; font-weight: 400; color: #8A7B75; text-transform: uppercase; letter-spacing: 0.06em; }
-.pl-h tbody th { text-align: left; font-weight: 400; border-left: 3px solid var(--c); }
-.pl-h td button { width: 34px; height: 30px; margin: 0 1px; border: 1px solid #3A3A3A; background: #0D0D0D; color: #EDE6DC; font: 12px var(--mono, ui-monospace, monospace); cursor: pointer; }
-.pl-h input { width: 58px; height: 30px; margin: 0 2px; text-align: center; background: #000; color: #FFFFFF; border: 1px solid #3A3A3A; font: 14px var(--mono, ui-monospace, monospace); }
-.pl-h .b.ok { color: #34CFB0; } .pl-h .b.short { color: #FF2A2A; } .pl-h .b.over { color: #8A7B75; }
-@media (max-width: 700px) { .pl-h { display: block; overflow-x: auto; } .pl-h td button[data-d="-10"], .pl-h td button[data-d="10"] { display: none; } }
-.pl-hs { font: 16px/1.5 var(--serif); color: #CFC6BD; } .pl-hs b { color: #FFFFFF; font-weight: 600; }
-.pl-solve { padding: 9px 14px; border: 1px solid #FF2A2A; background: #FF2A2A; color: #000; font: 13px var(--mono, ui-monospace, monospace); cursor: pointer; }
-.pl-pre button[aria-pressed=true] { border-color: #FF2A2A; color: #FFFFFF; }
-.pl-unit { align-items: center; margin: 18px 0 0; }
-.pl-unit span { font: 12px var(--mono, ui-monospace, monospace); color: #A89C95; margin-right: 4px; }
-.pl-unit button[aria-pressed=true] { border-color: #FF2A2A; color: #FFFFFF; }
-#pl-copied { font: 12px var(--mono, ui-monospace, monospace); color: #34CFB0; }
-.pl-pre button, .pl-scale button, #pl-copy { padding: 7px 11px; border: 1px solid #3A3A3A; background: #0D0D0D; color: #EDE6DC; font: 12px/1.2 var(--mono, ui-monospace, monospace); letter-spacing: 0.04em; cursor: pointer; }
-.pl-pre button:hover, .pl-scale button:hover, #pl-copy:hover { border-color: #FF2A2A; color: #FFFFFF; }
-.pl-s { margin-bottom: 14px; padding-left: 10px; border-left: 3px solid var(--c); }
-.pl-s label { display: flex; justify-content: space-between; font: 13px/1.3 var(--mono, ui-monospace, monospace); color: #EDE6DC; }
-.pl-s label b { color: var(--c); font-weight: 400; }
-.pl-s input { width: 100%; accent-color: var(--c); }
-.pl-s small { display: block; font-size: 12px; color: #8A7B75; }
-.pl-out, .pl-scale-box { padding: 20px; border: 1px solid #262626; background: #0A0A0A; }
-.pl-big { margin: 0 0 6px; font-family: var(--head); font-size: clamp(24px, 4vw, 36px); line-height: 1.15; color: #FFFFFF; }
-.pl-big b { color: #FF2A2A; font-weight: 400; }
-.pl-sub { margin: 0 0 18px; font-family: var(--serif); font-size: 16px; line-height: 1.5; color: #CFC6BD; }
-.pl-out h3, .pl-emb h3 { margin: 18px 0 8px; font: 12px/1.3 var(--mono, ui-monospace, monospace); letter-spacing: 0.08em; text-transform: uppercase; color: #A89C95; }
-.pl-bars { list-style: none; margin: 0; padding: 0; }
-.pl-bars li { display: grid; grid-template-columns: 150px 1fr 48px; gap: 10px; align-items: center; margin: 4px 0; font: 13px/1.3 var(--mono, ui-monospace, monospace); color: #EDE6DC; }
-.pl-bars .tr { position: relative; height: 16px; }
-.pl-bars i { position: absolute; left: 0; display: block; height: 7px; }
-.pl-bars i.t { top: 0; background: #4A4A4A; }
-.pl-bars i.p { top: 8px; background: var(--c); transition: width .2s; }
-.pl-bars em { font-style: normal; text-align: right; color: #A89C95; }
-@media (max-width: 520px) { .pl-bars li { grid-template-columns: 96px 1fr 42px; font-size: 12px; } }
-.pl-key { font: 12px/1 var(--mono, ui-monospace, monospace); color: #8A7B75; }
-.pl-key i { display: inline-block; width: 14px; height: 7px; margin: 0 4px 0 10px; background: #4A4A4A; }
-.pl-key i.p { background: #FF2A2A; }
-.pl-two, .pl-emb { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-@media (max-width: 620px) { .pl-two, .pl-emb { grid-template-columns: 1fr; } }
-.pl-two ol, .pl-emb ol { margin: 0; padding-left: 20px; font-family: var(--serif); font-size: 15px; line-height: 1.45; color: #EDE6DC; }
-.pl-two b { font: 13px var(--mono, ui-monospace, monospace); color: #34CFB0; }
-.pl-two div:last-child b { color: #FF6B3D; }
-.pl-emb li { display: flex; justify-content: space-between; gap: 10px; }
-.pl-emb li b { font: 14px var(--mono, ui-monospace, monospace); color: #F2C14E; }
-.pl-n { font-family: var(--serif); font-size: 14px; line-height: 1.5; color: #8A7B75; }
-.pl-scale { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
-.pl-scale select { padding: 7px; background: #0D0D0D; color: #EDE6DC; border: 1px solid #3A3A3A; font: 13px var(--mono, ui-monospace, monospace); }
-#pl-scale-out { font-family: var(--serif); font-size: 17px; line-height: 1.5; color: #EDE6DC; min-height: 1.5em; }
-#pl-scale-out b { color: #FFFFFF; }
-"""
 
 
 def build_plan():
@@ -3819,7 +3816,7 @@ def build_plan():
   </div></section>
 </div>"""
     out = page('Planning engine · TIA', 'Plan the real US economy: choose what to produce and see what every industry must make and how much labour it takes.',
-               '/plan/', body, css=ABOUT_CSS + PLAN_CSS, script=False, active='Experiments', scripts='<script src="/assets/lp.js?v=' + _v('assets/lp.js') + '" defer></script>\n<script src="/assets/plan.js?v=' + _v('assets/plan.js') + '" defer></script>\n')
+               '/plan/', body, css=ABOUT_CSS + PLAN_CSS, script=False, active='Analysis', scripts='<script src="/assets/lp.js?v=' + _v('assets/lp.js') + '" defer></script>\n<script src="/assets/plan.js?v=' + _v('assets/plan.js') + '" defer></script>\n')
     p = ROOT / 'plan'
     p.mkdir(exist_ok=True)
     (p / 'index.html').write_text(out, encoding='utf-8')
@@ -3894,7 +3891,7 @@ def build_galaxy_page():
   </div></section>
 </div>"""
     out = page('The galaxy · TIA', gwords + ' paragraphs of Marxist and philosophical writing, placed in 3D by meaning. Fly through it and search by meaning.',
-               '/archive/galaxy/', body, css=ABOUT_CSS + GALAXY_CSS, script=False, active='Experiments', scripts='<script src="/assets/galaxy.js?v=' + _v('assets/galaxy.js') + '" defer></script>\n')
+               '/archive/galaxy/', body, css=ABOUT_CSS + GALAXY_CSS, script=False, active='Archive', scripts='<script src="/assets/galaxy.js?v=' + _v('assets/galaxy.js') + '" defer></script>\n')
     p = ROOT / 'archive' / 'galaxy'
     p.mkdir(parents=True, exist_ok=True)
     (p / 'index.html').write_text(out, encoding='utf-8')
@@ -4800,6 +4797,7 @@ def reader_page(*, crumbs_html, colour, kick, title, sub, by_line, ed_html, fact
 {body_html}
       </article>
       <p class="rd-end">{end}</p>
+      {see_now(meta.get('url', ''))}
       <nav class="rd-keep" id="rd-keep" aria-label="Keep reading" hidden><p class="lb">{dm()}Keep reading</p><ul></ul></nav>
       <aside class="rd-gx" id="rd-gx" aria-label="Near this text in the galaxy" hidden></aside>
       {pn}
@@ -4872,69 +4870,160 @@ def build_spectre_pages():
         spectre_page.build_strikes_page(page, dm, ABOUT_CSS, _v, json.loads(sk.read_text()), json.loads(sw.read_text()))
 
 
-def build_experiments():
-    rows = ''.join(f"""      <a class="ac-card" href="/arcade/{s}/" style="--c: {GAME_C[s]}">
-        <span class="ac-shot"><img src="/assets/games/thumb_{s}.webp" alt="" width="800" height="450" loading="lazy"><span class="ac-rn" aria-hidden="true">{rn}</span></span>
-        <span class="in"><b>{n}</b><span class="d">{esc(ARCADE_LONG[s][0])}</span><span class="m">{esc(ARCADE_LONG[s][1])}</span><span class="go">Play {n} →</span></span>
-      </a>""" for s, rn, n, _, _ in GAMES_LIST)
-    _dc = json.loads((ROOT / 'assets' / 'drone' / 'cost.json').read_text()) if (ROOT / 'assets' / 'drone' / 'cost.json').exists() else {'lo': 240, 'hi': 520}
-    NEW = [('/spectre/', 'spectre', 'S', '#FF2A2A', 'Spectre', 'Everyone, every party, war, uprising, state, text and idea on the site, wired into one graph. Pull a thread, pin things to a board, and find the chain that connects any two of them. Then ask the archive what it says.', 'Link analysis · about a thousand files · runs in your browser', 'Open Spectre →'),
-           ('/spectre/capital/', 'capital', '$', '#F2C14E', 'The map of capital', 'The 500 biggest US companies: what they made, what they kept, where they sit. Ten of them take over a third of all the profit. Every company is a file in Spectre.', 'Real filings · November 2026', 'Follow the money →'),
-           ('/spectre/strikes/', 'strikes', '!', '#FF2A2A', 'The class struggle monitor', 'Strikes in 127 countries since 1969 on a world map that plays year by year, two thousand labour protests and how governments answered them, who is in a union, and how much of what gets made goes back as wages.', 'ILO, protest and government records · 1947–2024', 'Watch the tide →'),
-           ('/spectre/chokepoints/', 'chokepoints', 'X', '#FF4FA3', 'Chokepoints', 'Stop one industry in one country for a week: how much output vanishes downstream, and in which countries? Every industry in 44 economies, ranked. Taiwan\'s chip plants, Australia\'s mines, China\'s everything.', 'World input-output data · 1,448 chokepoints', 'Find the pressure points →'),
-           ('/plan/', 'plan', 'P', '#FF2A2A', 'Planning engine', 'Plan the real US economy: 71 industries and every flow between them. Choose what society should make and see what every industry must produce and how many hours of work it takes. Share your plan as a link.', 'Real 2019 data · solves in under a millisecond', 'Plan the economy →'),
-           ('/archive/galaxy/', 'galaxy', 'G', '#B48CFF', 'The galaxy', 'Thirty thousand paragraphs from 231 texts, placed in 3D by what they are about. Fly through it, click a star to read it, and search by meaning. Every text now ends with the passages nearest to it.', '3D · search by meaning on your device', 'Enter the galaxy →'),
-           ('/plan/#pl-hand', 'hand', 'H', '#F2C14E', 'Plan it by hand', 'A small economy where every good is made from the others. Balance it yourself so nothing runs short and nothing is wasted, then watch the solver do it in under a millisecond.', 'Puzzle · two levels · a few minutes', 'Try to balance it →'),
-           ('/experiments/cybersyn/', 'cybersyn', 'C', '#34CFB0', 'Cybersyn', 'A planning network for co-ops, kitchens and mutual-aid groups, after Chile\'s 1970s Project Cybersyn. Report stocks, get warnings that escalate when nobody acts, and transfers worked out by linear programming. Try the demo.', 'Live network · runs on this site · demo included', 'Open Cybersyn →'),
-           ('/experiments/drone/', 'drone', 'D', '#FF6B3D', 'Build a drone', 'TIA-3: a small GPS camera drone under 250 g, built from bought parts and flat-printed plates. Free 3D files, a parts list, a planner for building them as a group, setup, and the law where you fly.', '3D files · under 250 g · roughly $' + str(_dc['lo']) + '–' + str(_dc['hi']) + ' in parts', 'See the design →'),
-           ('/archive/marx/communist-manifesto/', 'voice', 'V', '#34CFB0', 'Natural voices', 'Read-aloud with a neural voice in place of your device\'s robotic one. Turn it on in the Voice menu of any English text. It downloads about 90 MB once, then runs on your device.', 'Experimental · opt-in · English only', 'Listen to the Manifesto →')]
-    new_cards = ''.join(f"""
-      <a class="ac-card" href="{u}" style="--c: {c}">
+# The analysis tools and the texts that explain what they show. Used by /analysis/, by the "Read the theory" box
+# on each tool, and in reverse by the "See it now" line on each of those texts.
+THEORY = {
+    '/spectre/capital/': [('/archive/lenin/imperialism-the-highest-stage-of-capitalism/', 'Lenin, Imperialism, the Highest Stage of Capitalism', 'concentration, monopoly and finance capital'),
+                          ('/archive/marx/capital-volume-three/', 'Marx, Capital, Volume III', 'how surplus value is shared out as profit, interest and rent')],
+    '/spectre/chokepoints/': [('/archive/bukharin/imperialism-and-world-economy/', 'Bukharin, Imperialism and World Economy', 'one world economy, divided among rival states'),
+                              ('/archive/lenin/imperialism-the-highest-stage-of-capitalism/', 'Lenin, Imperialism, the Highest Stage of Capitalism', 'the export of capital and the division of the world')],
+    '/spectre/strikes/': [('/archive/luxemburg/massenstreik/', 'Luxemburg, The Mass Strike', 'why strike waves spread and what they teach'),
+                          ('/archive/engels/condition-of-the-working-class/', 'Engels, The Condition of the Working Class in England', 'the first unions and strikes, seen up close')],
+    '/plan/': [('/archive/marx/critique-of-the-gotha-programme/', 'Marx, Critique of the Gotha Programme', 'labour time as the measure in the first phase of communism'),
+               ('/archive/bukharin/the-politics-and-economics-of-the-transition-period/', 'Bukharin, The Politics and Economics of the Transition Period', 'planning after the revolution')],
+    '/calculators/': [('/archive/marx/capital-volume-one/', 'Marx, Capital, Volume I', 'value, wages and the unpaid part of the working day'),
+                      ('/archive/engels/socialism-utopian-and-scientific/', 'Engels, Socialism: Utopian and Scientific', 'the short version')],
+    '/spectre/': [('/archive/', 'The archive', 'every writer and text the graph is built from')],
+}
+ANALYSIS = [
+    ('Capital, now', 'Who owns what, and where the world economy can be stopped.', '#F2C14E', [
+        ('/spectre/capital/', 'capital', '$', '#F2C14E', 'The map of capital', 'The 500 biggest US companies: what they made, what they kept, where they sit. Ten of them take over a third of all the profit.', 'Map · S&P 500'),
+        ('/spectre/chokepoints/', 'chokepoints', 'X', '#FF4FA3', 'Chokepoints', 'Stop one industry in one country for a week: how much output vanishes downstream, and in which countries. Every industry in 44 economies, ranked.', 'Model · 44 economies')]),
+    ('The class struggle', 'Where workers are fighting, and what it costs to fight.', '#FF2A2A', [
+        ('/spectre/strikes/', 'strikes', '!', '#FF2A2A', 'The class struggle monitor', 'Strikes in 127 countries since 1969 on a world map that plays year by year, two thousand labour protests and how governments answered them.', 'Monitor · 127 countries'),
+        ('/calculators/', 'unpaid', '%', '#FF2A2A', 'Calculators', 'How much of your working day is unpaid, how many hours of work a price stands for, and what a strike costs each side.', 'Three calculators')]),
+    ('After capital', 'Planning production for use, in a real economy.', '#4CC96B', [
+        ('/plan/', 'plan', 'P', '#4CC96B', 'The planning engine', 'Plan the real US economy: 71 industries and every flow between them. Choose what society should make and see what every industry must produce, and how many hours of work it takes.', 'Engine · 71 industries')]),
+    ('The movement', 'A century of the movement, wired together.', '#4DA3FF', [
+        ('/spectre/', 'spectre', 'S', '#4DA3FF', 'Spectre', 'Everyone, every party, war, uprising, state, text and idea on the site, in one graph: who shaped whom, who broke with whom.', 'Graph · the whole site')]),
+]
+
+
+def see_now(text_url):
+    """On a text that one of the analysis tools rests on: where to see what it describes, today."""
+    names = {u: n for _, _, _, items in ANALYSIS for u, _, _, _, n, _, _ in items}
+    tools = [(u, names.get(u, u)) for u, items in THEORY.items() if u in names and any(t[0] == text_url for t in items)]
+    if not tools:
+        return ''
+    links = ' · '.join(f'<a href="{u}">{esc(n)}</a>' for u, n in tools)
+    return (f'<p class="rd-now" style="margin: 26px 0 0; padding: 16px 18px; border: 1px solid #3A2326; border-left: 4px solid #FF6B3D; '
+            f'font-family: var(--serif); font-size: 18px; line-height: 1.5">See it now: {links}. '
+            f'<span style="opacity: 0.75">What this text describes, measured in today\'s economy.</span></p>')
+
+
+def theory_box(url, colour='#FF2A2A'):
+    """The "Read the theory" panel at the foot of an analysis tool."""
+    items = THEORY.get(url)
+    if not items:
+        return ''
+    li = ''.join(f'<li><a href="{u}">{esc(t)}</a><span>{esc(w)}</span></li>' for u, t, w in items)
+    return f"""<section class="dk-sec ab-wrap th-box" style="--c: {colour}"><div class="th-in">
+    <p class="th-k">Read the theory</p><ul>{li}</ul>
+    <p class="th-more"><a href="/analysis/">More analysis</a> · <a href="/dispatches/">What we make of it: Dispatches</a></p>
+  </div></section>"""
+
+
+THEORY_CSS = """
+.th-box { margin-top: 10px; }
+.th-in { border: 1px solid #3A2326; border-left: 4px solid var(--c); background: #0B0606; padding: 22px 24px; max-width: 900px; }
+.th-k { margin: 0 0 10px; font-family: var(--mono, monospace); font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--c); }
+.th-in ul { list-style: none; margin: 0; padding: 0; }
+.th-in li { padding: 8px 0; border-top: 1px solid #241718; }
+.th-in li:first-child { border-top: 0; }
+.th-in li a { font-family: var(--serif); font-size: 20px; color: #F2ECE4; text-decoration: underline; text-decoration-color: #5A2226; text-underline-offset: 4px; }
+.th-in li span { display: block; margin-top: 2px; font-family: var(--serif); font-size: 16px; color: #A89C95; }
+.th-more { margin: 14px 0 0; font-family: var(--mono, monospace); font-size: 13px; letter-spacing: 0.08em; color: #A89C95; }
+.th-more a { color: #EDE6DC; }
+.ac-item { display: flex; flex-direction: column; }
+.ac-item > .ac-card { flex: 1; }
+.ac-th { margin: 0; padding: 10px 16px; border: 1px solid #262626; border-top: 0; background: #0B0606; font-family: var(--serif); font-size: 15px; color: #A89C95; }
+.ac-th a { color: #EDE6DC; text-decoration: underline; text-decoration-color: #5A2226; text-underline-offset: 3px; }
+"""
+
+
+def _ac_card(u, th, rn, c, n, d, m, go):
+    return f"""<a class="ac-card" href="{u}" style="--c: {c}">
         <span class="ac-shot"><img src="/assets/games/thumb_{th}.webp" alt="" width="800" height="450" loading="lazy"><span class="ac-rn" aria-hidden="true">{rn}</span></span>
         <span class="in"><b>{esc(n)}</b><span class="d">{esc(d)}</span><span class="m">{esc(m)}</span><span class="go">{esc(go)}</span></span>
-      </a>""" for u, th, rn, c, n, d, m, go in NEW)
+      </a>"""
+
+
+def build_analysis():
+    """III · Analysis: capital as it is now, each tool paired with the texts that explain it."""
+    secs = []
+    for i, (h, sub, c, items) in enumerate(ANALYSIS):
+        cards = ''
+        for u, th, rn, cc, n, d, m in items:
+            t = THEORY.get(u, [])
+            read = (f'<p class="ac-th">Theory: <a href="{t[0][0]}">{esc(t[0][1])}</a></p>') if t and t[0][0] != '/archive/' else ''
+            cards += f'\n      <div class="ac-item">{_ac_card(u, th, rn, cc, n, d, m, "Open " + n + " →")}{read}</div>'
+        secs.append(f"""  <section class="dk-sec">
+    {sec_head(['I', 'II', 'III', 'IV', 'V', 'VI'][i], h, sub, c)}
+    <div class="ac-list">{cards}
+    </div>
+  </section>""")
     body = f"""<div class="dk-main">
   <section class="dk-hero">
-    <p class="dk-kick" style="color: #B48CFF">{dm('#B48CFF')}IV · Experiments{dm('#B48CFF')}</p>
-    <h1 class="dk-h1">Experiments</h1>
-    <p class="dk-lede">Things we are trying: planning a real economy in your browser, a map of every idea in the archive, AI voices that run on your own device, and the games. Everything runs on your device; nothing is sent anywhere, and some of it is still rough.</p>
+    <p class="dk-kick" style="color: #FF6B3D">{dm('#FF6B3D')}III · Analysis{dm('#FF6B3D')}</p>
+    <h1 class="dk-h1">Capital, now</h1>
+    <p class="dk-lede">The archive is the theory. This is the same method turned on today: who owns what, where the world economy can be stopped, where workers are fighting, and how production could be planned instead. Each tool comes with the texts that explain what it shows.</p>
+  </section>
+{chr(10).join(secs)}
+</div>"""
+    out = page('Analysis · Technical Invariance Authority',
+               'Capital as it is now, read with the method of the archive: the map of capital, chokepoints in the world economy, a world strike monitor, a planning engine for the real economy, and calculators.',
+               '/analysis/', body, css=ARCADE_CSS + THEORY_CSS, script=False, active='Analysis')
+    (ROOT / 'analysis').mkdir(exist_ok=True)
+    (ROOT / 'analysis' / 'index.html').write_text(out, encoding='utf-8')
+    redirect_stub('/experiments/', '/analysis/', 'Experiments')
+    redirect_stub('/toolkit/', '/analysis/', 'Tools')
+    redirect_stub('/arcade/', '/lab/', 'Games')
+
+
+def add_theory_boxes():
+    """Put the "Read the theory" panel on each analysis tool, after its own content."""
+    css = '<style>' + THEORY_CSS + '</style>'
+    for url in THEORY:
+        f = ROOT / url.strip('/') / 'index.html'
+        if not f.exists():
+            continue
+        t = f.read_text(encoding='utf-8')
+        if 'class="dk-sec ab-wrap th-box"' in t or '</main>' not in t:
+            continue
+        i = t.rindex('</main>')
+        j = t.rindex('</div>', 0, i)   # the end of .dk-main
+        f.write_text(t[:j] + theory_box(url) + css + t[j:], encoding='utf-8')
+
+
+def build_lab():
+    """The Lab: side projects kept online but out of the menus, the search and the sitemap."""
+    games = ''.join('\n      ' + _ac_card(f'/arcade/{s}/', s, rn, GAME_C[s], n, ARCADE_LONG[s][0], ARCADE_LONG[s][1], 'Play ' + n + ' →') for s, rn, n, _, _ in GAMES_LIST)
+    other = ''.join('\n      ' + _ac_card(*x) for x in [
+        ('/arcade/whose-line/', 'whose-line', 'D', '#B48CFF', 'Whose line?', 'A passage from the archive: guess who wrote it in five tries, with a clue after every miss.', 'Daily · one minute', 'Play →'),
+        ('/arcade/where-would-you-stand/', 'stand', '?', '#B48CFF', 'Where would you have stood?', 'Fifteen turning points from 1872 to 1945. Pick your side and find the current you are closest to.', 'Test · five minutes', 'Start →'),
+        ('/experiments/cybersyn/', 'cybersyn', 'C', '#34CFB0', 'Cybersyn', "A planning network for co-ops, kitchens and mutual-aid groups, after Chile's 1970s Project Cybersyn.", 'Prototype', 'Open →'),
+        ('/experiments/drone/', 'drone', 'D', '#FF6B3D', 'Build a drone', 'TIA-3: a small GPS camera drone under 250 g, from bought parts and flat-printed plates. Not yet flight-tested.', 'Experimental', 'Open →')])
+    body = f"""<div class="dk-main">
+  <section class="dk-hero">
+    <p class="dk-kick" style="color: #B48CFF">{dm('#B48CFF')}Lab{dm('#B48CFF')}</p>
+    <h1 class="dk-h1">Lab</h1>
+    <p class="dk-lede">Side projects: games, quizzes and prototypes. They are kept online but sit outside the site's main work, which is the <a href="/archive/">archive</a>, the <a href="/analysis/">analysis</a> and our <a href="/dispatches/">dispatches</a>.</p>
   </section>
   <section class="dk-sec">
-    {sec_head('I', 'New', 'The newest experiments.', '#B48CFF')}
-    <div class="ac-list">{new_cards}
-    </div>
-  </section>
-  <section class="dk-sec">
-    {sec_head('II', 'Daily, tests and tools', 'A new line every day, a test of where you stand, and a calculator.', '#B48CFF')}
-    <div class="ac-list">
-      <a class="ac-card" href="/arcade/whose-line/" style="--c: #B48CFF">
-        <span class="ac-shot"><img src="/assets/games/thumb_whose-line.webp" alt="" width="800" height="450" loading="lazy"><span class="ac-rn" aria-hidden="true">D</span></span>
-        <span class="in"><b>Whose line?</b><span class="d">A passage from the archive: guess who wrote it in five tries, with a clue after every miss.</span><span class="m">Daily · one minute · share your result</span><span class="go">Play today's line →</span></span>
-      </a>
-      <a class="ac-card" href="/arcade/where-would-you-stand/" style="--c: #B48CFF">
-        <span class="ac-shot"><img src="/assets/games/thumb_stand.webp" alt="" width="800" height="450" loading="lazy"><span class="ac-rn" aria-hidden="true">?</span></span>
-        <span class="in"><b>Where would you have stood?</b><span class="d">Fifteen turning points from 1872 to 1945. Pick your side and find the current you are closest to.</span><span class="m">Test · five minutes · share your result</span><span class="go">Take the test →</span></span>
-      </a>
-      <a class="ac-card" href="/calculators/#unpaid" style="--c: #FF2A2A">
-        <span class="ac-shot"><img src="/assets/games/thumb_unpaid.webp" alt="" width="800" height="450" loading="lazy"><span class="ac-rn" aria-hidden="true">%</span></span>
-        <span class="in"><b>How much of your day is unpaid?</b><span class="d">Your wage, your hours and the method of Capital: the paid and unpaid parts of your working day.</span><span class="m">Calculator · one minute · make it a poster</span><span class="go">Work it out →</span></span>
-      </a>
+    {sec_head('I', 'Prototypes and quizzes', 'Unfinished, or just for fun.', '#B48CFF')}
+    <div class="ac-list">{other}
     </div>
   </section>
   <section class="dk-sec" id="games">
-    {sec_head('III', 'The games', 'Each opens in this window.', '#B48CFF')}
-    <div class="ac-list">
-{rows}
+    {sec_head('II', 'Games', 'Each opens in this window.', '#B48CFF')}
+    <div class="ac-list">{games}
     </div>
   </section>
 </div>"""
-    out = page('Experiments · Technical Invariance Authority',
-               'Experiments from the Technical Invariance Authority: a planning engine for the real economy, a 3D galaxy of the archive, natural AI voices, and five browser games.',
-               '/experiments/', body, css=ARCADE_CSS, script=False, active='Experiments')
-    (ROOT / 'experiments').mkdir(exist_ok=True)
-    (ROOT / 'experiments' / 'index.html').write_text(out, encoding='utf-8')
-    # the old address keeps working
-    (ROOT / 'arcade' / 'index.html').write_text('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Experiments</title><link rel="canonical" href="' + SITE + '/experiments/"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=/experiments/#games"></head><body style="background:#000;color:#EDE6DC;font-family:sans-serif"><p>The Arcade is now part of <a href="/experiments/#games" style="color:#FF2A2A">Experiments</a>.</p><script>location.replace("/experiments/#games")</script></body></html>\n', encoding='utf-8')
+    out = page('Lab · Technical Invariance Authority', 'Side projects from the Technical Invariance Authority: games, quizzes and prototypes.', '/lab/', body, css=ARCADE_CSS, script=False, active=None)
+    out = out.replace('<link rel="canonical"', '<meta name="robots" content="noindex">\n<link rel="canonical"', 1)
+    (ROOT / 'lab').mkdir(exist_ok=True)
+    (ROOT / 'lab' / 'index.html').write_text(out, encoding='utf-8')
 
 
 def build_404():
@@ -5571,7 +5660,7 @@ def main():
     build_dispatches()
     build_about(byslug)
     build_app()
-    build_experiments()
+    build_analysis(); build_lab()
     build_404()
     build_shop()
     print(f'  on this day: {build_onthisday(authors, byslug):,} dated items')
@@ -5590,13 +5679,13 @@ def main():
     print(f'  quizzes: {build_quizzes(works, byslug, nm)} texts')
     redirect_stub('/archive/network/', '/spectre/', 'Influence map')
     for g, t in [('red-moon', 'Red Moon Terminal'), ('all-power', 'All Power')]:   # retired games
-        redirect_stub(f'/arcade/{g}/', '/experiments/#games', t)   # Spectre holds every link the old map had
+        redirect_stub(f'/arcade/{g}/', '/lab/', t)   # Spectre holds every link the old map had
     print('  word trends: %d texts, %d words' % build_trends(works, byslug))
     print(f'  calendar: {build_calendar()} days')
     build_embed()
     print(f'  where would you stand: {build_stand(works, byslug)} questions')
     build_title_index(works, byslug)
-    build_calculators(); build_safety(); build_press_share(); build_plan(); build_galaxy_page(); build_drone_page(); build_cybersyn_page(); build_borders_page(); build_spectre_pages(); build_tools()
+    build_calculators(); build_safety(); build_press_share(); build_plan(); build_galaxy_page(); build_drone_page(); build_cybersyn_page(); build_borders_page(); build_spectre_pages(); add_theory_boxes()
     print(f'  share list: {build_share_list(works, nm)} texts; uprisings: {build_uprisings()}')
     print(f'  search index: {build_search_index(authors, works, nm)} entries')
     n = build_sitemap(authors, works, cols, ws, nm)

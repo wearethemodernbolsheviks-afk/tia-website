@@ -2,7 +2,7 @@
  "name": "Technical Invariance Authority",
  "short_name": "TIA",
  "id": "/",
- "description": "An open archive of world Marxism: read, listen to and download the public-domain texts of the movement.",
+ "description": "An open archive of world Marxism: read, listen to and download the texts of the movement.",
  "start_url": "/?source=app",
  "scope": "/",
  "display": "standalone",
