@@ -208,3 +208,31 @@
     }).catch(function () { list.innerHTML = '<li class="none">The day\'s list could not be loaded just now.</li>'; });
   }
 })();
+
+/* Reading progress as a hexagon that fills from the bottom, on every full text. */
+(function () {
+  var art = document.querySelector('article.text');
+  if (!art || !window.requestAnimationFrame) return;
+  var box = document.createElement('div'); box.className = 'hx-prog'; box.setAttribute('aria-hidden', 'true');
+  var P = '23,2 44,14 44,38 23,50 2,38 2,14';
+  box.innerHTML = '<svg viewBox="0 0 46 52"><defs><clipPath id="hxp-c"><polygon points="' + P + '"/></clipPath></defs>' +
+    '<polygon points="' + P + '" fill="rgba(0,0,0,.75)" stroke="#5A2226" stroke-width="2"/>' +
+    '<rect id="hxp-f" x="0" y="52" width="46" height="52" fill="#FF2A2A" clip-path="url(#hxp-c)"/>' +
+    '<polygon points="' + P + '" fill="none" stroke="#FF2A2A" stroke-width="2" opacity=".8"/></svg><b>0%</b>';
+  document.body.appendChild(box);
+  var f = box.querySelector('#hxp-f'), t = box.querySelector('b'), queued = false;
+  function upd() {
+    queued = false;
+    var r = art.getBoundingClientRect(), h = r.height - innerHeight;
+    var p = h > 0 ? Math.max(0, Math.min(1, -r.top / h)) : (r.top < innerHeight ? 1 : 0);
+    // the reader's own count ("42% read", by paragraph) wins where there is one, so the two never disagree
+    var here = document.getElementById('rd-here'), m = here && /(\d+)% read/.exec(here.textContent);
+    if (m) p = Math.min(1, +m[1] / 100);
+    f.setAttribute('y', (52 * (1 - p)).toFixed(1)); t.textContent = Math.round(p * 100) + '%';
+    box.style.opacity = r.top < innerHeight * 0.5 ? '1' : '0';
+  }
+  addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(upd); } }, { passive: true });
+  addEventListener('resize', upd); upd();
+  var here = document.getElementById('rd-here');
+  if (here && window.MutationObserver) new MutationObserver(function () { if (!queued) { queued = true; requestAnimationFrame(upd); } }).observe(here, { childList: true, characterData: true, subtree: true });
+})();

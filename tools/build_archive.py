@@ -194,7 +194,7 @@ ROOM_CSS = """
 .room .btn-p:hover { background: #A80E18; color: #FFFFFF; }
 """
 
-DSP_WAIT = '<p class="dsp-wait mn">LOADING DISPATCHES FROM SUBSTACK…</p>'
+DSP_WAIT = deco.hex_loader('Loading dispatches from Substack')
 
 
 # the archive script's address changes with its contents, so browsers never keep an old copy
@@ -1269,7 +1269,8 @@ def build_index(authors, byslug, works, cols, nm=None):
   <section class="dk-hero">
     <p class="dk-kick">{dm()}I · Archive{dm()}</p>
     <h1 class="dk-h1">Archive</h1>
-    <p class="dk-lede">Every writer's works listed by date, with the full text wherever copyright allows.</p>
+    <p class="dk-lede">Every writer's works listed by date, and the full text of 185 of them to read, hear and download.</p>
+    <div style="margin: 18px 0 6px">{deco.thread(0)}</div>
     <div class="ar-tabs" role="tablist" aria-label="Search"><button type="button" role="tab" aria-selected="true" data-pane="find">Search</button><button type="button" role="tab" aria-selected="false" data-pane="trends">Word trends</button></div>
     <div class="ar-pane" data-pane="find">
     <form role="search" id="ar-form" class="ar-form" action="/archive/" method="get">
@@ -1638,6 +1639,7 @@ def build_home(authors, works, cols, nm=None):
         <p class="dk-lede">Read the theory, see capital as it is now, and hear what we make of it: every text of the movement in date order, live analysis of today's economy, and our own dispatches and films.</p>
         <div class="hm-act"><a class="dk-btn" href="#start">Start reading</a><a class="dk-btn alt" href="/analysis/">See capital now</a></div>
         <form class="hm-q" role="search" action="/archive/" method="get"><label for="hm-q" class="sr">Search the archive</label><input id="hm-q" class="dk-input" name="q" type="search" autocomplete="off" placeholder="Search the archive"><button class="dk-btn alt" type="submit">Search</button></form>
+        <div style="margin-top: 24px">{deco.thread()}</div>
         <p class="hm-links"><a href="/about/">What we stand for →</a><a href="/app/" data-app-link>Get the app: read offline →</a></p>
       </div>
       <div class="hm-m"><div class="hm-build" role="img" aria-label="Bust of Karl Marx assembling out of red hexagons"><img src="/assets/marx_hex.webp" alt="" width="1067" height="1357" fetchpriority="high"></div><span class="hm-plinth" aria-hidden="true"></span></div>
@@ -2016,6 +2018,7 @@ def build_dispatches():
     <p class="dk-kick" style="color: #34CFB0">{dm('#34CFB0')}V · Dispatches{dm('#34CFB0')}</p>
     <h1 class="dk-h1">Dispatches</h1>
     <p class="dk-lede">Written dispatches on Substack, newest first, and our films on YouTube.</p>
+    <div style="margin: 18px 0 0">{deco.thread(2)}</div>
     <p class="src" data-dispatches-count style="margin: 0">Technical Invariance Authority on Substack</p>
     <div class="hm-act" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px"><a class="dk-btn" href="{SUBSTACK}/subscribe" target="_blank" rel="noopener" style="background: #34CFB0">Subscribe by email</a><a class="dk-btn alt" href="{SUBSTACK}/" target="_blank" rel="noopener">Open on Substack ↗</a></div>
   </section>
@@ -4966,6 +4969,7 @@ def build_analysis():
   <section class="dk-hero">
     <p class="dk-kick" style="color: #FF6B3D">{dm('#FF6B3D')}III · Analysis{dm('#FF6B3D')}</p>
     <h1 class="dk-h1">Capital, now</h1>
+    <div style="margin: 18px 0 0">{deco.thread(1)}</div>
     <p class="dk-lede">The archive is the theory. This is the same method turned on today: who owns what, where the world economy can be stopped, where workers are fighting, and how production could be planned instead. Each tool comes with the texts that explain what it shows.</p>
   </section>
 {chr(10).join(secs)}

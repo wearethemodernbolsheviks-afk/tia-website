@@ -103,6 +103,28 @@ def key_panel(groups=None):
             '<button type="button" class="dk-key-x" aria-label="Close">×</button></div></div>')
 
 
+THREAD = [('Read', '/archive/', '#FF2A2A'), ('Analyse', '/analysis/', '#FF6B3D'), ('Act', '/dispatches/', '#34CFB0')]
+
+
+def hexagon_svg(colour, filled=True, label=''):
+    pts = '10,1 19,6 19,16 10,21 1,16 1,6'
+    t = f'<text x="10" y="14.2" text-anchor="middle" font-size="7.5" font-weight="700" fill="#000000">{label}</text>' if label and filled else ''
+    return f'<svg viewBox="0 0 20 22" aria-hidden="true"><polygon points="{pts}" fill="{colour if filled else "none"}" stroke="{colour}" stroke-width="1.6"/>{t}</svg>'
+
+
+def thread(active=None):
+    """The site's one thread as three hexagons: read the theory, see capital now, act on it. active: 0, 1, 2 or None."""
+    parts = []
+    for i, (name, url, c) in enumerate(THREAD):
+        cur = ' aria-current="page"' if i == active else ''
+        parts.append(f'<a href="{url}"{cur}>{hexagon_svg(c, active is None or i == active, ["I", "II", "III"][i])}{name}</a>')
+    return '<nav class="th3" aria-label="Read, analyse, act">' + '<i></i>'.join(parts) + '</nav>'
+
+
+def hex_loader(text=''):
+    return f'<div class="hx-load" role="status"><i></i><i></i><i></i>{f"<span>{text}</span>" if text else ""}</div>'
+
+
 def sec_head(num, title, line='', accent=RED, link=None, h='h2', hid=''):
     ln = f'<p class="dk-sh-l">{line}</p>' if line else ''
     lk = f'<a class="dk-sh-a" href="{link[1]}">{link[0]} →</a>' if link else ''
@@ -152,7 +174,7 @@ def footer():
   <div class="dk-foot-in">
     <p class="dk-foot-n"><img src="/assets/emblem_globe.webp" alt="" width="54" height="28"><span>Technical Invariance Authority</span></p>
     <p class="dk-foot-s">Read the theory, see capital as it is now, act on it. An open archive of world Marxism, analysis of capital today, and our own dispatches.</p>
-    <nav aria-label="Site" class="dk-foot-nav dk-foot-cols"><div><b>Read the theory</b><a href="/archive/">Archive</a><a href="/archive/galaxy/">The galaxy</a><a href="/timeline/">Timeline</a><a href="/atlas/">Atlas</a><a href="/uprisings/">Uprisings</a><a href="/app/">The app</a></div><div><b>See capital now</b><a href="/analysis/">Analysis</a><a href="/spectre/capital/">The map of capital</a><a href="/spectre/chokepoints/">Chokepoints</a><a href="/spectre/strikes/">Class struggle monitor</a><a href="/plan/">Planning engine</a><a href="/calculators/">Calculators</a><a href="/spectre/">Spectre</a></div><div><b>Act on it</b><a href="/dispatches/">Dispatches and films</a><a href="/safety/">Protest safety</a><a href="/make/">Make a poster</a><a href="/shop/">Shop</a></div><div><b>TIA</b><a href="/about/">About</a><a href="#do-settings" data-settings>Display and language</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a><a href="https://technicalinvariance.substack.com" rel="noopener">Substack ↗</a><a href="/lab/" style="opacity: 0.7">Lab</a></div></nav>
+    <nav aria-label="Site" class="dk-foot-nav dk-foot-cols"><div><b data-n="I" style="--hc: #FF2A2A">Read the theory</b><a href="/archive/">Archive</a><a href="/archive/galaxy/">The galaxy</a><a href="/timeline/">Timeline</a><a href="/atlas/">Atlas</a><a href="/uprisings/">Uprisings</a><a href="/app/">The app</a></div><div><b data-n="II" style="--hc: #FF6B3D">See capital now</b><a href="/analysis/">Analysis</a><a href="/spectre/capital/">The map of capital</a><a href="/spectre/chokepoints/">Chokepoints</a><a href="/spectre/strikes/">Class struggle monitor</a><a href="/plan/">Planning engine</a><a href="/calculators/">Calculators</a><a href="/spectre/">Spectre</a></div><div><b data-n="III" style="--hc: #34CFB0">Act on it</b><a href="/dispatches/">Dispatches and films</a><a href="/safety/">Protest safety</a><a href="/make/">Make a poster</a><a href="/shop/">Shop</a></div><div><b>TIA</b><a href="/about/">About</a><a href="#do-settings" data-settings>Display and language</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a><a href="https://technicalinvariance.substack.com" rel="noopener">Substack ↗</a><a href="/lab/" style="opacity: 0.7">Lab</a></div></nav>
   </div>
 </footer>"""
 
@@ -643,7 +665,24 @@ html, body, .dk-bar, .cw-bar, .hm-g::before { background: #000000 !important; }
 .dk-sh { position: relative; }
 .dk-sh::before { content: ""; position: absolute; left: 0; top: -2px; width: 72px; height: 9px; background: var(--c, var(--red)); clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 100%, 0 100%); }
 .dk-sh .no { display: inline-flex; align-items: center; gap: 8px; }
-.dk-sh .no::before { content: ""; width: 9px; height: 13px; background: var(--c, var(--red)); clip-path: polygon(0 0, 100% 0, 100% 72%, 50% 100%, 0 72%); }
+.dk-sh .no::before { content: ""; width: 12px; height: 14px; background: var(--c, var(--red)); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+.th3 { display: inline-flex; align-items: center; gap: 12px; flex-wrap: wrap; font-family: var(--mono); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; }
+.th3 a { display: inline-flex; align-items: center; gap: 8px; color: #A89C95; text-decoration: none; }
+.th3 a:hover, .th3 a[aria-current] { color: #FFFFFF; }
+.th3 svg { width: 20px; height: 22px; flex: none; }
+.th3 i { width: 18px; height: 1px; background: #5A2226; font-style: normal; }
+.dk-foot-cols > div > b { display: inline-flex; align-items: center; gap: 8px; }
+.dk-foot-cols > div > b[data-n]::before { content: attr(data-n); display: inline-grid; place-items: center; width: 22px; height: 25px; background: var(--hc, #5A2226); color: #000; font-size: 10px; font-weight: 700; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+.hx-load { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 40px 0; }
+.hx-load i { width: 16px; height: 18px; background: var(--red); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); animation: hx-p 1.2s ease-in-out infinite; }
+.hx-load i:nth-child(2) { animation-delay: .15s; background: #FF6B3D; } .hx-load i:nth-child(3) { animation-delay: .3s; background: #34CFB0; }
+.hx-load span { margin-left: 10px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; color: #A89C95; text-transform: uppercase; }
+@keyframes hx-p { 0%, 100% { opacity: .25; transform: scale(.8); } 50% { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .hx-load i { animation: none; opacity: .8; } }
+.hx-prog { position: fixed; right: 16px; bottom: 16px; z-index: 90; width: 46px; height: 52px; pointer-events: none; transition: opacity .3s; }
+.hx-prog svg { width: 100%; height: 100%; display: block; }
+.hx-prog b { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--mono); font-size: 11px; font-weight: 700; color: #FFFFFF; text-shadow: 0 0 4px #000; }
+.rd-mini:not([hidden]) ~ .hx-prog, body.has-player .hx-prog { bottom: 96px; }
 /* list bullets: the T's stem, a bar with a chisel point */
 .dos-body ul, main ul:not([class]) { list-style: none; padding-left: 0; }
 .dos-body ul > li, main ul:not([class]) > li { position: relative; padding-left: 18px; }
