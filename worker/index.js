@@ -8,8 +8,8 @@
 // which is thrown away after two days. Referring sites are kept by domain only, countries by code.
 
 import { cybRoute, Cybersyn } from './cybersyn.js';
-// written by tools/build_archive.py and never committed: if Cloudflare ever deploys without running the build,
-// this import fails, the deploy is refused and the site stays as it was
+// written by tools/build_archive.py; if a deploy ever runs without the built archive, this import fails,
+// the deploy is refused and the site stays as it was
 import { BUILT } from '../archive/_build.js';
 export { Cybersyn };
 

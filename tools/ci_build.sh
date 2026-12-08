@@ -1,6 +1,6 @@
 #!/bin/sh
-# Runs on Cloudflare (Workers Builds) when it installs the project, before `npx wrangler deploy`:
-# builds the archive pages from content/, since archive/ is not committed. Does nothing on your own machine.
+# The build command for Cloudflare (Workers Builds > Settings > Build > Build command: sh tools/ci_build.sh).
+# Builds the archive pages from content/ before `npx wrangler deploy`. Does nothing on your own machine.
 set -e
 [ -n "$WORKERS_CI" ] || exit 0
 echo "TIA: building the archive with $(python3 --version)"
