@@ -30,6 +30,7 @@
     });
     q.addEventListener('input', apply);
     var p = new URLSearchParams(location.search).get('q'); if (p) { q.value = p; apply(); }
+    var tq = new URLSearchParams(location.search).get('t'), tb = tq && document.querySelector('[data-tab="' + tq.replace(/[^a-z-]/g, '') + '"]'); if (tb) tb.click();
   }
 
   // reader: the scale bar along the foot of the sheet, and the contents entry for where you are
@@ -92,13 +93,13 @@
       var e = pts[pts.length - 1];
       var drawEarth = function () {
         ctx.fillStyle = '#FF2A2A'; ctx.beginPath(); ctx.arc(e[0], e[1], e[2] > 0 ? 3.2 : 2.4, 0, 7); ctx.fill();
-        ctx.fillStyle = 'rgba(241,238,234,0.6)'; ctx.font = '9px Monogrid, monospace'; ctx.fillText('EARTH', e[0] + 7, e[1] - 6);
+        ctx.fillStyle = 'rgba(241,238,234,0.72)'; ctx.font = '11px Monogrid, monospace'; ctx.fillText('EARTH', e[0] + 7, e[1] - 6);
       };
       if (e[2] <= 0) drawEarth();
       // the Sun, which goes straight on
       ctx.strokeStyle = 'rgba(241,238,234,0.9)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(sx, sy, 7, 0, 7); ctx.stroke();
       ctx.fillStyle = '#F1EEEA'; ctx.beginPath(); ctx.arc(sx, sy, 2, 0, 7); ctx.fill();
-      ctx.fillStyle = 'rgba(241,238,234,0.6)'; ctx.fillText('SUN', sx - 10, sy + 22);
+      ctx.fillStyle = 'rgba(241,238,234,0.72)'; ctx.fillText('SUN', sx - 10, sy + 22);
       ctx.fillText('230 km/s →', W - 74, sy - 8);
       if (e[2] > 0) drawEarth();
       if (yr) yr.innerHTML = 'Years<b>' + Math.max(0, Math.floor(turns - (still ? 0 : START))).toLocaleString() + '</b>';

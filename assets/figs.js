@@ -16,7 +16,7 @@
       if (t0 === null) t0 = now;
       var t = STILL ? (fig.getAttribute('data-still') || 8) * 1 : (now - t0) / 1000, dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-      ctx.font = '10px Monogrid, ui-monospace, monospace'; ctx.lineWidth = 1;
+      ctx.font = '11px Monogrid, ui-monospace, monospace'; ctx.lineWidth = 1;
       draw(ctx, W, H, t, STILL ? 0.016 : dt, st);
       if (!STILL) requestAnimationFrame(frame);
     }
@@ -44,7 +44,7 @@
     var CYCLE = 9;
     stage(fig, function (ctx, W, H, t, dt, st) {
       var v = inputs(), f = STILL ? 1 : Math.min(1, (t % (CYCLE + 2)) / CYCLE);
-      var cx = Math.max(90, W * 0.28), hw = Math.min(W * 0.13, H * 0.3, 90), y0 = 28, y1 = H - 34, ym = (y0 + y1) / 2, L = ym - y0;
+      var nar = W < 640, GH = nar ? 270 : H, cx = nar ? W / 2 : Math.max(90, W * 0.28), hw = Math.min(nar ? W * 0.2 : W * 0.13, GH * 0.3, 90), y0 = 28, y1 = GH - 34, ym = (y0 + y1) / 2, L = ym - y0;
       // the glass
       ctx.strokeStyle = rgba(INK, 0.8); ctx.beginPath();
       ctx.moveTo(cx - hw, y0); ctx.lineTo(cx + hw, y0); ctx.lineTo(cx + 3, ym); ctx.lineTo(cx + hw, y1); ctx.lineTo(cx - hw, y1); ctx.lineTo(cx - 3, ym); ctx.closePath(); ctx.stroke();
@@ -64,16 +64,16 @@
       // the mark where the wage is covered
       var yp = level(v.p), wp = hw * (yp - ym) / L;
       ctx.setLineDash([3, 3]); ctx.strokeStyle = rgba(INK, 0.6); ctx.beginPath(); ctx.moveTo(cx - wp - 6, yp); ctx.lineTo(cx + hw + 26, yp); ctx.stroke(); ctx.setLineDash([]);
-      text(ctx, 'WAGE COVERED · ' + hm(v.h * v.p), cx + hw + 30, yp + 3);
+      text(ctx, nar ? 'WAGE COVERED' : 'WAGE COVERED · ' + hm(v.h * v.p), cx + hw + (nar ? 8 : 30), yp + 3);
       // the read-out
-      var x = Math.min(W - 230, cx + hw + 110), now = v.h * f;
-      text(ctx, 'HOUR OF THE DAY', x, 40, rgba(INK, 0.5));
-      ctx.font = '30px Monogrid, ui-monospace, monospace'; text(ctx, hm(now), x, 74, f < v.p ? rgba(INK, 0.95) : rgba(RED, 1)); ctx.font = '10px Monogrid, ui-monospace, monospace';
-      text(ctx, f < v.p ? 'WORKING FOR YOUR WAGE' : 'WORKING FOR NOTHING', x, 92, f < v.p ? rgba(INK, 0.6) : rgba(RED, 0.9));
-      text(ctx, 'PAID', x, 130, rgba(INK, 0.5)); text(ctx, hm(v.h * v.p), x + 70, 130, rgba(INK, 0.9));
-      text(ctx, 'UNPAID', x, 148, rgba(INK, 0.5)); text(ctx, hm(v.h * (1 - v.p)), x + 70, 148, rgba(RED, 1));
-      text(ctx, 'RATE OF SURPLUS VALUE', x, 166, rgba(INK, 0.5)); text(ctx, Math.round((1 - v.p) / v.p * 100) + '%', x + 160, 166, rgba(INK, 0.9));
-      text(ctx, 'Change the numbers above and the glass follows.', x, H - 40, rgba(INK, 0.45));
+      var x = nar ? 16 : Math.min(W - 230, cx + hw + 110), oy = nar ? GH - 10 : 0, now = v.h * f;
+      text(ctx, 'HOUR OF THE DAY', x, oy + 40, rgba(INK, 0.62));
+      ctx.font = '30px Monogrid, ui-monospace, monospace'; text(ctx, hm(now), x, oy + 74, f < v.p ? rgba(INK, 0.95) : rgba(RED, 1)); ctx.font = '11px Monogrid, ui-monospace, monospace';
+      text(ctx, f < v.p ? 'WORKING FOR YOUR WAGE' : 'WORKING FOR NOTHING', x, oy + 92, f < v.p ? rgba(INK, 0.6) : rgba(RED, 0.9));
+      text(ctx, 'PAID', x, oy + 130, rgba(INK, 0.62)); text(ctx, hm(v.h * v.p), x + 70, oy + 130, rgba(INK, 0.9));
+      text(ctx, 'UNPAID', x, oy + 148, rgba(INK, 0.62)); text(ctx, hm(v.h * (1 - v.p)), x + 70, oy + 148, rgba(RED, 1));
+      text(ctx, 'RATE OF SURPLUS VALUE', x, oy + 166, rgba(INK, 0.62)); text(ctx, Math.round((1 - v.p) / v.p * 100) + '%', x + 160, oy + 166, rgba(INK, 0.9));
+      if (!nar) text(ctx, 'Change the numbers above and the glass follows.', x, H - 40, rgba(INK, 0.6));
     });
   };
 
@@ -86,7 +86,7 @@
       var yr = STILL ? Y1 : Y0 + ((t % (DUR + 7)) / DUR) * (Y1 - Y0); if (yr > Y1) yr = Y1;
       // the ground, ticked every 20 years
       ctx.strokeStyle = rgba(INK, 0.7); ctx.beginPath(); ctx.moveTo(gx0, gy); ctx.lineTo(gx1, gy); ctx.stroke();
-      for (var y = 1840; y <= 2020; y += 20) { ctx.strokeStyle = rgba(INK, 0.4); ctx.beginPath(); ctx.moveTo(X(y), gy); ctx.lineTo(X(y), gy + 5); ctx.stroke(); text(ctx, String(y), X(y), gy + 18, rgba(INK, 0.4), 'center'); }
+      for (var y = 1840; y <= 2020; y += 20) { ctx.strokeStyle = rgba(INK, 0.6); ctx.beginPath(); ctx.moveTo(X(y), gy); ctx.lineTo(X(y), gy + 5); ctx.stroke(); text(ctx, String(y), X(y), gy + 18, rgba(INK, 0.6), 'center'); }
       // the tunnel: deep between risings, at the surface and above it at each one
       function depth(y) {
         var d = 1;
@@ -106,7 +106,7 @@
         var x = X(e[0]), up = H * (0.22 + (i % 3) * 0.08);
         ctx.strokeStyle = rgba(RED, 0.95); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, gy); ctx.lineTo(x, gy - up); ctx.stroke(); ctx.lineWidth = 1;
         ctx.fillStyle = rgba(RED, 1); ctx.beginPath(); ctx.arc(x, gy - up, 2.5, 0, 7); ctx.fill();
-        text(ctx, e[1].toUpperCase(), x + 6, gy - up + 3, rgba(INK, 0.8));
+        var lab = e[1].toUpperCase(), over = x + 6 + ctx.measureText(lab).width > W - 8; text(ctx, lab, over ? x - 6 : x + 6, gy - up + 3, rgba(INK, 0.8), over ? 'right' : 'left');
       });
       // the mole itself
       var d = depth(yr) + Math.sin(yr * 0.45) * 0.05, hx = X(yr), hy = gy + (d > 0 ? d * deep : d * H * 0.36);
@@ -122,7 +122,7 @@
     var CYCLE = 9;
     stage(fig, function (ctx, W, H, t) {
       // a branching network: a trunk that splits three times
-      var x0 = 40, x1 = Math.min(W * 0.66, W - 230), segs = [], lv = 4, cy = H / 2;
+      var nar = W < 640, GH = nar ? H * 0.6 : H, x0 = nar ? 20 : 40, x1 = nar ? W - 20 : Math.min(W * 0.66, W - 230), segs = [], lv = 4, cy = GH / 2;
       (function grow(x, y, d, spread, parent) {
         var nx = x + (x1 - x0) / lv; if (d >= lv) return;
         [-1, 1].forEach(function (k, j) {
@@ -131,7 +131,7 @@
           var sg = { x: x, y: y, nx: nx, ny: d === 0 ? y : ny, d: d, parent: parent };
           segs.push(sg); grow(nx, sg.ny, d + 1, d === 0 ? spread : spread / 2, sg);
         });
-      })(x0, cy, 0, H * 0.24, null);
+      })(x0, cy, 0, GH * 0.24, null);
       var shut = segs[1] || segs[0];   // the valve sits where the first split begins
       var c = STILL ? 0.7 : (t % CYCLE) / CYCLE, closed = c > 0.3 && c < 0.92, front = closed ? (c - 0.3) / 0.35 : 0;
       function below(sg) { for (var p = sg; p; p = p.parent) if (p === shut) return true; return false; }
@@ -150,18 +150,18 @@
       var vx = shut.x + (shut.nx - shut.x) * 0.15, vy = shut.y + (shut.ny - shut.y) * 0.15;
       ctx.strokeStyle = closed ? rgba(RED, 1) : rgba(INK, 0.8); ctx.beginPath(); ctx.arc(vx, vy, 7, 0, 7); ctx.stroke();
       ctx.beginPath(); if (closed) { ctx.moveTo(vx - 4, vy - 4); ctx.lineTo(vx + 4, vy + 4); ctx.moveTo(vx + 4, vy - 4); ctx.lineTo(vx - 4, vy + 4); } else { ctx.moveTo(vx - 5, vy); ctx.lineTo(vx + 5, vy); } ctx.stroke();
-      var x = x1 + 50;
-      text(ctx, closed ? 'ONE SECTOR STOPS' : 'PRODUCTION FLOWING', x, 44, closed ? rgba(RED, 1) : rgba(INK, 0.8));
-      text(ctx, closed ? 'Everything that depends on it' : 'Each pipe feeds the ones after it.', x, 62, rgba(INK, 0.55));
-      if (closed) text(ctx, 'stops in turn, branch by branch.', x, 76, rgba(INK, 0.55));
-      text(ctx, 'The map below measures how far', x, H - 58, rgba(INK, 0.45)); text(ctx, 'that wave runs, in dollars a week.', x, H - 44, rgba(INK, 0.45));
+      var x = nar ? 16 : x1 + 50, oy = nar ? GH - 10 : 0;
+      text(ctx, closed ? 'ONE SECTOR STOPS' : 'PRODUCTION FLOWING', x, oy + 44, closed ? rgba(RED, 1) : rgba(INK, 0.8));
+      text(ctx, closed ? 'Everything that depends on it' : 'Each pipe feeds the ones after it.', x, oy + 62, rgba(INK, 0.55));
+      if (closed) text(ctx, 'stops in turn, branch by branch.', x, oy + 76, rgba(INK, 0.55));
+      text(ctx, 'The map below measures how far', x, H - 58, rgba(INK, 0.6)); text(ctx, 'that wave runs, in dollars a week.', x, H - 44, rgba(INK, 0.6));
     });
   };
 
   /* ---------- capital: the heavy pull in the light, and the mass gathers into a few bodies ---------- */
   FIGS.gravity = function (fig) {
     var P = [], real = parseFloat(fig.getAttribute('data-top') || '0');
-    function reset(W, H) { P = []; for (var i = 0; i < 140; i++) { var m = Math.pow(Math.random(), 1.6) * 2.5 + 1; P.push({ x: 30 + Math.random() * (W * 0.62 - 60), y: 20 + Math.random() * (H - 40), vx: (Math.random() - 0.5) * 6, vy: (Math.random() - 0.5) * 6, m: m }); } }
+    function reset(W, H) { var bw = W < 640 ? W : W * 0.62, bh = W < 640 ? H * 0.62 : H; P = []; for (var i = 0; i < 140; i++) { var m = Math.pow(Math.random(), 1.6) * 2.5 + 1; P.push({ x: 30 + Math.random() * (bw - 60), y: 20 + Math.random() * (bh - 40), vx: (Math.random() - 0.5) * 6, vy: (Math.random() - 0.5) * 6, m: m }); } }
     stage(fig, function (ctx, W, H, t, dt, st) {
       if (st.resized || !P.length) { reset(W, H); st.resized = false; }
       if (STILL) { for (var s = 0; s < 2000 && !st.done; s++) step(0.03); } else if (!st.done) step(dt); else { P.forEach(function (p) { p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= 0.99; p.vy *= 0.99; }); }
@@ -184,18 +184,18 @@
       var tot = P.reduce(function (a, p) { return a + p.m; }, 0), ms = P.map(function (p) { return p.m; }).sort(function (a, b) { return b - a; });
       var top = ms.slice(0, 10).reduce(function (a, b) { return a + b; }, 0) / tot;
       if (!STILL && (st.done || top > 0.9)) { st.hold = (st.hold || 0) + dt; if (st.hold > 9) { st.hold = 0; st.done = false; reset(W, H); } }
-      var box = W * 0.62;
-      ctx.strokeStyle = rgba(INK, 0.25); ctx.strokeRect(10, 10, box - 20, H - 20);
+      var nar = W < 640, box = nar ? W : W * 0.62, BH = nar ? H * 0.62 : H;
+      ctx.strokeStyle = rgba(INK, 0.25); ctx.strokeRect(10, 10, box - 20, BH - 20);
       P.forEach(function (p, i) {
         var r = Math.max(1, Math.sqrt(p.m) * 1.6), isTop = p.m >= ms[Math.min(9, ms.length - 1)];
-        ctx.fillStyle = isTop ? rgba(RED, 0.9) : rgba(INK, 0.75); ctx.beginPath(); ctx.arc(Math.max(12, Math.min(box - 12, p.x)), Math.max(12, Math.min(H - 12, p.y)), r, 0, 7); ctx.fill();
+        ctx.fillStyle = isTop ? rgba(RED, 0.9) : rgba(INK, 0.75); ctx.beginPath(); ctx.arc(Math.max(12, Math.min(box - 12, p.x)), Math.max(12, Math.min(BH - 12, p.y)), r, 0, 7); ctx.fill();
       });
-      var x = box + 30;
-      text(ctx, 'HELD BY THE TEN LARGEST', x, 44, rgba(INK, 0.5));
-      ctx.font = '30px Monogrid, ui-monospace, monospace'; text(ctx, Math.round(top * 100) + '%', x, 78, rgba(RED, 1)); ctx.font = '10px Monogrid, ui-monospace, monospace';
-      text(ctx, st.done ? 'WHERE THE S&P 500 IS TODAY' : P.length + ' BODIES LEFT', x, 98, st.done ? rgba(RED, 0.9) : rgba(INK, 0.6));
-      if (real) { text(ctx, 'S&P 500 TODAY', x, 140, rgba(INK, 0.5)); text(ctx, Math.round(real) + '% of profit in the top ten', x, 156, rgba(INK, 0.9)); }
-      text(ctx, 'Red: the ten heaviest.', x, H - 40, rgba(INK, 0.45));
+      var x = nar ? 16 : box + 30, oy = nar ? BH - 14 : 0;
+      text(ctx, 'HELD BY THE TEN LARGEST', x, oy + 44, rgba(INK, 0.62));
+      ctx.font = '30px Monogrid, ui-monospace, monospace'; text(ctx, Math.round(top * 100) + '%', x, oy + 78, rgba(RED, 1)); ctx.font = '11px Monogrid, ui-monospace, monospace';
+      text(ctx, st.done ? 'WHERE THE S&P 500 IS TODAY' : P.length + ' BODIES LEFT', x, oy + 98, st.done ? rgba(RED, 0.9) : rgba(INK, 0.6));
+      if (real) { text(ctx, 'S&P 500 TODAY', x, oy + 140, rgba(INK, 0.62)); text(ctx, Math.round(real) + '% of profit in the top ten', x, oy + 156, rgba(INK, 0.9)); }
+      if (!nar) text(ctx, 'Red: the ten heaviest.', x, H - 40, rgba(INK, 0.6));
     });
   };
 
@@ -209,8 +209,8 @@
       if (st.resized || !S.length) { S = years.map(function (y, i) { var r = Math.sin(i * 91.7) * 43758.5; r -= Math.floor(r); return { y: y, x: X(y), sy: 24 + r * (H - 60), ph: r }; }); st.resized = false; }
       // the year axis
       ctx.strokeStyle = rgba(INK, 0.3); ctx.beginPath(); ctx.moveTo(x0, H - 16); ctx.lineTo(x1, H - 16); ctx.stroke();
-      [1800, 1850, 1900, 1950, 2000].forEach(function (y) { text(ctx, String(y), X(y), H - 4, rgba(INK, 0.4), 'center'); });
-      text(ctx, 'EARLIER', x0, H - 4, rgba(INK, 0.4));
+      [1800, 1850, 1900, 1950, 2000].forEach(function (y) { text(ctx, String(y), X(y), H - 4, rgba(INK, 0.6), 'center'); });
+      text(ctx, 'EARLIER', x0, H - 4, rgba(INK, 0.6));
       S.forEach(function (s) {
         ctx.strokeStyle = rgba(INK, 0.06); ctx.beginPath(); ctx.moveTo(s.x, s.sy); ctx.lineTo(ox, oy); ctx.stroke();
         var q = ((t * 0.12 + s.ph) % 1); if (STILL) q = s.ph;
@@ -230,11 +230,11 @@
     raw.forEach(function (kv) { var a = kv.split(':'); if (a.length === 2) { N[+a[0]] = +a[1]; if (+a[1] > peak[1]) peak = [+a[0], +a[1]]; last = Math.max(last, +a[0]); } });
     var CYCLE = 12;
     stage(fig, function (ctx, W, H, t) {
-      var Y0 = born - 2, Y1 = Math.max(died + 10, last + 2), x0 = 30, x1 = W - 200, X = function (y) { return x0 + (y - Y0) / (Y1 - Y0) * (x1 - x0); };
+      var nar = W < 640, GH = nar ? H * 0.62 : H, Y0 = born - 2, Y1 = Math.max(died + 10, last + 2), x0 = nar ? 16 : 30, x1 = nar ? W - 16 : W - 200, X = function (y) { return x0 + (y - Y0) / (Y1 - Y0) * (x1 - x0); };
       var yr = STILL ? Y1 : Y0 + Math.min(1, (t % (CYCLE + 3)) / CYCLE) * (Y1 - Y0);
-      var path = function (y) { var q = (y - Y0) / (Y1 - Y0); return H * 0.78 - Math.sin(q * Math.PI) * H * 0.5; };
-      ctx.strokeStyle = rgba(INK, 0.3); ctx.beginPath(); ctx.moveTo(x0, H - 22); ctx.lineTo(x1, H - 22); ctx.stroke();
-      [born, died].forEach(function (y, i) { ctx.beginPath(); ctx.moveTo(X(y), H - 26); ctx.lineTo(X(y), H - 18); ctx.stroke(); text(ctx, (i ? 'DIED ' : 'BORN ') + y, X(y), H - 6, rgba(INK, 0.55), 'center'); });
+      var path = function (y) { var q = (y - Y0) / (Y1 - Y0); return GH * 0.78 - Math.sin(q * Math.PI) * GH * 0.5; };
+      ctx.strokeStyle = rgba(INK, 0.3); ctx.beginPath(); ctx.moveTo(x0, GH - 22); ctx.lineTo(x1, GH - 22); ctx.stroke();
+      [born, died].forEach(function (y, i) { ctx.beginPath(); ctx.moveTo(X(y), GH - 26); ctx.lineTo(X(y), GH - 18); ctx.stroke(); text(ctx, (i ? 'DIED ' : 'BORN ') + y, X(y), GH - 6, rgba(INK, 0.55), 'center'); });
       ctx.setLineDash([2, 4]); ctx.beginPath(); for (var y = Y0; y <= Y1; y += 0.5) { if (y === Y0) ctx.moveTo(X(y), path(y)); else ctx.lineTo(X(y), path(y)); } ctx.stroke(); ctx.setLineDash([]);
       // what they wrote, year by year, glowing along the path
       for (var y = Math.ceil(Y0); y <= yr; y++) {
@@ -250,11 +250,11 @@
         g.addColorStop(0, rgba(INK, 0.95)); g.addColorStop(1, rgba(INK, 0));
         ctx.fillStyle = g; ctx.beginPath(); ctx.arc(hx, hy, 6 + Math.sqrt(nn) * 3, 0, 7); ctx.fill();
       }
-      var x = x1 + 30;
-      text(ctx, 'YEAR', x, 44, rgba(INK, 0.5)); ctx.font = '26px Monogrid, ui-monospace, monospace'; text(ctx, String(Math.floor(yr)), x, 74, alive ? rgba(INK, 0.95) : rgba(RED, 1)); ctx.font = '10px Monogrid, ui-monospace, monospace';
-      text(ctx, alive ? (nn ? nn + ' ITEMS THIS YEAR' : '') : 'AFTER DEATH: THE TAIL', x, 92, alive ? rgba(INK, 0.6) : rgba(RED, 0.9));
-      if (peak[1]) { text(ctx, 'BRIGHTEST', x, 130, rgba(INK, 0.5)); text(ctx, peak[0] + ' · ' + peak[1] + ' items', x, 146, rgba(INK, 0.9)); }
-      text(ctx, 'Red: published after death.', x, H - 40, rgba(INK, 0.45));
+      var x = nar ? 16 : x1 + 30, oy = nar ? GH + 2 : 0;
+      text(ctx, 'YEAR', x, oy + 44, rgba(INK, 0.62)); ctx.font = '26px Monogrid, ui-monospace, monospace'; text(ctx, String(Math.floor(yr)), x, oy + 74, alive ? rgba(INK, 0.95) : rgba(RED, 1)); ctx.font = '11px Monogrid, ui-monospace, monospace';
+      text(ctx, alive ? (nn ? nn + ' ITEMS THIS YEAR' : '') : 'AFTER DEATH: THE TAIL', x, oy + 92, alive ? rgba(INK, 0.6) : rgba(RED, 0.9));
+      if (peak[1]) { text(ctx, 'BRIGHTEST', x, oy + 130, rgba(INK, 0.62)); text(ctx, peak[0] + ' · ' + peak[1] + ' items', x, oy + 146, rgba(INK, 0.9)); }
+      text(ctx, 'Red: published after death.', x, H - 40, rgba(INK, 0.6));
     });
   };
 

@@ -13,6 +13,8 @@ FONTS = '<link rel="stylesheet" href="/assets/fonts/fonts.css?v=1">'
 FONT = "Archivo, 'Helvetica Neue', Arial, sans-serif"
 
 # ---------------------------------------------------------------- the colour code
+LEGEND = [('precursor', 'Precursors'), ('founders', 'Founders'), ('second', 'Second International'), ('bolsheviks', 'Bolsheviks'), ('spartacists', 'Spartacists'),
+          ('western', 'Western Marxism'), ('left', 'Communist left'), ('council', 'Council communism'), ('mg', 'Marxistische Gruppe')]
 TEND_C = {'founders': '#FF2A2A', 'second': '#F2C14E', 'bolsheviks': '#FF6B3D', 'spartacists': '#FF4FA3',
           'western': '#B48CFF', 'council': '#34CFB0', 'left': '#4DA3FF', 'mg': IVORY, 'precursor': '#C9824A'}
 TEND_ORDER = [('founders', 'Founders'), ('second', 'Second International'), ('bolsheviks', 'Bolsheviks'),
@@ -153,11 +155,15 @@ def header(active=None):
     app = (f'<a class="dk-get" href="/app/" data-app-link{cur_app}>'
            '<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><rect x="6" y="2.5" width="12" height="19" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.5 18h3" stroke="currentColor" stroke-width="2"/></svg>'
            '<span>Get the app</span></a>')
+    # the legend for the index down the left under Communist Palantir: each tendency, linking to the archive filtered to it
+    legend = ('<div class="s-legend"><p>Legend</p><ul>' + ''.join(
+        f'<li><a href="/archive/?t={k}" style="--c: {TEND_C[k]}"><i></i>{n}</a></li>' for k, n in LEGEND) + '</ul></div>')
     return f"""<header class="dk-head">
   <nav aria-label="Main" class="dk-nav">
     <div class="dk-nl" id="dk-menu-l">{left}<span class="tri" aria-hidden="true"></span></div>
     <a class="dk-logo" href="/"><img src="/assets/emblem_globe.webp" alt="" width="54" height="28"><span>Technical Invariance Authority</span></a>
     <div class="dk-nr" id="dk-menu-r"><span class="tri" aria-hidden="true"></span>{right}{search}{app}</div>
+    {legend}
     <div class="dk-mob"><button type="button" class="dk-find dk-find-m" data-find aria-label="Search"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2"/></svg></button><button type="button" class="dk-burger" aria-expanded="false" aria-controls="dk-menu-l dk-menu-r" aria-label="Menu"><i></i><i></i><i></i></button></div>
   </nav>
 </header>

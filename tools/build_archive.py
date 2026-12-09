@@ -311,7 +311,7 @@ mark { background: rgba(232, 34, 42, 0.42); color: #FFFFFF; padding: 0 2px; }
 def page(title, desc, path, body, css='', ticker=None, current_label=None, foot_label=None, script=True, bg=None,
          active='Archive', reader=False, wrap=False, head='', scripts='', og=None):
     """Wrap body markup in the shared chrome: the frame, the header with its colour key, the footer."""
-    body = sheet.with_figure(path, body)
+    body = sheet.with_figure(path, sheet.hero_meta(path, body))
     canon = SITE + path
     links = f'<link rel="stylesheet" href="/assets/deco.css?v={DECO_CSS_V}">\n<link rel="stylesheet" href="/assets/study.css?v={STUDY_CSS_V}">'
     if reader:
@@ -4806,7 +4806,13 @@ def reader_page(*, crumbs_html, colour, kick, title, sub, by_line, ed_html, fact
         layout = 'rd-layout'
     else:
         aside, mobile, layout = f'<aside class="rd-side">{panel}{mine}</aside>', '', 'rd-layout'
-    lis = ''.join(f'<li>{f}</li>' for f in facts if f)
+    def _fact(f):
+        # '37,230 words' -> the number and its label in their own spans, so a title block can show them as cells
+        m = re.match(r'^([\d,.]+(?: h(?: \d+ min)?| min)?)\s+(.+)$', f)
+        if m:
+            return f'<li><span class="rf-v">{m.group(1)}</span> <span class="rf-l">{m.group(2)}</span></li>'
+        return f'<li><span class="rf-v">{f}</span> <span class="rf-l s-hide">Language</span></li>'
+    lis = ''.join(_fact(f) for f in facts if f)
     meta_json = json.dumps(meta, ensure_ascii=False).replace('</', '<\\/')
     sm = SUMMARIES.get(meta.get('id', ''))
     sum_json = f'\n<script type="application/json" id="rd-sum">{json.dumps(sm, ensure_ascii=False).replace("</", "<\\/")}</script>' if sm else ''

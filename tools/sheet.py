@@ -15,8 +15,8 @@ def assets():
             f'<script src="/assets/sheet.js?v={v("assets/sheet.js")}" defer></script>\n')
 
 
-def title_block(title, plate, subject, kick, lede='', sheet='', extra=('Drawn', 'TIA'), scale='1 : 1', art=''):
-    cells = [('Plate', plate, True), ('Scale', scale, False), ('Sheet', sheet, False), ('Date', TODAY, False),
+def title_block(title, plate, subject, kick, lede='', sheet='', extra=('Drawn', 'TIA'), scale='1 : 1', art='', facts=None):
+    cells = facts or [('Plate', plate, True), ('Scale', scale, False), ('Sheet', sheet, False), ('Date', TODAY, False),
              ('Subject', subject, False), (extra[0], extra[1], False), ('Rev.', 'B', False), ('Status', 'Filed', True)]
     c = ''.join(f'<div><span class="s-lb">{l}</span><span class="s-v{" s-r" if r else ""}">{esc(str(v))}</span></div>' for l, v, r in cells)
     ld = f'<p class="s-lede">{lede}</p>' if lede else ''
@@ -128,6 +128,19 @@ def schedule_of_texts(hosted, prefix):
             f'<tbody>{rows}</tbody></table>')
 
 
+def _peak(bib_years):
+    n = {}
+    for y in bib_years:
+        try:
+            n[int(y)] = n.get(int(y), 0) + 1
+        except (TypeError, ValueError):
+            pass
+    if not n:
+        return '–'
+    y = max(n, key=n.get)
+    return f'{y} · {n[y]:,}'
+
+
 def comet(a, lf, bib_years):
     if not lf or not bib_years:
         return ''
@@ -144,7 +157,7 @@ def comet(a, lf, bib_years):
     data = ','.join(f'{y}:{c}' for y, c in sorted(n.items()))
     return ('<div style="padding: 0 32px">' + figure('comet', f'{html.unescape(a["display"])} as a comet',
             'Brightest in the years with the most writing in the complete works; the red tail is what came out after their death.',
-            f' data-born="{lf[0]}" data-died="{lf[1]}" data-n="{data}"', 'C') + figs_assets() + '</div>')
+            f' data-born="{lf[0]}" data-died="{lf[1]}" data-n="{data}"', '2A').replace('class="s-figx"', 'class="s-figx s-sub"', 1) + figs_assets() + '</div>')
 
 
 def author_top(a, hosted, n_items, nh, links_html, mia_html, crumbs_html, colour, plate, subject, sheet_no, bib_years=()):
@@ -158,9 +171,10 @@ def author_top(a, hosted, n_items, nh, links_html, mia_html, crumbs_html, colour
     tl = timeline(a, hosted, colour)
     tbl = schedule_of_texts(hosted, prefix) if hosted else ''
     return f"""<div style="padding: 14px 32px 0">{crumbs_html}</div>
-{title_block(esc(a['display']), plate, subject, f'Sheet {plate} · Writer', sheet=sheet_no, extra=('Filed', f'{prefix}{subject[:3].upper()}-{plate}'))}
+{title_block(esc(a['display']), plate, subject, f'Sheet {plate} · Writer', facts=[('Plate', plate, True), ('Tendency', subject, False), ('Items filed', f'{n_items:,}', False), ('Full texts', str(nh), False),
+             ('Life', life_s, False), ('Most written', _peak(bib_years), False), ('Bibliography', 'marxists.org', False), ('Updated', TODAY, False)])}
 <section class="s-au">
-  <div class="s-au-fig"><div class="s-au-plate"><img class="s-lit" src="{a['img']}" alt="{esc(a.get('alt', ''))}">{plate_svg(pts, lab)}{co}</div></div>
+  <div class="s-au-fig"><div class="s-au-plate"><img class="s-lit" src="{a['img']}" alt="{esc(a.get('alt', ''))}">{plate_svg(pts, lab)}{co}<span class="s-fl">FIG. 1 · {esc(html.unescape(a['display']).upper())} · {esc(life_s)}</span></div></div>
   <div class="s-au-side">
     <div class="s-blk"><p class="s-lede">{a['role']}</p></div>
     <div class="s-blk"><div class="s-kv"><div><span class="s-lb">Items filed</span><b>{n_items:,}</b></div><div><span class="s-lb">Full texts here</span><b class="s-r">{nh}</b></div>
@@ -359,8 +373,10 @@ def archive_body(authors, hosted, tc, tname, n_texts, others=(), group_c=None):
             ('Reading room', '/archive/all/#texts', 'All the full texts, by date'), ('Collections', '/archive/all/#collections', 'Works grouped by period and current'),
             ('The galaxy', '/archive/galaxy/', 'The whole archive as a map of words'), ('Timeline', '/timeline/', 'The movement, year by year')]
     mrows = ''.join(f'<tr data-href="{h}"><td class="s-d s-n">S-{i:02d}</td><td class="s-t"><a href="{h}">{esc(t)}</a><small>{esc(s)}</small></td><td class="s-go">Open →</td></tr>' for i, (t, h, s) in enumerate(more, 1))
-    return f"""<div class="sh-wrap">
-{title_block('Archive', '01', 'Writers and works', 'Sheet 01 · Schedule of writers', lede=f'Every writer’s works listed by date, and the full text of {n_texts} of them to read, hear and download.', sheet='2 OF 6')}
+    return f"""<div class="sh-wrap s-c0">
+{title_block('Archive', '01', 'Writers and works', 'Sheet 01 · Schedule of writers', lede=f'Every writer’s works listed by date, and the full text of {n_texts} of them to read, hear and download.',
+             facts=[('Writers', str(len(marx) + len(oth)), True), ('Full texts', f'{n_texts:,}', False), ('Words', f'{sum(words_of(w["path"]) for w in hosted) / 1e6:.1f}m', False), ('Updated', TODAY, False),
+                    ('Marxists', str(len(marx)), False), ('Other thinkers', str(len(oth)), False), ('Tendencies', str(len(tend)), False), ('Groups', str(len(groups)), False)])}
 {figure('stars', 'Light from old stars', 'Every full text here is a point at the year it was written, and its light is still arriving: written in 1848, read today. Older texts sit at the left edge.', f' data-years="{",".join(str(int(re.match(r"-?[0-9]+", str(w["year"])).group(0))) for w in hosted if re.match(r"-?[0-9]+", str(w["year"])))}"')}{figs_assets()}
 <section class="s-fig" style="border-top: 0">
   <div class="s-qrow"><form class="s-sh-q" role="search" action="/archive/all/"><label class="s-sr" for="q">Filter the writers, or press Enter to search every text</label><input id="q" name="q" type="search" placeholder="Filter writers, or Enter to search every text" data-q autocomplete="off"><button>SEARCH</button></form><span class="s-lb" data-count>{len(authors)} writers shown</span></div>
@@ -370,7 +386,7 @@ def archive_body(authors, hosted, tc, tname, n_texts, others=(), group_c=None):
 <section class="s-fig">{fig_head(2, 'Other sheets', 'The full index', '/archive/all/')}
   <table class="s-sch"><thead><tr><th>Ref.</th><th>Sheet</th><th></th></tr></thead><tbody>{mrows}</tbody></table></section>
 </div>
-<script>(function(){{var s=location.search,h=location.hash;if(document.documentElement.getAttribute('data-theme')==='palantir'&&(/[?&](q|w)=/.test(s)||h.length>1))location.replace('/archive/all/'+s+h)}})()</script>"""
+<script>(function(){{var s=location.search,h=location.hash;if(document.documentElement.getAttribute('data-theme')==='palantir'&&(/[?&](q|w)=/.test(s)||(h.length>1&&!/^#(writers)?$/.test(h))))location.replace('/archive/all/'+s+h)}})()</script>"""
 
 
 # figures that move, one per section: a physical picture of the section's argument, under the page's heading
@@ -397,13 +413,11 @@ def figure(kind, title, cap, attrs='', no='0'):
 
 
 def capital_top10():
+    """The share of S&P 500 profit taken by the ten most profitable firms: the same figure the capital page shows."""
     import json
-    import spectre_page as SP
     try:
-        cap = json.loads((ROOT / 'assets' / 'spectre' / 'capital.json').read_text(encoding='utf-8'))
-        co = sorted((p for p in (SP._money(dict(nd.get('facts', [])).get('Net profit')) for nd in cap['nodes'] if nd.get('t') == 'company') if p is not None), reverse=True)
-        tot = sum(p for p in co if p > 0)
-        return round(sum(co[:10]) / tot * 100) if tot else 0
+        st = json.loads((ROOT / 'assets' / 'spectre' / 'capital-stats.json').read_text(encoding='utf-8'))
+        return round(next(p for k, p in st['curve'] if k == 10))
     except Exception:
         return 0
 
@@ -421,3 +435,60 @@ def with_figure(path, body):
         return fig + body
     j += len('</section>')
     return body[:j] + fig + body[j:]
+
+
+# ---------------------------------------------------------------- title blocks for every other page
+def _num(n):
+    return f'{n:,}'
+
+
+def _facts_for(path):
+    """Real facts for a page's title block: what it covers, where the data comes from, when it was built."""
+    import json
+    upd = ('Updated', TODAY, False)
+    try:
+        if path == '/spectre/capital/':
+            cap = json.loads((ROOT / 'assets' / 'spectre' / 'capital.json').read_text(encoding='utf-8'))
+            import spectre_page as SP
+            co = [p for p in (SP._money(dict(nd.get('facts', [])).get('Net profit')) for nd in cap['nodes'] if nd.get('t') == 'company') if p is not None]
+            tot = sum(p for p in co if p > 0)
+            return [('Firms', _num(len(co)), True), ('Net profit', SP._bn(tot).replace(' trillion', 'tn').replace(' billion', 'bn'), False),
+                    ('Top ten hold', f'{capital_top10()}%', False), ('Source', 'SEC 10-K filings', False), upd, ('Sector groups', _num(sum(1 for nd in cap['nodes'] if nd.get('t') == 'sector')) or '–', False)]
+        if path == '/spectre/strikes/':
+            st = json.loads((ROOT / 'assets' / 'strikes' / 'data.json').read_text(encoding='utf-8'))
+            mj = st['majors']; yrs = sorted(m['end'][:4] for m in mj if m.get('end'))
+            return [('Major strikes', _num(len(mj)), True), ('Workers', _num(sum(m.get('w', 0) for m in mj)), False),
+                    ('Years', f'{yrs[0]}–{yrs[-1]}' if yrs else '–', False), ('Source', 'BLS · ILOSTAT', False), upd, ('States', _num(len({m.get("st") for m in mj if m.get("st")})), False)]
+        if path == '/spectre/chokepoints/':
+            ck = json.loads((ROOT / 'assets' / 'chokepoints' / 'data.json').read_text(encoding='utf-8'))
+            return [('Industry pairs', _num(len(ck['rows'])), True), ('Economies', _num(len(ck['countries'])), False), ('Industries', _num(len(ck['sectors'])), False),
+                    ('Source', f'WIOD, {ck["year"]}', False), upd, ('Model', 'Input–output', False)]
+    except Exception as e:
+        print('  title block facts skipped for', path, e)
+    fixed = {
+        '/analysis/': [('Readings', '3', True), ('Sources', 'SEC · BLS · WIOD', False), ('Tools', 'Calculators · Lab', False), upd],
+        '/calculators/': [('Calculators', '3', True), ('Data', 'Your own numbers', False), ('Stored', 'Nowhere', False), upd],
+        '/dispatches/': [('Writing', 'Substack', True), ('Films', 'YouTube', False), ('Order', 'Newest first', False), upd],
+        '/about/': [('Current', 'Communist left', True), ('Founded', '2025', False), ('Contact', 'See below', False), upd],
+    }
+    return fixed.get(path)
+
+
+def hero_meta(path, body):
+    """Give the page heading a fact panel: shown as the right half of a title block under Communist Palantir."""
+    i = body.find('class="dk-hero')
+    if i < 0 or 's-tbm' in body:
+        return body
+    facts = _facts_for(path)
+    if not facts:
+        m = re.search(r'class="dk-kick"[^>]*>(.*?)</p>', body[i:i + 3000], re.S)
+        sect = re.sub(r'^[IVX]+ · ', '', html.unescape(re.sub(r'<[^>]+>', '', m.group(1)).strip())) if m else ''
+        lede = re.search(r'class="dk-lede"[^>]*>(.*?)</p>', body[i:i + 4000], re.S)
+        nums = re.findall(r'(\d[\d,]*) ([a-z]+)', html.unescape(re.sub(r'<[^>]+>', '', lede.group(1)))) if lede else []
+        facts = [('Section', sect or 'TIA', True)] + [(w.title(), n, False) for n, w in nums[:3]] + [('Updated', TODAY, False)]
+    while len(facts) % 2:
+        facts.append(('Page', path, False))
+    cells = ''.join(f'<div><span class="s-lb">{esc(l)}</span><span class="s-v{" s-r" if r else ""}">{esc(str(v))}</span></div>' for l, v, r in facts)
+    aside = f'<aside class="s-tbm" aria-label="About this page">{cells}</aside>'
+    j = body.find('</section>', i)
+    return body[:j] + aside + body[j:] if j > 0 else body

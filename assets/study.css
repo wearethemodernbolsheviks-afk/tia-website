@@ -318,7 +318,7 @@ html[data-theme="oppie"] :is(img, video) { filter: sepia(0.8) saturate(1.6) hue-
 /* ===================================================================== Communist Palantir
    The sheet style as a theme: the page as a drafting sheet, a framed border with zone marks, the menu as an index
    down the left, ruled schedules instead of cards, bracketed buttons, no glow. Red stays the one accent. */
-html[data-theme="palantir"] { --step: none; --pen: rgba(241, 238, 234, 0.82); --mid: rgba(241, 238, 234, 0.5); --hair: rgba(241, 238, 234, 0.2); --rail: 236px; --fr: 14px;
+html[data-theme="palantir"] { --step: none; --pen: rgba(241, 238, 234, 0.82); --mid: rgba(241, 238, 234, 0.66); --hair: rgba(241, 238, 234, 0.2); --rail: 236px; --fr: 14px;
   --ink: #F1EEEA; --mute: rgba(241, 238, 234, 0.6); --line: rgba(241, 238, 234, 0.2); --faint: rgba(241, 238, 234, 0.08); --panel: #000000; --slab: #000000; background: #000000; }
 html[data-theme="palantir"] body { background: #000000 !important; background-image: none !important; overflow-x: clip; }
 html[data-theme="palantir"] *, html[data-theme="palantir"] *::before, html[data-theme="palantir"] *::after { box-shadow: none !important; text-shadow: none !important; border-radius: 0 !important; }
@@ -378,7 +378,7 @@ html[data-theme="palantir"] .au-hero::before { opacity: 0.35; }
 
 /* footer: the sheet's revision block */
 html[data-theme="palantir"] .dk-foot { border-top: 1px solid var(--pen) !important; background: none !important; }
-html[data-theme="palantir"] .dk-foot-cols b { font-family: var(--mono) !important; font-weight: 400 !important; font-size: 10px !important; letter-spacing: 0.2em !important; color: var(--mid) !important; }
+html[data-theme="palantir"] .dk-foot-cols b { font-family: var(--mono) !important; font-weight: 400 !important; font-size: 11px !important; letter-spacing: 0.2em !important; color: var(--mid) !important; }
 html[data-theme="palantir"] .dk-foot-cols b::before { display: none !important; }
 html[data-theme="palantir"] .dk-foot a { font-family: var(--mono); }
 
@@ -392,10 +392,10 @@ html[data-theme="palantir"] .dk-foot a { font-family: var(--mono); }
   html[data-theme="palantir"] .dk-logo img { width: 46px; height: auto; }
   html[data-theme="palantir"] :is(.dk-nl, .dk-nr) { display: flex !important; flex-direction: column; align-items: stretch !important; justify-content: flex-start !important; gap: 0 !important; padding: 0 !important; border: 0 !important; }
   html[data-theme="palantir"] .dk-nl { padding-top: 12px !important; counter-reset: idx; }
-  html[data-theme="palantir"] .dk-nl::before { content: "INDEX OF SHEETS"; display: block; margin: 0 20px 10px; font: 400 10px/1 var(--mono); letter-spacing: 0.2em; color: var(--mid); }
+  html[data-theme="palantir"] .dk-nl::before { content: "INDEX OF SHEETS"; display: block; margin: 0 20px 10px; font: 400 11px/1 var(--mono); letter-spacing: 0.2em; color: var(--mid); }
   html[data-theme="palantir"] .dk-nav .tri, html[data-theme="palantir"] .dk-mob { display: none !important; }
   html[data-theme="palantir"] :is(.dk-nl, .dk-nr) > a:not(.dk-get) { counter-increment: idx; display: grid !important; grid-template-columns: 26px 1fr; align-items: baseline; padding: 8px 20px !important; font: 400 15px/1.2 var(--mono) !important; letter-spacing: 0.04em !important; text-transform: none !important; color: var(--ink) !important; box-shadow: none !important; position: relative; }
-  html[data-theme="palantir"] :is(.dk-nl, .dk-nr) > a:not(.dk-get)::before { content: counter(idx, decimal-leading-zero); font-size: 10px; color: var(--mid); }
+  html[data-theme="palantir"] :is(.dk-nl, .dk-nr) > a:not(.dk-get)::before { content: counter(idx, decimal-leading-zero); font-size: 11px; color: var(--mid); }
   html[data-theme="palantir"] :is(.dk-nl, .dk-nr) > a:not(.dk-get) :is(.dm, .n) { display: none !important; }
   html[data-theme="palantir"] :is(.dk-nl, .dk-nr) > a:not(.dk-get):hover, html[data-theme="palantir"] :is(.dk-nl, .dk-nr) > a[aria-current] { color: var(--red) !important; }
   html[data-theme="palantir"] :is(.dk-nl, .dk-nr) > a[aria-current]::after { content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 3px; background: var(--red); }
@@ -403,7 +403,7 @@ html[data-theme="palantir"] .dk-foot a { font-family: var(--mono); }
   html[data-theme="palantir"] .dk-nr .dk-find { margin: 16px 20px 6px !important; height: 40px; width: auto; justify-content: flex-start; border: 1px solid var(--hair) !important; background: none !important; font-family: var(--mono) !important; text-transform: none; letter-spacing: 0.06em; }
   html[data-theme="palantir"] .dk-nr .dk-get { margin: 6px 20px 4px !important; height: 40px; justify-content: flex-start; background: none !important; border: 1px solid var(--hair) !important; color: var(--ink) !important; font-family: var(--mono) !important; font-weight: 400 !important; text-transform: none; letter-spacing: 0.06em; }
   html[data-theme="palantir"] .dk-nr .dk-get:hover, html[data-theme="palantir"] .dk-nr .dk-find:hover { border-color: var(--pen) !important; }
-  html[data-theme="palantir"] .dk-nav::after { order: 9; content: "LEGEND\A— Founders\A— Bolsheviks\A— Communist left\A— Council communism\A— Second International"; white-space: pre; margin-top: auto; padding: 16px 20px; border-top: 1px solid var(--hair); font: 400 10px/1.9 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--mid); }
+  html[data-theme="palantir"] .dk-nav::after { order: 9; content: "LEGEND\A— Founders\A— Bolsheviks\A— Communist left\A— Council communism\A— Second International"; white-space: pre; margin-top: auto; padding: 16px 20px; border-top: 1px solid var(--hair); font: 400 11px/1.9 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--mid); }
   /* things that bled to the window edge now stop at the frame */
   html[data-theme="palantir"] :is(.hm-hero, .au-hero) { margin-left: 0 !important; margin-right: 0 !important; padding-left: 32px !important; padding-right: 32px !important; }
   html[data-theme="palantir"] .dk-main { max-width: 1240px; }
@@ -422,7 +422,7 @@ html[data-theme="palantir"] .dk-foot a { font-family: var(--mono); }
 @media print { html[data-theme="palantir"]::before, html[data-theme="palantir"]::after { display: none; } html[data-theme="palantir"] body { padding: 0 !important; } html[data-theme="palantir"] .dk-head { position: static !important; width: auto; border: 0; } }
 
 /* Communist Palantir: a very slight chromatic aberration, red a hair left and cyan a hair right */
-html[data-theme="palantir"] :is(h1, h2, h3, .dk-nav a, .dk-logo span, .dk-btn, .btn, .au-cw, .dk-sh .no, .dk-kick, .tag, .chip, .dk-foot a, .stats b, .ops-n b, .lb, .crumbs, .dk-crumbs) { text-shadow: -0.5px 0 rgba(255, 40, 70, 0.45), 0.5px 0 rgba(40, 220, 255, 0.4) !important; }
+html[data-theme="palantir"] :is(h1, h2, .dk-logo span, .stats b, .ops-n b) { text-shadow: -0.5px 0 rgba(255, 40, 70, 0.45), 0.5px 0 rgba(40, 220, 255, 0.4) !important; }
 html[data-theme="palantir"] :is(img[src*="/assets/hexl/"], img[src*="/assets/hex_"], .hm-build) { filter: grayscale(1) brightness(2.1) contrast(1.15) drop-shadow(-1px 0 rgba(255, 30, 60, 0.38)) drop-shadow(1px 0 rgba(30, 220, 255, 0.34)) !important; }
 html[data-theme="palantir"]::before { filter: drop-shadow(-0.6px 0 rgba(255, 30, 60, 0.55)) drop-shadow(0.6px 0 rgba(30, 220, 255, 0.5)); }
 html[data-theme="palantir"] .dk-news, html[data-theme="palantir"] .dk-news * { color: var(--pen) !important; }
@@ -434,3 +434,128 @@ html[data-theme="palantir"] .dk-news button { color: var(--ink) !important; back
 /* pages that carry both versions: the classic page, or the sheet under Communist Palantir */
 html[data-theme="palantir"] .cl-only { display: none !important; }
 html:not([data-theme="palantir"]) .sh-wrap { display: none !important; }
+
+/* ===== Communist Palantir v2: every page heading is a title block, with real facts on the right ===== */
+.s-tbm { display: none; }
+html[data-theme="palantir"] .dk-hero { display: block !important; position: relative !important; text-align: left !important; max-width: none !important; margin: 0 !important;
+  padding: 30px calc(min(34%, 460px) + 32px) 34px 32px !important; border-bottom: 1px solid var(--pen); min-height: 300px !important; }
+html[data-theme="palantir"] .dk-hero > * { text-align: left !important; margin-left: 0 !important; margin-right: 0 !important; max-width: 44em; }
+html[data-theme="palantir"] .dk-hero > .s-tbm { position: absolute; top: 0; right: 0; bottom: 0; width: min(34%, 460px); display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr;
+  margin: 0 !important; max-width: none; border-left: 1px solid var(--hair); }
+html[data-theme="palantir"] .s-tbm > div { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; padding: 12px 16px 14px; border-bottom: 1px solid var(--hair); border-left: 1px solid var(--hair); min-height: 72px; }
+html[data-theme="palantir"] .s-tbm > div:nth-child(odd) { border-left: 0; }
+html[data-theme="palantir"] .s-tbm > div:nth-last-child(-n+2) { border-bottom: 0; }
+html[data-theme="palantir"] .s-tbm .s-lb { font: 400 11px/1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase !important; color: rgba(241, 238, 234, 0.62); }
+html[data-theme="palantir"] .s-tbm .s-v { font: 400 16px/1.15 var(--mono); letter-spacing: 0.02em; color: var(--ink); }
+html[data-theme="palantir"] .s-tbm .s-v.s-r { color: var(--red); }
+html[data-theme="palantir"] .dk-hero .dk-kick { display: flex !important; align-items: center; gap: 14px; justify-content: flex-start !important; margin: 0 0 18px !important; font: 400 11px/1 var(--mono) !important; letter-spacing: 0.18em !important; text-transform: uppercase; color: rgba(241, 238, 234, 0.75) !important; }
+html[data-theme="palantir"] .dk-hero .dk-kick .dm { display: none !important; }
+html[data-theme="palantir"] .dk-hero .dk-kick::after { content: ""; width: 40px; height: 1px; background: var(--pen); }
+html[data-theme="palantir"] .dk-hero :is(.dk-h1, h1) { font: 400 clamp(42px, 5.2vw, 88px)/0.9 var(--mono) !important; letter-spacing: -0.02em !important; text-align: left !important; margin: 0 !important; }
+html[data-theme="palantir"] .dk-hero .dk-lede { margin: 22px 0 0 !important; font-size: 19px !important; color: rgba(241, 238, 234, 0.82) !important; text-align: left !important; }
+html[data-theme="palantir"] .dk-hero .th3 { justify-content: flex-start !important; }
+html[data-theme="palantir"] .dk-hero::before, html[data-theme="palantir"] .dk-hero::after { display: none !important; }
+@media (max-width: 980px) {
+  html[data-theme="palantir"] .dk-hero { padding: 24px 18px 0 !important; min-height: 0 !important; }
+  html[data-theme="palantir"] .dk-hero > .s-tbm { position: static; width: auto; margin: 22px -18px 0 !important; border-left: 0; border-top: 1px solid var(--hair); grid-auto-rows: auto; }
+  html[data-theme="palantir"] .s-tbm > div { min-height: 0; padding: 10px 18px; }
+}
+
+/* the legend: colour ticks for every tendency, each a link to the archive filtered to it */
+.s-legend { display: none; }
+@media (min-width: 981px) {
+  html[data-theme="palantir"] .dk-nav::after { content: none !important; }
+  html[data-theme="palantir"] .s-legend { display: block; order: 9; margin-top: auto; padding: 14px 20px 16px; border-top: 1px solid var(--hair); }
+  html[data-theme="palantir"] .s-legend p { margin: 0 0 8px; font: 400 11px/1 var(--mono); letter-spacing: 0.2em; text-transform: uppercase; color: rgba(241, 238, 234, 0.62); }
+  html[data-theme="palantir"] .s-legend ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  html[data-theme="palantir"] .s-legend a { display: flex; align-items: center; gap: 9px; padding: 2px 0; font: 400 11px/1.3 var(--mono) !important; letter-spacing: 0.06em !important; text-transform: uppercase; color: rgba(241, 238, 234, 0.8) !important; }
+  html[data-theme="palantir"] .s-legend a i { width: 16px; height: 2px; background: var(--c); flex: none; }
+  html[data-theme="palantir"] .s-legend a:hover { color: var(--c) !important; }
+}
+@media (min-width: 981px) and (max-height: 860px) { html[data-theme="palantir"] .s-legend li:nth-child(n+6) { display: none; } }
+
+/* figures and section heads numbered in the order they come on the page */
+html[data-theme="palantir"] body { counter-reset: fig; }
+html[data-theme="palantir"] .sh-wrap { counter-reset: fig 1; }
+html[data-theme="palantir"] .sh-wrap.s-c0 { counter-reset: fig; }
+html[data-theme="palantir"] :is(.s-figx:not(.s-sub), .dk-sh, .s-fh) { counter-increment: fig; }
+html[data-theme="palantir"] .s-figx figcaption b, html[data-theme="palantir"] .dk-sh .no, html[data-theme="palantir"] .s-fh .s-no { font-size: 0 !important; letter-spacing: 0 !important; }
+html[data-theme="palantir"] .s-figx figcaption b::before { content: "FIG. " counter(fig); font: 400 11px/1 var(--mono); letter-spacing: 0.16em; color: var(--red); }
+html[data-theme="palantir"] .s-figx.s-sub figcaption b::before { content: "FIG. " counter(fig) "A"; }
+html[data-theme="palantir"] .dk-sh .no::after, html[data-theme="palantir"] .s-fh .s-no::after { content: "FIG. " counter(fig); font: 400 11px/1 var(--mono); letter-spacing: 0.16em; color: var(--red); }
+html[data-theme="palantir"] .dk-sh .no::before { content: none !important; }
+
+/* ===== the reader as a sheet: a title block on top, numbered paragraphs, section marks, a reading scale ===== */
+.rf-l.s-hide { display: none; }
+html[data-theme="palantir"] .rd-top { display: block !important; position: relative !important; text-align: left !important; margin: 0 !important; max-width: none !important;
+  padding: 30px calc(min(34%, 460px) + 32px) 30px 32px !important; border-bottom: 1px solid var(--pen); min-height: 320px; background: none !important; }
+html[data-theme="palantir"] .rd-top > * { text-align: left !important; margin-left: 0 !important; margin-right: 0 !important; justify-content: flex-start !important; max-width: 46em; }
+html[data-theme="palantir"] .rd-top .rd-cover { display: none !important; }
+html[data-theme="palantir"] .rd-top .rd-kick { display: flex !important; align-items: center; gap: 14px; margin: 0 0 18px !important; font: 400 11px/1 var(--mono) !important; letter-spacing: 0.18em !important; text-transform: uppercase; color: rgba(241, 238, 234, 0.75) !important; }
+html[data-theme="palantir"] .rd-top .rd-kick .dm { display: none !important; }
+html[data-theme="palantir"] .rd-top .rd-kick::after { content: ""; width: 40px; height: 1px; background: var(--pen); }
+html[data-theme="palantir"] .rd-top .rd-h1 { font: 400 clamp(40px, 4.8vw, 82px)/0.92 var(--mono) !important; letter-spacing: -0.02em !important; margin: 0 !important; }
+html[data-theme="palantir"] .rd-top .rd-by { margin: 18px 0 0 !important; font: 400 15px/1.3 var(--mono) !important; letter-spacing: 0.06em; color: var(--red) !important; text-transform: uppercase; }
+html[data-theme="palantir"] .rd-top .rd-ed { margin: 12px 0 0 !important; font-size: 16px !important; color: rgba(241, 238, 234, 0.7) !important; }
+html[data-theme="palantir"] .rd-top .rd-act { margin-top: 22px !important; display: flex; flex-wrap: wrap; gap: 10px 12px; }
+html[data-theme="palantir"] .rd-top .rd-act .dk-btn { min-height: 40px !important; padding: 0 16px !important; font-size: 12px !important; }
+html[data-theme="palantir"] .rd-top .rd-facts { position: absolute !important; top: 0; right: 0; bottom: 0; width: min(34%, 460px); max-width: none !important; display: grid !important; grid-template-columns: 1fr 1fr;
+  grid-auto-rows: 1fr; margin: 0 !important; padding: 0 !important; list-style: none; border-left: 1px solid var(--hair); }
+html[data-theme="palantir"] .rd-facts li { display: flex !important; flex-direction: column-reverse; justify-content: space-between; gap: 10px; margin: 0 !important; padding: 12px 16px 14px !important;
+  border: 0 !important; border-bottom: 1px solid var(--hair) !important; border-left: 1px solid var(--hair) !important; background: none !important; font: 400 16px/1.15 var(--mono) !important; color: var(--ink) !important; }
+html[data-theme="palantir"] .rd-facts li:nth-child(odd) { border-left: 0 !important; }
+html[data-theme="palantir"] .rd-facts li::before { content: none !important; }
+html[data-theme="palantir"] .rd-facts .rf-l, html[data-theme="palantir"] .rd-facts .rf-l.s-hide { display: block; font: 400 11px/1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: rgba(241, 238, 234, 0.62); }
+html[data-theme="palantir"] .rd-facts li:first-child .rf-v { color: var(--red); }
+/* the text: paragraph numbers in the margin, sections marked and ruled */
+html[data-theme="palantir"] article.text { counter-reset: para sec; padding-left: 58px !important; position: relative; }
+html[data-theme="palantir"] article.text > p { counter-increment: para; position: relative; }
+html[data-theme="palantir"] article.text > p::before { content: "\B6  " counter(para); position: absolute; left: -58px; top: 0.6em; width: 46px; text-align: right; font: 400 11px/1 var(--mono); letter-spacing: 0.04em; color: rgba(241, 238, 234, 0.5); }
+html[data-theme="palantir"] article.text > p:hover::before { color: var(--red); }
+html[data-theme="palantir"] article.text > h2 { counter-increment: sec; position: relative; margin: 60px 0 24px !important; padding-top: 20px !important; border-top: 1px solid var(--pen) !important;
+  font: 400 21px/1.25 var(--mono) !important; letter-spacing: 0.02em !important; color: var(--ink) !important; background: none !important; }
+html[data-theme="palantir"] article.text > h2::before { content: "\A7  " counter(sec, decimal-leading-zero); position: absolute; top: -8px; left: 0; padding-right: 12px; background: #000000; font: 400 11px/1 var(--mono); letter-spacing: 0.18em; color: var(--red); }
+html[data-theme="palantir"] article.text > h2:first-child { margin-top: 10px !important; }
+/* the player's bar becomes a scale: a long tick every tenth, a short one every fiftieth */
+html[data-theme="palantir"] .rd-mini-bar { background: repeating-linear-gradient(90deg, rgba(241, 238, 234, 0.55) 0 1px, transparent 1px 10%) 0 0 / 100% 10px no-repeat,
+  repeating-linear-gradient(90deg, rgba(241, 238, 234, 0.25) 0 1px, transparent 1px 2%) 0 5px / 100% 5px no-repeat !important; }
+html[data-theme="palantir"] .rd-side .toc .lb, html[data-theme="palantir"] .rd-side .rd-mine .lb { font: 400 11px/1 var(--mono) !important; letter-spacing: 0.18em !important; color: rgba(241, 238, 234, 0.62) !important; }
+html[data-theme="palantir"] .rd-side .toc li a { border-top: 1px dotted var(--hair); }
+@media (max-width: 980px) {
+  html[data-theme="palantir"] .rd-top { padding: 24px 18px 0 !important; min-height: 0; }
+  html[data-theme="palantir"] .rd-top .rd-facts { position: static !important; width: auto; margin: 22px -18px 0 !important; border-left: 0; border-top: 1px solid var(--hair); grid-auto-rows: auto; }
+  html[data-theme="palantir"] article.text { padding-left: 34px !important; }
+  html[data-theme="palantir"] article.text > p::before { left: -36px; width: 28px; font-size: 10px; }
+}
+
+/* the news banner as a drawing's revision note: a labelled row above the sheet */
+html[data-theme="palantir"] .dk-news { display: flex !important; align-items: baseline; gap: 18px; text-align: left !important; padding: 11px 56px 11px 0 !important; border-bottom: 1px solid var(--hair) !important; }
+html[data-theme="palantir"] .dk-news::before { content: "REV. NOTE"; flex: none; align-self: stretch; display: flex; align-items: center; padding: 0 18px 0 32px; border-right: 1px solid var(--hair);
+  font: 400 11px/1 var(--mono); letter-spacing: 0.18em; color: var(--red); }
+html[data-theme="palantir"] .dk-news > * { margin: 0 !important; }
+
+/* printing: a sheet comes out as a drawing, black on white, with its frame and title block */
+@media print {
+  @page { size: A4; margin: 10mm; }
+  html[data-theme="palantir"], html[data-theme="palantir"] body { background: #FFFFFF !important; color: #000000 !important; padding: 0 !important; }
+  html[data-theme="palantir"] *, html[data-theme="palantir"] *::before, html[data-theme="palantir"] *::after { color: #000000 !important; border-color: #000000 !important; text-shadow: none !important; box-shadow: none !important; }
+  html[data-theme="palantir"] * { background-color: transparent !important; }
+  html[data-theme="palantir"]::before, html[data-theme="palantir"]::after, html[data-theme="palantir"] .dk-head, html[data-theme="palantir"] .dk-foot, html[data-theme="palantir"] .dk-news, html[data-theme="palantir"] .rd-mini, html[data-theme="palantir"] .rd-side, html[data-theme="palantir"] .rd-act, html[data-theme="palantir"] canvas, html[data-theme="palantir"] .s-figx, html[data-theme="palantir"] .s-railglobe, html[data-theme="palantir"] .s-art,
+  html[data-theme="palantir"] .dk-pal, html[data-theme="palantir"] .s-legend, html[data-theme="palantir"] .rd-tools, html[data-theme="palantir"] .s-tabs, html[data-theme="palantir"] .s-qrow, html[data-theme="palantir"] .s-posters, html[data-theme="palantir"] .s-paths .s-bk, html[data-theme="palantir"] [data-find], html[data-theme="palantir"] .toc-m { display: none !important; }
+  html[data-theme="palantir"] main { border: 1.5px solid #000000; outline: 0.5px solid #000000; outline-offset: -4px; padding: 0 !important; }
+  html[data-theme="palantir"] img { filter: grayscale(1) contrast(1.2) !important; }
+  html[data-theme="palantir"] .s-tbm, html[data-theme="palantir"] .rd-facts, html[data-theme="palantir"] .s-tb > div { border-color: #000000 !important; }
+  html[data-theme="palantir"] article.text { font-size: 11pt; }
+  html[data-theme="palantir"] article.text > p { break-inside: avoid-page; }
+  html[data-theme="palantir"] a { text-decoration: none !important; }
+}
+
+/* phones: the frame is a thin border, the header is the sheet's top strip, with zone marks along its foot */
+@media (max-width: 980px) {
+  html[data-theme="palantir"] .dk-head { position: relative; border-bottom: 1px solid var(--pen) !important; }
+  html[data-theme="palantir"] .dk-head::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; pointer-events: none;
+    background: repeating-linear-gradient(90deg, rgba(241, 238, 234, 0.55) 0 1px, transparent 1px 8.3333%); }
+  html[data-theme="palantir"]::before { border-color: rgba(241, 238, 234, 0.6); }
+  html[data-theme="palantir"] .dk-news::before { padding: 0 12px 0 16px; }
+  html[data-theme="palantir"] .dk-news { padding-right: 44px !important; font-size: 13px !important; }
+}
