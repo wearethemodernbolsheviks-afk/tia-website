@@ -533,3 +533,16 @@ html .dk-nav .dk-nr a.dk-get::after, html .dk-nav .dk-nr a.dk-get::before { cont
 @media (max-width: 760px) { html .dk-nav .dk-nr a.dk-get { margin-top: 10px; height: 48px !important; justify-content: center; } }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; } }
+
+/* the background music switch */
+.dk-snd { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; background: none; border: 1px solid var(--line, rgba(241,238,234,0.2)); color: var(--mute, #CFC6BE);
+  font: inherit; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
+.dk-snd:hover { color: var(--ink, #F1EEEA); border-color: currentColor; }
+.dk-snd[aria-pressed="false"] svg .w { opacity: 0.25; }
+.dk-snd[aria-pressed="true"] { color: var(--red, #FF2A2A); border-color: var(--red, #FF2A2A); }
+.dk-snd-m { width: 44px; height: 44px; padding: 0; justify-content: center; }
+.dk-snd-m svg { width: 20px; height: 20px; }
+.dk-nr .dk-snd { margin-left: 8px; }
+@media (max-width: 980px) { .dk-nr .dk-snd { display: none; } }
+@media (min-width: 981px) { .dk-snd-m { display: none; } }
+html[data-theme="palantir"] .dk-nr .dk-snd { margin: 6px 20px 4px !important; height: 40px; justify-content: flex-start; font-family: var(--mono) !important; text-transform: none; letter-spacing: 0.06em; }

@@ -318,6 +318,7 @@ def page(title, desc, path, body, css='', ticker=None, current_label=None, foot_
         links += f'\n<link rel="stylesheet" href="/assets/reader.css?v={READER_CSS_V}">'
     style = f'<style>\n{remap(css)}</style>\n' if css.strip() else ''
     js = f'<script src="/assets/archive.js?v={ARCHIVE_JS_V}" defer></script>\n' if script else ''
+    js += f'<script src="/assets/music.js?v={_v("assets/music.js")}" defer></script>\n'
     js += f'<script src="/assets/deco.js?v={DECO_JS_V}" defer></script>\n<script src="/assets/app.js?v={APP_JS_V}" defer></script>\n' + scripts + f'<script src="/assets/study.js?v={STUDY_JS_V}" defer></script>\n<script src="/assets/extras.js?v={_v("assets/extras.js")}" defer></script>\n'
     main_cls = ' class="dk-main"' if wrap else ''
     return f"""<!doctype html>

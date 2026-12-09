@@ -13,6 +13,11 @@ FONTS = '<link rel="stylesheet" href="/assets/fonts/fonts.css?v=1">'
 FONT = "Archivo, 'Helvetica Neue', Arial, sans-serif"
 
 # ---------------------------------------------------------------- the colour code
+# the switch for the background music (assets/music.js)
+_SPK = ('<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path d="M4 9h4l5-4v14l-5-4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'
+        '<path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>')
+SOUND = f'<button type="button" class="dk-snd" data-snd aria-pressed="false" title="Background music">{_SPK}<span>Sound off</span></button>'
+SOUND_M = f'<button type="button" class="dk-snd dk-snd-m" data-snd aria-pressed="false" aria-label="Background music">{_SPK}</button>'
 LEGEND = [('precursor', 'Precursors'), ('founders', 'Founders'), ('second', 'Second International'), ('bolsheviks', 'Bolsheviks'), ('spartacists', 'Spartacists'),
           ('western', 'Western Marxism'), ('left', 'Communist left'), ('council', 'Council communism'), ('mg', 'Marxistische Gruppe')]
 TEND_C = {'founders': '#FF2A2A', 'second': '#F2C14E', 'bolsheviks': '#FF6B3D', 'spartacists': '#FF4FA3',
@@ -162,9 +167,9 @@ def header(active=None):
   <nav aria-label="Main" class="dk-nav">
     <div class="dk-nl" id="dk-menu-l">{left}<span class="tri" aria-hidden="true"></span></div>
     <a class="dk-logo" href="/"><img src="/assets/emblem_globe.webp" alt="" width="54" height="28"><span>Technical Invariance Authority</span></a>
-    <div class="dk-nr" id="dk-menu-r"><span class="tri" aria-hidden="true"></span>{right}{search}{app}</div>
+    <div class="dk-nr" id="dk-menu-r"><span class="tri" aria-hidden="true"></span>{right}{search}{app}{SOUND}</div>
     {legend}
-    <div class="dk-mob"><button type="button" class="dk-find dk-find-m" data-find aria-label="Search"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2"/></svg></button><button type="button" class="dk-burger" aria-expanded="false" aria-controls="dk-menu-l dk-menu-r" aria-label="Menu"><i></i><i></i><i></i></button></div>
+    <div class="dk-mob">{SOUND_M}<button type="button" class="dk-find dk-find-m" data-find aria-label="Search"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2"/></svg></button><button type="button" class="dk-burger" aria-expanded="false" aria-controls="dk-menu-l dk-menu-r" aria-label="Menu"><i></i><i></i><i></i></button></div>
   </nav>
 </header>
 <div class="dk-bar" aria-hidden="true" inert><a href="/" class="dk-bar-l" tabindex="-1"><img src="/assets/emblem_globe.webp" alt="" width="40" height="21"><span>TIA</span></a><nav>{''.join(f'<a href="{h}" tabindex="-1" style="--c: {c}"{" class=on" if n == active else ""}>{n}</a>' for _, n, h, c in NAV)}<button type="button" class="dk-find" data-find tabindex="-1"><span>Search</span><kbd>/</kbd></button></nav></div>
@@ -838,3 +843,19 @@ def pulsar_static(c=RED):
         out.append(f'<circle cx="{x1:.1f}" cy="{y1:.1f}" r="4" fill="{c}" stroke="none"/>')
     out.append(f'<path d="M{cx} {cy}H{w}" stroke-width="1.8"/><circle cx="{cx}" cy="{cy}" r="7" fill="{c}" stroke="none"/></svg>')
     return ''.join(out)
+
+SOUND_CSS = """
+/* the background music switch */
+.dk-snd { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; background: none; border: 1px solid var(--line, rgba(241,238,234,0.2)); color: var(--mute, #CFC6BE);
+  font: inherit; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
+.dk-snd:hover { color: var(--ink, #F1EEEA); border-color: currentColor; }
+.dk-snd[aria-pressed="false"] svg .w { opacity: 0.25; }
+.dk-snd[aria-pressed="true"] { color: var(--red, #FF2A2A); border-color: var(--red, #FF2A2A); }
+.dk-snd-m { width: 44px; height: 44px; padding: 0; justify-content: center; }
+.dk-snd-m svg { width: 20px; height: 20px; }
+.dk-nr .dk-snd { margin-left: 8px; }
+@media (max-width: 980px) { .dk-nr .dk-snd { display: none; } }
+@media (min-width: 981px) { .dk-snd-m { display: none; } }
+html[data-theme="palantir"] .dk-nr .dk-snd { margin: 6px 20px 4px !important; height: 40px; justify-content: flex-start; font-family: var(--mono) !important; text-transform: none; letter-spacing: 0.06em; }
+"""
+CSS += SOUND_CSS

@@ -52,13 +52,13 @@
   // the corner animation: the Sun goes straight on through the galaxy and the Earth winds round it, one turn a year
   var cv = document.querySelector('[data-orbit]');
   if (cv) {
-    var ctx = cv.getContext('2d'), yr = document.querySelector('[data-yr]'), W = 0, H = 0, dpr = 1;
+    var LENS = window.TIALens ? TIALens.attach(cv, { trail: 0.55, bloom: 1.25 }) : null, ctx = LENS ? LENS.ctx : cv.getContext('2d'), yr = document.querySelector('[data-yr]'), W = 0, H = 0, dpr = 1;
     var still = matchMedia('(prefers-reduced-motion: reduce)').matches, START = 14, run = true, t0 = null, trail = [], stars = [];
     var TILT = 1.05;           // the Earth's orbit stands at about 60 degrees to the way the Sun is going
     var SPD = 30;              // how far along the path the Sun goes in one turn, in pixels
     var size = function () {
       var r = cv.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1);
-      W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr;
+      W = r.width; H = r.height; if (LENS) LENS.resize(W * dpr, H * dpr); else { cv.width = W * dpr; cv.height = H * dpr; }
       stars = []; for (var i = 0; i < 70; i++) stars.push([Math.random() * W * 3, Math.random() * H, Math.random()]);
     };
     var frame = function (now) {
@@ -100,9 +100,10 @@
       ctx.strokeStyle = 'rgba(241,238,234,0.9)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(sx, sy, 7, 0, 7); ctx.stroke();
       ctx.fillStyle = '#F1EEEA'; ctx.beginPath(); ctx.arc(sx, sy, 2, 0, 7); ctx.fill();
       ctx.fillStyle = 'rgba(241,238,234,0.72)'; ctx.fillText('SUN', sx - 10, sy + 22);
-      ctx.fillText('230 km/s →', W - 74, sy - 8);
+      if (W > 480) ctx.fillText('230 km/s →', W - 74, sy - 8);
       if (e[2] > 0) drawEarth();
       if (yr) yr.innerHTML = 'Years<b>' + Math.max(0, Math.floor(turns - (still ? 0 : START))).toLocaleString() + '</b>';
+      if (LENS) LENS.present(now / 1000);
       if (!still) requestAnimationFrame(frame);
     };
     size(); addEventListener('resize', size);

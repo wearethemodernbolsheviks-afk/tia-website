@@ -1,266 +1,304 @@
-/* Figures that move: small physical pictures of an argument, drawn in thin lines.
+/* Figures that move. Each one draws in 2D, renders through the lens (assets/lens.js: trails, bloom, a little lens),
+   and carries an instrument: a strip of live read-outs above it and real controls under it.
    hourglass: the working day, paid and unpaid (calculators) · mole: "well grubbed, old mole" (timeline)
-   boil: quantity into quality (uprisings) · metronome: struggles falling into step (strikes)
-   Each pauses when off screen, and draws one still frame for people who ask for less motion. */
+   pressure: one sector stops and the loss runs downstream (chokepoints) · gravity: concentration of capital (capital)
+   stars: every text still arriving (archive) · comet: a writer's life and afterlife in print (writer pages)
+   Each pauses off screen, and draws one still frame for people who ask for less motion. */
 (function () {
   'use strict';
   var STILL = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var INK = '241,238,234', RED = '255,42,42';
+  var INK = '241,238,234', RED = '255,42,42', MONO = 'Monogrid, ui-monospace, monospace';
   function rgba(c, a) { return 'rgba(' + c + ',' + a + ')'; }
+  function hm(h) { var m = Math.round(h * 60); return Math.floor(m / 60) + 'h ' + String(m % 60).padStart(2, '0') + 'm'; }
+  function fmt(n) { return Math.round(n).toLocaleString('en-GB'); }
 
-  function stage(fig, draw) {
-    var cv = fig.querySelector('canvas'), ctx = cv.getContext('2d'), W = 0, H = 0, dpr = 1, run = true, t0 = null, last = 0, st = {};
-    function size() { var r = cv.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; st.resized = true; }
+  /* ---------- the instrument: read-outs above the figure, controls below it ---------- */
+  function instrument(fig, spec) {
+    var top = document.createElement('div'); top.className = 's-ins'; top.setAttribute('aria-live', 'off');
+    var cells = {};
+    spec.read.forEach(function (r) {
+      var d = document.createElement('div'); d.className = 's-ro';
+      var k = document.createElement('span'); k.textContent = r; var v = document.createElement('b'); v.textContent = '–';
+      d.appendChild(k); d.appendChild(v); top.appendChild(d); cells[r] = v;
+    });
+    fig.insertBefore(top, fig.firstChild);
+    var vals = {}, ctl = document.createElement('div'); ctl.className = 's-ctl';
+    (spec.ctl || []).forEach(function (c) {
+      vals[c.key] = c.value;
+      if (c.type === 'range') {
+        var lab = document.createElement('label'), sp = document.createElement('span'), inp = document.createElement('input'), out = document.createElement('output');
+        sp.textContent = c.label; inp.type = 'range'; inp.min = c.min; inp.max = c.max; inp.step = c.step; inp.value = c.value;
+        var show = function () { out.textContent = c.fmt ? c.fmt(+inp.value) : inp.value; };
+        inp.addEventListener('input', function () { vals[c.key] = +inp.value; show(); if (c.on) c.on(+inp.value); });
+        c.sync = function (v) { inp.value = v; vals[c.key] = +v; show(); };
+        lab.appendChild(sp); lab.appendChild(inp); lab.appendChild(out); ctl.appendChild(lab); show();
+      } else {
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = c.label;
+        if (c.type === 'toggle') { b.setAttribute('aria-pressed', c.value ? 'true' : 'false'); b.addEventListener('click', function () { vals[c.key] = !vals[c.key]; b.setAttribute('aria-pressed', vals[c.key] ? 'true' : 'false'); if (c.on) c.on(vals[c.key]); }); }
+        else b.addEventListener('click', function () { if (c.on) c.on(); });
+        ctl.appendChild(b);
+      }
+    });
+    var cap = fig.querySelector('figcaption'); fig.insertBefore(ctl, cap || null);
+    var last = 0;
+    return {
+      v: vals, ctl: spec.ctl || [],
+      set: function (o, force) {
+        var now = performance.now(); if (!force && now - last < 110) return; last = now;
+        for (var k in o) { var c = cells[k]; if (!c) continue; var val = o[k], red = false; if (Array.isArray(val)) { red = val[1]; val = val[0]; } if (c.textContent !== String(val)) c.textContent = val; c.classList.toggle('s-r', !!red); }
+      }
+    };
+  }
+
+  /* ---------- the stage: size, the lens, the loop ---------- */
+  function stage(fig, draw, opts) {
+    var cv = fig.querySelector('canvas'), L = window.TIALens ? TIALens.attach(cv, opts) : { gl: false, ctx: cv.getContext('2d'), resize: function (w, h) { cv.width = w; cv.height = h; }, present: function () {} };
+    var ctx = L.ctx, W = 0, H = 0, dpr = 1, run = true, t0 = null, last = 0, st = {};
+    function size() { var r = cv.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; L.resize(W * dpr, H * dpr); st.resized = true; }
     function frame(now) {
       if (!run) return;
       if (t0 === null) t0 = now;
-      var t = STILL ? (fig.getAttribute('data-still') || 8) * 1 : (now - t0) / 1000, dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
+      var t = STILL ? 8 : (now - t0) / 1000, dt = STILL ? 0.016 : Math.min(0.05, (now - (last || now)) / 1000); last = now;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-      ctx.font = '11px Monogrid, ui-monospace, monospace'; ctx.lineWidth = 1;
-      draw(ctx, W, H, t, STILL ? 0.016 : dt, st);
+      ctx.font = '11px ' + MONO; ctx.lineWidth = 1; ctx.textBaseline = 'alphabetic';
+      draw(ctx, W, H, t, dt, st);
+      L.present(t);
       if (!STILL) requestAnimationFrame(frame);
     }
     size(); addEventListener('resize', size);
     if ('IntersectionObserver' in window && !STILL) new IntersectionObserver(function (es) { var v = es[0].isIntersecting; if (v && !run) { run = true; last = 0; requestAnimationFrame(frame); } else if (!v) run = false; }).observe(cv);
     document.addEventListener('visibilitychange', function () { if (document.hidden) run = false; else if (!STILL && !run) { run = true; last = 0; requestAnimationFrame(frame); } });
     requestAnimationFrame(frame);
+    return st;
   }
-  function text(ctx, s, x, y, c, align) { ctx.fillStyle = c || rgba(INK, 0.7); ctx.textAlign = align || 'left'; ctx.fillText(s, x, y); ctx.textAlign = 'left'; }
-  function hm(h) { var m = Math.round(h * 60); return Math.floor(m / 60) + 'h ' + String(m % 60).padStart(2, '0') + 'm'; }
+  function text(ctx, s, x, y, c, align) { ctx.fillStyle = c || rgba(INK, 0.72); ctx.textAlign = align || 'left'; ctx.fillText(s, x, y); ctx.textAlign = 'left'; }
+  function glowDot(ctx, x, y, r, c, a) { var g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, rgba(c, a)); g.addColorStop(1, rgba(c, 0)); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); }
 
-  /* ---------- the working day as an hourglass: the sand that falls after your wage is covered is unpaid ---------- */
   var FIGS = {};
+
+  /* ---------- the working day as an hourglass: sand that falls after your wage is covered is unpaid ---------- */
   FIGS.hourglass = function (fig) {
-    function inputs() {
-      var g = function (id, d) { var e = document.getElementById(id); var v = e ? parseFloat(e.value) : NaN; return isFinite(v) ? v : d; };
-      var h = Math.max(1, Math.min(24, g('up-h', 8))), firm = document.querySelector('input[name="up-m"][value="firm"]');
-      var p = g('up-s', 55) / 100;
-      if (firm && firm.checked) {
-        var va = (g('up-r', 5e7) - g('up-c', 2.5e7)) / (g('up-e', 300) * h * g('up-d', 230));
-        p = va > 0 ? g('up-w', 20) / va : 1;
-      }
-      return { h: h, p: Math.max(0.02, Math.min(1, p)) };
+    var g = function (id, d) { var e = document.getElementById(id); var v = e ? parseFloat(e.value) : NaN; return isFinite(v) ? v : d; };
+    function calcShare() {
+      var firm = document.querySelector('input[name="up-m"][value="firm"]');
+      if (firm && firm.checked) { var h = g('up-h', 8), va = (g('up-r', 5e7) - g('up-c', 2.5e7)) / (g('up-e', 300) * h * g('up-d', 230)); return va > 0 ? Math.min(100, g('up-w', 20) / va * 100) : 100; }
+      return g('up-s', 55);
     }
-    var CYCLE = 9;
-    stage(fig, function (ctx, W, H, t, dt, st) {
-      var v = inputs(), f = STILL ? 1 : Math.min(1, (t % (CYCLE + 2)) / CYCLE);
-      var nar = W < 640, GH = nar ? 270 : H, cx = nar ? W / 2 : Math.max(90, W * 0.28), hw = Math.min(nar ? W * 0.2 : W * 0.13, GH * 0.3, 90), y0 = 28, y1 = GH - 34, ym = (y0 + y1) / 2, L = ym - y0;
-      // the glass
-      ctx.strokeStyle = rgba(INK, 0.8); ctx.beginPath();
-      ctx.moveTo(cx - hw, y0); ctx.lineTo(cx + hw, y0); ctx.lineTo(cx + 3, ym); ctx.lineTo(cx + hw, y1); ctx.lineTo(cx - hw, y1); ctx.lineTo(cx - 3, ym); ctx.closePath(); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(cx - hw - 10, y0); ctx.lineTo(cx + hw + 10, y0); ctx.moveTo(cx - hw - 10, y1); ctx.lineTo(cx + hw + 10, y1); ctx.stroke();
-      // sand left in the top: a triangle, so its height goes as the square root of what is left
-      var top = L * Math.sqrt(1 - f);
-      if (top > 0.5) { ctx.fillStyle = rgba(INK, 0.55); ctx.beginPath(); ctx.moveTo(cx - hw * top / L, ym - top); ctx.lineTo(cx + hw * top / L, ym - top); ctx.lineTo(cx, ym); ctx.closePath(); ctx.fill(); }
-      // sand in the bottom: white up to the point the wage is covered, red after it
-      function level(q) { return ym + L * Math.sqrt(1 - q); }      // the surface when a share q of the sand has fallen
-      function pile(q0, q1, c) {
-        if (q1 <= q0) return; var a = level(q1), b = level(q0);
-        var wa = hw * (a - ym) / L, wb = hw * (b - ym) / L;
-        ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(cx - wa, a); ctx.lineTo(cx + wa, a); ctx.lineTo(cx + wb, b); ctx.lineTo(cx - wb, b); ctx.closePath(); ctx.fill();
-      }
-      pile(0, Math.min(f, v.p), rgba(INK, 0.55)); pile(v.p, f, rgba(RED, 0.85));
-      if (f < 1) { ctx.strokeStyle = f < v.p ? rgba(INK, 0.7) : rgba(RED, 0.95); ctx.beginPath(); ctx.moveTo(cx, ym); ctx.lineTo(cx, level(f)); ctx.stroke(); }
-      // the mark where the wage is covered
-      var yp = level(v.p), wp = hw * (yp - ym) / L;
-      ctx.setLineDash([3, 3]); ctx.strokeStyle = rgba(INK, 0.6); ctx.beginPath(); ctx.moveTo(cx - wp - 6, yp); ctx.lineTo(cx + hw + 26, yp); ctx.stroke(); ctx.setLineDash([]);
-      text(ctx, nar ? 'WAGE COVERED' : 'WAGE COVERED · ' + hm(v.h * v.p), cx + hw + (nar ? 8 : 30), yp + 3);
-      // the read-out
-      var x = nar ? 16 : Math.min(W - 230, cx + hw + 110), oy = nar ? GH - 10 : 0, now = v.h * f;
-      text(ctx, 'HOUR OF THE DAY', x, oy + 40, rgba(INK, 0.62));
-      ctx.font = '30px Monogrid, ui-monospace, monospace'; text(ctx, hm(now), x, oy + 74, f < v.p ? rgba(INK, 0.95) : rgba(RED, 1)); ctx.font = '11px Monogrid, ui-monospace, monospace';
-      text(ctx, f < v.p ? 'WORKING FOR YOUR WAGE' : 'WORKING FOR NOTHING', x, oy + 92, f < v.p ? rgba(INK, 0.6) : rgba(RED, 0.9));
-      text(ctx, 'PAID', x, oy + 130, rgba(INK, 0.62)); text(ctx, hm(v.h * v.p), x + 70, oy + 130, rgba(INK, 0.9));
-      text(ctx, 'UNPAID', x, oy + 148, rgba(INK, 0.62)); text(ctx, hm(v.h * (1 - v.p)), x + 70, oy + 148, rgba(RED, 1));
-      text(ctx, 'RATE OF SURPLUS VALUE', x, oy + 166, rgba(INK, 0.62)); text(ctx, Math.round((1 - v.p) / v.p * 100) + '%', x + 160, oy + 166, rgba(INK, 0.9));
-      if (!nar) text(ctx, 'Change the numbers above and the glass follows.', x, H - 40, rgba(INK, 0.6));
-    });
-  };
-
-  /* ---------- the old mole: revolution works out of sight and breaks the surface ---------- */
-  FIGS.mole = function (fig) {
-    var EV = [[1848, 'Europe 1848'], [1871, 'Paris Commune 1871'], [1905, 'Russia 1905'], [1918, 'October and after, 1917\u201319'], [1936, 'Spain 1936'], [1968, 'May 1968']];
-    var Y0 = 1840, Y1 = 2026, DUR = 22;
-    stage(fig, function (ctx, W, H, t) {
-      var gx0 = 30, gx1 = W - 30, gy = H * 0.55, X = function (y) { return gx0 + (y - Y0) / (Y1 - Y0) * (gx1 - gx0); };
-      var yr = STILL ? Y1 : Y0 + ((t % (DUR + 7)) / DUR) * (Y1 - Y0); if (yr > Y1) yr = Y1;
-      // the ground, ticked every 20 years
-      ctx.strokeStyle = rgba(INK, 0.7); ctx.beginPath(); ctx.moveTo(gx0, gy); ctx.lineTo(gx1, gy); ctx.stroke();
-      for (var y = 1840; y <= 2020; y += 20) { ctx.strokeStyle = rgba(INK, 0.6); ctx.beginPath(); ctx.moveTo(X(y), gy); ctx.lineTo(X(y), gy + 5); ctx.stroke(); text(ctx, String(y), X(y), gy + 18, rgba(INK, 0.6), 'center'); }
-      // the tunnel: deep between risings, at the surface and above it at each one
-      function depth(y) {
-        var d = 1;
-        for (var i = 0; i < EV.length; i++) { var k = Math.abs(y - EV[i][0]); if (k < 7) d = Math.min(d, -0.15 + k / 7 * 1.15); }
-        return d;
-      }
-      var deep = H * 0.28;
-      ctx.lineWidth = 1.3; ctx.beginPath();
-      for (var y = Y0; y <= yr; y += 0.25) {
-        var d = depth(y) + Math.sin(y * 0.45) * 0.05, py = gy + (d > 0 ? d * deep : d * H * 0.36);
-        if (y === Y0) ctx.moveTo(X(y), py); else ctx.lineTo(X(y), py);
-      }
-      ctx.strokeStyle = rgba(INK, 0.55); ctx.stroke(); ctx.lineWidth = 1;
-      // where it broke through: a red stroke above the ground, and the name
-      EV.forEach(function (e, i) {
-        if (yr < e[0]) return;
-        var x = X(e[0]), up = H * (0.22 + (i % 3) * 0.08);
-        ctx.strokeStyle = rgba(RED, 0.95); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, gy); ctx.lineTo(x, gy - up); ctx.stroke(); ctx.lineWidth = 1;
-        ctx.fillStyle = rgba(RED, 1); ctx.beginPath(); ctx.arc(x, gy - up, 2.5, 0, 7); ctx.fill();
-        var lab = e[1].toUpperCase(), over = x + 6 + ctx.measureText(lab).width > W - 8; text(ctx, lab, over ? x - 6 : x + 6, gy - up + 3, rgba(INK, 0.8), over ? 'right' : 'left');
+    function push(id, v) { var e = document.getElementById(id); if (!e) return; e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); }
+    var ins = instrument(fig, { read: ['Hour of the day', 'Working for', 'Paid', 'Unpaid', 'Rate of surplus value'], ctl: [
+      { type: 'range', key: 'h', label: 'Hours a day', min: 4, max: 14, step: 0.5, value: g('up-h', 8), fmt: function (v) { return v + ' h'; }, on: function (v) { push('up-h', v); } },
+      { type: 'range', key: 's', label: 'Wage share', min: 10, max: 100, step: 1, value: Math.round(calcShare()), fmt: function (v) { return v + '%'; },
+        on: function (v) { var r = document.querySelector('input[name="up-m"][value="share"]'); if (r && !r.checked) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); } push('up-s', v); } },
+      { type: 'range', key: 'spd', label: 'Speed', min: 0.25, max: 3, step: 0.25, value: 1, fmt: function (v) { return v + '×'; } }
+    ] });
+    // the calculator and the glass follow each other
+    var form = document.getElementById('up-f');
+    if (form) form.addEventListener('input', function (e) { if (e.isTrusted) { ins.ctl[0].sync(g('up-h', 8)); ins.ctl[1].sync(Math.round(calcShare())); } });
+    var f = 0, grains = [], CYCLE = 9;
+    stage(fig, function (ctx, W, H, t, dt) {
+      var hrs = ins.v.h, p = Math.max(0.02, Math.min(1, ins.v.s / 100));
+      f = STILL ? 1 : f + dt * ins.v.spd / CYCLE; if (f > 1.25) { f = 0; grains = []; }
+      var fe = Math.min(1, f), cx = W * 0.5, y0 = 18, y1 = H - 58, ym = (y0 + y1) / 2, L = ym - y0, hw = Math.min(L * 0.62, W * 0.2, 120);
+      // the glass: an outer line and a faint inner one
+      [[0, 0.85], [-5, 0.22]].forEach(function (k) {
+        var e = k[0]; ctx.strokeStyle = rgba(INK, k[1]); ctx.beginPath();
+        ctx.moveTo(cx - hw - e, y0 - e * 0.3); ctx.lineTo(cx + hw + e, y0 - e * 0.3); ctx.lineTo(cx + 3 + e * 0.2, ym); ctx.lineTo(cx + hw + e, y1 + e * 0.3); ctx.lineTo(cx - hw - e, y1 + e * 0.3); ctx.lineTo(cx - 3 - e * 0.2, ym); ctx.closePath(); ctx.stroke();
       });
-      // the mole itself
-      var d = depth(yr) + Math.sin(yr * 0.45) * 0.05, hx = X(yr), hy = gy + (d > 0 ? d * deep : d * H * 0.36);
-      ctx.fillStyle = rgba(INK, 0.95); ctx.beginPath(); ctx.arc(hx, hy, 3.2, 0, 7); ctx.fill();
-      text(ctx, String(Math.floor(yr)), W - 30, 24, rgba(INK, 0.9), 'right'); text(ctx, yr >= Y1 ? 'STILL DIGGING' : '', W - 30, 38, rgba(RED, 0.9), 'right');
-    });
+      ctx.strokeStyle = rgba(INK, 0.6); ctx.beginPath(); ctx.moveTo(cx - hw - 16, y0); ctx.lineTo(cx + hw + 16, y0); ctx.moveTo(cx - hw - 16, y1); ctx.lineTo(cx + hw + 16, y1); ctx.stroke();
+      // sand left above: a cone, so its height goes as the square root of what is left
+      var top = L * Math.sqrt(1 - fe);
+      if (top > 0.5) { var gr = ctx.createLinearGradient(0, ym - top, 0, ym); gr.addColorStop(0, rgba(INK, 0.5)); gr.addColorStop(1, rgba(INK, 0.8)); ctx.fillStyle = gr; ctx.beginPath(); ctx.moveTo(cx - hw * top / L, ym - top); ctx.lineTo(cx + hw * top / L, ym - top); ctx.lineTo(cx, ym); ctx.closePath(); ctx.fill(); }
+      function level(q) { return ym + L * Math.sqrt(1 - q); }
+      function pile(q0, q1, c, a) {
+        if (q1 <= q0) return; var A = level(q1), B = level(q0), wa = hw * (A - ym) / L, wb = hw * (B - ym) / L;
+        ctx.fillStyle = rgba(c, a); ctx.beginPath(); ctx.moveTo(cx - wa, A); ctx.lineTo(cx + wa, A); ctx.lineTo(cx + wb, B); ctx.lineTo(cx - wb, B); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = rgba(c, Math.min(1, a + 0.2)); ctx.beginPath(); ctx.moveTo(cx - wa, A); ctx.lineTo(cx + wa, A); ctx.stroke();
+      }
+      pile(0, Math.min(fe, p), INK, 0.62); pile(p, fe, RED, 0.95);
+      // grains falling through the neck, white while the wage is being earned, red after
+      if (fe < 1 && !STILL) for (var n = 0; n < 3; n++) grains.push({ x: cx + (Math.random() - 0.5) * 2.5, y: ym + 1, v: 40 + Math.random() * 30, red: fe >= p });
+      var surf = level(fe);
+      grains = grains.filter(function (q) { q.v += 900 * dt; q.y += q.v * dt; if (q.y >= surf) return false; ctx.fillStyle = q.red ? rgba(RED, 1) : rgba(INK, 0.95); ctx.fillRect(q.x - 0.7, q.y, 1.4, 2.2); return true; });
+      // the line where the wage is covered
+      var yp = level(p), wp = hw * (yp - ym) / L;
+      ctx.setLineDash([3, 4]); ctx.strokeStyle = rgba(INK, 0.6); ctx.beginPath(); ctx.moveTo(Math.max(4, cx - hw - 70), yp); ctx.lineTo(cx + wp, yp); ctx.stroke(); ctx.setLineDash([]);
+      if (cx - hw - 74 - ctx.measureText('WAGE COVERED').width > 4) text(ctx, 'WAGE COVERED', cx - hw - 74, yp - 6, rgba(INK, 0.75), 'right'); else text(ctx, 'WAGE COVERED', cx + wp + 10, yp + 4, rgba(INK, 0.85));
+      // the day as a ruler, the paid part white, the unpaid part red, a cursor at the hour
+      var rx0 = Math.max(20, W * 0.08), rx1 = W - Math.max(20, W * 0.08), ry = H - 24, X = function (q) { return rx0 + q * (rx1 - rx0); };
+      ctx.strokeStyle = rgba(INK, 0.35); ctx.beginPath(); ctx.moveTo(rx0, ry); ctx.lineTo(rx1, ry); ctx.stroke();
+      for (var hh = 0; hh <= hrs + 1e-6; hh += 0.5) { var big = Math.abs(hh % 1) < 1e-6, xx = X(hh / hrs); ctx.beginPath(); ctx.moveTo(xx, ry - (big ? 6 : 3)); ctx.lineTo(xx, ry); ctx.stroke(); if (big && (W > 520 || hh % 2 === 0)) text(ctx, String(hh), xx, ry + 15, rgba(INK, 0.55), 'center'); }
+      ctx.lineWidth = 3; ctx.strokeStyle = rgba(INK, 0.85); ctx.beginPath(); ctx.moveTo(X(0), ry); ctx.lineTo(X(Math.min(fe, p)), ry); ctx.stroke();
+      if (fe > p) { ctx.strokeStyle = rgba(RED, 1); ctx.beginPath(); ctx.moveTo(X(p), ry); ctx.lineTo(X(fe), ry); ctx.stroke(); }
+      ctx.lineWidth = 1; ctx.strokeStyle = rgba(INK, 0.9); ctx.beginPath(); ctx.moveTo(X(p), ry - 12); ctx.lineTo(X(p), ry + 3); ctx.stroke();
+      glowDot(ctx, X(fe), ry, 10, fe < p ? INK : RED, 0.9);
+      ins.set({ 'Hour of the day': [hm(hrs * fe), fe >= p], 'Working for': fe < p ? 'Your wage' : ['Nothing', true], 'Paid': hm(hrs * p), 'Unpaid': [hm(hrs * (1 - p)), true], 'Rate of surplus value': fmt((1 - p) / p * 100) + '%' });
+    }, { trail: 0.86 });
   };
 
-
+  /* ---------- the old mole: revolution works out of sight, then breaks the surface ---------- */
+  FIGS.mole = function (fig) {
+    var EV = [[1848, 'Europe 1848'], [1871, 'Paris Commune 1871'], [1905, 'Russia 1905'], [1918, 'October and after, 1917–19'], [1936, 'Spain 1936'], [1968, 'May 1968']];
+    var Y0 = 1840, Y1 = 2026, yr = Y0, hold = 0;
+    var ins = instrument(fig, { read: ['Year', 'Risings', 'Last rising', 'Underground for'], ctl: [
+      { type: 'range', key: 'spd', label: 'Speed', min: 0.25, max: 3, step: 0.25, value: 1, fmt: function (v) { return v + '×'; } },
+      { type: 'button', label: 'From 1840', on: function () { yr = Y0; hold = 0; } }
+    ] });
+    function depth(y) { var d = 1; for (var i = 0; i < EV.length; i++) { var k = Math.abs(y - EV[i][0]); if (k < 7) d = Math.min(d, -0.15 + k / 7 * 1.15); } return d + Math.sin(y * 0.45) * 0.05; }
+    stage(fig, function (ctx, W, H, t, dt) {
+      if (STILL) yr = Y1; else if (yr < Y1) yr += dt * ins.v.spd * (Y1 - Y0) / 22; else { hold += dt; if (hold > 6) { hold = 0; yr = Y0; } }
+      yr = Math.min(Y1, yr);
+      var gx0 = 24, gx1 = W - 24, gy = H * 0.5, X = function (y) { return gx0 + (y - Y0) / (Y1 - Y0) * (gx1 - gx0); }, deep = H * 0.3, up = function (d) { return gy + (d > 0 ? d * deep : d * H * 0.36); };
+      for (var k = 1; k <= 4; k++) { ctx.strokeStyle = rgba(INK, 0.07 + 0.02 * k); ctx.setLineDash([2, 6 + k * 2]); ctx.beginPath(); ctx.moveTo(gx0, gy + k * deep / 4); ctx.lineTo(gx1, gy + k * deep / 4); ctx.stroke(); }
+      ctx.setLineDash([]);
+      ctx.strokeStyle = rgba(INK, 0.8); ctx.beginPath(); ctx.moveTo(gx0, gy); ctx.lineTo(gx1, gy); ctx.stroke();
+      for (var y = 1840; y <= 2020; y += 20) { ctx.strokeStyle = rgba(INK, 0.45); ctx.beginPath(); ctx.moveTo(X(y), gy); ctx.lineTo(X(y), gy + 5); ctx.stroke(); text(ctx, String(y), X(y), H - 8, rgba(INK, 0.5), 'center'); }
+      ctx.lineWidth = 1.4; ctx.strokeStyle = rgba(INK, 0.7); ctx.beginPath();
+      for (var y2 = Y0; y2 <= yr; y2 += 0.25) { var py = up(depth(y2)); if (y2 === Y0) ctx.moveTo(X(y2), py); else ctx.lineTo(X(y2), py); }
+      ctx.stroke(); ctx.lineWidth = 1;
+      var risen = 0, lastR = null;
+      EV.forEach(function (e, i) {
+        if (yr < e[0]) return; risen++; lastR = e;
+        var x = X(e[0]), hgt = H * (0.2 + (i % 3) * 0.08), age = Math.min(1, (yr - e[0]) / 4);
+        ctx.strokeStyle = rgba(RED, 1); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, gy); ctx.lineTo(x, gy - hgt); ctx.stroke(); ctx.lineWidth = 1;
+        glowDot(ctx, x, gy - hgt, 14 - age * 8, RED, 1); glowDot(ctx, x, gy, 9, RED, 0.8);
+        var lab = e[1].toUpperCase(), over = x + 8 + ctx.measureText(lab).width > W - 8;
+        text(ctx, lab, over ? x - 8 : x + 8, gy - hgt + 4, rgba(INK, 0.85), over ? 'right' : 'left');
+      });
+      var hx = X(yr), hy = up(depth(yr));
+      glowDot(ctx, hx, hy, 12, INK, 0.9); ctx.fillStyle = rgba(INK, 1); ctx.beginPath(); ctx.arc(hx, hy, 2.6, 0, 7); ctx.fill();
+      ins.set({ 'Year': Math.floor(yr) + (yr >= Y1 ? ' · still digging' : ''), 'Risings': String(risen), 'Last rising': lastR ? lastR[1] : '–', 'Underground for': (lastR ? Math.max(0, Math.floor(yr - lastR[0])) : Math.floor(yr - Y0)) + ' years' });
+    }, { trail: 0.0 });
+  };
 
   /* ---------- chokepoints: one valve shuts and a pressure wave runs down every branch below it ---------- */
   FIGS.pressure = function (fig) {
-    var CYCLE = 9;
-    stage(fig, function (ctx, W, H, t) {
-      // a branching network: a trunk that splits three times
-      var nar = W < 640, GH = nar ? H * 0.6 : H, x0 = nar ? 20 : 40, x1 = nar ? W - 20 : Math.min(W * 0.66, W - 230), segs = [], lv = 4, cy = GH / 2;
+    var c = 0, ins = instrument(fig, { read: ['State', 'Branches stopped', 'Wave front', 'Valve at'], ctl: [
+      { type: 'range', key: 'lv', label: 'Valve at level', min: 1, max: 3, step: 1, value: 1, fmt: String },
+      { type: 'range', key: 'spd', label: 'Speed', min: 0.25, max: 3, step: 0.25, value: 1, fmt: function (v) { return v + '×'; } }
+    ] });
+    stage(fig, function (ctx, W, H, t, dt) {
+      c = STILL ? 0.62 : (c + dt * ins.v.spd / 9) % 1;
+      var x0 = 24, x1 = W - 24, segs = [], lv = 4, cy = H / 2;
       (function grow(x, y, d, spread, parent) {
         var nx = x + (x1 - x0) / lv; if (d >= lv) return;
-        [-1, 1].forEach(function (k, j) {
-          var ny = d === 0 && j === 1 ? null : y + k * spread;
-          if (ny === null) return;
-          var sg = { x: x, y: y, nx: nx, ny: d === 0 ? y : ny, d: d, parent: parent };
-          segs.push(sg); grow(nx, sg.ny, d + 1, d === 0 ? spread : spread / 2, sg);
-        });
-      })(x0, cy, 0, GH * 0.24, null);
-      var shut = segs[1] || segs[0];   // the valve sits where the first split begins
-      var c = STILL ? 0.7 : (t % CYCLE) / CYCLE, closed = c > 0.3 && c < 0.92, front = closed ? (c - 0.3) / 0.35 : 0;
+        (d === 0 ? [0] : [-1, 1]).forEach(function (k) { var sg = { x: x, y: y, nx: nx, ny: y + k * spread, d: d, parent: parent }; segs.push(sg); grow(nx, sg.ny, d + 1, d === 0 ? H * 0.24 : spread / 2, sg); });
+      })(x0, cy, 0, 0, null);
+      var lvl = Math.round(ins.v.lv), shut = segs.filter(function (s) { return s.d === lvl; })[0] || segs[1];
+      var closed = c > 0.25 && c < 0.92, front = closed ? Math.min(1, (c - 0.25) / 0.4) : 0;
       function below(sg) { for (var p = sg; p; p = p.parent) if (p === shut) return true; return false; }
+      var stopped = 0;
       segs.forEach(function (sg) {
-        var hit = closed && below(sg), dd = sg.d - shut.d, reached = hit && front * (lv - shut.d) >= dd;
-        ctx.strokeStyle = reached ? rgba(RED, 0.9) : rgba(INK, 0.55); ctx.lineWidth = reached ? 1.6 : 1;
-        ctx.beginPath(); ctx.moveTo(sg.x, sg.y); ctx.lineTo(sg.nx, sg.ny); ctx.stroke();
-        // the flow: dashes moving along, stopped where the wave has passed
-        if (!reached) {
-          var L = Math.hypot(sg.nx - sg.x, sg.ny - sg.y), off = (t * 40) % 14;
-          ctx.fillStyle = rgba(INK, 0.8);
-          for (var u = off; u < L; u += 14) { var q = u / L; ctx.fillRect(sg.x + (sg.nx - sg.x) * q - 1, sg.y + (sg.ny - sg.y) * q - 1, 2, 2); }
-        }
+        var hit = below(sg), dd = sg.d - shut.d, reached = closed && hit && front * (lv - shut.d) >= dd;
+        if (reached) stopped++;
+        ctx.strokeStyle = reached ? rgba(RED, 0.95) : rgba(INK, 0.5); ctx.lineWidth = reached ? 1.8 : 1;
+        ctx.beginPath(); ctx.moveTo(sg.x, sg.y); ctx.lineTo(sg.nx, sg.ny); ctx.stroke(); ctx.lineWidth = 1;
+        var L = Math.hypot(sg.nx - sg.x, sg.ny - sg.y);
+        if (!reached) { var off = (t * 46) % 16; ctx.fillStyle = rgba(INK, 0.95); for (var u = off; u < L; u += 16) { var q = u / L; ctx.fillRect(sg.x + (sg.nx - sg.x) * q - 1, sg.y + (sg.ny - sg.y) * q - 1, 2.2, 2.2); } }
+        else { var fq = Math.min(1, front * (lv - shut.d) - dd); if (fq > 0 && fq < 1) glowDot(ctx, sg.x + (sg.nx - sg.x) * fq, sg.y + (sg.ny - sg.y) * fq, 12, RED, 1); }
+        if (sg.d === lv - 1) { ctx.strokeStyle = rgba(reached ? RED : INK, reached ? 0.9 : 0.6); ctx.beginPath(); ctx.arc(sg.nx, sg.ny, 3, 0, 7); ctx.stroke(); }
       });
-      // the valve
       var vx = shut.x + (shut.nx - shut.x) * 0.15, vy = shut.y + (shut.ny - shut.y) * 0.15;
-      ctx.strokeStyle = closed ? rgba(RED, 1) : rgba(INK, 0.8); ctx.beginPath(); ctx.arc(vx, vy, 7, 0, 7); ctx.stroke();
+      if (closed) glowDot(ctx, vx, vy, 18, RED, 0.9);
+      ctx.strokeStyle = closed ? rgba(RED, 1) : rgba(INK, 0.85); ctx.beginPath(); ctx.arc(vx, vy, 7, 0, 7); ctx.stroke();
       ctx.beginPath(); if (closed) { ctx.moveTo(vx - 4, vy - 4); ctx.lineTo(vx + 4, vy + 4); ctx.moveTo(vx + 4, vy - 4); ctx.lineTo(vx - 4, vy + 4); } else { ctx.moveTo(vx - 5, vy); ctx.lineTo(vx + 5, vy); } ctx.stroke();
-      var x = nar ? 16 : x1 + 50, oy = nar ? GH - 10 : 0;
-      text(ctx, closed ? 'ONE SECTOR STOPS' : 'PRODUCTION FLOWING', x, oy + 44, closed ? rgba(RED, 1) : rgba(INK, 0.8));
-      text(ctx, closed ? 'Everything that depends on it' : 'Each pipe feeds the ones after it.', x, oy + 62, rgba(INK, 0.55));
-      if (closed) text(ctx, 'stops in turn, branch by branch.', x, oy + 76, rgba(INK, 0.55));
-      text(ctx, 'The map below measures how far', x, H - 58, rgba(INK, 0.6)); text(ctx, 'that wave runs, in dollars a week.', x, H - 44, rgba(INK, 0.6));
-    });
+      text(ctx, 'INPUT', x0, cy - 12, rgba(INK, 0.6)); text(ctx, 'FINAL USE', x1, 16, rgba(INK, 0.6), 'right');
+      ins.set({ 'State': closed ? ['One sector stopped', true] : 'Flowing', 'Branches stopped': stopped + ' of ' + segs.length, 'Wave front': closed ? Math.round(front * 100) + '%' : '–', 'Valve at': 'Level ' + lvl + ' of 3' });
+    }, { trail: 0.8 });
   };
 
-  /* ---------- capital: the heavy pull in the light, and the mass gathers into a few bodies ---------- */
+  /* ---------- capital: the heavy pull in the light until a few bodies hold most of the mass ---------- */
   FIGS.gravity = function (fig) {
-    var P = [], real = parseFloat(fig.getAttribute('data-top') || '0');
-    function reset(W, H) { var bw = W < 640 ? W : W * 0.62, bh = W < 640 ? H * 0.62 : H; P = []; for (var i = 0; i < 140; i++) { var m = Math.pow(Math.random(), 1.6) * 2.5 + 1; P.push({ x: 30 + Math.random() * (bw - 60), y: 20 + Math.random() * (bh - 40), vx: (Math.random() - 0.5) * 6, vy: (Math.random() - 0.5) * 6, m: m }); } }
-    stage(fig, function (ctx, W, H, t, dt, st) {
-      if (st.resized || !P.length) { reset(W, H); st.resized = false; }
-      if (STILL) { for (var s = 0; s < 2000 && !st.done; s++) step(0.03); } else if (!st.done) step(dt); else { P.forEach(function (p) { p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= 0.99; p.vy *= 0.99; }); }
-      function step(h) {
-        var big = P.slice().sort(function (a, b) { return b.m - a.m; }).slice(0, 8);
-        P.forEach(function (p) {
-          big.forEach(function (b) { if (b === p) return; var dx = b.x - p.x, dy = b.y - p.y, d2 = dx * dx + dy * dy + 60; var f = 5 * b.m / d2 / Math.sqrt(d2); p.vx += dx * f * h * 60; p.vy += dy * f * h * 60; });
-          p.vx *= 0.995; p.vy *= 0.995; p.x += p.vx * h; p.y += p.vy * h;
-        });
-        // merge until the ten largest hold what the ten largest S&P 500 firms hold today, then stop there
-        var tot0 = 0, ms0 = P.map(function (p) { tot0 += p.m; return p.m; }).sort(function (a, b) { return b - a; });
-        var top0 = ms0.slice(0, 10).reduce(function (a, b) { return a + b; }, 0) / tot0;
-        if (real && top0 >= real / 100) { st.done = true; return; }
-        for (var i = 0; i < P.length; i++) for (var j = i + 1; j < P.length; j++) {
-          var a = P[i], b = P[j]; if (!a || !b) continue; var r = Math.sqrt(a.m) + Math.sqrt(b.m);
-          if ((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y) < r * r) { var big2 = a.m >= b.m ? a : b, sm = big2 === a ? b : a; big2.vx = (big2.vx * big2.m + sm.vx * sm.m) / (big2.m + sm.m); big2.vy = (big2.vy * big2.m + sm.vy * sm.m) / (big2.m + sm.m); big2.m += sm.m; P[P.indexOf(sm)] = null; }
-        }
-        P = P.filter(Boolean);
-      }
-      var tot = P.reduce(function (a, p) { return a + p.m; }, 0), ms = P.map(function (p) { return p.m; }).sort(function (a, b) { return b - a; });
-      var top = ms.slice(0, 10).reduce(function (a, b) { return a + b; }, 0) / tot;
-      if (!STILL && (st.done || top > 0.9)) { st.hold = (st.hold || 0) + dt; if (st.hold > 9) { st.hold = 0; st.done = false; reset(W, H); } }
-      var nar = W < 640, box = nar ? W : W * 0.62, BH = nar ? H * 0.62 : H;
-      ctx.strokeStyle = rgba(INK, 0.25); ctx.strokeRect(10, 10, box - 20, BH - 20);
-      P.forEach(function (p, i) {
-        var r = Math.max(1, Math.sqrt(p.m) * 1.6), isTop = p.m >= ms[Math.min(9, ms.length - 1)];
-        ctx.fillStyle = isTop ? rgba(RED, 0.9) : rgba(INK, 0.75); ctx.beginPath(); ctx.arc(Math.max(12, Math.min(box - 12, p.x)), Math.max(12, Math.min(BH - 12, p.y)), r, 0, 7); ctx.fill();
+    var real = parseFloat(fig.getAttribute('data-top') || '0'), P = [], merges = 0, done = false, hold = 0, W0 = 0, H0 = 0;
+    var ins = instrument(fig, { read: ['Held by the ten largest', 'Bodies', 'Mergers', 'S&P 500 today'], ctl: [
+      { type: 'range', key: 'n', label: 'Bodies', min: 80, max: 400, step: 20, value: 180, fmt: String, on: function () { reset(); } },
+      { type: 'range', key: 'g', label: 'Pull', min: 0.5, max: 3, step: 0.25, value: 1, fmt: function (v) { return v + '×'; } },
+      { type: 'toggle', key: 'stop', label: 'Stop at today’s share', value: true, on: function (v) { if (!v) done = false; } },
+      { type: 'button', label: 'Start again', on: function () { reset(); } }
+    ] });
+    function reset() { P = []; merges = 0; done = false; hold = 0; for (var i = 0; i < ins.v.n; i++) { var m = Math.pow(Math.random(), 1.6) * 2.5 + 1, a = Math.random() * 6.283, r = Math.sqrt(Math.random()); P.push({ x: W0 / 2 + Math.cos(a) * r * W0 * 0.46, y: H0 / 2 + Math.sin(a) * r * H0 * 0.44, vx: -Math.sin(a) * 6, vy: Math.cos(a) * 6, m: m }); } }
+    function share() { var tot = 0, ms = P.map(function (p) { tot += p.m; return p.m; }).sort(function (a, b) { return b - a; }); return { top: ms.slice(0, 10).reduce(function (a, b) { return a + b; }, 0) / tot, cut: ms[Math.min(9, ms.length - 1)] }; }
+    function step(h) {
+      var big = P.slice().sort(function (a, b) { return b.m - a.m; }).slice(0, 10), G = 5 * ins.v.g;
+      P.forEach(function (p) {
+        big.forEach(function (b) { if (b === p) return; var dx = b.x - p.x, dy = b.y - p.y, d2 = dx * dx + dy * dy + 80; var f = G * b.m / d2 / Math.sqrt(d2); p.vx += dx * f * h * 60; p.vy += dy * f * h * 60; });
+        p.vx *= 0.996; p.vy *= 0.996; p.x += p.vx * h; p.y += p.vy * h;
+        if (p.x < 6 || p.x > W0 - 6) { p.vx *= -0.6; p.x = Math.max(6, Math.min(W0 - 6, p.x)); } if (p.y < 6 || p.y > H0 - 6) { p.vy *= -0.6; p.y = Math.max(6, Math.min(H0 - 6, p.y)); }
       });
-      var x = nar ? 16 : box + 30, oy = nar ? BH - 14 : 0;
-      text(ctx, 'HELD BY THE TEN LARGEST', x, oy + 44, rgba(INK, 0.62));
-      ctx.font = '30px Monogrid, ui-monospace, monospace'; text(ctx, Math.round(top * 100) + '%', x, oy + 78, rgba(RED, 1)); ctx.font = '11px Monogrid, ui-monospace, monospace';
-      text(ctx, st.done ? 'WHERE THE S&P 500 IS TODAY' : P.length + ' BODIES LEFT', x, oy + 98, st.done ? rgba(RED, 0.9) : rgba(INK, 0.6));
-      if (real) { text(ctx, 'S&P 500 TODAY', x, oy + 140, rgba(INK, 0.62)); text(ctx, Math.round(real) + '% of profit in the top ten', x, oy + 156, rgba(INK, 0.9)); }
-      if (!nar) text(ctx, 'Red: the ten heaviest.', x, H - 40, rgba(INK, 0.6));
-    });
+      if (ins.v.stop && real && share().top >= real / 100) { done = true; return; }
+      for (var i = 0; i < P.length; i++) for (var j = i + 1; j < P.length; j++) {
+        var a = P[i], b = P[j]; if (!a || !b) continue; var r = Math.sqrt(a.m) + Math.sqrt(b.m);
+        if ((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y) < r * r) { var B = a.m >= b.m ? a : b, S = B === a ? b : a; B.vx = (B.vx * B.m + S.vx * S.m) / (B.m + S.m); B.vy = (B.vy * B.m + S.vy * S.m) / (B.m + S.m); B.m += S.m; P[P.indexOf(S)] = null; merges++; }
+      }
+      P = P.filter(Boolean);
+    }
+    stage(fig, function (ctx, W, H, t, dt, st) {
+      if (st.resized || !P.length) { W0 = W; H0 = H; reset(); st.resized = false; }
+      if (STILL) { for (var s = 0; s < 3000 && !done; s++) step(0.03); } else if (!done) step(dt); else { P.forEach(function (p) { p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= 0.99; p.vy *= 0.99; }); hold += dt; if (hold > 10) reset(); }
+      var sh = share();
+      if (!ins.v.stop && sh.top > 0.92) { hold += dt; if (hold > 4) reset(); }
+      ctx.strokeStyle = rgba(INK, 0.06); for (var k = 1; k <= 4; k++) { ctx.beginPath(); ctx.ellipse(W / 2, H / 2, W * 0.12 * k, H * 0.11 * k, 0, 0, 7); ctx.stroke(); }
+      P.forEach(function (p) {
+        var r = Math.max(1, Math.sqrt(p.m) * 1.5), top = p.m >= sh.cut;
+        if (top) glowDot(ctx, p.x, p.y, r * 4 + 4, RED, 0.5);
+        ctx.fillStyle = top ? rgba(RED, 1) : rgba(INK, 0.85); ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 7); ctx.fill();
+      });
+      ins.set({ 'Held by the ten largest': [Math.round(sh.top * 100) + '%' + (done ? ' · where we are' : ''), true], 'Bodies': fmt(P.length), 'Mergers': fmt(merges), 'S&P 500 today': real ? Math.round(real) + '% in the top ten' : '–' });
+    }, { trail: 0.9 });
   };
-
-
 
   /* ---------- the archive: every text a star whose light is still arriving ---------- */
   FIGS.stars = function (fig) {
-    var years = (fig.getAttribute('data-years') || '').split(',').map(Number).filter(Boolean), S = [];
+    var years = (fig.getAttribute('data-years') || '').split(',').map(Number).filter(function (y) { return y; }).sort(function (a, b) { return a - b; }), S = [], tt = 0;
+    var ins = instrument(fig, { read: ['Texts', 'Oldest', 'Newest', 'Median age'], ctl: [
+      { type: 'range', key: 'spd', label: 'Speed of light', min: 0.25, max: 3, step: 0.25, value: 1, fmt: function (v) { return v + '×'; } }
+    ] });
+    var now = new Date().getFullYear(), med = years.length ? now - years[Math.floor(years.length / 2)] : 0;
     stage(fig, function (ctx, W, H, t, dt, st) {
-      var Y0 = 1780, Y1 = 2026, x0 = 40, x1 = W - 120, X = function (y) { return x0 + (Math.max(Y0, y) - Y0) / (Y1 - Y0) * (x1 - x0); }, ox = W - 70, oy = H / 2;
-      if (st.resized || !S.length) { S = years.map(function (y, i) { var r = Math.sin(i * 91.7) * 43758.5; r -= Math.floor(r); return { y: y, x: X(y), sy: 24 + r * (H - 60), ph: r }; }); st.resized = false; }
-      // the year axis
-      ctx.strokeStyle = rgba(INK, 0.3); ctx.beginPath(); ctx.moveTo(x0, H - 16); ctx.lineTo(x1, H - 16); ctx.stroke();
-      [1800, 1850, 1900, 1950, 2000].forEach(function (y) { text(ctx, String(y), X(y), H - 4, rgba(INK, 0.6), 'center'); });
-      text(ctx, 'EARLIER', x0, H - 4, rgba(INK, 0.6));
+      tt += dt * ins.v.spd;
+      var Y0 = 1780, x0 = 30, x1 = W - 110, X = function (y) { return x0 + (Math.max(Y0, y) - Y0) / (now - Y0) * (x1 - x0); }, ox = W - 56, oy = H / 2;
+      if (st.resized || !S.length) { S = years.map(function (y, i) { var r = Math.sin(i * 91.7) * 43758.5; r -= Math.floor(r); return { y: y, x: X(y), sy: 20 + r * (H - 56), ph: r }; }); st.resized = false; }
+      ctx.strokeStyle = rgba(INK, 0.3); ctx.beginPath(); ctx.moveTo(x0, H - 18); ctx.lineTo(x1, H - 18); ctx.stroke();
+      [1800, 1850, 1900, 1950, 2000].forEach(function (y) { ctx.beginPath(); ctx.moveTo(X(y), H - 22); ctx.lineTo(X(y), H - 18); ctx.stroke(); text(ctx, String(y), X(y), H - 4, rgba(INK, 0.5), 'center'); });
+      text(ctx, 'EARLIER', x0, H - 4, rgba(INK, 0.5));
       S.forEach(function (s) {
-        ctx.strokeStyle = rgba(INK, 0.06); ctx.beginPath(); ctx.moveTo(s.x, s.sy); ctx.lineTo(ox, oy); ctx.stroke();
-        var q = ((t * 0.12 + s.ph) % 1); if (STILL) q = s.ph;
-        var px = s.x + (ox - s.x) * q, py = s.sy + (oy - s.sy) * q;
-        ctx.fillStyle = rgba(RED, 0.75); ctx.fillRect(px - 0.8, py - 0.8, 1.8, 1.8);
-        ctx.fillStyle = rgba(INK, 0.85); ctx.fillRect(s.x - 1, s.sy - 1, 2, 2);
+        ctx.strokeStyle = rgba(INK, 0.05); ctx.beginPath(); ctx.moveTo(s.x, s.sy); ctx.lineTo(ox, oy); ctx.stroke();
+        var q = STILL ? s.ph : (tt * 0.12 + s.ph) % 1, px = s.x + (ox - s.x) * q, py = s.sy + (oy - s.sy) * q;
+        ctx.fillStyle = rgba(RED, 0.95); ctx.fillRect(px - 1, py - 1, 2, 2);
+        ctx.fillStyle = rgba(INK, 0.9); ctx.fillRect(s.x - 1, s.sy - 1, 2.2, 2.2);
       });
-      ctx.strokeStyle = rgba(INK, 0.9); ctx.beginPath(); ctx.arc(ox, oy, 8, 0, 7); ctx.stroke(); ctx.beginPath(); ctx.moveTo(ox + 8, oy); ctx.lineTo(ox + 22, oy); ctx.stroke();
-      text(ctx, 'YOU,', ox - 10, oy + 26, rgba(INK, 0.8)); text(ctx, 'READING', ox - 10, oy + 38, rgba(INK, 0.8));
-      text(ctx, years.length + ' TEXTS · STILL ARRIVING', x0, 18, rgba(INK, 0.6));
-    });
+      glowDot(ctx, ox, oy, 26, RED, 0.35); ctx.strokeStyle = rgba(INK, 0.95); ctx.beginPath(); ctx.arc(ox, oy, 8, 0, 7); ctx.stroke();
+      text(ctx, 'YOU, READING', ox + 4, oy + 26, rgba(INK, 0.8), 'center');
+      ins.set({ 'Texts': fmt(years.length), 'Oldest': years.length ? (years[0] < 0 ? -years[0] + ' BC' : String(years[0])) : '–', 'Newest': years.length ? String(years[years.length - 1]) : '–', 'Median age': fmt(med) + ' years' });
+    }, { trail: 0.88 });
   };
 
-  /* ---------- a writer as a comet: bright where they wrote most, with a tail of what came out after their death ---------- */
+  /* ---------- a writer as a comet: brightest where they wrote most, with a tail of what came out after their death ---------- */
   FIGS.comet = function (fig) {
-    var born = +fig.getAttribute('data-born'), died = +fig.getAttribute('data-died'), raw = (fig.getAttribute('data-n') || '').split(','), N = {}, peak = [0, 0], last = died;
-    raw.forEach(function (kv) { var a = kv.split(':'); if (a.length === 2) { N[+a[0]] = +a[1]; if (+a[1] > peak[1]) peak = [+a[0], +a[1]]; last = Math.max(last, +a[0]); } });
-    var CYCLE = 12;
-    stage(fig, function (ctx, W, H, t) {
-      var nar = W < 640, GH = nar ? H * 0.62 : H, Y0 = born - 2, Y1 = Math.max(died + 10, last + 2), x0 = nar ? 16 : 30, x1 = nar ? W - 16 : W - 200, X = function (y) { return x0 + (y - Y0) / (Y1 - Y0) * (x1 - x0); };
-      var yr = STILL ? Y1 : Y0 + Math.min(1, (t % (CYCLE + 3)) / CYCLE) * (Y1 - Y0);
-      var path = function (y) { var q = (y - Y0) / (Y1 - Y0); return GH * 0.78 - Math.sin(q * Math.PI) * GH * 0.5; };
-      ctx.strokeStyle = rgba(INK, 0.3); ctx.beginPath(); ctx.moveTo(x0, GH - 22); ctx.lineTo(x1, GH - 22); ctx.stroke();
-      [born, died].forEach(function (y, i) { ctx.beginPath(); ctx.moveTo(X(y), GH - 26); ctx.lineTo(X(y), GH - 18); ctx.stroke(); text(ctx, (i ? 'DIED ' : 'BORN ') + y, X(y), GH - 6, rgba(INK, 0.55), 'center'); });
-      ctx.setLineDash([2, 4]); ctx.beginPath(); for (var y = Y0; y <= Y1; y += 0.5) { if (y === Y0) ctx.moveTo(X(y), path(y)); else ctx.lineTo(X(y), path(y)); } ctx.stroke(); ctx.setLineDash([]);
-      // what they wrote, year by year, glowing along the path
-      for (var y = Math.ceil(Y0); y <= yr; y++) {
-        var n = N[y] || 0; if (!n) continue;
-        var r = Math.min(26, Math.sqrt(n) * 2.2), after = y > died;
-        ctx.fillStyle = after ? rgba(RED, 0.75) : rgba(INK, Math.min(0.9, 0.2 + n / peak[1] * 0.7));
-        ctx.beginPath(); ctx.arc(X(y), path(y), after ? 1.8 : Math.max(1.2, r * 0.35), 0, 7); ctx.fill();
-      }
-      // the head
-      var alive = yr <= died, hx = X(Math.min(yr, Y1)), hy = path(Math.min(yr, Y1)), nn = N[Math.floor(yr)] || 0;
+    var born = +fig.getAttribute('data-born'), died = +fig.getAttribute('data-died'), N = {}, peak = [0, 0], last = died, after = 0;
+    var first = 0, lastw = 0; (fig.getAttribute('data-n') || '').split(',').forEach(function (kv) { var a = kv.split(':'); if (a.length === 2) { N[+a[0]] = +a[1]; if (+a[1] > peak[1]) peak = [+a[0], +a[1]]; last = Math.max(last, +a[0]); if (+a[0] > died) after += +a[1]; if (+a[0] <= died) { if (!first || +a[0] < first) first = +a[0]; lastw = Math.max(lastw, +a[0]); } } });
+    var ins = instrument(fig, { read: ['Year', 'Items that year', 'Brightest', 'Writing life'], ctl: [
+      { type: 'range', key: 'spd', label: 'Speed', min: 0.25, max: 3, step: 0.25, value: 1, fmt: function (v) { return v + '×'; } }
+    ] });
+    var Y0 = born - 2, Y1 = Math.max(died + 10, last + 2), yr = Y0, hold = 0, dust = [];
+    stage(fig, function (ctx, W, H, t, dt) {
+      if (STILL) yr = Y1; else if (yr < Y1) yr += dt * ins.v.spd * (Y1 - Y0) / 12; else { hold += dt; if (hold > 4) { hold = 0; yr = Y0; dust = []; } }
+      yr = Math.min(Y1, yr);
+      var x0 = 20, x1 = W - 20, X = function (y) { return x0 + (y - Y0) / (Y1 - Y0) * (x1 - x0); }, path = function (y) { var q = (y - Y0) / (Y1 - Y0); return H * 0.8 - Math.sin(q * Math.PI) * H * 0.55; };
+      ctx.strokeStyle = rgba(INK, 0.3); ctx.beginPath(); ctx.moveTo(x0, H - 22); ctx.lineTo(x1, H - 22); ctx.stroke();
+      [[born, 'BORN '], [died, 'DIED ']].forEach(function (b) { ctx.beginPath(); ctx.moveTo(X(b[0]), H - 26); ctx.lineTo(X(b[0]), H - 18); ctx.stroke(); text(ctx, b[1] + b[0], X(b[0]), H - 6, rgba(INK, 0.6), 'center'); });
+      ctx.setLineDash([2, 5]); ctx.strokeStyle = rgba(INK, 0.25); ctx.beginPath(); for (var y = Y0; y <= Y1; y += 0.5) { if (y === Y0) ctx.moveTo(X(y), path(y)); else ctx.lineTo(X(y), path(y)); } ctx.stroke(); ctx.setLineDash([]);
+      for (var y2 = Math.ceil(Y0); y2 <= yr; y2++) { var n = N[y2] || 0; if (!n) continue; var aft = y2 > died; ctx.fillStyle = aft ? rgba(RED, 0.9) : rgba(INK, Math.min(0.95, 0.25 + n / peak[1] * 0.7)); ctx.beginPath(); ctx.arc(X(y2), path(y2), aft ? 2 : Math.max(1.2, Math.min(9, Math.sqrt(n) * 0.8)), 0, 7); ctx.fill(); }
+      var alive = yr <= died, hx = X(yr), hy = path(yr), nn = N[Math.floor(yr)] || 0;
       if (alive) {
-        var g = ctx.createRadialGradient(hx, hy, 0, hx, hy, 6 + Math.sqrt(nn) * 3);
-        g.addColorStop(0, rgba(INK, 0.95)); g.addColorStop(1, rgba(INK, 0));
-        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(hx, hy, 6 + Math.sqrt(nn) * 3, 0, 7); ctx.fill();
+        glowDot(ctx, hx, hy, 10 + Math.sqrt(nn) * 3, INK, 0.95);
+        if (!STILL) for (var k = 0; k < 2 + Math.min(6, nn / 20); k++) dust.push({ x: hx, y: hy, vx: -20 - Math.random() * 40, vy: (Math.random() - 0.5) * 30 - 10, a: 1 });
       }
-      var x = nar ? 16 : x1 + 30, oy = nar ? GH + 2 : 0;
-      text(ctx, 'YEAR', x, oy + 44, rgba(INK, 0.62)); ctx.font = '26px Monogrid, ui-monospace, monospace'; text(ctx, String(Math.floor(yr)), x, oy + 74, alive ? rgba(INK, 0.95) : rgba(RED, 1)); ctx.font = '11px Monogrid, ui-monospace, monospace';
-      text(ctx, alive ? (nn ? nn + ' ITEMS THIS YEAR' : '') : 'AFTER DEATH: THE TAIL', x, oy + 92, alive ? rgba(INK, 0.6) : rgba(RED, 0.9));
-      if (peak[1]) { text(ctx, 'BRIGHTEST', x, oy + 130, rgba(INK, 0.62)); text(ctx, peak[0] + ' · ' + peak[1] + ' items', x, oy + 146, rgba(INK, 0.9)); }
-      text(ctx, 'Red: published after death.', x, H - 40, rgba(INK, 0.6));
-    });
+      dust = dust.filter(function (d) { d.x += d.vx * dt; d.y += d.vy * dt; d.a -= dt * 0.7; if (d.a <= 0) return false; ctx.fillStyle = rgba(INK, d.a * 0.6); ctx.fillRect(d.x, d.y, 1.4, 1.4); return true; });
+      ins.set({ 'Year': [String(Math.floor(yr)), !alive], 'Items that year': alive ? fmt(nn) : (N[Math.floor(yr)] ? [fmt(N[Math.floor(yr)]) + ' after death', true] : '–'), 'Brightest': peak[1] ? peak[0] + ' · ' + fmt(peak[1]) + ' items' : '–', 'Writing life': first ? first + '–' + lastw + ' · ' + (lastw - first + 1) + ' years' : '–' });
+    }, { trail: 0.9 });
   };
-
-
 
   Array.prototype.forEach.call(document.querySelectorAll('[data-fig]'), function (f) {
-    var k = f.getAttribute('data-fig'); if (FIGS[k] && getComputedStyle(f).display !== 'none') FIGS[k](f);
+    var k = f.getAttribute('data-fig'); if (FIGS[k] && getComputedStyle(f).display !== 'none' && !f.hasAttribute('data-on')) { f.setAttribute('data-on', ''); FIGS[k](f); }
   });
 })();

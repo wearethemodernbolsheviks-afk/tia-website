@@ -318,7 +318,7 @@ html .sh-wrap .s-path li a:hover .s-pt { color: var(--c) !important; }
 .sh-wrap .s-art img { left: 50%; top: 50%; width: 118%; transform: translate(-50%, -50%); }
 
 /* the corner animation: the Sun and the Earth through the galaxy */
-.sh-wrap .s-art canvas.s-orbit { position: absolute; inset: 0; width: 100%; height: 100%; display: block; filter: drop-shadow(-0.6px 0 rgba(255, 30, 60, 0.5)) drop-shadow(0.6px 0 rgba(30, 220, 255, 0.4)); }
+.sh-wrap .s-art canvas.s-orbit { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .sh-wrap .s-yr { position: absolute; right: 16px; top: 14px; font: 400 11px/1.4 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--mid); text-align: right; }
 .sh-wrap .s-yr b { display: block; font-weight: 400; font-size: 18px; letter-spacing: 0.02em; color: var(--ink); }
 
@@ -335,7 +335,7 @@ html .sh-wrap .s-path li a:hover .s-pt { color: var(--c) !important; }
 /* figures that move, one per section (Communist Palantir only for now) */
 .s-figx { display: none; }
 html[data-theme="palantir"] .s-figx { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0 0 30px; border-top: 1px solid var(--pen); border-bottom: 1px solid var(--hair); }
-.s-figx canvas { display: block; width: 100%; height: 300px; filter: drop-shadow(-0.6px 0 rgba(255, 30, 60, 0.5)) drop-shadow(0.6px 0 rgba(30, 220, 255, 0.4)); }
+.s-figx canvas { display: block; width: 100%; height: 300px; }
 .s-figx figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; padding: 10px 0 14px; border-top: 1px solid var(--hair); font: 400 12px/1.4 var(--mono); }
 .s-figx figcaption b { color: var(--red); font-weight: 400; letter-spacing: 0.14em; font-size: 11px; }
 .s-figx figcaption span { color: var(--ink); text-transform: uppercase; letter-spacing: 0.1em; font-size: 11px; }
@@ -349,4 +349,42 @@ html[data-theme="palantir"] .s-sundial { display: block; position: fixed; z-inde
 
 .sh-wrap .s-au-plate .s-fl { position: absolute; left: 0; right: 0; bottom: -26px; text-align: center; font: 400 11px/1 var(--mono); letter-spacing: 0.2em; color: var(--mid); }
 
-@media (max-width: 640px) { html[data-theme="palantir"] .s-figx canvas { height: 440px; } }
+
+/* ===== instruments: a strip of live read-outs over each figure, controls under it ===== */
+.s-figx .s-ins { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); border-bottom: 1px solid var(--hair, rgba(241,238,234,0.2)); }
+.s-figx .s-ro { display: flex; flex-direction: column; gap: 8px; padding: 12px 16px 13px; border-left: 1px solid var(--hair, rgba(241,238,234,0.2)); min-width: 0; }
+.s-figx .s-ro:first-child { border-left: 0; padding-left: 0; }
+.s-figx .s-ro span { font: 400 11px/1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: rgba(241, 238, 234, 0.6); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.s-figx .s-ro b { font: 400 18px/1.1 var(--mono); font-weight: 400; letter-spacing: 0.01em; color: #F1EEEA; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  text-shadow: -0.5px 0 rgba(255, 40, 70, 0.4), 0.5px 0 rgba(40, 220, 255, 0.35); }
+.s-figx .s-ro b.s-r { color: #FF2A2A; }
+.s-figx canvas { background: #000000; }
+.s-figx .s-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; padding: 12px 0; border-top: 1px solid var(--hair, rgba(241,238,234,0.2)); }
+.s-figx .s-ctl label { display: inline-flex; align-items: center; gap: 10px; font: 400 11px/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: rgba(241, 238, 234, 0.7); }
+.s-figx .s-ctl output { min-width: 3.4em; font: 400 13px/1 var(--mono); letter-spacing: 0.02em; color: #F1EEEA; font-variant-numeric: tabular-nums; }
+.s-figx .s-ctl input[type="range"] { -webkit-appearance: none; appearance: none; width: 130px; height: 18px; background: transparent; cursor: pointer; margin: 0; }
+.s-figx .s-ctl input[type="range"]::-webkit-slider-runnable-track { height: 1px; background: rgba(241, 238, 234, 0.45); }
+.s-figx .s-ctl input[type="range"]::-moz-range-track { height: 1px; background: rgba(241, 238, 234, 0.45); }
+.s-figx .s-ctl input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 9px; height: 15px; margin-top: -7px; background: #FF2A2A; border: 0; border-radius: 0; box-shadow: 0 0 10px rgba(255, 42, 42, 0.7); }
+.s-figx .s-ctl input[type="range"]::-moz-range-thumb { width: 9px; height: 15px; background: #FF2A2A; border: 0; border-radius: 0; box-shadow: 0 0 10px rgba(255, 42, 42, 0.7); }
+.s-figx .s-ctl input[type="range"]:focus-visible { outline: 1px dashed #FF2A2A; outline-offset: 4px; }
+.s-figx .s-ctl button { height: 30px; padding: 0 12px; background: none; color: rgba(241, 238, 234, 0.85); border: 1px solid rgba(241, 238, 234, 0.3); border-radius: 0 !important;
+  font: 400 11px/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; }
+.s-figx .s-ctl button:hover { border-color: #F1EEEA; color: #F1EEEA; }
+.s-figx .s-ctl button[aria-pressed="true"] { border-color: #FF2A2A; color: #FF2A2A; box-shadow: inset 0 0 12px rgba(255, 42, 42, 0.18); }
+.s-figx .s-ctl button[aria-pressed="true"]::before { content: "\25CF  "; }
+@media (max-width: 640px) {
+  .s-figx .s-ins { grid-template-columns: 1fr 1fr; }
+  .s-figx .s-ro:nth-child(odd) { border-left: 0; padding-left: 0; }
+  .s-figx .s-ro { border-bottom: 1px solid var(--hair, rgba(241,238,234,0.2)); }
+  .s-figx .s-ctl input[type="range"] { width: 110px; }
+  html[data-theme="palantir"] .s-figx canvas { height: 320px; }
+}
+
+.s-figx .s-ro span, .s-figx .s-ctl label, .s-figx .s-ctl button { text-transform: uppercase !important; }
+@media (max-width: 640px) { .s-figx .s-ro span { white-space: normal; line-height: 1.3; } }
+/* nothing pokes past the sheet's edge on a phone */
+html[data-theme="palantir"] { overflow-x: clip; }
+.sh-wrap { overflow-x: clip; }
+.sh-wrap .s-posters, .sh-wrap .s-hm-fig { min-width: 0; overflow: hidden; }
+@media (max-width: 640px) { .sh-wrap .s-fh h2 { white-space: normal; } .sh-wrap .s-fh .s-ld { min-width: 12px; } .sh-wrap .s-tl { overflow: hidden; } }

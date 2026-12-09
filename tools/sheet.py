@@ -12,6 +12,7 @@ TODAY = datetime.date.today().strftime('%d.%m.%Y')
 def assets():
     v = lambda p: str(int((ROOT / p).stat().st_mtime))
     return (f'<link rel="stylesheet" href="/assets/sheet.css?v={v("assets/sheet.css")}">\n'
+            f'<script src="/assets/lens.js?v={v("assets/lens.js")}" defer></script>\n'
             f'<script src="/assets/sheet.js?v={v("assets/sheet.js")}" defer></script>\n')
 
 
@@ -156,7 +157,7 @@ def comet(a, lf, bib_years):
         return ''
     data = ','.join(f'{y}:{c}' for y, c in sorted(n.items()))
     return ('<div style="padding: 0 32px">' + figure('comet', f'{html.unescape(a["display"])} as a comet',
-            'Brightest in the years with the most writing in the complete works; the red tail is what came out after their death.',
+            'Each point is a year of the complete works, brighter the more was written in it; the comet crosses the life from birth to death.',
             f' data-born="{lf[0]}" data-died="{lf[1]}" data-n="{data}"', '2A').replace('class="s-figx"', 'class="s-figx s-sub"', 1) + figs_assets() + '</div>')
 
 
@@ -404,7 +405,8 @@ FIGX = {
 
 def figs_assets():
     v = lambda p: str(int((ROOT / p).stat().st_mtime))
-    return f'<link rel="stylesheet" href="/assets/sheet.css?v={v("assets/sheet.css")}"><script src="/assets/figs.js?v={v("assets/figs.js")}" defer></script>'
+    return (f'<link rel="stylesheet" href="/assets/sheet.css?v={v("assets/sheet.css")}"><script src="/assets/lens.js?v={v("assets/lens.js")}" defer></script>'
+            f'<script src="/assets/figs.js?v={v("assets/figs.js")}" defer></script>')
 
 
 def figure(kind, title, cap, attrs='', no='0'):
@@ -485,9 +487,11 @@ def hero_meta(path, body):
         sect = re.sub(r'^[IVX]+ · ', '', html.unescape(re.sub(r'<[^>]+>', '', m.group(1)).strip())) if m else ''
         lede = re.search(r'class="dk-lede"[^>]*>(.*?)</p>', body[i:i + 4000], re.S)
         nums = re.findall(r'(\d[\d,]*) ([a-z]+)', html.unescape(re.sub(r'<[^>]+>', '', lede.group(1)))) if lede else []
+        stop = {'and', 'to', 'of', 'in', 'the', 'a', 'an', 'or', 'on', 'at', 'by', 'for', 'from', 'with', 'years', 'year'}
+        nums = [(n, w) for n, w in nums if w not in stop and not (len(n) == 4 and 1500 <= int(n.replace(',', '')) <= 2100)]
         facts = [('Section', sect or 'TIA', True)] + [(w.title(), n, False) for n, w in nums[:3]] + [('Updated', TODAY, False)]
     while len(facts) % 2:
-        facts.append(('Page', path, False))
+        facts.append(('Language', 'English', False))
     cells = ''.join(f'<div><span class="s-lb">{esc(l)}</span><span class="s-v{" s-r" if r else ""}">{esc(str(v))}</span></div>' for l, v, r in facts)
     aside = f'<aside class="s-tbm" aria-label="About this page">{cells}</aside>'
     j = body.find('</section>', i)
