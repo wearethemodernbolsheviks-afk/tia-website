@@ -1652,7 +1652,7 @@ def build_home(authors, works, cols, nm=None):
     <div class="hm-cols">
       <div class="hm-g" data-atlas data-hero>{deco.pulsar_field()}<div class="at-globe hm-rev" role="img" aria-label="A globe on which the workers of the world rise city by city until the whole Earth is red: the imagined world revolution"></div></div>
       <div class="hm-t">
-        <h1 class="hm-h1"><span>An open</span><span>archive of</span><span class="r">world Marxism</span></h1>
+        <h1 class="hm-h1"><span>An Organization</span><span>for</span><span class="r">World Revolution</span></h1>
         <p class="dk-lede">Marx, Engels, Lenin and the communist left in full, in the order they were written. Next to them, maps and models of capitalism as it stands today, and our own writing and films on what to make of it.</p>
         <div class="hm-act"><a class="dk-btn" href="#start">Start reading</a><a class="dk-btn alt" href="/analysis/">See capital now</a></div>
         <form class="hm-q" role="search" action="/archive/" method="get"><label for="hm-q" class="sr">Search the archive</label><input id="hm-q" class="dk-input" name="q" type="search" autocomplete="off" placeholder="Search the archive"><button class="dk-btn alt" type="submit">Search</button></form>
