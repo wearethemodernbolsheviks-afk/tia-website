@@ -379,20 +379,10 @@ FIGX = {
                       'For part of the day you make the value of your wage; the sand that falls after that is unpaid, and it is where profit comes from. After Marx, Capital, Volume I, Part III. The glass follows your numbers in the calculator below.'),
     '/timeline/': ('mole', 'The old mole',
                    '\u201cWell grubbed, old mole!\u201d Marx, The Eighteenth Brumaire, 1852. Revolution works out of sight for years, then breaks the surface.'),
-    '/uprisings/': ('boil', 'Quantity into quality',
-                    'Engels\u2019 example from Dialectics of Nature: heat goes into water with nothing to show for it, until at 100 degrees the same water turns into something else.'),
     '/spectre/chokepoints/': ('pressure', 'A pressure wave',
                               'Shut one valve and the stoppage runs down every pipe that depends on it. That is what this map measures: how far the loss from one stopped industry spreads, and how fast.'),
     '/spectre/capital/': ('gravity', 'Gravity',
                           'The heavy pull in the light until a few bodies hold most of the mass: the concentration and centralisation of capital, Capital, Volume I, chapter 25. The real share for the S&P 500 is beside it.'),
-    '/analysis/': ('melt', 'All that is solid melts into air',
-                   'The Communist Manifesto, 1848: capital cannot exist without constantly overturning the means of production and every relation built on them. A fixed order shakes loose and sets again somewhere else.'),
-    '/plan/': ('crystal', 'Order out of anarchy',
-               'Engels called capitalism the anarchy of production. A plan is order made on purpose: particles locking into a lattice from one seed outward.'),
-    '/dispatches/': ('radio', 'Transmission',
-                     'Each dispatch goes out like a signal. Who picks it up, and where, is further than the sender can see.'),
-    '/spectre/strikes/': ('metronome', 'Falling into step',
-                          'Metronomes on one board fall into time with no one conducting, through the board alone; Christiaan Huygens saw two clocks do it in 1665. Scattered struggles join the same way.'),
 }
 
 
@@ -424,8 +414,6 @@ def with_figure(path, body):
         return body
     kind, title, cap = f
     attrs = f' data-top="{capital_top10()}"' if kind == 'gravity' else ''
-    if kind == 'radio':
-        attrs = f' data-n="{body.count("class=\"dsp-card") or ""}"'
     fig = figure(kind, title, cap, attrs) + figs_assets()
     i = body.find('dk-hero')
     j = body.find('</section>', i) if i >= 0 else -1

@@ -312,8 +312,6 @@ def page(title, desc, path, body, css='', ticker=None, current_label=None, foot_
          active='Archive', reader=False, wrap=False, head='', scripts='', og=None):
     """Wrap body markup in the shared chrome: the frame, the header with its colour key, the footer."""
     body = sheet.with_figure(path, body)
-    if reader:
-        body += ('<figure class="s-sundial" data-fig="sundial" aria-hidden="true"><canvas></canvas></figure>' + sheet.figs_assets())
     canon = SITE + path
     links = f'<link rel="stylesheet" href="/assets/deco.css?v={DECO_CSS_V}">\n<link rel="stylesheet" href="/assets/study.css?v={STUDY_CSS_V}">'
     if reader:

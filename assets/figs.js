@@ -115,79 +115,7 @@
     });
   };
 
-  /* ---------- quantity into quality: heat goes in with nothing to show for it, then the water boils ---------- */
-  FIGS.boil = function (fig) {
-    var P = [], B = [], CYCLE = 16;
-    stage(fig, function (ctx, W, H, t, dt, st) {
-      var bx = W * 0.3, bw = Math.min(W * 0.42, 420), by = 30, bh = H - 70, surf = by + bh * 0.18;
-      if (st.resized || !P.length) { P = []; for (var i = 0; i < 160; i++) P.push([bx + Math.random() * bw, surf + Math.random() * (by + bh - surf), Math.random() * 6.28]); st.resized = false; }
-      var c = STILL ? 0.62 : (t % CYCLE) / CYCLE, T = c < 0.62 ? 20 + c / 0.62 * 80 : (c < 0.9 ? 100 : 100 - (c - 0.9) / 0.1 * 80);
-      var boiling = c >= 0.62 && c < 0.9, sp = Math.sqrt(T + 273) / Math.sqrt(293) - 0.85;     // speed grows with the root of the absolute temperature
-      // the vessel
-      ctx.strokeStyle = rgba(INK, 0.8); ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx, by + bh); ctx.lineTo(bx + bw, by + bh); ctx.lineTo(bx + bw, by); ctx.stroke();
-      ctx.strokeStyle = rgba(INK, 0.35); ctx.setLineDash([2, 4]); ctx.beginPath(); ctx.moveTo(bx, surf); ctx.lineTo(bx + bw, surf); ctx.stroke(); ctx.setLineDash([]);
-      // the molecules: faster as it heats, but still water
-      ctx.fillStyle = rgba(INK, 0.75);
-      P.forEach(function (p) {
-        p[2] += (Math.random() - 0.5) * 0.8; var s = 12 + sp * 260;
-        p[0] += Math.cos(p[2]) * s * dt; p[1] += Math.sin(p[2]) * s * dt;
-        if (p[0] < bx + 2 || p[0] > bx + bw - 2) { p[2] = Math.PI - p[2]; p[0] = Math.max(bx + 2, Math.min(bx + bw - 2, p[0])); }
-        if (p[1] > by + bh - 2) { p[2] = -p[2]; p[1] = by + bh - 2; }
-        if (p[1] < surf) { if (boiling && Math.random() < 0.02) { p[1] -= 2; p[2] = -1.57 + (Math.random() - 0.5); } else if (!boiling || p[1] > by - 40) { if (!boiling) { p[2] = -p[2]; p[1] = surf; } } }
-        if (p[1] < by - 30) { p[0] = bx + Math.random() * bw; p[1] = by + bh - 4; }
-        ctx.fillRect(p[0], p[1], 1.6, 1.6);
-      });
-      // bubbles once it boils
-      if (boiling && Math.random() < 0.5) B.push([bx + 10 + Math.random() * (bw - 20), by + bh - 6, 1 + Math.random() * 3]);
-      B = B.filter(function (b) { b[1] -= (40 + b[2] * 18) * dt; b[2] += dt * 2.5; return b[1] > surf; });
-      ctx.strokeStyle = rgba(RED, 0.9); B.forEach(function (b) { ctx.beginPath(); ctx.arc(b[0], b[1], b[2], 0, 7); ctx.stroke(); });
-      // the thermometer
-      var tx = bx - 46, ty0 = by + bh, ty1 = by, ty = function (v) { return ty0 - (v / 110) * (ty0 - ty1); };
-      ctx.strokeStyle = rgba(INK, 0.6); ctx.beginPath(); ctx.moveTo(tx, ty0); ctx.lineTo(tx, ty1); ctx.stroke();
-      [0, 20, 40, 60, 80, 100].forEach(function (v) { ctx.beginPath(); ctx.moveTo(tx - 4, ty(v)); ctx.lineTo(tx, ty(v)); ctx.stroke(); text(ctx, String(v), tx - 8, ty(v) + 3, rgba(INK, 0.45), 'right'); });
-      ctx.strokeStyle = boiling ? rgba(RED, 1) : rgba(INK, 0.95); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(tx, ty0); ctx.lineTo(tx, ty(T)); ctx.stroke(); ctx.lineWidth = 1;
-      text(ctx, Math.round(T) + ' °C', tx + 8, ty(T) + 3, boiling ? rgba(RED, 1) : rgba(INK, 0.9));
-      // the read-out
-      var x = bx + bw + 34;
-      text(ctx, boiling ? 'A CHANGE IN QUALITY' : 'A CHANGE IN QUANTITY', x, 44, boiling ? rgba(RED, 1) : rgba(INK, 0.8));
-      text(ctx, boiling ? 'The same water, now a gas.' : 'Hotter, faster, still water.', x, 62, rgba(INK, 0.55));
-      text(ctx, 'Heat added', x, 100, rgba(INK, 0.5)); text(ctx, Math.round(Math.max(0, T - 20) * 4.18) + ' J/g', x + 90, 100, rgba(INK, 0.9));
-    });
-  };
 
-  /* ---------- metronomes on one board fall into step with no one conducting (the Kuramoto model) ---------- */
-  FIGS.metronome = function (fig) {
-    var N = 12, th = [], om = [], K = 0, hold = 0;
-    function reset() { th = []; om = []; for (var i = 0; i < N; i++) { th.push(Math.random() * 6.283); om.push(5.2 + (Math.random() - 0.5) * 0.9); } K = 0; hold = 0; }
-    reset();
-    stage(fig, function (ctx, W, H, t, dt) {
-      if (STILL) { for (var s = 0; s < 900; s++) step(0.016); } else step(dt);
-      function step(h) {
-        K = Math.min(2.4, K + h * 0.12);
-        var sx = 0, sy = 0; for (var i = 0; i < N; i++) { sx += Math.cos(th[i]); sy += Math.sin(th[i]); }
-        var r = Math.hypot(sx, sy) / N, psi = Math.atan2(sy, sx);
-        for (var i = 0; i < N; i++) th[i] += h * (om[i] + K * r * Math.sin(psi - th[i]));
-        if (r > 0.985) hold += h; if (hold > 5) reset();
-      }
-      var sx = 0, sy = 0; for (var i = 0; i < N; i++) { sx += Math.cos(th[i]); sy += Math.sin(th[i]); }
-      var r = Math.hypot(sx, sy) / N, mean = Math.atan2(sy, sx);
-      var x0 = W * 0.08, x1 = W * 0.7, base = H - 50, len = Math.min(H * 0.55, 120), shift = Math.sin(mean) * r * 6;
-      // the shared board, which the swings push to and fro: that is all that couples them
-      ctx.strokeStyle = rgba(INK, 0.8); ctx.beginPath(); ctx.moveTo(x0 - 10 + shift, base); ctx.lineTo(x1 + 10 + shift, base); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(x0 + shift, base + 6); ctx.lineTo(x0 - 10, base + 22); ctx.moveTo(x1 + shift, base + 6); ctx.lineTo(x1 + 10, base + 22); ctx.stroke();
-      for (var i = 0; i < N; i++) {
-        var px = x0 + (i + 0.5) / N * (x1 - x0) + shift, a = Math.sin(th[i]) * 0.5;
-        ctx.strokeStyle = rgba(INK, 0.35); ctx.beginPath(); ctx.moveTo(px - 9, base); ctx.lineTo(px, base - len - 8); ctx.lineTo(px + 9, base); ctx.stroke();
-        ctx.strokeStyle = rgba(RED, 0.95); ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(px, base - 4); ctx.lineTo(px + Math.sin(a) * len, base - 4 - Math.cos(a) * len); ctx.stroke(); ctx.lineWidth = 1;
-        ctx.fillStyle = rgba(INK, 0.9); ctx.fillRect(px + Math.sin(a) * len * 0.7 - 2, base - 4 - Math.cos(a) * len * 0.7 - 2, 4, 4);
-      }
-      var x = x1 + 50;
-      text(ctx, 'IN STEP', x, 44, rgba(INK, 0.5));
-      ctx.font = '30px Monogrid, ui-monospace, monospace'; text(ctx, Math.round(r * 100) + '%', x, 78, r > 0.9 ? rgba(RED, 1) : rgba(INK, 0.95)); ctx.font = '10px Monogrid, ui-monospace, monospace';
-      text(ctx, 'COUPLING THROUGH THE BOARD', x, 110, rgba(INK, 0.5)); text(ctx, K.toFixed(2), x, 126, rgba(INK, 0.9));
-      text(ctx, 'No one conducts. Each swing', x, 160, rgba(INK, 0.55)); text(ctx, 'nudges the board, the board', x, 174, rgba(INK, 0.55)); text(ctx, 'nudges every swing.', x, 188, rgba(INK, 0.55));
-    });
-  };
 
   /* ---------- chokepoints: one valve shuts and a pressure wave runs down every branch below it ---------- */
   FIGS.pressure = function (fig) {
@@ -233,16 +161,20 @@
   /* ---------- capital: the heavy pull in the light, and the mass gathers into a few bodies ---------- */
   FIGS.gravity = function (fig) {
     var P = [], real = parseFloat(fig.getAttribute('data-top') || '0');
-    function reset(W, H) { P = []; for (var i = 0; i < 140; i++) { var m = Math.pow(Math.random(), 3) * 9 + 0.6; P.push({ x: 30 + Math.random() * (W * 0.62 - 60), y: 20 + Math.random() * (H - 40), vx: (Math.random() - 0.5) * 6, vy: (Math.random() - 0.5) * 6, m: m }); } }
+    function reset(W, H) { P = []; for (var i = 0; i < 140; i++) { var m = Math.pow(Math.random(), 1.6) * 2.5 + 1; P.push({ x: 30 + Math.random() * (W * 0.62 - 60), y: 20 + Math.random() * (H - 40), vx: (Math.random() - 0.5) * 6, vy: (Math.random() - 0.5) * 6, m: m }); } }
     stage(fig, function (ctx, W, H, t, dt, st) {
       if (st.resized || !P.length) { reset(W, H); st.resized = false; }
-      if (STILL) { for (var s = 0; s < 500; s++) step(0.03); } else step(dt);
+      if (STILL) { for (var s = 0; s < 2000 && !st.done; s++) step(0.03); } else if (!st.done) step(dt); else { P.forEach(function (p) { p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= 0.99; p.vy *= 0.99; }); }
       function step(h) {
         var big = P.slice().sort(function (a, b) { return b.m - a.m; }).slice(0, 8);
         P.forEach(function (p) {
           big.forEach(function (b) { if (b === p) return; var dx = b.x - p.x, dy = b.y - p.y, d2 = dx * dx + dy * dy + 60; var f = 5 * b.m / d2 / Math.sqrt(d2); p.vx += dx * f * h * 60; p.vy += dy * f * h * 60; });
           p.vx *= 0.995; p.vy *= 0.995; p.x += p.vx * h; p.y += p.vy * h;
         });
+        // merge until the ten largest hold what the ten largest S&P 500 firms hold today, then stop there
+        var tot0 = 0, ms0 = P.map(function (p) { tot0 += p.m; return p.m; }).sort(function (a, b) { return b - a; });
+        var top0 = ms0.slice(0, 10).reduce(function (a, b) { return a + b; }, 0) / tot0;
+        if (real && top0 >= real / 100) { st.done = true; return; }
         for (var i = 0; i < P.length; i++) for (var j = i + 1; j < P.length; j++) {
           var a = P[i], b = P[j]; if (!a || !b) continue; var r = Math.sqrt(a.m) + Math.sqrt(b.m);
           if ((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y) < r * r) { var big2 = a.m >= b.m ? a : b, sm = big2 === a ? b : a; big2.vx = (big2.vx * big2.m + sm.vx * sm.m) / (big2.m + sm.m); big2.vy = (big2.vy * big2.m + sm.vy * sm.m) / (big2.m + sm.m); big2.m += sm.m; P[P.indexOf(sm)] = null; }
@@ -251,7 +183,7 @@
       }
       var tot = P.reduce(function (a, p) { return a + p.m; }, 0), ms = P.map(function (p) { return p.m; }).sort(function (a, b) { return b - a; });
       var top = ms.slice(0, 10).reduce(function (a, b) { return a + b; }, 0) / tot;
-      if (!STILL && top > 0.9) { st.hold = (st.hold || 0) + dt; if (st.hold > 3) { st.hold = 0; reset(W, H); } }
+      if (!STILL && (st.done || top > 0.9)) { st.hold = (st.hold || 0) + dt; if (st.hold > 9) { st.hold = 0; st.done = false; reset(W, H); } }
       var box = W * 0.62;
       ctx.strokeStyle = rgba(INK, 0.25); ctx.strokeRect(10, 10, box - 20, H - 20);
       P.forEach(function (p, i) {
@@ -261,60 +193,13 @@
       var x = box + 30;
       text(ctx, 'HELD BY THE TEN LARGEST', x, 44, rgba(INK, 0.5));
       ctx.font = '30px Monogrid, ui-monospace, monospace'; text(ctx, Math.round(top * 100) + '%', x, 78, rgba(RED, 1)); ctx.font = '10px Monogrid, ui-monospace, monospace';
-      text(ctx, P.length + ' BODIES LEFT', x, 98, rgba(INK, 0.6));
+      text(ctx, st.done ? 'WHERE THE S&P 500 IS TODAY' : P.length + ' BODIES LEFT', x, 98, st.done ? rgba(RED, 0.9) : rgba(INK, 0.6));
       if (real) { text(ctx, 'S&P 500 TODAY', x, 140, rgba(INK, 0.5)); text(ctx, Math.round(real) + '% of profit in the top ten', x, 156, rgba(INK, 0.9)); }
       text(ctx, 'Red: the ten heaviest.', x, H - 40, rgba(INK, 0.45));
     });
   };
 
-  /* ---------- "all that is solid melts into air": a fixed lattice shakes loose, drifts off, and sets again ---------- */
-  FIGS.melt = function (fig) {
-    var CYCLE = 14;
-    stage(fig, function (ctx, W, H, t) {
-      var c = STILL ? 0.45 : (t % CYCLE) / CYCLE, cols = 22, rows = 9, gw = Math.min(W * 0.6, 640), g = gw / cols, ox = (W - gw) / 2 - W * 0.12, oy = H * 0.3;
-      var heat = c < 0.65 ? c / 0.65 : 1, set = c > 0.65 ? (c - 0.65) / 0.35 : 0;
-      for (var i = 0; i < cols; i++) for (var j = 0; j < rows; j++) {
-        var seed = Math.sin(i * 12.9898 + j * 78.233) * 43758.5453; seed -= Math.floor(seed);
-        var go = Math.max(0, heat * 1.6 - seed), x = ox + i * g, y = oy + j * g * 0.9;
-        var jx = Math.sin(t * 9 + seed * 50) * heat * 2.5, rise = go * go * H * 0.9;
-        var nx = ox + gw * 0.62 + ((i * 7 + j * 3) % cols) * g * 0.5, ny = H * 0.28 + ((i * 5 + j) % rows) * g * 0.45;   // where it sets again
-        var px = x + jx + Math.sin(seed * 20 + t) * go * 30, py = y - rise;
-        if (set > 0) { var k = Math.min(1, Math.max(0, set * 1.4 - seed * 0.4)); px = px + (nx - px) * k; py = py + (ny - py) * k; }
-        var a = py < 0 ? 0 : (go > 0.05 && set === 0 ? Math.max(0.15, 0.8 - go * 0.6) : 0.85);
-        ctx.fillStyle = rgba(set > 0.6 ? RED : INK, a); ctx.fillRect(px - 1, py - 1, 2.2, 2.2);
-      }
-      var x = W - 220;
-      text(ctx, set > 0 ? 'SET AGAIN, ELSEWHERE' : heat > 0.35 ? 'MELTING INTO AIR' : 'ALL THAT IS SOLID', x, 44, set > 0 ? rgba(RED, 1) : rgba(INK, 0.8));
-      text(ctx, 'Capital keeps remaking the', x, 66, rgba(INK, 0.55)); text(ctx, 'world it stands on.', x, 80, rgba(INK, 0.55));
-    });
-  };
 
-  /* ---------- planning: scattered particles lock into order, from one seed outward ---------- */
-  FIGS.crystal = function (fig) {
-    var P = [], CYCLE = 16;
-    stage(fig, function (ctx, W, H, t, dt, st) {
-      var cx = W * 0.36, cy = H / 2, g = 13, R = 8;
-      if (st.resized || !P.length) {
-        P = []; var sites = [];
-        for (var i = -R; i <= R; i++) for (var j = -R; j <= R; j++) { var sx = cx + (i + (j % 2 ? 0.5 : 0)) * g, sy = cy + j * g * 0.87; if (Math.hypot(sx - cx, sy - cy) < R * g) sites.push([sx, sy, Math.hypot(sx - cx, sy - cy)]); }
-        sites.sort(function (a, b) { return a[2] - b[2]; });
-        sites.forEach(function (s0, k) { P.push({ x: Math.random() * W * 0.7, y: Math.random() * H, a: Math.random() * 6.28, sx: s0[0], sy: s0[1], k: k / sites.length }); });
-        st.resized = false;
-      }
-      var c = STILL ? 0.75 : (t % CYCLE) / CYCLE, grown = c < 0.12 ? 0 : Math.min(1, (c - 0.12) / 0.6), done = 0;
-      P.forEach(function (p) {
-        if (p.k <= grown && c < 0.92) { p.x += (p.sx - p.x) * Math.min(1, dt * 4 + (STILL ? 1 : 0)); p.y += (p.sy - p.y) * Math.min(1, dt * 4 + (STILL ? 1 : 0)); if (Math.hypot(p.x - p.sx, p.y - p.sy) < 1) done++; }
-        else { p.a += (Math.random() - 0.5) * 0.9; p.x += Math.cos(p.a) * 30 * dt; p.y += Math.sin(p.a) * 30 * dt; if (p.x < 0 || p.x > W * 0.72) p.a = Math.PI - p.a; if (p.y < 0 || p.y > H) p.a = -p.a; }
-        var locked = Math.hypot(p.x - p.sx, p.y - p.sy) < 1.5;
-        ctx.fillStyle = locked ? rgba(RED, 0.95) : rgba(INK, 0.6); ctx.fillRect(p.x - 1.2, p.y - 1.2, locked ? 3 : 2, locked ? 3 : 2);
-      });
-      ctx.strokeStyle = rgba(INK, 0.6); ctx.beginPath(); ctx.arc(cx, cy, 5, 0, 7); ctx.stroke();
-      var x = W * 0.74;
-      text(ctx, 'IN ORDER', x, 44, rgba(INK, 0.5));
-      ctx.font = '30px Monogrid, ui-monospace, monospace'; text(ctx, Math.round(done / P.length * 100) + '%', x, 78, rgba(RED, 1)); ctx.font = '10px Monogrid, ui-monospace, monospace';
-      text(ctx, 'Out of the anarchy of', x, 112, rgba(INK, 0.55)); text(ctx, 'production, a plan.', x, 126, rgba(INK, 0.55));
-    });
-  };
 
   /* ---------- the archive: every text a star whose light is still arriving ---------- */
   FIGS.stars = function (fig) {
@@ -373,45 +258,7 @@
     });
   };
 
-  /* ---------- dispatches: each one goes out as a signal, further than you can see ---------- */
-  FIGS.radio = function (fig) {
-    var n = +(fig.getAttribute('data-n') || 0);
-    stage(fig, function (ctx, W, H, t) {
-      var sx = 60, sy = H / 2, maxR = W * 0.75, P = 2.4;
-      ctx.strokeStyle = rgba(INK, 0.9); ctx.beginPath(); ctx.moveTo(sx, sy + 20); ctx.lineTo(sx, sy - 12); ctx.moveTo(sx - 10, sy + 20); ctx.lineTo(sx, sy - 12); ctx.lineTo(sx + 10, sy + 20); ctx.stroke();
-      ctx.fillStyle = rgba(RED, 1); ctx.beginPath(); ctx.arc(sx, sy - 14, 3, 0, 7); ctx.fill();
-      for (var k = 0; k < 7; k++) {
-        var r = ((t / P + k / 7) % 1) * maxR; if (STILL) r = (k / 7) * maxR;
-        ctx.strokeStyle = rgba(k === 0 ? RED : INK, Math.max(0, 0.7 * (1 - r / maxR))); ctx.beginPath(); ctx.arc(sx, sy - 14, r, -0.9, 0.9); ctx.stroke();
-      }
-      // receivers: some light up as a ring passes them
-      for (var i = 0; i < 26; i++) {
-        var a = (Math.sin(i * 7.1) * 0.8), d = 120 + ((i * 97) % 100) / 100 * (maxR - 140), rx = sx + Math.cos(a) * d, ry = sy - 14 + Math.sin(a) * d;
-        if (rx > W - 210) continue;
-        var near = false; for (var k = 0; k < 7; k++) { var r = ((t / P + k / 7) % 1) * maxR; if (Math.abs(r - d) < 6) near = true; }
-        ctx.fillStyle = near ? rgba(RED, 1) : rgba(INK, 0.35); ctx.fillRect(rx - 1.5, ry - 1.5, 3, 3);
-      }
-      var x = W - 190;
-      text(ctx, 'TRANSMITTING', x, 44, rgba(RED, 1));
-      if (n) text(ctx, n + ' dispatches sent', x, 62, rgba(INK, 0.7));
-      text(ctx, 'Who picks them up is', x, 96, rgba(INK, 0.55)); text(ctx, 'further than you can see.', x, 110, rgba(INK, 0.55));
-    });
-  };
 
-  /* ---------- the reader: a sundial whose shadow moves as you read ---------- */
-  FIGS.sundial = function (fig) {
-    var art = document.querySelector('article.text, .rd-text, [data-text], .rd-body, main article') || document.querySelector('main') || document.body;
-    stage(fig, function (ctx, W, H) {
-      var r = art.getBoundingClientRect(), h = r.height - innerHeight, f = Math.max(0, Math.min(1, -r.top / (h > 0 ? h : 1)));
-      var cx = W / 2, cy = H * 0.62, R = Math.min(W, H) * 0.42;
-      ctx.strokeStyle = rgba(INK, 0.5); ctx.beginPath(); ctx.arc(cx, cy, R, Math.PI, 0); ctx.stroke(); ctx.beginPath(); ctx.moveTo(cx - R - 4, cy); ctx.lineTo(cx + R + 4, cy); ctx.stroke();
-      for (var k = 0; k <= 12; k++) { var a = Math.PI + k / 12 * Math.PI; ctx.beginPath(); ctx.moveTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R); ctx.lineTo(cx + Math.cos(a) * (R - (k % 3 ? 3 : 7)), cy + Math.sin(a) * (R - (k % 3 ? 3 : 7))); ctx.stroke(); }
-      var a = Math.PI + f * Math.PI;
-      ctx.strokeStyle = rgba(RED, 1); ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(a) * (R - 2), cy + Math.sin(a) * (R - 2)); ctx.stroke(); ctx.lineWidth = 1;
-      ctx.fillStyle = rgba(INK, 0.9); ctx.beginPath(); ctx.arc(cx, cy, 2, 0, 7); ctx.fill();
-      text(ctx, Math.round(f * 100) + '% READ', cx, H - 6, rgba(INK, 0.7), 'center');
-    });
-  };
 
   Array.prototype.forEach.call(document.querySelectorAll('[data-fig]'), function (f) {
     var k = f.getAttribute('data-fig'); if (FIGS[k] && getComputedStyle(f).display !== 'none') FIGS[k](f);
