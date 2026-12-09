@@ -34,6 +34,42 @@ COL_C = {'the-programme': IVORY, 'marx-and-engels': '#FF2A2A', 'second-internati
 GAME_C = {'plan1': '#4CC96B', 'behind-jupiter': '#4DA3FF', 'wither': '#B48CFF'}
 NAV = [('I', 'Archive', '/archive/', RED), ('II', 'Atlas', '/atlas/', '#F2C14E'), ('III', 'Analysis', '/analysis/', '#FF6B3D'),
        ('IV', 'Dispatches', '/dispatches/', '#34CFB0'), ('V', 'About', '/about/', '#EDE6DC')]
+# every sheet on the site, by section: the index down the left under Communist Palantir, and the index on its home page
+SECTIONS = [
+    ('Archive', '/archive/', 'Marx to the communist left, in full', [
+        ('Writers', '/archive/'), ('All texts', '/archive/all/'), ('Timeline', '/timeline/'), ('Galaxy of texts', '/archive/galaxy/'), ('Plates', '/plates/')]),
+    ('Atlas', '/atlas/', 'Struggle on the map, 1776 to now', [
+        ('The atlas', '/atlas/'), ('Borders through time', '/atlas/borders/'), ('Anatomy of an uprising', '/uprisings/'),
+        ('Paris Commune, 1871', '/uprisings/paris-commune-1871/'), ('October, 1917', '/uprisings/october-1917/'),
+        ('German Revolution, 1918', '/uprisings/german-revolution-1918/'), ('Turin, 1920', '/uprisings/turin-1920/')]),
+    ('Analysis', '/analysis/', 'Capital as it stands, in numbers', [
+        ('Overview', '/analysis/'), ('Spectre', '/spectre/'), ('Map of capital', '/spectre/capital/'), ('Strike monitor', '/spectre/strikes/'),
+        ('Chokepoints', '/spectre/chokepoints/'), ('Calculators', '/calculators/'), ('Planning engine', '/plan/')]),
+    ('Lab', '/lab/', 'Games, simulations and experiments', [
+        ('All of the lab', '/lab/'), ('Cybersyn', '/experiments/cybersyn/'), ('PLAN/1', '/arcade/plan1/'), ('Behind Jupiter', '/arcade/behind-jupiter/'),
+        ('Wither', '/arcade/wither/'), ('Whose line?', '/arcade/whose-line/'), ('Where would you have stood?', '/arcade/where-would-you-stand/'),
+        ('Build a drone', '/experiments/drone/')]),
+    ('Act', '/safety/', 'Tools for organising', [
+        ('Going to a protest', '/safety/'), ('Samizdat press', '/press/'), ('Make a poster', '/make/'), ('Share a text offline', '/share/'),
+        ('Read offline', '/offline/')]),
+    ('Dispatches', '/dispatches/', 'Our writing and films', [
+        ('Writing', '/dispatches/'), ('Films', '/dispatches/#video'), ('Shop', '/shop/'), ('The app', '/app/')]),
+    ('About', '/about/', 'Who we are', [('About', '/about/')]),
+]
+
+
+def sheet_index():
+    """The index of sheets: each section a heading that opens to its pages. Shown only under Communist Palantir."""
+    out = ['<div class="dk-ix" data-ix><p class="dk-ix-l">Index of sheets</p>']
+    for i, (name, href, _, subs) in enumerate(SECTIONS, 1):
+        sub = ''.join(f'<li><a href="{h}">{n}</a></li>' for n, h in subs) if len(subs) > 1 else ''
+        tog = (f'<button type="button" class="dk-ix-t" aria-expanded="false" aria-controls="ix-{i}" aria-label="Show the pages in {name}"><i></i></button>'
+               if sub else '')
+        out.append(f'<div class="dk-ix-g"><div class="dk-ix-h"><a href="{href}"><span>{i:02d}</span>{name}</a>{tog}</div>'
+                   + (f'<ul id="ix-{i}" hidden>{sub}</ul>' if sub else '') + '</div>')
+    return ''.join(out) + '</div>'
+
+
 ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII']
 
 
@@ -167,6 +203,7 @@ def header(active=None):
   <nav aria-label="Main" class="dk-nav">
     <div class="dk-nl" id="dk-menu-l">{left}<span class="tri" aria-hidden="true"></span></div>
     <a class="dk-logo" href="/"><img src="/assets/emblem_globe.webp" alt="" width="54" height="28"><span>Technical Invariance Authority</span></a>
+    {sheet_index()}
     <div class="dk-nr" id="dk-menu-r"><span class="tri" aria-hidden="true"></span>{right}{search}{app}{SOUND}</div>
     {legend}
     <div class="dk-mob">{SOUND_M}<button type="button" class="dk-find dk-find-m" data-find aria-label="Search"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2"/></svg></button><button type="button" class="dk-burger" aria-expanded="false" aria-controls="dk-menu-l dk-menu-r" aria-label="Menu"><i></i><i></i><i></i></button></div>

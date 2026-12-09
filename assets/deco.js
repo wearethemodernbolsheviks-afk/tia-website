@@ -236,3 +236,26 @@
   var here = document.getElementById('rd-here');
   if (here && window.MutationObserver) new MutationObserver(function () { if (!queued) { queued = true; requestAnimationFrame(upd); } }).observe(here, { childList: true, characterData: true, subtree: true });
 })();
+
+// the index of sheets (Communist Palantir): open the section you are in, mark the page, and let each section open and close
+(function () {
+  var ix = document.querySelector('[data-ix]'); if (!ix) return;
+  var here = location.pathname + location.hash, best = null, bl = 0;
+  ix.querySelectorAll('a').forEach(function (a) {
+    var h = a.getAttribute('href'), hp = h.split('#')[0];
+    var hit = h === here ? h.length + 1000 : (h.indexOf('#') < 0 && (location.pathname === hp || (hp !== '/' && location.pathname.indexOf(hp) === 0))) ? hp.length : 0;
+    if (a.closest('.dk-ix-h') && hit) hit -= 0.5;   // prefer the page in the list over its section heading
+    if (hit > bl) { bl = hit; best = a; }
+  });
+  function open(g, on) {
+    var ul = g.querySelector('ul'), t = g.querySelector('.dk-ix-t'); if (!ul || !t) return;
+    ul.hidden = !on; t.setAttribute('aria-expanded', on ? 'true' : 'false');
+  }
+  if (best) {
+    var g = best.closest('.dk-ix-g'); g.classList.add('on'); best.setAttribute('aria-current', 'page'); open(g, true);
+  }
+  ix.addEventListener('click', function (e) {
+    var t = e.target.closest('.dk-ix-t'); if (!t) return;
+    var g = t.closest('.dk-ix-g'); open(g, t.getAttribute('aria-expanded') !== 'true');
+  });
+})();

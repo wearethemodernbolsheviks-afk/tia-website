@@ -234,6 +234,7 @@ def home_body(authors, hosted, n_auth, tc, analysis_html, paths=(), posters=''):
   </div>
 </section>
 {plate_fig(HOME_STRIP, 's-pl-wide')}<p class="s-pl-more"><a href="/plates/">All {len(PLATE_CAT)} plates \u2192</a></p>{plates_assets()}
+<section class="s-fig">{fig_head(2, 'Index of sheets', 'Search everything', '/archive/all/')}<p class="s-cap">Everything on the site, by section.</p><div class="s-ixg">{index_grid()}</div></section>
 <section class="s-fig">{fig_head(2, 'Capital now', 'All analysis', '/analysis/')}<p class="s-cap">Three readings of the present, each with the text it rests on.</p><div class="s-read3">{read3}</div></section>
 <section class="s-fig">{fig_head(3, 'Reading paths', 'All texts', '/archive/all/#texts')}<p class="s-cap">{ {1:'One',2:'Two',3:'Three',4:'Four',5:'Five',6:'Six',7:'Seven',8:'Eight'}.get(sum(1 for x in paths if x[3]), 'Several')} ways in, each a short run of whole texts in the order they were written.</p><div class="s-paths">{paths_html(paths)}</div></section>
 <section class="s-fig">{fig_head(4, 'The writers', 'Full parts list', '/archive/')}<div class="s-parts">{parts}</div></section>
@@ -627,3 +628,17 @@ def plates_page():
         for k, (n, t, c) in ((k, _PC[k]) for k, _, _ in PLATE_CAT))
     viewer = plate_fig(k0, 's-pl-view s-pl-always').replace('data-plate', 'data-plate data-fit="contain"', 1)
     return viewer + f'<div class="s-pcs" role="list" aria-label="Every plate">{cells}</div>' + plates_assets()
+
+
+def index_grid():
+    """The index of sheets on the home page: each section, what it is, and every page in it."""
+    from deco import SECTIONS
+    out = ''
+    for i, (name, href, blurb, subs) in enumerate(SECTIONS, 1):
+        li = ''.join(f'<li><a href="{h}">{n}</a></li>' for n, h in subs if not (len(subs) > 1 and h == href and n in ('Writers', 'Overview', 'The atlas', 'All of the lab', 'Writing')))
+        out += (f'<div class="s-ixc"><a class="s-ixh" href="{href}"><span class="s-bal">{i:02d}</span><b>{name}</b><small>{esc(blurb)}</small></a>'
+                f'{f"<ul>{li}</ul>" if len(subs) > 1 else ""}</div>')
+    # the last cell: anything not listed is a search away
+    out += ('<div class="s-ixc s-ixq"><span class="s-ixh"><span class="s-bal">?</span><b>Find</b><small>Any writer, work, year or phrase</small></span>'
+            '<form action="/archive/all/" role="search"><label class="s-sr" for="ixq">Search the archive</label><input id="ixq" name="q" type="search" placeholder="Search"><button>Go</button></form></div>')
+    return out
