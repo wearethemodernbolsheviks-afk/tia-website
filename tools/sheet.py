@@ -182,7 +182,7 @@ def home_body(authors, hosted, n_auth, tc, analysis_html, paths=(), posters=''):
                     for i, a in enumerate([a for a in authors if not a.get('nm')], 1))
     return f"""<div class="sh-wrap">
 {title_block('An Organization for <em>World Revolution</em>', '00', 'Marx to the communist left', 'Sheet 00 · General arrangement', sheet='1 OF 6',
-             art='<canvas class="s-orbit" data-orbit role="img" aria-label="An animation: the Sun moves in a straight line through the galaxy while the Earth circles it, so the Earth traces a coil along the Sun&#8217;s path"></canvas><span class="s-artcap"><b>FIG. 0</b> The Sun and the Earth through the galaxy · distance to scale, width ×6</span><span class="s-yr" data-yr aria-hidden="true"></span>')}
+             art='<canvas class="s-orbit" data-orbit role="img" aria-label="An animation: the Sun moves in a straight line through the galaxy while the Earth circles it, so the Earth traces a coil along the Sun&#8217;s path"></canvas><span class="s-artcap"><b>FIG. 0</b> The Sun and the Earth through the galaxy · one turn a year</span><span class="s-yr" data-yr aria-hidden="true"></span>')}
 <section class="s-hm">
   <div class="s-hm-fig s-hero-red"><div class="s-hm-plate"><img class="s-lit s-red" src="{marx['img']}" alt="Hex-mosaic bust of Karl Marx" width="470">{plate_svg(pts, lab)}{co}
     <span class="s-fl">FIG. 1 · K. MARX · 1818–1883</span></div></div>
