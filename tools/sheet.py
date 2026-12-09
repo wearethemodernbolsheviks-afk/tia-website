@@ -351,3 +351,33 @@ def archive_body(authors, hosted, tc, tname, n_texts, others=(), group_c=None):
   <table class="s-sch"><thead><tr><th>Ref.</th><th>Sheet</th><th></th></tr></thead><tbody>{mrows}</tbody></table></section>
 </div>
 <script>(function(){{var s=location.search,h=location.hash;if(document.documentElement.getAttribute('data-theme')==='palantir'&&(/[?&](q|w)=/.test(s)||h.length>1))location.replace('/archive/all/'+s+h)}})()</script>"""
+
+
+# figures that move, one per section: a physical picture of the section's argument, under the page's heading
+FIGX = {
+    '/calculators/': ('hourglass', 'The working day as an hourglass',
+                      'For part of the day you make the value of your wage; the sand that falls after that is unpaid, and it is where profit comes from. After Marx, Capital, Volume I, Part III. The glass follows your numbers in the calculator below.'),
+    '/timeline/': ('mole', 'The old mole',
+                   '\u201cWell grubbed, old mole!\u201d Marx, The Eighteenth Brumaire, 1852. Revolution works out of sight for years, then breaks the surface.'),
+    '/uprisings/': ('boil', 'Quantity into quality',
+                    'Engels\u2019 example from Dialectics of Nature: heat goes into water with nothing to show for it, until at 100 degrees the same water turns into something else.'),
+    '/spectre/strikes/': ('metronome', 'Falling into step',
+                          'Metronomes on one board fall into time with no one conducting, through the board alone; Christiaan Huygens saw two clocks do it in 1665. Scattered struggles join the same way.'),
+}
+
+
+def with_figure(path, body):
+    f = FIGX.get(path)
+    if not f:
+        return body
+    kind, title, cap = f
+    v = lambda p: str(int((ROOT / p).stat().st_mtime))
+    fig = (f'<figure class="s-figx" data-fig="{kind}"><canvas role="img" aria-label="{esc(title)}: {esc(cap)}"></canvas>'
+           f'<figcaption><b>FIG. 0</b><span>{esc(title)}</span><small>{esc(cap)}</small></figcaption></figure>'
+           f'<link rel="stylesheet" href="/assets/sheet.css?v={v("assets/sheet.css")}"><script src="/assets/figs.js?v={v("assets/figs.js")}" defer></script>')
+    i = body.find('dk-hero')
+    j = body.find('</section>', i) if i >= 0 else -1
+    if j < 0:
+        return fig + body
+    j += len('</section>')
+    return body[:j] + fig + body[j:]
