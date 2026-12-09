@@ -106,7 +106,7 @@
       // the Sun: far smaller than the orbit at this scale, so a point with a ring to find it
       ctx.fillStyle = '#F1EEEA'; ctx.beginPath(); ctx.arc(sx, sy, 2.2, 0, 7); ctx.fill();
       ctx.strokeStyle = 'rgba(241,238,234,0.5)'; ctx.beginPath(); ctx.arc(sx, sy, 6, 0, 7); ctx.stroke();
-      ctx.fillStyle = 'rgba(241,238,234,0.7)'; ctx.fillText('SUN', sx + 9, sy + 16);
+      ctx.fillStyle = 'rgba(241,238,234,0.7)'; ctx.fillText('SUN', sx - 26, sy - 10);
       if (e[2] > 0) earth();
       // scale and direction
       ctx.strokeStyle = 'rgba(241,238,234,0.5)'; ctx.fillStyle = 'rgba(241,238,234,0.55)';
