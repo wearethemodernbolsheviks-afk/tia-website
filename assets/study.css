@@ -351,7 +351,7 @@ html[data-theme="palantir"] :is(.dk-h1, .hm-h1, .au-h1, .rd-h1, .dk-hero h1) { f
 html[data-theme="palantir"] .dk-kick, html[data-theme="palantir"] .dk-eyebrow { font-family: var(--mono); letter-spacing: 0.2em; color: var(--mid); }
 
 /* section heads: FIG. n, the name, a leader out to the edge with a node */
-html[data-theme="palantir"] .dk-sh { display: flex !important; flex-wrap: wrap; align-items: center; column-gap: 14px; border: 0 !important; background: none !important; padding-top: 36px !important; }
+html[data-theme="palantir"] .dk-sh { display: flex !important; flex-direction: row !important; justify-content: flex-start !important; text-align: left !important; flex-wrap: wrap; align-items: center; column-gap: 14px; border: 0 !important; background: none !important; padding-top: 36px !important; }
 html[data-theme="palantir"] .dk-sh::before { display: none !important; }
 html[data-theme="palantir"] .dk-sh .no { order: 0; background: none !important; color: var(--red) !important; font: 400 11px/1 var(--mono) !important; letter-spacing: 0.16em !important; width: auto !important; height: auto !important; padding: 0 !important; }
 html[data-theme="palantir"] .dk-sh .no::before { display: none !important; }
@@ -359,7 +359,7 @@ html[data-theme="palantir"] .dk-sh :is(h2, h3) { order: 1; margin: 0 !important;
 html[data-theme="palantir"] .dk-sh::after { content: ""; order: 2; flex: 1; min-width: 30px; height: 1px; background: linear-gradient(var(--hair), var(--hair)) 0 50% / calc(100% - 8px) 1px no-repeat, radial-gradient(circle, transparent 2.5px, var(--pen) 3px, var(--pen) 3.5px, transparent 4px) 100% 50% / 9px 9px no-repeat; height: 9px; }
 html[data-theme="palantir"] .dk-sh .dk-sh-a { order: 3; font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; color: var(--mid); }
 html[data-theme="palantir"] .dk-sh .dk-sh-a:hover { color: var(--red); }
-html[data-theme="palantir"] .dk-sh .dk-sh-l { order: 4; flex-basis: 100%; margin-top: 10px; color: var(--mid); }
+html[data-theme="palantir"] .dk-sh .dk-sh-l { order: 4; flex: 0 0 100% !important; width: 100% !important; max-width: none !important; text-align: left !important; margin-top: 10px; color: var(--mid); }
 
 /* cards become ruled cells: no fills, hairlines, corner registration marks */
 html[data-theme="palantir"] :is(.dk-panel, .ops-col, .hm-now a, .hm-now > *, .hm-path, .dos, .th-in, .ac-card, .soon-item, .wt-feat, .wt-serial, .cp-card, .dk-card, .at-panel, .calc-box, .shop-item) { background: none !important; border: 1px solid var(--hair) !important; backdrop-filter: none !important; }
@@ -420,3 +420,13 @@ html[data-theme="palantir"] .dk-foot a { font-family: var(--mono); }
   html[data-theme="palantir"] .dk-nl, html[data-theme="palantir"] .dk-nr { background: #000000 !important; border: 1px solid var(--hair) !important; }
 }
 @media print { html[data-theme="palantir"]::before, html[data-theme="palantir"]::after { display: none; } html[data-theme="palantir"] body { padding: 0 !important; } html[data-theme="palantir"] .dk-head { position: static !important; width: auto; border: 0; } }
+
+/* Communist Palantir: a very slight chromatic aberration, red a hair left and cyan a hair right */
+html[data-theme="palantir"] :is(h1, h2, h3, .dk-nav a, .dk-logo span, .dk-btn, .btn, .au-cw, .dk-sh .no, .dk-kick, .tag, .chip, .dk-foot a, .stats b, .ops-n b, .lb, .crumbs, .dk-crumbs) { text-shadow: -0.5px 0 rgba(255, 40, 70, 0.45), 0.5px 0 rgba(40, 220, 255, 0.4) !important; }
+html[data-theme="palantir"] :is(img[src*="/assets/hexl/"], img[src*="/assets/hex_"], .hm-build) { filter: grayscale(1) brightness(2.1) contrast(1.15) drop-shadow(-1px 0 rgba(255, 30, 60, 0.38)) drop-shadow(1px 0 rgba(30, 220, 255, 0.34)) !important; }
+html[data-theme="palantir"]::before { filter: drop-shadow(-0.6px 0 rgba(255, 30, 60, 0.55)) drop-shadow(0.6px 0 rgba(30, 220, 255, 0.5)); }
+html[data-theme="palantir"] .dk-news, html[data-theme="palantir"] .dk-news * { color: var(--pen) !important; }
+html[data-theme="palantir"] .dk-news { font-size: 14px !important; padding: 10px 56px 10px 32px !important; }
+html[data-theme="palantir"] .dk-news :is(b, strong, .k, small:first-child) { color: var(--red) !important; font-family: var(--mono); letter-spacing: 0.1em; }
+html[data-theme="palantir"] .dk-news a { color: var(--ink) !important; }
+html[data-theme="palantir"] .dk-news button { color: var(--ink) !important; background: none !important; }

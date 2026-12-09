@@ -1,0 +1,257 @@
+"""The sheet layout: every page as a drafting sheet. Title blocks, figure heads with leader lines, portraits in
+construction circles with callouts, ruled schedules. Used by build_archive for the home page, the archive index
+and every writer's page; the frame and the index down the left come from the Communist Palantir theme."""
+import datetime, html, math, re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+esc = html.escape
+TODAY = datetime.date.today().strftime('%d.%m.%Y')
+
+
+def assets():
+    v = lambda p: str(int((ROOT / p).stat().st_mtime))
+    return (f'<link rel="stylesheet" href="/assets/sheet.css?v={v("assets/sheet.css")}">\n'
+            f'<script src="/assets/sheet.js?v={v("assets/sheet.js")}" defer></script>\n')
+
+
+def title_block(title, plate, subject, kick, lede='', sheet='', extra=('Drawn', 'TIA'), scale='1 : 1'):
+    cells = [('Plate', plate, True), ('Scale', scale, False), ('Sheet', sheet, False), ('Date', TODAY, False),
+             ('Subject', subject, False), (extra[0], extra[1], False), ('Rev.', 'B', False), ('Status', 'Filed', True)]
+    c = ''.join(f'<div><span class="s-lb">{l}</span><span class="s-v{" s-r" if r else ""}">{esc(str(v))}</span></div>' for l, v, r in cells)
+    ld = f'<p class="s-lede">{lede}</p>' if lede else ''
+    return f'<section class="s-tb"><div><div class="s-kick"><span class="s-lb">{esc(kick)}</span><i></i></div><h1>{title}</h1>{ld}</div>{c}</section>'
+
+
+def fig_head(no, name, note='', href='', tag='h2'):
+    n = f'<a class="s-note" href="{href}">{esc(note)} →</a>' if href else (f'<span class="s-note">{esc(note)}</span>' if note else '')
+    return f'<div class="s-fh"><span class="s-no">FIG. {no}</span><{tag}>{esc(name)}</{tag}><span class="s-ld"></span>{n}</div>'
+
+
+def plate_svg(points, labels):
+    """Construction lines over a portrait, in a 100 x 108 box: a circle with a degree scale, a square, the plumb
+    line, a dimension rule, and leader lines from points on the figure out to the labels."""
+    cx, cy, r = 50, 52, 44
+    def pt(a, rr):
+        return f'{cx + rr * math.cos(math.radians(a)):.2f}', f'{cy + rr * math.sin(math.radians(a)):.2f}'
+    ticks = ''
+    for a in range(0, 360, 10):
+        x1, y1 = pt(a, r); x2, y2 = pt(a, r + (2.6 if a % 30 == 0 else 1.3))
+        ticks += f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}"/>'
+    leaders = ''
+    for (px, py), (lx, ly) in zip(points, labels):
+        mx = lx + (-6 if lx > px else 6)
+        leaders += (f'<polyline class="s-draw" pathLength="1" points="{px},{py} {mx},{ly} {lx},{ly}" stroke="#F1EEEA" stroke-opacity=".7"/>'
+                    f'<circle cx="{px}" cy="{py}" r=".9" fill="#FF2A2A" stroke="none"/>')
+    return f"""<svg class="leaders" viewBox="0 0 100 108" preserveAspectRatio="none" fill="none" stroke-width="1" aria-hidden="true">
+<g stroke="#F1EEEA" stroke-opacity=".55"><circle class="s-draw" pathLength="1" cx="{cx}" cy="{cy}" r="{r}"/>{ticks}</g>
+<circle cx="{cx}" cy="{cy}" r="{r + 3.6}" stroke="#F1EEEA" stroke-opacity=".22" stroke-dasharray=".4 1.6"/>
+<rect class="s-draw" pathLength="1" x="{cx - 34}" y="{cy - 34}" width="68" height="68" stroke="#F1EEEA" stroke-opacity=".22"/>
+<path d="M{cx} 2V106M2 {cy}H98" stroke="#F1EEEA" stroke-opacity=".14" stroke-dasharray="1.5 1"/>
+<path d="M6 104H94M6 102.5V105.5M94 102.5V105.5" stroke="#F1EEEA" stroke-opacity=".5"/>
+{leaders}</svg>"""
+
+
+def callouts(items):
+    """items: (x %, y in the 0-108 box, label, value, side the text runs to: 'l' or 'r', red)"""
+    out = ''
+    for x, y, lab, val, side, red in items:
+        pos = f'left: {x}%' if side == 'r' else f'right: {100 - x}%'
+        out += (f'<span class="s-co{" s-r" if red else ""}" style="{pos}; top: calc({y / 108 * 100:.2f}% - 22px); text-align: {"left" if side == "r" else "right"}">'
+                f'{esc(lab)}<b>{esc(val)}</b></span>')
+    return out
+
+
+_WORDS = {}
+def words_of(path):
+    if path in _WORDS:
+        return _WORDS[path]
+    p = ROOT / path.strip('/') / 'index.html'
+    n = 0
+    if p.exists():
+        s = p.read_text(encoding='utf-8')
+        n = sum(len(re.sub(r'<[^>]+>', ' ', m).split()) for m in re.findall(r'<p id="p\d+">(.*?)</p>', s, re.S))
+    _WORDS[path] = n
+    return n
+
+
+def life(yr):
+    """'1870 — 1924 · SIMBIRSK → GORKI' -> (1870, 1924, 'Simbirsk', 'Gorki'); None where it can't be read."""
+    dates, _, places = yr.partition('·')
+    ys = [int(y) for y in re.findall(r'\d{3,4}', dates)]
+    if len(ys) < 2 or 'BC' in dates.upper() or ys[0] >= ys[1]:
+        return None
+    pl = [p.strip().title() for p in places.split('→')] if places else []
+    return ys[0], ys[1], (pl[0] if pl else ''), (pl[1] if len(pl) > 1 else '')
+
+
+def timeline(a, hosted, colour):
+    lf = life(a['yr'])
+    if not lf:
+        return ''
+    y0, y1, born, died = lf
+    def xp(y): return (y - y0) / (y1 - y0) * 100
+    step = 10 if y1 - y0 <= 90 else 20
+    first = (y0 // step + 1) * step
+    ticks = f'<span class="s-tk" style="left: 0"><span>{y0}</span></span>' + ''.join(
+        f'<span class="s-tk" style="left: {xp(y):.2f}%"><span>{y}</span></span>' for y in range(first, y1, step) if xp(y) > 4 and xp(y) < 96)
+    ticks += f'<span class="s-tk" style="left: 100%"><span>{y1}</span></span>'
+    evs = [(y0, 'Born' + (f' · {born}' if born else ''), '#F1EEEA', '')]
+    for w in hosted:
+        m = re.match(r'\d{4}', str(w['year']))
+        if m and y0 <= int(m.group(0)) <= y1:
+            t = w['title'].split(':')[0]
+            evs.append((int(m.group(0)), t[:22] + ('…' if len(t) > 22 else ''), colour, w['path']))
+    evs.append((y1, 'Died' + (f' · {died}' if died else ''), '#F1EEEA', ''))
+    evs.sort(key=lambda e: e[0])
+    out = ''
+    for k, (y, t, c, h) in enumerate(evs):
+        right = xp(y) > 60
+        hi = (14 + (len(evs) - 1 - k) * 15) if right else (14 + (k % 4) * 18)
+        tag = 'a' if h else 'span'
+        out += (f'<{tag} class="s-ev{" s-rt" if right else ""}"{f" href=\"{h}\"" if h else ""} style="left: {xp(y):.2f}%; --c: {c}">'
+                f'<b>{y} · {esc(t)}</b><i style="height: {min(hi, 92)}px"></i></{tag}>')
+    return f'<div class="s-tl"><span class="s-ax"></span>{ticks}{out}</div>'
+
+
+def schedule_of_texts(hosted, prefix):
+    rows = ''
+    for i, w in enumerate(hosted, 1):
+        wd = words_of(w['path'])
+        sub = f'<small>{esc(w["subtitle"])}</small>' if w.get('subtitle') else ''
+        rows += (f'<tr data-href="{w["path"]}"><td class="s-d s-n">{prefix}-{i:02d}</td><td class="s-t"><a href="{w["path"]}">{esc(w["title"])}</a>{sub}</td>'
+                 f'<td class="s-d s-n">{esc(str(w["year"]))}</td><td class="s-d s-n s-hide-s">{wd:,}</td><td class="s-d s-n s-hide-s">{max(1, round(wd / 240 / 60)) if wd else "–"} h</td><td class="s-go">Read →</td></tr>')
+    return (f'<table class="s-sch"><thead><tr><th>Ref.</th><th>Title</th><th>Year</th><th class="s-hide-s">Words</th><th class="s-hide-s">Time</th><th></th></tr></thead>'
+            f'<tbody>{rows}</tbody></table>')
+
+
+def author_top(a, hosted, n_items, nh, links_html, mia_html, crumbs_html, colour, plate, subject, sheet_no):
+    lf = life(a['yr'])
+    life_s = f'{lf[0]}–{lf[1]}' if lf else a['yr'].split('·')[0].strip()
+    pts, lab = [(36, 34), (62, 60), (40, 92)], [(-4, 18), (104, 46), (-4, 96)]
+    co = callouts([(-4, 18, 'Item', f'No. {plate}', 'l', True), (104, 46, 'Tendency', subject, 'r', False), (-4, 96, 'Life', life_s, 'l', False)])
+    born = f'{lf[0]} · {lf[2]}' if lf and lf[2] else (str(lf[0]) if lf else '–')
+    died = f'{lf[1]} · {lf[3]}' if lf and lf[3] else (str(lf[1]) if lf else '–')
+    prefix = re.sub(r'[^A-Z]', '', a.get('short', a['slug']).upper())[:1] or 'T'
+    tl = timeline(a, hosted, colour)
+    tbl = schedule_of_texts(hosted, prefix) if hosted else ''
+    return f"""<div style="padding: 14px 32px 0">{crumbs_html}</div>
+{title_block(esc(a['display']), plate, subject, f'Sheet {plate} · Writer', sheet=sheet_no, extra=('Filed', f'{prefix}{subject[:3].upper()}-{plate}'))}
+<section class="s-au">
+  <div class="s-au-fig"><div class="s-au-plate"><img class="s-lit" src="{a['img']}" alt="{esc(a.get('alt', ''))}">{plate_svg(pts, lab)}{co}</div></div>
+  <div class="s-au-side">
+    <div class="s-blk"><p class="s-lede">{a['role']}</p></div>
+    <div class="s-blk"><div class="s-kv"><div><span class="s-lb">Items filed</span><b>{n_items:,}</b></div><div><span class="s-lb">Full texts here</span><b class="s-r">{nh}</b></div>
+      <div><span class="s-lb">Born</span><b>{esc(born)}</b></div><div><span class="s-lb">Died</span><b>{esc(died)}</b></div></div></div>
+    <div class="s-blk"><div class="s-hm-act">{links_html}</div>{mia_html}</div>
+  </div>
+</section>
+{f'<section class="s-fig" style="border-top: 0">{fig_head(2, "Life and works", (f"{lf[0]} – {lf[1]}" if lf else ""))}{tl}</section>' if tl else ''}
+{f'<section class="s-fig">{fig_head(3 if tl else 2, "Schedule of full texts", f"{len(hosted)} texts")}{tbl}</section>' if tbl else ''}"""
+
+
+def home_body(authors, hosted, n_auth, tc, analysis_html):
+    total = sum(words_of(w['path']) for w in hosted)
+    words_m = f'{total / 1e6:.1f}m'
+    marx = next(a for a in authors if a['slug'] == 'marx')
+    pts, lab = [(38, 30), (24, 70), (64, 88), (70, 42)], [(-4, 14), (-4, 70), (104, 96), (104, 24)]
+    co = callouts([(-4, 14, 'Born · Trier', '1818', 'l', False), (-4, 70, 'Manifesto', '1848', 'l', False),
+                   (104, 96, 'Died · London', '1883', 'r', False), (104, 24, 'Capital, vol. I', '1867', 'r', True)])
+
+    # the three readings come from the boards on the analysis page, so the home page always matches it
+    def r3(label, href, big, unit, rows, src, th, bars):
+        li = ''.join(f'<li><span>{esc(x)}</span><span>{esc(v)}</span></li>' for x, v in rows)
+        bs = ''.join(f'<i style="height: {h}%"></i>' for h in bars)
+        return (f'<a href="{href}"><span class="s-lb"><span>{label} ↗</span><span>{src}</span></span><span class="s-big">{big}<small>{unit}</small></span>'
+                f'<span class="s-bars">{bs}</span><ol>{li}</ol><span class="s-th">{th}</span></a>')
+    cap, stk, chk = ops_rows(analysis_html)
+    def bars(vals):
+        m = max(vals) if vals else 1
+        return [max(2, round(v / m * 100)) for v in vals]
+    read3 = (r3('Capital', '/spectre/capital/', cap['big'], 'S&amp;P 500 profit, last annual reports', cap['rows'][:4], 'SEC filings', 'Read with <em>Capital III</em>, on the rate of profit.', bars(cap['vals']))
+             + r3('Strikes', '/spectre/strikes/', stk['big'], 'major US stoppages', stk['rows'][:4], 'BLS · ILOSTAT', 'Read with <em>Wage Labour and Capital</em>.', bars(stk['vals']))
+             + r3('Chokepoints', '/spectre/chokepoints/', chk['big'], 'industry pairs', chk['rows'][:4], 'WIOD', 'Read with <em>Imperialism</em>, on monopoly.', bars(chk['vals'])))
+    parts = ''.join(f'<a href="{a["url"]}" style="--c: {tc.get(a["tendency"], "#F1EEEA")}" title="{esc(a["display"])}"><span class="s-bal">{i:02d}</span>'
+                    f'<img class="s-lit" src="{a["img"]}" alt="" loading="lazy"><i></i><span>{esc(a["short"])}</span></a>'
+                    for i, a in enumerate([a for a in authors if not a.get('nm')], 1))
+    return f"""<div class="sh-wrap">
+{title_block('An open archive of <em>world Marxism</em>', '00', 'Marx to the communist left', 'Sheet 00 · General arrangement', sheet='1 OF 6')}
+<section class="s-hm">
+  <div class="s-hm-fig"><div class="s-hm-plate"><img class="s-lit" src="{marx['img']}" alt="Hex-mosaic bust of Karl Marx" width="470">{plate_svg(pts, lab)}{co}
+    <span class="s-fl">FIG. 1 · K. MARX · 1818–1883</span></div></div>
+  <div class="s-hm-spec">
+    <div class="s-blk"><p style="margin: 0; font-size: 21px; color: var(--pen)">Marx, Engels, Lenin and the communist left in full, in the order they were written. Next to them, maps and models of capitalism as it stands today, and our own writing and films on what to make of it.</p></div>
+    <div class="s-blk"><div class="s-hm-act"><a class="s-bk s-r" href="/archive/marx/communist-manifesto/">Start reading <span class="s-ar">→</span></a><a class="s-bk" href="/analysis/">See capital now <span class="s-ar">→</span></a></div></div>
+    <div class="s-blk"><form class="s-sh-q" action="/archive/all/" role="search"><label class="s-sr" for="q0">Search the archive</label><input id="q0" name="q" type="search" placeholder="Name, work, year or phrase"><button>SEARCH</button></form></div>
+    <div class="s-blk"><div class="s-stats"><div><b>{len(hosted)}</b><span>Full texts</span></div><div><b>{words_m}</b><span>Words</span></div><div><b>{n_auth}</b><span>Writers</span></div><div><b>1776</b><span>Atlas from</span></div></div></div>
+    <div class="s-blk"><div class="s-flow">
+      <a href="/archive/"><span class="s-bal s-r">1</span><b>Read</b><span>The theory, whole and in order.</span></a>
+      <a href="/analysis/"><span class="s-bal">2</span><b>Analyse</b><span>Capital as it stands, in numbers.</span></a>
+      <a href="/dispatches/"><span class="s-bal">3</span><b>Act</b><span>Our writing and films on what to do.</span></a>
+    </div></div>
+  </div>
+</section>
+<section class="s-fig">{fig_head(2, 'Capital now', 'All analysis', '/analysis/')}<p class="s-cap">Three readings of the present, each with the text it rests on.</p><div class="s-read3">{read3}</div></section>
+<section class="s-fig">{fig_head(3, 'The writers', 'Full parts list', '/archive/')}<div class="s-parts">{parts}</div></section>
+</div>"""
+
+
+def ops_rows(an):
+    """Read the three boards (capital, strikes, chokepoints) off the built analysis page."""
+    out = []
+    short = {'Ford Motor Co., General Motors Co., Mack Trucks, and Stellantis': 'Big Three auto and Mack', 'Hospital Corporation of America': 'HCA hospitals'}
+    for col in re.findall(r'<section class="ops-col".*?</section>', an, re.S)[:3]:
+        big = re.search(r'<div class="ops-n"><div><b>([^<]+)</b>', col)
+        big2 = re.findall(r'<div><b>([^<]+)</b><span>([^<]+)</span></div>', col)
+        rows, vals = [], []
+        for name, val in re.findall(r'<li><b>(.*?)<time>.*?</time></b><span>(.*?)</span>', col, re.S):
+            name = html.unescape(re.sub(r'<[^>]+>', '', name)).strip()
+            name = short.get(name, name).replace(', Rest of world', ' · RoW').replace(', China', ' · CHN').replace(', United States', ' · USA').replace(' Inc.', '')
+            m = re.search(r'\$?([\d,.]+)\s*(billion|bn)', val)
+            if m:
+                rows.append((name, f'${m.group(1)}bn')); vals.append(float(m.group(1).replace(',', '')))
+                continue
+            m = re.search(r'([\d,]+) workers', val)
+            if m:
+                rows.append((name, m.group(1))); vals.append(float(m.group(1).replace(',', '')))
+        if 'workers' in col:   # strikes: biggest first
+            z = sorted(zip(vals, rows), key=lambda t: -t[0]); vals = [a for a, b in z]; rows = [b for a, b in z]
+        out.append({'big': (big2[1][0] if 'Capital' in col[:300] and len(big2) > 1 else big.group(1)) if big else '–', 'rows': rows, 'vals': vals})
+    while len(out) < 3:
+        out.append({'big': '–', 'rows': [], 'vals': []})
+    return out
+
+
+def archive_body(authors, hosted, tc, tname, n_texts):
+    nfull = {a['slug']: sum(1 for w in hosted if w['author'] == a['slug']) for a in authors}
+    tend = []
+    for a in authors:
+        if a['tendency'] not in tend:
+            tend.append(a['tendency'])
+    rows = ''
+    for i, a in enumerate(authors, 1):
+        lf = life(a['yr'])
+        rows += (f'<tr data-href="{a["url"]}" data-t="{a["tendency"]}" data-s="{esc(html.unescape(a["display"] + " " + a["role"] + " " + a["yr"]).lower())}" style="--c: {tc.get(a["tendency"], "#F1EEEA")}">'
+                 f'<td class="s-d s-n">{i:02d}</td><td class="s-pic"><img class="s-lit" src="{a["img"]}" alt="" loading="lazy"></td>'
+                 f'<td class="s-nm"><a href="{a["url"]}">{esc(a["display"])}</a><small>{a["role"]}</small></td>'
+                 f'<td class="s-hide-s"><span class="s-tag"><i></i>{esc(tname.get(a["tendency"], a["tg"]).title())}</span></td>'
+                 f'<td class="s-d s-hide-s">{f"{lf[0]} – {lf[1]}" if lf else esc(a["yr"].split("·")[0])}</td><td class="s-n">{nfull[a["slug"]]}</td><td class="s-go">→</td></tr>')
+    counts = {t: sum(1 for a in authors if a['tendency'] == t) for t in tend}
+    tabs = f'<button type="button" aria-pressed="true" data-tab="all" style="--c: var(--red)">All <sup>{len(authors)}</sup></button>' + ''.join(
+        f'<button type="button" aria-pressed="false" data-tab="{t}" style="--c: {tc.get(t, "#F1EEEA")}"><i></i>{esc(tname.get(t, t).title())} <sup>{counts[t]}</sup></button>' for t in tend)
+    more = [('Search inside the full texts', '/archive/all/#ar-form', 'Every word of every text here'), ('Word trends', '/archive/all/#trends', 'How often a word was used, year by year'),
+            ('Other thinkers', '/archive/all/#non-marxists', 'Philosophers, economists, socialists before and beside Marx'), ('Lifespans', '/archive/all/#lifespans', 'Every writer on one time scale'),
+            ('Reading room', '/archive/all/#texts', 'All the full texts, by date'), ('Collections', '/archive/all/#collections', 'Works grouped by period and current'),
+            ('The galaxy', '/archive/galaxy/', 'The whole archive as a map of words'), ('Timeline', '/timeline/', 'The movement, year by year')]
+    mrows = ''.join(f'<tr data-href="{h}"><td class="s-d s-n">S-{i:02d}</td><td class="s-t"><a href="{h}">{esc(t)}</a><small>{esc(s)}</small></td><td class="s-go">Open →</td></tr>' for i, (t, h, s) in enumerate(more, 1))
+    return f"""<div class="sh-wrap">
+{title_block('Archive', '01', 'Writers and works', 'Sheet 01 · Schedule of writers', lede=f'Every writer’s works listed by date, and the full text of {n_texts} of them to read, hear and download.', sheet='2 OF 6')}
+<section class="s-fig" style="border-top: 0">
+  <div class="s-qrow"><form class="s-sh-q" role="search" action="/archive/all/"><label class="s-sr" for="q">Filter the writers, or press Enter to search every text</label><input id="q" name="q" type="search" placeholder="Filter writers, or Enter to search every text" data-q autocomplete="off"><button>SEARCH</button></form><span class="s-lb" data-count>{len(authors)} writers shown</span></div>
+  <div class="s-tabs" role="group" aria-label="Tendency">{tabs}</div>
+  <table class="s-sch" data-sch><thead><tr><th>Item</th><th></th><th>Writer</th><th class="s-hide-s">Tendency</th><th class="s-hide-s">Life</th><th>Texts</th><th></th></tr></thead><tbody>{rows}</tbody></table>
+</section>
+<section class="s-fig">{fig_head(2, 'Other sheets', 'The full index', '/archive/all/')}
+  <table class="s-sch"><thead><tr><th>Ref.</th><th>Sheet</th><th></th></tr></thead><tbody>{mrows}</tbody></table></section>
+</div>
+<script>(function(){{var s=location.search,h=location.hash;if(/[?&](q|w)=/.test(s)||h.length>1)location.replace('/archive/all/'+s+h)}})()</script>"""

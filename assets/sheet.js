@@ -34,7 +34,7 @@
   if (text) {
     var fill = document.querySelector('[data-fill]'), pct = document.querySelector('[data-pct] b');
     var heads = [].slice.call(text.querySelectorAll('h2')), links = {};
-    document.querySelectorAll('.rd-toc a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+    document.querySelectorAll('.s-rd-toc a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
     var tick = function () {
       var r = text.getBoundingClientRect(), h = r.height - innerHeight;
       var f = Math.max(0, Math.min(1, -r.top / (h > 0 ? h : 1)));
@@ -46,6 +46,6 @@
   }
 
   addEventListener('keydown', function (e) {
-    if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { var i = document.querySelector('.sh-q input'); if (i) { e.preventDefault(); i.focus(); } else location.href = '/proto/archive/'; }
+    if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { var i = document.querySelector('.s-sh-q input'); if (i) { e.preventDefault(); i.focus(); } else location.href = '/proto/archive/'; }
   });
 })();
