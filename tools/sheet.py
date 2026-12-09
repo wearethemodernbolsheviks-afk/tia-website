@@ -222,25 +222,58 @@ def ops_rows(an):
     return out
 
 
-def archive_body(authors, hosted, tc, tname, n_texts):
-    nfull = {a['slug']: sum(1 for w in hosted if w['author'] == a['slug']) for a in authors}
-    tend = []
-    for a in authors:
+def archive_body(authors, hosted, tc, tname, n_texts, others=(), group_c=None):
+    """The schedule of writers: the Marxists by tendency, then the other thinkers by group."""
+    group_c = group_c or {}
+    marx = [a for a in authors if not a.get('nm')]
+    nfull = {}
+    for w in hosted:
+        nfull[w['author']] = nfull.get(w['author'], 0) + 1
+    def row(i, slug, url, img, name, role, yrs, key, colour, label, kind):
+        lf = life(yrs)
+        when = f"{lf[0]}–{lf[1]}" if lf else esc(yrs.split("·")[0].strip())
+        pic = f'<img class="s-lit" src="{img}" alt="" loading="lazy">' if img else '<span class="s-nopic"></span>'
+        n = nfull.get(slug, 0)
+        return (f'<a class="s-card" href="{url}" data-row data-t="{key}" data-k="{kind}" data-s="{esc(html.unescape(name + " " + role + " " + yrs).lower())}" style="--c: {colour}" title="{esc(html.unescape(re.sub(r"<[^>]+>", "", role)))}">'
+                f'<span class="s-bal">{i:02d}</span><span class="s-cn">{n} {"text" if n == 1 else "texts"}</span>{pic}'
+                f'<b>{esc(name)}</b><span class="s-cy">{when}</span><span class="s-tag"><i></i>{esc(label)}</span></a>')
+    rows = ''.join(row(i, a['slug'], a['url'], a['img'], a['display'], a['role'], a['yr'], a['tendency'], tc.get(a['tendency'], '#F1EEEA'),
+                       tname.get(a['tendency'], a['tg']).title(), 'm') for i, a in enumerate(marx, 1))
+    seen, uniq, order = set(), [], {}
+    for p in others:
+        if p.get('n'):
+            order[p['slug']] = p['n']
+        q = p.get('author') or p
+        if q['slug'] in seen or q['slug'] in {a['slug'] for a in marx} or not q.get('grp'):
+            continue
+        seen.add(q['slug']); uniq.append(q)
+    oth = sorted(uniq, key=lambda p: (p['grp']['code'], order.get(p['slug'], 0)))
+    def yrs_of(p):
+        return p.get('yr') or (p.get('years', '') + (f" · {p['place']}" if p.get('place') else ''))
+    def gname(g):
+        return re.sub(r'^The ', '', g['title'])
+    orows = ''.join(row(i, p['slug'], p['url'], p.get('img', ''), p['display'], p['role'], yrs_of(p), 'g-' + p['grp']['slug'],
+                        group_c.get(p['grp']['slug'], '#F1EEEA'), gname(p['grp']), 'o') for i, p in enumerate(oth, len(marx) + 1))
+    hdr = lambda t, n, k: f'<div class="s-hdr" data-hdr="{k}"><span>{t}</span><b>{n}</b></div>'
+    if orows:
+        rows = hdr('The Marxists', len(marx), 'm') + rows + hdr('Other thinkers', len(oth), 'o') + orows
+    tend, groups = [], []
+    for a in marx:
         if a['tendency'] not in tend:
             tend.append(a['tendency'])
-    rows = ''
-    for i, a in enumerate(authors, 1):
-        lf = life(a['yr'])
-        rows += (f'<tr data-href="{a["url"]}" data-t="{a["tendency"]}" data-s="{esc(html.unescape(a["display"] + " " + a["role"] + " " + a["yr"]).lower())}" style="--c: {tc.get(a["tendency"], "#F1EEEA")}">'
-                 f'<td class="s-d s-n">{i:02d}</td><td class="s-pic"><img class="s-lit" src="{a["img"]}" alt="" loading="lazy"></td>'
-                 f'<td class="s-nm"><a href="{a["url"]}">{esc(a["display"])}</a><small>{a["role"]}</small></td>'
-                 f'<td class="s-hide-s"><span class="s-tag"><i></i>{esc(tname.get(a["tendency"], a["tg"]).title())}</span></td>'
-                 f'<td class="s-d s-hide-s">{f"{lf[0]} – {lf[1]}" if lf else esc(a["yr"].split("·")[0])}</td><td class="s-n">{nfull[a["slug"]]}</td><td class="s-go">→</td></tr>')
-    counts = {t: sum(1 for a in authors if a['tendency'] == t) for t in tend}
-    tabs = f'<button type="button" aria-pressed="true" data-tab="all" style="--c: var(--red)">All <sup>{len(authors)}</sup></button>' + ''.join(
-        f'<button type="button" aria-pressed="false" data-tab="{t}" style="--c: {tc.get(t, "#F1EEEA")}"><i></i>{esc(tname.get(t, t).title())} <sup>{counts[t]}</sup></button>' for t in tend)
+    for p in oth:
+        if p['grp']['slug'] not in [g['slug'] for g in groups]:
+            groups.append(p['grp'])
+    cnt = lambda key: sum(1 for a in marx if a['tendency'] == key)
+    gcnt = lambda slug: sum(1 for p in oth if p['grp']['slug'] == slug)
+    tabs = (f'<button type="button" aria-pressed="true" data-tab="all" style="--c: var(--red)">All <sup>{len(marx) + len(oth)}</sup></button>'
+            f'<button type="button" aria-pressed="false" data-tab="m" style="--c: #F1EEEA">Marxists <sup>{len(marx)}</sup></button>'
+            + ''.join(f'<button type="button" aria-pressed="false" data-tab="{t}" style="--c: {tc.get(t, "#F1EEEA")}"><i></i>{esc(tname.get(t, t).title())} <sup>{cnt(t)}</sup></button>' for t in tend)
+            + (f'<button type="button" aria-pressed="false" data-tab="o" style="--c: #F1EEEA">Other thinkers <sup>{len(oth)}</sup></button>' if oth else '')
+            + ''.join(f'<button type="button" aria-pressed="false" data-tab="g-{g["slug"]}" style="--c: {group_c.get(g["slug"], "#F1EEEA")}"><i></i>{esc(gname(g))} <sup>{gcnt(g["slug"])}</sup></button>' for g in groups))
+    authors = marx + oth
     more = [('Search inside the full texts', '/archive/all/#ar-form', 'Every word of every text here'), ('Word trends', '/archive/all/#trends', 'How often a word was used, year by year'),
-            ('Other thinkers', '/archive/all/#non-marxists', 'Philosophers, economists, socialists before and beside Marx'), ('Lifespans', '/archive/all/#lifespans', 'Every writer on one time scale'),
+('Lifespans', '/archive/all/#lifespans', 'Every writer on one time scale'),
             ('Reading room', '/archive/all/#texts', 'All the full texts, by date'), ('Collections', '/archive/all/#collections', 'Works grouped by period and current'),
             ('The galaxy', '/archive/galaxy/', 'The whole archive as a map of words'), ('Timeline', '/timeline/', 'The movement, year by year')]
     mrows = ''.join(f'<tr data-href="{h}"><td class="s-d s-n">S-{i:02d}</td><td class="s-t"><a href="{h}">{esc(t)}</a><small>{esc(s)}</small></td><td class="s-go">Open →</td></tr>' for i, (t, h, s) in enumerate(more, 1))
@@ -249,7 +282,7 @@ def archive_body(authors, hosted, tc, tname, n_texts):
 <section class="s-fig" style="border-top: 0">
   <div class="s-qrow"><form class="s-sh-q" role="search" action="/archive/all/"><label class="s-sr" for="q">Filter the writers, or press Enter to search every text</label><input id="q" name="q" type="search" placeholder="Filter writers, or Enter to search every text" data-q autocomplete="off"><button>SEARCH</button></form><span class="s-lb" data-count>{len(authors)} writers shown</span></div>
   <div class="s-tabs" role="group" aria-label="Tendency">{tabs}</div>
-  <table class="s-sch" data-sch><thead><tr><th>Item</th><th></th><th>Writer</th><th class="s-hide-s">Tendency</th><th class="s-hide-s">Life</th><th>Texts</th><th></th></tr></thead><tbody>{rows}</tbody></table>
+  <div class="s-cards" data-sch>{rows}</div>
 </section>
 <section class="s-fig">{fig_head(2, 'Other sheets', 'The full index', '/archive/all/')}
   <table class="s-sch"><thead><tr><th>Ref.</th><th>Sheet</th><th></th></tr></thead><tbody>{mrows}</tbody></table></section>

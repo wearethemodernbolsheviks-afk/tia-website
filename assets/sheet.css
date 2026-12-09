@@ -250,3 +250,30 @@ html .sh-wrap .s-bal, html .sh-wrap .s-fh .s-ld::after, html .sh-wrap .s-tl .s-e
 .sh-wrap .dk-sh::after { content: ""; order: 2; flex: 1; min-width: 30px; height: 9px; background: linear-gradient(var(--hair), var(--hair)) 0 50% / calc(100% - 8px) 1px no-repeat, radial-gradient(circle, transparent 2.5px, var(--pen) 3px, var(--pen) 3.5px, transparent 4px) 100% 50% / 9px 9px no-repeat; }
 .sh-wrap .dk-sh .dk-sh-l { order: 4; flex: 0 0 100% !important; width: 100% !important; max-width: none !important; margin: 10px 0 0 !important; text-align: left !important; color: var(--mid); font-size: 16px; }
 .sh-wrap .s-lb, .sh-wrap .s-tb .s-lb, .sh-wrap .s-kick .s-lb { text-transform: uppercase !important; }
+/* the archive table's two parts: the Marxists, then the other thinkers */
+.sh-wrap .s-sch tr.s-hdr td { padding: 30px 32px 10px !important; border-bottom: 1px solid var(--pen); text-align: left !important; }
+.sh-wrap .s-sch tr.s-hdr span { font: 400 clamp(20px, 2vw, 28px)/1 var(--mono); }
+.sh-wrap .s-sch tr.s-hdr b { margin-left: 12px; font: 400 11px/1 var(--mono); letter-spacing: 0.16em; color: var(--red); vertical-align: middle; }
+.sh-wrap .s-sch tr.s-hdr:hover { background: none; }
+.sh-wrap .s-tabs { flex-wrap: wrap; overflow: visible; }
+.sh-wrap .s-tabs button { border-bottom: 1px solid var(--hair); }
+/* the writers as thumbnails: a numbered portrait card each, the tendency's colour on its rule */
+.sh-wrap .s-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(178px, 1fr)); border-top: 1px solid var(--hair); }
+.sh-wrap .s-hdr { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 12px; padding: 34px 32px 12px; border-bottom: 1px solid var(--pen); }
+.sh-wrap .s-hdr span { font: 400 clamp(20px, 2vw, 28px)/1 var(--mono); }
+.sh-wrap .s-hdr b { font: 400 11px/1 var(--mono); letter-spacing: 0.16em; color: var(--red); font-weight: 400; }
+.sh-wrap .s-card { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 44px 14px 18px; border-right: 1px solid var(--hair); border-bottom: 1px solid var(--hair); text-align: center; transition: background 0.2s; }
+.sh-wrap .s-card:hover { background: var(--shf); }
+.sh-wrap .s-card .s-bal { position: absolute; top: 10px; left: 10px; }
+.sh-wrap .s-card::before { content: ""; position: absolute; top: 23px; left: 36px; width: 26px; height: 18px; border-top: 1px solid var(--hair); border-right: 1px solid var(--hair); }
+.sh-wrap .s-card .s-cn { position: absolute; top: 16px; right: 12px; font: 400 9px/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid); }
+.sh-wrap .s-card img, .sh-wrap .s-card .s-nopic { width: 82%; aspect-ratio: 1; object-fit: contain; margin-bottom: 6px; }
+.sh-wrap .s-card b { font: 400 15px/1.2 var(--mono); letter-spacing: 0.02em; font-weight: 400; }
+.sh-wrap .s-card .s-cy { font: 400 11px/1 var(--mono); color: var(--mid); letter-spacing: 0.04em; }
+.sh-wrap .s-card .s-tag { margin-top: 4px; font: 400 9px/1.2 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--pen); display: inline-flex; align-items: center; gap: 6px; }
+.sh-wrap .s-card .s-tag i { width: 14px; height: 2px; background: var(--c); }
+.sh-wrap .s-card:hover .s-bal { border-color: var(--c); color: var(--c); }
+.sh-wrap .s-card:hover b { color: var(--c); }
+.sh-wrap .s-card[hidden], .sh-wrap .s-hdr[hidden] { display: none; }
+@media (max-width: 860px) { .sh-wrap .s-cards { grid-template-columns: repeat(2, 1fr); } .sh-wrap .s-hdr { padding: 26px 18px 10px; } }
+@media (max-width: 860px) { .sh-wrap .s-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .sh-wrap .s-tabs button { white-space: nowrap; } }

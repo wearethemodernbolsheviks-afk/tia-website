@@ -1334,7 +1334,7 @@ def build_index(authors, byslug, works, cols, nm=None):
     (ROOT / 'archive' / 'all' / 'index.html').write_text(out, encoding='utf-8')
     hosted_all = [w for w in works.values() if w['kind'] == 'hosted']
     out = page('Archive · TIA', 'The major Marxists by tendency, with their works by date and full texts to read, listen to and download.',
-               '/archive/', sheet.archive_body(authors, hosted_all, deco.TEND_C, dict(CHIPS), len(hosted_all)), css='', scripts=sheet.assets())
+               '/archive/', sheet.archive_body(authors, hosted, deco.TEND_C, dict(CHIPS), len(hosted), [x for x in every if x.get('nm')] + (nm['people'] if nm else []), GROUP_C), css='', scripts=sheet.assets())
     (ROOT / 'archive' / 'index.html').write_text(out, encoding='utf-8')
 
 

@@ -12,10 +12,13 @@
   var sch = document.querySelector('[data-sch]');
   if (sch) {
     var q = document.querySelector('[data-q]'), cnt = document.querySelector('[data-count]'), tab = 'all';
-    var rows = [].slice.call(sch.querySelectorAll('tbody tr'));
+    var rows = [].slice.call(sch.querySelectorAll('[data-row], [data-hdr]'));
     var apply = function () {
       var s = (q.value || '').trim().toLowerCase(), n = 0;
-      rows.forEach(function (r) { var ok = (tab === 'all' || r.dataset.t === tab) && (!s || r.dataset.s.indexOf(s) > -1); r.hidden = !ok; if (ok) n++; });
+      rows.forEach(function (r) {
+        if (r.hasAttribute('data-hdr')) { r.hidden = !!s || !(tab === 'all' || tab === r.dataset.hdr); return; }
+        var ok = (tab === 'all' || r.dataset.t === tab || r.dataset.k === tab) && (!s || r.dataset.s.indexOf(s) > -1); r.hidden = !ok; if (ok) n++;
+      });
       cnt.textContent = n + (n === 1 ? ' writer' : ' writers') + ' shown';
     };
     document.querySelectorAll('[data-tab]').forEach(function (b) {
