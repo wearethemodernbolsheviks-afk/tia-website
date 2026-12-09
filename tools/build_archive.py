@@ -311,7 +311,7 @@ mark { background: rgba(232, 34, 42, 0.42); color: #FFFFFF; padding: 0 2px; }
 def page(title, desc, path, body, css='', ticker=None, current_label=None, foot_label=None, script=True, bg=None,
          active='Archive', reader=False, wrap=False, head='', scripts='', og=None):
     """Wrap body markup in the shared chrome: the frame, the header with its colour key, the footer."""
-    body = sheet.with_figure(path, sheet.hero_meta(path, body))
+    body = sheet.with_plate(path, sheet.with_figure(path, sheet.hero_meta(path, body)))
     canon = SITE + path
     links = f'<link rel="stylesheet" href="/assets/deco.css?v={DECO_CSS_V}">\n<link rel="stylesheet" href="/assets/study.css?v={STUDY_CSS_V}">'
     if reader:

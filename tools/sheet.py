@@ -183,6 +183,7 @@ def author_top(a, hosted, n_items, nh, links_html, mia_html, crumbs_html, colour
     <div class="s-blk"><div class="s-hm-act">{links_html}</div>{mia_html}</div>
   </div>
 </section>
+{(plate_fig({'marx': 'marx-monument', 'lenin': 'lenin-moon'}[a['slug']]) + plates_assets()) if a['slug'] in ('marx', 'lenin') else ''}
 {f'<section class="s-fig" style="border-top: 0">{fig_head(2, "Life and works", (f"{lf[0]} – {lf[1]}" if lf else ""))}{comet(a, lf, bib_years)}{tl}</section>' if tl else ''}
 {f'<section class="s-fig">{fig_head(3 if tl else 2, "Schedule of full texts", f"{len(hosted)} texts")}{tbl}</section>' if tbl else ''}"""
 
@@ -232,6 +233,7 @@ def home_body(authors, hosted, n_auth, tc, analysis_html, paths=(), posters=''):
     </div></div>
   </div>
 </section>
+{plate_fig(HOME_STRIP, 's-pl-wide')}{plates_assets()}
 <section class="s-fig">{fig_head(2, 'Capital now', 'All analysis', '/analysis/')}<p class="s-cap">Three readings of the present, each with the text it rests on.</p><div class="s-read3">{read3}</div></section>
 <section class="s-fig">{fig_head(3, 'Reading paths', 'All texts', '/archive/all/#texts')}<p class="s-cap">{ {1:'One',2:'Two',3:'Three',4:'Four',5:'Five',6:'Six',7:'Seven',8:'Eight'}.get(sum(1 for x in paths if x[3]), 'Several')} ways in, each a short run of whole texts in the order they were written.</p><div class="s-paths">{paths_html(paths)}</div></section>
 <section class="s-fig">{fig_head(4, 'The writers', 'Full parts list', '/archive/')}<div class="s-parts">{parts}</div></section>
@@ -378,7 +380,7 @@ def archive_body(authors, hosted, tc, tname, n_texts, others=(), group_c=None):
 {title_block('Archive', '01', 'Writers and works', 'Sheet 01 · Schedule of writers', lede=f'Every writer’s works listed by date, and the full text of {n_texts} of them to read, hear and download.',
              facts=[('Writers', str(len(marx) + len(oth)), True), ('Full texts', f'{n_texts:,}', False), ('Words', f'{sum(words_of(w["path"]) for w in hosted) / 1e6:.1f}m', False), ('Updated', TODAY, False),
                     ('Marxists', str(len(marx)), False), ('Other thinkers', str(len(oth)), False), ('Tendencies', str(len(tend)), False), ('Groups', str(len(groups)), False)])}
-{figure('stars', 'Light from old stars', 'Every full text here is a point at the year it was written, and its light is still arriving: written in 1848, read today. Older texts sit at the left edge.', f' data-years="{",".join(str(int(re.match(r"-?[0-9]+", str(w["year"])).group(0))) for w in hosted if re.match(r"-?[0-9]+", str(w["year"])))}"')}{figs_assets()}
+{figure('stars', 'Light from old stars', 'Every full text here is a point at the year it was written, and its light is still arriving: written in 1848, read today. Older texts sit at the left edge.', f' data-years="{",".join(str(int(re.match(r"-?[0-9]+", str(w["year"])).group(0))) for w in hosted if re.match(r"-?[0-9]+", str(w["year"])))}"')}{figs_assets()}{plate_fig('marx-silhouette')}{plates_assets()}
 <section class="s-fig" style="border-top: 0">
   <div class="s-qrow"><form class="s-sh-q" role="search" action="/archive/all/"><label class="s-sr" for="q">Filter the writers, or press Enter to search every text</label><input id="q" name="q" type="search" placeholder="Filter writers, or Enter to search every text" data-q autocomplete="off"><button>SEARCH</button></form><span class="s-lb" data-count>{len(authors)} writers shown</span></div>
   <div class="s-tabs" role="group" aria-label="Tendency">{tabs}</div>
@@ -496,3 +498,86 @@ def hero_meta(path, body):
     aside = f'<aside class="s-tbm" aria-label="About this page">{cells}</aside>'
     j = body.find('</section>', i)
     return body[:j] + aside + body[j:] if j > 0 else body
+
+
+# ---------------------------------------------------------------- plates: the site's pictures, graded to ink and red
+# one catalogue, so a picture keeps the same plate number wherever it appears
+PLATE_CAT = [
+    ('grave-diggers', 'Grave-diggers', 'What the bourgeoisie produces, above all, are its own grave-diggers. The Communist Manifesto, 1848.'),
+    ('imagined-meeting', 'An imagined meeting', 'They never met. Marx died in 1883, when Lenin was twelve.'),
+    ('butterfly-effect', 'Butterfly, smoke, bullet', 'Small causes, large effects.'),
+    ('capitalism-ascii', 'Capital, set in type', 'A portrait of Marx built out of characters.'),
+    ('dusk-train', 'Dusk line', 'Wires, rails and towers: the lines a stoppage runs along.'),
+    ('red-fog', 'Red fog', 'A city at the end of the shift.'),
+    ('flowers-towers', 'Towers and flowers', 'The blocks where the working day ends, and the hours that are still your own.'),
+    ('flowers-wind', 'Wind', 'Flowers in front of the towers.'),
+    ('window-neon', 'Window, night', 'A figure at a window over the city, a red sign in the glass.'),
+    ('drone-sickle', 'Lights over the city', 'A hammer and sickle drawn in lights above the towers.'),
+    ('marx-silhouette', 'Marx, in shadow', 'Only the light falls on him.'),
+    ('marx-monument', 'Monument', 'A bust of Marx among housing blocks.'),
+    ('sack-of-rome', 'The sack of Rome', 'After Joseph-Noël Sylvestre, The Sack of Rome by the Barbarians in 410, painted 1890. Empires end.'),
+    ('sylvestre-eclipse', 'Eclipse', 'Sylvestre’s figures again, under a total eclipse.'),
+    ('dam', 'The dam', 'A planned economy, imagined at the scale of a river.'),
+    ('megastructure', 'The block', 'Housing, works and posters in one building, imagined.'),
+    ('eye-bomb', 'In the eye', 'The bomb, seen in a pupil. What the century of capital looked like from inside it.'),
+    ('lenin-moon', 'Over the curve of the Earth', 'Lenin\u2019s head as a moon, and people watching it rise.'),
+    ('fallen-angel', 'Fallen', 'A dancer bowed under a wing, and a red wreath of wheat above.'),
+]
+_PC = {k: (i, t, c) for i, (k, t, c) in enumerate(PLATE_CAT, 1)}
+# where the eye should rest when a tall picture is cropped into a wide frame (0 top, 1 bottom)
+PLATE_FY = {'lenin-moon': 0.36, 'sack-of-rome': 0.22, 'sylvestre-eclipse': 0.3, 'marx-monument': 0.5, 'capitalism-ascii': 0.42,
+            'grave-diggers': 0.38, 'imagined-meeting': 0.45, 'fallen-angel': 0.5, 'marx-silhouette': 0.4}
+
+# which plate opens which page (under the heading, after any moving figure)
+PLATES = {
+    '/analysis/': 'red-fog', '/spectre/capital/': 'capitalism-ascii', '/spectre/chokepoints/': 'dusk-train',
+    '/spectre/strikes/': 'drone-sickle', '/calculators/': 'flowers-towers', '/plan/': 'dam', '/atlas/': 'megastructure',
+    '/timeline/': 'sack-of-rome', '/uprisings/': 'sylvestre-eclipse', '/dispatches/': 'window-neon', '/about/': 'grave-diggers',
+    '/404': 'imagined-meeting', '/spectre/': 'eye-bomb',
+}
+
+
+def plates_assets():
+    v = lambda p: str(int((ROOT / p).stat().st_mtime))
+    return (f'<link rel="stylesheet" href="/assets/sheet.css?v={v("assets/sheet.css")}">'
+            f'<script src="/assets/plates.js?v={v("assets/plates.js")}" defer></script>')
+
+
+def plate_fig(keys, cls=''):
+    """One plate, or a sequence of plates that crossfade. Shown only under Communist Palantir."""
+    keys = [keys] if isinstance(keys, str) else list(keys)
+    rows = [(k,) + _PC[k] for k in keys if k in _PC]
+    if not rows:
+        return ''
+    k0, n0, t0, c0 = rows[0]
+    src = '|'.join(f'/assets/plates/{k}.webp' for k, *_ in rows)
+    seq = (f' data-seq="{src}" data-caps="{esc("|".join(f"{t} — {c}" for _, _, t, c in rows))}" data-nos="{"|".join(f"{n:02d}" for _, n, _, _ in rows)}"'
+           if len(rows) > 1 else f' data-src="{src}"')
+    cap = f'{t0} — {c0}'
+    seq += f' data-fy="{"|".join(str(PLATE_FY.get(k, 0.5)) for k, *_ in rows)}"'
+    return (f'<figure class="s-plate{(" " + cls) if cls else ""}" data-plate{seq}>'
+            f'<div class="s-pl-stage"><canvas aria-hidden="true"></canvas>'
+            f'<img class="s-pl-fb" style="object-position: 50% {round(PLATE_FY.get(k0, 0.5) * 100)}%" src="/assets/plates/{k0}.webp" alt="{esc(t0)}" loading="lazy" decoding="async"></div>'
+            f'<div class="s-pl-hud"><span class="s-pl-tl"><b>PLATE <span data-no>{n0:02d}</span></b></span>'
+            f'<span class="s-pl-tr">TIA · INK / RED</span>'
+            f'<span class="s-pl-bl" data-cap>{esc(cap)}</span><span class="s-pl-br"><b data-tc>00:00:00:00</b></span></div>'
+            f'</figure>')
+
+
+def with_plate(path, body):
+    k = PLATES.get(path)
+    if not k or 'data-plate' in body:
+        return body
+    pl = plate_fig(k) + plates_assets()
+    i = body.find('class="s-figx"')
+    if i >= 0:
+        j = body.find('</figure>', i) + len('</figure>')
+    else:
+        i = body.find('dk-hero')
+        j = body.find('</section>', i) if i >= 0 else -1
+        if j < 0:
+            return body
+        j += len('</section>')
+    return body[:j] + pl + body[j:]
+
+HOME_STRIP = ['butterfly-effect', 'lenin-moon', 'flowers-wind', 'drone-sickle', 'fallen-angel', 'grave-diggers', 'sylvestre-eclipse']

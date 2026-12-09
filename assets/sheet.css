@@ -388,3 +388,33 @@ html[data-theme="palantir"] { overflow-x: clip; }
 .sh-wrap { overflow-x: clip; }
 .sh-wrap .s-posters, .sh-wrap .s-hm-fig { min-width: 0; overflow: hidden; }
 @media (max-width: 640px) { .sh-wrap .s-fh h2 { white-space: normal; } .sh-wrap .s-fh .s-ld { min-width: 12px; } .sh-wrap .s-tl { overflow: hidden; } }
+
+/* plates: the site's pictures through the ink-and-red grade (plates.js); Palantir only */
+.s-plate { display: none; }
+html[data-theme="palantir"] .s-plate { display: block; position: relative; margin: 0 0 30px; border-top: 1px solid var(--pen); border-bottom: 1px solid var(--hair); background: #050505; }
+.s-pl-stage { position: relative; height: clamp(260px, 42vw, 520px); overflow: hidden; }
+.s-pl-wide .s-pl-stage { height: clamp(280px, 48vw, 620px); }
+.s-pl-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.2s ease; }
+.s-pl-on .s-pl-stage canvas { opacity: 1; }
+.s-pl-fb { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.08) brightness(0.86); transition: opacity 1.2s ease; }
+.s-pl-on .s-pl-fb { opacity: 0; }
+/* survey brackets in the four corners and a thin centre cross */
+.s-pl-stage::before, .s-pl-stage::after { content: ""; position: absolute; inset: 14px; pointer-events: none; z-index: 2;
+  background:
+    linear-gradient(var(--ink), var(--ink)) left top / 22px 1px no-repeat, linear-gradient(var(--ink), var(--ink)) left top / 1px 22px no-repeat,
+    linear-gradient(var(--ink), var(--ink)) right top / 22px 1px no-repeat, linear-gradient(var(--ink), var(--ink)) right top / 1px 22px no-repeat,
+    linear-gradient(var(--ink), var(--ink)) left bottom / 22px 1px no-repeat, linear-gradient(var(--ink), var(--ink)) left bottom / 1px 22px no-repeat,
+    linear-gradient(var(--red), var(--red)) right bottom / 22px 1px no-repeat, linear-gradient(var(--red), var(--red)) right bottom / 1px 22px no-repeat; opacity: 0.8; }
+.s-pl-stage::after { inset: 50% auto auto 50%; width: 15px; height: 15px; transform: translate(-50%, -50%); background: linear-gradient(var(--ink), var(--ink)) center / 15px 1px no-repeat, linear-gradient(var(--ink), var(--ink)) center / 1px 15px no-repeat; opacity: 0.35; }
+.s-pl-hud { position: absolute; inset: 0; z-index: 3; pointer-events: none; font: 400 11px/1.35 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); }
+.s-pl-hud > span { position: absolute; text-shadow: 0 0 6px #000, 0 0 2px #000; }
+.s-pl-tl { left: 46px; top: 22px; } .s-pl-tl b { color: var(--red); font-weight: 400; }
+.s-pl-tr { right: 46px; top: 22px; color: var(--mid); }
+.s-pl-bl { left: 46px; bottom: 22px; max-width: min(64%, 640px); text-transform: none; letter-spacing: 0.04em; font-size: 12px; line-height: 1.45; }
+.s-pl-br { right: 46px; bottom: 22px; } .s-pl-br b { font-weight: 400; font-variant-numeric: tabular-nums; color: var(--red); }
+@media (max-width: 640px) {
+  .s-pl-tl, .s-pl-bl { left: 22px; } .s-pl-tr, .s-pl-br { right: 22px; } .s-pl-tr { display: none; }
+  .s-pl-bl { max-width: 70%; font-size: 11px; }
+}
+.sh-wrap > .s-plate { margin: 0; border-top: 0; }
+@media print { .s-plate canvas { display: none !important; } .s-pl-on .s-pl-fb { opacity: 1; } }

@@ -118,3 +118,16 @@
     if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { var i = document.querySelector('.s-sh-q input'); if (i) { e.preventDefault(); i.focus(); } else location.href = '/proto/archive/'; }
   });
 })();
+// the rail globe sits under whatever the rail holds above it (search, the app, the sound switch), never across it
+(function () {
+  var g = document.querySelector('.s-railglobe'); if (!g) return;
+  var place = function () {
+    var nr = document.querySelector('.dk-nav .dk-nr'); if (!nr || getComputedStyle(g).display === 'none') return;
+    var top = Math.round(nr.getBoundingClientRect().bottom + 24);
+    g.style.top = top + 'px';
+    g.style.visibility = (top + g.offsetHeight > innerHeight - 12) ? 'hidden' : '';
+  };
+  place(); addEventListener('resize', place); addEventListener('load', place);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+  new MutationObserver(place).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+})();
