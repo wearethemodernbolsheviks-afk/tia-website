@@ -22,7 +22,7 @@
   }
   (function () { var u = get(), gone = ['y68', 'disco', 'october', 'mayday'], ch = false;
     if (u.found && u.found.some(function (x) { return gone.indexOf(x) >= 0; })) { u.found = u.found.filter(function (x) { return gone.indexOf(x) < 0; }); ch = true; }
-    if (gone.indexOf(u.theme) >= 0) { u.theme = 'dark'; root.removeAttribute('data-theme'); ch = true; }
+    if (gone.indexOf(u.theme) >= 0) { u.theme = 'palantir'; root.setAttribute('data-theme', 'palantir'); ch = true; }
     if (ch) { var s0 = JSON.stringify(u); try { localStorage.setItem(KEY, s0); } catch (e) {} document.cookie = 'tia-ui=' + encodeURIComponent(s0) + '; max-age=34560000; path=/; samesite=lax' + DOM + (location.protocol === 'https:' ? '; secure' : ''); }
   })();
   (function () { var u = get(); if (u.found && u.found.indexOf('barbenheimer') >= 0) { u.found = u.found.filter(function (x) { return x !== 'barbenheimer'; }).concat(['oppie']); } if (u.theme === 'barbenheimer') u.theme = 'oppie';
@@ -32,7 +32,7 @@
   var ui = get();
 
   /* ---------- theme ---------- */
-  var THEMES = [['dark', 'Dark'], ['palantir', 'Communist Palantir'], ['light', 'Light'], ['paper', 'Paper'], ['contrast', 'High contrast']];
+  var THEMES = [['palantir', 'Communist Palantir'], ['classic', 'Classic'], ['light', 'Light'], ['paper', 'Paper'], ['contrast', 'High contrast']];
   /* hidden themes: [id, name, secret, hint, Google font, bar colour] */
   var EGGS = [
     ['red', 'Red Revolutionary', 'konami', 'The oldest cheat code in the arcade.', 'Russo+One', '#CC0000'],
@@ -51,9 +51,10 @@
   function eggFont() {}   // theme fonts are declared in /assets/fonts/fonts.css and load only when a theme uses them
 
   function theme(t) {
-    if (!t || t === 'dark') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', t);
+    if (!t || t === 'dark') t = 'palantir';   // Communist Palantir is the default; the old dark look is 'classic'
+    if (t === 'classic') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', t);
     extrasFor(t);
-    put('theme', t || 'dark');
+    put('theme', t);
     eggFont(t);
     var m = document.querySelector('meta[name="theme-color"]');
     if (m) m.setAttribute('content', t === 'light' ? '#FFFFFF' : t === 'paper' ? '#F3EBDD' : EGG[t] ? EGG[t][5] : '#000000');
@@ -161,7 +162,7 @@
     if (!dlg) return;
     var u = get();
     Array.prototype.forEach.call(dlg.querySelectorAll('[data-g] button'), function (b) {
-      var g = b.parentNode.getAttribute('data-g'), on = (g === 'theme' ? (u.theme || 'dark') : g === 'font' ? (u.font || 'grid') : (u.lang || 'en')) === b.getAttribute('data-v');
+      var g = b.parentNode.getAttribute('data-g'), on = (g === 'theme' ? ((!u.theme || u.theme === 'dark') ? 'palantir' : u.theme) : g === 'font' ? (u.font || 'grid') : (u.lang || 'en')) === b.getAttribute('data-v');
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     if (dict && lang !== 'en') walk(dlg);
