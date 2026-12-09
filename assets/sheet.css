@@ -306,3 +306,13 @@ html .sh-wrap img.s-red, html[data-theme] .sh-wrap img.s-red { filter: grayscale
 html .sh-wrap .s-path li a, html .sh-wrap .s-path li a:visited { color: var(--ink) !important; text-decoration: none !important; }
 html .sh-wrap .s-path li a:hover .s-pt { color: var(--c) !important; }
 .sh-wrap .s-hero-red .s-hm-plate { width: min(72%, 480px) !important; }
+
+/* the title block with a drawing in its corner: the pulsar map */
+.sh-wrap .s-tb-art { grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr); }
+.sh-wrap .s-tb-art > div:first-child { grid-row: auto; }
+.sh-wrap .s-tb .s-art { position: relative; border-left: 1px solid var(--hair); padding: 0; overflow: hidden; display: block; min-height: 300px; }
+.sh-wrap .s-art img { position: absolute; left: 50%; top: 46%; width: 165%; max-width: none; transform: translate(-30%, -50%); filter: drop-shadow(0 0 6px rgba(255, 42, 42, 0.55)) drop-shadow(-0.6px 0 rgba(255, 30, 60, 0.5)) drop-shadow(0.6px 0 rgba(30, 220, 255, 0.4)); opacity: 0.95; }
+.sh-wrap .s-artcap { position: absolute; left: 16px; bottom: 12px; font: 400 9px/1.3 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--mid); }
+.sh-wrap .s-artcap b { color: var(--red); font-weight: 400; margin-right: 6px; }
+@media (max-width: 860px) { .sh-wrap .s-tb-art { grid-template-columns: 1fr; } .sh-wrap .s-tb .s-art { min-height: 200px; border-left: 0; border-top: 1px solid var(--hair); } }
+.sh-wrap .s-art img { left: 50%; top: 50%; width: 118%; transform: translate(-50%, -50%); }

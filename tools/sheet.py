@@ -15,11 +15,14 @@ def assets():
             f'<script src="/assets/sheet.js?v={v("assets/sheet.js")}" defer></script>\n')
 
 
-def title_block(title, plate, subject, kick, lede='', sheet='', extra=('Drawn', 'TIA'), scale='1 : 1'):
+def title_block(title, plate, subject, kick, lede='', sheet='', extra=('Drawn', 'TIA'), scale='1 : 1', art=''):
     cells = [('Plate', plate, True), ('Scale', scale, False), ('Sheet', sheet, False), ('Date', TODAY, False),
              ('Subject', subject, False), (extra[0], extra[1], False), ('Rev.', 'B', False), ('Status', 'Filed', True)]
     c = ''.join(f'<div><span class="s-lb">{l}</span><span class="s-v{" s-r" if r else ""}">{esc(str(v))}</span></div>' for l, v, r in cells)
     ld = f'<p class="s-lede">{lede}</p>' if lede else ''
+    if art:
+        return (f'<section class="s-tb s-tb-art"><div><div class="s-kick"><span class="s-lb">{esc(kick)}</span><i></i></div><h1>{title}</h1>{ld}</div>'
+                f'<div class="s-art">{art}</div></section>')
     return f'<section class="s-tb"><div><div class="s-kick"><span class="s-lb">{esc(kick)}</span><i></i></div><h1>{title}</h1>{ld}</div>{c}</section>'
 
 
@@ -178,7 +181,8 @@ def home_body(authors, hosted, n_auth, tc, analysis_html, paths=(), posters=''):
                     f'<img class="s-lit" src="{a["img"]}" alt="" loading="lazy"><i></i><span>{esc(a["short"])}</span></a>'
                     for i, a in enumerate([a for a in authors if not a.get('nm')], 1))
     return f"""<div class="sh-wrap">
-{title_block('An Organization for <em>World Revolution</em>', '00', 'Marx to the communist left', 'Sheet 00 · General arrangement', sheet='1 OF 6')}
+{title_block('An Organization for <em>World Revolution</em>', '00', 'Marx to the communist left', 'Sheet 00 · General arrangement', sheet='1 OF 6',
+             art='<img src="/assets/pulsar.svg" alt="The pulsar map from the Pioneer plaques: lines from the Sun to fourteen pulsars"><span class="s-artcap"><b>FIG. 0</b> Pulsar map · after the Pioneer plaques, 1972</span>')}
 <section class="s-hm">
   <div class="s-hm-fig s-hero-red"><div class="s-hm-plate"><img class="s-lit s-red" src="{marx['img']}" alt="Hex-mosaic bust of Karl Marx" width="470">{plate_svg(pts, lab)}{co}
     <span class="s-fl">FIG. 1 · K. MARX · 1818–1883</span></div></div>
