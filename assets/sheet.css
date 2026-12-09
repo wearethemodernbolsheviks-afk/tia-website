@@ -418,3 +418,21 @@ html[data-theme="palantir"] .s-plate { display: block; position: relative; margi
 }
 .sh-wrap > .s-plate { margin: 0; border-top: 0; }
 @media print { .s-plate canvas { display: none !important; } .s-pl-on .s-pl-fb { opacity: 1; } }
+
+/* the plates page: one viewer and a contact sheet; shown in every look */
+.s-plate.s-pl-always { display: block; position: relative; margin: 0 0 24px; border-top: 1px solid var(--pen); border-bottom: 1px solid var(--hair); background: #050505; }
+.s-pl-view .s-pl-stage { height: clamp(320px, 62vh, 760px); }
+.s-pl-more { display: none; }
+html[data-theme="palantir"] .s-pl-more { display: block; margin: -18px 0 26px; text-align: right; font: 400 11px/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; }
+.s-pl-more a { color: var(--mid); text-decoration: none; } .s-pl-more a:hover { color: var(--red); }
+.s-pcs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1px; background: var(--hair); border: 1px solid var(--hair); margin: 0 0 48px; }
+.s-pc { all: unset; box-sizing: border-box; position: relative; display: block; cursor: pointer; background: #050505; aspect-ratio: 4 / 5; overflow: hidden; }
+.s-pc img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0.62; transition: opacity .3s, transform .6s cubic-bezier(.2,.8,.2,1); }
+.s-pc span { position: absolute; left: 10px; right: 10px; bottom: 9px; font: 400 10px/1.3 var(--mono, monospace); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink, #F1EEEA); text-shadow: 0 0 6px #000; }
+.s-pc span b { color: var(--red, #FF2A2A); font-weight: 400; margin-right: 4px; }
+.s-pc:hover img, .s-pc:focus-visible img { opacity: 1; transform: scale(1.04); }
+.s-pc:focus-visible { outline: 2px solid var(--red, #FF2A2A); outline-offset: -2px; }
+.s-pc[aria-pressed="true"] img { opacity: 1; }
+.s-pc[aria-pressed="true"]::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 2px var(--red, #FF2A2A); pointer-events: none; }
+html[data-theme="palantir"] .s-pc[aria-pressed="true"]::after { box-shadow: inset 0 0 0 2px var(--red) !important; }
+.s-pl-view .s-pl-fb { object-fit: contain; }

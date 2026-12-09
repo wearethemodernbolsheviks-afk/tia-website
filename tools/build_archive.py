@@ -5068,6 +5068,20 @@ def build_lab():
     (ROOT / 'lab' / 'index.html').write_text(out, encoding='utf-8')
 
 
+def build_plates():
+    body = f"""<div class="dk-main">
+  <section class="dk-hero" style="padding-bottom: 32px">
+    <p class="dk-kick">{dm()}Plates{dm()}</p>
+    <h1 class="dk-h1">Plates</h1>
+    <p class="dk-lede">Every picture on the site, {len(sheet.PLATE_CAT)} of them, through one grade: ink on black, and only what was red stays red. Pick one from the sheet to see it large.</p>
+  </section>
+  {sheet.plates_page()}
+</div>"""
+    out = page('Plates · Technical Invariance Authority', 'Every picture on the site, through one grade.', '/plates/', body, script=False, active=None)
+    (ROOT / 'plates').mkdir(exist_ok=True)
+    (ROOT / 'plates' / 'index.html').write_text(out, encoding='utf-8')
+
+
 def build_404():
     body = f"""<div class="dk-main">
   <section class="dk-hero" style="padding-bottom: 40px">
@@ -5704,6 +5718,7 @@ def main():
     build_app()
     build_analysis(); build_lab()
     build_404()
+    build_plates()
     build_shop()
     print(f'  on this day: {build_onthisday(authors, byslug):,} dated items')
     build_catalogue_json(authors, byslug, works, cols, nm)

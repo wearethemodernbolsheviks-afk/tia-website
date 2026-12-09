@@ -233,7 +233,7 @@ def home_body(authors, hosted, n_auth, tc, analysis_html, paths=(), posters=''):
     </div></div>
   </div>
 </section>
-{plate_fig(HOME_STRIP, 's-pl-wide')}{plates_assets()}
+{plate_fig(HOME_STRIP, 's-pl-wide')}<p class="s-pl-more"><a href="/plates/">All {len(PLATE_CAT)} plates \u2192</a></p>{plates_assets()}
 <section class="s-fig">{fig_head(2, 'Capital now', 'All analysis', '/analysis/')}<p class="s-cap">Three readings of the present, each with the text it rests on.</p><div class="s-read3">{read3}</div></section>
 <section class="s-fig">{fig_head(3, 'Reading paths', 'All texts', '/archive/all/#texts')}<p class="s-cap">{ {1:'One',2:'Two',3:'Three',4:'Four',5:'Five',6:'Six',7:'Seven',8:'Eight'}.get(sum(1 for x in paths if x[3]), 'Several')} ways in, each a short run of whole texts in the order they were written.</p><div class="s-paths">{paths_html(paths)}</div></section>
 <section class="s-fig">{fig_head(4, 'The writers', 'Full parts list', '/archive/')}<div class="s-parts">{parts}</div></section>
@@ -522,10 +522,38 @@ PLATE_CAT = [
     ('eye-bomb', 'In the eye', 'The bomb, seen in a pupil. What the century of capital looked like from inside it.'),
     ('lenin-moon', 'Over the curve of the Earth', 'Lenin\u2019s head as a moon, and people watching it rise.'),
     ('fallen-angel', 'Fallen', 'A dancer bowed under a wing, and a red wreath of wheat above.'),
+    ('launch', 'Launch', 'A rocket climbing on its own fire.'),
+    ('window-earth', 'The window', 'The Earth from orbit, with someone looking back at it.'),
+    ('red-rider', 'The rider', 'A horseman with a burning head, out of an old film.'),
+    ('icarus', 'Icarus', 'Too close to the sun, and still climbing.'),
+    ('dore-angel', 'The angel with the sword', 'After Gustave Dor\u00e9\u2019s engravings.'),
+    ('fallen-gaze', 'The look', 'After Alexandre Cabanel, The Fallen Angel, 1847 (detail).'),
+    ('black-hole', 'The black hole', 'Light bent all the way round a mass too heavy to escape.'),
+    ('control-room', 'The control room', 'Operators at their screens under red light.'),
+    ('night-towers', 'Towers in the rain', 'A car climbing past lit towers at night.'),
+    ('red-corridor', 'The corridor', 'One person in a hall built for thousands.'),
+    ('pyramids', 'Dead labour', 'The pyramids at dusk: the work of generations, piled up and kept.'),
+    ('night-flight', 'Night flight', 'A jet on full afterburner over a city.'),
+    ('david-stars', 'David, in stars', 'After Michelangelo, David, 1504, filled with the night sky.'),
+    ('self-made', 'Carving himself', 'A man cutting his own body out of the stone.'),
+    ('python-wrestler', 'The python', 'After Frederic Leighton, Athlete Wrestling with a Python, 1877.'),
+    ('two-heads', 'Two heads', 'Two marble faces turned up to the light.'),
+    ('orbit-sphere', 'The inner planets', 'Mercury, Venus, Earth and Mars on their orbits, drawn inside a sphere two astronomical units across.'),
+    ('luminet', 'The first black hole', 'After Jean-Pierre Luminet, the first computed image of a black hole, 1979, plotted by hand in dots.'),
+    ('spiral-lines', 'Spirals', 'Threads of light wound into spirals.'),
+    ('pioneer-plaque', 'The plaque', 'The plaque carried by Pioneer 10 and 11, 1972\u201373: who we are and where to find us.'),
+    ('probe', 'The probe', 'A probe passing a planet, antennae out.'),
+    ('ship-sun', 'Against the sun', 'People at a rail watching a ship cross a sun.'),
+    ('oort-cloud', 'The Oort cloud', 'The shell of ice bodies around the solar system, with the planets\u2019 orbits a small disc at its centre.'),
+    ('shuttle', 'Through the sound barrier', 'The Space Shuttle climbing, a collar of vapour around it.'),
+    ('concorde-eclipse', 'Chasing the eclipse', 'Concorde 001 racing the shadow of the total eclipse of 30 June 1973.'),
+    ('orbit-sketch', 'Orbits, sketched', 'Rings, rays and three small worlds, drawn in white line.'),
+    ('red-orbits', 'Between two moons', 'Red lines folding between two half-lit bodies.'),
+    ('torus-light', 'A delicate light', 'A torus of lines around one point of light.'),
 ]
 _PC = {k: (i, t, c) for i, (k, t, c) in enumerate(PLATE_CAT, 1)}
 # where the eye should rest when a tall picture is cropped into a wide frame (0 top, 1 bottom)
-PLATE_FY = {'lenin-moon': 0.36, 'sack-of-rome': 0.22, 'sylvestre-eclipse': 0.3, 'marx-monument': 0.5, 'capitalism-ascii': 0.42,
+PLATE_FY = {'icarus': 0.45, 'dore-angel': 0.42, 'python-wrestler': 0.75, 'two-heads': 0.6, 'control-room': 0.45, 'red-corridor': 0.55, 'self-made': 0.3, 'lenin-moon': 0.36, 'sack-of-rome': 0.22, 'sylvestre-eclipse': 0.3, 'marx-monument': 0.5, 'capitalism-ascii': 0.42,
             'grave-diggers': 0.38, 'imagined-meeting': 0.45, 'fallen-angel': 0.5, 'marx-silhouette': 0.4}
 
 # which plate opens which page (under the heading, after any moving figure)
@@ -534,6 +562,12 @@ PLATES = {
     '/spectre/strikes/': 'drone-sickle', '/calculators/': 'flowers-towers', '/plan/': 'dam', '/atlas/': 'megastructure',
     '/timeline/': 'sack-of-rome', '/uprisings/': 'sylvestre-eclipse', '/dispatches/': 'window-neon', '/about/': 'grave-diggers',
     '/404': 'imagined-meeting', '/spectre/': 'eye-bomb',
+    '/lab/': 'black-hole', '/experiments/cybersyn/': 'control-room', '/app/': 'window-earth', '/make/': 'self-made',
+    '/press/': 'launch', '/share/': 'red-corridor', '/shop/': 'pyramids', '/safety/': 'python-wrestler',
+    '/archive/galaxy/': 'david-stars', '/atlas/borders/': 'night-flight', '/uprisings/october-1917/': 'red-rider',
+    '/uprisings/paris-commune-1871/': 'dore-angel', '/uprisings/german-revolution-1918/': 'fallen-gaze', '/uprisings/turin-1920/': 'night-towers',
+    '/arcade/where-would-you-stand/': 'icarus', '/arcade/whose-line/': 'two-heads',
+    '/offline/': 'torus-light', '/experiments/drone/': 'concorde-eclipse', '/archive/all/': 'orbit-sphere',
 }
 
 
@@ -580,4 +614,16 @@ def with_plate(path, body):
         j += len('</section>')
     return body[:j] + pl + body[j:]
 
-HOME_STRIP = ['butterfly-effect', 'lenin-moon', 'flowers-wind', 'drone-sickle', 'fallen-angel', 'grave-diggers', 'sylvestre-eclipse']
+HOME_STRIP = ['butterfly-effect', 'lenin-moon', 'icarus', 'flowers-wind', 'drone-sickle', 'black-hole', 'fallen-angel', 'grave-diggers', 'sylvestre-eclipse']
+
+
+def plates_page():
+    """The whole catalogue: one large plate through the grade, and a contact sheet of every picture under it."""
+    k0, (n0, t0, c0) = PLATE_CAT[0][0], _PC[PLATE_CAT[0][0]]
+    cells = ''.join(
+        f'<button type="button" class="s-pc" data-show="/assets/plates/{k}.webp" data-no="{n:02d}" data-cap="{esc(t + " \u2014 " + c)}" data-fy="{PLATE_FY.get(k, 0.5)}"'
+        f'{" aria-pressed=\"true\"" if k == k0 else ""}><img src="/assets/plates/thumbs/{k}.webp" alt="{esc(t)}" loading="lazy" decoding="async">'
+        f'<span><b>{n:02d}</b> {esc(t)}</span></button>'
+        for k, (n, t, c) in ((k, _PC[k]) for k, _, _ in PLATE_CAT))
+    viewer = plate_fig(k0, 's-pl-view s-pl-always').replace('data-plate', 'data-plate data-fit="contain"', 1)
+    return viewer + f'<div class="s-pcs" role="list" aria-label="Every plate">{cells}</div>' + plates_assets()
