@@ -321,3 +321,13 @@ html .sh-wrap .s-path li a:hover .s-pt { color: var(--c) !important; }
 .sh-wrap .s-art canvas.s-orbit { position: absolute; inset: 0; width: 100%; height: 100%; display: block; filter: drop-shadow(-0.6px 0 rgba(255, 30, 60, 0.5)) drop-shadow(0.6px 0 rgba(30, 220, 255, 0.4)); }
 .sh-wrap .s-yr { position: absolute; right: 16px; top: 14px; font: 400 10px/1.4 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--mid); text-align: right; }
 .sh-wrap .s-yr b { display: block; font-weight: 400; font-size: 18px; letter-spacing: 0.02em; color: var(--ink); }
+
+/* the world revolution globe, in the index down the left, under Get the app */
+.s-railglobe { display: none; }
+@media (min-width: 981px) and (min-height: 760px) {
+  html[data-theme="palantir"] .s-railglobe { display: block; position: fixed; z-index: 2147481500; left: calc(var(--fr) + 7px + 22px); width: calc(var(--rail) - 44px); top: 452px; pointer-events: auto; }
+  .s-railglobe .at-globe { position: relative; width: 100%; aspect-ratio: 1; max-width: none; margin: 0; }
+  .s-railglobe .at-globe canvas { display: block; width: 100%; height: 100%; }
+  .s-railglobe .s-rgcap { display: block; margin-top: 8px; font: 400 9px/1.3 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--mid); text-align: center; }
+  .s-railglobe .s-rgcap b { color: var(--red); font-weight: 400; margin-right: 6px; }
+}

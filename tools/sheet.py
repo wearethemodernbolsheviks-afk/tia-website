@@ -201,6 +201,7 @@ def home_body(authors, hosted, n_auth, tc, analysis_html, paths=(), posters=''):
 <section class="s-fig">{fig_head(2, 'Capital now', 'All analysis', '/analysis/')}<p class="s-cap">Three readings of the present, each with the text it rests on.</p><div class="s-read3">{read3}</div></section>
 <section class="s-fig">{fig_head(3, 'Reading paths', 'All texts', '/archive/all/#texts')}<p class="s-cap">{ {1:'One',2:'Two',3:'Three',4:'Four',5:'Five',6:'Six',7:'Seven',8:'Eight'}.get(sum(1 for x in paths if x[3]), 'Several')} ways in, each a short run of whole texts in the order they were written.</p><div class="s-paths">{paths_html(paths)}</div></section>
 <section class="s-fig">{fig_head(4, 'The writers', 'Full parts list', '/archive/')}<div class="s-parts">{parts}</div></section>
+<div class="s-railglobe" data-atlas data-hero aria-hidden="true"><div class="at-globe hm-rev"></div><span class="s-rgcap"><b>FIG. R</b> The world revolution, imagined</span></div>
 {f'<section class="s-fig s-posters">{fig_head(5, "Posters", "Shop", "/shop/")}<p class="s-cap">Free to download and share. Prints and tees in the shop.</p>{posters}</section>' if posters else ''}
 </div>"""
 
