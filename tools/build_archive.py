@@ -312,6 +312,8 @@ def page(title, desc, path, body, css='', ticker=None, current_label=None, foot_
          active='Archive', reader=False, wrap=False, head='', scripts='', og=None):
     """Wrap body markup in the shared chrome: the frame, the header with its colour key, the footer."""
     body = sheet.with_figure(path, body)
+    if reader:
+        body += ('<figure class="s-sundial" data-fig="sundial" aria-hidden="true"><canvas></canvas></figure>' + sheet.figs_assets())
     canon = SITE + path
     links = f'<link rel="stylesheet" href="/assets/deco.css?v={DECO_CSS_V}">\n<link rel="stylesheet" href="/assets/study.css?v={STUDY_CSS_V}">'
     if reader:
@@ -1183,7 +1185,7 @@ def build_author(a, prev_a, next_a, byslug, cols):
     crumb = crumbs(*([('Archive', '/archive/')] + ([('Other thinkers', NM_HOME)] if a.get('nm') else []) + [(a['display'], None)]))
     mia_html = f'<p class="au-mia" style="margin: 16px 0 0"><a href="{attr(a["mia"])}" target="_blank" rel="noopener">{esc(mia)} ↗</a></p>'
     nfig = 2 + (1 if sheet.life(a['yr']) else 0) + (1 if hosted_here else 0)
-    alt = (f'<div class="sh-wrap au" style="--c: {c}">' + sheet.author_top(a, hosted_here, len(a['bib']), nh, cw_link, mia_html, crumb, c, plate, subject, f'{plate}')
+    alt = (f'<div class="sh-wrap au" style="--c: {c}">' + sheet.author_top(a, hosted_here, len(a['bib']), nh, cw_link, mia_html, crumb, c, plate, subject, f'{plate}', [i.get('y') for i in a['bib']])
            + f'<section class="dk-sec">{note}{soon_box}{sec_head(nfig, "Key works", "In order of writing.", c)}<div>{rows}{cw_more}<p class="au-legend">{legend}</p></div></section>'
            + (f'<section class="dk-sec">{sec_head(nfig + 1, "Collections", "Where these works are filed.", "#F2C14E")}<div>{colrows}</div></section>' if colrows.strip() else '')
            + f'{pn}</div>')

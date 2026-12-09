@@ -128,7 +128,26 @@ def schedule_of_texts(hosted, prefix):
             f'<tbody>{rows}</tbody></table>')
 
 
-def author_top(a, hosted, n_items, nh, links_html, mia_html, crumbs_html, colour, plate, subject, sheet_no):
+def comet(a, lf, bib_years):
+    if not lf or not bib_years:
+        return ''
+    n = {}
+    for y in bib_years:
+        try:
+            y = int(y)
+        except (TypeError, ValueError):
+            continue
+        if lf[0] - 5 <= y <= lf[1] + 80:
+            n[y] = n.get(y, 0) + 1
+    if not n:
+        return ''
+    data = ','.join(f'{y}:{c}' for y, c in sorted(n.items()))
+    return ('<div style="padding: 0 32px">' + figure('comet', f'{html.unescape(a["display"])} as a comet',
+            'Brightest in the years with the most writing in the complete works; the red tail is what came out after their death.',
+            f' data-born="{lf[0]}" data-died="{lf[1]}" data-n="{data}"', 'C') + figs_assets() + '</div>')
+
+
+def author_top(a, hosted, n_items, nh, links_html, mia_html, crumbs_html, colour, plate, subject, sheet_no, bib_years=()):
     lf = life(a['yr'])
     life_s = f'{lf[0]}–{lf[1]}' if lf else a['yr'].split('·')[0].strip()
     pts, lab = [(36, 34), (62, 60), (40, 92)], [(-4, 18), (104, 46), (-4, 96)]
@@ -149,7 +168,7 @@ def author_top(a, hosted, n_items, nh, links_html, mia_html, crumbs_html, colour
     <div class="s-blk"><div class="s-hm-act">{links_html}</div>{mia_html}</div>
   </div>
 </section>
-{f'<section class="s-fig" style="border-top: 0">{fig_head(2, "Life and works", (f"{lf[0]} – {lf[1]}" if lf else ""))}{tl}</section>' if tl else ''}
+{f'<section class="s-fig" style="border-top: 0">{fig_head(2, "Life and works", (f"{lf[0]} – {lf[1]}" if lf else ""))}{comet(a, lf, bib_years)}{tl}</section>' if tl else ''}
 {f'<section class="s-fig">{fig_head(3 if tl else 2, "Schedule of full texts", f"{len(hosted)} texts")}{tbl}</section>' if tbl else ''}"""
 
 
@@ -342,6 +361,7 @@ def archive_body(authors, hosted, tc, tname, n_texts, others=(), group_c=None):
     mrows = ''.join(f'<tr data-href="{h}"><td class="s-d s-n">S-{i:02d}</td><td class="s-t"><a href="{h}">{esc(t)}</a><small>{esc(s)}</small></td><td class="s-go">Open →</td></tr>' for i, (t, h, s) in enumerate(more, 1))
     return f"""<div class="sh-wrap">
 {title_block('Archive', '01', 'Writers and works', 'Sheet 01 · Schedule of writers', lede=f'Every writer’s works listed by date, and the full text of {n_texts} of them to read, hear and download.', sheet='2 OF 6')}
+{figure('stars', 'Light from old stars', 'Every full text here is a point at the year it was written, and its light is still arriving: written in 1848, read today. Older texts sit at the left edge.', f' data-years="{",".join(str(int(re.match(r"-?[0-9]+", str(w["year"])).group(0))) for w in hosted if re.match(r"-?[0-9]+", str(w["year"])))}"')}{figs_assets()}
 <section class="s-fig" style="border-top: 0">
   <div class="s-qrow"><form class="s-sh-q" role="search" action="/archive/all/"><label class="s-sr" for="q">Filter the writers, or press Enter to search every text</label><input id="q" name="q" type="search" placeholder="Filter writers, or Enter to search every text" data-q autocomplete="off"><button>SEARCH</button></form><span class="s-lb" data-count>{len(authors)} writers shown</span></div>
   <div class="s-tabs" role="group" aria-label="Tendency">{tabs}</div>
@@ -361,9 +381,41 @@ FIGX = {
                    '\u201cWell grubbed, old mole!\u201d Marx, The Eighteenth Brumaire, 1852. Revolution works out of sight for years, then breaks the surface.'),
     '/uprisings/': ('boil', 'Quantity into quality',
                     'Engels\u2019 example from Dialectics of Nature: heat goes into water with nothing to show for it, until at 100 degrees the same water turns into something else.'),
+    '/spectre/chokepoints/': ('pressure', 'A pressure wave',
+                              'Shut one valve and the stoppage runs down every pipe that depends on it. That is what this map measures: how far the loss from one stopped industry spreads, and how fast.'),
+    '/spectre/capital/': ('gravity', 'Gravity',
+                          'The heavy pull in the light until a few bodies hold most of the mass: the concentration and centralisation of capital, Capital, Volume I, chapter 25. The real share for the S&P 500 is beside it.'),
+    '/analysis/': ('melt', 'All that is solid melts into air',
+                   'The Communist Manifesto, 1848: capital cannot exist without constantly overturning the means of production and every relation built on them. A fixed order shakes loose and sets again somewhere else.'),
+    '/plan/': ('crystal', 'Order out of anarchy',
+               'Engels called capitalism the anarchy of production. A plan is order made on purpose: particles locking into a lattice from one seed outward.'),
+    '/dispatches/': ('radio', 'Transmission',
+                     'Each dispatch goes out like a signal. Who picks it up, and where, is further than the sender can see.'),
     '/spectre/strikes/': ('metronome', 'Falling into step',
                           'Metronomes on one board fall into time with no one conducting, through the board alone; Christiaan Huygens saw two clocks do it in 1665. Scattered struggles join the same way.'),
 }
+
+
+def figs_assets():
+    v = lambda p: str(int((ROOT / p).stat().st_mtime))
+    return f'<link rel="stylesheet" href="/assets/sheet.css?v={v("assets/sheet.css")}"><script src="/assets/figs.js?v={v("assets/figs.js")}" defer></script>'
+
+
+def figure(kind, title, cap, attrs='', no='0'):
+    return (f'<figure class="s-figx" data-fig="{kind}"{attrs}><canvas role="img" aria-label="{esc(title)}: {esc(cap)}"></canvas>'
+            f'<figcaption><b>FIG. {no}</b><span>{esc(title)}</span><small>{esc(cap)}</small></figcaption></figure>')
+
+
+def capital_top10():
+    import json
+    import spectre_page as SP
+    try:
+        cap = json.loads((ROOT / 'assets' / 'spectre' / 'capital.json').read_text(encoding='utf-8'))
+        co = sorted((p for p in (SP._money(dict(nd.get('facts', [])).get('Net profit')) for nd in cap['nodes'] if nd.get('t') == 'company') if p is not None), reverse=True)
+        tot = sum(p for p in co if p > 0)
+        return round(sum(co[:10]) / tot * 100) if tot else 0
+    except Exception:
+        return 0
 
 
 def with_figure(path, body):
@@ -371,10 +423,10 @@ def with_figure(path, body):
     if not f:
         return body
     kind, title, cap = f
-    v = lambda p: str(int((ROOT / p).stat().st_mtime))
-    fig = (f'<figure class="s-figx" data-fig="{kind}"><canvas role="img" aria-label="{esc(title)}: {esc(cap)}"></canvas>'
-           f'<figcaption><b>FIG. 0</b><span>{esc(title)}</span><small>{esc(cap)}</small></figcaption></figure>'
-           f'<link rel="stylesheet" href="/assets/sheet.css?v={v("assets/sheet.css")}"><script src="/assets/figs.js?v={v("assets/figs.js")}" defer></script>')
+    attrs = f' data-top="{capital_top10()}"' if kind == 'gravity' else ''
+    if kind == 'radio':
+        attrs = f' data-n="{body.count("class=\"dsp-card") or ""}"'
+    fig = figure(kind, title, cap, attrs) + figs_assets()
     i = body.find('dk-hero')
     j = body.find('</section>', i) if i >= 0 else -1
     if j < 0:

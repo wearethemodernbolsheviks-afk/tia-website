@@ -340,3 +340,9 @@ html[data-theme="palantir"] .s-figx { display: grid; grid-template-columns: minm
 .s-figx figcaption b { color: var(--red); font-weight: 400; letter-spacing: 0.14em; font-size: 10px; }
 .s-figx figcaption span { color: var(--ink); text-transform: uppercase; letter-spacing: 0.1em; font-size: 11px; }
 .s-figx figcaption small { flex-basis: 100%; font: 400 15px/1.5 var(--serif, Georgia, serif); color: var(--mid, rgba(241,238,234,0.6)); max-width: 52em; }
+
+/* the reader's sundial, bottom right, above the player */
+.s-sundial { display: none; }
+html[data-theme="palantir"] .s-sundial { display: block; position: fixed; z-index: 2147481500; left: calc(var(--fr, 14px) + 7px + 22px); top: 452px; width: calc(var(--rail, 236px) - 44px); height: 130px; margin: 0; }
+.s-sundial canvas { display: block; width: 100%; height: 100%; }
+@media (max-width: 980px), (max-height: 700px) { html[data-theme="palantir"] .s-sundial { display: none; } }
