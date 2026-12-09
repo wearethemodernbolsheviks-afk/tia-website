@@ -280,3 +280,29 @@ html .sh-wrap .s-bal, html .sh-wrap .s-fh .s-ld::after, html .sh-wrap .s-tl .s-e
 /* the writers' thumbnails in red, as the old dossier cards were */
 html .sh-wrap .s-card img, html[data-theme] .sh-wrap .s-card img { filter: grayscale(1) sepia(1) saturate(7) hue-rotate(-38deg) brightness(1.05) contrast(1.15) drop-shadow(-1px 0 rgba(255, 30, 60, 0.35)) drop-shadow(1px 0 rgba(30, 220, 255, 0.3)) !important; }
 html .sh-wrap .s-card:hover img, html[data-theme] .sh-wrap .s-card:hover img { filter: grayscale(1) sepia(1) saturate(9) hue-rotate(-38deg) brightness(1.35) contrast(1.15) drop-shadow(0 0 8px rgba(255, 42, 42, 0.45)) !important; }
+
+/* combination: the red Marx on the plate, reading paths, the poster wall */
+.sh-wrap .s-hero-red { background: radial-gradient(closest-side at 50% 48%, rgba(255, 42, 42, 0.22), rgba(255, 42, 42, 0.06) 60%, transparent); }
+html .sh-wrap img.s-red, html[data-theme] .sh-wrap img.s-red { filter: grayscale(1) sepia(1) saturate(8) hue-rotate(-38deg) brightness(1.15) contrast(1.2) drop-shadow(0 0 18px rgba(255, 42, 42, 0.45)) drop-shadow(-1px 0 rgba(255, 30, 60, 0.4)) drop-shadow(1px 0 rgba(30, 220, 255, 0.35)) !important; }
+.sh-wrap .s-hero-red .s-hm-plate { width: min(86%, 540px); }
+.sh-wrap .s-paths { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--hair); }
+.sh-wrap .s-path { display: flex; flex-direction: column; gap: 12px; padding: 22px 26px 26px; border-right: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
+.sh-wrap .s-path:nth-child(3n + 1) { padding-left: 32px; }
+.sh-wrap .s-ph { display: flex; align-items: center; gap: 12px; }
+.sh-wrap .s-ph h3 { margin: 0; font: 400 20px/1.1 var(--mono); }
+.sh-wrap .s-ph .s-bal { border-color: var(--c); color: var(--c); }
+.sh-wrap .s-path > p { margin: 0; color: var(--mid); font-size: 15px; line-height: 1.45; }
+.sh-wrap .s-path ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--pen); }
+.sh-wrap .s-path li a { display: grid; grid-template-columns: 28px 1fr auto; gap: 8px; align-items: baseline; padding: 8px 0; border-bottom: 1px dotted var(--hair); }
+.sh-wrap .s-pn { font: 400 10px/1 var(--mono); color: var(--c); }
+.sh-wrap .s-pt { font-size: 15px; line-height: 1.3; }
+.sh-wrap .s-py { font: 400 11px/1 var(--mono); color: var(--mid); }
+.sh-wrap .s-path li a:hover .s-pt { color: var(--c); }
+.sh-wrap .s-path .s-bk { align-self: flex-start; margin-top: auto; }
+.sh-wrap .s-posters { overflow: hidden; }
+.sh-wrap .s-posters .hm-wall { margin: 0; padding: 0 0 30px; }
+.sh-wrap .s-posters img { filter: none !important; }
+@media (max-width: 860px) { .sh-wrap .s-paths { grid-template-columns: 1fr; } .sh-wrap .s-path, .sh-wrap .s-path:nth-child(3n + 1) { padding: 22px 18px; border-right: 0; } }
+html .sh-wrap .s-path li a, html .sh-wrap .s-path li a:visited { color: var(--ink) !important; text-decoration: none !important; }
+html .sh-wrap .s-path li a:hover .s-pt { color: var(--c) !important; }
+.sh-wrap .s-hero-red .s-hm-plate { width: min(72%, 480px) !important; }

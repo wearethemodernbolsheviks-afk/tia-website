@@ -150,7 +150,7 @@ def author_top(a, hosted, n_items, nh, links_html, mia_html, crumbs_html, colour
 {f'<section class="s-fig">{fig_head(3 if tl else 2, "Schedule of full texts", f"{len(hosted)} texts")}{tbl}</section>' if tbl else ''}"""
 
 
-def home_body(authors, hosted, n_auth, tc, analysis_html):
+def home_body(authors, hosted, n_auth, tc, analysis_html, paths=(), posters=''):
     total = sum(words_of(w['path']) for w in hosted)
     words_m = f'{total / 1e6:.1f}m'
     marx = next(a for a in authors if a['slug'] == 'marx')
@@ -164,8 +164,11 @@ def home_body(authors, hosted, n_auth, tc, analysis_html):
         bs = ''.join(f'<i style="height: {h}%"></i>' for h in bars)
         return (f'<a href="{href}"><span class="s-lb"><span>{label} ↗</span><span>{src}</span></span><span class="s-big">{big}<small>{unit}</small></span>'
                 f'<span class="s-bars">{bs}</span><ol>{li}</ol><span class="s-th">{th}</span></a>')
+    if 'class="ops-col"' not in analysis_html:
+        analysis_html = board_html()
     cap, stk, chk = ops_rows(analysis_html)
     def bars(vals):
+        vals = vals[:14]
         m = max(vals) if vals else 1
         return [max(2, round(v / m * 100)) for v in vals]
     read3 = (r3('Capital', '/spectre/capital/', cap['big'], 'S&amp;P 500 profit, last annual reports', cap['rows'][:4], 'SEC filings', 'Read with <em>Capital III</em>, on the rate of profit.', bars(cap['vals']))
@@ -177,7 +180,7 @@ def home_body(authors, hosted, n_auth, tc, analysis_html):
     return f"""<div class="sh-wrap">
 {title_block('An Organization for <em>World Revolution</em>', '00', 'Marx to the communist left', 'Sheet 00 · General arrangement', sheet='1 OF 6')}
 <section class="s-hm">
-  <div class="s-hm-fig"><div class="s-hm-plate"><img class="s-lit" src="{marx['img']}" alt="Hex-mosaic bust of Karl Marx" width="470">{plate_svg(pts, lab)}{co}
+  <div class="s-hm-fig s-hero-red"><div class="s-hm-plate"><img class="s-lit s-red" src="{marx['img']}" alt="Hex-mosaic bust of Karl Marx" width="470">{plate_svg(pts, lab)}{co}
     <span class="s-fl">FIG. 1 · K. MARX · 1818–1883</span></div></div>
   <div class="s-hm-spec">
     <div class="s-blk"><p style="margin: 0; font-size: 21px; color: var(--pen)">Marx, Engels, Lenin and the communist left in full, in the order they were written. Next to them, maps and models of capitalism as it stands today, and our own writing and films on what to make of it.</p></div>
@@ -192,8 +195,63 @@ def home_body(authors, hosted, n_auth, tc, analysis_html):
   </div>
 </section>
 <section class="s-fig">{fig_head(2, 'Capital now', 'All analysis', '/analysis/')}<p class="s-cap">Three readings of the present, each with the text it rests on.</p><div class="s-read3">{read3}</div></section>
-<section class="s-fig">{fig_head(3, 'The writers', 'Full parts list', '/archive/')}<div class="s-parts">{parts}</div></section>
+<section class="s-fig">{fig_head(3, 'Reading paths', 'All texts', '/archive/all/#texts')}<p class="s-cap">{ {1:'One',2:'Two',3:'Three',4:'Four',5:'Five',6:'Six',7:'Seven',8:'Eight'}.get(sum(1 for x in paths if x[3]), 'Several')} ways in, each a short run of whole texts in the order they were written.</p><div class="s-paths">{paths_html(paths)}</div></section>
+<section class="s-fig">{fig_head(4, 'The writers', 'Full parts list', '/archive/')}<div class="s-parts">{parts}</div></section>
+{f'<section class="s-fig s-posters">{fig_head(5, "Posters", "Shop", "/shop/")}<p class="s-cap">Free to download and share. Prints and tees in the shop.</p>{posters}</section>' if posters else ''}
 </div>"""
+
+
+def paths_html(paths):
+    """Reading paths as numbered schedules: a letter, the path's name and line, its texts in order, and a way in."""
+    out = ''
+    for k, (title, colour, blurb, ws) in enumerate(paths):
+        if not ws:
+            continue
+        li = ''.join(f'<li><a href="{w["path"]}"><span class="s-pn">{i:02d}</span><span class="s-pt">{esc(w["title"])}</span><span class="s-py">{esc(str(w["year"]))[:4]}</span></a></li>'
+                     for i, w in enumerate(ws, 1))
+        out += (f'<article class="s-path" style="--c: {colour}"><div class="s-ph"><span class="s-bal">{"ABCDEFGH"[k]}</span><h3>{esc(title)}</h3></div>'
+                f'<p>{esc(blurb)}</p><ol>{li}</ol><a class="s-bk" href="{ws[0]["path"]}">Begin <span class="s-ar">→</span></a></article>')
+    return out
+
+
+def board_html():
+    """The same three boards as markup ops_rows can read, built straight from the data files."""
+    import json
+    import spectre_page as SP
+    def col(c, counts, rows):
+        n = ''.join(f'<div><b>{esc(v)}</b><span>{esc(k)}</span></div>' for v, k in counts)
+        li = ''.join(f'<li><b>{esc(t)}<time></time></b><span>{esc(sub)}</span></li>' for t, sub in rows)
+        return f'<section class="ops-col"><div class="ops-n">{n}</div><ul>{li}</ul></section>'
+    out = ''
+    try:
+        cap = json.loads((ROOT / 'assets' / 'spectre' / 'capital.json').read_text(encoding='utf-8'))
+        co = []
+        for nd in cap['nodes']:
+            if nd.get('t') == 'company':
+                p = SP._money(dict(nd.get('facts', [])).get('Net profit'))
+                if p is not None:
+                    co.append((p, nd['n']))
+        co.sort(reverse=True)
+        tot = sum(p for p, _ in co if p > 0)
+        out += col('', [(str(len(co)), 'firms'), (SP._bn(tot).replace(' billion', 'bn').replace(' trillion', 'tn'), 'profit')], [(n, f'{SP._bn(p)} net profit') for p, n in co[:6]])
+    except Exception as e:
+        print('  sheet board: capital skipped', e)
+    try:
+        st = json.loads((ROOT / 'assets' / 'strikes' / 'data.json').read_text(encoding='utf-8'))
+        mj = st['majors']
+        out += col('', [(str(len(mj)), 'major')], [(m['e'], f"{m.get('w', 0):,} workers") for m in mj])
+    except Exception as e:
+        print('  sheet board: strikes skipped', e)
+    try:
+        ck = json.loads((ROOT / 'assets' / 'chokepoints' / 'data.json').read_text(encoding='utf-8'))
+        rows = sorted(ck['rows'], key=lambda r: -r['r'])
+        def nm(r):
+            cn = ck['countries'].get(r['c'], [r['c']])[0] if r['c'] != 'RoW' else 'Rest of world'
+            return f"{ck['sectors'][r['s']]}, {cn}"
+        out += col('', [(f'{len(rows):,}', 'pairs')], [(nm(r), f"${r['r']:.0f} bn lost downstream") for r in rows[:6]])
+    except Exception as e:
+        print('  sheet board: chokepoints skipped', e)
+    return out
 
 
 def ops_rows(an):
@@ -216,7 +274,7 @@ def ops_rows(an):
                 rows.append((name, m.group(1))); vals.append(float(m.group(1).replace(',', '')))
         if 'workers' in col:   # strikes: biggest first
             z = sorted(zip(vals, rows), key=lambda t: -t[0]); vals = [a for a, b in z]; rows = [b for a, b in z]
-        out.append({'big': (big2[1][0] if 'Capital' in col[:300] and len(big2) > 1 else big.group(1)) if big else '–', 'rows': rows, 'vals': vals})
+        out.append({'big': (big2[1][0] if ('net profit' in col and len(big2) > 1) else big.group(1)) if big else '–', 'rows': rows, 'vals': vals})
     while len(out) < 3:
         out.append({'big': '–', 'rows': [], 'vals': []})
     return out

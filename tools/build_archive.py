@@ -1696,8 +1696,10 @@ def build_home(authors, works, cols, nm=None):
 
 </div>"""
     an_p = ROOT / 'analysis' / 'index.html'
+    sheet_paths = [(t, c, bl, [allw[i] for i in ids if i in allw and allw[i]['kind'] == 'hosted']) for t, c, bl, ids in PATHS]
     body = body.replace('<div class="dk-main">', '<div class="dk-main cl-only">', 1) + sheet.home_body(
-        authors, [x for x in works.values() if x['kind'] == 'hosted'], len(authors), deco.TEND_C, an_p.read_text(encoding='utf-8') if an_p.exists() else '')
+        authors, [x for x in works.values() if x['kind'] == 'hosted'], len(authors), deco.TEND_C, an_p.read_text(encoding='utf-8') if an_p.exists() else '',
+        sheet_paths, poster_wall(full=False))
     out = page('Technical Invariance Authority', HOME_DESC, '/', body, css=HOME_CSS, script=False, active=None,
                scripts='<script src="/assets/atlas.js?v=' + _v('assets/atlas.js') + '" defer></script>\n' + sheet.assets())
     (ROOT / 'index.html').write_text(out, encoding='utf-8')
