@@ -32,7 +32,7 @@
   var ui = get();
 
   /* ---------- theme ---------- */
-  var THEMES = [['dark', 'Dark'], ['light', 'Light'], ['paper', 'Paper'], ['contrast', 'High contrast']];
+  var THEMES = [['dark', 'Dark'], ['palantir', 'Communist Palantir'], ['light', 'Light'], ['paper', 'Paper'], ['contrast', 'High contrast']];
   /* hidden themes: [id, name, secret, hint, Google font, bar colour] */
   var EGGS = [
     ['red', 'Red Revolutionary', 'konami', 'The oldest cheat code in the arcade.', 'Russo+One', '#CC0000'],

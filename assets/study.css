@@ -314,3 +314,109 @@ html[data-theme="oppie"] :is(h1, h2, .dk-h1, .hm-h1, .rd-h1, .au-h1) { font-fami
 html[data-theme="oppie"] :is(.dk-h1, .hm-h1, .rd-h1, .au-h1) { font-size: 0.78em; }
 html[data-theme="oppie"] :is(.dk-kick, .lab, .dk-btn, .dk-get) { letter-spacing: 0.18em !important; }
 html[data-theme="oppie"] :is(img, video) { filter: sepia(0.8) saturate(1.6) hue-rotate(-12deg) contrast(1.1); }
+
+/* ===================================================================== Communist Palantir
+   The sheet style as a theme: the page as a drafting sheet, a framed border with zone marks, the menu as an index
+   down the left, ruled schedules instead of cards, bracketed buttons, no glow. Red stays the one accent. */
+html[data-theme="palantir"] { --step: none; --pen: rgba(241, 238, 234, 0.82); --mid: rgba(241, 238, 234, 0.5); --hair: rgba(241, 238, 234, 0.2); --rail: 236px; --fr: 14px;
+  --ink: #F1EEEA; --mute: rgba(241, 238, 234, 0.6); --line: rgba(241, 238, 234, 0.2); --faint: rgba(241, 238, 234, 0.08); --panel: #000000; --slab: #000000; background: #000000; }
+html[data-theme="palantir"] body { background: #000000 !important; background-image: none !important; overflow-x: clip; }
+html[data-theme="palantir"] *, html[data-theme="palantir"] *::before, html[data-theme="palantir"] *::after { box-shadow: none !important; text-shadow: none !important; border-radius: 0 !important; }
+html[data-theme="palantir"] :is(.dk-btn, .btn, .au-cw, .dsp-btn, .rd-chip, .rd-grp, .dk-find, .shop-buy, .dk-panel, .dk-get, .at-view, .rd-find input, .dk-input, .dos, .hm-now a, .hm-path, .ops-col, .dk-sh .no) { clip-path: none !important; }
+/* the sheet frame round the window, with zone marks every twelfth across and every eighth down */
+html[data-theme="palantir"]::before { content: ""; position: fixed; inset: var(--fr); z-index: 2147482000; pointer-events: none; border: 1px solid var(--pen);
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='100%25' height='6'><g stroke='%23F1EEEA' stroke-opacity='.45'><line x1='8.333%25' y1='0' x2='8.333%25' y2='5'/><line x1='16.667%25' y1='0' x2='16.667%25' y2='5'/><line x1='25.000%25' y1='0' x2='25.000%25' y2='5'/><line x1='33.333%25' y1='0' x2='33.333%25' y2='5'/><line x1='41.667%25' y1='0' x2='41.667%25' y2='5'/><line x1='50.000%25' y1='0' x2='50.000%25' y2='5'/><line x1='58.333%25' y1='0' x2='58.333%25' y2='5'/><line x1='66.667%25' y1='0' x2='66.667%25' y2='5'/><line x1='75.000%25' y1='0' x2='75.000%25' y2='5'/><line x1='83.333%25' y1='0' x2='83.333%25' y2='5'/><line x1='91.667%25' y1='0' x2='91.667%25' y2='5'/></g></svg>") 0 0 / 100% 6px no-repeat, url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='100%25' height='6'><g stroke='%23F1EEEA' stroke-opacity='.45'><line x1='8.333%25' y1='0' x2='8.333%25' y2='5'/><line x1='16.667%25' y1='0' x2='16.667%25' y2='5'/><line x1='25.000%25' y1='0' x2='25.000%25' y2='5'/><line x1='33.333%25' y1='0' x2='33.333%25' y2='5'/><line x1='41.667%25' y1='0' x2='41.667%25' y2='5'/><line x1='50.000%25' y1='0' x2='50.000%25' y2='5'/><line x1='58.333%25' y1='0' x2='58.333%25' y2='5'/><line x1='66.667%25' y1='0' x2='66.667%25' y2='5'/><line x1='75.000%25' y1='0' x2='75.000%25' y2='5'/><line x1='83.333%25' y1='0' x2='83.333%25' y2='5'/><line x1='91.667%25' y1='0' x2='91.667%25' y2='5'/></g></svg>") 0 100% / 100% 6px no-repeat, url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='6' height='100%25'><g stroke='%23F1EEEA' stroke-opacity='.45'><line x1='0' y1='12.500%25' x2='5' y2='12.500%25'/><line x1='0' y1='25.000%25' x2='5' y2='25.000%25'/><line x1='0' y1='37.500%25' x2='5' y2='37.500%25'/><line x1='0' y1='50.000%25' x2='5' y2='50.000%25'/><line x1='0' y1='62.500%25' x2='5' y2='62.500%25'/><line x1='0' y1='75.000%25' x2='5' y2='75.000%25'/><line x1='0' y1='87.500%25' x2='5' y2='87.500%25'/></g></svg>") 0 0 / 6px 100% no-repeat, url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='6' height='100%25'><g stroke='%23F1EEEA' stroke-opacity='.45'><line x1='0' y1='12.500%25' x2='5' y2='12.500%25'/><line x1='0' y1='25.000%25' x2='5' y2='25.000%25'/><line x1='0' y1='37.500%25' x2='5' y2='37.500%25'/><line x1='0' y1='50.000%25' x2='5' y2='50.000%25'/><line x1='0' y1='62.500%25' x2='5' y2='62.500%25'/><line x1='0' y1='75.000%25' x2='5' y2='75.000%25'/><line x1='0' y1='87.500%25' x2='5' y2='87.500%25'/></g></svg>") 100% 0 / 6px 100% no-repeat;
+  outline: 1px solid var(--hair); outline-offset: -7px; }
+html[data-theme="palantir"]::after { content: ""; position: fixed; z-index: 2147482001; pointer-events: none; left: calc(var(--fr) - 1px); top: calc(var(--fr) - 1px); right: calc(var(--fr) - 1px); bottom: calc(var(--fr) - 1px);
+  background: linear-gradient(var(--red), var(--red)) 0 0 / 18px 2px no-repeat, linear-gradient(var(--red), var(--red)) 0 0 / 2px 18px no-repeat,
+  linear-gradient(var(--red), var(--red)) 100% 100% / 18px 2px no-repeat, linear-gradient(var(--red), var(--red)) 100% 100% / 2px 18px no-repeat; mix-blend-mode: normal; animation: none; opacity: 1; }
+html[data-theme="palantir"] .dk-bar { display: none !important; }
+
+/* the news strip becomes a ruled note */
+html[data-theme="palantir"] .dk-news { background: none !important; border: 0 !important; border-bottom: 1px solid var(--hair) !important; max-width: none; margin: 0; padding: 12px 56px 12px 32px; justify-content: flex-start; text-align: left; font-size: 15px; }
+html[data-theme="palantir"] .dk-news a { color: var(--ink); text-decoration-color: var(--red); }
+
+/* buttons: bracketed labels */
+html[data-theme="palantir"] :is(.dk-btn, .btn, .au-cw, .dsp-btn, .dk-btn.alt, .btn.gh, .au-wk, .dsp-btn.gh) { background: linear-gradient(currentColor, currentColor) 0 0 / 9px 1px no-repeat, linear-gradient(currentColor, currentColor) 0 100% / 9px 1px no-repeat,
+  linear-gradient(currentColor, currentColor) 100% 0 / 9px 1px no-repeat, linear-gradient(currentColor, currentColor) 100% 100% / 9px 1px no-repeat !important;
+  border: 0 !important; border-inline: 1px solid currentColor !important; color: var(--ink) !important; min-height: 46px; padding: 0 22px; font-family: var(--mono) !important; font-weight: 400 !important; font-size: 13px !important; letter-spacing: 0.12em !important; text-transform: uppercase; transition: background-size 0.25s, color 0.2s; }
+html[data-theme="palantir"] :is(.dk-btn, .btn, .au-cw, .dsp-btn):not(.alt):not(.gh) { color: var(--red) !important; }
+html[data-theme="palantir"] :is(.dk-btn, .btn, .au-cw, .dsp-btn, .au-wk):hover { background-size: 16px 1px, 16px 1px, 16px 1px, 16px 1px !important; color: #FFFFFF !important; }
+html[data-theme="palantir"] :is(.dk-input, .rd-find input) { background: none !important; border: 1px solid var(--pen) !important; }
+
+/* page heads read as the sheet's title block */
+html[data-theme="palantir"] .dk-hero { border-bottom: 1px solid var(--pen); padding-bottom: 34px; }
+html[data-theme="palantir"] .dk-hero::after { opacity: 0.3 !important; }
+html[data-theme="palantir"] :is(.dk-h1, .hm-h1, .au-h1, .rd-h1, .dk-hero h1) { font-family: var(--mono) !important; font-weight: 400 !important; font-stretch: normal !important; letter-spacing: -0.02em !important; }
+html[data-theme="palantir"] .dk-kick, html[data-theme="palantir"] .dk-eyebrow { font-family: var(--mono); letter-spacing: 0.2em; color: var(--mid); }
+
+/* section heads: FIG. n, the name, a leader out to the edge with a node */
+html[data-theme="palantir"] .dk-sh { display: flex !important; flex-wrap: wrap; align-items: center; column-gap: 14px; border: 0 !important; background: none !important; padding-top: 36px !important; }
+html[data-theme="palantir"] .dk-sh::before { display: none !important; }
+html[data-theme="palantir"] .dk-sh .no { order: 0; background: none !important; color: var(--red) !important; font: 400 11px/1 var(--mono) !important; letter-spacing: 0.16em !important; width: auto !important; height: auto !important; padding: 0 !important; }
+html[data-theme="palantir"] .dk-sh .no::before { display: none !important; }
+html[data-theme="palantir"] .dk-sh :is(h2, h3) { order: 1; margin: 0 !important; font-family: var(--mono) !important; font-weight: 400 !important; }
+html[data-theme="palantir"] .dk-sh::after { content: ""; order: 2; flex: 1; min-width: 30px; height: 1px; background: linear-gradient(var(--hair), var(--hair)) 0 50% / calc(100% - 8px) 1px no-repeat, radial-gradient(circle, transparent 2.5px, var(--pen) 3px, var(--pen) 3.5px, transparent 4px) 100% 50% / 9px 9px no-repeat; height: 9px; }
+html[data-theme="palantir"] .dk-sh .dk-sh-a { order: 3; font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; color: var(--mid); }
+html[data-theme="palantir"] .dk-sh .dk-sh-a:hover { color: var(--red); }
+html[data-theme="palantir"] .dk-sh .dk-sh-l { order: 4; flex-basis: 100%; margin-top: 10px; color: var(--mid); }
+
+/* cards become ruled cells: no fills, hairlines, corner registration marks */
+html[data-theme="palantir"] :is(.dk-panel, .ops-col, .hm-now a, .hm-now > *, .hm-path, .dos, .th-in, .ac-card, .soon-item, .wt-feat, .wt-serial, .cp-card, .dk-card, .at-panel, .calc-box, .shop-item) { background: none !important; border: 1px solid var(--hair) !important; backdrop-filter: none !important; }
+html[data-theme="palantir"] :is(.dk-panel, .ops-col, .hm-path, .dos):hover { border-color: var(--pen) !important; }
+html[data-theme="palantir"] .dos-img::before, html[data-theme="palantir"] .dos-img::after, html[data-theme="palantir"] .dk-plinth { display: none !important; }
+html[data-theme="palantir"] .ops-col ul li { background: none !important; border-top: 1px dotted var(--hair); }
+html[data-theme="palantir"] .lit::before, html[data-theme="palantir"] canvas.dust { display: none !important; }
+html[data-theme="palantir"] .wsp { font-family: var(--mono); }
+/* tags and chips: a colour tick and capitals, no boxes */
+html[data-theme="palantir"] :is(.chip, .rd-chip, .ar-tab, .tag) { background: none !important; border: 1px solid var(--hair) !important; font-family: var(--mono) !important; }
+html[data-theme="palantir"] .tag { color: var(--c, var(--red)) !important; border-color: currentColor !important; }
+html[data-theme="palantir"] :is(.chip, .rd-chip, .ar-tab)[aria-pressed="true"] { background: var(--red) !important; color: #000 !important; border-color: var(--red) !important; }
+/* the drawing grid is the frame's job now */
+html[data-theme="palantir"] .hm-hero, html[data-theme="palantir"] .au-hero { background: none !important; }
+html[data-theme="palantir"] .au-hero::before { opacity: 0.35; }
+
+/* footer: the sheet's revision block */
+html[data-theme="palantir"] .dk-foot { border-top: 1px solid var(--pen) !important; background: none !important; }
+html[data-theme="palantir"] .dk-foot-cols b { font-family: var(--mono) !important; font-weight: 400 !important; font-size: 10px !important; letter-spacing: 0.2em !important; color: var(--mid) !important; }
+html[data-theme="palantir"] .dk-foot-cols b::before { display: none !important; }
+html[data-theme="palantir"] .dk-foot a { font-family: var(--mono); }
+
+/* wide screens: the menu is an index down the left margin of the sheet */
+@media (min-width: 981px) {
+  html[data-theme="palantir"] body { padding-left: calc(var(--fr) + 7px + var(--rail)); padding-right: calc(var(--fr) + 7px); padding-top: calc(var(--fr) + 7px); padding-bottom: calc(var(--fr) + 7px); }
+  html[data-theme="palantir"] .dk-head { position: fixed !important; z-index: 2147481000; top: calc(var(--fr) + 7px); bottom: calc(var(--fr) + 7px); left: calc(var(--fr) + 7px); width: var(--rail); max-width: none; margin: 0; padding: 0; background: #000000; border-right: 1px solid var(--hair); overflow-y: auto; scrollbar-width: none; }
+  html[data-theme="palantir"] .dk-nav { display: flex !important; flex-direction: column; align-items: stretch; gap: 0; height: 100%; text-transform: none; letter-spacing: 0.04em; font-weight: 400; }
+  html[data-theme="palantir"] .dk-logo { order: -1; display: flex; align-items: center; gap: 12px; padding: 22px 20px 20px; border-bottom: 1px solid var(--hair); margin: 0 !important; justify-content: flex-start !important; }
+  html[data-theme="palantir"] .dk-logo span { font: 400 13px/1.15 var(--mono) !important; letter-spacing: 0.06em !important; text-transform: uppercase; text-align: left; max-width: 9em; }
+  html[data-theme="palantir"] .dk-logo img { width: 46px; height: auto; }
+  html[data-theme="palantir"] :is(.dk-nl, .dk-nr) { display: flex !important; flex-direction: column; align-items: stretch !important; justify-content: flex-start !important; gap: 0 !important; padding: 0 !important; border: 0 !important; }
+  html[data-theme="palantir"] .dk-nl { padding-top: 12px !important; counter-reset: idx; }
+  html[data-theme="palantir"] .dk-nl::before { content: "INDEX OF SHEETS"; display: block; margin: 0 20px 10px; font: 400 10px/1 var(--mono); letter-spacing: 0.2em; color: var(--mid); }
+  html[data-theme="palantir"] .dk-nav .tri, html[data-theme="palantir"] .dk-mob { display: none !important; }
+  html[data-theme="palantir"] :is(.dk-nl, .dk-nr) > a:not(.dk-get) { counter-increment: idx; display: grid !important; grid-template-columns: 26px 1fr; align-items: baseline; padding: 8px 20px !important; font: 400 15px/1.2 var(--mono) !important; letter-spacing: 0.04em !important; text-transform: none !important; color: var(--ink) !important; box-shadow: none !important; position: relative; }
+  html[data-theme="palantir"] :is(.dk-nl, .dk-nr) > a:not(.dk-get)::before { content: counter(idx, decimal-leading-zero); font-size: 10px; color: var(--mid); }
+  html[data-theme="palantir"] :is(.dk-nl, .dk-nr) > a:not(.dk-get) :is(.dm, .n) { display: none !important; }
+  html[data-theme="palantir"] :is(.dk-nl, .dk-nr) > a:not(.dk-get):hover, html[data-theme="palantir"] :is(.dk-nl, .dk-nr) > a[aria-current] { color: var(--red) !important; }
+  html[data-theme="palantir"] :is(.dk-nl, .dk-nr) > a[aria-current]::after { content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 3px; background: var(--red); }
+  html[data-theme="palantir"] .dk-nr { border-bottom: 1px solid var(--hair) !important; padding-bottom: 12px !important; }
+  html[data-theme="palantir"] .dk-nr .dk-find { margin: 16px 20px 6px !important; height: 40px; width: auto; justify-content: flex-start; border: 1px solid var(--hair) !important; background: none !important; font-family: var(--mono) !important; text-transform: none; letter-spacing: 0.06em; }
+  html[data-theme="palantir"] .dk-nr .dk-get { margin: 6px 20px 4px !important; height: 40px; justify-content: flex-start; background: none !important; border: 1px solid var(--hair) !important; color: var(--ink) !important; font-family: var(--mono) !important; font-weight: 400 !important; text-transform: none; letter-spacing: 0.06em; }
+  html[data-theme="palantir"] .dk-nr .dk-get:hover, html[data-theme="palantir"] .dk-nr .dk-find:hover { border-color: var(--pen) !important; }
+  html[data-theme="palantir"] .dk-nav::after { order: 9; content: "LEGEND\A— Founders\A— Bolsheviks\A— Communist left\A— Council communism\A— Second International"; white-space: pre; margin-top: auto; padding: 16px 20px; border-top: 1px solid var(--hair); font: 400 10px/1.9 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--mid); }
+  /* things that bled to the window edge now stop at the frame */
+  html[data-theme="palantir"] :is(.hm-hero, .au-hero) { margin-left: 0 !important; margin-right: 0 !important; padding-left: 32px !important; padding-right: 32px !important; }
+  html[data-theme="palantir"] .dk-main { max-width: 1240px; }
+  html[data-theme="palantir"] .dk-pal { z-index: 2147483500; }
+  html[data-theme="palantir"] .dk-nr .dk-get { display: flex !important; align-items: center; gap: 10px; padding: 0 12px !important; }
+  html[data-theme="palantir"] .dk-nr .dk-get span { display: inline !important; color: var(--ink) !important; font-size: 13px; }
+  html[data-theme="palantir"] .rd-mini { left: calc(var(--fr) + 8px + var(--rail)) !important; right: calc(var(--fr) + 8px) !important; width: auto !important; max-width: none !important; transform: none !important; bottom: calc(var(--fr) + 8px) !important; background: #000000 !important; border-top: 1px solid var(--pen) !important; }
+}
+@media (max-width: 980px) {
+  html[data-theme="palantir"] { --fr: 6px; }
+  html[data-theme="palantir"]::before { background: none; outline: 0; }
+  html[data-theme="palantir"] body { padding: var(--fr); }
+  html[data-theme="palantir"] .dk-head { border-bottom: 1px solid var(--pen); padding-bottom: 10px; }
+  html[data-theme="palantir"] .dk-nl, html[data-theme="palantir"] .dk-nr { background: #000000 !important; border: 1px solid var(--hair) !important; }
+}
+@media print { html[data-theme="palantir"]::before, html[data-theme="palantir"]::after { display: none; } html[data-theme="palantir"] body { padding: 0 !important; } html[data-theme="palantir"] .dk-head { position: static !important; width: auto; border: 0; } }
