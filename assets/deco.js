@@ -236,3 +236,31 @@
   var here = document.getElementById('rd-here');
   if (here && window.MutationObserver) new MutationObserver(function () { if (!queued) { queued = true; requestAnimationFrame(upd); } }).observe(here, { childList: true, characterData: true, subtree: true });
 })();
+
+/* Spread captions light up word by word; heroes marked .lit get dust drifting through their beam of light. */
+(function () {
+  var cap = document.querySelectorAll('[data-wsp]');
+  if (cap.length) {
+    if (!('IntersectionObserver' in window)) cap.forEach(function (c) { c.classList.add('on'); });
+    else { var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }); }, { threshold: 0.6 }); cap.forEach(function (c) { io.observe(c); }); }
+  }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('.lit').forEach(function (host) {
+    var cv = document.createElement('canvas'); cv.className = 'dust'; host.insertBefore(cv, host.firstChild);
+    var g = cv.getContext('2d'), P = [], w = 0, h = 0, dpr = Math.min(2, devicePixelRatio || 1), on = true;
+    function size() { w = host.clientWidth; h = host.clientHeight; cv.width = w * dpr; cv.height = h * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    size(); addEventListener('resize', size);
+    for (var i = 0; i < 90; i++) P.push({ x: Math.random(), y: Math.random(), r: Math.random() * 1.3 + 0.3, v: Math.random() * 0.00025 + 0.00006, a: Math.random() * 6.28 });
+    new IntersectionObserver(function (es) { on = es[0].isIntersecting; }).observe(host);
+    (function tick() {
+      requestAnimationFrame(tick); if (!on) return;
+      g.clearRect(0, 0, w, h);
+      P.forEach(function (p) {
+        p.y -= p.v; p.a += 0.01; p.x += Math.sin(p.a) * 0.00015; if (p.y < -0.02) { p.y = 1.02; p.x = Math.random(); }
+        var bx = 0.72 - (p.y * 0.35), d = Math.abs(p.x - bx), lit = Math.max(0, 1 - d / 0.22);   // brighter inside the beam
+        g.fillStyle = 'rgba(205,225,245,' + (0.08 + 0.55 * lit).toFixed(2) + ')';
+        g.beginPath(); g.arc(p.x * w, p.y * h, p.r, 0, 6.283); g.fill();
+      });
+    })();
+  });
+})();

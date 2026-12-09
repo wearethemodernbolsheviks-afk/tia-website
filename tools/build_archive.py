@@ -1360,6 +1360,14 @@ def home_head(t, title, desc, path):
 
 
 HOME_CSS = """
+/* the engineering-drawing look: the bust lit white, construction lines over it, the pulsar lines as faint pencil */
+.hm-m { position: relative; }
+.hm-draw { position: absolute; z-index: 3; left: 0; top: 0; width: 100%; aspect-ratio: 533 / 678; overflow: visible; pointer-events: none; }
+.hm-m .hm-build { filter: grayscale(1) brightness(2.3) contrast(1.15) drop-shadow(0 0 6px rgba(225, 235, 245, 0.3)) drop-shadow(-18px 0 30px #000000) !important; }
+.hm-g { filter: grayscale(1) brightness(1.5); opacity: 0.55; }
+.hm-busts img { filter: grayscale(1) brightness(2.3) contrast(1.1) drop-shadow(0 0 4px rgba(225, 235, 245, 0.25)); transition: filter 0.3s; }
+.hm-busts a:hover img { filter: none; }
+
 .hm-now { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
 .hm-now-i { border: 1px solid #262626; border-top: 4px solid var(--c); background: #0B0606; display: flex; flex-direction: column; }
 .hm-now-a { display: block; padding: 0 0 14px; color: #EDE6DC; }
@@ -1523,7 +1531,7 @@ HOME_CSS = """
 .hm-act { justify-content: flex-start !important; }
 .hm-q { max-width: 520px; }
 .hm-g { width: 78% !important; justify-self: start; align-self: start; }
-.hm-g::before { box-shadow: none !important; animation: none !important; background: #000000 !important; }
+.hm-g::before { content: none !important; }
 .hm-g .dk-field { opacity: 0.55 !important; filter: none !important; }
 .hm-m { position: absolute !important; right: -4%; bottom: 0; width: 40% !important; z-index: 3 !important; }
 .hm-g { margin-top: -6%; }
@@ -1533,7 +1541,8 @@ HOME_CSS = """
 @media (max-width: 980px) {
   .hm-cols { grid-template-columns: 1fr !important; min-height: 0 !important; }
   .hm-t { order: 2; } .hm-g { order: 1; width: 86% !important; justify-self: start; }
-  .hm-m { width: 44% !important; right: 0; top: 18%; bottom: auto; }
+  .hm-g { display: none !important; }
+  .hm-m { position: relative !important; order: 1; width: 64% !important; right: auto; top: auto; bottom: auto; justify-self: end; margin: 10px 4% 0 0; }
 }
 @media (max-width: 600px) { .hm-t .hm-h1, .hm-h1 { font-size: 58px !important; } .hm-h1 span { white-space: normal !important; } }
 """
@@ -1595,7 +1604,7 @@ def build_home(authors, works, cols, nm=None):
     legend = ''.join(f'<li style="--c: {TEND_C[k]}">{dm()}{n} · {sum(1 for a in marx if a["tendency"] == k)}</li>'
                      for k, n in deco.TEND_ORDER if any(a['tendency'] == k for a in marx))
     busts = '\n'.join(f'        <a href="{a["url"]}" style="--c: {TEND_C.get(a["tendency"], RED)}">{bust_img(a, a["alt"])}<span class="dk-plinth"></span>'
-                      f'<span class="n">{esc(a["display"].split()[-1])}</span><span class="tg">{a["tg"]}</span></a>' for a in marx)
+                      f'<span class="n">{esc("ICP" if a["slug"] == "icp" else a["display"].split()[-1])}</span><span class="tg">{a["tg"]}</span></a>' for a in marx)
     col_rows = '\n      '.join(collection_row(c) for c in cols)
     start = [w for w in works.values() if w['kind'] == 'hosted' and w['id'] in ('marx-engels-1848-manifesto', 'engels-1880-socialism-utopian-scientific', 'luxemburg-1915-junius-pamphlet')]
     start.sort(key=lambda w: ['marx-engels-1848-manifesto', 'engels-1880-socialism-utopian-scientific', 'luxemburg-1915-junius-pamphlet'].index(w['id']))
@@ -1631,9 +1640,9 @@ def build_home(authors, works, cols, nm=None):
                 f'<p class="hm-path-f"><span data-count>{len(ws)} texts</span><a class="go" data-go href="{ws[0]["path"]}">Begin →</a></p></article>')
     paths = ''.join(path_card(*p) for p in PATHS)
     body = f"""<div class="dk-main">
-  <section class="hm-hero">
+  <section class="hm-hero lit">
     <div class="hm-cols">
-      <div class="hm-g" data-atlas data-hero>{deco.pulsar_field()}<div class="at-globe hm-rev" role="img" aria-label="A globe on which the workers of the world rise city by city until the whole Earth is red: the imagined world revolution"></div></div>
+      <div class="hm-g" aria-hidden="true"></div>
       <div class="hm-t">
         <h1 class="hm-h1"><span>An open</span><span>archive of</span><span class="r">world Marxism</span></h1>
         <p class="dk-lede">Marx, Engels, Lenin and the communist left in full, in the order they were written. Next to them, maps and models of capitalism as it stands today, and our own writing and films on what to make of it.</p>
@@ -1642,7 +1651,7 @@ def build_home(authors, works, cols, nm=None):
         <div style="margin-top: 24px">{deco.thread()}</div>
         <p class="hm-links"><a href="/about/">What we stand for →</a><a href="/app/" data-app-link>Get the app: read offline →</a></p>
       </div>
-      <div class="hm-m"><div class="hm-build" role="img" aria-label="Bust of Karl Marx assembling out of red hexagons"><img src="/assets/marx_hex.webp" alt="" width="1067" height="1357" fetchpriority="high"></div><span class="hm-plinth" aria-hidden="true"></span></div>
+      <div class="hm-m"><svg class="hm-draw" viewBox="0 0 1066 1356" aria-hidden="true"><defs><filter id="pen-glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g filter="url(#pen-glow)" fill="none" stroke="#E9EEF2" stroke-linecap="round"><circle cx="533" cy="640" r="520" stroke-width="1.8" stroke-opacity=".7"/><circle cx="533" cy="640" r="532" stroke-width=".7" stroke-opacity=".35" stroke-dasharray="2 10"/><rect x="103" y="210" width="860" height="860" stroke-width="1" stroke-opacity=".32"/><path d="M-200 640H1266M533 60V1300M103 210L963 1070M963 210L103 1070" stroke-width=".7" stroke-opacity=".26"/><path d="M-200 380H1266M-200 940H1266" stroke-width=".6" stroke-opacity=".2" stroke-dasharray="6 7"/><path d="M103 1200H963M103 1185V1215M963 1185V1215M103 1200l16 -6v12zM963 1200l-16 -6v12z" stroke-width="1" stroke-opacity=".55"/><path d="M13 640l-16.0 -0.0" stroke-width="1" stroke-opacity=".6"/><path d="M21 550l-15.8 -2.8" stroke-width="1" stroke-opacity=".6"/><path d="M44 462l-15.0 -5.5" stroke-width="1" stroke-opacity=".6"/><path d="M83 380l-13.9 -8.0" stroke-width="1" stroke-opacity=".6"/><path d="M135 306l-12.3 -10.3" stroke-width="1" stroke-opacity=".6"/><path d="M199 242l-10.3 -12.3" stroke-width="1" stroke-opacity=".6"/><path d="M273 190l-8.0 -13.9" stroke-width="1" stroke-opacity=".6"/><path d="M355 151l-5.5 -15.0" stroke-width="1" stroke-opacity=".6"/><path d="M443 128l-2.8 -15.8" stroke-width="1" stroke-opacity=".6"/><path d="M533 120l-0.0 -16.0" stroke-width="1" stroke-opacity=".6"/><path d="M623 128l2.8 -15.8" stroke-width="1" stroke-opacity=".6"/><path d="M711 151l5.5 -15.0" stroke-width="1" stroke-opacity=".6"/><path d="M793 190l8.0 -13.9" stroke-width="1" stroke-opacity=".6"/><path d="M867 242l10.3 -12.3" stroke-width="1" stroke-opacity=".6"/><path d="M931 306l12.3 -10.3" stroke-width="1" stroke-opacity=".6"/><path d="M983 380l13.9 -8.0" stroke-width="1" stroke-opacity=".6"/><path d="M1022 462l15.0 -5.5" stroke-width="1" stroke-opacity=".6"/><path d="M1045 550l15.8 -2.8" stroke-width="1" stroke-opacity=".6"/><path d="M1053 640l16.0 -0.0" stroke-width="1" stroke-opacity=".6"/><path d="M1045 730l15.8 2.8" stroke-width="1" stroke-opacity=".6"/><path d="M1022 818l15.0 5.5" stroke-width="1" stroke-opacity=".6"/><path d="M983 900l13.9 8.0" stroke-width="1" stroke-opacity=".6"/><path d="M931 974l12.3 10.3" stroke-width="1" stroke-opacity=".6"/><path d="M867 1038l10.3 12.3" stroke-width="1" stroke-opacity=".6"/><path d="M793 1090l8.0 13.9" stroke-width="1" stroke-opacity=".6"/><path d="M711 1129l5.5 15.0" stroke-width="1" stroke-opacity=".6"/><path d="M623 1152l2.8 15.8" stroke-width="1" stroke-opacity=".6"/><path d="M533 1160l0.0 16.0" stroke-width="1" stroke-opacity=".6"/><path d="M443 1152l-2.8 15.8" stroke-width="1" stroke-opacity=".6"/><path d="M355 1129l-5.5 15.0" stroke-width="1" stroke-opacity=".6"/><path d="M273 1090l-8.0 13.9" stroke-width="1" stroke-opacity=".6"/><path d="M199 1038l-10.3 12.3" stroke-width="1" stroke-opacity=".6"/><path d="M135 974l-12.3 10.3" stroke-width="1" stroke-opacity=".6"/><path d="M83 900l-13.9 8.0" stroke-width="1" stroke-opacity=".6"/><path d="M44 818l-15.0 5.5" stroke-width="1" stroke-opacity=".6"/><path d="M21 730l-15.8 2.8" stroke-width="1" stroke-opacity=".6"/></g><g fill="#C9D2DA" fill-opacity=".72" font-family="JetBrains Mono, monospace" font-size="19" letter-spacing="2"><text x="103" y="1245">FIG. I · K. MARX · 1818–1883</text><text x="713" y="1245">PLATE VII · 1:1</text><text x="63" y="375">A</text><text x="63" y="935">B</text><text x="545" y="84">C</text><text x="593" y="100" font-size="16" fill-opacity=".5">labour-power · means of production</text></g></svg><div class="hm-build" role="img" aria-label="Bust of Karl Marx assembling out of hexagons, drawn over with construction lines"><img src="/assets/marx_hex.webp" alt="" width="1067" height="1357" fetchpriority="high"></div><span class="hm-plinth" aria-hidden="true"></span></div>
     </div>
   </section>
   <div class="dk-sec dly-wrap">{DAILY_BLOCK}</div>
@@ -1661,6 +1670,7 @@ def build_home(authors, works, cols, nm=None):
   </section>
 
   <section class="dk-sec" id="now">
+    <div class="wsp-block">{deco.spaced('The theory is from 1848. The machines are new.')}</div>
     {sec_head('III', 'Capital, now', 'What the texts describe, measured now. Each tool points to the reading behind it.', '#FF6B3D', ('All analysis', '/analysis/'))}
     <div class="hm-now">{''.join(f'<div class="hm-now-i" style="--c: {cc}"><a class="hm-now-a" href="{u}"><img src="/assets/games/hex/thumb_{th}.webp" alt="" width="800" height="450" loading="lazy"><b>{esc(n)}</b><span>{esc(m)}</span></a><p>Theory: <a href="{THEORY[u][0][0]}">{esc(THEORY[u][0][1])}</a></p></div>' for _, _, _, items in ANALYSIS for u, th, _, cc, n, _, m in items if u in THEORY and u != '/spectre/')}</div>
   </section>
@@ -1678,8 +1688,7 @@ def build_home(authors, works, cols, nm=None):
   </section>
 
 </div>"""
-    out = page('Technical Invariance Authority', HOME_DESC, '/', body, css=HOME_CSS, script=False, active=None,
-               scripts='<script src="/assets/atlas.js?v=' + _v('assets/atlas.js') + '" defer></script>\n')
+    out = page('Technical Invariance Authority', HOME_DESC, '/', body, css=HOME_CSS, script=False, active=None)
     (ROOT / 'index.html').write_text(out, encoding='utf-8')
 
 
@@ -2110,7 +2119,6 @@ def build_about(byslug=None):
     {sec_head('III', 'How it looks', 'The three sources of the design.', '#F2C14E')}
     <div class="ab-look">
       <figure><div class="sw sw-poster" aria-hidden="true"><i></i><i></i><i></i></div><figcaption><b>Soviet constructivism</b><span>Flat red, black and white, big type, and the poster as agitation, from the ROSTA windows to Lissitzky and Klutsis. It was design meant to be printed cheaply and read from across the street.</span></figcaption></figure>
-      <figure><div class="sw sw-pulsar" aria-hidden="true"><img src="/assets/pulsar.svg" alt=""></div><figcaption><b>The space age</b><span>The pulsar map is taken from the plaques that flew on Pioneer 10 and 11 in 1972 and 1973, a message for anyone who can read physics. The globe and emblems borrow from 1960s internationalist broadcasting. The theory was always meant for the whole world.</span></figcaption></figure>
       <figure><div class="sw sw-cut" aria-hidden="true"><img src="/assets/emblem_globe.webp" alt=""></div><figcaption><b>Cut geometry</b><span>The T, I and A of our logo are built from flat shapes split by thin channels. The same cuts mark the corners, buttons and progress lines of the site, and Monogrid, our own font, is drawn square by square on a grid.</span></figcaption></figure>
     </div>
     <div class="ab-prose"><p>The background is as black as a screen allows, so that the red reads as a signal.</p></div>
@@ -4920,6 +4928,69 @@ def see_now(text_url):
             f'<span style="opacity: 0.75">What this text describes, measured in today\'s economy.</span></p>')
 
 
+def ops_feed():
+    """The operations board: the latest from each dataset, as glass columns with a coloured edge on every row."""
+    import spectre_page as SP
+    cols = []
+    def col(title, url, c, counts, label, rows, foot):
+        n = ''.join(f'<div><b>{esc(v)}</b><span>{esc(k)}</span></div>' for v, k in counts)
+        li = ''.join(f'<li><b>{esc(t)}<time>{esc(tm)}</time></b><span>{esc(sub)}</span>{f"<i>{esc(tag)}</i>" if tag else ""}</li>' for t, sub, tag, tm in rows)
+        return (f'<section class="ops-col" style="--c: {c}"><div class="ops-h"><a href="{url}">{esc(title)} ↗</a></div><div class="ops-n">{n}</div>'
+                f'<div class="ops-live">{esc(label)}</div><ul>{li}</ul><p class="ops-f">{esc(foot)}</p></section>')
+    # capital
+    try:
+        cap = json.loads((ROOT / 'assets' / 'spectre' / 'capital.json').read_text(encoding='utf-8'))
+        co = []
+        for nd in cap['nodes']:
+            if nd.get('t') != 'company':
+                continue
+            f = dict(nd.get('facts', []))
+            p = SP._money(f.get('Net profit'))
+            if p is not None:
+                co.append((p, nd['n'], nd.get('g') or '', f.get('Financial year to', '')))
+        co.sort(reverse=True)
+        tot = sum(p for p, *_ in co if p > 0)
+        top10 = sum(p for p, *_ in co[:10]) / tot if tot else 0
+        cols.append(col('Capital', '/spectre/capital/', '#F2C14E', [(f'{len(co)}', 'firms'), (SP._bn(tot).replace(' billion', 'bn').replace(' trillion', 'tn'), 'profit'), (f'{top10:.0%}', 'top ten')],
+                        'Latest annual reports', [(n, f'{SP._bn(p)} net profit', g.split(' · ')[0], fy[:7]) for p, n, g, fy in co[:6]], 'S&P 500 · company filings to the SEC'))
+    except Exception as e:
+        print('  ops feed: capital skipped', e)
+    # strikes
+    try:
+        st = json.loads((ROOT / 'assets' / 'strikes' / 'data.json').read_text(encoding='utf-8'))
+        mj = sorted(st['majors'], key=lambda m: m.get('end') or '', reverse=True)
+        workers = sum(m.get('w') or 0 for m in st['majors'])
+        cols.append(col('Strikes', '/spectre/strikes/', '#FF2A2A', [(f'{len(mj)}', 'major'), (f'{workers / 1e3:,.0f}k', 'workers'), ('127', 'countries')],
+                        'Latest major US stoppages', [(m['e'], ' · '.join(x for x in [(m.get('ua') or m.get('u') or '')[:48] if (m.get('ua') or m.get('u') or 'N/A') != 'N/A' else '', f"{m.get('w', 0):,} workers"] if x), 'multi-state' if ',' in (m.get('st') or '') else m.get('st', ''), (m.get('end') or '')[:7]) for m in mj[:6]],
+                        'BLS major work stoppages, 2020 to 2023 · ILOSTAT'))
+    except Exception as e:
+        print('  ops feed: strikes skipped', e)
+    # chokepoints
+    try:
+        ck = json.loads((ROOT / 'assets' / 'chokepoints' / 'data.json').read_text(encoding='utf-8'))
+        rows = sorted(ck['rows'], key=lambda r: -r['r'])
+        def nm(r):
+            cn = ck['countries'].get(r['c'], [r['c']])[0] if r['c'] != 'RoW' else 'Rest of world'
+            return f"{ck['sectors'][r['s']]}, {cn}"
+        cols.append(col('Chokepoints', '/spectre/chokepoints/', '#FF4FA3', [(f'{len(rows):,}', 'pairs'), ('44', 'economies'), (str(ck.get('year', 2014)), 'data year')],
+                        'Biggest one-week ripples', [(nm(r), f"${r['r']:.0f} bn lost downstream in a week", r['c'], '') for r in rows[:6]], 'World Input-Output Database'))
+    except Exception as e:
+        print('  ops feed: chokepoints skipped', e)
+    # the archive
+    try:
+        ad = json.loads((CONTENT / 'added.json').read_text(encoding='utf-8'))
+        cat = json.loads((CONTENT / 'catalogue.json').read_text(encoding='utf-8'))
+        by = {w.get('key') or w.get('id'): (w, a) for a in cat['authors'] for w in a['works'] if w.get('kind') == 'hosted'}
+        new = [(d, k) for k, d in ad.items() if k in by]
+        new.sort(reverse=True)
+        nh = sum(1 for a in cat['authors'] for w in a['works'] if w.get('kind') == 'hosted')
+        cols.append(col('Archive', '/archive/', '#4DA3FF', [(f'{nh}', 'full texts'), ('17m', 'words'), (f"{len(cat['authors'])}", 'writers')],
+                        'Newest texts', [(by[k][0]['title'][:60], f"{DISPLAY.get(by[k][1]['slug'], by[k][1]['slug'].title())}, {by[k][0].get('year', '')}", 'full text', d[:10]) for d, k in new[:6]], 'Added to the archive'))
+    except Exception as e:
+        print('  ops feed: archive skipped', e)
+    return f'<div class="ops">{"".join(cols)}</div>'
+
+
 def theory_box(url, colour='#FF2A2A'):
     """The "Read the theory" panel at the foot of an analysis tool."""
     items = THEORY.get(url)
@@ -4972,11 +5043,15 @@ def build_analysis():
     </div>
   </section>""")
     body = f"""<div class="dk-main">
-  <section class="dk-hero">
+  <section class="dk-hero lit">
     <p class="dk-kick" style="color: #FF6B3D">{dm('#FF6B3D')}III · Analysis{dm('#FF6B3D')}</p>
     <h1 class="dk-h1">Capital, now</h1>
     <div style="margin: 18px 0 0">{deco.thread(1)}</div>
     <p class="dk-lede">The archive holds the theory. This page holds the numbers: who owns what, where production can be choked off, where workers are striking, and what planning would actually take. Each tool points you to the texts it rests on.</p>
+  </section>
+  <section class="dk-sec">
+    {deco.spaced('The philosophers have only interpreted the world. The point is to change it.', 'Marx, 1845')}
+    {ops_feed()}
   </section>
 {chr(10).join(secs)}
 </div>"""
