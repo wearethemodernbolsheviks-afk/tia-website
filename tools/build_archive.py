@@ -1334,14 +1334,14 @@ def build_index(authors, byslug, works, cols, nm=None):
   </section>
 </div>"""
     out = page('Index of Marxists · TIA Archive',
-               'Every major Marxist, filed by tendency, with complete works by date, full texts to read, hear and download, and a timeline of everyone in the archive.',
+               'The major Marxists by tendency, with their works by date and 185 full texts to read, listen to and download.',
                '/archive/', body, css=INDEX_CSS + TRENDS_CSS + AR_TABS_CSS,
                scripts='<script src="/assets/trends.js?v=' + _v('assets/trends.js') + '" defer></script>\n<script src="/assets/ar-tabs.js?v=' + _v('assets/ar-tabs.js') + '" defer></script>\n')
     (ROOT / 'archive' / 'index.html').write_text(out, encoding='utf-8')
 
 
-HOME_DESC = ('Read the theory, see capital now, act on it: an open archive of world Marxism with the classics in full, '
-             'live analysis of capital today, and dispatches and films from the Technical Invariance Authority.')
+HOME_DESC = ('An open archive of world Marxism with the classics in full, maps and models of capitalism today, '
+             'and writing and films from the Technical Invariance Authority.')
 
 
 def home_head(t, title, desc, path):
@@ -1636,7 +1636,7 @@ def build_home(authors, works, cols, nm=None):
       <div class="hm-g" data-atlas data-hero>{deco.pulsar_field()}<div class="at-globe hm-rev" role="img" aria-label="A globe on which the workers of the world rise city by city until the whole Earth is red: the imagined world revolution"></div></div>
       <div class="hm-t">
         <h1 class="hm-h1"><span>An open</span><span>archive of</span><span class="r">world Marxism</span></h1>
-        <p class="dk-lede">Read the theory, see capital as it is now, and hear what we make of it: every text of the movement in date order, live analysis of today's economy, and our own dispatches and films.</p>
+        <p class="dk-lede">Marx, Engels, Lenin and the communist left in full, in the order they were written. Next to them, maps and models of capitalism as it stands today, and our own writing and films on what to make of it.</p>
         <div class="hm-act"><a class="dk-btn" href="#start">Start reading</a><a class="dk-btn alt" href="/analysis/">See capital now</a></div>
         <form class="hm-q" role="search" action="/archive/" method="get"><label for="hm-q" class="sr">Search the archive</label><input id="hm-q" class="dk-input" name="q" type="search" autocomplete="off" placeholder="Search the archive"><button class="dk-btn alt" type="submit">Search</button></form>
         <div style="margin-top: 24px">{deco.thread()}</div>
@@ -1648,12 +1648,12 @@ def build_home(authors, works, cols, nm=None):
   <div class="dk-sec dly-wrap">{DAILY_BLOCK}</div>
 
   <section class="dk-sec" id="start">
-    {sec_head('I', 'Start here', 'Five short paths through the texts on this site. What you have read is ticked off on this device.', RED)}
+    {sec_head('I', 'Start here', 'Five short reading lists, if you don\'t know where to begin. Whatever you\'ve read gets ticked off, on this device only.', RED)}
     <div class="hm-paths">{paths}</div>
   </section>
 
   <section class="dk-sec" id="index">
-    {sec_head('II', 'The Marxists', f'{len(marx)} Marxists in {ntend} tendencies, each with every known work listed by date.', RED, ('Full index', '/archive/'))}
+    {sec_head('II', 'The Marxists', f'{len(marx)} Marxists from {ntend} tendencies. Everything each of them is known to have written, by date.', RED, ('Full index', '/archive/'))}
     <ul class="hm-legend" aria-label="Tendencies">{legend}</ul>
     <div class="hm-busts">
 {busts}
@@ -1661,14 +1661,14 @@ def build_home(authors, works, cols, nm=None):
   </section>
 
   <section class="dk-sec" id="now">
-    {sec_head('III', 'Capital, now', 'The same method, turned on today. Each tool comes with the texts that explain it.', '#FF6B3D', ('All analysis', '/analysis/'))}
+    {sec_head('III', 'Capital, now', 'What the texts describe, measured now. Each tool points to the reading behind it.', '#FF6B3D', ('All analysis', '/analysis/'))}
     <div class="hm-now">{''.join(f'<div class="hm-now-i" style="--c: {cc}"><a class="hm-now-a" href="{u}"><img src="/assets/games/hex/thumb_{th}.webp" alt="" width="800" height="450" loading="lazy"><b>{esc(n)}</b><span>{esc(m)}</span></a><p>Theory: <a href="{THEORY[u][0][0]}">{esc(THEORY[u][0][1])}</a></p></div>' for _, _, _, items in ANALYSIS for u, th, _, cc, n, _, m in items if u in THEORY and u != '/spectre/')}</div>
   </section>
 
   <section class="dk-sec" id="act">
     {sec_head('IV', 'What we make of it', 'Dispatches on Substack and films on YouTube.', '#34CFB0', ('Dispatches and films', '/dispatches/'))}
     <div class="hm-act2"><a class="hm-act2-f" href="/dispatches/#video"><img src="/assets/hex/thumb_fear_delight.webp" alt="Fear and Delight, film still" width="1280" height="720" loading="lazy"></a>
-      <div><p>We write about the crisis, the war and the programme, and we make films: edits, essays and a serial set in a Soviet Union where Bukharin survived. New dispatches arrive on Substack; films go up on YouTube first.</p>
+      <div><p>We write about the crisis, the war and the programme. We also make films, among them a serial about a Soviet Union where Bukharin was never shot. The writing goes out on Substack and the films on YouTube.</p>
       <p class="hm-act2-b"><a class="dk-btn" href="/dispatches/">Read the dispatches</a><a class="dk-btn alt" href="/dispatches/#video">Watch the films</a></p></div></div>
   </section>
 
@@ -1710,7 +1710,7 @@ def watch_sections():
     return f"""<section class="dk-sec" id="video">
     {sec_head('II', 'Films', 'Edits, essays and a serial, published on YouTube.', '#4DA3FF', ('Subscribe on YouTube', yt))}
     <div class="wt-feat" style="--c: #FF4FA3"><a class="wt-frame" href="{yt}"><img loading="lazy" decoding="async" src="/assets/hex/thumb_fear_delight.webp" alt="Fear and Delight, video thumbnail"></a>
-      <div><h3>Fear &amp; Delight</h3><p>The proletariat and the revolution, told as a love story, cut to the beat. A history edit from the barricades to the stars, three minutes sixteen.</p><p><a class="dk-btn" href="{yt}" style="background: #FF4FA3">Watch now</a></p></div></div>
+      <div><h3>Fear &amp; Delight</h3><p>The revolution told as a love story and cut to music, from the barricades to spaceflight. Three minutes sixteen.</p><p><a class="dk-btn" href="{yt}" style="background: #FF4FA3">Watch now</a></p></div></div>
   </section>
   <section class="dk-sec">
     {sec_head('III', "Bukharin's USSR 2089", 'A serial set in a Soviet Union where Bukharin survived 1938.', '#4DA3FF')}
@@ -2017,7 +2017,7 @@ def build_dispatches():
   <section class="dk-hero">
     <p class="dk-kick" style="color: #34CFB0">{dm('#34CFB0')}V · Dispatches{dm('#34CFB0')}</p>
     <h1 class="dk-h1">Dispatches</h1>
-    <p class="dk-lede">Written dispatches on Substack, newest first, and our films on YouTube.</p>
+    <p class="dk-lede">Our writing, newest first, then our films.</p>
     <div style="margin: 18px 0 0">{deco.thread(2)}</div>
     <p class="src" data-dispatches-count style="margin: 0">Technical Invariance Authority on Substack</p>
     <div class="hm-act" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px"><a class="dk-btn" href="{SUBSTACK}/subscribe" target="_blank" rel="noopener" style="background: #34CFB0">Subscribe by email</a><a class="dk-btn alt" href="{SUBSTACK}/" target="_blank" rel="noopener">Open on Substack ↗</a></div>
@@ -2029,7 +2029,7 @@ def build_dispatches():
   {watch_sections()}
 </div>"""
     out = page('Dispatches · Technical Invariance Authority',
-               'Written dispatches and films from the Technical Invariance Authority: analysis, history and the programme on Substack, and the USSR 2089 serial and edits on YouTube.',
+               'Writing and films from the Technical Invariance Authority. Essays on the crisis, the war and the programme, and the USSR 2089 serial.',
                '/dispatches/', body, css=DSP_CSS + WATCH_CSS, script=False, active='Dispatches',
                scripts='<script src="/assets/dispatches.js" defer></script>\n')
     d = ROOT / 'dispatches'
@@ -2068,7 +2068,7 @@ ABOUT_CSS = """
 ABOUT_POSITIONS = [
     ('#FF2A2A', 'Invariance', 'Marxism is one theory, whole since 1848', [
         'Marxism appeared as a complete theory with the Communist Manifesto of 1848. We do not treat it as a science to be revised, updated or creatively developed by each generation. The world changes; the theory exists to explain that change, and it does not change with it.',
-        'That is where our name comes from. The archive sets every text in date order so that readers can follow the theory as one body and see for themselves where later writers kept to it and where they left it.']),
+        'That\'s where the name comes from. We put the texts in date order so you can read the theory as one body and see for yourself where later writers kept to it and where they dropped it.']),
     ('#F2C14E', 'Russia', 'The revolution was defeated, and what followed was capitalism', [
         'October 1917 was a proletarian revolution. Left isolated after the defeat of the revolution in Germany, it was overturned from within by the middle of the 1920s, under the banner of socialism in one country.',
         "What was built afterwards in the USSR was capitalism: wage labour, commodity production and accumulation, run largely by the state. We hold the same view of the states later ruled in the movement's name. The atlas maps them because their history is the movement's history, defeat included, and not because we call them socialist."]),
@@ -2090,10 +2090,10 @@ def build_about(byslug=None):
   <section class="dk-hero">
     <p class="dk-kick">{dm()}About{dm()}</p>
     <h1 class="dk-h1">About the Authority</h1>
-    <p class="dk-lede">The Technical Invariance Authority is an open archive of world Marxism and a workshop for communist technology. It stands in the communist left: the current of the Italian left and of Amadeo Bordiga.</p>
+    <p class="dk-lede">The Technical Invariance Authority keeps an open archive of world Marxism, puts numbers on capitalism as it is now, and publishes its own writing and films. Politically we belong to the communist left, the current that comes out of the Italian left and Amadeo Bordiga.</p>
   </section>
   <section class="dk-sec ab-wrap">
-    {sec_head('I', 'What we stand for', 'Four positions that shape the archive.', RED)}
+    {sec_head('I', 'What we stand for', 'Where we stand.', RED)}
     <div class="ab-grid">{cards}</div>
     <div class="ab-prose">
       <p>Communism is a classless, stateless world society. It cannot be built in one country or reached step by step through reforms. It comes through the international revolution of the working class, led by its party on a programme that does not change. The International Proletarian Republic at the end of the atlas is our picture of that outcome.</p>
@@ -2102,23 +2102,23 @@ def build_about(byslug=None):
   <section class="dk-sec ab-wrap">
     {sec_head('II', 'Why the archive holds everyone', 'Reading the whole movement, including the currents we oppose.', '#4DA3FF')}
     <div class="ab-prose">
-      <p>The archive hosts Lenin, Trotsky, Luxemburg, Gramsci, the council communists, anarchists and the philosophers who came before Marx, alongside the communist left. The history of the movement can only be understood by reading it whole, and positions can only be judged against what was actually written.</p>
-      <p>Hosting a text is not an endorsement. Every text is given in full, in date order and without commentary, in a public-domain or freely licensed edition. Works still in copyright, Bordiga's among them, are linked to where they are legally published.</p>
+      <p>The archive hosts Lenin, Trotsky, Luxemburg, Gramsci, the council communists, anarchists and the philosophers who came before Marx, alongside the communist left. You can't understand the movement without reading all of it, and you can't judge a position without reading what was actually written.</p>
+      <p>Hosting a text doesn't mean we agree with it. Texts are given whole, in date order, with no commentary from us. Where a work is still in copyright we host it with permission, or link to where it's published.</p>
     </div>
   </section>
   <section class="dk-sec ab-wrap">
     {sec_head('III', 'How it looks', 'The three sources of the design.', '#F2C14E')}
     <div class="ab-look">
-      <figure><div class="sw sw-poster" aria-hidden="true"><i></i><i></i><i></i></div><figcaption><b>Soviet constructivism</b><span>Flat red, black and white, monumental type and the poster as a tool of agitation, from the ROSTA windows to Lissitzky and Klutsis: design made to be produced cheaply and read from across a street.</span></figcaption></figure>
-      <figure><div class="sw sw-pulsar" aria-hidden="true"><img src="/assets/pulsar.svg" alt=""></div><figcaption><b>The space age</b><span>The pulsar map comes from the plaques sent out on Pioneer 10 and 11 in 1972 and 1973: a message to anyone able to read physics. The globe and emblems recall the internationalist broadcasting emblems of the 1960s. We use them for a theory meant for the whole world.</span></figcaption></figure>
+      <figure><div class="sw sw-poster" aria-hidden="true"><i></i><i></i><i></i></div><figcaption><b>Soviet constructivism</b><span>Flat red, black and white, big type, and the poster as agitation, from the ROSTA windows to Lissitzky and Klutsis. It was design meant to be printed cheaply and read from across the street.</span></figcaption></figure>
+      <figure><div class="sw sw-pulsar" aria-hidden="true"><img src="/assets/pulsar.svg" alt=""></div><figcaption><b>The space age</b><span>The pulsar map is taken from the plaques that flew on Pioneer 10 and 11 in 1972 and 1973, a message for anyone who can read physics. The globe and emblems borrow from 1960s internationalist broadcasting. The theory was always meant for the whole world.</span></figcaption></figure>
       <figure><div class="sw sw-cut" aria-hidden="true"><img src="/assets/emblem_globe.webp" alt=""></div><figcaption><b>Cut geometry</b><span>The T, I and A of our logo are built from flat shapes split by thin channels. The same cuts mark the corners, buttons and progress lines of the site, and Monogrid, our own font, is drawn square by square on a grid.</span></figcaption></figure>
     </div>
     <div class="ab-prose"><p>The background is as black as a screen allows, so that the red reads as a signal.</p></div>
   </section>
   <section class="dk-sec ab-wrap" id="reading-list">
-    {sec_head('IV', 'A communist-left reading list', 'Where to start with Bordiga and the Italian Left, in the order we suggest reading them. These texts are still in copyright, so the links go to their translations elsewhere.', RED)}
+    {sec_head('IV', 'A communist-left reading list', 'Where to start with Bordiga and the Italian left, in the order we would read them.', RED)}
     {left_list_html(byslug or dict())}
-    <div class="ab-prose"><p>Alongside them: Onorato Damen's writings for the Internationalist Communist Party, and Herman Gorter's <a href="/archive/gorter/">Open Letter to Comrade Lenin</a> of 1920, which is in the archive as a full text.</p></div>
+    <div class="ab-prose"><p>After those, read <a href="/archive/damen/">Onorato Damen</a>, who co-founded the Internationalist Communist Party in 1943, and Herman Gorter's <a href="/archive/gorter/">Open Letter to Comrade Lenin</a> of 1920.</p></div>
   </section>
   <section class="dk-sec ab-wrap">
     {sec_head('V', 'Elsewhere', 'Videos, posts and written dispatches.', RED)}
@@ -2126,7 +2126,7 @@ def build_about(byslug=None):
   </section>
 </div>"""
     out = page('About · Technical Invariance Authority',
-               'What the Technical Invariance Authority stands for: the communist left, the invariance of Marxism, and the design of the archive.',
+               'Who the Technical Invariance Authority are and what we stand for, from the communist left and the invariance of Marxism to the look of the site.',
                '/about/', body, css=ABOUT_CSS + LEFT_CSS, script=False, active='About')
     d = ROOT / 'about'
     d.mkdir(exist_ok=True)
@@ -2434,7 +2434,7 @@ def build_timeline_page(works, byslug, nm):
   <section class="dk-hero ab-wrap">
     <p class="dk-kick">{dm()}Timeline{dm()}</p>
     <h1 class="dk-h1">The archive in time</h1>
-    <p class="dk-lede">Every text in the archive by the year it was written, beside the events on the atlas: what was written in the middle of which upheaval.</p>
+    <p class="dk-lede">Each text in the archive under the year it was written, next to what was going on at the time.</p>
     <div class="tl-ctl" role="group" aria-label="Show"><button type="button" data-show="all" aria-pressed="true">Texts and events</button><button type="button" data-show="texts" aria-pressed="false">Texts only</button><button type="button" data-show="hosted" aria-pressed="false">Full texts only</button><button type="button" data-show="events" aria-pressed="false">Events only</button></div>
     <nav class="tl-jump" aria-label="Jump to decade">{jump}</nav>
   </section>
@@ -2601,7 +2601,10 @@ def left_list_html(byslug):
             if not w:
                 continue
             k += 1
-            lis += f'<li><span class="n">{k:02d}</span><span class="t"><a href="{attr(w.get("url", ""))}" target="_blank" rel="noopener">{esc(t)} ↗</a><small>{esc(str(w.get("year", "")))} · {esc(why)}</small></span></li>'
+            inner = w.get('kind') == 'hosted' and w.get('slug') and (ROOT / 'archive' / 'bordiga' / w['slug'] / 'index.html').exists()
+            link = (f'<a href="/archive/bordiga/{w["slug"]}/">{esc(t)}</a>' if inner
+                    else f'<a href="{attr(w.get("url", ""))}" target="_blank" rel="noopener">{esc(t)} ↗</a>')
+            lis += f'<li><span class="n">{k:02d}</span><span class="t">{link}<small>{esc(str(w.get("year", "")))} · {esc(why)}</small></span></li>'
         out.append(f'<h3 class="ll-h">{esc(head)}</h3><ol class="ll">{lis}</ol>')
     return ''.join(out)
 
@@ -2720,7 +2723,7 @@ def build_make():
         <label class="mk-c"><input type="checkbox" id="mk-u" checked> Words in capitals</label>
         <label class="mk-c"><input type="checkbox" id="mk-mk" checked> Show the TIA mark at the foot</label>
         <button type="button" class="dk-btn" id="mk-dl">Download</button>
-        <p class="mk-n">Only use words and pictures you have the right to use. Everything in the archive's full texts is in the public domain.</p>
+        <p class="mk-n">Only use words and pictures you have the right to use.</p>
       </form>
       <div class="mk-pv"><canvas id="mk-cv" aria-label="Preview of the poster" role="img"></canvas></div>
     </div>
@@ -3145,7 +3148,7 @@ def build_unpaid():
   <section class="dk-hero ab-wrap">
     <p class="dk-kick">{dm()}Calculator{dm()}</p>
     <h1 class="dk-h1">How much of your day is unpaid?</h1>
-    <p class="dk-lede">Marx's answer to where profit comes from: in part of the working day you produce the value of your wage; in the rest you work for nothing. Put in your own numbers to see the split, using the method of Capital, Volume I.</p>
+    <p class="dk-lede">Marx's answer to where profit comes from is that for part of the day you produce the value of your wage, and for the rest you work for nothing. Put in your own numbers to see the split, using the method of Capital, Volume I.</p>
   </section>
   <section class="dk-sec ab-wrap">
     <div class="up">
@@ -3285,7 +3288,7 @@ def build_labour():
     <div class="ab-prose tl2-how">
       <h2>How it is worked out</h2>
       <p>For each country we take the value an average hour of work adds to the economy (GDP per hour worked, the International Labour Organization's modelled estimate for 2025, in 2021 international dollars). A price divided by that figure gives the number of hours of average work it corresponds to. Today's dollars are first brought back to 2021 dollars using US consumer prices (CPI-U, 2024 against 2021).</p>
-      <p>The bars show the same price measured against each country's average hour. The gap is the point: the same sum commands many times more hours of work in Nigeria or India than in Germany or the United States. Exchanging goods at their prices across that gap is what writers on unequal exchange call the transfer of value from poorer to richer countries.</p>
+      <p>The bars show the same price measured against each country's average hour. That gap is what matters. The same sum commands many times more hours of work in Nigeria or India than in Germany or the United States. Exchanging goods at their prices across that gap is what writers on unequal exchange call the transfer of value from poorer to richer countries.</p>
       <p>What it cannot show: these are economy-wide averages, not the hours that went into one particular product, which depend on the industry and on everything bought from other industries along the way. Working that out needs input-output tables, the method of Cockshott and Cottrell's <i>Towards a New Socialism</i>. Prices are also not the same thing as Marx's values. Treat the result as an order of magnitude.</p>
       <p>Source: ILOSTAT, statistics on labour productivity; US Bureau of Labor Statistics, Consumer Price Index.</p>
     </div>
@@ -3443,14 +3446,14 @@ def build_calculators():
   <section class="dk-hero ab-wrap">
     <p class="dk-kick">{dm()}Analysis{dm()}</p>
     <h1 class="dk-h1">Calculators</h1>
-    <p class="dk-lede">Put your own numbers on it: how much of your working day you are paid for, how many hours of work a price stands for, and what a strike costs each side. Nothing you type leaves your browser.</p>
+    <p class="dk-lede">Three calculators that run on your own numbers. One shows how much of your working day you're actually paid for, one turns a price into hours of work, and one shows what a strike costs both sides. Nothing you type leaves your browser.</p>
     <nav class="cx-tabs" role="tablist" aria-label="Calculators">{''.join(tabs)}</nav>
   </section>
   {''.join(panels)}
 </div>"""
     (ROOT / 'assets' / 'calc.js').write_text(CALC_JS, encoding='utf-8')
     js = ''.join(f'<script src="/assets/{n}.js?v={_v(f"assets/{n}.js")}" defer></script>\n' for n in ('unpaid', 'labour', 'strike', 'calc'))
-    out = page('Calculators · TIA', 'How much of your working day is unpaid, how many hours of work a price stands for, and what a strike costs: three calculators.',
+    out = page('Calculators · TIA', 'Three calculators: the unpaid part of your working day, the hours of work behind a price, and what a strike costs each side.',
                '/calculators/', body, css=ABOUT_CSS + UNPAID_CSS + TOOL_CSS + CALC_CSS, script=False, active='Analysis', scripts=js)
     p = ROOT / 'calculators'
     p.mkdir(exist_ok=True)
@@ -3745,7 +3748,7 @@ def build_uprisings():
   </section>
   <div class="ab-wrap up2">
     <ol class="up2-tl" id="up-tl">{evs}</ol>
-    <aside class="up2-map" id="up-map">{svg}<p class="up2-cap">Places in the story. Scroll the timeline. Rivers, coast and towns as they are today, roughly (Natural Earth).</p></aside>
+    <aside class="up2-map" id="up-map">{svg}<p class="up2-cap">Scroll the timeline and the places light up. Rivers, coast and towns are drawn as they are today, roughly.</p></aside>
   </div>
   <section class="dk-sec ab-wrap"><div class="up2-lesson"><p>{esc(u['lesson'])}</p><div class="r">{reads}</div></div>
     <p class="up2-src">A summary written by TIA from standard histories; dates are New Style for France, Germany and Italy and Old Style for Russia. Read the texts and check the sources: {' · '.join(f'<a href="{attr(s[1])}" target="_blank" rel="noopener">{esc(s[0])} ↗</a>' for s in u.get('sources', []))}</p></section>
@@ -3777,7 +3780,7 @@ def build_plan():
   <section class="dk-hero ab-wrap">
     <p class="dk-kick">{dm()}Planning engine{dm()}</p>
     <h1 class="dk-h1">Plan the economy</h1>
-    <p class="dk-lede">The real US economy, 71 industries and every flow of goods between them. Decide what society should produce, and the engine works out what every industry must make to get there, and how much labour it all takes.</p>
+    <p class="dk-lede">This is the US economy as 71 industries and what each one sells to the others. Decide what society should produce and the engine works out what each industry has to make, and how many hours of labour it all takes.</p>
   </section>
   <section class="dk-sec ab-wrap" id="pl-app">
     <div class="pl">
@@ -3818,7 +3821,7 @@ def build_plan():
     <p class="pl-n">Data: US Bureau of Economic Analysis, 2019 Use table at summary level (public domain), as gathered in Umer Farooq's open input-output repository on GitHub. Hours worked: BEA NIPA Table 6.9D, 2019, through FRED.</p>
   </div></section>
 </div>"""
-    out = page('Planning engine · TIA', 'Plan the real US economy: choose what to produce and see what every industry must make and how much labour it takes.',
+    out = page('Planning engine · TIA', 'Plan the US economy in 71 industries. Choose what to produce and see what each industry has to make and how many hours of work it takes.',
                '/plan/', body, css=ABOUT_CSS + PLAN_CSS, script=False, active='Analysis', scripts='<script src="/assets/lp.js?v=' + _v('assets/lp.js') + '" defer></script>\n<script src="/assets/plan.js?v=' + _v('assets/plan.js') + '" defer></script>\n')
     p = ROOT / 'plan'
     p.mkdir(exist_ok=True)
@@ -3893,7 +3896,7 @@ def build_galaxy_page():
     <p>The archive takes in Aristotle and Kant as well as Marx and Lenin, so the map shows how far Marxism's subjects reach back into older philosophy, and where they are new.</p>
   </div></section>
 </div>"""
-    out = page('The galaxy · TIA', gwords + ' paragraphs of Marxist and philosophical writing, placed in 3D by meaning. Fly through it and search by meaning.',
+    out = page('The galaxy · TIA', gwords + ' paragraphs from the archive laid out in 3D by subject. Fly through it, or search it by meaning.',
                '/archive/galaxy/', body, css=ABOUT_CSS + GALAXY_CSS, script=False, active='Archive', scripts='<script src="/assets/galaxy.js?v=' + _v('assets/galaxy.js') + '" defer></script>\n')
     p = ROOT / 'archive' / 'galaxy'
     p.mkdir(parents=True, exist_ok=True)
@@ -4889,16 +4892,16 @@ THEORY = {
     '/spectre/': [('/archive/', 'The archive', 'every writer and text the graph is built from')],
 }
 ANALYSIS = [
-    ('Capital, now', 'Who owns what, and where the world economy can be stopped.', '#F2C14E', [
-        ('/spectre/capital/', 'capital', '$', '#F2C14E', 'The map of capital', 'The 500 biggest US companies: what they made, what they kept, where they sit. Ten of them take over a third of all the profit.', 'Map · S&P 500'),
-        ('/spectre/chokepoints/', 'chokepoints', 'X', '#FF4FA3', 'Chokepoints', 'Stop one industry in one country for a week: how much output vanishes downstream, and in which countries. Every industry in 44 economies, ranked.', 'Model · 44 economies')]),
-    ('The class struggle', 'Where workers are fighting, and what it costs to fight.', '#FF2A2A', [
-        ('/spectre/strikes/', 'strikes', '!', '#FF2A2A', 'The class struggle monitor', 'Strikes in 127 countries since 1969 on a world map that plays year by year, two thousand labour protests and how governments answered them.', 'Monitor · 127 countries'),
-        ('/calculators/', 'unpaid', '%', '#FF2A2A', 'Calculators', 'How much of your working day is unpaid, how many hours of work a price stands for, and what a strike costs each side.', 'Three calculators')]),
-    ('After capital', 'Planning production for use, in a real economy.', '#4CC96B', [
-        ('/plan/', 'plan', 'P', '#4CC96B', 'The planning engine', 'Plan the real US economy: 71 industries and every flow between them. Choose what society should make and see what every industry must produce, and how many hours of work it takes.', 'Engine · 71 industries')]),
-    ('The movement', 'A century of the movement, wired together.', '#4DA3FF', [
-        ('/spectre/', 'spectre', 'S', '#4DA3FF', 'Spectre', 'Everyone, every party, war, uprising, state, text and idea on the site, in one graph: who shaped whom, who broke with whom.', 'Graph · the whole site')]),
+    ('Capital, now', 'Ownership, and the weak points in production.', '#F2C14E', [
+        ('/spectre/capital/', 'capital', '$', '#F2C14E', 'The map of capital', 'The 500 biggest US companies and what they earned in their last year. Ten of them took more than a third of the profit.', 'Map · S&P 500'),
+        ('/spectre/chokepoints/', 'chokepoints', 'X', '#FF4FA3', 'Chokepoints', 'If one industry in one country stopped for a week, how much output would be lost down the line, and where? Worked out for 44 economies.', 'Model · 44 economies')]),
+    ('The class struggle', 'Strikes, and what they cost.', '#FF2A2A', [
+        ('/spectre/strikes/', 'strikes', '!', '#FF2A2A', 'The class struggle monitor', 'Strike figures for 127 countries back to 1969, on a map you can play year by year, plus about two thousand labour protests and how governments responded.', 'Monitor · 127 countries'),
+        ('/calculators/', 'unpaid', '%', '#FF2A2A', 'Calculators', 'Work out how much of your day goes unpaid, how many hours of labour sit behind a price, and how long a strike can hold out.', 'Three calculators')]),
+    ('After capital', 'Production for use, tried on a real economy.', '#4CC96B', [
+        ('/plan/', 'plan', 'P', '#4CC96B', 'The planning engine', 'The US economy in 71 industries, with what each one buys from the rest. Say what you want produced and it tells you what each industry has to make and how many hours of work that comes to.', 'Engine · 71 industries')]),
+    ('The movement', 'The movement as one network.', '#4DA3FF', [
+        ('/spectre/', 'spectre', 'S', '#4DA3FF', 'Spectre', 'The people, parties, states, texts and events on this site, joined up. Follow who influenced whom and who split from whom.', 'Graph · the whole site')]),
 ]
 
 
@@ -4970,12 +4973,12 @@ def build_analysis():
     <p class="dk-kick" style="color: #FF6B3D">{dm('#FF6B3D')}III · Analysis{dm('#FF6B3D')}</p>
     <h1 class="dk-h1">Capital, now</h1>
     <div style="margin: 18px 0 0">{deco.thread(1)}</div>
-    <p class="dk-lede">The archive is the theory. This is the same method turned on today: who owns what, where the world economy can be stopped, where workers are fighting, and how production could be planned instead. Each tool comes with the texts that explain what it shows.</p>
+    <p class="dk-lede">The archive holds the theory. This page holds the numbers: who owns what, where production can be choked off, where workers are striking, and what planning would actually take. Each tool points you to the texts it rests on.</p>
   </section>
 {chr(10).join(secs)}
 </div>"""
     out = page('Analysis · Technical Invariance Authority',
-               'Capital as it is now, read with the method of the archive: the map of capital, chokepoints in the world economy, a world strike monitor, a planning engine for the real economy, and calculators.',
+               'Maps and models of capitalism today, each tied to the texts that explain it. Who owns what, where world production can be stopped, where workers strike, and how a planned economy would work.',
                '/analysis/', body, css=ARCADE_CSS + THEORY_CSS, script=False, active='Analysis')
     (ROOT / 'analysis').mkdir(exist_ok=True)
     (ROOT / 'analysis' / 'index.html').write_text(out, encoding='utf-8')
@@ -5011,7 +5014,7 @@ def build_lab():
   <section class="dk-hero">
     <p class="dk-kick" style="color: #B48CFF">{dm('#B48CFF')}Lab{dm('#B48CFF')}</p>
     <h1 class="dk-h1">Lab</h1>
-    <p class="dk-lede">Side projects: games, quizzes and prototypes. They are kept online but sit outside the site's main work, which is the <a href="/archive/">archive</a>, the <a href="/analysis/">analysis</a> and our <a href="/dispatches/">dispatches</a>.</p>
+    <p class="dk-lede">Games, quizzes and half-finished prototypes. We've kept them up, but they're side projects. The real work is in the <a href="/archive/">archive</a>, the <a href="/analysis/">analysis</a> and the <a href="/dispatches/">dispatches</a>.</p>
   </section>
   <section class="dk-sec">
     {sec_head('I', 'Prototypes and quizzes', 'Unfinished, or just for fun.', '#B48CFF')}
@@ -5024,7 +5027,7 @@ def build_lab():
     </div>
   </section>
 </div>"""
-    out = page('Lab · Technical Invariance Authority', 'Side projects from the Technical Invariance Authority: games, quizzes and prototypes.', '/lab/', body, css=ARCADE_CSS, script=False, active=None)
+    out = page('Lab · Technical Invariance Authority', 'Games, quizzes and prototypes from the Technical Invariance Authority.', '/lab/', body, css=ARCADE_CSS, script=False, active=None)
     out = out.replace('<link rel="canonical"', '<meta name="robots" content="noindex">\n<link rel="canonical"', 1)
     (ROOT / 'lab').mkdir(exist_ok=True)
     (ROOT / 'lab' / 'index.html').write_text(out, encoding='utf-8')
@@ -5448,7 +5451,7 @@ def build_atlas(items):
   <section class="dk-hero">
     <p class="dk-kick" style="color: #F2C14E">{dm('#F2C14E')}II · Atlas{dm('#F2C14E')}</p>
     <h1 class="dk-h1">Atlas</h1>
-    <p class="dk-lede">The movement on one globe: {n['event']} events, {n['war']} wars, {n['party']} parties, {n['person']} people and {n['terr']} territories, from the bourgeois revolutions of 1776 and 1789 to the states ruled in the movement's name, on every continent.</p>
+    <p class="dk-lede">The movement on a globe, from the revolutions of 1776 and 1789 to the states that ruled in its name. There are {n['event']} events on it, {n['party']} parties, {n['person']} people, {n['war']} wars and {n['terr']} territories.</p>
     <p><a class="dk-btn alt" href="/atlas/borders/">New: borders through time →</a></p>
   </section>
   <section class="dk-sec" data-atlas>

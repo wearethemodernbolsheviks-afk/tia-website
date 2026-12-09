@@ -118,7 +118,7 @@ def build_spectre_pages(page, dm, ABOUT_CSS, _v, layers):
   <section class="dk-hero" style="padding-bottom: 18px">
     <p class="dk-kick" style="color: {C}">{dm(C)}Analysis{dm(C)}</p>
     <h1 class="dk-h1">Spectre</h1>
-    <p class="dk-lede">Everyone, every party, every war, every uprising, every text and every idea on this site, wired together. Pick a thread and pull. Who argued with whom, who was in the room, which states rose and fell around them, and what the archive actually says about it.</p>
+    <p class="dk-lede">Every person, party, war and text on this site is in here, tied to the others. Pick one and follow the threads: who they argued with, who was in the room, and what the archive actually says.</p>
   </section>
   <div class="sp-wrap">
     {app('marx', layers)}
@@ -133,7 +133,7 @@ def build_spectre_pages(page, dm, ABOUT_CSS, _v, layers):
     <p class="sp-n">Spectre only holds institutions, capital, historical figures and public figures in their public roles. It does not profile or track private people, and it never will. Your board lives in your browser and goes nowhere else.</p>
   </div>
 </div>"""
-    out = page('Spectre · link analysis of the archive · TIA', 'An investigation board over everything on the site: people, parties, wars, uprisings, states, texts, ideas and capital, all linked. Search, open a file, find the chain between two things.',
+    out = page('Spectre · link analysis of the archive · TIA', 'One graph of the people, parties, wars, states, texts and companies on this site. Open any of them, or find the chain that links two.',
                '/spectre/', body, css=ABOUT_CSS + SP_CSS, script=False, active='Analysis', scripts=_script(_v))
     d = ROOT / 'spectre'; d.mkdir(exist_ok=True)
     (d / 'index.html').write_text(out, encoding='utf-8')
@@ -234,9 +234,9 @@ def capital_hexmap():
     svg = (f'<svg viewBox="0 0 {Wd:.0f} {Hd:.0f}" role="img" aria-label="Hexagon map of the United States: net profit of S&amp;P 500 companies by head-office state">'
            + ''.join(cells) + '</svg>')
     return (f'<section class="dk-sec ab-wrap"><h2>Where the profit is booked</h2>'
-            f'<p class="sp-n">One hexagon per state, brighter the more net profit the S&amp;P 500 companies with head offices there reported in their last year (log scale). '
-            f'The five biggest: {_esc(lead)}. Profit is counted where the head office sits, not where the work is done: a Texas oil major\'s wells and a California '
-            f'phone maker\'s factories are mostly elsewhere, which is part of the point. {abroad} companies are run from outside the US. Hover a state for its numbers.</p>'
+            f'<p class="sp-n">Each hexagon is a state. The brighter it is, the more profit the S&amp;P 500 companies based there reported in their last year (on a log scale). '
+            f'The top five are {_esc(lead)}. This counts profit where the head office is, not where the work happens. A Texas oil major\'s wells and a California '
+            f'phone maker\'s factories are mostly somewhere else, and that is rather the point. {abroad} of the companies are run from outside the US. Hover over a state for its figures.</p>'
             f'<div class="cp-hex">{svg}</div></section>')
 
 
@@ -293,7 +293,7 @@ def build_capital_page(page, dm, ABOUT_CSS, _v, stats):
     <p class="sp-n">No private individuals. Directors and executives, when they arrive, appear only in their public corporate roles.</p>
   </div>
 </div>"""
-    out = page('The map of capital · Spectre · TIA', 'The 500 biggest US companies: their profits, sectors and headquarters, how concentrated profit is, all wired into Spectre.',
+    out = page('The map of capital · Spectre · TIA', 'The 500 biggest US companies, what they earned, and how much of the profit ends up with a handful of them.',
                '/spectre/capital/', body, css=ABOUT_CSS + SP_CSS + CAP_CSS, script=False, active='Analysis', scripts=_script(_v))
     d = ROOT / 'spectre' / 'capital'; d.mkdir(parents=True, exist_ok=True)
     (d / 'index.html').write_text(out, encoding='utf-8')
@@ -400,7 +400,7 @@ def build_chokepoints_page(page, dm, ABOUT_CSS, _v, data):
     </section>
   </div>
 </div>"""
-    out = page('Chokepoints · where a stoppage ripples furthest · TIA', 'A map of the world economy\'s chokepoints: for every industry in 44 economies, how much output goes missing downstream if it stops for a week, and who feels it.',
+    out = page('Chokepoints · where a stoppage ripples furthest · TIA', 'Where world production can be stopped. For each industry in 44 economies, how much output goes missing down the line if it stops for a week, and in which countries.',
                '/spectre/chokepoints/', body, css=ABOUT_CSS + SP_CSS + CK_CSS, script=False, active='Analysis',
                scripts=f'<script src="/assets/chokepoints.js?v={_v("assets/chokepoints.js")}" defer></script>\n')
     d = ROOT / 'spectre' / 'chokepoints'; d.mkdir(parents=True, exist_ok=True)
@@ -550,7 +550,7 @@ def build_strikes_page(page, dm, ABOUT_CSS, _v, d, w):
         <div id="ws-tip" class="cs-tipw" hidden></div>
       </div>
       <div class="cs-ctl"><button type="button" id="ws-play" class="cs-playb">Play</button><input type="range" id="ws-slider" aria-label="Month"></div>
-      <p class="sp-n">Countries don't all report every year, and fewer report now than in the 1980s, so a quiet map can mean a missing count rather than calm. Hover a country for its numbers. Each hexagon is a patch of land; a country's hexagons glow brighter the more of its workers were on strike that year (on a log scale).</p>
+      <p class="sp-n">Countries don't all report every year, and fewer report now than in the 1980s, so a quiet map can mean a missing count rather than calm. Hover a country for its numbers. The brightness is on a log scale.</p>
     </section>
 
     <section class="cs-box">
@@ -629,7 +629,7 @@ def build_strikes_page(page, dm, ABOUT_CSS, _v, d, w):
     </section>
   </div>
 </div>"""
-    out = page('The class struggle monitor · Spectre · TIA', 'Strikes in 127 countries since 1969 on a map that plays year by year, labour protests and how states answered them, union membership worldwide, the wage share, and a close-up of the US.',
+    out = page('The class struggle monitor · Spectre · TIA', 'Strike figures for 127 countries since 1969 on a map you can play year by year, with labour protests, union membership, the wage share and a closer look at the US.',
                '/spectre/strikes/', body, css=ABOUT_CSS + SP_CSS + CK_CSS + CS_CSS, script=False, active='Analysis',
                scripts=f'<script src="/assets/strikes.js?v={_v("assets/strikes.js")}" defer></script>\n')
     dd = ROOT / 'spectre' / 'strikes'; dd.mkdir(parents=True, exist_ok=True)
