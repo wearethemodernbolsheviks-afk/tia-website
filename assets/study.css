@@ -430,3 +430,7 @@ html[data-theme="palantir"] .dk-news { font-size: 14px !important; padding: 10px
 html[data-theme="palantir"] .dk-news :is(b, strong, .k, small:first-child) { color: var(--red) !important; font-family: var(--mono); letter-spacing: 0.1em; }
 html[data-theme="palantir"] .dk-news a { color: var(--ink) !important; }
 html[data-theme="palantir"] .dk-news button { color: var(--ink) !important; background: none !important; }
+
+/* pages that carry both versions: the classic page, or the sheet under Communist Palantir */
+html[data-theme="palantir"] .cl-only { display: none !important; }
+html:not([data-theme="palantir"]) .sh-wrap { display: none !important; }

@@ -328,7 +328,7 @@ def page(title, desc, path, body, css='', ticker=None, current_label=None, foot_
 <meta name="description" content="{attr(desc)}">
 <link rel="canonical" href="{canon}">
 <meta name="theme-color" content="#000000">
-<script>try{{var m=document.cookie.match(/(?:^|; )tia-ui=([^;]*)/),u=JSON.parse(localStorage.getItem('tia-ui')||(m?decodeURIComponent(m[1]):'{{}}')),qt=new URLSearchParams(location.search).get('theme');if(qt&&/^[a-z]{{2,12}}$/.test(qt)){{u.theme=qt;localStorage.setItem('tia-ui',JSON.stringify(u))}}var th=u.theme||'palantir';if(th!=='dark')document.documentElement.setAttribute('data-theme',th);if(u.font==='plain')document.documentElement.setAttribute('data-font','plain')}}catch(e){{}}</script>
+<script>try{{var m=document.cookie.match(/(?:^|; )tia-ui=([^;]*)/),u=JSON.parse(localStorage.getItem('tia-ui')||(m?decodeURIComponent(m[1]):'{{}}')),qt=new URLSearchParams(location.search).get('theme');if(qt&&/^[a-z]{{2,12}}$/.test(qt)){{u.theme=qt;localStorage.setItem('tia-ui',JSON.stringify(u))}}if(u.theme&&u.theme!=='dark')document.documentElement.setAttribute('data-theme',u.theme);if(u.font==='plain')document.documentElement.setAttribute('data-font','plain')}}catch(e){{}}</script>
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon_32.png?v=3">
 <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon_512.png?v=3">
 <link rel="apple-touch-icon" href="/assets/favicon_180.png?v=3">
@@ -1145,28 +1145,48 @@ def build_author(a, prev_a, next_a, byslug, cols):
                 + (f'<span class="s">{esc(sub)}</span>' if sub else '') + f'<span class="go{" here" if here else ""}">{lab}</span></a>')
     start3 = (f'<section class="dk-sec">{sec_head("I", "Start with these", "The best ways in, in the order they were written.", c)}'
               f'<div class="au-3s">{"".join(three(w) for w in pick)}</div></section>') if pick else ''
-    hosted_here = [w for w in allw if w['kind'] == 'hosted']
-    plate = a['num'] if not a.get('nm') else a.get('group', '–')
-    subject = a['tg'].title() if not a.get('nm') else a['grp']['title']
-    crumb = crumbs(*([('Archive', '/archive/')] + ([('Other thinkers', NM_HOME)] if a.get('nm') else []) + [(a['display'], None)]))
-    mia_html = f'<p class="au-mia" style="margin: 16px 0 0"><a href="{attr(a["mia"])}" target="_blank" rel="noopener">{esc(mia)} ↗</a></p>'
-    top = sheet.author_top(a, hosted_here, len(a['bib']), nh, cw_link, mia_html, crumb, c, plate, subject, f'{plate}')
-    nfig = 2 + (1 if sheet.life(a['yr']) else 0) + (1 if hosted_here else 0)
-    body = f"""<div class="sh-wrap au" style="--c: {c}">
-  {top}
+    body = f"""<div class="dk-main au" style="--c: {c}">
+  <div class="au-hero" style="--bg: url('/assets/bgp/{POSTER[a['slug']]}.webp')">
+  <div style="padding-top: 30px">{crumbs(*([('Archive', '/archive/')] + ([('Other thinkers', NM_HOME)] if a.get('nm') else []) + [(a['display'], None)]))}</div>
+  <section class="au-grid">
+    <div class="au-img">{bust_img(a, a['alt'])}<span class="dk-plinth"></span></div>
+    <div style="min-width: 0">
+      <span class="tag">{tag}</span>
+      <h1 class="dh au-h1"{' style="font-size: clamp(28px, 4.6vw, 66px) !important"' if max(len(x) for x in a['name'].split()) > 14 else ''}>{a['name']}</h1>
+      <p class="src">{a['yr']}</p>
+      <p class="au-role">{a['role']}</p>
+      <div class="stats"><div><b>{len(a['bib']):,}</b><span>Items filed</span></div><div><b>{nh}</b><span>Full texts here</span></div><div><b>{bib_y0}</b><span>First item</span></div><div><b>{bib_y1}</b><span>Last item</span></div></div>
+      <div class="au-links">{cw_link}</div>
+      <p class="au-mia"><a href="{attr(a['mia'])}" target="_blank" rel="noopener">{esc(mia)} ↗</a></p>
+    </div>
+  </section>
+  </div>
+  {start3}
   <section class="dk-sec">
     {note}
     {soon_box}
-    {sec_head(nfig, 'Key works', 'In order of writing.', c)}
+    {sec_head('II' if pick else 'I', 'Key works', 'In order of writing.', c)}
     <div>
       {rows}
       {cw_more}
       <p class="au-legend">{legend}</p>
     </div>
   </section>
-  {f'<section class="dk-sec">{sec_head(nfig + 1, "Collections", "Where these works are filed.", "#F2C14E")}<div>{colrows}</div></section>' if colrows.strip() else ''}
+  {f'<section class="dk-sec">{sec_head("III" if pick else "II", "Collections", "Where these works are filed.", "#F2C14E")}<div>{colrows}</div></section>' if colrows.strip() else ''}
   {pn}
 </div>"""
+    # the sheet version of the page, shown instead of the classic one under the Communist Palantir theme
+    hosted_here = [w for w in allw if w['kind'] == 'hosted']
+    plate = a['num'] if not a.get('nm') else a.get('group', '–')
+    subject = a['tg'].title() if not a.get('nm') else a['grp']['title']
+    crumb = crumbs(*([('Archive', '/archive/')] + ([('Other thinkers', NM_HOME)] if a.get('nm') else []) + [(a['display'], None)]))
+    mia_html = f'<p class="au-mia" style="margin: 16px 0 0"><a href="{attr(a["mia"])}" target="_blank" rel="noopener">{esc(mia)} ↗</a></p>'
+    nfig = 2 + (1 if sheet.life(a['yr']) else 0) + (1 if hosted_here else 0)
+    alt = (f'<div class="sh-wrap au" style="--c: {c}">' + sheet.author_top(a, hosted_here, len(a['bib']), nh, cw_link, mia_html, crumb, c, plate, subject, f'{plate}')
+           + f'<section class="dk-sec">{note}{soon_box}{sec_head(nfig, "Key works", "In order of writing.", c)}<div>{rows}{cw_more}<p class="au-legend">{legend}</p></div></section>'
+           + (f'<section class="dk-sec">{sec_head(nfig + 1, "Collections", "Where these works are filed.", "#F2C14E")}<div>{colrows}</div></section>' if colrows.strip() else '')
+           + f'{pn}</div>')
+    body = body.replace('<div class="dk-main au"', '<div class="dk-main au cl-only"', 1) + alt
     title = f'{a["display"]} · TIA Archive'
     desc = f'{html.unescape(a["role"])} Works by {a["display"]} in order, with full texts and sources.'
     out = page(title, desc, a['url'], body, css=AU_CSS, og=make_og(a), scripts=sheet.assets())
@@ -1326,15 +1346,14 @@ def build_index(authors, byslug, works, cols, nm=None):
     </div>
   </section>
 </div>"""
-    out = page('Index of Marxists · TIA Archive',
-               'The major Marxists by tendency, with their works by date and 185 full texts to read, listen to and download.',
-               '/archive/all/', body, css=INDEX_CSS + TRENDS_CSS + AR_TABS_CSS,
-               scripts='<script src="/assets/trends.js?v=' + _v('assets/trends.js') + '" defer></script>\n<script src="/assets/ar-tabs.js?v=' + _v('assets/ar-tabs.js') + '" defer></script>\n')
+    ar_scripts = '<script src="/assets/trends.js?v=' + _v('assets/trends.js') + '" defer></script>\n<script src="/assets/ar-tabs.js?v=' + _v('assets/ar-tabs.js') + '" defer></script>\n'
+    ar_desc = 'The major Marxists by tendency, with their works by date and 185 full texts to read, listen to and download.'
+    out = page('Index of Marxists · TIA Archive', ar_desc, '/archive/all/', body, css=INDEX_CSS + TRENDS_CSS + AR_TABS_CSS, scripts=ar_scripts)
     (ROOT / 'archive' / 'all').mkdir(parents=True, exist_ok=True)
-    (ROOT / 'archive' / 'all' / 'index.html').write_text(out, encoding='utf-8')
-    hosted_all = [w for w in works.values() if w['kind'] == 'hosted']
-    out = page('Archive · TIA', 'The major Marxists by tendency, with their works by date and full texts to read, listen to and download.',
-               '/archive/', sheet.archive_body(authors, hosted, deco.TEND_C, dict(CHIPS), len(hosted), [x for x in every if x.get('nm')] + (nm['people'] if nm else []), GROUP_C), css='', scripts=sheet.assets())
+    (ROOT / 'archive' / 'all' / 'index.html').write_text(out.replace('<link rel="canonical"', '<meta name="robots" content="noindex">\n<link rel="canonical"', 1), encoding='utf-8')
+    alt = sheet.archive_body(every, hosted, deco.TEND_C, dict(CHIPS), len(hosted), [x for x in every if x.get('nm')] + nm_people, GROUP_C)
+    body = body.replace('<div class="dk-main', '<div class="cl-only dk-main', 1) + alt
+    out = page('Index of Marxists · TIA Archive', ar_desc, '/archive/', body, css=INDEX_CSS + TRENDS_CSS + AR_TABS_CSS, scripts=ar_scripts + sheet.assets())
     (ROOT / 'archive' / 'index.html').write_text(out, encoding='utf-8')
 
 
@@ -1358,14 +1377,6 @@ def home_head(t, title, desc, path):
 
 
 HOME_CSS = """
-/* the engineering-drawing look: the bust lit white, construction lines over it, the pulsar lines as faint pencil */
-.hm-m { position: relative; }
-.hm-draw { position: absolute; z-index: 3; left: 0; top: 0; width: 100%; aspect-ratio: 533 / 678; overflow: visible; pointer-events: none; }
-.hm-m .hm-build { filter: grayscale(1) brightness(2.3) contrast(1.15) drop-shadow(0 0 6px rgba(225, 235, 245, 0.3)) drop-shadow(-18px 0 30px #000000) !important; }
-.hm-g { filter: grayscale(1) brightness(1.5); opacity: 0.55; }
-.hm-busts img { filter: grayscale(1) brightness(2.3) contrast(1.1) drop-shadow(0 0 4px rgba(225, 235, 245, 0.25)); transition: filter 0.3s; }
-.hm-busts a:hover img { filter: none; }
-
 .hm-now { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
 .hm-now-i { border: 1px solid #262626; border-top: 4px solid var(--c); background: #0B0606; display: flex; flex-direction: column; }
 .hm-now-a { display: block; padding: 0 0 14px; color: #EDE6DC; }
@@ -1529,7 +1540,7 @@ HOME_CSS = """
 .hm-act { justify-content: flex-start !important; }
 .hm-q { max-width: 520px; }
 .hm-g { width: 78% !important; justify-self: start; align-self: start; }
-.hm-g::before { content: none !important; }
+.hm-g::before { box-shadow: none !important; animation: none !important; background: #000000 !important; }
 .hm-g .dk-field { opacity: 0.55 !important; filter: none !important; }
 .hm-m { position: absolute !important; right: -4%; bottom: 0; width: 40% !important; z-index: 3 !important; }
 .hm-g { margin-top: -6%; }
@@ -1539,8 +1550,7 @@ HOME_CSS = """
 @media (max-width: 980px) {
   .hm-cols { grid-template-columns: 1fr !important; min-height: 0 !important; }
   .hm-t { order: 2; } .hm-g { order: 1; width: 86% !important; justify-self: start; }
-  .hm-g { display: none !important; }
-  .hm-m { position: relative !important; order: 1; width: 64% !important; right: auto; top: auto; bottom: auto; justify-self: end; margin: 10px 4% 0 0; }
+  .hm-m { width: 44% !important; right: 0; top: 18%; bottom: auto; }
 }
 @media (max-width: 600px) { .hm-t .hm-h1, .hm-h1 { font-size: 58px !important; } .hm-h1 span { white-space: normal !important; } }
 """
@@ -1602,7 +1612,7 @@ def build_home(authors, works, cols, nm=None):
     legend = ''.join(f'<li style="--c: {TEND_C[k]}">{dm()}{n} · {sum(1 for a in marx if a["tendency"] == k)}</li>'
                      for k, n in deco.TEND_ORDER if any(a['tendency'] == k for a in marx))
     busts = '\n'.join(f'        <a href="{a["url"]}" style="--c: {TEND_C.get(a["tendency"], RED)}">{bust_img(a, a["alt"])}<span class="dk-plinth"></span>'
-                      f'<span class="n">{esc("ICP" if a["slug"] == "icp" else a["display"].split()[-1])}</span><span class="tg">{a["tg"]}</span></a>' for a in marx)
+                      f'<span class="n">{esc(a["display"].split()[-1])}</span><span class="tg">{a["tg"]}</span></a>' for a in marx)
     col_rows = '\n      '.join(collection_row(c) for c in cols)
     start = [w for w in works.values() if w['kind'] == 'hosted' and w['id'] in ('marx-engels-1848-manifesto', 'engels-1880-socialism-utopian-scientific', 'luxemburg-1915-junius-pamphlet')]
     start.sort(key=lambda w: ['marx-engels-1848-manifesto', 'engels-1880-socialism-utopian-scientific', 'luxemburg-1915-junius-pamphlet'].index(w['id']))
@@ -1637,10 +1647,59 @@ def build_home(authors, works, cols, nm=None):
         return (f'<article class="hm-path" data-path style="--c: {c}"><h3>{esc(title)}</h3><p>{esc(blurb)}</p><ol>{li}</ol>'
                 f'<p class="hm-path-f"><span data-count>{len(ws)} texts</span><a class="go" data-go href="{ws[0]["path"]}">Begin →</a></p></article>')
     paths = ''.join(path_card(*p) for p in PATHS)
+    body = f"""<div class="dk-main">
+  <section class="hm-hero">
+    <div class="hm-cols">
+      <div class="hm-g" data-atlas data-hero>{deco.pulsar_field()}<div class="at-globe hm-rev" role="img" aria-label="A globe on which the workers of the world rise city by city until the whole Earth is red: the imagined world revolution"></div></div>
+      <div class="hm-t">
+        <h1 class="hm-h1"><span>An open</span><span>archive of</span><span class="r">world Marxism</span></h1>
+        <p class="dk-lede">Marx, Engels, Lenin and the communist left in full, in the order they were written. Next to them, maps and models of capitalism as it stands today, and our own writing and films on what to make of it.</p>
+        <div class="hm-act"><a class="dk-btn" href="#start">Start reading</a><a class="dk-btn alt" href="/analysis/">See capital now</a></div>
+        <form class="hm-q" role="search" action="/archive/" method="get"><label for="hm-q" class="sr">Search the archive</label><input id="hm-q" class="dk-input" name="q" type="search" autocomplete="off" placeholder="Search the archive"><button class="dk-btn alt" type="submit">Search</button></form>
+        <div style="margin-top: 24px">{deco.thread()}</div>
+        <p class="hm-links"><a href="/about/">What we stand for →</a><a href="/app/" data-app-link>Get the app: read offline →</a></p>
+      </div>
+      <div class="hm-m"><div class="hm-build" role="img" aria-label="Bust of Karl Marx assembling out of red hexagons"><img src="/assets/marx_hex.webp" alt="" width="1067" height="1357" fetchpriority="high"></div><span class="hm-plinth" aria-hidden="true"></span></div>
+    </div>
+  </section>
+  <div class="dk-sec dly-wrap">{DAILY_BLOCK}</div>
+
+  <section class="dk-sec" id="start">
+    {sec_head('I', 'Start here', 'Five short reading lists, if you don\'t know where to begin. Whatever you\'ve read gets ticked off, on this device only.', RED)}
+    <div class="hm-paths">{paths}</div>
+  </section>
+
+  <section class="dk-sec" id="index">
+    {sec_head('II', 'The Marxists', f'{len(marx)} Marxists from {ntend} tendencies. Everything each of them is known to have written, by date.', RED, ('Full index', '/archive/'))}
+    <ul class="hm-legend" aria-label="Tendencies">{legend}</ul>
+    <div class="hm-busts">
+{busts}
+    </div>
+  </section>
+
+  <section class="dk-sec" id="now">
+    {sec_head('III', 'Capital, now', 'What the texts describe, measured now. Each tool points to the reading behind it.', '#FF6B3D', ('All analysis', '/analysis/'))}
+    <div class="hm-now">{''.join(f'<div class="hm-now-i" style="--c: {cc}"><a class="hm-now-a" href="{u}"><img src="/assets/games/hex/thumb_{th}.webp" alt="" width="800" height="450" loading="lazy"><b>{esc(n)}</b><span>{esc(m)}</span></a><p>Theory: <a href="{THEORY[u][0][0]}">{esc(THEORY[u][0][1])}</a></p></div>' for _, _, _, items in ANALYSIS for u, th, _, cc, n, _, m in items if u in THEORY and u != '/spectre/')}</div>
+  </section>
+
+  <section class="dk-sec" id="act">
+    {sec_head('IV', 'What we make of it', 'Dispatches on Substack and films on YouTube.', '#34CFB0', ('Dispatches and films', '/dispatches/'))}
+    <div class="hm-act2"><a class="hm-act2-f" href="/dispatches/#video"><img src="/assets/hex/thumb_fear_delight.webp" alt="Fear and Delight, film still" width="1280" height="720" loading="lazy"></a>
+      <div><p>We write about the crisis, the war and the programme. We also make films, among them a serial about a Soviet Union where Bukharin was never shot. The writing goes out on Substack and the films on YouTube.</p>
+      <p class="hm-act2-b"><a class="dk-btn" href="/dispatches/">Read the dispatches</a><a class="dk-btn alt" href="/dispatches/#video">Watch the films</a></p></div></div>
+  </section>
+
+  <section class="dk-sec" id="posters">
+    {sec_head('V', 'Posters', 'Free to download and share. Prints and tees in the shop.', '#FF4FA3', ('Shop', '/shop/'))}
+      {poster_wall(full=False)}
+  </section>
+
+</div>"""
     an_p = ROOT / 'analysis' / 'index.html'
-    body = sheet.home_body([x for x in authors], [x for x in works.values() if x['kind'] == 'hosted'], len(authors), deco.TEND_C,
-                           an_p.read_text(encoding='utf-8') if an_p.exists() else '')
-    out = page('Technical Invariance Authority', HOME_DESC, '/', body, css='', script=False, active=None, scripts=sheet.assets())
+    body = body.replace('<div class="dk-main">', '<div class="dk-main cl-only">', 1) + sheet.home_body(
+        authors, [x for x in works.values() if x['kind'] == 'hosted'], len(authors), deco.TEND_C, an_p.read_text(encoding='utf-8') if an_p.exists() else '')
+    out = page('Technical Invariance Authority', HOME_DESC, '/', body, css=HOME_CSS, script=False, active=None,
+               scripts='<script src="/assets/atlas.js?v=' + _v('assets/atlas.js') + '" defer></script>\n' + sheet.assets())
     (ROOT / 'index.html').write_text(out, encoding='utf-8')
 
 
@@ -2071,6 +2130,7 @@ def build_about(byslug=None):
     {sec_head('III', 'How it looks', 'The three sources of the design.', '#F2C14E')}
     <div class="ab-look">
       <figure><div class="sw sw-poster" aria-hidden="true"><i></i><i></i><i></i></div><figcaption><b>Soviet constructivism</b><span>Flat red, black and white, big type, and the poster as agitation, from the ROSTA windows to Lissitzky and Klutsis. It was design meant to be printed cheaply and read from across the street.</span></figcaption></figure>
+      <figure><div class="sw sw-pulsar" aria-hidden="true"><img src="/assets/pulsar.svg" alt=""></div><figcaption><b>The space age</b><span>The pulsar map is taken from the plaques that flew on Pioneer 10 and 11 in 1972 and 1973, a message for anyone who can read physics. The globe and emblems borrow from 1960s internationalist broadcasting. The theory was always meant for the whole world.</span></figcaption></figure>
       <figure><div class="sw sw-cut" aria-hidden="true"><img src="/assets/emblem_globe.webp" alt=""></div><figcaption><b>Cut geometry</b><span>The T, I and A of our logo are built from flat shapes split by thin channels. The same cuts mark the corners, buttons and progress lines of the site, and Monogrid, our own font, is drawn square by square on a grid.</span></figcaption></figure>
     </div>
     <div class="ab-prose"><p>The background is as black as a screen allows, so that the red reads as a signal.</p></div>
@@ -4882,69 +4942,6 @@ def see_now(text_url):
             f'<span style="opacity: 0.75">What this text describes, measured in today\'s economy.</span></p>')
 
 
-def ops_feed():
-    """The operations board: the latest from each dataset, as glass columns with a coloured edge on every row."""
-    import spectre_page as SP
-    cols = []
-    def col(title, url, c, counts, label, rows, foot):
-        n = ''.join(f'<div><b>{esc(v)}</b><span>{esc(k)}</span></div>' for v, k in counts)
-        li = ''.join(f'<li><b>{esc(t)}<time>{esc(tm)}</time></b><span>{esc(sub)}</span>{f"<i>{esc(tag)}</i>" if tag else ""}</li>' for t, sub, tag, tm in rows)
-        return (f'<section class="ops-col" style="--c: {c}"><div class="ops-h"><a href="{url}">{esc(title)} ↗</a></div><div class="ops-n">{n}</div>'
-                f'<div class="ops-live">{esc(label)}</div><ul>{li}</ul><p class="ops-f">{esc(foot)}</p></section>')
-    # capital
-    try:
-        cap = json.loads((ROOT / 'assets' / 'spectre' / 'capital.json').read_text(encoding='utf-8'))
-        co = []
-        for nd in cap['nodes']:
-            if nd.get('t') != 'company':
-                continue
-            f = dict(nd.get('facts', []))
-            p = SP._money(f.get('Net profit'))
-            if p is not None:
-                co.append((p, nd['n'], nd.get('g') or '', f.get('Financial year to', '')))
-        co.sort(reverse=True)
-        tot = sum(p for p, *_ in co if p > 0)
-        top10 = sum(p for p, *_ in co[:10]) / tot if tot else 0
-        cols.append(col('Capital', '/spectre/capital/', '#F2C14E', [(f'{len(co)}', 'firms'), (SP._bn(tot).replace(' billion', 'bn').replace(' trillion', 'tn'), 'profit'), (f'{top10:.0%}', 'top ten')],
-                        'Latest annual reports', [(n, f'{SP._bn(p)} net profit', g.split(' · ')[0], fy[:7]) for p, n, g, fy in co[:6]], 'S&P 500 · company filings to the SEC'))
-    except Exception as e:
-        print('  ops feed: capital skipped', e)
-    # strikes
-    try:
-        st = json.loads((ROOT / 'assets' / 'strikes' / 'data.json').read_text(encoding='utf-8'))
-        mj = sorted(st['majors'], key=lambda m: m.get('end') or '', reverse=True)
-        workers = sum(m.get('w') or 0 for m in st['majors'])
-        cols.append(col('Strikes', '/spectre/strikes/', '#FF2A2A', [(f'{len(mj)}', 'major'), (f'{workers / 1e3:,.0f}k', 'workers'), ('127', 'countries')],
-                        'Latest major US stoppages', [(m['e'], ' · '.join(x for x in [(m.get('ua') or m.get('u') or '')[:48] if (m.get('ua') or m.get('u') or 'N/A') != 'N/A' else '', f"{m.get('w', 0):,} workers"] if x), 'multi-state' if ',' in (m.get('st') or '') else m.get('st', ''), (m.get('end') or '')[:7]) for m in mj[:6]],
-                        'BLS major work stoppages, 2020 to 2023 · ILOSTAT'))
-    except Exception as e:
-        print('  ops feed: strikes skipped', e)
-    # chokepoints
-    try:
-        ck = json.loads((ROOT / 'assets' / 'chokepoints' / 'data.json').read_text(encoding='utf-8'))
-        rows = sorted(ck['rows'], key=lambda r: -r['r'])
-        def nm(r):
-            cn = ck['countries'].get(r['c'], [r['c']])[0] if r['c'] != 'RoW' else 'Rest of world'
-            return f"{ck['sectors'][r['s']]}, {cn}"
-        cols.append(col('Chokepoints', '/spectre/chokepoints/', '#FF4FA3', [(f'{len(rows):,}', 'pairs'), ('44', 'economies'), (str(ck.get('year', 2014)), 'data year')],
-                        'Biggest one-week ripples', [(nm(r), f"${r['r']:.0f} bn lost downstream in a week", r['c'], '') for r in rows[:6]], 'World Input-Output Database'))
-    except Exception as e:
-        print('  ops feed: chokepoints skipped', e)
-    # the archive
-    try:
-        ad = json.loads((CONTENT / 'added.json').read_text(encoding='utf-8'))
-        cat = json.loads((CONTENT / 'catalogue.json').read_text(encoding='utf-8'))
-        by = {w.get('key') or w.get('id'): (w, a) for a in cat['authors'] for w in a['works'] if w.get('kind') == 'hosted'}
-        new = [(d, k) for k, d in ad.items() if k in by]
-        new.sort(reverse=True)
-        nh = sum(1 for a in cat['authors'] for w in a['works'] if w.get('kind') == 'hosted')
-        cols.append(col('Archive', '/archive/', '#4DA3FF', [(f'{nh}', 'full texts'), ('17m', 'words'), (f"{len(cat['authors'])}", 'writers')],
-                        'Newest texts', [(by[k][0]['title'][:60], f"{DISPLAY.get(by[k][1]['slug'], by[k][1]['slug'].title())}, {by[k][0].get('year', '')}", 'full text', d[:10]) for d, k in new[:6]], 'Added to the archive'))
-    except Exception as e:
-        print('  ops feed: archive skipped', e)
-    return f'<div class="ops">{"".join(cols)}</div>'
-
-
 def theory_box(url, colour='#FF2A2A'):
     """The "Read the theory" panel at the foot of an analysis tool."""
     items = THEORY.get(url)
@@ -4997,15 +4994,11 @@ def build_analysis():
     </div>
   </section>""")
     body = f"""<div class="dk-main">
-  <section class="dk-hero lit">
+  <section class="dk-hero">
     <p class="dk-kick" style="color: #FF6B3D">{dm('#FF6B3D')}III · Analysis{dm('#FF6B3D')}</p>
     <h1 class="dk-h1">Capital, now</h1>
     <div style="margin: 18px 0 0">{deco.thread(1)}</div>
     <p class="dk-lede">The archive holds the theory. This page holds the numbers: who owns what, where production can be choked off, where workers are striking, and what planning would actually take. Each tool points you to the texts it rests on.</p>
-  </section>
-  <section class="dk-sec">
-    {deco.spaced('The philosophers have only interpreted the world. The point is to change it.', 'Marx, 1845')}
-    {ops_feed()}
   </section>
 {chr(10).join(secs)}
 </div>"""

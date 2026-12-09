@@ -123,6 +123,7 @@
       return [Math.atan2(y, x), Math.asin(Math.max(-1, Math.min(1, z)))];
     }
     function drawRev(t) {
+      if (W < 2 || R0 <= 0) return;
       var e = rev.e, s = Math.max(1.1, R0 / 170 * Math.pow(Z, 0.55)), cx = V.cx, cy = V.cy;
       var end = Math.max(0, Math.min(1, (e - (REV_END - 3)) / 3));
       // the sea warms as the world turns red
@@ -175,6 +176,7 @@
 
     /* ---------- the ordinary globe ---------- */
     function draw(t) {
+      if (W < 2 || R0 <= 0) return;   // hidden (another theme shows a different page): nothing to draw
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, W, H);
       view();

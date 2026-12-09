@@ -32,7 +32,7 @@
   var ui = get();
 
   /* ---------- theme ---------- */
-  var THEMES = [['palantir', 'Communist Palantir'], ['dark', 'Classic dark'], ['light', 'Light'], ['paper', 'Paper'], ['contrast', 'High contrast']];
+  var THEMES = [['dark', 'Dark'], ['palantir', 'Communist Palantir'], ['light', 'Light'], ['paper', 'Paper'], ['contrast', 'High contrast']];
   /* hidden themes: [id, name, secret, hint, Google font, bar colour] */
   var EGGS = [
     ['red', 'Red Revolutionary', 'konami', 'The oldest cheat code in the arcade.', 'Russo+One', '#CC0000'],
@@ -161,7 +161,7 @@
     if (!dlg) return;
     var u = get();
     Array.prototype.forEach.call(dlg.querySelectorAll('[data-g] button'), function (b) {
-      var g = b.parentNode.getAttribute('data-g'), on = (g === 'theme' ? (u.theme || 'palantir') : g === 'font' ? (u.font || 'grid') : (u.lang || 'en')) === b.getAttribute('data-v');
+      var g = b.parentNode.getAttribute('data-g'), on = (g === 'theme' ? (u.theme || 'dark') : g === 'font' ? (u.font || 'grid') : (u.lang || 'en')) === b.getAttribute('data-v');
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     if (dict && lang !== 'en') walk(dlg);
