@@ -2572,7 +2572,7 @@ def build_feed(works, byslug, nm):
 
 LEFT_LIST = [
     ('The party is founded, 1920–1926', [
-        ('Theses of the Abstentionist Communist Faction of the Socialist Party', 'The faction\'s case for leaving parliament and breaking with the reformists.'),
+        ('Theses of the Abstentionist Communist Fraction of the Italian Socialist Party', 'The faction\'s case for leaving parliament and breaking with the reformists.'),
         ('Party and Class', 'Why the working class acts as a class only through its party.'),
         ('The Democratic Principle', 'Against majority vote and democracy as principles, inside the party as well as outside it.'),
         ('The Rome Theses', 'The tactics of the Communist Party of Italy, adopted at its second congress in 1922.'),
@@ -2584,7 +2584,7 @@ LEFT_LIST = [
         ('The Fundamentals of Revolutionary Communism', 'The principles of revolutionary communism, set out as the party\'s doctrine.'),
         ('The Original Content of the Communist Programme', 'The communist programme as the end of property, the market and the individual as an economic unit.'),
         ('The Naples Theses', 'On the party\'s organic centralism and its work in the post-war period.'),
-        ('When the Party\'s General Situation Is Historically Unfavourable', 'How the party works when the tide of history runs against it.')]),
+        ('Considerations on the Party’s General Activity When the General Situation is Historically Unfavorable', 'How the party works when the tide of history runs against it.')]),
 ]
 
 
@@ -2592,7 +2592,10 @@ def left_list_html(byslug):
     a = byslug.get('bordiga')
     if not a:
         return ''
-    by_title = {w['title']: w for w in a['works']}
+    by_title = {w['title']: dict(w, _au='bordiga') for w in a['works']}
+    icp = byslug.get('icp')
+    for w in (icp or {}).get('works', []):   # the post-1943 texts are filed under the ICP
+        by_title.setdefault(w['title'], dict(w, _au='icp'))
     out, k = [], 0
     for head, items in LEFT_LIST:
         lis = ''
@@ -2601,8 +2604,8 @@ def left_list_html(byslug):
             if not w:
                 continue
             k += 1
-            inner = w.get('kind') == 'hosted' and w.get('slug') and (ROOT / 'archive' / 'bordiga' / w['slug'] / 'index.html').exists()
-            link = (f'<a href="/archive/bordiga/{w["slug"]}/">{esc(t)}</a>' if inner
+            inner = w.get('kind') == 'hosted' and w.get('slug') and (ROOT / 'archive' / w['_au'] / w['slug'] / 'index.html').exists()
+            link = (f'<a href="/archive/{w["_au"]}/{w["slug"]}/">{esc(t)}</a>' if inner
                     else f'<a href="{attr(w.get("url", ""))}" target="_blank" rel="noopener">{esc(t)} ↗</a>')
             lis += f'<li><span class="n">{k:02d}</span><span class="t">{link}<small>{esc(str(w.get("year", "")))} · {esc(why)}</small></span></li>'
         out.append(f'<h3 class="ll-h">{esc(head)}</h3><ol class="ll">{lis}</ol>')
