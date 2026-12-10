@@ -7,7 +7,7 @@
 <meta name="description" content="TIA-3: build a small GPS camera drone under 250 g from bought parts and flat-printed or carbon-cut plates. Free 3D files, parts list, group-build planner, setup and the law.">
 <link rel="canonical" href="https://invariancetech.info/experiments/drone/">
 <meta name="theme-color" content="#000000">
-<script>try{var m=document.cookie.match(/(?:^|; )tia-ui=([^;]*)/),u=JSON.parse(localStorage.getItem('tia-ui')||(m?decodeURIComponent(m[1]):'{}')),qt=new URLSearchParams(location.search).get('theme');if(qt&&/^[a-z]{2,12}$/.test(qt)){u.theme=qt;localStorage.setItem('tia-ui',JSON.stringify(u))}var t=(!u.theme||u.theme==='dark')?'palantir':u.theme;if(t!=='classic')document.documentElement.setAttribute('data-theme',t);if(u.font==='plain')document.documentElement.setAttribute('data-font','plain')}catch(e){}try{var qx=new URLSearchParams(location.search).get('plx');if(qx==='1'){localStorage.setItem('tia-plx','1');localStorage.setItem('tia-plx-seen','1')}else if(qx==='0')localStorage.setItem('tia-plx','0');if(localStorage.getItem('tia-plx')!=='0')document.documentElement.setAttribute('data-plx','')}catch(e){}</script>
+<script>try{var m=document.cookie.match(/(?:^|; )tia-ui=([^;]*)/),u=JSON.parse(localStorage.getItem('tia-ui')||(m?decodeURIComponent(m[1]):'{}')),qt=new URLSearchParams(location.search).get('theme');if(qt&&/^[a-z]{2,12}$/.test(qt)){u.theme=qt;localStorage.setItem('tia-ui',JSON.stringify(u))}var t=(!u.theme||u.theme==='dark')?'palantir':u.theme;if(t!=='classic')document.documentElement.setAttribute('data-theme',t);if(u.font==='plain')document.documentElement.setAttribute('data-font','plain')}catch(e){}try{var qx=new URLSearchParams(location.search).get('plx');if(qx==='1'){localStorage.setItem('tia-plx','1');localStorage.setItem('tia-plx-seen','1')}else if(qx==='0')localStorage.setItem('tia-plx','0');if(localStorage.getItem('tia-plx')!=='0')document.documentElement.setAttribute('data-plx','');var ck=sessionStorage.getItem('tia-cut');if(ck&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.removeItem('tia-cut');var cj=JSON.parse(ck);document.documentElement.setAttribute('data-cut','');document.documentElement.style.setProperty('--cut','url('+cj.u+')');document.documentElement.style.setProperty('--cut-l',JSON.stringify(cj.l||''))}}catch(e){}</script>
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon_32.png?v=3">
 <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon_512.png?v=3">
 <link rel="apple-touch-icon" href="/assets/favicon_180.png?v=3">
@@ -32,6 +32,7 @@
 <link rel="stylesheet" href="/assets/deco.css?v=564bde96">
 <link rel="stylesheet" href="/assets/study.css?v=c54153f0">
 <link rel="stylesheet" href="/assets/plx.css?v=2fe143e9">
+<link rel="stylesheet" href="/assets/cine.css?v=3220cb31">
 <style>
 
 .ab-wrap { max-width: 1100px; margin: 0 auto; }
@@ -111,6 +112,7 @@
 </style>
 </head>
 <body>
+<div class="cine-cut" aria-hidden="true"><b></b></div>
 <a class="skip" href="#main">Skip to the content</a>
 <div class="dk-page">
 <aside class="dk-news" data-news-until="2027-02-15" hidden><span class="k">New in the archive</span><b>Capital is now complete here.</b> <span>Free to read, hear and download: <a href="/archive/marx/capital-volume-two/">Capital, Volume II</a> · <a href="/archive/marx/capital-volume-three/">Capital, Volume III</a> · <a href="/archive/engels/origin-of-the-family/">The Origin of the Family, Private Property and the State</a> · <a href="/archive/collections/collected-works/">the Collected Works of Marx and Engels, all fifty volumes</a>. And every theme is open now, from Sputnik to Full Communism: <a href="#do-settings" data-settings>try them under Display</a>.</span><button type="button" aria-label="Close">×</button></aside><header class="dk-head">
@@ -135,7 +137,7 @@
     <p class="dk-kick" style="color: #B48CFF"><i class="dm" aria-hidden="true" style="--c: #B48CFF"></i>Lab · Build<i class="dm" aria-hidden="true" style="--c: #B48CFF"></i></p>
     <h1 class="dk-h1">Build a drone</h1>
     <p class="dk-lede">TIA-3 is a small camera drone you can build yourself: under 250 g, with GPS, position hold, return to home and HD recording. Everything it's made of is either bought off the shelf or printed flat from the files on this page. It costs roughly $240–520 in parts per drone, about what a cheap ready-made camera drone costs. The difference is that you can repair or replace every piece of it, and nothing is locked to a company's app or account.</p>
-  <aside class="s-tbm" aria-label="About this page"><div><span class="s-lb">Section</span><span class="s-v s-r">Lab · Build</span></div><div><span class="s-lb">Is</span><span class="s-v">3</span></div><div><span class="s-lb">G</span><span class="s-v">250</span></div><div><span class="s-lb">Updated</span><span class="s-v">10.12.2026</span></div></aside></section><figure class="s-plate" data-plate data-src="/assets/plates/concorde-eclipse.webp" data-fy="0.5"><div class="s-pl-stage"><canvas aria-hidden="true"></canvas><img class="s-pl-fb" style="object-position: 50% 50%" src="/assets/plates/concorde-eclipse.webp" alt="Chasing the eclipse" loading="lazy" decoding="async"></div><div class="s-pl-hud"><span class="s-pl-tl"><b>PLATE <span data-no>44</span></b></span><span class="s-pl-tr">TIA · INK / RED</span><span class="s-pl-bl" data-cap>Chasing the eclipse — Concorde 001 racing the shadow of the total eclipse of 30 June 1973.</span><span class="s-pl-br"><b data-tc>00:00:00:00</b></span></div></figure><link rel="stylesheet" href="/assets/sheet.css?v=1796858992"><script src="/assets/plates.js?v=1796912636" defer></script>
+  <aside class="s-tbm" aria-label="About this page"><div><span class="s-lb">Section</span><span class="s-v s-r">Lab · Build</span></div><div><span class="s-lb">Is</span><span class="s-v">3</span></div><div><span class="s-lb">G</span><span class="s-v">250</span></div><div><span class="s-lb">Updated</span><span class="s-v">11.12.2026</span></div></aside></section><figure class="s-plate" data-plate data-src="/assets/plates/concorde-eclipse.webp" data-fy="0.5"><div class="s-pl-stage"><canvas aria-hidden="true"></canvas><img class="s-pl-fb" style="object-position: 50% 50%" src="/assets/plates/concorde-eclipse.webp" alt="Chasing the eclipse" loading="lazy" decoding="async"></div><div class="s-pl-hud"><span class="s-pl-tl"><b>PLATE <span data-no>44</span></b></span><span class="s-pl-tr">TIA · INK / RED</span><span class="s-pl-bl" data-cap>Chasing the eclipse — Concorde 001 racing the shadow of the total eclipse of 30 June 1973.</span><span class="s-pl-br"><b data-tc>00:00:00:00</b></span></div></figure><link rel="stylesheet" href="/assets/sheet.css?v=1796858992"><script src="/assets/plates.js?v=1796927785" defer></script>
   <section class="dk-sec ab-wrap">
     <div class="dk-sh" style="--c: #B48CFF"><span class="no" aria-hidden="true">01</span><h2>The design</h2><p class="dk-sh-l">Drag to turn it, scroll or pinch to zoom. Pick a part to see it on its own and download it.</p></div>
     <div class="dr">
@@ -195,7 +197,8 @@
   </div>
 </footer>
 </div>
-<script src="/assets/music.js?v=35658eaa" defer></script>
+<script src="/assets/music.js?v=c7399f73" defer></script>
+<script src="/assets/cine.js?v=7b1f9c75" defer></script>
 <script src="/assets/deco.js?v=aa4e567d" defer></script>
 <script src="/assets/app.js?v=da62e346" defer></script>
 <script>window.DR_BOM=[["Motors", 12, 18, 4, "drone"], ["Flight controller and ESC", 40, 70, 1, "drone"], ["Receiver", 10, 16, 1, "drone"], ["GPS and compass", 15, 28, 1, "drone"], ["Camera system", 60, 200, 1, "drone"], ["Propellers", 3, 5, 5, "drone"], ["Batteries", 12, 18, 3, "drone"], ["Standoffs and screws", 6, 10, 1, "drone"], ["Wiring and strap", 5, 8, 1, "drone"], ["Frame", 4, 40, 1, "drone"], ["Radio transmitter", 60, 120, 1, "pilot"], ["LiPo charger", 40, 75, 1, "shared"], ["Soldering kit", 30, 80, 1, "shared"], ["Smoke stopper and meter", 15, 35, 1, "shared"], ["Hand tools", 15, 30, 1, "shared"], ["Fire-safe battery bag", 8, 15, 1, "shared"]];</script>

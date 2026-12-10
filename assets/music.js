@@ -53,4 +53,21 @@
   // it was playing on the page before: carry straight on (if the browser refuses, the next click or key starts it)
   if (ss(LIVE) === '1' && pref() !== 'off' && !saveData) play(700);
   ui();
+  // the level of the music, for anything on the page that wants to move with it (cine.js), and the audio context for its
+  // interface sounds. The track is only routed through Web Audio after a click or key on this page: a context made without
+  // one can start suspended and would silence the music
+  var ctx = null, an = null, bins = null;
+  function tap() {
+    if (an || !a || !playing) { if (ctx && ctx.state === 'suspended') ctx.resume(); return; }
+    var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    try { ctx = new AC(); var src = ctx.createMediaElementSource(a); an = ctx.createAnalyser(); an.fftSize = 256; an.smoothingTimeConstant = 0.7;
+      src.connect(an); an.connect(ctx.destination); bins = new Uint8Array(an.frequencyBinCount); if (ctx.state === 'suspended') ctx.resume(); } catch (e) { an = null; }
+  }
+  document.addEventListener('pointerdown', function () { setTimeout(tap, 0); }, true);
+  document.addEventListener('keydown', function () { setTimeout(tap, 0); }, true);
+  window.TIAMusic = {
+    playing: function () { return playing && !stepped && !!a && !a.paused; },
+    level: function () { if (!an || !this.playing()) return 0; an.getByteFrequencyData(bins); var s = 0; for (var i = 1; i < 14; i++) s += bins[i]; return s / (13 * 255); },
+    ctx: function () { return an && ctx && ctx.state === 'running' ? ctx : null; }
+  };
 })();

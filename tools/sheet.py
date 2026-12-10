@@ -674,6 +674,9 @@ def _pick(path, avoid=(), n=1):
     return [keys[(h + i * 7) % len(keys)] for i in range(n)]
 
 
+HERO_MAP = {}   # each page's heading plate, written to assets/plates/map.json for the cuts between pages (cine.js)
+
+
 def with_more_plates(path, body):
     """The heading of every page sits on a plate (the page's own, if it is too quiet to stand alone), and the first
     sections of a long page each get another plate behind their text. On the home page the index's empty corner
@@ -686,6 +689,7 @@ def with_more_plates(path, body):
     mine = own if own and own not in STANDALONE else None
     hero = mine or _pick(path, {own} if own else set())[0]
     bgs = _pick(path + '#b', {own, hero}, 3)
+    HERO_MAP[path] = hero
     n, t, _ = _PC[hero]
     lay = (f'<i class="s-plx{" s-plx-own" if mine else ""}" aria-hidden="true" style="background-image:url({_gr(hero)})" '
            f'title="Plate {n:02d}: {esc(t)}"><b>PL. {n:02d} \u00b7 {esc(t)}</b></i>')

@@ -8,13 +8,13 @@
   var STILL = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var VS = '#version 300 es\nin vec2 p; out vec2 uv; void main(){ uv = p * 0.5 + 0.5; gl_Position = vec4(p, 0.0, 1.0); }';
   var FS = '#version 300 es\nprecision highp float; in vec2 uv; out vec4 o;\n' +
-    'uniform sampler2D A, B; uniform vec2 res, ra, rb, fa, fb; uniform float t, mixv, seed, fit; uniform vec2 m;\n' +
+    'uniform sampler2D A, B; uniform vec2 res, ra, rb, fa, fb; uniform float t, mixv, seed, fit, beat; uniform vec2 m;\n' +
     'float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233)) + t * 7.0) * 43758.5453); }\n' +
     'vec2 cover(vec2 q, vec2 ir, vec2 f){ float s = fit > 0.5 ? min(res.x / ir.x, res.y / ir.y) : max(res.x / ir.x, res.y / ir.y); vec2 sz = ir * s / res; vec2 hw = 0.5 / sz; return (q - 0.5) / sz + (fit > 0.5 ? vec2(0.5) : clamp(f, hw, 1.0 - hw)); }\n' +
     'vec3 grade(vec3 c){ float l = dot(c, vec3(0.299, 0.587, 0.114)); float r = clamp((c.r - max(c.g, c.b)) * 2.4 - 0.08, 0.0, 1.0);\n' +
     '  vec3 ink = vec3(0.945, 0.933, 0.918) * pow(l, 1.12) * 1.06; vec3 red = vec3(1.0, 0.165, 0.165) * (0.25 + l * 1.5); return mix(ink, red, r); }\n' +
     'vec3 samp(sampler2D T, vec2 ir, vec2 f, vec2 q, float k){ vec2 c = q - 0.5; float d = dot(c, c);\n' +
-    '  vec2 z = 0.5 + c * (1.0 - 0.06 * d) / k; z = cover(z, ir, f); vec2 off = c * 0.004;\n' +
+    '  vec2 z = 0.5 + c * (1.0 - 0.06 * d) / k; z = cover(z, ir, f); vec2 off = c * 0.004 * (1.0 + beat * 2.5);\n' +
     '  if (any(lessThan(z, vec2(0.0))) || any(greaterThan(z, vec2(1.0)))) return vec3(0.0);\n' +
     '  return grade(vec3(texture(T, z + off).r, texture(T, z).g, texture(T, z - off).b)); }\n' +
     'void main(){ float k = 1.08 + 0.035 * sin(t * 0.045 + seed);\n' +
@@ -23,7 +23,7 @@
     '  vec3 col = mix(samp(A, ra, fa, q, k), samp(B, rb, fb, q, k), mixv);\n' +
     '  float sy = fract(t * 0.06 + seed); float band = exp(-pow((1.0 - uv.y - sy) * 90.0, 2.0)); col += vec3(0.9, 0.92, 0.95) * band * 0.06;\n' +
     '  col *= 0.94 + 0.06 * sin(uv.y * res.y * 1.6);\n' +
-    '  vec2 c = uv - 0.5; col *= 1.0 - dot(c, c) * 0.9;\n' +
+    '  vec2 c = uv - 0.5; col *= (1.0 - dot(c, c) * 0.9) * (1.0 + beat * 0.3);\n' +
     '  col += (h(uv * res) - 0.5) * 0.06;\n' +
     '  o = vec4(clamp(col, 0.0, 1.0), 1.0); }';
 
@@ -70,7 +70,7 @@
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex[cur]); gl.uniform1i(U('A'), 0);
       gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tex[nxt]); gl.uniform1i(U('B'), 1);
       gl.uniform2f(U('res'), W, H); gl.uniform2f(U('ra'), sizes[cur][0], sizes[cur][1]); gl.uniform2f(U('rb'), sizes[nxt][0], sizes[nxt][1]); gl.uniform2f(U('fa'), 0.5, fys[cur] || 0.5); gl.uniform2f(U('fb'), 0.5, fys[nxt] || 0.5);
-      gl.uniform1f(U('t'), t); gl.uniform1f(U('mixv'), cur !== nxt ? fade : 0); gl.uniform1f(U('seed'), seed); gl.uniform1f(U('fit'), fig.getAttribute('data-fit') === 'contain' ? 1 : 0); gl.uniform2f(U('m'), mx, my);
+      gl.uniform1f(U('t'), t); gl.uniform1f(U('mixv'), cur !== nxt ? fade : 0); gl.uniform1f(U('seed'), seed); gl.uniform1f(U('beat'), window.TIABeat || 0); gl.uniform1f(U('fit'), fig.getAttribute('data-fit') === 'contain' ? 1 : 0); gl.uniform2f(U('m'), mx, my);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       if (tcEl) tcEl.textContent = tc(t);
       if (!STILL) requestAnimationFrame(frame);

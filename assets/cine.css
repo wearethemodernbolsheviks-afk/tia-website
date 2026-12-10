@@ -1,0 +1,116 @@
+/* Cinema: the site as one film. Under Communist Palantir only; everything that moves stops for prefers-reduced-motion.
+   1 the cut between pages   2 the film gate   3 red glass   4 phosphor numbers   5 plates that move with the scroll
+   6 the opening titles      7 the plate corridor   8 writers set into their plates   (motion and sound: cine.js) */
+
+:root { --beat: 0; }
+
+/* ---------------------------------------------------------------- 1. the cut between pages
+   leaving: cine.js lays the next page's plate over this one; arriving: the head script has already set --cut, and the
+   plate wipes up off the new page. CSS alone ends it, so a page can never stay covered */
+.cine-cut { display: none; }
+html[data-theme="palantir"] .cine-cut { display: block; position: fixed; inset: 0; z-index: 2147483640; pointer-events: none; opacity: 0; visibility: hidden;
+  background: #000 var(--cut, none) center 40% / cover no-repeat; }
+html[data-theme="palantir"] .cine-cut::before { content: ""; position: absolute; inset: 0;
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,.35) 0 1px, transparent 1px 3px), radial-gradient(ellipse at center, transparent 35%, rgba(0,0,0,.85) 100%); }
+html[data-theme="palantir"] .cine-cut::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: #FF2A2A; box-shadow: 0 0 18px 4px rgba(255,42,42,.6); opacity: .9; }
+html[data-theme="palantir"] .cine-cut b { position: absolute; left: 50%; top: calc(50% + 18px); transform: translateX(-50%); font: 400 12px/1 var(--mono); letter-spacing: .3em; text-transform: uppercase; color: #F1EEEA; text-shadow: 0 0 8px #000; white-space: nowrap; }
+html[data-theme="palantir"] .cine-cut.go { visibility: visible; animation: cut-in .34s cubic-bezier(.6,0,.4,1) forwards; }
+html[data-theme="palantir"][data-cut] .cine-cut { visibility: visible; opacity: 1; animation: cut-off .5s cubic-bezier(.6,0,.2,1) .18s forwards; }
+html[data-theme="palantir"][data-cut] .cine-cut b::before { content: var(--cut-l, ""); }
+@keyframes cut-in { 0% { opacity: 0; clip-path: inset(50% 0 50% 0); } 100% { opacity: 1; clip-path: inset(0 0 0 0); } }
+@keyframes cut-off { 0% { clip-path: inset(0 0 0 0); opacity: 1; } 99% { clip-path: inset(0 0 100% 0); opacity: .6; } 100% { clip-path: inset(0 0 100% 0); opacity: 0; visibility: hidden; } }
+
+/* ---------------------------------------------------------------- 2. the film gate: a projector's frame, dust, a little flicker */
+.cine-gate { display: none; }
+html[data-theme="palantir"] .cine-gate { display: block; position: fixed; inset: 0; z-index: 2147483000; pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.6), inset 0 0 140px 30px rgba(0,0,0,.55); border-radius: 18px / 26px;
+  animation: gate-flicker 7s steps(1) infinite; }
+html[data-theme="palantir"] .cine-gate::before { content: ""; position: absolute; inset: 0; background-image: var(--dust); background-size: 512px 512px;
+  opacity: calc(.32 + var(--beat) * .5); mix-blend-mode: screen; animation: gate-dust .5s steps(1) infinite; }
+html[data-theme="palantir"] .cine-gate::after { content: ""; position: absolute; inset: 0; background-image: var(--grain); background-size: 256px 256px;
+  opacity: calc(.05 + var(--beat) * .09); mix-blend-mode: overlay; animation: gate-grain .24s steps(1) infinite; }
+@keyframes gate-flicker { 0%, 100% { opacity: 1; } 31% { opacity: .9; } 32% { opacity: 1; } 67% { opacity: .94; } 68% { opacity: 1; } 84% { opacity: .92; } 85% { opacity: 1; } }
+@keyframes gate-dust { 0% { background-position: 0 0; } 25% { background-position: -170px 90px; } 50% { background-position: 60px -230px; } 75% { background-position: -310px -120px; } }
+@keyframes gate-grain { 0% { background-position: 0 0; } 33% { background-position: -60px 40px; } 66% { background-position: 80px -30px; } }
+
+/* ---------------------------------------------------------------- 3. red glass: the sound button's material on the controls */
+html[data-theme="palantir"] :is(.s-bk, .dk-btn, .btn, .au-cw, .dsp-btn, .lb-row button, .s-ixq button, .lb-tries button, .s-pc-tg button) {
+  position: relative; isolation: isolate; overflow: hidden; border-radius: 999px !important; border: 1px solid rgba(255,255,255,.18) !important;
+  background: radial-gradient(120% 90% at 50% -30%, rgba(255,255,255,.2), rgba(255,255,255,0) 58%),
+              radial-gradient(90% 120% at 18% 130%, rgba(255,42,42,.32), rgba(255,42,42,0) 62%),
+              linear-gradient(180deg, rgba(38,10,10,.72), rgba(4,2,2,.86)) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(1.5); backdrop-filter: blur(12px) saturate(1.5);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.3), inset 0 -1px 0 rgba(255,42,42,.35), inset 0 -10px 18px -8px rgba(255,42,42,.28), 0 6px 18px -8px rgba(0,0,0,.9) !important;
+  color: #F1EEEA !important; transition: transform .25s cubic-bezier(.2,.9,.3,1.4), box-shadow .3s, border-color .3s; }
+html[data-theme="palantir"] :is(.s-bk, .dk-btn, .btn, .au-cw, .dsp-btn) { padding-left: 20px !important; padding-right: 20px !important; }
+html[data-theme="palantir"] :is(.s-bk, .dk-btn, .btn, .au-cw, .dsp-btn)::before, html[data-theme="palantir"] :is(.s-bk, .dk-btn, .btn, .au-cw, .dsp-btn)::after { display: none !important; }
+html[data-theme="palantir"] :is(.s-bk.s-r, .dk-btn:not(.alt), .btn:not(.gh), .lb-row button, .s-ixq button) { border-color: rgba(255,90,80,.6) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.38), inset 0 -1px 0 rgba(255,120,110,.6), inset 0 -14px 22px -8px rgba(255,42,42,.55), 0 0 22px -6px rgba(255,42,42,.55) !important; }
+html[data-theme="palantir"] :is(.s-bk, .dk-btn, .btn, .au-cw, .dsp-btn, .lb-row button, .s-ixq button, .lb-tries button):hover { transform: translateY(-1px); border-color: rgba(255,255,255,.4) !important; }
+html[data-theme="palantir"] :is(.s-bk, .dk-btn, .btn, .au-cw, .dsp-btn, .lb-row button, .s-ixq button, .lb-tries button):active { transform: scale(.97); }
+/* the search fields: a darker glass well */
+html[data-theme="palantir"] :is(.lb-row, .s-ixq form, .dk-nr .dk-search, .dk-nr [data-search], .s-search form) {
+  border-radius: 14px !important; border: 1px solid rgba(255,255,255,.16) !important; overflow: hidden;
+  background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.01)), rgba(10,4,4,.6) !important;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), inset 0 -8px 16px -10px rgba(255,42,42,.35) !important; }
+html[data-theme="palantir"] .lb-row button { border-radius: 0 12px 12px 0 !important; }
+/* the index's open-and-close switches: small glass beads */
+html[data-theme="palantir"] .dk-ix-t { border-radius: 999px !important; width: 26px !important; height: 26px !important; margin-right: 12px !important;
+  background: radial-gradient(120% 90% at 50% -30%, rgba(255,255,255,.22), transparent 58%), linear-gradient(180deg, rgba(38,10,10,.7), rgba(4,2,2,.86)) !important;
+  border: 1px solid rgba(255,255,255,.16) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.3), inset 0 -6px 10px -6px rgba(255,42,42,.5) !important; }
+html[data-theme="palantir"] .dk-ix-t[aria-expanded="true"] { border-color: rgba(255,90,80,.6) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.35), inset 0 -8px 12px -6px rgba(255,42,42,.8), 0 0 12px -3px rgba(255,42,42,.6) !important; }
+
+/* ---------------------------------------------------------------- 4. phosphor: the big numbers glow like a tube and count up */
+html[data-theme="palantir"] :is(.s-big, .s-hm b, .s-ro b) { text-shadow: 0 0 1px currentColor, 0 0 10px rgba(255,235,225,calc(.22 + var(--beat) * .5)), 0 0 28px rgba(255,42,42,calc(.12 + var(--beat) * .4)) !important;
+  animation: crt 5s steps(1) infinite; }
+@keyframes crt { 0%, 100% { opacity: 1; } 47% { opacity: .93; } 48% { opacity: 1; } 79% { opacity: .96; } 80% { opacity: 1; } }
+
+/* ---------------------------------------------------------------- 5. plates that move with the scroll, like a camera */
+@supports (animation-timeline: view()) {
+  html[data-theme="palantir"][data-plx] :is(.s-plx, .s-plbg) { animation: plx-cam linear both !important; animation-timeline: view() !important; }
+  html[data-theme="palantir"][data-plx] .s-plx-card { animation: plx-cam-s linear both; animation-timeline: view(); }
+}
+@keyframes plx-cam { from { background-position: 50% 15%; transform: scale(1.16); } to { background-position: 50% 85%; transform: scale(1.02); } }
+@keyframes plx-cam-s { from { background-position: center 20%; } to { background-position: center 60%; } }
+
+/* ---------------------------------------------------------------- 6. the opening titles (first visit to the home page) */
+.cine-intro { position: fixed; inset: 0; z-index: 2147483645; background: #000; display: grid; place-items: center; cursor: pointer; overflow: hidden; }
+.cine-intro::before { content: ""; position: absolute; left: 0; right: 0; height: 2px; top: 0; background: #FF2A2A; box-shadow: 0 0 22px 6px rgba(255,42,42,.6); animation: in-scan 1.1s cubic-bezier(.6,0,.3,1) .15s both; }
+.cine-intro::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(255,255,255,.03) 0 1px, transparent 1px 3px); pointer-events: none; }
+.cine-intro .ci { display: grid; justify-items: center; gap: 26px; text-align: center; }
+.cine-intro img { width: 120px; height: auto; opacity: 0; filter: drop-shadow(0 0 18px rgba(255,42,42,.7)); animation: in-emblem .9s ease-out 1.05s both; }
+.cine-intro h2 { margin: 0; font: 400 clamp(22px, 4.4vw, 56px)/1.05 Monogrid, var(--mono), monospace; color: #F1EEEA; letter-spacing: .02em; min-height: 1.1em; }
+.cine-intro h2 em { font-style: normal; color: #FF2A2A; }
+.cine-intro p { margin: 0; font: 400 11px/1 var(--mono, monospace); letter-spacing: .3em; text-transform: uppercase; color: rgba(241,238,234,.55); opacity: 0; animation: in-fade .6s ease 2.2s both; }
+.cine-intro.out { animation: in-out .55s cubic-bezier(.6,0,.2,1) forwards; }
+@keyframes in-scan { from { top: 0; } to { top: 100%; } }
+@keyframes in-emblem { from { opacity: 0; transform: scale(.82); } to { opacity: 1; transform: scale(1); } }
+@keyframes in-fade { to { opacity: 1; } }
+@keyframes in-out { to { clip-path: inset(0 0 100% 0); } }
+
+/* ---------------------------------------------------------------- 7. the plate corridor (the Plates page) */
+.s-pc-tg { display: flex; gap: 10px; margin: 0 0 16px; }
+.s-pc-tg button { padding: 9px 18px; font: 400 11px/1 var(--mono, monospace); letter-spacing: .16em; text-transform: uppercase; cursor: pointer; color: #F1EEEA; background: none; border: 1px solid rgba(241,238,234,.3); }
+.s-pc-tg button[aria-pressed="true"] { border-color: rgba(255,90,80,.7) !important; }
+.s-corr { position: relative; height: min(78vh, 760px); margin: 0 0 48px; overflow: hidden; perspective: 900px; perspective-origin: 50% 46%; background: radial-gradient(ellipse at 50% 46%, #1a0606 0%, #000 60%); border: 1px solid var(--hair, rgba(241,238,234,.15)); cursor: grab; touch-action: pan-y; }
+.s-corr:active { cursor: grabbing; }
+.s-corr[hidden] { display: none; }
+.s-corr .cw { position: absolute; left: 50%; top: 46%; transform-style: preserve-3d; }
+.s-corr .cc { position: absolute; width: 300px; height: 380px; margin: -190px 0 0 -150px; background: #000 center / cover no-repeat; border: 1px solid rgba(241,238,234,.25); cursor: pointer; backface-visibility: hidden; will-change: transform, opacity; }
+.s-corr .cc span { position: absolute; left: 10px; bottom: 9px; font: 400 10px/1.3 var(--mono, monospace); letter-spacing: .12em; text-transform: uppercase; color: #F1EEEA; text-shadow: 0 0 6px #000; }
+.s-corr .cc span b { color: #FF2A2A; font-weight: 400; margin-right: 6px; }
+.s-corr .cc:hover { border-color: #FF2A2A; box-shadow: 0 0 30px -4px rgba(255,42,42,.6); }
+.s-corr .hint { position: absolute; left: 16px; bottom: 14px; font: 400 10px/1 var(--mono, monospace); letter-spacing: .16em; text-transform: uppercase; color: rgba(241,238,234,.55); }
+.s-corr::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,.25) 0 1px, transparent 1px 3px); }
+
+/* ---------------------------------------------------------------- 8. writers set into their plates: one composed picture per card */
+html[data-theme="palantir"][data-plx] .s-card .s-plx-au { height: 100%; opacity: .62; -webkit-mask-image: linear-gradient(180deg, #000 30%, transparent 92%); mask-image: linear-gradient(180deg, #000 30%, transparent 92%); }
+html[data-theme="palantir"][data-plx] .s-card img.s-lit { mix-blend-mode: screen; filter: contrast(1.15) brightness(1.1); position: relative; }
+html[data-theme="palantir"][data-plx] .s-card:hover img.s-lit { filter: contrast(1.2) brightness(1.3) drop-shadow(0 0 14px rgba(255,42,42,.5)); }
+
+@media (prefers-reduced-motion: reduce) {
+  html .cine-gate, html .cine-gate::before, html .cine-gate::after, html :is(.s-big, .s-hm b, .s-ro b) { animation: none !important; }
+  html[data-cut] .cine-cut { display: none !important; }
+}
+@media print { .cine-cut, .cine-gate, .cine-intro { display: none !important; } }
