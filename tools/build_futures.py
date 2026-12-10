@@ -8,6 +8,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'tools'))
 
+KEYS = {'dyson': ["The Sun to size; the swarm's distances compressed unless True distances is on", "Periods follow Kepler's third law, T² = a³", 'Collectors face the Sun: bright from its side, black from behind', 'Each point stands for many square kilometres of film'], 'belt': ['Orbits and periods to scale', 'The Sun and planets drawn about 1,000× too big', "Freighters fly true Hohmann ellipses, placed by Kepler's equation", "The gaps sit at Jupiter's 3:1, 5:2 and 7:3 resonances"], 'mars': ['Axial tilt 25.19°, day 24 h 37 min', 'Terrain modelled, not mapped: the named features are at their true coordinates', 'Relief not to vertical scale', 'The thousand years are one possible schedule, not a forecast'], 'earth': ['Real coastlines; axial tilt 23.44°', 'The shade drawn at 4 Earth radii (really 235) and its dimming shown 6× stronger', 'Warming is the equilibrium response, about 3 °C per doubling of CO₂', 'Ice and desert changes are illustrative'], 'europa': ['Tidally locked: the same face always towards Jupiter', 'Jupiter at its true apparent size, about 12° across', "Day and night follow the 3.55-day orbit, with an eclipse in Jupiter's shadow each time round", 'Cracks and chaos modelled; Conamara, Pwyll and Thera at their true places'], 'warp': ['Bubble shape after Alcubierre (1994); blue marks contraction, red expansion', 'What a passenger would really see is an open research question', 'Journey times are exact for the speed chosen; the drive itself is hypothetical']}
+
 PROJECTS = [
     {
         'slug': 'dyson-swarm', 'fx': 'dyson', 'title': 'The Dyson swarm', 'kick': 'Energy',
@@ -98,7 +100,7 @@ def proj_page(B, p):
     <h1 class="dk-h1">{B.esc(p['title'])}</h1>
     <p class="dk-lede">{B.esc(p['lede'])}</p>
   </section>
-  <figure class="fx s-figx" data-fx="{p['fx']}">{stage}<figcaption><b>Simulation</b> {B.esc(p['cap'])}</figcaption></figure>
+  <figure class="fx s-figx" data-fx="{p['fx']}">{stage}<figcaption><b>Simulation</b> {B.esc(p['cap'])}</figcaption><ul class="fx-key">{''.join(f'<li>{B.esc(k)}</li>' for k in KEYS[p['fx']])}</ul></figure>
   <div class="fx-facts">{facts}</div>
   {bp}
   {body}

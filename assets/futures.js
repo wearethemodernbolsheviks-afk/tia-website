@@ -29,6 +29,8 @@
     '  s += smoothstep(0.09, 0.0, length(f)) * step(0.982, h) * (h - 0.982) * 55.0; } return s; }\n' +
     'mat3 rotY(float a){ float c = cos(a), s = sin(a); return mat3(c, 0, -s, 0, 1, 0, s, 0, c); }\n' +
     'mat3 rotX(float a){ float c = cos(a), s = sin(a); return mat3(1, 0, 0, 0, c, s, 0, -s, c); }\n' +
+    'mat3 rotZ(float a){ float c = cos(a), s = sin(a); return mat3(c, s, 0, -s, c, 0, 0, 0, 1); }\n' +
+    'vec3 ll(float la, float lo){ la = radians(la); lo = radians(lo); return vec3(-cos(la) * sin(lo), sin(la), -cos(la) * cos(lo)); }\n' +   // latitude, east longitude to a unit vector (the convention the Earth's map uses)
     'vec3 tone(vec3 c){ c = max(c, 0.0); c = (c * (2.51 * c + 0.03)) / (c * (2.43 * c + 0.59) + 0.14); return pow(clamp(c, 0.0, 1.0), vec3(1.0 / 2.2)); }\n';
 
   var VQUAD = HEAD + 'in vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }';
@@ -37,9 +39,11 @@
     'float h1(float n){ return fract(sin(n) * 43758.5453123); }\n' +
     'mat3 rotY(float a){ float c = cos(a), s = sin(a); return mat3(c, 0, -s, 0, 1, 0, s, 0, c); }\n' +
     'mat3 rotX(float a){ float c = cos(a), s = sin(a); return mat3(1, 0, 0, 0, c, s, 0, -s, c); }\n' +
+    'mat3 rotZ(float a){ float c = cos(a), s = sin(a); return mat3(c, s, 0, -s, c, 0, 0, 0, 1); }\n' +
+    'float kepE(float M, float e){ float E = M; for (int i = 0; i < 6; i++) E -= (E - e * sin(E) - M) / (1.0 - e * cos(E)); return E; }\n' +   // Kepler's equation, by Newton's method
     'float sphHit(vec3 ro, vec3 rd, vec3 c, float r){ vec3 oc = ro - c; float b = dot(oc, rd), q = dot(oc, oc) - r * r, h = b * b - q; return h < 0.0 ? -1.0 : -b - sqrt(h); }\n' +
     'bool place(vec3 p, float size){ vec3 v = p - cam; float z = dot(v, cF); if (z < 0.05) { gl_Position = vec4(2, 2, 2, 1); gl_PointSize = 0.0; return false; }\n' +
-    '  float a = res.x / res.y; gl_Position = vec4(dot(v, cR) / (z * tanf * a), dot(v, cU) / (z * tanf), clamp(z / 200.0, 0.0, 1.0) * 2.0 - 1.0, 1.0);\n' +
+    '  float a = res.x / res.y; gl_Position = vec4(dot(v, cR) / (z * tanf * a), dot(v, cU) / (z * tanf), clamp(z / 3000.0, 0.0, 1.0) * 2.0 - 1.0, 1.0);\n' +
     '  gl_PointSize = clamp(size * res.y / (z * tanf * 900.0), 1.0, 14.0); return true; }\n' +
     'out vec4 vC;\n';
   var FPTS = HEAD + 'in vec4 vC; out vec4 o; void main(){ vec2 q = gl_PointCoord - 0.5; float d = max(abs(q.x), abs(q.y)); float e = smoothstep(0.5, 0.3, d); o = vec4(vC.rgb * vC.a * e, vC.a * e); }';
@@ -47,53 +51,73 @@
   // ---------------------------------------------------------------- the scenes
   var S = {};
 
+  // world-space helpers shared with the labels (the same conventions as the shaders)
+  function ll(la, lo) { la *= Math.PI / 180; lo *= Math.PI / 180; return [-Math.cos(la) * Math.sin(lo), Math.sin(la), -Math.cos(la) * Math.cos(lo)]; }
+  function rY(a, v) { var c = Math.cos(a), s = Math.sin(a); return [c * v[0] + s * v[2], v[1], -s * v[0] + c * v[2]]; }
+  function rZ(a, v) { var c = Math.cos(a), s = Math.sin(a); return [c * v[0] - s * v[1], s * v[0] + c * v[1], v[2]]; }
+  function body(tilt, spin, la, lo) { return rZ(tilt, rY(-spin, ll(la, lo))); }   // a point on a tilted, turning globe, in world space
+  function sc3(v, k) { return [v[0] * k, v[1] * k, v[2] * k]; }
+  var AU_RS = 215.03;   // one astronomical unit in solar radii
+
   S.dyson = {
-    cam: { yaw: 0.7, pitch: 0.32, dist: 7.5, min: 2.4, max: 16 },
-    read: ['Built', 'Collectors', 'Power caught', 'Times humanity’s use', 'Mass used'],
+    cam: { yaw: 0.7, pitch: 0.32, dist: 7.5, min: 2.4, max: 16 }, camReal: { dist: 620, min: 120, max: 1400 },
+    read: ['Built', 'Power caught', 'Times humanity’s use', 'Mass used', 'Orbits'],
     ctl: [{ type: 'range', key: 'c', label: 'Swarm built', min: 0, max: 1, step: 0.001, value: 0.22, fmt: function (v) { return (v * 100).toFixed(1) + '%'; } },
-          { type: 'range', key: 'spd', label: 'Time', min: 0, max: 4, step: 0.05, value: 1, fmt: function (v) { return v.toFixed(2) + '×'; } }],
+          { type: 'range', key: 'spd', label: 'Time', min: 0, max: 4, step: 0.05, value: 1, fmt: function (v) { return v.toFixed(2) + '×'; } },
+          { type: 'toggle', key: 'real', label: 'True distances', value: false },
+          { type: 'toggle', key: 'lab', label: 'Labels', value: true }],
     N: 60000,
     frag: COMMON + 'uniform float c;\n' +
       'void main(){ vec3 rd = rayDir(gl_FragCoord.xy), ro = cam; float bright = 1.0 - 0.82 * c;\n' +
       '  vec3 col = stars(rd) * vec3(0.85, 0.9, 1.0) * (1.0 - 0.5 * c);\n' +
       '  float b = dot(-ro, rd); vec3 cp = ro + rd * max(b, 0.0); float d = length(cp);\n' +
       '  if (b > 0.0) { vec3 n = normalize(cp); float st = fbm3(n * 3.0 + vec3(0.0, t * 0.03, 0.0));\n' +
-      '    float glow = exp(-(d - 1.0) * 2.4) * (0.35 + 0.5 * st) + exp(-(d - 1.0) * 14.0) * 1.4;\n' +
-      '    col += vec3(1.0, 0.5, 0.22) * glow * bright;\n' +
-      '    col += vec3(0.9, 0.12, 0.05) * c * 0.9 * exp(-pow(d - 2.3, 2.0) * 1.6) * (0.6 + 0.4 * st); }\n' +   // the swarm's own warm glow as it fills
+      '    float glow = exp(-(d - 1.0) * 2.4) * (0.35 + 0.5 * st) + exp(-(d - 1.0) * 14.0) * 1.4;\n' +      // the corona
+      '    col += vec3(1.0, 0.5, 0.22) * glow * bright; }\n' +
       '  vec2 h = sph(ro, rd, vec3(0), 1.0);\n' +
       '  if (h.x > 0.0) { vec3 p = ro + rd * h.x, n = normalize(p); float mu = max(dot(n, -rd), 0.0);\n' +
-      '    vec3 q = rotY(t * 0.02) * n; float g = fbm(q * 22.0 + t * 0.05) * 0.7 + fbm(q * 60.0 - t * 0.08) * 0.3;\n' +
-      '    float spot = smoothstep(0.66, 0.72, fbm3(q * 3.5 + 11.0)) * smoothstep(0.6, 0.2, abs(q.y));\n' +
+      '    vec3 q = rotY(t * 0.02) * n; float g = fbm(q * 22.0 + t * 0.05) * 0.7 + fbm(q * 60.0 - t * 0.08) * 0.3;\n' +   // granulation
+      '    float spot = smoothstep(0.66, 0.72, fbm3(q * 3.5 + 11.0)) * smoothstep(0.6, 0.2, abs(q.y));\n' +              // sunspots keep to low latitudes
       '    vec3 s = mix(vec3(1.0, 0.36, 0.08), vec3(1.0, 0.86, 0.55), smoothstep(0.35, 0.75, g)); s *= 1.0 - 0.85 * spot;\n' +
-      '    col = s * (0.25 + 0.75 * pow(mu, 0.45)) * 2.6 * bright + col * 0.15; }\n' +
+      '    col = s * (0.4 + 0.6 * mu) * 2.6 * bright + col * 0.15; }\n' +                                                    // limb darkening, I = I0 (0.4 + 0.6 mu)
       '  o = vec4(tone(col), 1.0); }',
-    vert: VPTS + 'uniform float c, N;\n' +
+    vert: VPTS + 'uniform float c, N, yr, real;\n' +
       'void main(){ float id = float(gl_VertexID); if (id / N > c) { gl_Position = vec4(2, 2, 2, 1); gl_PointSize = 0.0; vC = vec4(0); return; }\n' +
       '  float a = h1(id * 1.37), b = h1(id * 7.13 + 3.0), e = h1(id * 3.31 + 9.0), f = h1(id * 11.7 + 1.0);\n' +
-      '  float shell = floor(a * 7.0); float r = 1.65 + shell * 0.2 + b * 0.05;\n' +
+      '  float shell = floor(a * 7.0), au = 0.39 + shell * 0.1 + b * 0.01;\n' +                                   // seven shells from Mercury’s orbit (0.39 AU) to 0.99 AU
+      '  float r = mix(1.65 + shell * 0.2 + b * 0.05, au * 215.03, real);\n' +                                   // drawn compressed, or at the true distance
       '  float ring = floor(e * 24.0); float inc = (ring / 24.0 - 0.5) * 3.0 + (f - 0.5) * 0.04; float node = ring * 0.77 + shell * 0.4;\n' +
-      '  float ph = h1(id * 5.9) * 6.2832 + t * 0.6 * pow(r, -1.5);\n' +
+      '  float ph = h1(id * 5.9) * 6.2832 + yr * 6.2832 / pow(au, 1.5);\n' +                                   // Kepler’s third law: period in years = (a in AU)^1.5
       '  vec3 p = rotY(node) * rotX(inc) * vec3(cos(ph) * r, 0.0, sin(ph) * r);\n' +
       '  vec3 toC = normalize(cam - p); float hid = sphHit(cam, -toC, vec3(0), 1.0); if (hid > 0.0 && hid < length(cam - p)) { gl_Position = vec4(2, 2, 2, 1); gl_PointSize = 0.0; vC = vec4(0); return; }\n' +
-      '  if (!place(p, 9.0)) { vC = vec4(0); return; }\n' +
-      '  vec3 toS = -normalize(p); float face = dot(toC, toS);\n' +   // panels face the Sun: we see their lit side only from the Sun's side
-      '  float glint = pow(max(face, 0.0), 6.0);\n' +
+      '  if (!place(p, mix(9.0, 120.0, real))) { vC = vec4(0); return; }\n' +
+      '  vec3 toS = -normalize(p); float face = dot(toC, toS); float glint = pow(max(face, 0.0), 6.0);\n' +
       '  vC = face > 0.0 ? vec4(mix(vec3(0.75, 0.45, 0.2), vec3(1.0, 0.85, 0.6), glint) * (0.5 + 1.5 * glint), 0.95) : vec4(0.04, 0.012, 0.01, 0.92); }',
-    tick: function (v, s) {
-      var L = 3.828e26, use = 19.7e12, area1au = 4 * Math.PI * Math.pow(1.496e11, 2), merc = 3.301e23;
-      var P = v.c * L;
-      return { 'Built': (v.c * 100).toFixed(1) + '%', 'Collectors': fmtBig(v.c * area1au / 1e6) + ' km² panels',
-               'Power caught': fmtSI(P, 'W'), 'Times humanity’s use': [fmtBig(P / use) + '×', true],
-               'Mass used': (v.c * area1au * 1 / merc * 100).toFixed(1) + '% of Mercury' };
+    tick: function (v) {
+      var L = 3.828e26, use = 19.7e12, area1au = 4 * Math.PI * Math.pow(1.496e11, 2), merc = 3.301e23, P = v.c * L;
+      return { 'Built': (v.c * 100).toFixed(1) + '%', 'Power caught': fmtSI(P, 'W'), 'Times humanity’s use': [fmtBig(P / use) + '×', true],
+               'Mass used': (v.c * area1au / merc * 100).toFixed(1) + '% of Mercury', 'Orbits': '0.39–0.99 AU · 88 to 361 days' };
+    },
+    labels: function (v, st) {
+      var R = v.real, out = [{ p: [0, 1.05, 0], t: 'The Sun', s: '1.39 million km across · surface 5,772 K' }];
+      var ri = R ? 0.39 * AU_RS : 1.65, ro = R ? 0.99 * AU_RS : 2.9;
+      out.push({ p: [ri, 0, 0], t: 'Inner shell', s: R ? '0.39 AU · a year of 88 days' : 'drawn at 1.7 solar radii; really 0.39 AU (84)' });
+      out.push({ p: [-ro * 0.7, ro * 0.7, 0], t: 'Outer shell', s: R ? '0.99 AU · 361 days' : 'really 0.99 AU (213 solar radii)' });
+      var am = st.yr * 6.2832 / 0.2408, rm = R ? 0.387 * AU_RS : 1.5;
+      out.push({ p: [Math.cos(am) * rm, 0, Math.sin(am) * rm], t: 'Mercury', s: 'the quarry · 0.39 AU', red: true, dot: true });
+      if (R) { var ae = st.yr * 6.2832; out.push({ p: [Math.cos(ae) * AU_RS, 0, Math.sin(ae) * AU_RS], t: 'Earth', s: '1 AU', dot: true }); }
+      return out;
     }
   };
 
+  // the named bodies of the belt: semi-major axis (AU), period (years), starting angle
+  var BELT_BODIES = [['Ceres', 2.77, 4.60, 0.6, 'largest body in the belt · 939 km'], ['Vesta', 2.36, 3.63, 2.4, '525 km · a stony-iron world'], ['16 Psyche', 2.92, 4.99, 4.1, '226 km · mostly iron and nickel']];
   S.belt = {
-    cam: { yaw: 0.4, pitch: 0.55, dist: 13, min: 3, max: 30 },
-    read: ['Delivered', 'World steel, for scale', 'Freighters', 'Psyche alone would last', 'The whole belt'],
+    cam: { yaw: 0.4, pitch: 0.95, dist: 13.5, min: 3, max: 30 },
+    read: ['Delivered', 'World steel, for scale', 'Freighters', 'Psyche alone would last', 'One trip'],
     ctl: [{ type: 'range', key: 'rate', label: 'Metal brought in', min: 6, max: 11, step: 0.01, value: 9.3, fmt: function (v) { return fmtBig(Math.pow(10, v)) + ' t/yr'; } },
-          { type: 'range', key: 'spd', label: 'Time', min: 0, max: 4, step: 0.05, value: 1, fmt: function (v) { return v.toFixed(2) + '×'; } }],
+          { type: 'range', key: 'spd', label: 'Time', min: 0, max: 4, step: 0.05, value: 1, fmt: function (v) { return v.toFixed(2) + '×'; } },
+          { type: 'toggle', key: 'lab', label: 'Labels', value: true }],
     N: 46000,
     frag: COMMON + 'uniform float yr;\n' +
       'float ring(vec3 q, float R, float w){ float r = length(q.xz); return exp(-abs(r - R) / w); }\n' +
@@ -101,57 +125,83 @@
       '  float b = dot(-ro, rd); float d = length(ro + rd * max(b, 0.0)); if (b > 0.0) col += vec3(1.0, 0.7, 0.4) * (exp(-d * 9.0) * 3.0 + exp(-d * 1.6) * 0.18);\n' +
       '  if (abs(rd.y) > 1e-4) { float tp = -ro.y / rd.y; if (tp > 0.0) { vec3 q = ro + rd * tp; float w = 0.006 * tp;\n' +
       '    col += vec3(0.35, 0.55, 0.9) * ring(q, 1.0, w) * 0.5 + vec3(0.9, 0.4, 0.25) * ring(q, 1.524, w) * 0.35 + vec3(0.9, 0.75, 0.55) * ring(q, 5.203, w) * 0.4;\n' +
-      '    col += vec3(1.0, 0.16, 0.16) * ring(q, 1.0, w * 3.0) * 0.08; } }\n' +
-      // planets on their orbits, at their true relative speeds
+      // one freighter route drawn whole: a Hohmann transfer from 2.7 AU, the Sun at its focus: r = a(1 - e²) / (1 + e cos(θ - ω))
+      '    float th = atan(q.z, q.x), aT = 1.85, eT = 0.4595, rr = aT * (1.0 - eT * eT) / (1.0 + eT * cos(th - 0.6));\n' +
+      '    col += vec3(1.0, 0.16, 0.16) * exp(-abs(length(q.xz) - rr) / w) * 0.45 * step(0.5, fract(th * 18.0));\n' +
+      '    col += vec3(0.9) * (exp(-abs(length(q.xz) - 2.50) / w) + exp(-abs(length(q.xz) - 2.82) / w) + exp(-abs(length(q.xz) - 2.95) / w)) * 0.05 * step(0.6, fract(th * 40.0)); } }\n' +   // the three main Kirkwood gaps, dotted
       '  vec3 E = vec3(cos(yr * 6.2832), 0.0, sin(yr * 6.2832)) * 1.0, M = vec3(cos(yr * 6.2832 / 1.881 + 2.0), 0.0, sin(yr * 6.2832 / 1.881 + 2.0)) * 1.524, J = vec3(cos(yr * 6.2832 / 11.86 + 4.0), 0.0, sin(yr * 6.2832 / 11.86 + 4.0)) * 5.203;\n' +
-      '  for (int k = 0; k < 3; k++){ vec3 P = k == 0 ? E : (k == 1 ? M : J); float r = k == 2 ? 0.22 : 0.07; vec3 cc = k == 0 ? vec3(0.4, 0.65, 1.0) : (k == 1 ? vec3(1.0, 0.45, 0.25) : vec3(1.0, 0.8, 0.6));\n' +
+      '  for (int k = 0; k < 6; k++){ vec3 P; float r; vec3 cc;\n' +
+      '    if (k == 0) { P = E; r = 0.07; cc = vec3(0.4, 0.65, 1.0); } else if (k == 1) { P = M; r = 0.06; cc = vec3(1.0, 0.45, 0.25); } else if (k == 2) { P = J; r = 0.22; cc = vec3(1.0, 0.8, 0.6); }\n' +
+      '    else { float A = k == 3 ? 2.77 : (k == 4 ? 2.36 : 2.92), T = k == 3 ? 4.60 : (k == 4 ? 3.63 : 4.99), ph = k == 3 ? 0.6 : (k == 4 ? 2.4 : 4.1); P = vec3(cos(yr * 6.2832 / T + ph), 0.0, sin(yr * 6.2832 / T + ph)) * A; r = 0.035; cc = k == 5 ? vec3(1.0, 0.35, 0.3) : vec3(0.85, 0.82, 0.78); }\n' +
       '    vec2 h = sph(ro, rd, P, r); if (h.x > 0.0) { vec3 n = normalize(ro + rd * h.x - P); col = cc * (0.08 + max(dot(n, normalize(-P)), 0.0)) * 1.4; }\n' +
       '    float bb = dot(P - ro, rd); if (bb > 0.0) { float dd = length(ro + rd * bb - P); col += cc * exp(-dd / (r * 1.6)) * 0.25; } }\n' +
       '  o = vec4(tone(col), 1.0); }',
     vert: VPTS + 'uniform float yr, ships, NA;\n' +
       'void main(){ float id = float(gl_VertexID);\n' +
       '  if (id < NA) { float a = h1(id * 1.91), b = h1(id * 4.7 + 2.0), e = h1(id * 9.1 + 5.0);\n' +
-      '    float r = 2.06 + a * 1.24; if (abs(r - 2.50) < 0.035 || abs(r - 2.82) < 0.022 || abs(r - 2.95) < 0.022) r += 0.06;\n' +   // the Kirkwood gaps, cleared by Jupiter
+      '    float r = 2.06 + a * 1.24; if (abs(r - 2.50) < 0.035 || abs(r - 2.82) < 0.022 || abs(r - 2.95) < 0.022) r += 0.06;\n' +   // the Kirkwood gaps: 3:1, 5:2 and 7:3 resonances with Jupiter
       '    float ph = b * 6.2832 + yr * 6.2832 * pow(r, -1.5); float inc = (e - 0.5) * 0.32;\n' +
-      '    vec3 p = vec3(cos(ph) * r, sin(ph * 1.0 + b * 9.0) * r * inc * 0.5, sin(ph) * r);\n' +
+      '    vec3 p = vec3(cos(ph) * r, sin(ph + b * 9.0) * r * inc * 0.5, sin(ph) * r);\n' +
       '    if (!place(p, 2.2 + pow(h1(id * 3.3), 30.0) * 10.0)) { vC = vec4(0); return; }\n' +
-      '    float lit = 0.35 + 0.65 * h1(id * 2.2); vC = vec4(vec3(0.72, 0.68, 0.62) * lit, 0.85); return; }\n' +
-      // freighters, each with a short trail: out from the belt to Earth's orbit on a half-ellipse
+      '    vC = vec4(vec3(0.72, 0.68, 0.62) * (0.35 + 0.65 * h1(id * 2.2)), 0.85); return; }\n' +
+      // freighters on true Hohmann ellipses: out from aphelion r0 to perihelion at 1 AU, position from Kepler’s equation
       '  float k = floor((id - NA) / 10.0), j = mod(id - NA, 10.0); if (k >= ships) { gl_Position = vec4(2, 2, 2, 1); gl_PointSize = 0.0; vC = vec4(0); return; }\n' +
-      '  float s = fract(yr / 1.26 + h1(k * 1.7)) - j * 0.004; float r0 = 2.3 + h1(k * 3.1) * 0.8; float sm = s * s * (3.0 - 2.0 * s);\n' +
-      '  float r = mix(r0, 1.0, sm), ang = h1(k * 7.7) * 6.2832 + s * 3.1416 + yr * 6.2832 * pow(r0, -1.5) * 0.2;\n' +
-      '  vec3 p = vec3(cos(ang) * r, 0.0, sin(ang) * r); if (!place(p, j < 0.5 ? 6.0 : 3.5)) { vC = vec4(0); return; }\n' +
-      '  vC = vec4(vec3(1.0, 0.2, 0.18) * (j < 0.5 ? 2.2 : 1.0), (1.0 - j / 10.0) * (s > 0.0 && s < 1.0 ? 1.0 : 0.0)); }',
+      '  float r0 = 2.3 + h1(k * 3.1) * 0.8, aT = (r0 + 1.0) / 2.0, eT = (r0 - 1.0) / (r0 + 1.0), T = 0.5 * pow(aT, 1.5), cyc = T + 0.35;\n' +
+      '  float s = fract(yr / cyc + h1(k * 1.7)) * cyc / T - j * 0.004;\n' +
+      '  if (s < 0.0 || s > 1.0) { gl_Position = vec4(2, 2, 2, 1); gl_PointSize = 0.0; vC = vec4(0); return; }\n' +
+      '  float E = kepE(3.14159265 + s * 3.14159265, eT); float r = aT * (1.0 - eT * cos(E));\n' +
+      '  float nu = 2.0 * atan(sqrt((1.0 + eT) / (1.0 - eT)) * tan(E * 0.5)); float w = h1(k * 7.7) * 6.2832;\n' +
+      '  vec3 p = vec3(cos(w + nu) * r, 0.0, sin(w + nu) * r); if (!place(p, j < 0.5 ? 6.0 : 3.5)) { vC = vec4(0); return; }\n' +
+      '  vC = vec4(vec3(1.0, 0.2, 0.18) * (j < 0.5 ? 2.2 : 1.0), 1.0 - j / 10.0); }',
     tick: function (v) {
-      var t = Math.pow(10, v.rate), steel = 1.89e9, psyche = 2.29e19 / 1000, belt = 2.39e21 / 1000;
+      var t = Math.pow(10, v.rate), steel = 1.89e9, psyche = 2.29e19 / 1000;
       return { 'Delivered': fmtBig(t) + ' t a year', 'World steel, for scale': [(t / steel).toFixed(t / steel < 10 ? 2 : 0) + '× a year’s', t > steel],
-               'Freighters': fmtBig(ships(v.rate)), 'Psyche alone would last': fmtYears(psyche / t), 'The whole belt': fmtYears(belt / t) };
+               'Freighters': fmtBig(ships(v.rate)), 'Psyche alone would last': fmtYears(psyche / t), 'One trip': '1.26 yr · Δv 4.8 + 6.2 km/s' };
+    },
+    labels: function (v, st) {
+      var y = st.yr, P = function (a, T, ph) { var g = y * 6.2832 / T + ph; return [Math.cos(g) * a, 0, Math.sin(g) * a]; };
+      var out = [{ p: [0, 0.12, 0], t: 'The Sun' },
+        { p: P(1, 1, 0), t: 'Earth', s: '1.00 AU · 1 year', dot: false }, { p: P(1.524, 1.881, 2), t: 'Mars', s: '1.52 AU · 1.88 years' }, { p: P(5.203, 11.86, 4), t: 'Jupiter', s: '5.20 AU · 11.9 years' }];
+      BELT_BODIES.forEach(function (b) { out.push({ p: P(b[1], b[2], b[3]), t: b[0], s: b[4], red: b[0] === '16 Psyche' }); });
+      [[2.50, '3:1'], [2.82, '5:2'], [2.95, '7:3']].forEach(function (g, i) { var a = 3.7 + i * 0.75; out.push({ p: [Math.cos(a) * g[0], 0, Math.sin(a) * g[0]], t: 'Kirkwood gap ' + g[1], s: g[0].toFixed(2) + ' AU, cleared by Jupiter', small: true }); });
+      var aT = 1.85, eT = 0.4595, th = 0.6 + 3.14159, rr = aT * (1 - eT * eT) / (1 + eT * Math.cos(th - 0.6));
+      out.push({ p: [Math.cos(th) * rr, 0, Math.sin(th) * rr], t: 'A freighter’s route', s: 'Hohmann transfer, 2.7 AU to 1 AU', red: true, small: true });
+      return out;
     }
   };
   function ships(rate) { return Math.round(Math.min(2400, 20 + Math.pow(10, rate - 6) * 0.25)); }
 
+  var MARS_TILT = 25.19 * Math.PI / 180;
+  var MARS_FEATURES = [['Olympus Mons', 18.65, 226.2, 'the highest volcano known · about 22 km'], ['Tharsis Montes', 1.5, 247.0, 'three shield volcanoes in a line'],
+    ['Valles Marineris', -13.9, 300.8, 'a canyon 4,000 km long, up to 7 km deep'], ['Hellas Planitia', -42.4, 70.5, 'impact basin, 2,300 km · 7 km deep'],
+    ['Argyre Planitia', -49.7, 316.0, 'impact basin, 1,800 km'], ['Utopia Planitia', 46.7, 117.5, 'the largest basin · northern lowlands'], ['Elysium Mons', 25.0, 147.2, 'volcano, 12.6 km'],
+    ['North polar cap', 88, 0, 'water ice'], ['South polar cap', -87, 0, 'water ice under CO₂ ice']];
   S.mars = {
     cam: { yaw: -0.5, pitch: 0.15, dist: 3.2, min: 1.6, max: 8 },
-    read: ['Year', 'Air pressure', 'Mean temperature', 'Sea', 'People'],
+    read: ['Year', 'Air pressure', 'Mean temperature', 'Sea', 'People', 'To be outside'],
     ctl: [{ type: 'range', key: 's', label: 'Centuries of work', min: 0, max: 1, step: 0.001, value: 0.0, fmt: function (v) { return '+' + Math.round(v * 1000) + ' yr'; } },
           { type: 'range', key: 'spd', label: 'Spin', min: 0, max: 4, step: 0.05, value: 1, fmt: function (v) { return v.toFixed(2) + '×'; } },
-          { type: 'toggle', key: 'towns', label: 'Towns at night', value: true }],
+          { type: 'toggle', key: 'towns', label: 'Towns at night', value: true }, { type: 'toggle', key: 'lab', label: 'Labels', value: true }],
     frag: COMMON + 'uniform float s, spin, towns;\n' +
-      'float H(vec3 n){ float h = fbm(n * 2.2) * 0.9 + 0.35 * fbm(n * 7.0 + 3.0) - 0.62;\n' +
-      '  h -= 0.5 * smoothstep(-0.2, 0.55, n.y + 0.18 * fbm3(n * 3.0));\n' +                                  // the northern lowlands
-      '  h += 0.55 * exp(-pow(length(n - normalize(vec3(-0.55, 0.12, 0.83))), 2.0) * 7.0);\n' +                 // Tharsis
-      '  h -= 0.5 * exp(-pow(length(n - normalize(vec3(0.62, -0.62, 0.48))), 2.0) * 14.0);\n' +                 // Hellas
-      '  h -= 0.25 * smoothstep(0.03, 0.0, abs(dot(n, normalize(vec3(0.15, 0.98, -0.1))) - 0.0)) * smoothstep(0.2, -0.3, n.z);\n' +   // a canyon
+      'float bump(vec3 n, vec3 c, float k){ vec3 d = n - c; return exp(-dot(d, d) * k); }\n' +
+      // the terrain is modelled, not mapped, but the great features sit at their true latitude and longitude
+      'float H(vec3 n){ float h = fbm(n * 2.4) * 0.55 + 0.3 * fbm(n * 7.0 + 3.0) - 0.42;\n' +
+      '  h -= 0.55 * smoothstep(-0.3, 0.42, n.y + 0.16 * fbm3(n * 3.0) - 0.1);\n' +                                       // the dichotomy: the north is 5 km lower
+      '  h += 0.45 * bump(n, ll(2.0, 255.0), 9.0);\n' +                                                                   // the Tharsis rise
+      '  h += 0.9 * bump(n, ll(18.65, 226.2), 320.0) + 0.5 * (bump(n, ll(-8.4, 239.9), 1400.0) + bump(n, ll(1.5, 247.0), 1400.0) + bump(n, ll(11.8, 255.5), 1400.0));\n' +   // Olympus Mons; Arsia, Pavonis, Ascraeus
+      '  h += 0.5 * bump(n, ll(25.0, 147.2), 900.0);\n' +                                                                 // Elysium Mons
+      '  h -= 0.8 * bump(n, ll(-42.4, 70.5), 14.0) + 0.5 * bump(n, ll(-49.7, 316.0), 24.0) + 0.3 * bump(n, ll(46.7, 117.5), 9.0);\n' +   // Hellas, Argyre, Utopia
+      '  float la = degrees(asin(clamp(n.y, -1.0, 1.0))), lo = degrees(atan(-n.x, -n.z));\n' +
+      '  h -= 0.55 * smoothstep(2.2, 0.0, abs(la - (-10.0 - 0.09 * (lo + 60.0)))) * smoothstep(-97.0, -90.0, lo) * smoothstep(-36.0, -44.0, lo);\n' +   // Valles Marineris, 95 W to 40 W
       '  return h; }\n' +
       'void main(){ vec3 rd = rayDir(gl_FragCoord.xy), ro = cam; vec3 L = normalize(vec3(0.85, 0.25, 0.45));\n' +
       '  vec3 col = stars(rd) * vec3(0.85, 0.9, 1.0); float wl = mix(-0.95, -0.12, smoothstep(0.25, 0.85, s));\n' +
       '  float air = smoothstep(0.05, 0.6, s), warm = smoothstep(0.15, 0.75, s), green = smoothstep(0.45, 1.0, s);\n' +
-      '  vec2 h = sph(ro, rd, vec3(0), 1.0);\n' +
-      '  float b = dot(-ro, rd), d = length(ro + rd * max(b, 0.0));\n' +
+      '  vec2 h = sph(ro, rd, vec3(0), 1.0); float b = dot(-ro, rd), d = length(ro + rd * max(b, 0.0));\n' +
       '  vec3 sky = mix(vec3(0.8, 0.55, 0.35), vec3(0.35, 0.6, 1.0), air);\n' +
-      '  if (h.x > 0.0) { vec3 p = ro + rd * h.x, n = normalize(p), q = rotY(spin) * n; float e = H(q);\n' +
+      '  if (h.x > 0.0) { vec3 p = ro + rd * h.x, n = normalize(p), q = rotY(spin) * rotZ(-0.4397) * n; float e = H(q);\n' +        // axial tilt 25.19 degrees
       '    float dif = max(dot(n, L), 0.0), mu = max(dot(n, -rd), 0.0);\n' +
-      '    vec3 rock = mix(vec3(0.42, 0.18, 0.09), vec3(0.78, 0.42, 0.22), fbm3(q * 9.0)) * (0.75 + 0.5 * smoothstep(-0.6, 0.4, e));\n' +
+      '    vec3 rock = mix(vec3(0.42, 0.18, 0.09), vec3(0.78, 0.42, 0.22), fbm3(q * 9.0)) * (0.7 + 0.55 * smoothstep(-0.7, 0.5, e));\n' +
       '    float veg = green * smoothstep(wl + 0.32, wl + 0.02, e) * smoothstep(0.82, 0.45, abs(q.y)) * smoothstep(0.35, 0.6, fbm3(q * 6.0 + 4.0));\n' +
       '    vec3 land = mix(rock, mix(vec3(0.17, 0.3, 0.12), vec3(0.32, 0.36, 0.16), fbm3(q * 14.0)), veg * 0.9);\n' +
       '    float cap = smoothstep(mix(0.9, 0.975, warm), mix(0.93, 0.99, warm), abs(q.y) + 0.04 * fbm3(q * 10.0));\n' +
@@ -159,7 +209,7 @@
       '    vec3 c = land * (0.03 + dif);\n' +
       '    if (e < wl) { float dep = clamp((wl - e) * 3.0, 0.0, 1.0); vec3 sea = mix(vec3(0.05, 0.25, 0.32), vec3(0.01, 0.06, 0.16), dep);\n' +
       '      vec3 hv = normalize(L - rd); c = sea * (0.04 + dif) + vec3(1.0, 0.9, 0.8) * pow(max(dot(n, hv), 0.0), 120.0) * 1.4 * dif; }\n' +
-      '    float cl = smoothstep(1.0 - 0.32 * air, 1.05, fbm(q * 3.5 + vec3(spin * 0.4, 0.0, 0.0)) + 0.22) * air * 0.8;\n' +   // clouds, as the air thickens
+      '    float cl = smoothstep(1.0 - 0.32 * air, 1.05, fbm(q * 3.5 + vec3(spin * 0.4, 0.0, 0.0)) + 0.22) * air * 0.8;\n' +
       '    c = mix(c, vec3(1.0) * (0.06 + dif), cl * 0.85);\n' +
       '    float night = smoothstep(0.08, -0.12, dot(n, L));\n' +
       '    float coast = smoothstep(0.1, 0.0, abs(e - wl)) * step(-0.9, wl) + smoothstep(0.4, 0.0, abs(q.y - 0.05)) * 0.5;\n' +
@@ -169,37 +219,48 @@
       '    col = c; }\n' +
       '  if (b > 0.0 && d > 1.0) col += sky * exp(-(d - 1.0) * mix(40.0, 14.0, air)) * (0.15 + 0.55 * air) * max(dot(normalize(ro + rd * b), L) + 0.4, 0.0);\n' +
       '  o = vec4(tone(col * 1.15), 1.0); }',
-    tick: function (v) {
-      var s = v.s, sm = function (a, b, x) { var k = Math.min(1, Math.max(0, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
+    model: function (s) {
+      var sm = function (a, b, x) { var k = Math.min(1, Math.max(0, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
       var air = sm(0.05, 0.6, s), warm = sm(0.15, 0.75, s), sea = sm(0.25, 0.85, s);
-      var kPa = 0.6 + (55 - 0.6) * Math.pow(air, 1.3), T = -63 + (63 + 4) * warm, pop = s < 0.06 ? 0 : Math.pow((s - 0.06) / 0.94, 2.2) * 2.4e8;
-      return { 'Year': '+' + Math.round(s * 1000), 'Air pressure': kPa.toFixed(kPa < 10 ? 1 : 0) + ' kPa (' + (kPa / 101.3 * 100).toFixed(kPa < 10 ? 1 : 0) + '% of Earth)',
-               'Mean temperature': (T > 0 ? '+' : '') + T.toFixed(0) + ' °C', 'Sea': Math.round(sea * 36) + '% of the surface', 'People': pop ? fmtBig(pop) : 'none yet' };
+      return { kPa: 0.6 + (55 - 0.6) * Math.pow(air, 1.3), T: -63 + 67 * warm, sea: sea, o2: 16 * sm(0.62, 1.0, s), pop: s < 0.06 ? 0 : Math.pow((s - 0.06) / 0.94, 2.2) * 2.4e8 };
+    },
+    tick: function (v) {
+      var m = this.model(v.s), out;
+      if (m.kPa < 6.3) out = ['Pressure suit', true]; else if (m.o2 < 16) out = 'Oxygen mask, warm clothes'; else out = 'Open air';
+      return { 'Year': '+' + Math.round(v.s * 1000), 'Air pressure': m.kPa.toFixed(m.kPa < 10 ? 1 : 0) + ' kPa (' + (m.kPa / 101.3 * 100).toFixed(m.kPa < 10 ? 1 : 0) + '% of Earth)',
+               'Mean temperature': (m.T > 0 ? '+' : '') + m.T.toFixed(0) + ' °C', 'Sea': Math.round(m.sea * 36) + '% of the surface', 'People': m.pop ? fmtBig(m.pop) : 'none yet', 'To be outside': out };
+    },
+    labels: function (v, st) {
+      var out = MARS_FEATURES.map(function (f) { return { p: body(MARS_TILT, st.spin, f[1], f[2]), t: f[0], s: f[3], surf: true }; });
+      if (v.s > 0.3) out.push({ p: body(MARS_TILT, st.spin, 60, 180), t: 'Oceanus Borealis', s: 'the sea that would fill the northern lowlands', surf: true, red: true });
+      return out;
     }
   };
 
+  var EARTH_TILT = 23.44 * Math.PI / 180, SUNDIR = norm([-0.9, 0.18, -0.4]);
   S.earth = {
-    cam: { yaw: 2.2, pitch: 0.25, dist: 3.4, min: 1.7, max: 9 },
-    read: ['Year', 'Carbon dioxide', 'Warming, at equilibrium', 'Carbon taken back', 'Shade at L1'],
+    cam: { yaw: 3.05, pitch: 0.38, dist: 3.4, min: 1.7, max: 9 },
+    read: ['Year', 'Carbon dioxide', 'Warming, at equilibrium', 'Carbon taken back', 'Shade at L1', 'The shade’s forcing'],
     ctl: [{ type: 'range', key: 'y', label: 'Years of repair', min: 0, max: 1, step: 0.001, value: 0, fmt: function (v) { return (2026 + Math.round(v * 100)) + ''; } },
           { type: 'range', key: 'shade', label: 'Sunlight shaded', min: 0, max: 2, step: 0.01, value: 0, fmt: function (v) { return v.toFixed(2) + '%'; } },
-          { type: 'range', key: 'spd', label: 'Spin', min: 0, max: 4, step: 0.05, value: 1, fmt: function (v) { return v.toFixed(2) + '×'; } }],
+          { type: 'range', key: 'spd', label: 'Spin', min: 0, max: 4, step: 0.05, value: 1, fmt: function (v) { return v.toFixed(2) + '×'; } },
+          { type: 'toggle', key: 'lab', label: 'Labels', value: true }],
     tex: '/assets/futures/land.png', N: 5000,
     frag: COMMON + 'uniform float y, shade, spin; uniform sampler2D land;\n' +
       'void main(){ vec3 rd = rayDir(gl_FragCoord.xy), ro = cam; vec3 L = normalize(vec3(-0.9, 0.18, -0.4));\n' +
       '  vec3 col = stars(rd) * vec3(0.85, 0.9, 1.0); float ice = smoothstep(0.0, 1.0, y);\n' +
       '  vec2 h = sph(ro, rd, vec3(0), 1.0); float b = dot(-ro, rd), d = length(ro + rd * max(b, 0.0));\n' +
-      '  if (h.x > 0.0) { vec3 p = ro + rd * h.x, n = normalize(p), q = rotY(spin) * n;\n' +
+      '  if (h.x > 0.0) { vec3 p = ro + rd * h.x, n = normalize(p), q = rotY(spin) * rotZ(-0.4091) * n;\n' +   // axial tilt 23.44 degrees
       '    float lat = asin(clamp(q.y, -1.0, 1.0)), lon = atan(q.x, -q.z);\n' +
       '    float lm = texture(land, vec2(0.5 - lon / 6.2832, 0.5 - lat / 3.1416)).r; lm = smoothstep(0.4, 0.6, lm);\n' +
       '    float dif = max(dot(n, L), 0.0), mu = max(dot(n, -rd), 0.0), al = abs(lat) / 1.5708;\n' +
       '    vec3 green = mix(vec3(0.12, 0.28, 0.1), vec3(0.3, 0.33, 0.16), fbm3(q * 12.0));\n' +
-      '    float desert = smoothstep(0.12, 0.2, al) * smoothstep(0.42, 0.3, al) * smoothstep(0.4, 0.6, fbm3(q * 4.0 + 2.0));\n' +
-      '    desert *= 1.0 - 0.5 * ice;\n' +                                                                   // deserts give some ground back as the climate settles
+      '    float desert = smoothstep(0.12, 0.2, al) * smoothstep(0.42, 0.3, al) * smoothstep(0.4, 0.6, fbm3(q * 4.0 + 2.0)) * (1.0 - 0.5 * ice);\n' +
       '    vec3 ground = mix(green, vec3(0.62, 0.48, 0.3), desert); ground = mix(ground, vec3(0.38, 0.36, 0.3), smoothstep(0.62, 0.78, al));\n' +
-      '    float iceLine = mix(0.8, 0.7, ice) + 0.04 * fbm3(q * 8.0);\n' +                                      // the ice coming back south
+      '    float iceLine = mix(0.8, 0.7, ice) + 0.04 * fbm3(q * 8.0);\n' +
       '    float sea_ice = smoothstep(iceLine + 0.06, iceLine + 0.1, al) * (q.y > 0.0 ? 1.0 : 0.85);\n' +
-      '    float snow = smoothstep(iceLine - 0.02, iceLine + 0.04, al) * lm;\n' +
+      '    float sheet = lm * (smoothstep(-0.70, -0.78, q.y) + smoothstep(0.08, 0.0, length(q - ll(72.0, -40.0)) - 0.12));\n' +   // the Antarctic and Greenland ice sheets
+      '    float snow = max(smoothstep(iceLine - 0.02, iceLine + 0.04, al) * lm, clamp(sheet, 0.0, 1.0));\n' +
       '    vec3 hv = normalize(L - rd);\n' +
       '    vec3 sea = mix(vec3(0.01, 0.05, 0.14), vec3(0.02, 0.12, 0.25), fbm3(q * 6.0)) * (0.03 + dif) + vec3(1.0, 0.92, 0.8) * pow(max(dot(n, hv), 0.0), 140.0) * dif * 1.2;\n' +
       '    vec3 c = mix(sea, ground * (0.03 + dif), lm);\n' +
@@ -208,58 +269,84 @@
       '    c = mix(c, vec3(1.0) * (0.04 + dif * 1.05), cl * 0.9);\n' +
       '    float night = smoothstep(0.05, -0.15, dot(n, L)); c += vec3(1.0, 0.65, 0.3) * night * lm * (1.0 - desert) * smoothstep(0.72, 0.45, al) * step(0.82, noise(q * 90.0)) * smoothstep(0.55, 0.78, noise(q * 7.0)) * (1.0 - cl) * 1.4;\n' +
       '    c += vec3(0.3, 0.55, 1.0) * pow(1.0 - mu, 3.0) * (0.25 + dif) * 0.9;\n' +
-      '    col = c * (1.0 - shade * 0.01 * 6.0); }\n' +                                                     // the shade, exaggerated six times so it can be seen
+      '    col = c * (1.0 - shade * 0.01 * 6.0); }\n' +
       '  if (b > 0.0 && d > 1.0) col += vec3(0.3, 0.55, 1.0) * exp(-(d - 1.0) * 26.0) * 0.8 * max(dot(normalize(ro + rd * b), L) + 0.3, 0.0);\n' +
       '  o = vec4(tone(col * 1.1), 1.0); }',
     vert: VPTS + 'uniform float shade, N;\n' +
-      // the shade: a cloud of thin films far sunward (drawn much closer than the real 1.5 million km)
       'void main(){ float id = float(gl_VertexID); if (id / N > shade / 2.0) { gl_Position = vec4(2, 2, 2, 1); gl_PointSize = 0.0; vC = vec4(0); return; }\n' +
       '  vec3 L = normalize(vec3(-0.9, 0.18, -0.4)); vec3 u = normalize(cross(L, vec3(0, 1, 0))), w = cross(u, L);\n' +
-      '  float a = h1(id * 1.3) * 6.2832, r = sqrt(h1(id * 2.9)) * 0.75; vec3 p = L * 4.2 + (u * cos(a) + w * sin(a)) * r + L * (h1(id * 4.4) - 0.5) * 0.1;\n' +
+      '  float a = h1(id * 1.3) * 6.2832, r = sqrt(h1(id * 2.9)) * 0.5; vec3 p = L * 4.2 + (u * cos(a) + w * sin(a)) * r + L * (h1(id * 4.4) - 0.5) * 1.6;\n' +   // a long cloud along the Sun line, as in the design
       '  if (!place(p, 3.0)) { vC = vec4(0); return; } float tw = 0.5 + 0.5 * sin(t * 2.0 + id);\n' +
       '  vC = vec4(vec3(0.6, 0.75, 1.0) * (0.35 + 0.65 * tw), 0.7); }',
     tick: function (v) {
-      var ppm = 427 - (427 - 300) * smooth(v.y), F = 5.35 * Math.log(ppm / 280) - 1361 * 0.7 / 4 * v.shade / 100, dT = 0.81 * F;
+      var ppm = 427 - (427 - 300) * smooth(v.y), Fs = 1361 * 0.7 / 4 * v.shade / 100, F = 5.35 * Math.log(ppm / 280) - Fs, dT = 0.81 * F;
       return { 'Year': String(2026 + Math.round(v.y * 100)), 'Carbon dioxide': ppm.toFixed(0) + ' ppm', 'Warming, at equilibrium': [(dT >= 0 ? '+' : '') + dT.toFixed(2) + ' °C', dT > 1.5],
-               'Carbon taken back': fmtBig((427 - ppm) * 7.8 * 1e9) + ' t CO₂', 'Shade at L1': v.shade.toFixed(2) + '% of sunlight' };
+               'Carbon taken back': fmtBig((427 - ppm) * 7.8 * 1e9) + ' t CO₂', 'Shade at L1': v.shade.toFixed(2) + '% of sunlight', 'The shade’s forcing': '−' + Fs.toFixed(2) + ' W/m²' };
+    },
+    labels: function (v, st) {
+      var out = [{ p: body(EARTH_TILT, st.spin, 64.04, -21.4), t: 'CarbFix, Iceland', s: 'CO₂ turned to stone in basalt', surf: true, red: true },
+        { p: body(EARTH_TILT, st.spin, 74, -41), t: 'Greenland ice sheet', s: '1.7 million km²', surf: true },
+        { p: body(EARTH_TILT, st.spin, -80, 30), t: 'Antarctic ice sheet', s: '14 million km²', surf: true }];
+      // the sea-ice edge, labelled on whichever meridian faces the viewer
+      var ice = smooth(v.y), latI = (0.8 - 0.1 * ice + 0.08) * 90, cam = st.cam, bq = rY(st.spin, rZ(-EARTH_TILT, norm(cam))), lon = -Math.atan2(bq[0], -bq[2]) * 180 / Math.PI;
+      out.push({ p: body(EARTH_TILT, st.spin, latI, lon), t: 'Sea-ice edge', s: 'about ' + Math.round(latI) + '° N', surf: true, small: true });
+      if (v.shade > 0.02) out.push({ p: sc3(SUNDIR, 4.2), t: 'The shade at L1', s: 'drawn at 4 Earth radii; really 235 (1.5 million km)', red: true });
+      return out;
     }
   };
 
+  // Europa keeps one face to Jupiter. Sub-Jupiter point (0 N, 0 E) turned towards it; the Sun goes round once an orbit, 3.55 days
+  var J_DIR = norm([-0.42, 0.06, -0.9]), J_YAW = Math.atan2(-J_DIR[0], -J_DIR[2]), J_DIST = 430, J_R = 44.8;   // Europa radii: Jupiter 71,492 km at 671,100 km
+  var EUROPA_FEATURES = [['Conamara Chaos', 9.7, 86.3, 'ice broken into rafts: thin shell, warm below'], ['Pwyll crater', -25.2, 88.6, 'a young crater with bright rays'],
+    ['Thera Macula', -46.7, 182.0, 'dark chaos, possibly over a lake in the ice'], ['Sub-Jupiter point', 0, 0, 'Jupiter stands overhead here, always']];
   S.europa = {
-    cam: { yaw: 0.9, pitch: 0.12, dist: 3.4, min: 1.6, max: 9 },
-    read: ['Ice above the town', 'Ocean below', 'Radiation on the surface', 'Gravity', 'Surface'],
+    cam: { yaw: -0.15, pitch: 0.12, dist: 3.4, min: 1.6, max: 9 },
+    read: ['Ice above the town', 'Ocean below', 'Radiation on the surface', 'Europa’s day', 'Light at the town'],
     ctl: [{ type: 'range', key: 'ice', label: 'Ice shell', min: 15, max: 25, step: 0.5, value: 20, fmt: function (v) { return v.toFixed(1) + ' km'; } },
           { type: 'range', key: 'town', label: 'Town depth', min: 0, max: 1, step: 0.001, value: 1, fmt: function (v) { return v < 0.02 ? 'on the ice' : (v > 0.98 ? 'at the ocean' : Math.round(v * 100) + '% down'); } },
-          { type: 'range', key: 'spd', label: 'Spin', min: 0, max: 4, step: 0.05, value: 1, fmt: function (v) { return v.toFixed(2) + '×'; } }],
-    frag: COMMON + 'uniform float spin;\n' +
-      'void main(){ vec3 rd = rayDir(gl_FragCoord.xy), ro = cam; vec3 L = normalize(vec3(0.7, 0.2, 0.68));\n' +
+          { type: 'range', key: 'spd', label: 'Time', min: 0, max: 4, step: 0.05, value: 1, fmt: function (v) { return v.toFixed(2) + '×'; } },
+          { type: 'toggle', key: 'lab', label: 'Labels', value: true }],
+    frag: COMMON + 'uniform float sunph; uniform vec3 jdir; uniform float jyaw;\n' +
+      'void main(){ vec3 rd = rayDir(gl_FragCoord.xy), ro = cam; vec3 L = rotY(jyaw + sunph) * vec3(0.0, 0.06, 1.0); L = normalize(L);\n' +
       '  vec3 col = stars(rd) * vec3(0.85, 0.9, 1.0);\n' +
-      // Jupiter, behind
-      '  vec3 JC = vec3(-9.0, 2.2, -16.0); vec2 hj = sph(ro, rd, JC, 7.0);\n' +
+      '  vec3 JC = jdir * 430.0; vec2 hj = sph(ro, rd, JC, 44.8);\n' +
       '  if (hj.x > 0.0) { vec3 n = normalize(ro + rd * hj.x - JC); vec3 q = rotY(t * 0.01) * n; float la = q.y + 0.03 * fbm(q * 6.0 + vec3(t * 0.01, 0, 0));\n' +
       '    float band = sin(la * 26.0) * 0.5 + 0.5; vec3 jc = mix(vec3(0.62, 0.45, 0.3), vec3(0.92, 0.85, 0.72), band); jc = mix(jc, vec3(0.75, 0.6, 0.45), fbm(q * 12.0) * 0.5);\n' +
-      '    vec2 g = vec2(atan(q.x, q.z) - 0.6, (q.y + 0.38) * 2.6); jc = mix(jc, vec3(0.75, 0.3, 0.18), smoothstep(0.14, 0.08, length(g)) * 0.8);\n' +   // the Great Red Spot
-      '    float dif = max(dot(n, L), 0.0); col = jc * (0.02 + dif) * 1.1 + vec3(0.9, 0.7, 0.5) * pow(1.0 - max(dot(n, -rd), 0.0), 4.0) * dif * 0.3; }\n' +
+      '    vec2 g = vec2(atan(q.x, q.z) - 0.6, (q.y + 0.38) * 2.6); jc = mix(jc, vec3(0.75, 0.3, 0.18), smoothstep(0.14, 0.08, length(g)) * 0.8);\n' +
+      '    float dif = max(dot(n, L), 0.0); col = jc * (0.01 + dif) * 1.1; }\n' +   // Jupiter in phase: lit by the same Sun
       '  vec2 h = sph(ro, rd, vec3(0), 1.0);\n' +
-      '  if (h.x > 0.0) { vec3 p = ro + rd * h.x, n = normalize(p), q = rotY(spin) * n; float dif = max(dot(n, L), 0.0), mu = max(dot(n, -rd), 0.0);\n' +
+      '  if (h.x > 0.0) { vec3 p = ro + rd * h.x, n = normalize(p), q = rotY(-jyaw) * n; float mu = max(dot(n, -rd), 0.0);\n' +
+      '    float lit = sph(p + n * 0.001, L, JC, 44.8).x > 0.0 ? 0.0 : 1.0;\n' +                                // eclipse: in Jupiter’s shadow once an orbit
+      '    float dif = max(dot(n, L), 0.0) * lit;\n' +
       '    vec3 ice = mix(vec3(0.82, 0.85, 0.9), vec3(0.72, 0.6, 0.5), smoothstep(0.45, 0.75, fbm(q * 3.0)));\n' +
-      '    float lin = 0.0; for (int k = 0; k < 22; k++){ float fk = float(k); vec3 ax = normalize(vec3(h1(fk * 3.1) - 0.5, h1(fk * 5.7) - 0.5, h1(fk * 7.3) - 0.5));\n' +   // the lineae: long arcs of cracked ridge, each a wavering great circle broken in places
-    '      float dd = abs(dot(q, ax) + 0.05 * (fbm3(q * 2.5 + fk) - 0.5)); float w = 0.003 + 0.007 * h1(fk * 9.1);\n' +
-    '      float on = smoothstep(0.3, 0.46, fbm3(q * 1.3 + fk * 4.0)); lin = max(lin, (smoothstep(w, 0.0, dd) * 0.9 + smoothstep(w * 2.6, w, dd) * 0.25) * on); }\n' +
-      '    float chaos = smoothstep(0.62, 0.7, fbm(q * 5.0 + 9.0));\n' +
-      '    ice = mix(ice, vec3(0.42, 0.2, 0.1), min(1.0, lin * 1.1)); ice = mix(ice, vec3(0.55, 0.38, 0.28), chaos * 0.6);\n' +
-      '    vec3 c = ice * (0.02 + dif) + vec3(0.9, 0.95, 1.0) * pow(max(dot(n, normalize(L - rd)), 0.0), 40.0) * dif * 0.15;\n' +
-      '    vec3 site = normalize(vec3(0.3, 0.25, 0.92)); float ds = length(q - site);\n' +                       // the town: its shafts glow through the ice at night
-      '    float night = smoothstep(0.1, -0.1, dot(n, L));\n' +
+      '    float lin = 0.0; for (int k = 0; k < 22; k++){ float fk = float(k); vec3 ax = normalize(vec3(h1(fk * 3.1) - 0.5, h1(fk * 5.7) - 0.5, h1(fk * 7.3) - 0.5));\n' +
+      '      float dd = abs(dot(q, ax) + 0.05 * (fbm3(q * 2.5 + fk) - 0.5)); float w = 0.003 + 0.007 * h1(fk * 9.1);\n' +
+      '      float on = smoothstep(0.3, 0.46, fbm3(q * 1.3 + fk * 4.0)); lin = max(lin, (smoothstep(w, 0.0, dd) * 0.9 + smoothstep(w * 2.6, w, dd) * 0.25) * on); }\n' +
+      '    float chaos = smoothstep(0.62, 0.7, fbm(q * 5.0 + 9.0)) + smoothstep(0.16, 0.08, length(q - ll(9.7, 86.3))) * smoothstep(0.4, 0.55, fbm(q * 18.0));\n' +   // Conamara Chaos
+      '    ice = mix(ice, vec3(0.42, 0.2, 0.1), min(1.0, lin * 1.1)); ice = mix(ice, vec3(0.55, 0.38, 0.28), clamp(chaos, 0.0, 1.0) * 0.6);\n' +
+      '    ice = mix(ice, vec3(0.3, 0.18, 0.12), smoothstep(0.09, 0.05, length(q - ll(-46.7, 182.0))) * 0.7);\n' +           // Thera Macula
+      '    float pw = length(q - ll(-25.2, 88.6)); ice = mix(ice, vec3(0.97, 0.98, 1.0), smoothstep(0.03, 0.0, pw) + smoothstep(0.012, 0.0, abs(fract(atan(q.y + 0.42, q.x) * 3.0) - 0.5) * pw) * smoothstep(0.35, 0.03, pw) * 0.6);\n' +   // Pwyll and its rays
+      '    vec3 c = ice * (0.012 + dif) + vec3(0.9, 0.95, 1.0) * pow(max(dot(n, normalize(L - rd)), 0.0), 40.0) * dif * 0.15;\n' +
+      '    c += ice * vec3(0.9, 0.75, 0.6) * max(dot(n, jdir), 0.0) * 0.035;\n' +                                // Jupiter-shine on the near side
+      '    vec3 site = ll(5.0, 80.0); float ds = length(q - site), night = 1.0 - smoothstep(-0.1, 0.1, dot(n, L) * lit);\n' +
       '    c += vec3(1.0, 0.25, 0.18) * (smoothstep(0.02, 0.0, ds) * 3.0 + exp(-ds * 60.0) * 0.6) * (0.3 + night);\n' +
       '    c += vec3(1.0, 0.6, 0.3) * night * step(0.86, noise(q * 160.0)) * smoothstep(0.08, 0.0, ds) * 2.0;\n' +
-      '    col = c + vec3(0.5, 0.6, 0.8) * pow(1.0 - mu, 5.0) * 0.08; }\n' +
+      '    col = c + vec3(0.5, 0.6, 0.8) * pow(1.0 - mu, 5.0) * 0.06; }\n' +
       '  o = vec4(tone(col * 1.2), 1.0); }',
-    tick: function (v) {
-      var above = v.ice * v.town;
+    uniforms: function (gl, P, st) { gl.uniform1f(P.u('sunph'), st.days / 3.551 * 6.2832); gl.uniform3fv(P.u('jdir'), J_DIR); gl.uniform1f(P.u('jyaw'), J_YAW); },
+    tick: function (v, st) {
+      var above = v.ice * v.town, ph = (st.days / 3.551) % 1;
+      var site = rY(J_YAW, ll(5, 80)), L = norm(rY(J_YAW + ph * 6.2832, [0, 0.06, 1])), sun = site[0] * L[0] + site[1] * L[1] + site[2] * L[2];
+      var ecl = Math.abs(ph - 0.5) < 0.0225;   // behind Jupiter for about 2.6 hours of each 85-hour orbit
       return { 'Ice above the town': above < 0.05 ? 'none: on the surface' : above.toFixed(1) + ' km', 'Ocean below': 'about 100 km deep',
                'Radiation on the surface': [above < 0.01 ? '≈ 5.4 Sv a day: deadly in hours' : 'shut out by the ice', above < 0.01],
-               'Gravity': '0.13 g', 'Surface': '−160 °C' };
+               'Europa’s day': 'day ' + (ph * 3.551).toFixed(2) + ' of 3.55', 'Light at the town': ecl ? ['eclipse: in Jupiter’s shadow', true] : (sun > 0 ? 'sunlit' : 'night, Jupiter overhead') };
+    },
+    labels: function (v, st) {
+      var out = EUROPA_FEATURES.map(function (f) { return { p: rY(J_YAW, ll(f[1], f[2])), t: f[0], s: f[3], surf: true }; });
+      out.push({ p: rY(J_YAW, ll(5, 80)), t: 'The town', s: 'under the ice beside Conamara, where the shell may be thin', surf: true, red: true });
+      out.push({ p: sc3(J_DIR, J_DIST - J_R * 0.2).map(function (x, i) { return x + [0, J_R * 1.05, 0][i]; }), t: 'Jupiter', s: '671,100 km away · 12° across the sky' });
+      return out;
     },
     section: true
   };
@@ -268,7 +355,8 @@
     cam: { yaw: 2.86, pitch: 0.16, dist: 3.0, min: 1.4, max: 12 },
     read: ['Speed', 'To Proxima Centauri', 'To the galaxy’s centre', 'To Andromeda', 'Felt on board'],
     ctl: [{ type: 'range', key: 'v', label: 'Speed', min: -1, max: 3.5, step: 0.01, value: 1, fmt: function (v) { var c = Math.pow(10, v); return (c < 1 ? c.toFixed(2) : fmtBig(c)) + ' c'; } },
-          { type: 'range', key: 'spd', label: 'Time', min: 0, max: 3, step: 0.05, value: 1, fmt: function (v) { return v.toFixed(2) + '×'; } }],
+          { type: 'range', key: 'spd', label: 'Time', min: 0, max: 3, step: 0.05, value: 1, fmt: function (v) { return v.toFixed(2) + '×'; } },
+          { type: 'toggle', key: 'lab', label: 'Labels', value: true }],
     frag: COMMON + 'uniform float v;\n' +
       'float sdE(vec3 p, vec3 r){ float k0 = length(p / r), k1 = length(p / (r * r)); return k0 * (k0 - 1.0) / k1; }\n' +
       'float sdT(vec3 p, vec2 t){ vec2 q = vec2(length(p.xy) - t.x, p.z); return length(q) - t.y; }\n' +
@@ -308,8 +396,16 @@
       var c = Math.pow(10, v.v), ly = function (d) { return fmtT(d / c); };
       return { 'Speed': [(c < 1 ? c.toFixed(2) : fmtBig(c)) + ' × light', c > 1], 'To Proxima Centauri': ly(4.24), 'To the galaxy’s centre': ly(26000),
                'To Andromeda': ly(2.5e6), 'Felt on board': c > 1 ? 'nothing: the ship sits still in its bubble' : 'ordinary flight' };
+    },
+    labels: function (v) {
+      var on = v.v > 0;
+      return [{ p: [0, 0, 1.8], t: on ? 'Space contracts ahead' : 'Bubble at rest', s: on ? 'θ < 0: the stars ahead crowd in, blue-shifted' : 'below light speed the drive is off', red: false },
+              { p: [0, 0, -1.8], t: on ? 'Space expands behind' : '', s: on ? 'θ > 0: what is left behind falls away, red-shifted' : '', red: true },
+              { p: [0, 1.72, 0], t: 'The bubble wall', s: 'where the negative energy has to be, a ring round the ship', red: true },
+              { p: [0, 0.14, 0.3], t: 'The ship', s: 'in flat space inside: no acceleration felt', small: true }];
     }
   };
+
   function fmtT(y) { if (y < 1 / 365.25 / 24) return Math.max(1, Math.round(y * 365.25 * 24 * 60)) + ' minutes'; if (y < 2 / 365.25) return (y * 365.25 * 24).toFixed(1) + ' hours'; if (y < 1) return Math.round(y * 365.25) + ' days'; return (y < 10 ? y.toFixed(1) : fmtBig(y)) + ' years'; }
 
   // ---------------------------------------------------------------- helpers
@@ -395,23 +491,45 @@
       var im = new Image(); im.onload = function () { gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); }; im.src = sc.tex; }
     var ins = instrument(fig, sc), v = ins.v;
+    // labels: names and figures pinned to the bodies in the scene, redrawn each frame from the same camera
+    var wrap = cv.parentNode, lab = document.createElement('div'); lab.className = 'fx-lab'; lab.setAttribute('aria-hidden', 'true'); wrap.appendChild(lab);
+    var labEls = [];
+    function drawLabels(items, pos, f, r, u, tanf) {
+      var cw = cv.clientWidth, ch = cv.clientHeight, asp = cw / ch, n = 0;
+      if (v.lab !== false) items.forEach(function (it) {
+        if (!it.t) return;
+        var p = it.p, d = [p[0] - pos[0], p[1] - pos[1], p[2] - pos[2]], z = d[0] * f[0] + d[1] * f[1] + d[2] * f[2]; if (z < 0.05) return;
+        if (it.surf) { var nl = Math.hypot(p[0], p[1], p[2]) || 1, vv = norm([-d[0], -d[1], -d[2]]); if ((p[0] * vv[0] + p[1] * vv[1] + p[2] * vv[2]) / nl < 0.12) return; }
+        var x = (d[0] * r[0] + d[1] * r[1] + d[2] * r[2]) / (z * tanf * asp), y = (d[0] * u[0] + d[1] * u[1] + d[2] * u[2]) / (z * tanf);
+        var X = (x * 0.5 + 0.5) * cw, Y = (0.5 - y * 0.5) * ch; if (X < 4 || Y < 4 || X > cw - 4 || Y > ch - 4) return;
+        var el = labEls[n] || (labEls[n] = lab.appendChild(document.createElement('div')));
+        var key = it.t + '|' + (it.s || '') + '|' + (it.red ? 1 : 0) + (it.small ? 1 : 0);
+        if (el._k !== key) { el._k = key; el.innerHTML = '<i></i><span><b>' + it.t + '</b>' + (it.s ? '<small>' + it.s + '</small>' : '') + '</span>'; }
+        el.className = 'fx-l' + (it.red ? ' r' : '') + (it.small ? ' sm' : '') + (X > cw - 250 ? ' lt' : '');
+        el.style.transform = 'translate(' + X.toFixed(1) + 'px,' + Y.toFixed(1) + 'px)'; el.style.display = ''; n++;
+      });
+      for (var k = n; k < labEls.length; k++) labEls[k].style.display = 'none';
+    }
+    var lastReal = !!v.real;
     var sec = sc.section ? fig.querySelector('canvas.fx-sec') : null;
     var c = { yaw: sc.cam.yaw, pitch: sc.cam.pitch, dist: sc.cam.dist }, tc = { yaw: c.yaw, pitch: c.pitch, dist: c.dist };
     var drag = null;
     cv.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, y: e.clientY }; cv.setPointerCapture(e.pointerId); idle = 0; });
     cv.addEventListener('pointermove', function (e) { if (!drag) return; tc.yaw -= (e.clientX - drag.x) * 0.006; tc.pitch = Math.max(-1.3, Math.min(1.3, tc.pitch + (e.clientY - drag.y) * 0.005)); drag.x = e.clientX; drag.y = e.clientY; });
     cv.addEventListener('pointerup', function () { drag = null; });
-    cv.addEventListener('wheel', function (e) { if (!e.ctrlKey && !fig.matches(':hover')) return; e.preventDefault(); tc.dist = Math.max(sc.cam.min, Math.min(sc.cam.max, tc.dist * Math.exp(e.deltaY * 0.0012))); }, { passive: false });
+    cv.addEventListener('wheel', function (e) { if (!e.ctrlKey && !fig.matches(':hover')) return; e.preventDefault(); var lm = v.real && sc.camReal ? sc.camReal : sc.cam; tc.dist = Math.max(lm.min, Math.min(lm.max, tc.dist * Math.exp(e.deltaY * 0.0012))); }, { passive: false });
     var W = 0, H = 0;
     function size() { var r = cv.getBoundingClientRect(), d = Math.min(1.75, devicePixelRatio || 1); var px = r.width * r.height * d * d, k = px > 2.4e6 ? Math.sqrt(2.4e6 / px) : 1; W = Math.max(2, r.width * d * k | 0); H = Math.max(2, r.height * d * k | 0); cv.width = W; cv.height = H;
       if (sec) { var rs = sec.getBoundingClientRect(); sec.width = rs.width * d | 0; sec.height = rs.height * d | 0; } }
     size(); addEventListener('resize', size);
-    var run = false, t = 0, spin = 0, yr = 0, last = 0, idle = 0;
+    var run = false, t = 0, spin = 0, yr = 0, days = 0, last = 0, idle = 0, labT = 0;
     function frame(now) {
       if (!run) return;
       var dt = Math.min(0.05, (now - (last || now)) / 1000); last = now; idle += dt;
       var spd = (v.spd == null ? 1 : v.spd) * (STILL ? 0.1 : 1);
-      t += dt * spd; spin += dt * 0.06 * spd; yr += dt * 0.18 * spd;
+      t += dt * spd; spin += dt * 0.06 * spd; yr += dt * 0.18 * spd; days += dt * 0.06 * spd;
+      var lim = v.real && sc.camReal ? sc.camReal : sc.cam;
+      if (!!v.real !== lastReal) { lastReal = !!v.real; tc.dist = lim.dist; }
       if (!drag && idle > 4 && !STILL) tc.yaw += dt * 0.025;   // a slow turn when left alone
       c.yaw += (tc.yaw - c.yaw) * 0.12; c.pitch += (tc.pitch - c.pitch) * 0.12; c.dist += (tc.dist - c.dist) * 0.12;
       var cp = Math.cos(c.pitch), pos = [c.dist * cp * Math.sin(c.yaw), c.dist * Math.sin(c.pitch), c.dist * cp * Math.cos(c.yaw)];
@@ -422,6 +540,8 @@
         gl.uniform1f(p.u('spin'), spin); gl.uniform1f(p.u('yr'), yr); if (sc.N) gl.uniform1f(p.u('N'), sc.N); }
       gl.disable(gl.BLEND); common(P); if (tex) { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(P.u('land'), 0); }
       gl.uniform1f(P.u('towns'), v.towns ? 1 : 0);
+      var st = { t: t, spin: spin, yr: yr, days: days, cam: pos };
+      if (sc.uniforms) sc.uniforms(gl, P, st);
       gl.bindVertexArray(vao); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       if (Q) {
         gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); common(Q);
@@ -429,7 +549,8 @@
         if (name === 'belt') { var NA = 40000, sh = ships(v.rate); gl.uniform1f(Q.u('NA'), NA); gl.uniform1f(Q.u('ships'), sh); n = NA + sh * 10; }
         gl.bindVertexArray(empty); gl.drawArrays(gl.POINTS, 0, n);
       }
-      ins.set(sc.tick(v));
+      ins.set(sc.tick(v, st));
+      if (sc.labels && now - labT > 33) { labT = now; drawLabels(sc.labels(v, st), pos, f, r, u, tanf); }
       if (sec) section(sec, v);
       requestAnimationFrame(frame);
     }
