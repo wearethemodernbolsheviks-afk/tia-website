@@ -152,8 +152,23 @@
   var cv = $('ws-map'), ctx = cv.getContext('2d'), cw, ch, dpr, bg = document.createElement('canvas'), bctx = bg.getContext('2d');
   function P(lon, lat) { var q = ee(lon, lat); return [(q[0] + XM) / (2 * XM) * cw, (YM - q[1]) / (YM - YS) * ch]; }
   var t = 0, T0 = 1969 * 12, T1 = 2024 * 12 + 11, playing = false, last = 0, mmP = [];
-  var HW = { r: 0, c: [] }, HX = [], byIso = {}, hrx = 3, hry = 3, MX = 1;
+  var HW = { r: 0, c: [] }, HX = [], byIso = {}, BL = {}, hrx = 3, hry = 3, MX = 1;
   function hex(g, x, y) { g.beginPath(); for (var i = 0; i < 6; i++) { var a = Math.PI / 6 + i * Math.PI / 3, px = x + hrx * Math.cos(a), py = y + hry * Math.sin(a); i ? g.lineTo(px, py) : g.moveTo(px, py); } g.closePath(); }
+
+  // the world's real shapes (assets/worldiso.json, from the borders atlas): coasts and borders instead of hexagons
+  var WI = null;
+  fetch('/assets/worldiso.json').then(function (r) { return r.json(); }).then(function (w) { WI = w; if (cw) size(); }).catch(function () {});
+  function shapes(cellsByIso, landFill, onEach) {
+    var BLo = {}, land = new Path2D();
+    Object.keys(cellsByIso).forEach(function (iso) {
+      var rings = WI && WI[iso], p;
+      if (rings) { p = new Path2D(); rings.forEach(function (r) { for (var i = 0; i < r.length; i += 2) { var q = P(r[i] / 100, r[i + 1] / 100); i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1]); } p.closePath(); }); }
+      else if (window.TIABlobs) p = TIABlobs(cellsByIso[iso], hrx, hry, 0.62);
+      if (p) { BLo[iso] = p; land.addPath(p); }
+    });
+    if (WI) Object.keys(WI).forEach(function (iso) { if (!cellsByIso[iso]) { var p = new Path2D(); WI[iso].forEach(function (r) { for (var i = 0; i < r.length; i += 2) { var q = P(r[i] / 100, r[i + 1] / 100); i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1]); } p.closePath(); }); land.addPath(p); } });
+    return { by: BLo, land: land };
+  }
   function size() {
     var r = cv.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1); cw = r.width; ch = r.height;
     cv.width = cw * dpr; cv.height = ch * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -162,8 +177,10 @@
     HX = HW.c.map(function (h) { return [(h[0] + XM) / (2 * XM) * cw, (YM - h[1]) / (YM - YS) * ch, h[2]]; });
     hrx = HW.r / (2 * XM) * cw * .94; hry = HW.r / (YM - YS) * ch * .94; byIso = {};
     HX.forEach(function (h) { (byIso[h[2]] = byIso[h[2]] || []).push(h); });
-    bctx.fillStyle = '#1A1010';
-    HX.forEach(function (h) { hex(bctx, h[0], h[1]); bctx.fill(); });
+    bctx.fillStyle = '#2A1B18';
+    // smooth land and smooth countries, traced from the cells (blobs.js); hexagons only if that script is missing
+    var SH = shapes(byIso); BL = SH.by;
+    bctx.fill(SH.land, 'evenodd'); bctx.strokeStyle = 'rgba(0,0,0,.55)'; bctx.lineWidth = 0.6; Object.keys(BL).forEach(function (k) { bctx.stroke(BL[k]); });
     C.forEach(function (c) { c.p = P(c.lo, c.la); });
     mmP = W.mm.map(function (m) { return P(m[1], m[2]); });
     paint();
@@ -172,12 +189,12 @@
   function paint() {
     ctx.clearRect(0, 0, cw, ch); ctx.drawImage(bg, 0, 0, cw, ch);
     var y = Math.floor(t / 12), sy = String(y), tot = 0, n = 0, pr = 0, ph = (t % 12) / 12;
-    // each country's hexagons light up with the number of workers on strike that year (log scale)
+    // each country lights up with the number of workers on strike that year (log scale)
     C.forEach(function (c) {
       var v = c.s[sy]; if (!v || !v[0]) return; tot += v[0]; n++;
       var f = Math.log(1 + v[0]) / Math.log(1 + MX), cells = byIso[c.iso] || [], pul = reduce ? 0 : .12 * Math.sin((ph + (c.la + 90) / 180) * 6.283);
       ctx.fillStyle = 'rgba(255,' + Math.round(42 + 150 * f * f) + ',' + Math.round(42 + 60 * f * f * f) + ',' + Math.min(1, .3 + .7 * f + pul).toFixed(2) + ')';
-      cells.forEach(function (h) { hex(ctx, h[0], h[1]); ctx.fill(); });
+      if (BL[c.iso]) ctx.fill(BL[c.iso], 'evenodd'); else cells.forEach(function (h) { hex(ctx, h[0], h[1]); ctx.fill(); });
     });
     ctx.globalCompositeOperation = 'lighter';
     for (var i = 0; i < W.mm.length; i++) {

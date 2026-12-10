@@ -51,7 +51,8 @@
     if (a && playing && !stepped) { ss(POS, String(a.currentTime)); ss(AT, String(Date.now())); ss(LIVE, '1'); } else ss(LIVE, null);
   });
   // it was playing on the page before: carry straight on (if the browser refuses, the next click or key starts it)
-  if (ss(LIVE) === '1' && pref() !== 'off' && !saveData) play(700);
+  // no fade-in when carrying on: it should sound as if it never stopped
+  if (ss(LIVE) === '1' && pref() !== 'off' && !saveData) { ensure(); a.volume = VOL; play(60); }
   ui();
   // the level of the music, for anything on the page that wants to move with it (cine.js), and the audio context for its
   // interface sounds. The track is only routed through Web Audio after a click or key on this page: a context made without

@@ -534,8 +534,11 @@ html .dk-nav .dk-nr a.dk-get::after, html .dk-nav .dk-nr a.dk-get::before { cont
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; } }
 
+/* seven sections in the Classic header: tighter on narrower screens */
+@media (min-width: 981px) and (max-width: 1320px) { .dk-nl, .dk-nr { gap: 14px; } .dk-nl a .n, .dk-nr a .n { display: none; } .dk-nl a, .dk-nr a { font-size: 13px; } .dk-find span, .dk-get span { display: none; } }
+
 /* the background music switch: a plain ruled box, like every other control; red when the music plays */
-.dk-snd { position: relative; display: inline-flex; align-items: center; gap: 9px; height: 38px; padding: 0 14px 0 12px;
+.dk-snd { white-space: nowrap; flex: none; position: relative; display: inline-flex; align-items: center; gap: 9px; height: 38px; padding: 0 14px 0 12px;
   border: 1px solid rgba(241,238,234,.45); border-radius: 0; background: #000; color: #E9E2DC; cursor: pointer;
   font: inherit; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; transition: color .2s, border-color .2s, background-color .2s; }
 .dk-snd:hover { border-color: #F1EEEA; color: #fff; }

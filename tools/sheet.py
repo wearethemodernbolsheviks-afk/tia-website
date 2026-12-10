@@ -647,9 +647,9 @@ def index_grid():
     from deco import SECTIONS
     out = ''
     for i, (name, href, blurb, subs) in enumerate(SECTIONS, 1):
-        li = ''.join(f'<li><a href="{h}">{n}</a></li>' for n, h in subs if not (len(subs) > 1 and h == href and n in ('Writers', 'Overview', 'The atlas', 'All of the lab', 'Writing')))
+        li = ''.join(f'<li><a href="{h}">{n}</a></li>' for n, h in subs if not (len(subs) > 1 and h == href and n in ('Writers', 'Overview', 'The atlas', 'All of the lab', 'Writing', 'All futures')))
         ck = {'Archive': 'marx-silhouette', 'Atlas': 'megastructure', 'Analysis': 'capitalism-ascii', 'Lab': 'black-hole', 'Act': 'grave-diggers',
-              'Dispatches': 'window-neon', 'About': 'imagined-meeting'}.get(name, 'red-fog')
+              'Dispatches': 'window-neon', 'About': 'imagined-meeting', 'Futures': 'window-earth'}.get(name, 'red-fog')
         out += (f'<div class="s-ixc"><i class="s-plx-card" aria-hidden="true" style="background-image:url({_gr(ck)})"></i><a class="s-ixh" href="{href}"><span class="s-bal">{i:02d}</span><b>{name}</b><small>{esc(blurb)}</small></a>'
                 f'{f"<ul>{li}</ul>" if len(subs) > 1 else ""}</div>')
     # after the last cell, filled by plates.css/js: the leftover of the last row shows a plate

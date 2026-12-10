@@ -605,3 +605,4 @@ html[data-theme="palantir"] .dk-ix li a[aria-current] { color: var(--red) !impor
   html[data-theme="palantir"] .dk-ix li a { padding: 9px 16px 9px 12px; font-size: 14px !important; }
 }
 html[data-theme="palantir"] .dk-ix-l { text-transform: uppercase !important; letter-spacing: 0.2em !important; }
+html:not([data-theme="palantir"]) .dk-ix { display: none !important; }   /* the index of sheets is Palantir only, at every width */

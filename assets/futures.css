@@ -1,0 +1,39 @@
+/* Futures: the megaproject simulations (futures.js) */
+.fx-page .fx { margin: 0 0 28px; }
+.fx-wrap { position: relative; height: clamp(420px, 72vh, 860px); background: #000; border: 1px solid var(--hair, rgba(241,238,234,.18)); overflow: hidden; }
+.fx-wrap.fx-two { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); }
+.fx-wrap canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.fx-wrap canvas:active { cursor: grabbing; }
+.fx-wrap .fx-sec { cursor: default; border-left: 1px solid var(--hair, rgba(241,238,234,.18)); }
+.fx-still { display: none; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.fx-nogl .fx-still { display: block; } .fx-nogl canvas { visibility: hidden; }
+.fx .s-ins { margin-bottom: 0; }
+.fx figcaption { margin-top: 12px; font: 400 15px/1.55 var(--serif, Georgia, serif); color: var(--mid, rgba(241,238,234,.65)); max-width: 90ch; }
+.fx figcaption b { font: 400 11px/1 var(--mono, monospace); letter-spacing: .14em; text-transform: uppercase; color: var(--red, #FF2A2A); margin-right: 8px; font-weight: 400; }
+.fx-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; background: var(--hair, rgba(241,238,234,.18)); border: 1px solid var(--hair, rgba(241,238,234,.18)); margin: 0 0 40px; }
+.fx-facts div { background: #000; padding: 16px 18px; }
+.fx-facts span { display: block; font: 400 11px/1.2 var(--mono, monospace); letter-spacing: .12em; text-transform: uppercase; color: var(--mid, rgba(241,238,234,.6)); }
+.fx-facts b { display: block; margin-top: 8px; font: 400 20px/1.2 var(--mono, monospace); color: var(--ink, #F1EEEA); font-weight: 400; }
+.fx-sec-t { margin: 0 0 34px; max-width: 78ch; }
+.fx-sec-t p { font: 400 18px/1.65 var(--serif, Georgia, serif); color: var(--pen, rgba(241,238,234,.88)); margin: 12px 0 0; }
+.fx-more { margin-top: 56px; }
+.fx-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; background: var(--hair, rgba(241,238,234,.18)); border: 1px solid var(--hair, rgba(241,238,234,.18)); margin-top: 16px; }
+.fx-cards a { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; background: #000; color: var(--ink, #F1EEEA); text-decoration: none; }
+.fx-cards img, .fx-big img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .8; transition: opacity .3s, transform .8s cubic-bezier(.2,.8,.2,1); }
+.fx-cards a:hover img, .fx-big:hover img { opacity: 1; transform: scale(1.04); }
+.fx-cards span { position: absolute; left: 14px; bottom: 12px; font: 400 15px/1.2 var(--mono, monospace); text-shadow: 0 0 8px #000; }
+.fx-cards small, .fx-t small { display: block; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--red, #FF2A2A); margin-bottom: 4px; }
+.fx-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1px; background: var(--hair, rgba(241,238,234,.18)); border: 1px solid var(--hair, rgba(241,238,234,.18)); }
+.fx-big { position: relative; display: block; min-height: 380px; overflow: hidden; background: #000; color: var(--ink, #F1EEEA); text-decoration: none; }
+.fx-big::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.92) 0%, rgba(0,0,0,.4) 45%, transparent 75%); pointer-events: none; }
+.fx-n { position: absolute; z-index: 2; left: 18px; top: 16px; font: 400 12px/1 var(--mono, monospace); letter-spacing: .14em; color: var(--mid, rgba(241,238,234,.7)); }
+.fx-t { position: absolute; z-index: 2; left: 18px; right: 18px; bottom: 18px; }
+.fx-t b { display: block; font: 400 26px/1.1 var(--disp, Monogrid, var(--mono, monospace)); font-weight: 400; }
+.fx-t em { display: block; margin-top: 10px; font: 400 15px/1.5 var(--serif, Georgia, serif); font-style: normal; color: var(--pen, rgba(241,238,234,.85)); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.fx-big:hover b { color: var(--red, #FF2A2A); }
+.fx-note { margin: 18px 0 40px; font: 400 14px/1.5 var(--serif, Georgia, serif); color: var(--mid, rgba(241,238,234,.6)); max-width: 80ch; }
+@media (max-width: 760px) {
+  .fx-wrap { height: 70vh; } .fx-wrap.fx-two { grid-template-columns: 1fr; grid-template-rows: 2fr 1fr; }
+  .fx-wrap .fx-sec { border-left: 0; border-top: 1px solid var(--hair, rgba(241,238,234,.18)); }
+  .fx-big { min-height: 300px; } .fx-t b { font-size: 22px; }
+}

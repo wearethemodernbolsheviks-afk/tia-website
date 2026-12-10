@@ -33,7 +33,8 @@ COL_C = {'the-programme': IVORY, 'marx-and-engels': '#FF2A2A', 'second-internati
          'lenin-and-october': '#FF6B3D', 'the-german-left': '#FF4FA3', 'the-communist-left': '#4DA3FF', 'beyond-europe': '#4CC96B', 'collected-works': '#E8C27A'}
 GAME_C = {'plan1': '#4CC96B', 'behind-jupiter': '#4DA3FF', 'wither': '#B48CFF'}
 NAV = [('I', 'Archive', '/archive/', RED), ('II', 'Atlas', '/atlas/', '#F2C14E'), ('III', 'Analysis', '/analysis/', '#FF6B3D'),
-       ('IV', 'Dispatches', '/dispatches/', '#34CFB0'), ('V', 'About', '/about/', '#EDE6DC')]
+       ('IV', 'Lab', '/lab/', '#B48CFF'), ('V', 'Act', '/safety/', '#FF4FA3'),
+       ('VI', 'Dispatches', '/dispatches/', '#34CFB0'), ('VII', 'About', '/about/', '#EDE6DC')]
 # every sheet on the site, by section: the index down the left under Communist Palantir, and the index on its home page
 SECTIONS = [
     ('Archive', '/archive/', 'Marx to the communist left, in full', [
@@ -49,6 +50,9 @@ SECTIONS = [
         ('All of the lab', '/lab/'), ('Cybersyn', '/experiments/cybersyn/'), ('PLAN/1', '/arcade/plan1/'), ('Behind Jupiter', '/arcade/behind-jupiter/'),
         ('Wither', '/arcade/wither/'), ('Whose line?', '/arcade/whose-line/'), ('Where would you have stood?', '/arcade/where-would-you-stand/'),
         ('Build a drone', '/experiments/drone/')]),
+    ('Futures', '/futures/', 'Megaprojects for a planned world', [
+        ('All futures', '/futures/'), ('The Dyson swarm', '/futures/dyson-swarm/'), ('Mining the asteroids', '/futures/asteroid-mining/'),
+        ('Terraforming Mars', '/futures/terraforming-mars/'), ('Repairing the Earth', '/futures/repairing-the-earth/'), ('A town under Europa', '/futures/europa/')]),
     ('Act', '/safety/', 'Tools for organising', [
         ('Going to a protest', '/safety/'), ('Samizdat press', '/press/'), ('Make a poster', '/make/'), ('Share a text offline', '/share/'),
         ('Read offline', '/offline/')]),
@@ -187,8 +191,8 @@ def header(active=None):
     def link(num, name, href, c):
         cur = ' aria-current="page"' if name == active else ''
         return f'<a href="{href}"{cur} style="--c: {c}">{dm()}<span class="n" aria-hidden="true">{num}</span>{name}</a>'
-    left = ''.join(link(*n) for n in NAV[:3])
-    right = ''.join(link(*n) for n in NAV[3:])
+    left = ''.join(link(*n) for n in NAV[:4])
+    right = ''.join(link(*n) for n in NAV[4:])
     search = ('<button type="button" class="dk-find" data-find aria-haspopup="dialog">'
               '<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2"/></svg>'
               '<span>Search</span><kbd>/</kbd></button>')
@@ -882,8 +886,11 @@ def pulsar_static(c=RED):
     return ''.join(out)
 
 SOUND_CSS = """
+/* seven sections in the Classic header: tighter on narrower screens */
+@media (min-width: 981px) and (max-width: 1320px) { .dk-nl, .dk-nr { gap: 14px; } .dk-nl a .n, .dk-nr a .n { display: none; } .dk-nl a, .dk-nr a { font-size: 13px; } .dk-find span, .dk-get span { display: none; } }
+
 /* the background music switch: a plain ruled box, like every other control; red when the music plays */
-.dk-snd { position: relative; display: inline-flex; align-items: center; gap: 9px; height: 38px; padding: 0 14px 0 12px;
+.dk-snd { white-space: nowrap; flex: none; position: relative; display: inline-flex; align-items: center; gap: 9px; height: 38px; padding: 0 14px 0 12px;
   border: 1px solid rgba(241,238,234,.45); border-radius: 0; background: #000; color: #E9E2DC; cursor: pointer;
   font: inherit; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; transition: color .2s, border-color .2s, background-color .2s; }
 .dk-snd:hover { border-color: #F1EEEA; color: #fff; }

@@ -155,7 +155,7 @@ CAP_CSS = """
 .cp-hex { max-width: 900px; margin-top: 18px }
 .cp-hex svg { width: 100%; height: auto; display: block }
 .cp-hex svg text { font-family: 'JetBrains Mono', monospace; pointer-events: none }
-.cp-hex polygon:hover { stroke: #F2ECE4 }
+.cp-hex rect:hover { stroke: #F2ECE4; stroke-width: 1.5 }
 @media (max-width: 860px) { .cp-two { grid-template-columns: 1fr } }
 """
 
@@ -165,7 +165,7 @@ def _bn(v): return '$%.1f trillion' % (v / 1e12) if abs(v) >= 1e12 else '$%.0f b
 
 def _esc(s): return str(s).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
 
-# a hexagon tile map of the US: one hexagon per state, odd rows shifted half a cell
+# a tile map of the US: one square per state (the grid positions below)
 US_HEX = {'AK': (0, 0), 'ME': (0, 11), 'VT': (1, 9), 'NH': (1, 10),
           'WA': (2, 1), 'ID': (2, 2), 'MT': (2, 3), 'ND': (2, 4), 'MN': (2, 5), 'WI': (2, 6), 'MI': (2, 7), 'NY': (2, 9), 'MA': (2, 10), 'RI': (2, 11),
           'OR': (3, 1), 'NV': (3, 2), 'WY': (3, 3), 'SD': (3, 4), 'IA': (3, 5), 'IL': (3, 6), 'IN': (3, 7), 'OH': (3, 8), 'PA': (3, 9), 'NJ': (3, 10), 'CT': (3, 11),
@@ -190,7 +190,7 @@ def _money(v):
 
 
 def capital_hexmap():
-    """Net profit of the S&P 500 by the state of each company's head office, as a hexagon tile map (SVG)."""
+    """Net profit of the S&P 500 by the state of each company's head office, as a square tile map (SVG)."""
     import json, math, re
     from pathlib import Path
     d = json.loads((Path(__file__).resolve().parents[1] / 'assets' / 'spectre' / 'capital.json').read_text(encoding='utf-8'))
@@ -213,11 +213,10 @@ def capital_hexmap():
                 a[2], a[3] = n['n'], prof
     if not agg:
         return ''
-    R = 30; w = math.sqrt(3) * R; mx = max(max(v[1], 1) for v in agg.values())
+    S_ = 48; G_ = 4; mx = max(max(v[1], 1) for v in agg.values())   # a square tile map: one square per state
     cells = []
     for st, (r, c) in US_HEX.items():
-        cx = 20 + w / 2 + c * w + (w / 2 if r % 2 else 0); cy = 20 + R + r * 1.5 * R
-        pts = ' '.join(f'{cx + R * 0.96 * math.cos(math.radians(30 + 60 * i)):.1f},{cy + R * 0.96 * math.sin(math.radians(30 + 60 * i)):.1f}' for i in range(6))
+        cx = 20 + c * (S_ + G_) + S_ / 2; cy = 20 + r * (S_ + G_) + S_ / 2
         v = agg.get(st)
         if v and v[1] > 0:
             f = math.log(1 + v[1] / 1e9) / math.log(1 + mx / 1e9)
@@ -225,16 +224,16 @@ def capital_hexmap():
             tip = f'{st}: {v[0]} compan{"y" if v[0] == 1 else "ies"}, {_bn(v[1])} net profit' + (f'; biggest: {v[2]}' if v[2] else '')
         else:
             fill = '#161210'; tc = '#5E5450'; tip = f'{st}: no S&amp;P 500 head office' if not v else f'{st}: {v[0]} compan{"y" if v[0] == 1 else "ies"}, losses overall'
-        cells.append(f'<g><title>{_esc(tip)}</title><polygon points="{pts}" fill="{fill}" stroke="#000" stroke-width="1.5"/>'
+        cells.append(f'<g><title>{_esc(tip)}</title><rect x="{cx - S_ / 2:.1f}" y="{cy - S_ / 2:.1f}" width="{S_}" height="{S_}" fill="{fill}"/>'
                      f'<text x="{cx:.1f}" y="{cy + 4:.1f}" fill="{tc}" font-size="12" text-anchor="middle">{st}</text></g>')
-    Wd = 20 + 12.5 * w + 20; Hd = 20 + 2 * R + 7 * 1.5 * R + 20
+    Wd = 20 + 12 * (S_ + G_) + 20; Hd = 20 + 8 * (S_ + G_) + 20
     top = sorted(agg.items(), key=lambda kv: -kv[1][1])[:5]
     tot = sum(v[1] for v in agg.values() if v[1] > 0)
     lead = ', '.join(f'{st} {_bn(v[1])}' for st, v in top)
-    svg = (f'<svg viewBox="0 0 {Wd:.0f} {Hd:.0f}" role="img" aria-label="Hexagon map of the United States: net profit of S&amp;P 500 companies by head-office state">'
+    svg = (f'<svg viewBox="0 0 {Wd:.0f} {Hd:.0f}" role="img" aria-label="Tile map of the United States: net profit of S&amp;P 500 companies by head-office state">'
            + ''.join(cells) + '</svg>')
     return (f'<section class="dk-sec ab-wrap"><h2>Where the profit is booked</h2>'
-            f'<p class="sp-n">Each hexagon is a state. The brighter it is, the more profit the S&amp;P 500 companies based there reported in their last year (on a log scale). '
+            f'<p class="sp-n">Each square is a state. The brighter it is, the more profit the S&amp;P 500 companies based there reported in their last year (on a log scale). '
             f'The top five are {_esc(lead)}. This counts profit where the head office is, not where the work happens. A Texas oil major\'s wells and a California '
             f'phone maker\'s factories are mostly somewhere else, and that is rather the point. {abroad} of the companies are run from outside the US. Hover over a state for its figures.</p>'
             f'<div class="cp-hex">{svg}</div></section>')
@@ -402,7 +401,7 @@ def build_chokepoints_page(page, dm, ABOUT_CSS, _v, data):
 </div>"""
     out = page('Chokepoints · where a stoppage ripples furthest · TIA', 'Where world production can be stopped. For each industry in 44 economies, how much output goes missing down the line if it stops for a week, and in which countries.',
                '/spectre/chokepoints/', body, css=ABOUT_CSS + SP_CSS + CK_CSS, script=False, active='Analysis',
-               scripts=f'<script src="/assets/chokepoints.js?v={_v("assets/chokepoints.js")}" defer></script>\n')
+               scripts=f'<script src="/assets/blobs.js?v={_v("assets/blobs.js")}" defer></script><script src="/assets/chokepoints.js?v={_v("assets/chokepoints.js")}" defer></script>\n')
     d = ROOT / 'spectre' / 'chokepoints'; d.mkdir(parents=True, exist_ok=True)
     (d / 'index.html').write_text(out, encoding='utf-8')
 
@@ -542,7 +541,7 @@ def build_strikes_page(page, dm, ABOUT_CSS, _v, d, w):
 
     <section class="cs-box">
       <h2 class="dk-h2">The world on strike, 1969–2024</h2>
-      <p>Red is strikes: every country that reports them to the International Labour Organization, its hexagons brighter the more workers walked out that year. Gold sparks are labour protests aimed at governments, from 1990 to 2020: {nmm:,} of them in {nmmc} countries. Watch Italy's long seventies, Brazil and Spain at the end of their dictatorships, South Korea in 1987, Argentina that never really stops.</p>
+      <p>Red is strikes: every country that reports them to the International Labour Organization, brighter the more workers walked out that year. Gold sparks are labour protests aimed at governments, from 1990 to 2020: {nmm:,} of them in {nmmc} countries. Watch Italy's long seventies, Brazil and Spain at the end of their dictatorships, South Korea in 1987, Argentina that never really stops.</p>
       <div id="ws-stage" class="ws-stage">
         <canvas id="ws-map" aria-label="World map of strikes and labour protests by year"></canvas>
         <div class="cs-clock"><span>Year</span><b id="ws-yr">1969</b></div>
@@ -631,6 +630,6 @@ def build_strikes_page(page, dm, ABOUT_CSS, _v, d, w):
 </div>"""
     out = page('The class struggle monitor · Spectre · TIA', 'Strike figures for 127 countries since 1969 on a map you can play year by year, with labour protests, union membership, the wage share and a closer look at the US.',
                '/spectre/strikes/', body, css=ABOUT_CSS + SP_CSS + CK_CSS + CS_CSS, script=False, active='Analysis',
-               scripts=f'<script src="/assets/strikes.js?v={_v("assets/strikes.js")}" defer></script>\n')
+               scripts=f'<script src="/assets/blobs.js?v={_v("assets/blobs.js")}" defer></script><script src="/assets/strikes.js?v={_v("assets/strikes.js")}" defer></script>\n')
     dd = ROOT / 'spectre' / 'strikes'; dd.mkdir(parents=True, exist_ok=True)
     (dd / 'index.html').write_text(out, encoding='utf-8')

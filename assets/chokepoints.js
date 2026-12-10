@@ -8,7 +8,7 @@
   function bn(v) { return v >= 100 ? '$' + Math.round(v).toLocaleString() + ' bn' : v >= 1 ? '$' + v.toFixed(1) + ' bn' : '$' + Math.round(v * 1000).toLocaleString() + ' m'; }
   var D, ROWS = {}, RANK = {}, W, cur = null, land = [], t0 = performance.now(), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var PINK = '#FF4FA3', CYAN = '#7FE3FF';
-  var HW = { r: 0, c: [] }, HX = [], byIso = {}, hrx = 3, hry = 3;
+  var HW = { r: 0, c: [] }, HX = [], byIso = {}, BL = {}, hrx = 3, hry = 3;
   function hex(g, x, y, k) { k = k || 1; g.beginPath(); for (var i = 0; i < 6; i++) { var a = Math.PI / 6 + i * Math.PI / 3, px = x + hrx * k * Math.cos(a), py = y + hry * k * Math.sin(a); i ? g.lineTo(px, py) : g.moveTo(px, py); } g.closePath(); }
 
   // Equal Earth
@@ -27,6 +27,21 @@
     sc = Math.min(cw / (2 * XM), ch / (YM - YS)); ox = (cw - 2 * XM * sc) / 2; oy = (ch - (YM - YS) * sc) / 2;
     cv.width = cw * dpr; cv.height = ch * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); bake();
   }
+
+  // the world's real shapes (assets/worldiso.json, from the borders atlas): coasts and borders instead of hexagons
+  var WI = null;
+  fetch('/assets/worldiso.json').then(function (r) { return r.json(); }).then(function (w) { WI = w; if (cw) { bake(); } }).catch(function () {});
+  function shapes(cellsByIso, landFill, onEach) {
+    var BLo = {}, land = new Path2D();
+    Object.keys(cellsByIso).forEach(function (iso) {
+      var rings = WI && WI[iso], p;
+      if (rings) { p = new Path2D(); rings.forEach(function (r) { for (var i = 0; i < r.length; i += 2) { var q = P(r[i] / 100, r[i + 1] / 100); i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1]); } p.closePath(); }); }
+      else if (window.TIABlobs) p = TIABlobs(cellsByIso[iso], hrx, hry, 0.62);
+      if (p) { BLo[iso] = p; land.addPath(p); }
+    });
+    if (WI) Object.keys(WI).forEach(function (iso) { if (!cellsByIso[iso]) { var p = new Path2D(); WI[iso].forEach(function (r) { for (var i = 0; i < r.length; i += 2) { var q = P(r[i] / 100, r[i + 1] / 100); i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1]); } p.closePath(); }); land.addPath(p); } });
+    return { by: BLo, land: land };
+  }
   var bg = document.createElement('canvas'), bctx = bg.getContext('2d');
   function bake() {
     bg.width = cv.width; bg.height = cv.height; bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -37,7 +52,10 @@
     HX = HW.c.map(function (h) { return [ox + (h[0] + XM) * sc, oy + (YM - h[1]) * sc, h[2].toUpperCase()]; });
     hrx = hry = HW.r * sc * .94; byIso = {};
     HX.forEach(function (h) { (byIso[h[2]] = byIso[h[2]] || []).push(h); });
-    HX.forEach(function (h) { bctx.fillStyle = D && D.countries[h[2]] ? '#221C2B' : '#16121B'; hex(bctx, h[0], h[1]); bctx.fill(); });
+    var SH = shapes(byIso); BL = SH.by;
+    bctx.fillStyle = '#16121B'; bctx.fill(SH.land, 'evenodd');
+    Object.keys(BL).forEach(function (iso) { if (D && D.countries[iso]) { bctx.fillStyle = '#221C2B'; bctx.fill(BL[iso], 'evenodd'); } });
+    bctx.strokeStyle = 'rgba(0,0,0,.6)'; bctx.lineWidth = 0.6; Object.keys(BL).forEach(function (k) { bctx.stroke(BL[k]); });
     if (!D) return;
     Object.keys(D.countries).forEach(function (c) { var k = D.countries[c]; if (k[1] == null) return; var q = P(k[2], k[1]); bctx.fillStyle = 'rgba(127,227,255,.55)'; bctx.fillRect(q[0] - 1.5, q[1] - 1.5, 3, 3); });
   }
@@ -50,8 +68,8 @@
     ctx.clearRect(0, 0, cw, ch); ctx.drawImage(bg, 0, 0, cw, ch);
     if (cur && D.countries[cur.c][1] != null) {
       var s = D.countries[cur.c], A = P(s[2], s[1]), mx = cur.bc[0][1];
-      // the hit, country by country, as lit hexagons under the arcs
-      cur.bc.forEach(function (x) { var f = Math.sqrt(x[1] / mx); ctx.fillStyle = x[0] === cur.c ? 'rgba(255,79,163,.9)' : 'rgba(127,227,255,' + (.12 + .6 * f).toFixed(2) + ')'; (byIso[x[0]] || []).forEach(function (h) { hex(ctx, h[0], h[1]); ctx.fill(); }); });
+      // the hit, country by country, lit under the arcs
+      cur.bc.forEach(function (x) { var f = Math.sqrt(x[1] / mx); ctx.fillStyle = x[0] === cur.c ? 'rgba(255,79,163,.9)' : 'rgba(127,227,255,' + (.12 + .6 * f).toFixed(2) + ')'; if (BL[x[0]]) ctx.fill(BL[x[0]], 'evenodd'); else (byIso[x[0]] || []).forEach(function (h) { hex(ctx, h[0], h[1]); ctx.fill(); }); });
       cur.bc.forEach(function (x, k) {
         var c = D.countries[x[0]]; if (!c || c[1] == null || x[0] === cur.c) return;
         var B = P(c[2], c[1]), w = .6 + 5 * Math.sqrt(x[1] / mx);

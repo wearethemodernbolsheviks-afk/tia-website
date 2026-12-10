@@ -5075,7 +5075,7 @@ def build_plates():
   <section class="dk-hero" style="padding-bottom: 32px">
     <p class="dk-kick">{dm()}Plates{dm()}</p>
     <h1 class="dk-h1">Plates</h1>
-    <p class="dk-lede">Every picture on the site, {len(sheet.PLATE_CAT)} of them, through one grade: ink on black, and only what was red stays red. Pick one from the sheet to see it large.</p>
+    <p class="dk-lede">Every picture on the site, {len(sheet.PLATE_CAT)} of them, through one grade: ink on black, and only what was red stays red. Pick one from the sheet to see it large. Every plate here was made by the Technical Invariance Authority.</p>
   </section>
   {sheet.plates_page()}
 </div>"""
@@ -5757,6 +5757,8 @@ def main():
 
 if __name__ == '__main__':
     main()
+    import build_futures
+    build_futures.build()
     import build_librarian   # the librarian reads the finished reader pages, so it comes last
     build_librarian.main()
     build_librarian.build_page()
