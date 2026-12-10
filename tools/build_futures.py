@@ -86,6 +86,10 @@ def proj_page(B, p):
              f'<img class="fx-still" src="/assets/futures/{p["slug"]}.webp" alt="" loading="lazy"></div>')
     facts = ''.join(f'<div><span>{B.esc(k)}</span><b>{B.esc(v2)}</b></div>' for k, v2 in p['facts'])
     body = ''.join(f'<section class="fx-sec-t"><h2 class="dk-h2">{B.esc(h)}</h2><p>{B.esc(t)}</p></section>' for h, t in p['body'])
+    import blueprints
+    svg, calls = blueprints.SHEETS[p['fx']]()
+    bp = (f'<section class="fx-bp"><h2 class="dk-h2">Blueprint: how it works</h2><div class="fx-bp-sheet">{svg}</div>'
+          f'<ol class="fx-bp-list">' + ''.join(f'<li>{B.esc(c)}</li>' for c in calls) + '</ol></section>')
     others = ''.join(f'<a href="/futures/{q["slug"]}/"><img src="/assets/futures/{q["slug"]}.webp" alt="" loading="lazy"><span><small>{B.esc(q["kick"])}</small>{B.esc(q["title"])}</span></a>'
                      for q in PROJECTS if q is not p)
     html = f"""<div class="dk-main fx-page">
@@ -96,6 +100,7 @@ def proj_page(B, p):
   </section>
   <figure class="fx s-figx" data-fx="{p['fx']}">{stage}<figcaption><b>Simulation</b> {B.esc(p['cap'])}</figcaption></figure>
   <div class="fx-facts">{facts}</div>
+  {bp}
   {body}
   <section class="fx-more"><h2 class="dk-h2">The other futures</h2><div class="fx-cards">{others}</div></section>
 </div>

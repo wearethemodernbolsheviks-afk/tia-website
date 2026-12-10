@@ -37,3 +37,12 @@
   .fx-wrap .fx-sec { border-left: 0; border-top: 1px solid var(--hair, rgba(241,238,234,.18)); }
   .fx-big { min-height: 300px; } .fx-t b { font-size: 22px; }
 }
+/* the blueprint under each simulation */
+.fx-bp { margin: 0 0 48px; }
+.fx-bp-sheet { margin-top: 16px; border: 1px solid var(--hair, rgba(241,238,234,.18)); background: #04070d; overflow-x: auto; }
+.fx-bp-sheet svg { display: block; width: 100%; height: auto; min-width: 760px; }
+.fx-bp-list { margin: 18px 0 0; padding: 0; list-style: none; counter-reset: bp; columns: 2 380px; column-gap: 34px; }
+.fx-bp-list li { counter-increment: bp; break-inside: avoid; position: relative; padding: 0 0 12px 38px; font: 400 15px/1.55 var(--serif, Georgia, serif); color: var(--pen, rgba(241,238,234,.88)); }
+.fx-bp-list li::before { content: counter(bp); position: absolute; left: 0; top: 1px; width: 22px; height: 22px; border: 1px solid #d6e4ff; border-radius: 50%;
+  font: 400 11px/22px var(--mono, monospace); text-align: center; color: #d6e4ff; }
+html[data-theme="palantir"] .fx-bp-list li::before { border-radius: 50% !important; }

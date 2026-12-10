@@ -118,7 +118,7 @@
       '    float lit = 0.35 + 0.65 * h1(id * 2.2); vC = vec4(vec3(0.72, 0.68, 0.62) * lit, 0.85); return; }\n' +
       // freighters, each with a short trail: out from the belt to Earth's orbit on a half-ellipse
       '  float k = floor((id - NA) / 10.0), j = mod(id - NA, 10.0); if (k >= ships) { gl_Position = vec4(2, 2, 2, 1); gl_PointSize = 0.0; vC = vec4(0); return; }\n' +
-      '  float s = fract(yr * 0.35 + h1(k * 1.7)) - j * 0.004; float r0 = 2.3 + h1(k * 3.1) * 0.8; float sm = s * s * (3.0 - 2.0 * s);\n' +
+      '  float s = fract(yr / 1.26 + h1(k * 1.7)) - j * 0.004; float r0 = 2.3 + h1(k * 3.1) * 0.8; float sm = s * s * (3.0 - 2.0 * s);\n' +
       '  float r = mix(r0, 1.0, sm), ang = h1(k * 7.7) * 6.2832 + s * 3.1416 + yr * 6.2832 * pow(r0, -1.5) * 0.2;\n' +
       '  vec3 p = vec3(cos(ang) * r, 0.0, sin(ang) * r); if (!place(p, j < 0.5 ? 6.0 : 3.5)) { vC = vec4(0); return; }\n' +
       '  vC = vec4(vec3(1.0, 0.2, 0.18) * (j < 0.5 ? 2.2 : 1.0), (1.0 - j / 10.0) * (s > 0.0 && s < 1.0 ? 1.0 : 0.0)); }',
