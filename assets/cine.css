@@ -1,5 +1,5 @@
 /* Cinema: the site as one film. Under Communist Palantir only; everything that moves stops for prefers-reduced-motion.
-   1 the cut between pages   3 red glass   4 phosphor numbers   5 plates that move with the scroll
+   1 the cut between pages   4 phosphor numbers   5 plates that move with the scroll
    6 the opening titles      7 the plate corridor   8 writers set into their plates   (motion and sound: cine.js) */
 
 :root { --beat: 0; }
@@ -16,34 +16,6 @@ html[data-theme="palantir"][data-cut] .cine-cut { visibility: visible; opacity: 
 html[data-theme="palantir"][data-cut] .cine-cut b::before { content: var(--cut-l, ""); }
 @keyframes cut-in { 0% { opacity: 0; clip-path: inset(50% 0 50% 0); } 100% { opacity: 1; clip-path: inset(0 0 0 0); } }
 @keyframes cut-off { 0% { clip-path: inset(0 0 0 0); opacity: 1; } 99% { clip-path: inset(0 0 100% 0); opacity: .6; } 100% { clip-path: inset(0 0 100% 0); opacity: 0; visibility: hidden; } }
-
-/* ---------------------------------------------------------------- 3. red glass: the sound button's material on the controls */
-html[data-theme="palantir"] :is(.s-bk, .dk-btn, .btn, .au-cw, .dsp-btn, .lb-row button, .s-ixq button, .lb-tries button, .s-pc-tg button) {
-  position: relative; isolation: isolate; overflow: hidden; border-radius: 999px !important; border: 1px solid rgba(255,255,255,.18) !important;
-  background: radial-gradient(120% 90% at 50% -30%, rgba(255,255,255,.2), rgba(255,255,255,0) 58%),
-              radial-gradient(90% 120% at 18% 130%, rgba(255,42,42,.32), rgba(255,42,42,0) 62%),
-              linear-gradient(180deg, rgba(38,10,10,.72), rgba(4,2,2,.86)) !important;
-  -webkit-backdrop-filter: blur(12px) saturate(1.5); backdrop-filter: blur(12px) saturate(1.5);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.3), inset 0 -1px 0 rgba(255,42,42,.35), inset 0 -10px 18px -8px rgba(255,42,42,.28), 0 6px 18px -8px rgba(0,0,0,.9) !important;
-  color: #F1EEEA !important; transition: transform .25s cubic-bezier(.2,.9,.3,1.4), box-shadow .3s, border-color .3s; }
-html[data-theme="palantir"] :is(.s-bk, .dk-btn, .btn, .au-cw, .dsp-btn) { padding-left: 20px !important; padding-right: 20px !important; }
-html[data-theme="palantir"] :is(.s-bk, .dk-btn, .btn, .au-cw, .dsp-btn)::before, html[data-theme="palantir"] :is(.s-bk, .dk-btn, .btn, .au-cw, .dsp-btn)::after { display: none !important; }
-html[data-theme="palantir"] :is(.s-bk.s-r, .dk-btn:not(.alt), .btn:not(.gh), .lb-row button, .s-ixq button) { border-color: rgba(255,90,80,.6) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.38), inset 0 -1px 0 rgba(255,120,110,.6), inset 0 -14px 22px -8px rgba(255,42,42,.55), 0 0 22px -6px rgba(255,42,42,.55) !important; }
-html[data-theme="palantir"] :is(.s-bk, .dk-btn, .btn, .au-cw, .dsp-btn, .lb-row button, .s-ixq button, .lb-tries button):hover { transform: translateY(-1px); border-color: rgba(255,255,255,.4) !important; }
-html[data-theme="palantir"] :is(.s-bk, .dk-btn, .btn, .au-cw, .dsp-btn, .lb-row button, .s-ixq button, .lb-tries button):active { transform: scale(.97); }
-/* the search fields: a darker glass well */
-html[data-theme="palantir"] :is(.lb-row, .s-ixq form, .dk-nr .dk-search, .dk-nr [data-search], .s-search form) {
-  border-radius: 14px !important; border: 1px solid rgba(255,255,255,.16) !important; overflow: hidden;
-  background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.01)), rgba(10,4,4,.6) !important;
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), inset 0 -8px 16px -10px rgba(255,42,42,.35) !important; }
-html[data-theme="palantir"] .lb-row button { border-radius: 0 12px 12px 0 !important; }
-/* the index's open-and-close switches: small glass beads */
-html[data-theme="palantir"] .dk-ix-t { border-radius: 999px !important; width: 26px !important; height: 26px !important; margin-right: 12px !important;
-  background: radial-gradient(120% 90% at 50% -30%, rgba(255,255,255,.22), transparent 58%), linear-gradient(180deg, rgba(38,10,10,.7), rgba(4,2,2,.86)) !important;
-  border: 1px solid rgba(255,255,255,.16) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.3), inset 0 -6px 10px -6px rgba(255,42,42,.5) !important; }
-html[data-theme="palantir"] .dk-ix-t[aria-expanded="true"] { border-color: rgba(255,90,80,.6) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.35), inset 0 -8px 12px -6px rgba(255,42,42,.8), 0 0 12px -3px rgba(255,42,42,.6) !important; }
 
 /* ---------------------------------------------------------------- 4. phosphor: the big numbers glow like a tube and count up */
 html[data-theme="palantir"] :is(.s-big, .s-hm b, .s-ro b) { text-shadow: 0 0 1px currentColor, 0 0 10px rgba(255,235,225,calc(.22 + var(--beat) * .5)), 0 0 28px rgba(255,42,42,calc(.12 + var(--beat) * .4)) !important;
