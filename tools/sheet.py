@@ -636,9 +636,59 @@ def index_grid():
     out = ''
     for i, (name, href, blurb, subs) in enumerate(SECTIONS, 1):
         li = ''.join(f'<li><a href="{h}">{n}</a></li>' for n, h in subs if not (len(subs) > 1 and h == href and n in ('Writers', 'Overview', 'The atlas', 'All of the lab', 'Writing')))
-        out += (f'<div class="s-ixc"><a class="s-ixh" href="{href}"><span class="s-bal">{i:02d}</span><b>{name}</b><small>{esc(blurb)}</small></a>'
+        ck = {'Archive': 'marx-silhouette', 'Atlas': 'megastructure', 'Analysis': 'capitalism-ascii', 'Lab': 'black-hole', 'Act': 'grave-diggers',
+              'Dispatches': 'window-neon', 'About': 'imagined-meeting'}.get(name, 'red-fog')
+        out += (f'<div class="s-ixc"><i class="s-plx-card" aria-hidden="true" style="background-image:url({_gr(ck)})"></i><a class="s-ixh" href="{href}"><span class="s-bal">{i:02d}</span><b>{name}</b><small>{esc(blurb)}</small></a>'
                 f'{f"<ul>{li}</ul>" if len(subs) > 1 else ""}</div>')
     # the last cell: anything not listed is a search away
     out += ('<div class="s-ixc s-ixq"><span class="s-ixh"><span class="s-bal">?</span><b>Find</b><small>Any writer, work, year or phrase</small></span>'
             '<form action="/archive/all/" role="search"><label class="s-sr" for="ixq">Search the archive</label><input id="ixq" name="q" type="search" placeholder="Search"><button>Go</button></form></div>')
     return out
+
+
+# ---------------------------------------------------------------- experiment: plates through the whole site
+# (only under html[data-plx]: ?plx=1 turns it on, ?plx=0 off, and a switch in the corner flips it to compare)
+def _gr(k):
+    return f'/assets/plates/graded/{k}.webp'
+
+
+def _pick(path, avoid=(), n=1):
+    """Plates for a page, chosen by a hash of its path so a page always gets the same ones, never repeating avoid."""
+    import zlib
+    keys = [k for k, _, _ in PLATE_CAT if k not in avoid]
+    h = zlib.crc32(path.encode())
+    return [keys[(h + i * 7) % len(keys)] for i in range(n)]
+
+
+def with_more_plates(path, body):
+    own = PLATES.get(path)
+    avoid = {own} if own else set()
+    hero = _pick(path, avoid)[0]
+    bands = _pick(path + '#b', avoid | {hero}, 3)
+    n, t, _ = _PC[hero]
+    lay = f'<i class="s-plx" aria-hidden="true" style="background-image:url({_gr(hero)})" title="Plate {n:02d}: {esc(t)}"><b>PL. {n:02d} \u00b7 {esc(t)}</b></i>'
+    for tag in ('<section class="s-tb s-tb-art">', '<section class="s-tb">', '<section class="dk-hero"'):   # the sheet body first on two-look pages
+        i = body.find(tag)
+        if i >= 0:
+            j = body.find('>', i) + 1
+            body = body[:j] + lay + body[j:]
+            break
+
+    def band(k):
+        bn, bt, _ = _PC[k]
+        return (f'<div class="s-plband" aria-hidden="true" style="background-image:url({_gr(k)})">'
+                f'<b>PL. {bn:02d} \u00b7 {esc(bt)}</b></div>')
+    for tag in ('<h2 class="dk-h2">', '<section class="s-fig">'):
+        idx, k, pos = 0, 0, 0
+        while k < len(bands):
+            i = body.find(tag, pos)
+            if i < 0:
+                break
+            idx += 1
+            if idx >= 2:                   # between sections: never above the first
+                b = band(bands[k]); k += 1
+                body = body[:i] + b + body[i:]
+                pos = i + len(b) + len(tag)
+            else:
+                pos = i + len(tag)
+    return body

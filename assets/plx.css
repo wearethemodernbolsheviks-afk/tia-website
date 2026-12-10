@@ -1,0 +1,51 @@
+/* EXPERIMENT: plates through the whole site. Only under html[data-plx] in Communist Palantir; ?plx=1 on, ?plx=0 off,
+   and the switch in the corner flips it. Uses the pre-graded copies in /assets/plates/graded/ as plain backgrounds,
+   so none of this costs a WebGL context. */
+.s-plx, .s-plband, .s-plx-card { display: none; }
+
+/* 1. every page heading sits on a plate: dim, drifting slowly, fading out towards the text */
+html[data-theme="palantir"][data-plx] :is(.dk-hero, .s-tb) { position: relative; isolation: isolate; }
+html[data-theme="palantir"][data-plx] .s-plx { display: block; position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+  background-size: cover; background-position: 70% 40%; opacity: 0.42;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.35) 30%, #000 70%), linear-gradient(0deg, transparent 0%, #000 30%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.35) 30%, #000 70%); animation: plx-drift 60s ease-in-out infinite alternate; }
+html[data-theme="palantir"][data-plx] .s-plx::after { content: ""; position: absolute; inset: 0;
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,.28) 0 1px, transparent 1px 3px); }
+html[data-theme="palantir"][data-plx] .s-plx b { position: absolute; right: 18px; bottom: 12px; font: 400 10px/1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--mid); font-weight: 400; }
+html[data-theme="palantir"][data-plx] .dk-hero:has(.s-tbm) .s-plx b { display: none; }
+@keyframes plx-drift { from { background-position: 64% 36%; transform: scale(1.04); } to { background-position: 76% 48%; transform: scale(1.1); } }
+
+/* 2. between the sections of a long page: a thin band of another plate */
+html[data-theme="palantir"][data-plx] .s-plband { display: block; position: relative; height: clamp(90px, 12vw, 150px); margin: 46px 0 40px;
+  background-size: cover; background-position: center 40%; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair);
+  filter: contrast(1.05); opacity: 0.85; animation: plx-pan 50s linear infinite alternate; }
+html[data-theme="palantir"][data-plx] .s-plband::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #000 0%, transparent 18%, transparent 82%, #000 100%), repeating-linear-gradient(0deg, rgba(0,0,0,.25) 0 1px, transparent 1px 3px); }
+html[data-theme="palantir"][data-plx] .s-plband b { position: absolute; left: 14px; bottom: 10px; font: 400 10px/1 var(--mono); letter-spacing: 0.16em; color: var(--ink); text-shadow: 0 0 6px #000; font-weight: 400; }
+@keyframes plx-pan { from { background-position: center 25%; } to { background-position: center 70%; } }
+html[data-theme="palantir"][data-plx] .sh-wrap > .s-plband { margin: 0; border-left: 0; border-right: 0; }
+
+/* 3. the home page's index: each section on its own plate */
+html[data-theme="palantir"][data-plx] .s-ixc { position: relative; isolation: isolate; overflow: hidden; }
+html[data-theme="palantir"][data-plx] .s-plx-card { display: block; position: absolute; left: 0; right: 0; top: 0; height: 150px; z-index: -1; pointer-events: none;
+  background-size: cover; background-position: center 35%; opacity: 0.5; transition: opacity .4s, transform .8s cubic-bezier(.2,.8,.2,1);
+  -webkit-mask-image: linear-gradient(180deg, #000 20%, transparent 100%); mask-image: linear-gradient(180deg, #000 20%, transparent 100%); }
+html[data-theme="palantir"][data-plx] .s-ixc:hover .s-plx-card { opacity: 0.8; transform: scale(1.04); }
+html[data-theme="palantir"][data-plx] .s-ixc .s-ixh { padding-top: 64px; }
+
+@media (prefers-reduced-motion: reduce) { html[data-plx] :is(.s-plx, .s-plband) { animation: none !important; } }
+@media (max-width: 640px) { html[data-theme="palantir"][data-plx] .s-plx { opacity: 0.3; -webkit-mask-image: linear-gradient(0deg, transparent 0%, #000 60%); mask-image: linear-gradient(0deg, transparent 0%, #000 60%); } }
+@media print { .s-plx, .s-plband, .s-plx-card { display: none !important; } }
+
+/* the switch for comparing */
+.plx-sw { position: fixed; z-index: 2147483600; right: 22px; bottom: 22px; display: inline-flex; align-items: center; gap: 10px; height: 34px; padding: 0 14px;
+  border: 1px solid rgba(241, 238, 234, 0.5); background: #000; color: #F1EEEA; font: 400 11px/1 ui-monospace, monospace; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; }
+.plx-sw i { width: 26px; height: 12px; border: 1px solid currentColor; position: relative; }
+.plx-sw i::after { content: ""; position: absolute; top: 2px; left: 2px; width: 8px; height: 6px; background: currentColor; transition: left .2s; }
+html[data-plx] .plx-sw i::after { left: 14px; background: #FF2A2A; }
+@media (max-width: 640px) { .plx-sw { right: 12px; bottom: 12px; height: 30px; padding: 0 10px; } }
+@media print { .plx-sw { display: none; } }
+
+/* headings with a fact panel on the right: the plate spreads across the whole heading and shows through the panel */
+html[data-theme="palantir"][data-plx] .dk-hero:has(.s-tbm) .s-plx { opacity: 0.3; background-position: 50% 40%;
+  -webkit-mask-image: linear-gradient(0deg, transparent 0%, #000 45%); mask-image: linear-gradient(0deg, transparent 0%, #000 45%); }
+html[data-theme="palantir"][data-plx] .dk-hero .s-tbm { background: rgba(0, 0, 0, 0.55) !important; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }

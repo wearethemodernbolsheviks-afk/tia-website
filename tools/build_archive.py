@@ -311,9 +311,9 @@ mark { background: rgba(232, 34, 42, 0.42); color: #FFFFFF; padding: 0 2px; }
 def page(title, desc, path, body, css='', ticker=None, current_label=None, foot_label=None, script=True, bg=None,
          active='Archive', reader=False, wrap=False, head='', scripts='', og=None):
     """Wrap body markup in the shared chrome: the frame, the header with its colour key, the footer."""
-    body = sheet.with_plate(path, sheet.with_figure(path, sheet.hero_meta(path, body)))
+    body = sheet.with_more_plates(path, sheet.with_plate(path, sheet.with_figure(path, sheet.hero_meta(path, body))))
     canon = SITE + path
-    links = f'<link rel="stylesheet" href="/assets/deco.css?v={DECO_CSS_V}">\n<link rel="stylesheet" href="/assets/study.css?v={STUDY_CSS_V}">'
+    links = f'<link rel="stylesheet" href="/assets/deco.css?v={DECO_CSS_V}">\n<link rel="stylesheet" href="/assets/study.css?v={STUDY_CSS_V}">\n<link rel="stylesheet" href="/assets/plx.css?v={_v('assets/plx.css')}">'
     if reader:
         links += f'\n<link rel="stylesheet" href="/assets/reader.css?v={READER_CSS_V}">'
     style = f'<style>\n{remap(css)}</style>\n' if css.strip() else ''
@@ -330,7 +330,7 @@ def page(title, desc, path, body, css='', ticker=None, current_label=None, foot_
 <meta name="description" content="{attr(desc)}">
 <link rel="canonical" href="{canon}">
 <meta name="theme-color" content="#000000">
-<script>try{{var m=document.cookie.match(/(?:^|; )tia-ui=([^;]*)/),u=JSON.parse(localStorage.getItem('tia-ui')||(m?decodeURIComponent(m[1]):'{{}}')),qt=new URLSearchParams(location.search).get('theme');if(qt&&/^[a-z]{{2,12}}$/.test(qt)){{u.theme=qt;localStorage.setItem('tia-ui',JSON.stringify(u))}}var t=(!u.theme||u.theme==='dark')?'palantir':u.theme;if(t!=='classic')document.documentElement.setAttribute('data-theme',t);if(u.font==='plain')document.documentElement.setAttribute('data-font','plain')}}catch(e){{}}</script>
+<script>try{{var m=document.cookie.match(/(?:^|; )tia-ui=([^;]*)/),u=JSON.parse(localStorage.getItem('tia-ui')||(m?decodeURIComponent(m[1]):'{{}}')),qt=new URLSearchParams(location.search).get('theme');if(qt&&/^[a-z]{{2,12}}$/.test(qt)){{u.theme=qt;localStorage.setItem('tia-ui',JSON.stringify(u))}}var t=(!u.theme||u.theme==='dark')?'palantir':u.theme;if(t!=='classic')document.documentElement.setAttribute('data-theme',t);if(u.font==='plain')document.documentElement.setAttribute('data-font','plain')}}catch(e){{}}try{{var qx=new URLSearchParams(location.search).get('plx');if(qx==='1'){{localStorage.setItem('tia-plx','1');localStorage.setItem('tia-plx-seen','1')}}else if(qx==='0')localStorage.setItem('tia-plx','0');if(localStorage.getItem('tia-plx')==='1')document.documentElement.setAttribute('data-plx','')}}catch(e){{}}</script>
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon_32.png?v=3">
 <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon_512.png?v=3">
 <link rel="apple-touch-icon" href="/assets/favicon_180.png?v=3">
