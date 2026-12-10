@@ -19,6 +19,11 @@
   }
   var XM = ee(180, 0)[0], YM = ee(0, 84)[1], YS = ee(0, -58)[1];
   var cv = $('ck-map'), ctx = cv.getContext('2d'), cw, ch, dpr;
+  var onScr = true, parked = false;
+  function awake() { return onScr && !document.hidden; }
+  function wake() { if (parked && awake()) { parked = false; requestAnimationFrame(draw); } }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { onScr = e[0].isIntersecting; wake(); }).observe(cv);
+  document.addEventListener('visibilitychange', wake);
   // one scale for both axes, so the world keeps its shape whatever the size of the box; centred in it
   var sc = 1, ox = 0, oy = 0;
   function P(lon, lat) { var q = ee(lon, lat); return [ox + (q[0] + XM) * sc, oy + (YM - q[1]) * sc]; }
@@ -85,7 +90,7 @@
       for (var r = 0; r < 3; r++) { var g = reduce ? r / 3 : ((t * .5 + r / 3) % 1); ctx.strokeStyle = 'rgba(255,79,163,' + (1 - g) + ')'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(A[0], A[1], 6 + g * 46, 0, 7); ctx.stroke(); }
       ctx.fillStyle = PINK; ctx.shadowColor = PINK; ctx.shadowBlur = 18; ctx.beginPath(); ctx.arc(A[0], A[1], 6, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
     }
-    if (!reduce) requestAnimationFrame(draw);
+    if (!reduce) { if (awake()) requestAnimationFrame(draw); else parked = true; }
   }
 
   function bars(list, label, max, col) {

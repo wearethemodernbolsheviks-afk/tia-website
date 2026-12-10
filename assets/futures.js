@@ -6,6 +6,11 @@
      mars       Mars over a thousand years: air, warmth, a northern sea, green, the lights of its towns
      earth      the Earth repaired: carbon drawn down, a shade at L1, the ice coming back
      europa     a town under the ice of Europa, Jupiter overhead, and a section through the shell to the ocean
+     warp       a ship in an Alcubierre bubble
+     oneill     an O'Neill cylinder and its twin, spinning for gravity, mirrors opening and closing the day
+     elevator   a space elevator: tether, station, counterweight, climber, and the taper each material needs
+     tokamak    ITER's tokamak, cut away, with a 0-D model of its fusion power
+     grid       a world grid: deserts and windy seas feeding the night side through HVDC
    Without WebGL2 the figure shows its still. Reduced motion slows everything to a crawl. */
 (function () {
   'use strict';
@@ -406,6 +411,373 @@
     }
   };
 
+
+  // ---------------------------------------------------------------- O'Neill cylinder (Island Three, 1976)
+  // Units: one cylinder radius. Length 8 radii (8 km across by 32 km long at full size). Axis along z, pointed at the Sun.
+  // Six strips of 60°: three of land, three of window; a long mirror hinged at the far end of each window throws sunlight in.
+  var ONEILL_TWIN = -9.0;
+  S.oneill = {
+    cam: { yaw: 0.75, pitch: 0.3, dist: 9, min: 2.5, max: 34 },
+    read: ['Radius', 'Spin', 'Rim speed', 'Gravity, floor to axis', 'Head to foot', 'A ball dropped 10 m', 'Land', 'Air to fill it'],
+    ctl: [{ type: 'range', key: 'r', label: 'Radius', min: 0.1, max: 8, step: 0.05, value: 4, fmt: function (v) { return v.toFixed(2) + ' km'; } },
+          { type: 'range', key: 'g', label: 'Gravity', min: 0.1, max: 1.2, step: 0.01, value: 1, fmt: function (v) { return v.toFixed(2) + ' g'; } },
+          { type: 'range', key: 'spd', label: 'Time', min: 0, max: 30, step: 0.5, value: 6, fmt: function (v) { return v.toFixed(1) + '×'; } },
+          { type: 'toggle', key: 'cut', label: 'Cut away', value: true },
+          { type: 'toggle', key: 'lab', label: 'Labels', value: true }],
+    frag: COMMON + 'uniform float r, g, cut, rot, al;\n' +
+      'const float HL = 4.0;\n' +
+      'const vec3 L0 = vec3(0.07875, 0.15750, 0.98438);\n' +
+      'float strip(float phi){ return mod(floor(phi / 1.0472), 2.0); }\n' +                  // 0 land, 1 window
+      'vec3 land(vec3 q, float phi, float day){ vec3 gp = vec3(phi * 3.0, q.z * 1.6, 0.0);\n' +
+      '  float f = fbm3(gp * 2.0), fields = step(0.5, fract(q.z * 6.0 + floor(phi * 30.0) * 0.37));\n' +
+      '  vec3 c = mix(vec3(0.10, 0.22, 0.07), vec3(0.32, 0.30, 0.12), fields * 0.6 + f * 0.4);\n' +
+      '  float riv = smoothstep(0.02, 0.0, abs(fract(phi / 1.0472) - 0.5 - 0.06 * sin(q.z * 2.2)));\n' +   // a river down each valley
+      '  c = mix(c, vec3(0.05, 0.12, 0.22), riv);\n' +
+      '  float town = step(0.86, noise(vec3(phi * 40.0, q.z * 14.0, 1.0))) * smoothstep(0.55, 0.75, noise(vec3(phi * 6.0, q.z * 2.0, 3.0)));\n' +
+      '  c = mix(c, vec3(0.5, 0.47, 0.42), town * 0.7);\n' +
+      '  return c * (0.04 + 0.9 * day) + vec3(1.0, 0.7, 0.35) * town * (1.0 - day) * 0.9; }\n' +
+      // one cylinder: returns colour with coverage in a; t of the first surface in tn
+      'vec4 cyl(vec3 ro, vec3 rd, vec3 c, float sg, float day, out float tn){ vec3 o = ro - c; tn = 1e9;\n' +
+      '  float a = dot(rd.xy, rd.xy), b = dot(o.xy, rd.xy), q = dot(o.xy, o.xy) - 1.0, h = b * b - a * q;\n' +
+      '  if (h < 0.0 || a < 1e-7) return vec4(0);\n' +
+      '  h = sqrt(h); float t1 = (-b - h) / a, t2 = (-b + h) / a;\n' +
+      '  float tz0 = (-HL - o.z) / rd.z, tz1 = (HL - o.z) / rd.z; float tin = max(t1, min(tz0, tz1)), tout = min(t2, max(tz0, tz1));\n' +
+      '  if (tin > tout || tout < 0.0) return vec4(0);\n' +
+      '  vec3 camxy = normalize(vec3(o.xy, 0.0) + 1e-5);\n' +
+      '  vec3 p1 = o + rd * tin; tn = tin; bool side = abs(tin - t1) < 1e-4;\n' +
+      '  if (!side) { float rr = length(p1.xy); float hub = smoothstep(0.16, 0.14, rr); float spoke = smoothstep(0.03, 0.0, abs(fract(atan(p1.y, p1.x) / 1.0472 + sg * rot / 1.0472) - 0.5) * rr);\n' +
+      '    vec3 cc = vec3(0.14, 0.14, 0.15) * (0.25 + max(dot(vec3(0, 0, sign(p1.z)), L0), 0.0)) * (0.7 + 0.3 * fbm3(p1 * 20.0)) + vec3(0.08) * spoke + vec3(1.0, 0.3, 0.2) * hub * 0.4;\n' +
+      '    return vec4(cc, 1.0); }\n' +
+      '  float ang1 = atan(p1.y, p1.x), phi1 = mod(ang1 - sg * rot, 6.2832);\n' +
+      '  float cutHere = cut * step(0.72, dot(normalize(p1.xy), camxy.xy)) * step(0.0, p1.z);\n' +   // the quarter facing you, open
+      '  float win = strip(phi1);\n' +
+      '  if (win < 0.5 && cutHere < 0.5) { vec3 n = vec3(normalize(p1.xy), 0.0);\n' +           // the hull over the land: rock and steel, dark
+      '    float panel = smoothstep(0.04, 0.0, abs(fract(p1.z * 3.0) - 0.5) - 0.46) + smoothstep(0.04, 0.0, abs(fract(phi1 * 9.0) - 0.5) - 0.46);\n' +
+      '    vec3 cc = vec3(0.10, 0.10, 0.11) * (0.08 + max(dot(n, L0), 0.0) * 1.6 + 0.25 * max(dot(n, -rd), 0.0)) * (0.8 + 0.3 * fbm3(p1 * 9.0)) + vec3(0.03) * panel;\n' +
+      '    return vec4(cc, 1.0); }\n' +
+      // through a window or the cut: the inside wall opposite
+      '  vec3 p2 = o + rd * tout; float ang2 = atan(p2.y, p2.x), phi2 = mod(ang2 - sg * rot, 6.2832); vec3 inside;\n' +
+      '  if (abs(tout - t2) < 1e-4) { inside = strip(phi2) < 0.5 ? land(p2, phi2, day) : vec3(0.55, 0.75, 1.0) * (0.04 + 0.75 * day); }\n' +
+      '  else inside = vec3(0.16, 0.16, 0.17) * (0.1 + day);\n' +
+      '  float path = tout - tin; inside = mix(inside, vec3(0.45, 0.62, 0.9) * (0.04 + day * 0.6), 1.0 - exp(-path * 0.12));\n' +   // air inside: blue haze over distance
+      '  float cl = smoothstep(0.62, 0.8, fbm3(vec3(phi2 * 4.0, p2.z * 1.2, t * 0.02))) * 0.5; inside = mix(inside, vec3(0.9) * (0.05 + day), cl * 0.45);\n' +
+      '  if (win > 0.5 && cutHere < 0.5) { float rib = smoothstep(0.03, 0.0, abs(fract(p1.z * 2.0) - 0.5) - 0.47);\n' +   // the window: glass on a frame of ribs
+      '    vec3 n = vec3(normalize(p1.xy), 0.0); float fr = pow(1.0 - abs(dot(n, rd)), 4.0);\n' +
+      '    inside = mix(inside, vec3(0.06), rib * 0.8) + vec3(0.25, 0.32, 0.4) * fr * 0.3; }\n' +
+      '  if (cutHere > 0.5) { float edge = smoothstep(0.03, 0.0, abs(dot(normalize(p1.xy), camxy.xy) - 0.72)); inside += vec3(1.0, 0.25, 0.2) * edge * 0.6; }\n' +
+      '  return vec4(inside, 1.0); }\n' +
+      // the three mirrors of one cylinder
+      'vec4 mirrors(vec3 ro, vec3 rd, vec3 c, float sg, out float tn){ tn = 1e9; vec4 res = vec4(0);\n' +
+      '  for (int k = 0; k < 3; k++){ float ph = (float(k) * 2.0 + 1.5) * 1.0472 + sg * rot;\n' +
+      '    vec3 rr = vec3(cos(ph), sin(ph), 0.0), tt = vec3(-sin(ph), cos(ph), 0.0), d = normalize(vec3(0, 0, cos(al)) + rr * sin(al));\n' +
+      '    vec3 n = normalize(cross(tt, d)), h0 = c + rr + vec3(0, 0, -HL);\n' +
+      '    float dn = dot(rd, n); if (abs(dn) < 1e-5) continue; float th = dot(h0 - ro, n) / dn; if (th < 0.0 || th > tn) continue;\n' +
+      '    vec3 p = ro + rd * th - h0; float u = dot(p, tt), v = dot(p, d); if (abs(u) > 0.5 || v < 0.0 || v > 8.0) continue;\n' +
+      '    tn = th; vec3 rf = reflect(rd, n * sign(-dn)); float strut = smoothstep(0.02, 0.0, abs(fract(v * 1.5) - 0.5) - 0.48) + smoothstep(0.015, 0.0, 0.5 - abs(u));\n' +
+      '    vec3 cc = vec3(0.05, 0.055, 0.06) + stars(rf) * 0.6 + vec3(1.0, 0.95, 0.85) * pow(max(dot(rf, L0), 0.0), 300.0) * 3.0 + vec3(0.06) * strut;\n' +
+      '    res = vec4(cc, 1.0); }\n' +
+      '  return res; }\n' +
+      'void main(){ vec3 rd = rayDir(gl_FragCoord.xy), ro = cam; float day = smoothstep(0.08, 0.3, al);\n' +
+      '  vec3 col = stars(rd) * vec3(0.85, 0.9, 1.0);\n' +
+      '  float sd = dot(rd, L0); col += vec3(1.0, 0.95, 0.85) * (pow(max(sd, 0.0), 2000.0) * 4.0 + pow(max(sd, 0.0), 60.0) * 0.12);\n' +
+      '  float ta, tb, tm1, tm2; vec4 A = cyl(ro, rd, vec3(0), 1.0, day, ta); vec4 M1 = mirrors(ro, rd, vec3(0), 1.0, tm1);\n' +
+      '  vec4 B = cyl(ro, rd, vec3(ONEILL_X, 0.0, 0.0), -1.0, day, tb); vec4 M2 = mirrors(ro, rd, vec3(ONEILL_X, 0.0, 0.0), -1.0, tm2);\n' +
+      '  float best = 1e9; vec3 c = col;\n' +
+      '  if (B.a > 0.0 && tb < best) { best = tb; c = B.rgb; } if (M2.a > 0.0 && tm2 < best) { best = tm2; c = M2.rgb; }\n' +
+      '  if (A.a > 0.0 && ta < best) { best = ta; c = A.rgb; } if (M1.a > 0.0 && tm1 < best) { best = tm1; c = M1.rgb; }\n' +
+      '  o = vec4(tone(c * 1.15), 1.0); }',
+    uniforms: function (gl, P, st) {
+      var v = this._v, w = Math.sqrt(v.g * 9.81 / (v.r * 1000));
+      this._rot = (this._rot || 0) + (st.t - (this._lt || 0)) * w; this._lt = st.t;   // the true spin rate, times the Time setting
+      var day = 0.5 + 0.5 * Math.sin(st.t * 2 * Math.PI / (24 * 3600) * 400);       // mirrors open and close once a day (sped up 400× more)
+      this._al = 0.04 + 0.3 * day;
+      gl.uniform1f(P.u('rot'), this._rot); gl.uniform1f(P.u('al'), this._al);
+    },
+    tick: function (v) {
+      this._v = v;
+      var R = v.r * 1000, gg = v.g * 9.81, w = Math.sqrt(gg / R), T = 2 * Math.PI / w, rpm = 60 / T, rim = w * R;
+      var r0 = R - 10, s = Math.sqrt(R * R - r0 * r0), drift = R * (s / r0 - Math.atan(s / r0));
+      var land = 3 * (Math.PI * R / 3) * 8 * R / 1e6, air = 1.2 * Math.PI * R * R * 8 * R;
+      return { 'Radius': v.r.toFixed(2) + ' km, ' + (8 * v.r).toFixed(0) + ' km long', 'Spin': [rpm.toFixed(2) + ' turns a minute (' + (T < 120 ? T.toFixed(0) + ' s' : (T / 60).toFixed(1) + ' min') + ')', rpm > 2],
+               'Rim speed': (rim * 3.6).toFixed(0) + ' km/h', 'Gravity, floor to axis': v.g.toFixed(2) + ' g to 0 g',
+               'Head to foot': [(1.8 / R * 100).toFixed(2) + '% less at the head', 1.8 / R > 0.01], 'A ball dropped 10 m': 'lands ' + (drift * 100).toFixed(1) + ' cm antispinward',
+               'Land': fmtBig(land) + ' km²', 'Air to fill it': fmtBig(air / 1000) + ' t' };
+    },
+    labels: function (v, st) {
+      var rot = this._rot || 0, out = [];
+      var wp = 3.5 * 1.0472 + rot, lp = 2.5 * 1.0472 + rot;
+      out.push({ p: [Math.cos(wp) * 1.02, Math.sin(wp) * 1.02, 1.5], t: 'Window', s: 'one of three, 60° wide, the full length', small: false });
+      out.push({ p: [Math.cos(lp) * 1.02, Math.sin(lp) * 1.02, -1.0], t: 'Land valley', s: 'soil and rock on the inside of the hull: shielding too', small: false });
+      var mp = 3.5 * 1.0472 + rot, al = this._al || 0.2, mx = Math.cos(mp) * (1 + Math.sin(al) * 6.5), my = Math.sin(mp) * (1 + Math.sin(al) * 6.5);
+      out.push({ p: [mx, my, -4 + 6.5 * Math.cos(al)], t: 'Mirror', s: 'opens by day, closes by night: the hinge sets the hour', red: true });
+      out.push({ p: [0, 0, 4.05], t: 'Sunward end', s: 'axis points at the Sun; docks at the hub, where there is no weight', small: true });
+      out.push({ p: [ONEILL_TWIN, 1.05, 2.0], t: 'Its twin', s: 'turns the other way, so the pair can be steered without fighting gyroscopes', small: true });
+      return out;
+    }
+  };
+  S.oneill.frag = S.oneill.frag.replace(/ONEILL_X/g, ONEILL_TWIN.toFixed(1));
+
+  // ---------------------------------------------------------------- the space elevator
+  // Units: one Earth radius (6,378 km). Anchor on the equator at 0°, 85° W, in the open Pacific. Geostationary at 42,164 km from the centre.
+  var GM_E = 3.986004e14, R_E = 6.378137e6, W_E = 7.2921e-5, R_GEO = Math.cbrt(GM_E / (W_E * W_E));
+  var TOP_KM = 100000, ANCHOR = [0, -85];
+  var MATS = [['Steel wire', 5e9, 7900], ['Kevlar', 3.6e9, 1440], ['Zylon', 5.8e9, 1560], ['Carbon fibre (T1100)', 7e9, 1790], ['Carbon nanotube, as tested', 63e9, 1300], ['Graphene, ideal', 130e9, 2260]];
+  function taper(m, sf) { var dPhi = GM_E / R_E - GM_E / R_GEO - 0.5 * W_E * W_E * (R_GEO * R_GEO - R_E * R_E); return Math.exp(dPhi * m[2] / (m[1] / sf)); }
+  S.elevator = {
+    cam: { yaw: 2.0, pitch: 0.18, dist: 15, min: 2.2, max: 60 },
+    read: ['Tether', 'Taper, base to the station', 'Climber', 'Weight it feels', 'If it let go', 'Up to the station'],
+    ctl: [{ type: 'range', key: 'm', label: 'Material', min: 0, max: 5, step: 1, value: 4, fmt: function (v) { return MATS[v][0]; } },
+          { type: 'range', key: 'kmh', label: 'Climb speed', min: 50, max: 600, step: 10, value: 200, fmt: function (v) { return v + ' km/h'; } },
+          { type: 'range', key: 'spd', label: 'Time', min: 0, max: 4, step: 0.05, value: 1, fmt: function (v) { return v.toFixed(2) + '×'; } },
+          { type: 'toggle', key: 'lab', label: 'Labels', value: true }],
+    tex: '/assets/futures/land.png', N: 1400,
+    frag: COMMON + 'uniform float spin, top, geo, clim; uniform vec3 ax; uniform sampler2D land;\n' +
+      'vec3 earth(vec3 n, vec3 rd, vec3 L){ vec3 q = rotY(spin) * rotZ(-0.4091) * n; float lat = asin(clamp(q.y, -1.0, 1.0)), lon = atan(q.x, -q.z);\n' +
+      '  float lm = smoothstep(0.4, 0.6, texture(land, vec2(0.5 - lon / 6.2832, 0.5 - lat / 3.1416)).r); float dif = max(dot(n, L), 0.0), al = abs(lat) / 1.5708;\n' +
+      '  vec3 ground = mix(vec3(0.12, 0.27, 0.1), vec3(0.55, 0.45, 0.3), smoothstep(0.12, 0.2, al) * smoothstep(0.42, 0.3, al) * smoothstep(0.4, 0.6, fbm3(q * 4.0 + 2.0)));\n' +
+      '  vec3 sea = vec3(0.01, 0.06, 0.16) * (0.03 + dif) + vec3(1.0, 0.92, 0.8) * pow(max(dot(n, normalize(L - rd)), 0.0), 140.0) * dif;\n' +
+      '  vec3 c = mix(sea, ground * (0.03 + dif), lm); c = mix(c, vec3(0.92) * (0.05 + dif), smoothstep(0.76, 0.82, al));\n' +
+      '  float cl = smoothstep(0.52, 0.85, fbm(q * 3.2 + vec3(spin * 0.3, 0.0, t * 0.01))); c = mix(c, vec3(1.0) * (0.04 + dif), cl * 0.85);\n' +
+      '  float night = smoothstep(0.05, -0.15, dot(n, L)); c += vec3(1.0, 0.65, 0.3) * night * lm * step(0.84, noise(q * 90.0)) * smoothstep(0.55, 0.78, noise(q * 7.0)) * (1.0 - cl);\n' +
+      '  return c + vec3(0.3, 0.55, 1.0) * pow(1.0 - max(dot(n, -rd), 0.0), 3.0) * (0.25 + dif) * 0.9; }\n' +
+      // closest approach of the ray to the segment from a to b: returns (distance, t along ray, s along segment 0..1)
+      'vec3 seg(vec3 ro, vec3 rd, vec3 a, vec3 b){ vec3 u = b - a, w = ro - a; float A = dot(u, u), B = dot(u, rd), D = dot(u, w), E = dot(rd, w); float den = A - B * B;\n' +
+      '  float s = clamp((D - B * E) / max(den, 1e-6), 0.0, 1.0); float tr = max(dot(a + u * s - ro, rd), 0.0); return vec3(length(ro + rd * tr - a - u * s), tr, s); }\n' +
+      'void main(){ vec3 rd = rayDir(gl_FragCoord.xy), ro = cam; vec3 L = normalize(vec3(-0.9, 0.18, -0.4));\n' +
+      '  vec3 col = stars(rd) * vec3(0.85, 0.9, 1.0); vec2 h = sph(ro, rd, vec3(0), 1.0); float te = h.x > 0.0 ? h.x : 1e9;\n' +
+      '  float b = dot(-ro, rd), d = length(ro + rd * max(b, 0.0));\n' +
+      '  if (h.x > 0.0) col = earth(normalize(ro + rd * h.x), rd, L);\n' +
+      '  if (b > 0.0 && d > 1.0) col += vec3(0.3, 0.55, 1.0) * exp(-(d - 1.0) * 26.0) * 0.8 * max(dot(normalize(ro + rd * b), L) + 0.3, 0.0);\n' +
+      // the tether: a ribbon too thin to see from here, drawn as a line one pixel or so wide
+      '  vec3 sg = seg(ro, rd, ax, ax * top); float px = sg.y * tanf * 2.0 / res.y;\n' +
+      '  if (sg.y < te) { float ln = exp(-pow(sg.x / (px * 0.9), 2.0)); float lit = 0.55 + 0.45 * max(dot(normalize(cross(ax, rd)), L), 0.0);\n' +
+      '    col = mix(col, vec3(0.85, 0.82, 0.78) * lit, ln * 0.85); }\n' +
+      // the station at geostationary height, the counterweight at the top, the climber
+      '  vec2 hs = sph(ro, rd, ax * geo, 0.09); if (hs.x > 0.0 && hs.x < te) { vec3 n = normalize(ro + rd * hs.x - ax * geo); col = vec3(0.7, 0.7, 0.72) * (0.08 + max(dot(n, L), 0.0)) + vec3(1.0, 0.2, 0.15) * 0.25; te = hs.x; }\n' +
+      '  vec2 hc = sph(ro, rd, ax * top, 0.22); if (hc.x > 0.0 && hc.x < te) { vec3 n = normalize(ro + rd * hc.x - ax * top); col = vec3(0.35, 0.3, 0.27) * (0.06 + max(dot(n, L), 0.0)) * (0.7 + 0.5 * fbm3(n * 6.0)); te = hc.x; }\n' +
+      '  vec3 cp = ax * clim; vec3 sc = seg(ro, rd, cp, cp + ax * 0.0001); float pc = sc.y * tanf * 2.0 / res.y;\n' +
+      '  if (sc.y < te) col += vec3(1.0, 0.18, 0.12) * exp(-pow(sc.x / (pc * 3.5), 2.0)) * 1.6;\n' +
+      '  o = vec4(tone(col * 1.1), 1.0); }',
+    vert: VPTS + 'uniform float geo, N; uniform vec3 eqN;\n' +
+      'void main(){ float id = float(gl_VertexID); vec3 u = normalize(cross(eqN, vec3(0.3, 0.1, 1.0))), w = cross(eqN, u);\n' +
+      '  float a = id / N * 6.2832; vec3 p = (u * cos(a) + w * sin(a)) * geo;\n' +   // the geostationary ring, dotted
+      '  if (!place(p, 1.6)) { vC = vec4(0); return; } vC = vec4(vec3(0.5, 0.7, 1.0), 0.22); }',
+    uniforms: function (gl, P, st) {
+      var v = this._v, ax = body(EARTH_TILT, st.spin, ANCHOR[0], ANCHOR[1]);
+      var hrs = st.t * 6, km = (hrs * v.kmh) % TOP_KM; this._km = km;   // one second is six hours
+      this._ax = ax; this._eq = rZ(EARTH_TILT, [0, 1, 0]);
+      gl.uniform3fv(P.u('ax'), ax); gl.uniform1f(P.u('top'), 1 + TOP_KM * 1000 / R_E); gl.uniform1f(P.u('geo'), R_GEO / R_E); gl.uniform1f(P.u('clim'), 1 + km * 1000 / R_E);
+    },
+    qUniforms: function (gl, Q) { gl.uniform1f(Q.u('geo'), R_GEO / R_E); gl.uniform3fv(Q.u('eqN'), this._eq || [0, 1, 0]); },
+    tick: function (v) {
+      this._v = v; var m = MATS[v.m], tp = taper(m, 2), km = this._km || 0, r = R_E + km * 1000;
+      var gEff = (GM_E / (r * r) - W_E * W_E * r) / 9.80665, vt = W_E * r, a = 1 / (2 / r - vt * vt / GM_E), esc = Math.sqrt(2 * GM_E / r), fate;
+      if (vt >= esc) fate = 'flung out of Earth’s pull at ' + (vt / 1000).toFixed(2) + ' km/s';
+      else if (r < R_GEO) { var peri = 2 * a - r; fate = peri < R_E + 100e3 ? 'falls back and burns up' : 'an elliptical orbit, low point ' + fmtBig((peri - R_E) / 1000) + ' km'; }
+      else { var apo = 2 * a - r; fate = 'an orbit out to ' + fmtBig((apo - R_E) / 1000) + ' km'; }
+      if (Math.abs(r - R_GEO) < 300e3) fate = 'stays where it is: this is geostationary orbit';
+      return { 'Tether': m[0] + ': ' + (m[1] / 1e9).toFixed(1) + ' GPa, ' + m[2] + ' kg/m³',
+               'Taper, base to the station': [tp < 1e4 ? '×' + tp.toFixed(tp < 10 ? 1 : 0) : '×' + tp.toExponential(1).replace('e+', ' × 10^'), tp > 20],
+               'Climber': fmtBig(km) + ' km up', 'Weight it feels': (gEff >= 0 ? '' : 'outward ') + Math.abs(gEff * 100).toFixed(gEff * gEff < 1e-4 ? 2 : 1) + '% of Earth’s',
+               'If it let go': fate, 'Up to the station': (35786 / v.kmh / 24).toFixed(1) + ' days at ' + v.kmh + ' km/h' };
+    },
+    labels: function (v, st) {
+      var ax = this._ax || [1, 0, 0], k = 1000 / R_E, at = function (km) { return sc3(ax, 1 + km * k); };
+      return [{ p: sc3(ax, 1.0), t: 'Anchor', s: 'a floating platform on the equator, 0° 85° W, out of the storm tracks', surf: true, red: true },
+              { p: at(35786), t: 'Station at 35,786 km', s: 'geostationary: here the tether neither pulls up nor down', red: true },
+              { p: at(TOP_KM), t: 'Counterweight', s: '100,000 km up: its outward pull keeps the whole line taut' },
+              { p: at(this._km || 0), t: 'Climber', s: 'driven by laser or power along the ribbon; no rocket', small: true }];
+    }
+  };
+
+  // ---------------------------------------------------------------- the tokamak (ITER's dimensions)
+  // Units: metres. Major radius 6.2, minor radius 2.0, elongation 1.7, triangularity 0.33. Plasma volume 830 m³.
+  function svDT(T) {   // Bosch and Hale (1992) D-T reactivity, m³/s, T in keV
+    var C = [1.17302e-9, 1.51361e-2, 7.51886e-2, 4.60643e-3, 1.35e-2, -1.0675e-4, 1.366e-5], BG = 34.3827, mc2 = 1124656;
+    var th = T / (1 - T * (C[1] + T * (C[3] + T * C[5])) / (1 + T * (C[2] + T * (C[4] + T * C[6])))), xi = Math.cbrt(BG * BG / (4 * th));
+    return C[0] * th * Math.sqrt(xi / (mc2 * T * T * T)) * Math.exp(-3 * xi) * 1e-6;
+  }
+  function plasma(v) {
+    var n = v.n * 1e20, T = v.T, V = 830, e = 1.602e-19;
+    var Pf = 0.25 * n * n * svDT(T) * 17.59e6 * e * V, Pa = Pf * 3.52 / 17.59, W = 3 * n * T * 1e3 * e * V, Pl = W / v.tau, Pb = 5.35e-37 * 1.7 * n * n * Math.sqrt(T) * V;
+    var Ph = Pl + Pb - Pa;
+    return { Pf: Pf, Pa: Pa, Pl: Pl, Pb: Pb, Ph: Ph, Q: Ph > 0 ? Pf / Ph : Infinity, ntt: n * T * v.tau };
+  }
+  S.tokamak = {
+    cam: { yaw: 0.78, pitch: 0.42, dist: 24, min: 9, max: 50 },
+    read: ['Plasma', 'Fusion power', 'Heat from the alphas', 'Heat lost', 'Heating needed', 'Gain, Q', 'Triple product'],
+    ctl: [{ type: 'range', key: 'T', label: 'Temperature', min: 2, max: 40, step: 0.1, value: 8.9, fmt: function (v) { return v.toFixed(1) + ' keV'; } },
+          { type: 'range', key: 'n', label: 'Density', min: 0.3, max: 1.6, step: 0.01, value: 1.0, fmt: function (v) { return v.toFixed(2) + ' × 10²⁰/m³'; } },
+          { type: 'range', key: 'tau', label: 'Confinement time', min: 0.3, max: 6, step: 0.05, value: 3.4, fmt: function (v) { return v.toFixed(2) + ' s'; } },
+          { type: 'toggle', key: 'cut', label: 'Cut away', value: true },
+          { type: 'toggle', key: 'lab', label: 'Labels', value: true }],
+    N: 9000,
+    frag: COMMON + 'uniform float T, n, cut, glow;\n' +
+      'const float R0 = 6.2, A = 2.0, K = 1.7, D = 0.33;\n' +
+      'float psi(vec3 p, float s){ float rho = length(p.xz) - R0; float y = p.y / (K * A * s); return length(vec2((rho + D * A * s * y * y) / (A * s), y)); }\n' +   // a D-shaped flux surface, scaled by s
+      'float wedge(vec3 p){ return max(-p.x, -p.z); }\n' +                         // the quarter x > 0, z > 0, taken out
+      'float coils(vec3 p){ float ph = atan(p.z, p.x), k = 6.2832 / 18.0; float pl = (mod(ph + k * 0.5, k) - k * 0.5) * length(p.xz);\n' +
+      '  float ring = abs(psi(p, 2.05) - 1.0) * 3.4 - 0.5; return max(ring, abs(pl) - 0.42); }\n' +
+      'float solid(vec3 p){ float d = abs(psi(p, 1.32) - 1.0) * 2.4 - 0.18;\n' +   // the vacuum vessel
+      '  d = min(d, abs(psi(p, 1.12) - 1.0) * 2.2 - 0.12);\n' +   // the blanket
+      '  d = min(d, coils(p));\n' +
+      '  d = min(d, max(length(p.xz) - 2.1, abs(p.y) - 6.2));\n' +                // the central solenoid
+      '  vec2 pf[6] = vec2[6](vec2(4.3, 7.6), vec2(8.4, 6.5), vec2(12.0, 3.3), vec2(12.0, -2.3), vec2(8.4, -6.7), vec2(4.3, -7.6));\n' +
+      '  for (int i = 0; i < 6; i++) d = min(d, length(vec2(length(p.xz) - pf[i].x, p.y - pf[i].y)) - 0.38);\n' +   // the poloidal field coils
+      '  if (cut > 0.5) d = max(d, -wedge(p) - 0.0); return d; }\n' +
+      'vec3 nrm(vec3 p){ vec2 e = vec2(0.01, 0.0); return normalize(vec3(solid(p + e.xyy) - solid(p - e.xyy), solid(p + e.yxy) - solid(p - e.yxy), solid(p + e.yyx) - solid(p - e.yyx))); }\n' +
+      'void main(){ vec3 rd = rayDir(gl_FragCoord.xy), ro = cam; vec3 col = vec3(0.0);\n' +
+      '  float tt = 0.0, hit = -1.0; for (int i = 0; i < 120; i++){ vec3 p = ro + rd * tt; float d = solid(p); if (d < 0.004) { hit = tt; break; } tt += d * 0.8; if (tt > 90.0) break; }\n' +
+      '  float tmax = hit > 0.0 ? hit : 90.0;\n' +
+      // the plasma: a glow through its volume, brightest at the core
+      '  float em = 0.0; vec2 bt = sph(ro, rd, vec3(0), R0 + A + 0.2); if (bt.y > 0.0) { float s0 = max(bt.x, 0.0), s1 = min(bt.y, tmax), ds = (s1 - s0) / 64.0;\n' +
+      '    for (int i = 0; i < 64; i++){ vec3 p = ro + rd * (s0 + ds * (float(i) + 0.5)); float q = psi(p, 1.0); if (q < 1.0) em += (1.0 - q * q) * ds; } }\n' +
+      '  if (hit > 0.0) { vec3 p = ro + rd * hit, nn = nrm(p); vec3 L = normalize(vec3(0.4, 0.8, 0.5));\n' +
+      '    float q1 = psi(p, 1.32), q2 = psi(p, 1.12), cs = coils(p), isCoil = step(cs, 0.01), isSol = step(length(p.xz) - 2.1, 0.01) * step(abs(p.y), 6.2);\n' +
+      '    vec3 base = vec3(0.32, 0.33, 0.35);\n' +                                   // steel
+      '    base = mix(base, vec3(0.55, 0.36, 0.18), isCoil);\n' +                    // the coils in their copper-brown cases
+      '    base = mix(base, vec3(0.42, 0.28, 0.2), isSol);\n' +
+      '    float tile = step(0.92, max(fract(atan(p.z, p.x) * 30.0), fract(p.y * 2.0))); base = mix(base, base * 0.6, tile * step(abs(q2 - 1.0), 0.08));\n' +
+      '    float cutf = cut * step(abs(wedge(p)), 0.02); base = mix(base, vec3(0.75, 0.2, 0.15), cutf * 0.6);\n' +   // the cut faces, in red
+      '    float glowLit = clamp(1.0 - abs(q2 - 1.0), 0.0, 1.0) * glow;\n' +
+      '    col = base * (0.06 + 0.8 * max(dot(nn, L), 0.0)) + vec3(0.9, 0.35, 0.8) * glowLit * 0.25 * max(dot(nn, -normalize(vec3(p.x, 0.0, p.z))), 0.0); }\n' +
+      '  col += vec3(1.0, 0.38, 0.85) * em * 0.13 * glow + vec3(1.0, 0.9, 1.0) * em * em * 0.004 * glow;\n' +
+      '  o = vec4(tone(col * 1.2), 1.0); }',
+    vert: VPTS + 'uniform float N, glow;\n' +
+      'void main(){ float id = float(gl_VertexID); float s = 0.15 + 0.82 * sqrt(h1(id * 1.7)), q = 1.0 + 2.0 * s * s;\n' +   // safety factor: about 1 at the core, 3 at the edge
+      '  float ph = h1(id * 3.1) * 6.2832 + t * (0.25 + 0.2 * h1(id)) * (h1(id * 9.0) < 0.5 ? 1.0 : -0.6); float th = h1(id * 5.3) * 6.2832 + ph / q;\n' +   // round the torus and, slower, round the minor axis: a helix
+      '  float R = 6.2 + 2.0 * s * cos(th + 0.33 * sin(th)), Z = 1.7 * 2.0 * s * sin(th);\n' +
+      '  vec3 p = vec3(R * cos(ph), Z, R * sin(ph)); if (!place(p, 2.4)) { vC = vec4(0); return; }\n' +
+      '  vC = vec4(mix(vec3(1.0, 0.95, 1.0), vec3(1.0, 0.35, 0.8), s), (0.25 + 0.5 * (1.0 - s)) * glow); }',
+    uniforms: function (gl, P) { var g = this._g || 1; gl.uniform1f(P.u('glow'), g); },
+    qUniforms: function (gl, Q) { gl.uniform1f(Q.u('glow'), this._g || 1); },
+    tick: function (v) {
+      var r = plasma(v); this._g = Math.min(2.2, 0.35 + Math.sqrt(r.Pf / 5e8) * 0.8 + v.T / 40);
+      var mw = function (x) { return x >= 1e9 ? (x / 1e9).toFixed(2) + ' GW' : (x / 1e6).toFixed(x < 1e7 ? 1 : 0) + ' MW'; };
+      return { 'Plasma': (v.T * 11.6).toFixed(0) + ' million °C, ' + v.n.toFixed(2) + ' × 10²⁰ ions/m³', 'Fusion power': mw(r.Pf), 'Heat from the alphas': mw(r.Pa) + ' (a fifth)',
+               'Heat lost': mw(r.Pl + r.Pb), 'Heating needed': r.Ph > 0 ? mw(r.Ph) : ['none: it burns on its own', false], 'Gain, Q': [isFinite(r.Q) ? r.Q.toFixed(r.Q < 10 ? 2 : 0) : 'ignited', r.Q < 1],
+               'Triple product': (r.ntt / 1e21).toFixed(2) + ' × 10²¹ keV·s/m³' };
+    },
+    labels: function (v) {
+      var a = Math.PI / 4, c = Math.cos(a), s = Math.sin(a);
+      return [{ p: [6.2 * c, 0, 6.2 * s], t: 'Plasma', s: 'deuterium and tritium, 830 m³, held off the walls by the field', red: true },
+              { p: [-11.6, 1.5, 3.0], t: 'Toroidal field coil', s: '18 of them, niobium-tin at 4 K, 11.8 T at the conductor' },
+              { p: [0, 6.6, 0], t: 'Central solenoid', s: 'a transformer: drives 15 MA round the plasma' },
+              { p: [8.8 * c, 2.9, 8.8 * s], t: 'Blanket', s: 'stops the neutrons; in a power plant it breeds tritium from lithium', small: true },
+              { p: [5.4 * c, -4.3, 5.4 * s], t: 'Divertor', s: 'the exhaust: up to 10 MW per m² on its tiles', small: true },
+              { p: [12.0, -2.3, -1.5], t: 'Poloidal field coil', s: 'six rings that shape and hold the plasma', small: true }];
+    }
+  };
+
+  // ---------------------------------------------------------------- the world grid
+  // Demand from Ember's Global Electricity Review 2025 (2024 figures); sources at real deserts and windy seas; HVDC losses 3.5% per 1,000 km plus 1.5% at the converters.
+  var HUBS = [['China', 32, 113, 10066], ['United States', 38, -95, 4401], ['European Union', 49, 8, 2727], ['India', 22, 79, 2054], ['Russia', 56, 60, 1170], ['Japan', 36, 138, 990], ['Brazil', -15, -48, 740],
+              ['Middle East', 26, 47, 2183], ['Africa', 3, 20, 2183], ['South-East Asia', 5, 105, 2183], ['Rest of the Americas', 5, -75, 2183]];
+  var SOLAR = [['Sahara', 24, 10], ['Arabia', 23, 48], ['Thar', 27, 71], ['Gobi', 41, 95], ['Mojave and Sonora', 33, -112], ['Atacama', -24, -69], ['Australian interior', -24, 133], ['Kalahari', -24, 21]];
+  var WIND = [['North Sea', 56, 3], ['Great Plains', 40, -100], ['Inner Mongolia', 43, 112], ['Patagonia', -46, -69], ['Kazakh steppe', 48, 68]];
+  var TWH = HUBS.reduce(function (a, h) { return a + h[3]; }, 0);   // about 30,900 TWh a year: 3.5 TW on average
+  function gcKm(a, b) { var d = ll(a[1], a[2]), e = ll(b[1], b[2]); return 6371 * Math.acos(Math.max(-1, Math.min(1, d[0] * e[0] + d[1] * e[1] + d[2] * e[2]))); }
+  var MAXARC = 28;
+  S.grid = {
+    cam: { yaw: -2.44, pitch: 0.38, dist: 3.1, min: 1.6, max: 8 },
+    read: ['Time (UTC)', 'World demand now', 'Sun now', 'Wind now', 'Through the cables', 'Lost on the way', 'From storage', 'Short, now', 'Short, last day', 'Solar land needed'],
+    ctl: [{ type: 'range', key: 'sol', label: 'Solar share', min: 0, max: 100, step: 1, value: 55, fmt: function (v) { return v + '%'; } },
+          { type: 'range', key: 'win', label: 'Wind share', min: 0, max: 100, step: 1, value: 30, fmt: function (v) { return v + '%'; } },
+          { type: 'range', key: 'sto', label: 'Storage', min: 0, max: 24, step: 0.5, value: 4, fmt: function (v) { return v + ' h'; } },
+          { type: 'range', key: 'spd', label: 'Time', min: 0, max: 4, step: 0.05, value: 1, fmt: function (v) { return v.toFixed(2) + '×'; } },
+          { type: 'toggle', key: 'hv', label: 'World grid', value: true },
+          { type: 'toggle', key: 'lab', label: 'Labels', value: true }],
+    tex: '/assets/futures/land.png', N: MAXARC * 90,
+    frag: COMMON + 'uniform vec3 Ls; uniform sampler2D land; uniform vec3 sp[13];\n' +
+      'void main(){ vec3 rd = rayDir(gl_FragCoord.xy), ro = cam; vec3 L = Ls;\n' +
+      '  vec3 col = stars(rd) * vec3(0.85, 0.9, 1.0); vec2 h = sph(ro, rd, vec3(0), 1.0); float b = dot(-ro, rd), d = length(ro + rd * max(b, 0.0));\n' +
+      '  if (h.x > 0.0) { vec3 n = normalize(ro + rd * h.x); float lat = asin(clamp(n.y, -1.0, 1.0)), lon = atan(-n.x, -n.z);\n' +
+      '    float lm = smoothstep(0.4, 0.6, texture(land, vec2(0.5 + lon / 6.2832, 0.5 - lat / 3.1416)).r); float dif = max(dot(n, L), 0.0), al = abs(lat) / 1.5708;\n' +
+      '    vec3 ground = mix(vec3(0.12, 0.25, 0.1), vec3(0.55, 0.45, 0.3), smoothstep(0.12, 0.2, al) * smoothstep(0.42, 0.3, al) * smoothstep(0.4, 0.6, fbm3(n * 4.0 + 2.0)));\n' +
+      '    vec3 sea = vec3(0.01, 0.05, 0.13) * (0.05 + dif) + vec3(1.0, 0.92, 0.8) * pow(max(dot(n, normalize(L - rd)), 0.0), 140.0) * dif * 0.8;\n' +
+      '    vec3 c = mix(sea, ground * (0.05 + dif), lm); c = mix(c, vec3(0.9) * (0.06 + dif), smoothstep(0.76, 0.82, al) * lm);\n' +
+      '    float night = smoothstep(0.05, -0.12, dot(n, L)); c += vec3(1.0, 0.65, 0.3) * night * lm * step(0.84, noise(n * 90.0)) * smoothstep(0.55, 0.78, noise(n * 7.0)) * 0.8;\n' +
+      '    c += vec3(1.0, 0.85, 0.4) * smoothstep(0.012, 0.0, abs(dot(n, L))) * 0.05;\n' +   // the line between day and night
+      '    for (int i = 0; i < 13; i++){ float k = smoothstep(0.035, 0.02, length(n - sp[i])); c = mix(c, i < 8 ? vec3(1.0, 0.75, 0.2) * (0.25 + dif) : vec3(0.5, 0.85, 1.0) * 0.6, k * 0.85); }\n' +   // the solar fields and wind farms
+      '    c += vec3(0.3, 0.55, 1.0) * pow(1.0 - max(dot(n, -rd), 0.0), 3.0) * (0.2 + dif) * 0.8; col = c; }\n' +
+      '  if (b > 0.0 && d > 1.0) col += vec3(0.3, 0.55, 1.0) * exp(-(d - 1.0) * 26.0) * 0.8 * max(dot(normalize(ro + rd * b), L) + 0.3, 0.0);\n' +
+      '  o = vec4(tone(col * 1.1), 1.0); }',
+    vert: VPTS + 'uniform vec3 aS[' + MAXARC + '], aD[' + MAXARC + ']; uniform float aF[' + MAXARC + '];\n' +
+      'void main(){ int id = gl_VertexID; int k = id / 90; float i = float(id - k * 90); float f = aF[k];\n' +
+      '  if (f < 0.002) { gl_Position = vec4(2, 2, 2, 1); gl_PointSize = 0.0; vC = vec4(0); return; }\n' +
+      '  vec3 a = aS[k], b = aD[k]; float om = acos(clamp(dot(a, b), -1.0, 1.0)); float s = fract(i / 90.0 + t * 0.12 / max(om, 0.2));\n' +
+      '  vec3 p = (sin((1.0 - s) * om) * a + sin(s * om) * b) / max(sin(om), 1e-4); p *= 1.0 + 0.06 * om * sin(3.1416 * s);\n' +   // a great circle, lifted in the middle
+      '  vec3 dd = p - cam; float th = sphHit(cam, normalize(dd), vec3(0), 0.995); if (th > 0.0 && th < length(dd)) { gl_Position = vec4(2, 2, 2, 1); gl_PointSize = 0.0; vC = vec4(0); return; }\n' +
+      '  if (!place(p, 5.0 + 9.0 * sqrt(f))) { vC = vec4(0); return; } vC = vec4(vec3(1.0, 0.3, 0.2), 0.55 + 0.45 * min(1.0, f * 3.0)); }',
+    _soc: null, _hist: null,
+    uniforms: function (gl, P, st) {
+      var v = this._v; if (!v) return;
+      var utc = (st.t * 1.0) % 24; this._utc = utc;   // one second is one hour
+      var doy = 80, dec = 23.44 * Math.sin(2 * Math.PI * (doy - 80) / 365), slon = -15 * (utc - 12); var Ls = ll(dec, slon); this._L = Ls;
+      gl.uniform3fv(P.u('Ls'), Ls);
+      var spv = []; SOLAR.concat(WIND).forEach(function (s) { spv.push.apply(spv, ll(s[1], s[2])); }); gl.uniform3fv(P.u('sp'), spv);
+      this.model(v, st);
+    },
+    model: function (v, st) {
+      var meanTW = TWH / 8766, win = Math.min(v.win, 100 - v.sol), firm = Math.max(0, 100 - v.sol - win), Ls = this._L, utc = this._utc;
+      var dt = Math.min(0.2, Math.max(0, st.t - (this._lt == null ? st.t : this._lt))); this._lt = st.t;   // simulated hours since the last frame
+      var dem = HUBS.map(function (h) { var loc = (utc + h[2] / 15 + 24) % 24; return h[3] / 8766 * (1 + 0.16 * Math.sin((loc - 10) / 24 * 2 * Math.PI) + 0.06 * Math.sin((loc - 17) / 12 * 2 * Math.PI)); });
+      var sun = SOLAR.map(function (s) { var cz = Math.max(0, dot3(ll(s[1], s[2]), Ls)); var mean = Math.cos(s[1] * Math.PI / 180) / Math.PI; return meanTW * v.sol / 100 / SOLAR.length * cz / mean; });
+      var wnd = WIND.map(function (w, i) { return meanTW * win / 100 / WIND.length * (0.65 + 0.35 * Math.sin(st.t * 0.07 + i * 2.1) * Math.sin(st.t * 0.031 + i)); });
+      var sup = SOLAR.concat(WIND), gen = sun.concat(wnd);
+      var need = dem.map(function (d) { return d * (1 - firm / 100); });   // firm power (hydro, nuclear, geothermal) covers its share where it is used
+      var left = gen.slice(), arcs = [], sent = 0, lost = 0;
+      var capKm = v.hv ? 20000 : 2500;
+      var order = HUBS.map(function (h, i) { return i; });
+      order.forEach(function (hi) {
+        var ds = sup.map(function (s, si) { return [gcKm(HUBS[hi], s), si]; }).sort(function (a, b) { return a[0] - b[0]; });
+        ds.forEach(function (x) {
+          if (need[hi] <= 1e-6 || x[0] > capKm || left[x[1]] <= 0) return;
+          var eff = 1 - (x[0] / 1000 * 0.035 + (x[0] > 300 ? 0.015 : 0)); if (eff <= 0.2) return;
+          var take = Math.min(left[x[1]], need[hi] / eff); left[x[1]] -= take; need[hi] -= take * eff;
+          if (x[0] > 300) { sent += take; lost += take * (1 - eff); if (arcs.length < MAXARC) arcs.push([x[1], hi, take]); }
+        });
+      });
+      // storage: charged from what was left over, drawn where demand is still unmet. One pool on the world grid, one per hub without it
+      var cap = v.sto * meanTW, nH = HUBS.length;
+      if (!this._soc || this._soc.length !== nH + 1) { this._soc = new Array(nH + 1).fill(0.5); }
+      var spare = left.reduce(function (a, b) { return a + b; }, 0), fromSto = 0, short = 0;
+      if (v.hv) { var s0 = this._soc[nH] * cap, deficit = need.reduce(function (a, b) { return a + b; }, 0), out = Math.min(deficit, s0 / Math.max(dt, 1e-3), cap > 0 ? cap : 0);
+        if (cap <= 0) out = 0; fromSto = out; short = deficit - out; var inn = Math.min(spare * 0.9, (cap - s0) / Math.max(dt, 1e-3));
+        if (cap > 0) this._soc[nH] = Math.max(0, Math.min(1, (s0 + (inn * 0.9 - out) * dt) / cap)); }
+      else { var self = this; need.forEach(function (d, i) { var c = cap * dem[i] / meanTW, s0 = self._soc[i] * c, out = c > 0 ? Math.min(d, s0 / Math.max(dt, 1e-3)) : 0; fromSto += out; short += d - out;
+          var mySpare = spare * dem[i] / meanTW, inn = c > 0 ? Math.min(mySpare * 0.9, (c - s0) / Math.max(dt, 1e-3)) : 0; if (c > 0) self._soc[i] = Math.max(0, Math.min(1, (s0 + (inn * 0.9 - out) * dt) / c)); }); }
+      var D = dem.reduce(function (a, b) { return a + b; }, 0);
+      this._h = this._h || []; this._h.push([dt, short, D]); var tot = 0; while (this._h.length > 1) { tot = this._h.reduce(function (a, x) { return a + x[0]; }, 0); if (tot > 24) this._h.shift(); else break; }
+      var sh24 = this._h.reduce(function (a, x) { return a + x[0] * x[1]; }, 0) / Math.max(1e-6, this._h.reduce(function (a, x) { return a + x[0] * x[2]; }, 0));
+      this._r = { D: D, sun: sun.reduce(function (a, b) { return a + b; }, 0), wind: wnd.reduce(function (a, b) { return a + b; }, 0), sent: sent, lost: lost, sto: fromSto, short: short, sh24: sh24, arcs: arcs };
+    },
+    qUniforms: function (gl, Q) {
+      var r = this._r, S_ = [], D_ = [], F = []; var sup = SOLAR.concat(WIND);
+      for (var k = 0; k < MAXARC; k++) { var a = r && r.arcs[k]; if (a) { S_.push.apply(S_, ll(sup[a[0]][1], sup[a[0]][2])); D_.push.apply(D_, ll(HUBS[a[1]][1], HUBS[a[1]][2])); F.push(a[2]); } else { S_.push(0, 1, 0); D_.push(0, 1, 0); F.push(0); } }
+      gl.uniform3fv(Q.u('aS'), S_); gl.uniform3fv(Q.u('aD'), D_); gl.uniform1fv(Q.u('aF'), F);
+    },
+    tick: function (v) {
+      this._v = v; var r = this._r; if (!r) return {};
+      var u = this._utc || 0, hh = Math.floor(u), mm = Math.floor((u - hh) * 60), tw = function (x) { return x.toFixed(2) + ' TW'; };
+      var win = Math.min(v.win, 100 - v.sol), solTWh = TWH * v.sol / 100, km2 = solTWh * 1e9 / 220 / 1e6;   // 220 kWh per m² of land a year, panels and spacing together, in a desert
+      return { 'Time (UTC)': (hh < 10 ? '0' : '') + hh + ':' + (mm < 10 ? '0' : '') + mm, 'World demand now': tw(r.D), 'Sun now': tw(r.sun), 'Wind now': tw(r.wind) + (win < v.win ? ' (capped)' : ''),
+               'Through the cables': v.hv ? tw(r.sent) : 'none: no world grid', 'Lost on the way': r.sent > 0 ? (100 * r.lost / r.sent).toFixed(1) + '%' : '–', 'From storage': tw(r.sto),
+               'Short, now': [tw(Math.max(0, r.short)), r.short > 0.01], 'Short, last day': [(100 * r.sh24).toFixed(1) + '% of demand', r.sh24 > 0.005],
+               'Solar land needed': fmtBig(km2) + ' km² (' + Math.round(Math.sqrt(km2)) + ' km square)' };
+    },
+    labels: function (v) {
+      var r = this._r, out = [];
+      HUBS.slice(0, 7).forEach(function (h) { out.push({ p: ll(h[1], h[2]), t: h[0], s: fmtBig(h[3]) + ' TWh a year', surf: true, small: true }); });
+      var gen = r ? r : null;
+      SOLAR.forEach(function (s, i) { if (i % 2 === 0) out.push({ p: ll(s[1], s[2]), t: s[0], s: 'solar', surf: true, red: true, small: true }); });
+      out.push({ p: ll(WIND[0][1], WIND[0][2]), t: WIND[0][0], s: 'offshore wind', surf: true, small: true });
+      if (this._L) out.push({ p: sc3(this._L, -1.0), t: 'Night', s: 'fed from the day side, or from storage', surf: true });
+      return out;
+    }
+  };
+  function dot3(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+
   function fmtT(y) { if (y < 1 / 365.25 / 24) return Math.max(1, Math.round(y * 365.25 * 24 * 60)) + ' minutes'; if (y < 2 / 365.25) return (y * 365.25 * 24).toFixed(1) + ' hours'; if (y < 1) return Math.round(y * 365.25) + ' days'; return (y < 10 ? y.toFixed(1) : fmtBig(y)) + ' years'; }
 
   // ---------------------------------------------------------------- helpers
@@ -490,7 +862,7 @@
     if (sc.tex) { tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 255]));
       var im = new Image(); im.onload = function () { gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); }; im.src = sc.tex; }
-    var ins = instrument(fig, sc), v = ins.v;
+    var ins = instrument(fig, sc), v = ins.v; sc._v = v;
     // labels: names and figures pinned to the bodies in the scene, redrawn each frame from the same camera
     var wrap = cv.parentNode, lab = document.createElement('div'); lab.className = 'fx-lab'; lab.setAttribute('aria-hidden', 'true'); wrap.appendChild(lab);
     var labEls = [];
@@ -544,7 +916,7 @@
       if (sc.uniforms) sc.uniforms(gl, P, st);
       gl.bindVertexArray(vao); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       if (Q) {
-        gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); common(Q);
+        gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); common(Q); if (sc.qUniforms) sc.qUniforms(gl, Q, st);
         var n = sc.N;
         if (name === 'belt') { var NA = 40000, sh = ships(v.rate); gl.uniform1f(Q.u('NA'), NA); gl.uniform1f(Q.u('ships'), sh); n = NA + sh * 10; }
         gl.bindVertexArray(empty); gl.drawArrays(gl.POINTS, 0, n);
@@ -554,8 +926,10 @@
       if (sec) section(sec, v);
       requestAnimationFrame(frame);
     }
-    new IntersectionObserver(function (es) { var vis = es[0].isIntersecting; if (vis && !run) { run = true; last = 0; requestAnimationFrame(frame); } else if (!vis) run = false; }, { rootMargin: '100px' }).observe(fig);
-    document.addEventListener('visibilitychange', function () { if (document.hidden) run = false; });
+    var inView = false;
+    function go() { if (inView && !document.hidden && !run) { run = true; last = 0; requestAnimationFrame(frame); } else if (!inView || document.hidden) run = false; }
+    new IntersectionObserver(function (es) { inView = es[0].isIntersecting; go(); }, { rootMargin: '100px' }).observe(fig);
+    document.addEventListener('visibilitychange', go);
   }
   function norm(a) { var l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; }
   function cross(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }

@@ -47,14 +47,15 @@ SECTIONS = [
         ('Overview', '/analysis/'), ('Spectre', '/spectre/'), ('Map of capital', '/spectre/capital/'), ('Strike monitor', '/spectre/strikes/'),
         ('Chokepoints', '/spectre/chokepoints/'), ('Calculators', '/calculators/'), ('Planning engine', '/plan/')]),
     ('Lab', '/lab/', 'Games, simulations and experiments', [
-        ('All of the lab', '/lab/'), ('Cybersyn', '/experiments/cybersyn/'), ('PLAN/1', '/arcade/plan1/'), ('Behind Jupiter', '/arcade/behind-jupiter/'),
+        ('All of the lab', '/lab/'), ('Models: theory you can run', '/models/'), ('Plan the world economy', '/models/world-plan/'), ('Cybersyn', '/experiments/cybersyn/'), ('PLAN/1', '/arcade/plan1/'), ('Behind Jupiter', '/arcade/behind-jupiter/'),
         ('Wither', '/arcade/wither/'), ('Whose line?', '/arcade/whose-line/'), ('Where would you have stood?', '/arcade/where-would-you-stand/'),
         ('Build a drone', '/experiments/drone/')]),
     ('Futures', '/futures/', 'Megaprojects for a planned world', [
         ('All futures', '/futures/'), ('The Dyson swarm', '/futures/dyson-swarm/'), ('Mining the asteroids', '/futures/asteroid-mining/'),
-        ('Terraforming Mars', '/futures/terraforming-mars/'), ('Repairing the Earth', '/futures/repairing-the-earth/'), ('A town under Europa', '/futures/europa/'), ('Faster than light', '/futures/warp-drive/')]),
+        ('Terraforming Mars', '/futures/terraforming-mars/'), ('Repairing the Earth', '/futures/repairing-the-earth/'), ('A town under Europa', '/futures/europa/'), ('Faster than light', '/futures/warp-drive/'),
+        ('The O’Neill cylinder', '/futures/oneill-cylinder/'), ('The space elevator', '/futures/space-elevator/'), ('Fusion power', '/futures/fusion/'), ('The world grid', '/futures/world-grid/')]),
     ('Act', '/safety/', 'Tools for organising', [
-        ('Going to a protest', '/safety/'), ('Samizdat press', '/press/'), ('Make a poster', '/make/'), ('Share a text offline', '/share/'),
+        ('Going to a protest', '/safety/'), ('Photo cleaner', '/safety/photos/'), ('Samizdat press', '/press/'), ('Make a poster', '/make/'), ('Share a text offline', '/share/'),
         ('Read offline', '/offline/')]),
     ('Dispatches', '/dispatches/', 'Our writing and films', [
         ('Writing', '/dispatches/'), ('Films', '/dispatches/#video'), ('Shop', '/shop/'), ('The app', '/app/')]),

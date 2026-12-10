@@ -334,7 +334,7 @@ def archive_body(authors, hosted, tc, tname, n_texts, others=(), group_c=None):
         when = f"{lf[0]}–{lf[1]}" if lf else esc(yrs.split("·")[0].strip())
         pic = f'<img class="s-lit" src="{img}" alt="" loading="lazy">' if img else '<span class="s-nopic"></span>'
         pk = author_plate(slug)
-        pic = f'<i class="s-plx-card s-plx-au" aria-hidden="true" style="background-image:url({_gr(pk)})"></i>' + pic
+        pic = f'<i class="s-plx-card s-plx-au" aria-hidden="true" style="background-image:url(/assets/plates/thumbs/{pk}.webp)"></i>' + pic
         n = nfull.get(slug, 0)
         return (f'<a class="s-card" href="{url}" data-row data-t="{key}" data-k="{kind}" data-s="{esc(html.unescape(name + " " + role + " " + yrs).lower())}" style="--c: {colour}" title="{esc(html.unescape(re.sub(r"<[^>]+>", "", role)))}">'
                 f'<span class="s-bal">{i:02d}</span><span class="s-cn">{n} {"text" if n == 1 else "texts"}</span>{pic}'
@@ -650,7 +650,7 @@ def index_grid():
         li = ''.join(f'<li><a href="{h}">{n}</a></li>' for n, h in subs if not (len(subs) > 1 and h == href and n in ('Writers', 'Overview', 'The atlas', 'All of the lab', 'Writing', 'All futures')))
         ck = {'Archive': 'marx-silhouette', 'Atlas': 'megastructure', 'Analysis': 'capitalism-ascii', 'Lab': 'black-hole', 'Act': 'grave-diggers',
               'Dispatches': 'window-neon', 'About': 'imagined-meeting', 'Futures': 'window-earth'}.get(name, 'red-fog')
-        out += (f'<div class="s-ixc"><i class="s-plx-card" aria-hidden="true" style="background-image:url({_gr(ck)})"></i><a class="s-ixh" href="{href}"><span class="s-bal">{i:02d}</span><b>{name}</b><small>{esc(blurb)}</small></a>'
+        out += (f'<div class="s-ixc"><i class="s-plx-card" aria-hidden="true" style="background-image:url(/assets/plates/thumbs/{ck}.webp)"></i><a class="s-ixh" href="{href}"><span class="s-bal">{i:02d}</span><b>{name}</b><small>{esc(blurb)}</small></a>'
                 f'{f"<ul>{li}</ul>" if len(subs) > 1 else ""}</div>')
     # after the last cell, filled by plates.css/js: the leftover of the last row shows a plate
     # the last cell: anything not listed is a search away

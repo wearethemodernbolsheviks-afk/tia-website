@@ -724,9 +724,13 @@ def lossless(img):
     return f'/assets/hexl/{m.group(1)}.webp' if m and (ROOT / 'assets' / 'hexl' / f'{m.group(1)}.webp').exists() else img
 
 
-def bust_img(a, alt=''):
+def bust_img(a, alt='', big=False):
     if a.get('img'):
-        return f'<img src="{a["img"]}" alt="{attr(alt)}" loading="lazy" decoding="async">'
+        src = a['img']
+        m = re.fullmatch(r'/assets/hexl/([\w-]+)\.webp', src)
+        if m and not big and (ROOT / 'assets' / 'hexl' / 'sm' / f'{m.group(1)}.webp').exists():
+            src = f'/assets/hexl/sm/{m.group(1)}.webp'   # lists show the portrait small; the full size is for the writer's own page
+        return f'<img src="{src}" alt="{attr(alt)}" loading="lazy" decoding="async">'
     return ('<span class="mn" style="align-self: center; padding: 0 10px; text-align: center; font-size: 12px; '
             'letter-spacing: 0.14em; color: #6E5A55">NO PORTRAIT ON FILE</span>')
 
@@ -1153,7 +1157,7 @@ def build_author(a, prev_a, next_a, byslug, cols):
   <div class="au-hero" style="--bg: url('/assets/bgp/{POSTER[a['slug']]}.webp')">
   <div style="padding-top: 30px">{crumbs(*([('Archive', '/archive/')] + ([('Other thinkers', NM_HOME)] if a.get('nm') else []) + [(a['display'], None)]))}</div>
   <section class="au-grid">
-    <div class="au-img">{bust_img(a, a['alt'])}<span class="dk-plinth"></span></div>
+    <div class="au-img">{bust_img(a, a['alt'], big=True)}<span class="dk-plinth"></span></div>
     <div style="min-width: 0">
       <span class="tag">{tag}</span>
       <h1 class="dh au-h1"{' style="font-size: clamp(28px, 4.6vw, 66px) !important"' if max(len(x) for x in a['name'].split()) > 14 else ''}>{a['name']}</h1>
@@ -3515,7 +3519,7 @@ SAFETY = [
     ('During', '#34CFB0', [
         'Stay with your group and keep your meeting place in mind. Know your ways out of the area.',
         'Assume that what you send and where you are can be watched. Encryption hides what you say, not who you talk to or where you are.',
-        'Before you post photos or video, get consent from the people in them, or blur or block their faces and tattoos, and strip the location data. One way: send the photo to yourself in Signal and save the copy.',
+        'Before you post photos or video, get consent from the people in them, or cover their faces and tattoos, and strip the location data. Our photo cleaner does both in your browser, at /safety/photos/; or send the photo to yourself in Signal and save the copy.',
         'If someone is hurt, get them medical help. Being injured gives you a right to care.']),
     ('If you are stopped or detained', '#B48CFF', [
         'Stay calm. In many countries you can say that you choose to remain silent and want a lawyer, but the rules are not the same everywhere: find out yours before you go.',
@@ -4522,7 +4526,7 @@ def build_nm_person(p, prev_p, next_p, byslug):
         '[MIA ↗] opens the Marxists Internet Archive' if any('marxists.org' in w['url'] for w in links) else '',
         '[LINK ↗] opens the published text on another site' if any('marxists.org' not in w['url'] for w in links) else ''] if x)
     c = GROUP_C.get(p['grp']['slug'], IVORY)
-    img = bust_img(p, f'Statue portrait of {p["name"]} in red hexagons') if p['img'] else bust_img(p)
+    img = bust_img(p, f'Statue portrait of {p["name"]} in red hexagons', big=True) if p['img'] else bust_img(p)
     body = f"""<div class="dk-main au" style="--c: {c}">
   <div class="au-hero" style="--bg: url('/assets/bgp/{p['poster']}.webp')">
   <div style="padding-top: 30px">{crumbs(('Archive', '/archive/'), ('Other thinkers', NM_HOME), (p['name'], None))}</div>
@@ -4986,7 +4990,7 @@ THEORY_CSS = """
 
 def _ac_card(u, th, rn, c, n, d, m, go):
     return f"""<a class="ac-card" href="{u}" style="--c: {c}">
-        <span class="ac-shot"><img src="/assets/games/hex/thumb_{th}.webp" alt="" width="800" height="450" loading="lazy"><span class="ac-rn" aria-hidden="true">{rn}</span></span>
+        <span class="ac-shot"><img src="{th if th.startswith('/') else '/assets/games/hex/thumb_' + th + '.webp'}" alt="" width="800" height="450" loading="lazy"><span class="ac-rn" aria-hidden="true">{rn}</span></span>
         <span class="in"><b>{esc(n)}</b><span class="d">{esc(d)}</span><span class="m">{esc(m)}</span><span class="go">{esc(go)}</span></span>
       </a>"""
 
@@ -5042,6 +5046,11 @@ def add_theory_boxes():
 def build_lab():
     """The Lab: side projects kept online but out of the menus, the search and the sitemap."""
     games = ''.join('\n      ' + _ac_card(f'/arcade/{s}/', s, rn, GAME_C[s], n, ARCADE_LONG[s][0], ARCADE_LONG[s][1], 'Play ' + n + ' →') for s, rn, n, _, _ in GAMES_LIST)
+    models = ''.join('\n      ' + _ac_card(*x) for x in [
+        ('/models/world-plan/', '/assets/models/world-plan.webp', 'P', '#B48CFF', 'Plan the world economy', 'The real input-output table of the world in 2014, 2,464 industries: change what is wanted and solve for what must be made, in your browser.', 'Model · real data', 'Open →'),
+        ('/models/reproduction/', '/assets/models/reproduction.webp', 'II', '#B48CFF', 'The reproduction schemes', 'Capital volume II as a machine: two departments trading year after year, from Marx’s own figures.', 'Model', 'Open →'),
+        ('/models/profit-rate/', '/assets/models/profit-rate.webp', 'III', '#B48CFF', 'The falling rate of profit', 'Capital volume III: the tendency and what works against it, beside the real US rate since 1946.', 'Model · real data', 'Open →'),
+        ('/futures/', '/assets/futures/dyson-swarm.webp', 'F', '#7FE3FF', 'Futures', 'Ten megaprojects for a planned humanity, from Dyson swarms to a world grid, as simulations with blueprints.', 'Simulations', 'Open →')])
     other = ''.join('\n      ' + _ac_card(*x) for x in [
         ('/arcade/whose-line/', 'whose-line', 'D', '#B48CFF', 'Whose line?', 'A passage from the archive: guess who wrote it in five tries, with a clue after every miss.', 'Daily · one minute', 'Play →'),
         ('/arcade/where-would-you-stand/', 'stand', '?', '#B48CFF', 'Where would you have stood?', 'Fifteen turning points from 1872 to 1945. Pick your side and find the current you are closest to.', 'Test · five minutes', 'Start →'),
@@ -5054,12 +5063,17 @@ def build_lab():
     <p class="dk-lede">Games, quizzes and half-finished prototypes. We've kept them up, but they're side projects. The real work is in the <a href="/archive/">archive</a>, the <a href="/analysis/">analysis</a> and the <a href="/dispatches/">dispatches</a>.</p>
   </section>
   <section class="dk-sec">
-    {sec_head('I', 'Prototypes and quizzes', 'Unfinished, or just for fun.', '#B48CFF')}
+    {sec_head('I', 'Models and simulations', 'Theory and planning you can run.', '#B48CFF')}
+    <div class="ac-list">{models}
+    </div>
+  </section>
+  <section class="dk-sec">
+    {sec_head('II', 'Prototypes and quizzes', 'Unfinished, or just for fun.', '#B48CFF')}
     <div class="ac-list">{other}
     </div>
   </section>
   <section class="dk-sec" id="games">
-    {sec_head('II', 'Games', 'Each opens in this window.', '#B48CFF')}
+    {sec_head('III', 'Games', 'Each opens in this window.', '#B48CFF')}
     <div class="ac-list">{games}
     </div>
   </section>
@@ -5759,6 +5773,10 @@ if __name__ == '__main__':
     main()
     import build_futures
     build_futures.build()
+    import build_models
+    build_models.build()
+    import scrub_page
+    scrub_page.build(sys.modules['__main__'])
     import build_librarian   # the librarian reads the finished reader pages, so it comes last
     build_librarian.main()
     build_librarian.build_page()

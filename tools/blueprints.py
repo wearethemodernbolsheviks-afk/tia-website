@@ -13,8 +13,8 @@ def esc(s):
 
 
 class Sheet:
-    def __init__(self, code, title, scale='NOT TO SCALE'):
-        self.code, self.title, self.scale, self.o, self.calls = code, title, scale, [], []
+    def __init__(self, code, title, scale='NOT TO SCALE', drawn='TIA · FUTURES'):
+        self.code, self.title, self.scale, self.o, self.calls, self.drawn = code, title, scale, [], [], drawn
 
     # ---- primitives
     def add(self, s): self.o.append(s)
@@ -97,7 +97,7 @@ class Sheet:
              f'<text x="{x + 12}" y="{y + 19}" font-size="13" fill="{INK}" letter-spacing=".12em" font-weight="600">{esc(self.title.upper())}</text>',
              f'<text x="{x + 12}" y="{y + 46}" font-size="9" fill="{DIM}" letter-spacing=".14em">SHEET</text><text x="{x + 12}" y="{y + 66}" font-size="14" fill="{RED}">{self.code}</text>',
              f'<text x="{x + 152}" y="{y + 46}" font-size="9" fill="{DIM}" letter-spacing=".14em">SCALE</text><text x="{x + 152}" y="{y + 66}" font-size="11" fill="{INK}">{esc(self.scale)}</text>',
-             f'<text x="{x + 302}" y="{y + 46}" font-size="9" fill="{DIM}" letter-spacing=".14em">DRAWN</text><text x="{x + 302}" y="{y + 66}" font-size="11" fill="{INK}">TIA · FUTURES</text>']
+             f'<text x="{x + 302}" y="{y + 46}" font-size="9" fill="{DIM}" letter-spacing=".14em">DRAWN</text><text x="{x + 302}" y="{y + 66}" font-size="11" fill="{INK}">{esc(self.drawn)}</text>']
         return ''.join(s)
 
 
@@ -464,3 +464,392 @@ def warp():
 
 
 SHEETS = {'dyson': dyson, 'belt': belt, 'mars': mars, 'earth': earth, 'europa': europa, 'warp': warp}
+
+
+# ======================================================================= BP-07  the O'Neill cylinder
+def oneill():
+    S = Sheet('BP-07', 'Island Three: an O’Neill cylinder', '1 : 100,000 (A, B)')
+    g = 9.80665
+    # --- A: side elevation, 32 km by 8 km, mirrors open
+    S.panel(30, 30, 860, 400, 'A', 'Side elevation, mirrors open')
+    k = 13.0                                     # px per km
+    x0, x1, cy, r = 190, 190 + 32 * k, 245, 4 * k
+    S.rect(x0, cy - r, x1 - x0, 2 * r, INK, 1.4)
+    for i in range(1, 32): S.line(x0 + i * k, cy - r, x0 + i * k, cy + r, FAINT, .5)
+    S.rect(x0, cy - r * 0.5, x1 - x0, r, INK, .8, 'rgba(120,170,255,.08)')        # the window strip facing us (60 degrees: half the radius in elevation)
+    al = math.radians(15)
+    for sgn in (1, -1):                          # two of the three mirrors, seen edge on, hinged at the far (shade) end
+        hx, hy = x0, cy - sgn * r
+        ex, ey = hx + math.cos(al) * 32 * k, hy - sgn * math.sin(al) * 32 * k
+        S.line(hx, hy, ex, ey, INK, 2)
+    S.arrow(x1 + 160, cy, x1 + 20, cy, True); S.text(x1 + 40, cy - 10, 'SUNLIGHT', 10, RED, ls=.14)
+    px = x0 + 20 * k; py = cy - r - math.tan(al) * (px - x0)                       # one ray: in along the axis, off the mirror, down through the window
+    S.line(x1 + 150, py, px, py, RED, .8, dash='5 4')
+    S.line(px, py, px - math.cos(2 * al) * 70, py + math.sin(2 * al) * 70, RED, .8, dash='5 4', arrow='ar')
+    S.dim(x0, cy + r + 30, x1, cy + r + 30, '32 km', 0); S.dim(x0 - 34, cy - r, x0 - 34, cy + r, '8 km', 0)
+    S.call(x0 + 18 * k, cy, x0 + 22 * k, 395, 'Window: one of three strips of glass in a steel frame, 60° wide, the whole length.')
+    S.call(x0 + 2, cy - r, 80, 120, 'Mirror hinge at the end away from the Sun. Opening and closing the mirrors makes day and night and the seasons.', True)
+    S.call(x1, cy, x1 + 70, 395, 'Sunward end: the axis points at the Sun, so sunlight runs parallel to it and only the mirrors turn it in.')
+    # --- B: cross-section
+    S.panel(910, 30, 460, 400, 'B', 'Section, looking sunward')
+    bx, by, br = 1140, 240, 140
+    for i in range(6):
+        a0, a1 = math.radians(90 + i * 60), math.radians(150 + i * 60)
+        p0 = (bx + br * math.cos(a0), by - br * math.sin(a0)); p1 = (bx + br * math.cos(a1), by - br * math.sin(a1))
+        land = i % 2 == 0
+        S.path(f'M{bx} {by} L{p0[0]:.1f} {p0[1]:.1f} A{br} {br} 0 0 0 {p1[0]:.1f} {p1[1]:.1f} Z', INK if land else DIM, 1 if land else .6, 'rgba(120,200,120,.10)' if land else 'rgba(120,170,255,.06)')
+        am = (a0 + a1) / 2
+        S.text(bx + br * 0.62 * math.cos(am), by - br * 0.62 * math.sin(am) + 4, 'LAND' if land else 'WINDOW', 9.5, INK if land else DIM, 'middle', ls=.12)
+    S.path(f'M{bx + br + 18} {by - 40} A{br + 18} {br + 18} 0 0 1 {bx + br + 18 - 10} {by + 50}', RED, 1.4, arrow='ar')
+    S.text(bx + br + 30, by + 4, 'ω', 14, RED)
+    S.lines(930, 400, ['Floor gravity is centripetal, g = ω²r: it falls', 'to zero at the axis.'], 10.5, INK)
+    # --- C: spin for gravity, computed
+    S.panel(30, 450, 640, 340, 'C', 'Spin for 1 g, by radius')
+    rows = []
+    for rk in (0.1, 0.25, 0.5, 1, 2, 4, 8):
+        rr = rk * 1000; w = math.sqrt(g / rr); T = 2 * math.pi / w; rpm = 60 / T
+        rows.append((f'{rk:g} km', f'{rpm:.2f} rpm', f'{T:.0f} s a turn', f'rim {w * rr * 3.6:,.0f} km/h', 'too fast to be comfortable' if rpm > 2 else ''))
+    for c, xx in enumerate((56, 150, 250, 370, 500)):
+        S.text(xx, 486, ('RADIUS', 'SPIN', 'PERIOD', 'RIM SPEED', '')[c], 9.5, DIM, ls=.14)
+        for i, rw in enumerate(rows): S.text(xx, 510 + i * 20, rw[c], 12 if c < 4 else 10.5, RED if (c == 4 or (c == 1 and rw[4])) else INK)
+    S.lines(56, 670, ['ω = √(g/r). Most people adapt quickly below about 2 turns a minute;',
+                      'above 4 many feel sick: the inner ear misreads head turns in a',
+                      'spinning frame. Big is gentle: at 4 km radius Island Three',
+                      'turns once every 127 s.'], 11, DIM)
+    # --- D: Coriolis and the twin
+    r0 = 4000 - 10; s_ = math.sqrt(4000 ** 2 - r0 ** 2); drift = 4000 * (s_ / r0 - math.atan(s_ / r0))
+    S.box(690, 450, 680, 230, 'Living in a rotating frame (R = 4 km)', [
+        f'A ball dropped from 10 m flies straight while the floor turns',
+        f'under it: it lands {drift * 100:.0f} cm antispinward.',
+        'Climbing towards the axis you lose weight: half at 2 km up,',
+        'none at the hub. Run spinward and you weigh about 1% more.',
+        f'Head to foot, 1.8 m: {1.8 / 4000 * 100:.3f}% less (on a 10 m wheel, 18%).',
+        'Soil and rock behind the land, tonnes per m², stop most cosmic rays.',
+        'Two cylinders turning opposite ways cancel each other’s gyroscopic',
+        'stiffness, so the pair can be swung to keep facing the Sun.'])
+    S.lines(690, 712, ['Design after Gerard K. O’Neill, “The Colonization of Space” (Physics Today, 1974) and',
+                       'The High Frontier (1976). Material: lunar and asteroid rock, launched or mined in space.'], 10.5, DIM)
+    return S.svg(), S.calls
+
+
+# ======================================================================= BP-08  the space elevator
+def elevator():
+    S = Sheet('BP-08', 'The space elevator', 'LOG HEIGHT (A)')
+    GM, R, w = 3.986004e14, 6.378137e6, 7.2921e-5
+    rg = (GM / w ** 2) ** (1 / 3)
+    # --- A: force on a kilogram of tether along its length
+    S.panel(30, 30, 820, 500, 'A', 'Net pull on each kilogram, by height')
+    gx, gy, gw, gh = 110, 80, 700, 380
+    def X(km): return gx + (math.log10(km) - 2) / (math.log10(100000) - 2) * gw
+    def Y(a): return gy + gh / 2 - a / 10 * (gh / 2)
+    S.line(gx, Y(0), gx + gw, Y(0), INK, 1); S.line(gx, gy, gx, gy + gh, INK, 1)
+    for km in (100, 1000, 10000, 35786, 100000):
+        S.line(X(km), gy + gh, X(km), gy + gh + 6, INK, 1); S.text(X(km), gy + gh + 20, f'{km:,} km', 10, DIM, 'middle')
+    for a in (-10, -5, 0, 5, 10):
+        S.text(gx - 8, Y(a) + 4, f'{a:+d}' if a else '0', 10, DIM, 'end')
+    S.text(gx - 60, gy - 10, 'm/s², DOWN +', 9.5, DIM, ls=.1)
+    pts = []
+    for i in range(301):
+        km = 10 ** (2 + 3 * i / 300); r = R + km * 1000; a = GM / r ** 2 - w * w * r
+        pts.append((X(km), Y(a)))
+    S.path('M' + ' L'.join(f'{a:.1f} {b:.1f}' for a, b in pts), RED, 2)
+    S.call(X(35786), Y(0), X(35786) - 60, gy + 30, 'At 35,786 km gravity and the outward swing of the Earth’s turning cancel: geostationary orbit. Below, the tether hangs; above, it is flung outward.', True)
+    S.call(X(100000), Y(GM / (R + 1e8) ** 2 - w * w * (R + 1e8)), X(100000) - 40, gy + gh - 50, 'The counterweight’s outward pull holds the whole line up. No compression anywhere: it is a hanging rope, both ways from the station.')
+    S.text(gx + 6, Y(9.5) - 6, f'9.5 m/s² at 100 km (g = GM/r² − ω²r)', 10, DIM)
+    # --- B: material and taper
+    S.panel(870, 30, 500, 500, 'B', 'Taper the tether needs, safety factor 2')
+    dPhi = GM / R - GM / rg - 0.5 * w * w * (rg * rg - R * R)
+    mats = [('Steel wire', 5e9, 7900), ('Kevlar', 3.6e9, 1440), ('Zylon', 5.8e9, 1560), ('Carbon fibre T1100', 7e9, 1790), ('Nanotube, as tested', 63e9, 1300), ('Graphene, ideal', 130e9, 2260)]
+    y = 90
+    for nm, sg, rho in mats:
+        tp = math.exp(dPhi * rho / (sg / 2))
+        txt = f'×{tp:.1f}' if tp < 100 else f'×10^{math.log10(tp):.0f}'
+        S.text(895, y, nm, 12, INK); S.text(1090, y, f'{sg / 1e9:g} GPa, {rho} kg/m³', 10.5, DIM); S.text(1345, y, txt, 12, RED if tp > 20 else INK, 'end', 600)
+        y += 34
+    S.lines(895, y + 20, ['A tether of constant stress must widen from the',
+                          'ground to the station by exp(ρΔΦ/σ), where ΔΦ is the',
+                          f'rotating-frame potential difference: {dPhi / 1e6:.1f} MJ/kg.',
+                          'Steel and every fibre made today fail by many',
+                          'orders of magnitude. Carbon nanotubes and graphene',
+                          'would work, if they could be made kilometres long',
+                          'without flaws. That is the whole problem.'], 11, DIM)
+    # --- C: what a payload does if let go
+    S.panel(30, 550, 820, 240, 'C', 'Let go at height h: where it goes')
+    def fate(km):
+        r = R + km * 1000; v = w * r; a = 1 / (2 / r - v * v / GM); return 2 * a - r
+    lo, hi = 100.0, 35786.0
+    for _ in range(60):
+        m = (lo + hi) / 2
+        if fate(m) < R + 100e3: lo = m
+        else: hi = m
+    crash = lo; esc = (2 ** (1 / 3) * rg - R) / 1000
+    bx0, bx1, by = 70, 810, 660
+    def BX(km): return bx0 + km / 100000 * (bx1 - bx0)
+    S.rect(BX(0), by - 12, BX(crash) - BX(0), 24, RED, 1, 'rgba(255,42,42,.15)')
+    S.rect(BX(crash), by - 12, BX(35786) - BX(crash), 24, INK, 1, 'rgba(120,170,255,.10)')
+    S.rect(BX(35786), by - 12, BX(esc) - BX(35786), 24, INK, 1, 'rgba(120,170,255,.18)')
+    S.rect(BX(esc), by - 12, BX(100000) - BX(esc), 24, RED, 1, 'rgba(255,42,42,.25)')
+    S.text((BX(0) + BX(crash)) / 2, by + 4, 'FALLS AND BURNS', 9.5, RED, 'middle', ls=.1)
+    S.text((BX(crash) + BX(35786)) / 2, by + 4, 'ORBITS', 9.5, INK, 'middle', ls=.1)
+    S.text((BX(35786) + BX(esc)) / 2, by + 4, 'ORBITS', 9.5, INK, 'middle', ls=.1)
+    S.text((BX(esc) + BX(100000)) / 2, by + 4, 'ESCAPES', 9.5, RED, 'middle', ls=.1)
+    for i_, (km, lab) in enumerate(((crash, f'{crash:,.0f} km'), (35786, '35,786 km'), (esc, f'{esc:,.0f} km'))):
+        S.line(BX(km), by - 22, BX(km), by + 22, INK, 1); S.text(BX(km), by + 38 + (i_ % 2) * 14, lab, 10, INK, 'middle')
+    S.lines(56, 740, ['A payload keeps the sideways speed of its height, ωr. Low down that is too slow to orbit; at the top, 7.8 km/s,',
+                      'it is far faster than escape speed there (2.7 km/s): a free sling to Mars, the asteroids, Jupiter.'], 11, DIM)
+    S.box(870, 550, 500, 150, 'Climbing it', ['200 km/h: 7.5 days to the station.', 'Energy to lift 1 kg to GEO: about 48 MJ, 13 kWh,', 'paid in electricity, not in rocket fuel.', 'Anchor at sea on the equator: no hurricanes there,', 'and it can be moved out of the way of debris.'])
+    return S.svg(), S.calls
+
+
+# ======================================================================= BP-09  the tokamak
+def tokamak():
+    S = Sheet('BP-09', 'A tokamak, after ITER', '1 : 100 (A)')
+    # --- A: poloidal section
+    S.panel(30, 30, 640, 760, 'A', 'Section through one side')
+    k = 40.0; ox, oy = 90, 420                    # px per metre; the machine's axis at ox
+    def P(Rm, Zm): return ox + Rm * k, oy - Zm * k
+    R0, a, kap, dl = 6.2, 2.0, 1.7, 0.33
+    def dshape(s, n=120):
+        pts = []
+        for i in range(n + 1):
+            th = 2 * math.pi * i / n
+            pts.append(P(R0 + a * s * math.cos(th + dl * math.sin(th)), kap * a * s * math.sin(th)))
+        return 'M' + ' L'.join(f'{x:.1f} {y:.1f}' for x, y in pts) + 'Z'
+    S.line(ox, 60, ox, 780, FAINT, 1, dash='8 6'); S.text(ox + 4, 74, 'AXIS', 9, DIM, ls=.14)
+    S.rect(*P(1.3, 6.2), 0.8 * k, 12.4 * k, INK, 1.2, 'rgba(180,120,80,.12)')                 # central solenoid
+    S.path(dshape(2.05), INK, 1.2); S.path(dshape(2.3), INK, 1.2)                           # a toroidal field coil, as its D
+    S.path(dshape(1.38), INK, 1.4); S.path(dshape(1.26), INK, .8)                            # vacuum vessel, double wall
+    S.path(dshape(1.12), INK, 1.0, 'rgba(120,170,255,.05)')                                  # blanket face
+    for s in (0.25, 0.5, 0.75): S.path(dshape(s), RED, .6, dash='3 4')                       # flux surfaces
+    S.path(dshape(1.0), RED, 1.8, 'rgba(255,42,163,.10)')
+    xp = P(R0 - a * dl * 0.9, -kap * a * 1.06)
+    S.path(f'M{xp[0] - 40:.1f} {xp[1] + 46:.1f} L{xp[0]:.1f} {xp[1]:.1f} L{xp[0] + 50:.1f} {xp[1] + 44:.1f}', RED, 1.2)    # separatrix legs to the divertor
+    S.rect(xp[0] - 60, xp[1] + 44, 130, 18, INK, 1, 'rgba(255,255,255,.06)')
+    for Rm, Zm in ((4.3, 7.6), (8.4, 6.5), (12.0, 3.3), (12.0, -2.3), (8.4, -6.7), (4.3, -7.6)):
+        c = P(Rm, Zm); S.rect(c[0] - 14, c[1] - 14, 28, 28, INK, 1, 'rgba(180,120,80,.15)')
+    S.dim(*P(0, -6.0), *P(R0, -6.0), 'R₀ = 6.2 m', 0)
+    S.dim(*P(R0, 0), *P(R0 + a, 0), 'a = 2.0 m', 0)
+    S.dim(*P(R0 + 4.9, -kap * a), *P(R0 + 4.9, kap * a), 'κ = 1.7: 6.8 m tall', 0)
+    S.call(*P(R0 + 0.6, 0.6), 520, 120, 'Plasma: deuterium and tritium at about 150 million °C, 830 m³, a ten-millionth of the density of air.', True)
+    S.call(*P(1.7, 3.0), 160, 100, 'Central solenoid: a ramping current induces 15 MA in the plasma, which heats it and makes the poloidal field.')
+    S.call(*P(R0 + a * 2.05, 2.0), 600, 330, 'Toroidal field coil (18): 5.3 T on the plasma axis, 11.8 T at the conductor, superconducting at 4 K.')
+    S.call(*P(R0 + a * 1.12 * 0.95, -1.4), 600, 520, 'Blanket and vacuum vessel: catch the neutrons, which carry 80% of the energy, as heat. In a power plant the blanket breeds tritium: n + ⁶Li → T + ⁴He.')
+    S.call(xp[0], xp[1] + 52, 300, 760, 'Divertor: the magnetic field leads the edge plasma down to tungsten targets, up to 10 MW/m².', True)
+    S.call(*P(12.0, 3.3), 600, 230, 'Poloidal field coils (6): shape and position the plasma.')
+    # --- B: the twisted field, plan
+    S.panel(690, 30, 680, 330, 'B', 'Why the field twists')
+    cx, cy = 900, 195
+    S.ellipse(cx, cy, 150, 70, INK, 1.2); S.ellipse(cx, cy, 70, 30, INK, 1.2)
+    pts = []
+    for i in range(601):
+        ph = 2 * math.pi * i / 600; th = 7 * ph                     # seven turns the short way per turn the long way
+        Rr = 110 + 34 * math.cos(th); pts.append((cx + Rr * math.cos(ph), cy + 0.47 * Rr * math.sin(ph) - 26 * math.sin(th)))
+    S.path('M' + ' L'.join(f'{x:.1f} {y:.1f}' for x, y in pts), RED, .9)
+    S.lines(1075, 80, ['Coils make a field the long way', 'round (toroidal). Alone, it lets', 'the plasma drift out: it is', 'stronger on the inside of the ring.', '',
+                       'The plasma current adds a field', 'the short way round (poloidal).', 'Together the lines wind as helices', 'on nested surfaces, and particles', 'sample inside and outside equally.', '',
+                       'Safety factor q: long-way turns', 'per short-way turn; about 1 at', 'the core, 3 at the edge.'], 11, DIM)
+    # --- C: Lawson, computed from Bosch-Hale
+    S.panel(690, 380, 680, 410, 'C', 'Ignition: the triple product needed')
+    def sv(T):
+        C = [1.17302e-9, 1.51361e-2, 7.51886e-2, 4.60643e-3, 1.35e-2, -1.0675e-4, 1.366e-5]; BG, mc2 = 34.3827, 1124656
+        th = T / (1 - T * (C[1] + T * (C[3] + T * C[5])) / (1 + T * (C[2] + T * (C[4] + T * C[6])))); xi = (BG * BG / (4 * th)) ** (1 / 3)
+        return C[0] * th * math.sqrt(xi / (mc2 * T ** 3)) * math.exp(-3 * xi) * 1e-6
+    Ea = 3.52e3                                   # keV
+    gx, gy, gw, gh = 760, 420, 560, 280
+    def X(T): return gx + (math.log10(T) - math.log10(3)) / (math.log10(100) - math.log10(3)) * gw
+    def Y(v): return gy + gh - (math.log10(v) - 20) / 3 * gh
+    S.line(gx, gy + gh, gx + gw, gy + gh, INK); S.line(gx, gy, gx, gy + gh, INK)
+    for T in (3, 5, 10, 20, 50, 100): S.text(X(T), gy + gh + 16, f'{T} keV', 9.5, DIM, 'middle')
+    for e in (20, 21, 22, 23): S.text(gx - 6, Y(10 ** e) + 4, f'10^{e}', 9.5, DIM, 'end')
+    pts, best = [], (1e99, 0)
+    for i in range(200):
+        T = 10 ** (math.log10(3) + i / 199 * (2 - math.log10(3))); ntt = 12 * T * T / (sv(T) * Ea)
+        if ntt < best[0]: best = (ntt, T)
+        if Y(ntt) > gy - 2: pts.append((X(T), Y(ntt)))
+    S.path('M' + ' L'.join(f'{a:.1f} {b:.1f}' for a, b in pts), RED, 2)
+    iT, intt = 8.9, 1e20 * 8.9 * 3.4
+    S.circle(X(iT), Y(intt), 5, INK, 1.4, INK)
+    S.text(X(iT) + 10, Y(intt) - 8, 'ITER design point, Q = 10', 10, INK)
+    S.text(X(best[1]), Y(best[0]) + 20, f'minimum ≈ {best[0] / 1e21:.1f} × 10²¹ at {best[1]:.0f} keV', 10, RED, 'middle')
+    S.lines(712, 728, ['Ignition: heat from the alpha particles (3.5 MeV of each 17.6 MeV) equals the heat lost.',
+                       'nTτ ≥ 12 T² / (⟨σv⟩ Eα), with ⟨σv⟩ from Bosch and Hale (1992). Losses to radiation ignored here.'], 10.5, DIM)
+    return S.svg(), S.calls
+
+
+# ======================================================================= BP-10  the world grid
+def grid():
+    S = Sheet('BP-10', 'A world grid', 'SCHEMATIC')
+    # --- A: one HVDC link
+    S.panel(30, 30, 1340, 300, 'A', 'One long link: high-voltage direct current')
+    y = 170
+    S.box(60, 110, 200, 120, 'Solar field', ['Desert, 2,000+ kWh/m²', 'a year of sunlight', 'AC from inverters'])
+    S.box(330, 110, 220, 120, 'Rectifier station', ['AC to DC through', 'valves of thyristors', 'or IGBTs; ~0.7% lost'])
+    S.box(870, 110, 220, 120, 'Inverter station', ['DC back to AC at the', 'grid’s frequency;', '~0.7% lost'])
+    S.box(1140, 110, 200, 120, 'City grid', ['Night side: demand', 'met from the day side', 'of the planet'])
+    S.arrow(260, y, 330, y); S.arrow(1090, y, 1140, y)
+    S.line(550, y - 20, 870, y - 20, RED, 2.2); S.line(550, y + 20, 870, y + 20, INK, 2.2)
+    S.text(710, y - 30, '+800 kV', 11, RED, 'middle'); S.text(710, y + 40, '−800 kV', 11, INK, 'middle')
+    S.text(710, y + 4, 'THOUSANDS OF KM', 10, DIM, 'middle', ls=.14)
+    S.lines(60, 270, ['Over long distances DC wins: no reactive power, no skin effect, two conductors instead of three, narrower towers.',
+                      'Losses about 3.5% per 1,000 km at ±800 kV plus about 1.5% for the two stations. The longest built: Changji–Guquan, ±1,100 kV, about 3,300 km, 12 GW.'], 11, DIM)
+    # --- B: the day, computed with the simulation's own model
+    S.panel(30, 350, 820, 440, 'B', 'One equinox day: sunlight on the eight fields')
+    SOL = [(24, 10), (23, 48), (27, 71), (41, 95), (33, -112), (-24, -69), (-24, 133), (-24, 21)]
+    gx, gy, gw, gh = 90, 400, 720, 300
+    S.line(gx, gy + gh, gx + gw, gy + gh, INK); S.line(gx, gy, gx, gy + gh, INK)
+    def sun_at(lat, lon, utc):
+        sl = -15 * (utc - 12); la, lo, dl = map(math.radians, (lat, lon, sl))
+        return max(0.0, math.cos(la) * math.cos(lo - dl))
+    tot = []
+    for i in range(97):
+        u = i / 4; s = sum(sun_at(la, lo, u) / (math.cos(math.radians(la)) / math.pi) for la, lo in SOL) / len(SOL); tot.append(s)
+    for la, lo in SOL:
+        pts = [(gx + i / 96 * gw, gy + gh - sun_at(la, lo, i / 4) / (math.cos(math.radians(la)) / math.pi) / len(SOL) * gh / 1.1) for i in range(97)]
+        S.path('M' + ' L'.join(f'{a:.1f} {b:.1f}' for a, b in pts), FAINT, .9)
+    pts = [(gx + i / 96 * gw, gy + gh - tot[i] * gh / 3.4) for i in range(97)]
+    S.path('M' + ' L'.join(f'{a:.1f} {b:.1f}' for a, b in pts), RED, 2.2)
+    S.line(gx, gy + gh - 1 * gh / 3.4, gx + gw, gy + gh - 1 * gh / 3.4, INK, 1, dash='6 5')
+    for hcl in range(0, 25, 6): S.text(gx + hcl / 24 * gw, gy + gh + 16, f'{hcl:02d}:00 UTC', 9.5, DIM, 'middle')
+    S.text(gx + gw - 4, gy + gh - gh / 3.4 - 8, 'AVERAGE', 9.5, INK, 'end', ls=.14)
+    lo_, hi_ = min(tot), max(tot)
+    S.lines(70, 745, [f'Red: the eight fields together, joined by the grid. It never falls below {lo_:.2f}× the average',
+                      f'and peaks at {hi_:.2f}×: somewhere there is always day. Grey: each field alone, dark half the time.'], 11, DIM)
+    # --- C: the arithmetic
+    twh = 30900
+    S.box(870, 350, 500, 440, 'How much desert', [
+        f'World electricity, 2024: about {twh:,} TWh (Ember).',
+        f'That is {twh / 8.766:,.0f} GW on average.',
+        '',
+        'A good desert gets about 2,200 kWh of sun per',
+        'm² a year. Panels at 20% turn that into about',
+        '440 kWh per m² of panel; spaced out against',
+        'their own shadows, about 220 kWh per m² of land.',
+        '',
+        f'All of it from the Sun: {twh * 1e9 / 220 / 1e6:,.0f} km²,',
+        f'a square {math.sqrt(twh * 1e9 / 220 / 1e6):.0f} km on a side. The Sahara is',
+        '9.2 million km²: under 1.5% of it.',
+        '',
+        'What it takes besides: storage for the hours',
+        'the grid cannot cover, the wires themselves,',
+        'and the will to build across borders: which',
+        'is what capital and its states cannot supply.'])
+    return S.svg(), S.calls
+
+
+SHEETS.update({'oneill': oneill, 'elevator': elevator, 'tokamak': tokamak, 'grid': grid})
+
+
+# ======================================================================= the models: Capital II, Capital III, planning
+def repro():
+    S = Sheet('BP-M1', 'The reproduction schemes', 'LABOUR VALUES', 'TIA · MODELS')
+    S.panel(30, 30, 820, 470, 'A', 'Expanded reproduction, year by year (Capital II, ch. 21)')
+    c1, v1, c2, v2, e, a, k1, k2 = 4000.0, 1000.0, 1500.0, 750.0, 1.0, 0.5, 4.0, 2.0
+    heads = ('YEAR', 'DEPARTMENT I', 'DEPARTMENT II', 'TOTAL')
+    for i, h in enumerate(heads): S.text((60, 140, 450, 730)[i], 80, h, 9.5, DIM, ls=.14)
+    for yr in range(1, 7):
+        s1, s2 = e * v1, e * v2; x1, x2 = c1 + v1 + s1, c2 + v2 + s2
+        yy = 106 + (yr - 1) * 30
+        S.text(60, yy, str(yr), 12, INK); S.text(140, yy, f'{c1:,.0f}c + {v1:,.0f}v + {s1:,.0f}s = {x1:,.0f}', 12, INK)
+        S.text(450, yy, f'{c2:,.0f}c + {v2:,.0f}v + {s2:,.0f}s = {x2:,.0f}', 12, INK); S.text(730, yy, f'{x1 + x2:,.0f}', 12, RED)
+        acc = a * s1; dc1, dv1 = acc * k1 / (1 + k1), acc / (1 + k1); c2n = x1 - c1 - dc1; dc2 = c2n - c2; dv2 = dc2 / k2
+        c1, v1, c2, v2 = c1 + dc1, v1 + dv1, c2n, v2 + dv2
+    S.lines(60, 310, ['Department I makes means of production, II makes consumer goods. Each year I puts half its surplus value back',
+                      'into production at its own composition (4 : 1); II takes as constant capital exactly what I has left over',
+                      'after renewing and enlarging its own, and adds wage capital at 2 : 1. These are Marx’s own opening figures:',
+                      'the second row matches his, and from then on both departments grow by 10% a year.',
+                      '',
+                      'Change any proportion and the balance breaks: I makes more means of production than II can pay for, or',
+                      'fewer than II needs. Nothing in the market sets the proportions in advance. They are hit, when they are hit,',
+                      'after the fact, through the gluts, bankruptcies and shortages that correct them.'], 11, DIM)
+    S.panel(870, 30, 500, 470, 'B', 'What each department trades')
+    S.box(900, 90, 190, 150, 'Department I', ['c  stays inside I:', '   machines for machines', 'v + s  sold to II', '   as means of production'])
+    S.box(1150, 90, 190, 150, 'Department II', ['c  bought from I', 'v + s  stays inside II:', '   consumer goods for', '   its own workers, owners'])
+    S.arrow(1090, 140, 1150, 140, True); S.arrow(1150, 200, 1090, 200)
+    S.text(1120, 130, 'I(v+s)', 10, RED, 'middle'); S.text(1120, 222, 'IIc', 10, INK, 'middle')
+    S.lines(900, 290, ['Simple reproduction, nothing saved:', '   I(v + s) = IIc', '', 'Expanded reproduction, growing:', '   I(v + s) > IIc', '',
+                       'The surplus of I over what II', 'needs is the material for growth:', 'more machines, in both.'], 11.5, INK)
+    S.panel(30, 520, 1340, 270, 'C', 'Why it matters')
+    S.lines(60, 570, ['Marx built these schemes to show how the total social capital can reproduce itself at all: every product has to find',
+                      'a buyer who needs it as a use-value and can pay for it as a value, in the right proportion, at the same time.',
+                      '',
+                      'Under capital the proportions come out of millions of separate decisions about profit, and are only enforced',
+                      'afterwards. A planned economy keeps the same two departments and the same material balance, but sets the',
+                      'proportions first: how much of this year’s labour goes to the means of production, and so to growth, and how',
+                      'much to what people consume now. The simulation above lets you choose that share and watch the consequences.'], 11.5, DIM)
+    return S.svg(), S.calls
+
+
+def profit():
+    import json as _j
+    S = Sheet('BP-M2', 'The rate of profit', 'PER CENT', 'TIA · MODELS')
+    S.panel(30, 30, 640, 420, 'A', 'The law, in one line (Capital III, ch. 13)')
+    S.text(60, 100, 'r = s / (c + v) = (s/v) / (c/v + 1)', 20, INK, w=600)
+    S.lines(60, 140, ['s: surplus value, the unpaid part of the working day', 'v: variable capital, wages', 'c: constant capital, machines, buildings, materials', '',
+                      'Machines replace workers, so c grows faster than v. Only living', 'labour makes surplus value; so with s/v held still, the rate of', 'profit falls as c/v rises:'], 11.5, DIM)
+    for i, k in enumerate((1, 2, 3, 4, 6, 8)):
+        S.text(60 + i * 100, 320, f'c/v = {k}', 11, INK); S.text(60 + i * 100, 344, f'{100 / (k + 1):.1f}%', 15, RED, w=600)
+    S.lines(60, 380, ['at s/v = 100%. A tendency, not a timetable: the same', 'process that raises c/v also works against it (panel B).'], 11, DIM)
+    S.panel(690, 30, 680, 420, 'B', 'What works against it (Capital III, ch. 14)')
+    S.lines(720, 90, ['1  More intense exploitation: longer or faster work', '   raises s/v.', '2  Wages pushed below the value of labour power.',
+                      '3  Constant capital made cheaper: the same productivity', '   that adds machines makes each one cost less.',
+                      '4  A relative surplus population: cheap labour keeps', '   labour-heavy industries alive.', '5  Foreign trade: cheaper inputs, higher returns abroad.',
+                      '6  Share capital: railways and the like, content with', '   interest, stay out of the averaging of profit.', '',
+                      'The model above has the first three as dials.'], 11.5, INK)
+    D = _j.load(open(__import__('pathlib').Path(__file__).resolve().parent.parent / 'assets' / 'models' / 'us-profit-rate.json'))
+    rows = D['rows']
+    S.panel(30, 470, 1340, 320, 'C', 'The real rate: US nonfinancial corporations, 1946–2025')
+    gx, gy, gw, gh = 90, 510, 820, 220
+    S.line(gx, gy + gh, gx + gw, gy + gh, INK); S.line(gx, gy, gx, gy + gh, INK)
+    X = lambda y: gx + (y - 1946) / 79 * gw; Y = lambda r: gy + gh - r / 16 * gh
+    for p in (0, 4, 8, 12, 16): S.text(gx - 8, Y(p) + 4, f'{p}%', 9.5, DIM, 'end')
+    for y in range(1950, 2030, 10): S.text(X(y), gy + gh + 16, str(y), 9.5, DIM, 'middle')
+    S.path('M' + ' L'.join(f'{X(r[0]):.1f} {Y(r[3]):.1f}' for r in rows), RED, 1.8)
+    for d0 in range(1950, 2030, 10):
+        sub = [r[3] for r in rows if d0 <= r[0] < d0 + 10]
+        if sub: m = sum(sub) / len(sub); S.line(X(max(d0, 1946)), Y(m), X(min(d0 + 10, 2025)), Y(m), INK, 1.2, dash='4 3')
+    dec = [(d0, sum(r[3] for r in rows if d0 <= r[0] < d0 + 10) / max(1, len([r for r in rows if d0 <= r[0] < d0 + 10]))) for d0 in range(1950, 2030, 10)]
+    S.lines(940, 520, ['Decade averages (dashed):'] + [f'{d}s   {m:.1f}%' for d, m in dec], 11.5, INK)
+    S.lines(940, 700, ['Pre-tax profits with inventory and capital', 'consumption adjustments (BEA), over the year-', 'before fixed capital at current cost (Fed Z.1).'], 10, DIM)
+    return S.svg(), S.calls
+
+
+def plan():
+    import numpy as _np, struct as _st
+    S = Sheet('BP-M3', 'Planning by input-output', 'WIOD 2014', 'TIA · MODELS')
+    root = __import__('pathlib').Path(__file__).resolve().parent.parent / 'assets' / 'models'
+    meta = __import__('json').load(open(root / 'wiod2014.json')); b = open(root / 'wiod2014.bin', 'rb').read()
+    n, nnz = _st.unpack('<2I', b[:8]); o = 16
+    ptr = _np.frombuffer(b, '<u4', n + 1, o); o += (n + 1) * 4; col = _np.frombuffer(b, '<u2', nnz, o); o += nnz * 2; q = _np.frombuffer(b, '<u2', nnz, o); o += nnz * 2
+    val = _np.exp(meta['lo'] + q / 65535 * (-meta['lo'])); f = _np.frombuffer(b, '<f4', 4 * n, o); y = f[:n].astype(float); xm = f[n:2 * n].astype(float)
+    rows = _np.repeat(_np.arange(n), _np.diff(ptr))
+    def Ax(x): return _np.bincount(rows, weights=val * x[col], minlength=n)
+    S.panel(30, 30, 640, 360, 'A', 'One industry’s balance')
+    S.text(60, 100, 'xᵢ = Σⱼ aᵢⱼ xⱼ + yᵢ', 22, INK, w=600)
+    S.lines(60, 140, ['xᵢ  everything industry i must make', 'aᵢⱼ  how much of i goes into each dollar of j', 'yᵢ  what people finally want of i:', '     food, homes, care, investment', '',
+                      'For the whole economy at once: x = Ax + y, so', 'x = (I − A)⁻¹ y. Choose y, and the plan for every', 'industry follows. Wassily Leontief built the first', 'such tables in the 1930s; Leonid Kantorovich worked', 'out how to choose between methods in 1939.'], 11.5, DIM)
+    S.panel(690, 30, 680, 360, 'B', 'Rounds: what it takes to make what it takes')
+    acc, x = [], y.copy(); tot = 0.0; full = xm.sum()
+    for k in range(12): tot += x.sum(); acc.append(tot / full); x = Ax(x)
+    gx, gy, gw, gh = 740, 80, 590, 220
+    S.line(gx, gy + gh, gx + gw, gy + gh, INK); S.line(gx, gy, gx, gy + gh, INK)
+    for k, a in enumerate(acc):
+        bx = gx + 10 + k * 48; S.rect(bx, gy + gh - a * gh, 34, a * gh, RED if k == 0 else INK, 1, 'rgba(255,42,42,.25)' if k == 0 else 'rgba(120,170,255,.12)')
+        S.text(bx + 17, gy + gh + 16, str(k), 10, DIM, 'middle')
+        if k < 5: S.text(bx + 17, gy + gh - a * gh - 6, f'{a * 100:.0f}%', 10, INK, 'middle')
+    S.lines(712, 335, ['Round 0 is final demand; round 1 the inputs it needs; round 2 their inputs.',
+                       'Bars: share of world output covered after each round, on the real 2014 table.',
+                       'Each industry buys under a dollar of inputs per dollar made, so the sum converges.'], 10.5, DIM)
+    S.panel(30, 410, 1340, 380, 'C', 'The size of the problem')
+    S.lines(60, 460, [f'Industries: 44 economies × 56 industries = {n:,}.     Input coefficients kept: {nnz:,} (those above 0.05%).',
+                      f'One round costs about {2 * nnz / 1e6:.1f} million multiplications and additions; the plan needs a few dozen rounds.',
+                      'A phone does that in well under a second. The page you are on solves the world economy every time you move a dial.',
+                      '',
+                      'What the table cannot tell you: which methods to choose, what people want, what the planet can bear. Those are',
+                      'decisions, and they belong to the people who do the work. The arithmetic was never the obstacle; ownership is.',
+                      '',
+                      'Data: World Input-Output Database, 2016 release, year 2014 (Timmer, Dietzenbacher, Los, Stehrer and de Vries; CC BY 4.0).',
+                      'Values in US dollars at 2014 prices: a stand-in for the labour time a real plan would count.'], 11.5, INK, 1.7)
+    return S.svg(), S.calls
+
+
+SHEETS.update({'m-repro': repro, 'm-profit': profit, 'm-plan': plan})

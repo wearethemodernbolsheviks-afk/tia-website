@@ -5,6 +5,12 @@
   var $ = function (id) { return document.getElementById(id); };
   var cv = $('gx-cv'); if (!cv) return;
   var g = cv.getContext('2d'), side = $('gx-side');
+  // stop drawing while the canvas is off screen or the tab is hidden
+  var onScr = true, parked = false;
+  function awake() { return onScr && !document.hidden; }
+  function wake() { if (parked && awake()) { parked = false; requestAnimationFrame(loop); } }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { onScr = e[0].isIntersecting; wake(); }).observe(cv);
+  document.addEventListener('visibilitychange', wake);
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   var M = null, N = 0, X, Y, Z, T, P, C, col = [], hit = null, sel = -1, found = null;
   var rot = { a: 0.6, b: -0.35 }, zoom = 1, spin = true, W = 0, H = 0, dpr = 1, proj = null, mode = 'author';
@@ -70,7 +76,7 @@
     g.globalAlpha = 1;
     [hit, sel].forEach(function (i, k) { if (i == null || i < 0) return; g.strokeStyle = k ? '#FFFFFF' : '#FFE9A8'; g.lineWidth = 2; g.beginPath(); g.arc(sx[i], sy[i], 7, 0, 7); g.stroke(); });
   }
-  function loop() { if (spin && !drag) rot.a += 0.0012; draw(); requestAnimationFrame(loop); }
+  function loop() { if (!awake()) { parked = true; return; } if (spin && !drag) rot.a += 0.0012; draw(); requestAnimationFrame(loop); }
 
   // interaction
   var drag = null, pts = {};
