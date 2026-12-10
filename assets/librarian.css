@@ -1,0 +1,66 @@
+/* the archive librarian (librarian.js). Works in both looks; Palantir squares it off by itself */
+.lb { --lb-line: var(--hair, rgba(241, 238, 234, 0.18)); --lb-mid: var(--mid, rgba(241, 238, 234, 0.62)); --lb-ink: var(--ink, #F1EEEA); --lb-red: var(--red, #FF2A2A); --lb-mono: var(--mono, ui-monospace, monospace); }
+.lb .lb-count { font: 400 12px/1 var(--lb-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--lb-mid); margin-top: 18px; }
+.lb-ask { margin: 28px 0 10px; }
+.lb-l, .lb-h { display: block; font: 400 12px/1 var(--lb-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--lb-mid); margin: 0 0 12px; }
+.lb-row { display: flex; border: 1px solid var(--lb-ink); }
+.lb-row input { flex: 1; min-width: 0; padding: 18px 18px; background: none; border: 0; color: var(--lb-ink); font: 400 20px/1.3 var(--serif, Georgia, serif); outline: none; }
+.lb-row input::placeholder { color: var(--lb-mid); }
+.lb-row button { padding: 0 28px; background: var(--lb-ink); color: #000; border: 0; font: 400 13px/1 var(--lb-mono); letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer; }
+.lb-row button:hover { background: var(--lb-red); color: #fff; }
+.lb-row:focus-within { outline: 2px solid var(--lb-red); outline-offset: 2px; }
+.lb-tries { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; }
+.lb-tries span { font: 400 11px/1 var(--lb-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--lb-mid); margin-right: 4px; }
+.lb-tries button { padding: 7px 11px; background: none; border: 1px solid var(--lb-line); color: var(--lb-ink); font: 400 13px/1.2 var(--serif, Georgia, serif); cursor: pointer; text-align: left; }
+.lb-tries button:hover { border-color: var(--lb-ink); }
+.lb-status { min-height: 1.4em; margin: 16px 0 6px; font: 400 13px/1.4 var(--lb-mono); letter-spacing: 0.04em; color: var(--lb-mid); }
+.lb-status.ok { color: var(--lb-ink); } .lb-status.warn { color: var(--lb-red); }
+.lb-bar { height: 2px; background: var(--lb-line); overflow: hidden; opacity: 0; transition: opacity .3s; }
+.lb-busy .lb-bar { opacity: 1; } .lb-bar i { display: block; height: 100%; width: 0; background: var(--lb-red); transition: width .3s; }
+.lb-out { margin: 30px 0 10px; }
+.lb-answer { padding: 26px 30px; border: 1px solid var(--lb-line); border-left: 3px solid var(--lb-red); font: 400 19px/1.62 var(--serif, Georgia, serif); color: var(--lb-ink); margin-bottom: 34px; }
+.lb-answer p { margin: 0 0 14px; max-width: 72ch; } .lb-answer p:last-child { margin-bottom: 0; }
+.lb-answer .lb-wait { color: var(--lb-mid); animation: lb-p 1.2s ease-in-out infinite; }
+@keyframes lb-p { 50% { opacity: .3; } }
+.lb-cite { display: inline-block; min-width: 1.5em; margin: 0 1px; padding: 0 4px; font: 400 12px/1.5 var(--lb-mono); text-align: center; vertical-align: 2px; color: #000 !important; background: var(--lb-ink); text-decoration: none !important; }
+.lb-cite:hover { background: var(--lb-red); color: #fff !important; }
+.lb-check { font: 400 12px/1.4 var(--lb-mono) !important; color: var(--lb-mid); letter-spacing: 0.04em; margin-top: 18px !important; }
+.lb-sources { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--lb-line); }
+.lb-sources li a { display: grid; grid-template-columns: 34px 1fr; column-gap: 14px; row-gap: 6px; padding: 16px 0; border-bottom: 1px solid var(--lb-line); color: var(--lb-ink); text-decoration: none; }
+.lb-sources li a:hover .lb-src b { color: var(--lb-red); }
+.lb-n { grid-row: span 2; font: 400 13px/1 var(--lb-mono); color: var(--lb-mid); padding-top: 3px; }
+.lb-src { font: 400 13px/1.4 var(--lb-mono); color: var(--lb-mid); } .lb-src b { color: var(--lb-ink); font-weight: 400; }
+.lb-src small { display: block; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; margin-top: 3px; }
+.lb-x { font: 400 16px/1.55 var(--serif, Georgia, serif); color: var(--pen, rgba(241, 238, 234, 0.85)); }
+.lb-x mark { background: none; color: var(--lb-ink); box-shadow: inset 0 -2px 0 var(--lb-red); }
+.lb-engine, .lb-notes { margin-top: 56px; }
+.lb-modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px; background: var(--lb-line); border: 1px solid var(--lb-line); }
+.lb-mode, .lb-mdl { display: flex; gap: 12px; padding: 18px; background: #000; cursor: pointer; }
+.lb-mode input, .lb-mdl input { accent-color: var(--lb-red); margin-top: 3px; flex: none; }
+.lb-mode b, .lb-mdl b { display: block; font: 400 15px/1.3 var(--lb-mono); color: var(--lb-ink); font-weight: 400; }
+.lb-mode small, .lb-mdl small { display: block; margin-top: 6px; font: 400 14px/1.45 var(--serif, Georgia, serif); color: var(--lb-mid); }
+.lb-mdl i { display: block; font: 400 11px/1 var(--lb-mono); font-style: normal; letter-spacing: 0.12em; text-transform: uppercase; color: var(--lb-mid); margin-top: 6px; }
+.lb-mode:has(input:checked), .lb-mdl:has(input:checked) { box-shadow: inset 0 0 0 1px var(--lb-ink); }
+.lb-mode:has(input:disabled) { opacity: .45; cursor: not-allowed; }
+.lb-qwen, .lb-local { margin-top: 18px; display: none; }
+.lb[data-mode="qwen"] .lb-qwen, .lb[data-mode="local"] .lb-local { display: block; }
+.lb-mdls { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; background: var(--lb-line); border: 1px solid var(--lb-line); }
+.lb-small { margin-top: 12px; background: none; border: 0; padding: 0; color: var(--lb-mid); font: 400 12px/1.4 var(--lb-mono); text-decoration: underline; cursor: pointer; }
+.lb-small:hover { color: var(--lb-ink); }
+.lb-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.lb-two label { font: 400 11px/1 var(--lb-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--lb-mid); }
+.lb-two input { display: block; width: 100%; margin-top: 8px; padding: 12px; background: none; border: 1px solid var(--lb-line); color: var(--lb-ink); font: 400 14px/1.2 var(--lb-mono); }
+.lb-how { margin-top: 16px; border: 1px solid var(--lb-line); padding: 14px 18px; }
+.lb-how summary { cursor: pointer; font: 400 13px/1.3 var(--lb-mono); color: var(--lb-ink); }
+.lb-how p { font: 400 15px/1.55 var(--serif, Georgia, serif); color: var(--pen, rgba(241, 238, 234, 0.85)); margin: 12px 0 0; }
+.lb-how code, .lb-notes code { font: 400 13px/1 var(--lb-mono); background: rgba(241, 238, 234, 0.08); padding: 2px 5px; }
+.lb-warn { margin: 14px 0 0; padding: 12px 16px; border: 1px solid var(--lb-red); color: var(--lb-ink); font: 400 15px/1.5 var(--serif, Georgia, serif); }
+.lb-notes ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--lb-line); }
+.lb-notes li { padding: 14px 0; border-bottom: 1px solid var(--lb-line); font: 400 16px/1.55 var(--serif, Georgia, serif); color: var(--pen, rgba(241, 238, 234, 0.85)); max-width: 80ch; }
+.lb-notes li b { color: var(--lb-ink); font-weight: 600; }
+@media (max-width: 640px) {
+  .lb-row input { font-size: 17px; padding: 14px; } .lb-row button { padding: 0 16px; }
+  .lb-answer { padding: 18px; font-size: 17px; } .lb-two { grid-template-columns: 1fr; }
+}
+html:not([data-theme]) .lb-mode, html:not([data-theme]) .lb-mdl { background: var(--panel, #0b0b0b); }
+.lb-x mark { padding: 0; margin: 0; }

@@ -5753,3 +5753,6 @@ def main():
 
 if __name__ == '__main__':
     main()
+    import build_librarian   # the librarian reads the finished reader pages, so it comes last
+    build_librarian.main()
+    build_librarian.build_page()
