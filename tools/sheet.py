@@ -646,8 +646,8 @@ def index_grid():
     return out
 
 
-# ---------------------------------------------------------------- experiment: plates through the whole site
-# (only under html[data-plx]: ?plx=1 turns it on, ?plx=0 off, and a switch in the corner flips it to compare)
+# ---------------------------------------------------------------- plates through the whole site
+# (on by default under Communist Palantir as html[data-plx]; ?plx=0 turns it off)
 def _gr(k):
     return f'/assets/plates/graded/{k}.webp'
 

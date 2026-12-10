@@ -259,19 +259,3 @@
     var g = t.closest('.dk-ix-g'); open(g, t.getAttribute('aria-expanded') !== 'true');
   });
 })();
-
-// experiment: more plates. A switch in the corner, once the experiment has been opened with ?plx=1
-(function () {
-  var seen = false; try { seen = localStorage.getItem('tia-plx-seen') === '1'; } catch (e) {}
-  var root = document.documentElement;
-  if (!seen || root.getAttribute('data-theme') !== 'palantir') return;
-  var b = document.createElement('button'); b.type = 'button'; b.className = 'plx-sw';
-  function ui() { var on = root.hasAttribute('data-plx'); b.innerHTML = '<span>More plates</span><i></i>'; b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.title = on ? 'The experiment is on. Click for the live look.' : 'Showing the live look. Click for more plates.'; }
-  b.addEventListener('click', function () {
-    var on = !root.hasAttribute('data-plx');
-    if (on) root.setAttribute('data-plx', ''); else root.removeAttribute('data-plx');
-    try { localStorage.setItem('tia-plx', on ? '1' : '0'); } catch (e) {}
-    ui(); dispatchEvent(new Event('resize'));
-  });
-  ui(); document.body.appendChild(b);
-})();

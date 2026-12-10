@@ -1,5 +1,4 @@
-/* EXPERIMENT: plates through the whole site. Only under html[data-plx] in Communist Palantir; ?plx=1 on, ?plx=0 off,
-   and the switch in the corner flips it. Uses the pre-graded copies in /assets/plates/graded/ as plain backgrounds,
+/* Plates through the whole site: on by default under Communist Palantir (html[data-plx]); ?plx=0 turns it off, ?plx=1 back on. Uses the pre-graded copies in /assets/plates/graded/ as plain backgrounds,
    so none of this costs a WebGL context. */
 .s-plx, .s-plband, .s-plx-card { display: none; }
 
@@ -35,15 +34,6 @@ html[data-theme="palantir"][data-plx] .s-ixc .s-ixh { padding-top: 64px; }
 @media (prefers-reduced-motion: reduce) { html[data-plx] :is(.s-plx, .s-plband) { animation: none !important; } }
 @media (max-width: 640px) { html[data-theme="palantir"][data-plx] .s-plx { opacity: 0.3; -webkit-mask-image: linear-gradient(0deg, transparent 0%, #000 60%); mask-image: linear-gradient(0deg, transparent 0%, #000 60%); } }
 @media print { .s-plx, .s-plband, .s-plx-card { display: none !important; } }
-
-/* the switch for comparing */
-.plx-sw { position: fixed; z-index: 2147483600; right: 22px; bottom: 22px; display: inline-flex; align-items: center; gap: 10px; height: 34px; padding: 0 14px;
-  border: 1px solid rgba(241, 238, 234, 0.5); background: #000; color: #F1EEEA; font: 400 11px/1 ui-monospace, monospace; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; }
-.plx-sw i { width: 26px; height: 12px; border: 1px solid currentColor; position: relative; }
-.plx-sw i::after { content: ""; position: absolute; top: 2px; left: 2px; width: 8px; height: 6px; background: currentColor; transition: left .2s; }
-html[data-plx] .plx-sw i::after { left: 14px; background: #FF2A2A; }
-@media (max-width: 640px) { .plx-sw { right: 12px; bottom: 12px; height: 30px; padding: 0 10px; } }
-@media print { .plx-sw { display: none; } }
 
 /* headings with a fact panel on the right: the plate spreads across the whole heading and shows through the panel */
 html[data-theme="palantir"][data-plx] .dk-hero:has(.s-tbm) .s-plx { opacity: 0.3; background-position: 50% 40%;
