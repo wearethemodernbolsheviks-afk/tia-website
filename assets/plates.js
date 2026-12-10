@@ -1,6 +1,6 @@
 /* Plates: the site's photographs and paintings, shown as numbered plates through one WebGL grade.
    Everything is turned to ink on black, and only what was red stays red; then a slow drift (a little mouse parallax),
-   a faint barrel and chromatic aberration at the edges, a scanning line, fine grain and a vignette.
+   a faint barrel and chromatic aberration at the edges, and a light vignette.
    A plate with several images crossfades between them. Images load only when the plate comes near the screen.
    Without WebGL2 the plain image shows, greyed; people who ask for less motion get one still frame. */
 (function () {
@@ -14,17 +14,14 @@
     'vec3 grade(vec3 c){ float l = dot(c, vec3(0.299, 0.587, 0.114)); float r = clamp((c.r - max(c.g, c.b)) * 2.4 - 0.08, 0.0, 1.0);\n' +
     '  vec3 ink = vec3(0.945, 0.933, 0.918) * pow(l, 1.12) * 1.06; vec3 red = vec3(1.0, 0.165, 0.165) * (0.25 + l * 1.5); return mix(ink, red, r); }\n' +
     'vec3 samp(sampler2D T, vec2 ir, vec2 f, vec2 q, float k){ vec2 c = q - 0.5; float d = dot(c, c);\n' +
-    '  vec2 z = 0.5 + c * (1.0 - 0.06 * d) / k; z = cover(z, ir, f); vec2 off = c * 0.004 * (1.0 + beat * 2.5);\n' +
+    '  vec2 z = 0.5 + c * (1.0 - 0.06 * d) / k; z = cover(z, ir, f); vec2 off = c * 0.004;\n' +
     '  if (any(lessThan(z, vec2(0.0))) || any(greaterThan(z, vec2(1.0)))) return vec3(0.0);\n' +
     '  return grade(vec3(texture(T, z + off).r, texture(T, z).g, texture(T, z - off).b)); }\n' +
     'void main(){ float k = 1.08 + 0.035 * sin(t * 0.045 + seed);\n' +
     '  vec2 pan = vec2(sin(t * 0.031 + seed), cos(t * 0.027 + seed * 2.0)) * 0.018 + m * 0.012;\n' +
     '  vec2 q = vec2(uv.x, 1.0 - uv.y) + pan;\n' +
     '  vec3 col = mix(samp(A, ra, fa, q, k), samp(B, rb, fb, q, k), mixv);\n' +
-    '  float sy = fract(t * 0.06 + seed); float band = exp(-pow((1.0 - uv.y - sy) * 90.0, 2.0)); col += vec3(0.9, 0.92, 0.95) * band * 0.06;\n' +
-    '  col *= 0.94 + 0.06 * sin(uv.y * res.y * 1.6);\n' +
-    '  vec2 c = uv - 0.5; col *= (1.0 - dot(c, c) * 0.9) * (1.0 + beat * 0.3);\n' +
-    '  col += (h(uv * res) - 0.5) * 0.06;\n' +
+    '  vec2 c = uv - 0.5; col *= (1.0 - dot(c, c) * 0.45) * (1.0 + beat * 0.2);\n' +
     '  o = vec4(clamp(col, 0.0, 1.0), 1.0); }';
 
   function tc(s) { var f = Math.floor(s * 24) % 24, ss = Math.floor(s) % 60, mm = Math.floor(s / 60) % 60, hh = Math.floor(s / 3600); return [hh, mm, ss, f].map(function (n) { return String(n).padStart(2, '0'); }).join(':'); }

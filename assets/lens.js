@@ -92,7 +92,7 @@
       pass(P.copy, T.l3[0], { t: T.l2[0].t }); blurLevel(T.l3); blurLevel(T.l3);
       pass(P.out, null, { a: a.t, b1: T.l1[0].t, b2: T.l2[0].t, b3: T.l3[0].t }, function (p) {
         gl.uniform1f(p.u('k'), bloom); gl.uniform1f(p.u('ca'), opts.ca == null ? 1 : opts.ca); gl.uniform1f(p.u('time'), (time || 0) % 100);
-        gl.uniform1f(p.u('grain'), opts.grain == null ? 0.035 : opts.grain); gl.uniform2f(p.u('res'), W, H);
+        gl.uniform1f(p.u('grain'), opts.grain == null ? 0 : opts.grain); gl.uniform2f(p.u('res'), W, H);
       });
     }
     return { gl: true, ctx: ctx, resize: resize, present: present, set: function (o) { if (o.trail != null) trail = o.trail; if (o.bloom != null) bloom = o.bloom; } };

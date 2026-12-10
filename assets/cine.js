@@ -1,4 +1,4 @@
-/* Cinema (with cine.css): the cut between pages, the film gate's dust, the beat, phosphor numbers counting up, the
+/* Cinema (with cine.css): the cut between pages, the beat, phosphor numbers counting up, the
    opening titles, the plate corridor, and the interface's sounds. Communist Palantir only; reduced motion turns off
    everything that moves. */
 (function () {
@@ -74,25 +74,6 @@
   });
 
   if (STILL) return;
-
-  // ---------------------------------------------------------------- the film gate: dust and grain drawn once, moved by CSS
-  if (!reading) {
-    var tex = function (w, fn) { var c = document.createElement('canvas'); c.width = c.height = w; fn(c.getContext('2d'), w); return 'url(' + c.toDataURL('image/png') + ')'; };
-    var dust = tex(512, function (g, w) {
-      for (var i = 0; i < 26; i++) {
-        var x = Math.random() * w, y = Math.random() * w, r = Math.random() * 1.6 + 0.3, a = Math.random() * 0.5 + 0.2;
-        g.fillStyle = 'rgba(241,238,234,' + a + ')'; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
-        if (Math.random() < 0.3) { g.strokeStyle = 'rgba(241,238,234,' + a * 0.6 + ')'; g.lineWidth = 0.6; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + Math.random() * 20 - 10, y + Math.random() * 20, x + Math.random() * 30 - 15, y + Math.random() * 30); g.stroke(); }
-      }
-      if (Math.random() < 0.8) { g.fillStyle = 'rgba(241,238,234,.12)'; g.fillRect(Math.random() * w, 0, 1, w); }   // a scratch down the film
-    });
-    var grain = tex(256, function (g, w) {
-      var im = g.createImageData(w, w); for (var i = 0; i < im.data.length; i += 4) { var v = Math.random() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
-      g.putImageData(im, 0, 0);
-    });
-    var gate = document.createElement('div'); gate.className = 'cine-gate'; gate.setAttribute('aria-hidden', 'true');
-    gate.style.setProperty('--dust', dust); gate.style.setProperty('--grain', grain); document.body.appendChild(gate);
-  }
 
   // ---------------------------------------------------------------- phosphor numbers count up when they come into view
   var nums = document.querySelectorAll('.s-big, .s-hm b');   // not the instruments' read-outs: those are live

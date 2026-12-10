@@ -8,7 +8,7 @@ html[data-theme="palantir"][data-plx] .s-plx { display: block; position: absolut
   background-size: cover; background-position: 70% 40%; opacity: 0.42;
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.35) 30%, #000 70%), linear-gradient(0deg, transparent 0%, #000 30%);
   mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.35) 30%, #000 70%); animation: plx-drift 60s ease-in-out infinite alternate; }
-html[data-theme="palantir"][data-plx] .s-plx::after { content: ""; position: absolute; inset: 0;
+html[data-theme="palantir"][data-plx] .s-plx::after { display: none; content: ""; position: absolute; inset: 0;
   background: repeating-linear-gradient(0deg, rgba(0,0,0,.28) 0 1px, transparent 1px 3px); }
 html[data-theme="palantir"][data-plx] .s-plx b { position: absolute; right: 18px; bottom: 12px; font: 400 10px/1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--mid); font-weight: 400; }
 html[data-theme="palantir"][data-plx] .dk-hero:has(.s-tbm) .s-plx b { display: none; }
@@ -21,7 +21,6 @@ html[data-theme="palantir"][data-plx] .s-plbg { display: block; position: absolu
   background-size: cover; background-position: 60% 45%; opacity: 0.3;
   -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.15) 0%, rgba(0,0,0,.55) 45%, #000 85%); mask-image: linear-gradient(90deg, rgba(0,0,0,.15) 0%, rgba(0,0,0,.55) 45%, #000 85%);
   animation: plx-drift 70s ease-in-out infinite alternate; }
-html[data-theme="palantir"][data-plx] .s-plbg::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(0,0,0,.3) 0 1px, transparent 1px 3px); }
 html[data-theme="palantir"][data-plx] .s-plbg b { position: absolute; right: 14px; bottom: 10px; font: 400 10px/1 var(--mono); letter-spacing: 0.16em; color: var(--mid); font-weight: 400; }
 /* cards inside such a section let the plate through */
 html[data-theme="palantir"][data-plx] [data-plbg] :is(.s-paths > *, .s-now > *, .s-path, .cs-box, .s-cards > *) { background-color: rgba(0, 0, 0, 0.62) !important; }

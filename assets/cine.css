@@ -1,5 +1,5 @@
 /* Cinema: the site as one film. Under Communist Palantir only; everything that moves stops for prefers-reduced-motion.
-   1 the cut between pages   2 the film gate   3 red glass   4 phosphor numbers   5 plates that move with the scroll
+   1 the cut between pages   3 red glass   4 phosphor numbers   5 plates that move with the scroll
    6 the opening titles      7 the plate corridor   8 writers set into their plates   (motion and sound: cine.js) */
 
 :root { --beat: 0; }
@@ -10,28 +10,12 @@
 .cine-cut { display: none; }
 html[data-theme="palantir"] .cine-cut { display: block; position: fixed; inset: 0; z-index: 2147483640; pointer-events: none; opacity: 0; visibility: hidden;
   background: #000 var(--cut, none) center 40% / cover no-repeat; }
-html[data-theme="palantir"] .cine-cut::before { content: ""; position: absolute; inset: 0;
-  background: repeating-linear-gradient(0deg, rgba(0,0,0,.35) 0 1px, transparent 1px 3px), radial-gradient(ellipse at center, transparent 35%, rgba(0,0,0,.85) 100%); }
-html[data-theme="palantir"] .cine-cut::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: #FF2A2A; box-shadow: 0 0 18px 4px rgba(255,42,42,.6); opacity: .9; }
 html[data-theme="palantir"] .cine-cut b { position: absolute; left: 50%; top: calc(50% + 18px); transform: translateX(-50%); font: 400 12px/1 var(--mono); letter-spacing: .3em; text-transform: uppercase; color: #F1EEEA; text-shadow: 0 0 8px #000; white-space: nowrap; }
 html[data-theme="palantir"] .cine-cut.go { visibility: visible; animation: cut-in .34s cubic-bezier(.6,0,.4,1) forwards; }
 html[data-theme="palantir"][data-cut] .cine-cut { visibility: visible; opacity: 1; animation: cut-off .5s cubic-bezier(.6,0,.2,1) .18s forwards; }
 html[data-theme="palantir"][data-cut] .cine-cut b::before { content: var(--cut-l, ""); }
 @keyframes cut-in { 0% { opacity: 0; clip-path: inset(50% 0 50% 0); } 100% { opacity: 1; clip-path: inset(0 0 0 0); } }
 @keyframes cut-off { 0% { clip-path: inset(0 0 0 0); opacity: 1; } 99% { clip-path: inset(0 0 100% 0); opacity: .6; } 100% { clip-path: inset(0 0 100% 0); opacity: 0; visibility: hidden; } }
-
-/* ---------------------------------------------------------------- 2. the film gate: a projector's frame, dust, a little flicker */
-.cine-gate { display: none; }
-html[data-theme="palantir"] .cine-gate { display: block; position: fixed; inset: 0; z-index: 2147483000; pointer-events: none;
-  box-shadow: inset 0 0 0 1px rgba(0,0,0,.6), inset 0 0 140px 30px rgba(0,0,0,.55); border-radius: 18px / 26px;
-  animation: gate-flicker 7s steps(1) infinite; }
-html[data-theme="palantir"] .cine-gate::before { content: ""; position: absolute; inset: 0; background-image: var(--dust); background-size: 512px 512px;
-  opacity: calc(.32 + var(--beat) * .5); mix-blend-mode: screen; animation: gate-dust .5s steps(1) infinite; }
-html[data-theme="palantir"] .cine-gate::after { content: ""; position: absolute; inset: 0; background-image: var(--grain); background-size: 256px 256px;
-  opacity: calc(.05 + var(--beat) * .09); mix-blend-mode: overlay; animation: gate-grain .24s steps(1) infinite; }
-@keyframes gate-flicker { 0%, 100% { opacity: 1; } 31% { opacity: .9; } 32% { opacity: 1; } 67% { opacity: .94; } 68% { opacity: 1; } 84% { opacity: .92; } 85% { opacity: 1; } }
-@keyframes gate-dust { 0% { background-position: 0 0; } 25% { background-position: -170px 90px; } 50% { background-position: 60px -230px; } 75% { background-position: -310px -120px; } }
-@keyframes gate-grain { 0% { background-position: 0 0; } 33% { background-position: -60px 40px; } 66% { background-position: 80px -30px; } }
 
 /* ---------------------------------------------------------------- 3. red glass: the sound button's material on the controls */
 html[data-theme="palantir"] :is(.s-bk, .dk-btn, .btn, .au-cw, .dsp-btn, .lb-row button, .s-ixq button, .lb-tries button, .s-pc-tg button) {
@@ -77,7 +61,6 @@ html[data-theme="palantir"] :is(.s-big, .s-hm b, .s-ro b) { text-shadow: 0 0 1px
 /* ---------------------------------------------------------------- 6. the opening titles (first visit to the home page) */
 .cine-intro { position: fixed; inset: 0; z-index: 2147483645; background: #000; display: grid; place-items: center; cursor: pointer; overflow: hidden; }
 .cine-intro::before { content: ""; position: absolute; left: 0; right: 0; height: 2px; top: 0; background: #FF2A2A; box-shadow: 0 0 22px 6px rgba(255,42,42,.6); animation: in-scan 1.1s cubic-bezier(.6,0,.3,1) .15s both; }
-.cine-intro::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(255,255,255,.03) 0 1px, transparent 1px 3px); pointer-events: none; }
 .cine-intro .ci { display: grid; justify-items: center; gap: 26px; text-align: center; }
 .cine-intro img { width: 120px; height: auto; opacity: 0; filter: drop-shadow(0 0 18px rgba(255,42,42,.7)); animation: in-emblem .9s ease-out 1.05s both; }
 .cine-intro h2 { margin: 0; font: 400 clamp(22px, 4.4vw, 56px)/1.05 Monogrid, var(--mono), monospace; color: #F1EEEA; letter-spacing: .02em; min-height: 1.1em; }
@@ -102,7 +85,6 @@ html[data-theme="palantir"] :is(.s-big, .s-hm b, .s-ro b) { text-shadow: 0 0 1px
 .s-corr .cc span b { color: #FF2A2A; font-weight: 400; margin-right: 6px; }
 .s-corr .cc:hover { border-color: #FF2A2A; box-shadow: 0 0 30px -4px rgba(255,42,42,.6); }
 .s-corr .hint { position: absolute; left: 16px; bottom: 14px; font: 400 10px/1 var(--mono, monospace); letter-spacing: .16em; text-transform: uppercase; color: rgba(241,238,234,.55); }
-.s-corr::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,.25) 0 1px, transparent 1px 3px); }
 
 /* ---------------------------------------------------------------- 8. writers set into their plates: one composed picture per card */
 html[data-theme="palantir"][data-plx] .s-card .s-plx-au { height: 100%; opacity: .62; -webkit-mask-image: linear-gradient(180deg, #000 30%, transparent 92%); mask-image: linear-gradient(180deg, #000 30%, transparent 92%); }
@@ -110,7 +92,7 @@ html[data-theme="palantir"][data-plx] .s-card img.s-lit { mix-blend-mode: screen
 html[data-theme="palantir"][data-plx] .s-card:hover img.s-lit { filter: contrast(1.2) brightness(1.3) drop-shadow(0 0 14px rgba(255,42,42,.5)); }
 
 @media (prefers-reduced-motion: reduce) {
-  html .cine-gate, html .cine-gate::before, html .cine-gate::after, html :is(.s-big, .s-hm b, .s-ro b) { animation: none !important; }
+  html :is(.s-big, .s-hm b, .s-ro b) { animation: none !important; }
   html[data-cut] .cine-cut { display: none !important; }
 }
-@media print { .cine-cut, .cine-gate, .cine-intro { display: none !important; } }
+@media print {   .cine-cut, .cine-intro { display: none !important; } }
