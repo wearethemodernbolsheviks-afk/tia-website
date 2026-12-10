@@ -131,3 +131,14 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
   new MutationObserver(place).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 })();
+// the home index's last cell spans whatever its last row has left over, so the plate fills the gap exactly
+(function () {
+  var g = document.querySelector('.s-ixg'), c = g && g.querySelector('.s-ixpl'); if (!c) return;
+  c.textContent = g.getAttribute('data-ixpl') || '';
+  var fit = function () {
+    var cols = getComputedStyle(g).gridTemplateColumns.split(' ').filter(Boolean).length || 1;
+    var n = g.querySelectorAll('.s-ixc').length, left = cols - (n % cols);
+    c.style.setProperty('--sp', String(left === cols ? cols : left));
+  };
+  fit(); addEventListener('resize', fit);
+})();

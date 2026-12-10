@@ -183,7 +183,7 @@ def author_top(a, hosted, n_items, nh, links_html, mia_html, crumbs_html, colour
     <div class="s-blk"><div class="s-hm-act">{links_html}</div>{mia_html}</div>
   </div>
 </section>
-{(plate_fig({'marx': 'marx-monument', 'lenin': 'lenin-moon'}[a['slug']]) + plates_assets()) if a['slug'] in ('marx', 'lenin') else ''}
+{(plate_fig('lenin-moon') + plates_assets()) if a['slug'] == 'lenin' else ''}
 {f'<section class="s-fig" style="border-top: 0">{fig_head(2, "Life and works", (f"{lf[0]} – {lf[1]}" if lf else ""))}{comet(a, lf, bib_years)}{tl}</section>' if tl else ''}
 {f'<section class="s-fig">{fig_head(3 if tl else 2, "Schedule of full texts", f"{len(hosted)} texts")}{tbl}</section>' if tbl else ''}"""
 
@@ -333,6 +333,8 @@ def archive_body(authors, hosted, tc, tname, n_texts, others=(), group_c=None):
         lf = life(yrs)
         when = f"{lf[0]}–{lf[1]}" if lf else esc(yrs.split("·")[0].strip())
         pic = f'<img class="s-lit" src="{img}" alt="" loading="lazy">' if img else '<span class="s-nopic"></span>'
+        pk = author_plate(slug)
+        pic = f'<i class="s-plx-card s-plx-au" aria-hidden="true" style="background-image:url({_gr(pk)})"></i>' + pic
         n = nfull.get(slug, 0)
         return (f'<a class="s-card" href="{url}" data-row data-t="{key}" data-k="{kind}" data-s="{esc(html.unescape(name + " " + role + " " + yrs).lower())}" style="--c: {colour}" title="{esc(html.unescape(re.sub(r"<[^>]+>", "", role)))}">'
                 f'<span class="s-bal">{i:02d}</span><span class="s-cn">{n} {"text" if n == 1 else "texts"}</span>{pic}'
@@ -381,7 +383,7 @@ def archive_body(authors, hosted, tc, tname, n_texts, others=(), group_c=None):
 {title_block('Archive', '01', 'Writers and works', 'Sheet 01 · Schedule of writers', lede=f'Every writer’s works listed by date, and the full text of {n_texts} of them to read, hear and download.',
              facts=[('Writers', str(len(marx) + len(oth)), True), ('Full texts', f'{n_texts:,}', False), ('Words', f'{sum(words_of(w["path"]) for w in hosted) / 1e6:.1f}m', False), ('Updated', TODAY, False),
                     ('Marxists', str(len(marx)), False), ('Other thinkers', str(len(oth)), False), ('Tendencies', str(len(tend)), False), ('Groups', str(len(groups)), False)])}
-{figure('stars', 'Light from old stars', 'Every full text here is a point at the year it was written, and its light is still arriving: written in 1848, read today. Older texts sit at the left edge.', f' data-years="{",".join(str(int(re.match(r"-?[0-9]+", str(w["year"])).group(0))) for w in hosted if re.match(r"-?[0-9]+", str(w["year"])))}"')}{figs_assets()}{plate_fig('marx-silhouette')}{plates_assets()}
+{figure('stars', 'Light from old stars', 'Every full text here is a point at the year it was written, and its light is still arriving: written in 1848, read today. Older texts sit at the left edge.', f' data-years="{",".join(str(int(re.match(r"-?[0-9]+", str(w["year"])).group(0))) for w in hosted if re.match(r"-?[0-9]+", str(w["year"])))}"')}{figs_assets()}
 <section class="s-fig" style="border-top: 0">
   <div class="s-qrow"><form class="s-sh-q" role="search" action="/archive/all/"><label class="s-sr" for="q">Filter the writers, or press Enter to search every text</label><input id="q" name="q" type="search" placeholder="Filter writers, or Enter to search every text" data-q autocomplete="off"><button>SEARCH</button></form><span class="s-lb" data-count>{len(authors)} writers shown</span></div>
   <div class="s-tabs" role="group" aria-label="Tendency">{tabs}</div>
@@ -572,6 +574,14 @@ PLATES = {
 }
 
 
+# pictures strong enough to stand as a block on their own; every other plate is used behind a page's text instead
+STANDALONE = {'probe', 'lenin-moon', 'icarus', 'black-hole', 'dore-angel', 'sack-of-rome', 'imagined-meeting', 'red-corridor',
+              'pioneer-plaque', 'eye-bomb', 'window-earth', 'fallen-angel', 'python-wrestler', 'concorde-eclipse', 'shuttle', 'launch',
+              'grave-diggers', 'control-room'}
+# plates that belong to a page but are drawn into its own body rather than through PLATES
+OWN_BG = {'/archive/': 'marx-silhouette', '/archive/marx/': 'marx-monument'}
+
+
 def plates_assets():
     v = lambda p: str(int((ROOT / p).stat().st_mtime))
     return (f'<link rel="stylesheet" href="/assets/sheet.css?v={v("assets/sheet.css")}">'
@@ -601,7 +611,9 @@ def plate_fig(keys, cls=''):
 
 def with_plate(path, body):
     k = PLATES.get(path)
-    if not k or 'data-plate' in body:
+    if not k or 'data-plate' in body or k not in STANDALONE:     # a weaker picture goes behind the heading instead
+        return body
+    if False:
         return body
     pl = plate_fig(k) + plates_assets()
     i = body.find('class="s-figx"')
@@ -640,9 +652,11 @@ def index_grid():
               'Dispatches': 'window-neon', 'About': 'imagined-meeting'}.get(name, 'red-fog')
         out += (f'<div class="s-ixc"><i class="s-plx-card" aria-hidden="true" style="background-image:url({_gr(ck)})"></i><a class="s-ixh" href="{href}"><span class="s-bal">{i:02d}</span><b>{name}</b><small>{esc(blurb)}</small></a>'
                 f'{f"<ul>{li}</ul>" if len(subs) > 1 else ""}</div>')
+    # after the last cell, filled by plates.css/js: the leftover of the last row shows a plate
     # the last cell: anything not listed is a search away
     out += ('<div class="s-ixc s-ixq"><span class="s-ixh"><span class="s-bal">?</span><b>Find</b><small>Any writer, work, year or phrase</small></span>'
-            '<form action="/archive/all/" role="search"><label class="s-sr" for="ixq">Search the archive</label><input id="ixq" name="q" type="search" placeholder="Search"><button>Go</button></form></div>')
+            '<form action="/archive/all/" role="search"><label class="s-sr" for="ixq">Search the archive</label><input id="ixq" name="q" type="search" placeholder="Search"><button>Go</button></form></div>'
+            '<div class="s-ixpl" aria-hidden="true"></div>')
     return out
 
 
@@ -661,34 +675,64 @@ def _pick(path, avoid=(), n=1):
 
 
 def with_more_plates(path, body):
-    own = PLATES.get(path)
-    avoid = {own} if own else set()
-    hero = _pick(path, avoid)[0]
-    bands = _pick(path + '#b', avoid | {hero}, 3)
+    """The heading of every page sits on a plate (the page's own, if it is too quiet to stand alone), and the first
+    sections of a long page each get another plate behind their text. On the home page the index's empty corner
+    shows its plate in full."""
+    import re
+    own = PLATES.get(path) or OWN_BG.get(path)
+    m = re.match(r'^/archive/([a-z0-9-]+)/$', path)
+    if not own and m and m.group(1) not in ('all', 'galaxy', 'werke'):
+        own = author_plate(m.group(1))
+    mine = own if own and own not in STANDALONE else None
+    hero = mine or _pick(path, {own} if own else set())[0]
+    bgs = _pick(path + '#b', {own, hero}, 3)
     n, t, _ = _PC[hero]
-    lay = f'<i class="s-plx" aria-hidden="true" style="background-image:url({_gr(hero)})" title="Plate {n:02d}: {esc(t)}"><b>PL. {n:02d} \u00b7 {esc(t)}</b></i>'
-    for tag in ('<section class="s-tb s-tb-art">', '<section class="s-tb">', '<section class="dk-hero"'):   # the sheet body first on two-look pages
+    lay = (f'<i class="s-plx{" s-plx-own" if mine else ""}" aria-hidden="true" style="background-image:url({_gr(hero)})" '
+           f'title="Plate {n:02d}: {esc(t)}"><b>PL. {n:02d} \u00b7 {esc(t)}</b></i>')
+    for tag in ('<section class="s-tb s-tb-art">', '<section class="s-tb">', '<section class="dk-hero"'):
         i = body.find(tag)
         if i >= 0:
             j = body.find('>', i) + 1
             body = body[:j] + lay + body[j:]
             break
 
-    def band(k):
+    def layer(k):
         bn, bt, _ = _PC[k]
-        return (f'<div class="s-plband" aria-hidden="true" style="background-image:url({_gr(k)})">'
-                f'<b>PL. {bn:02d} \u00b7 {esc(bt)}</b></div>')
-    for tag in ('<h2 class="dk-h2">', '<section class="s-fig">'):
-        idx, k, pos = 0, 0, 0
-        while k < len(bands):
-            i = body.find(tag, pos)
-            if i < 0:
-                break
-            idx += 1
-            if idx >= 2:                   # between sections: never above the first
-                b = band(bands[k]); k += 1
-                body = body[:i] + b + body[i:]
-                pos = i + len(b) + len(tag)
-            else:
-                pos = i + len(tag)
+        return (f'<i class="s-plbg" aria-hidden="true" style="background-image:url({_gr(k)})"><b>PL. {bn:02d} \u00b7 {esc(bt)}</b></i>')
+
+    # the containers that hold a section: the sheet's figures, or whatever directly wraps a page's h2
+    spots = [m.start() for m in re.finditer(r'<section class="s-fig">', body)]
+    if not spots:
+        for m in re.finditer(r'<h2 class="dk-h2">', body):
+            o = re.search(r'<(section|div)\b[^>]*>\s*$', body[:m.start()])
+            if o:
+                spots.append(o.start())
+    k = 0
+    for pos in sorted(set(spots), reverse=True)[::-1][:3][::-1]:      # the first three, inserted back to front
+        idx = sorted(set(spots))[:3].index(pos)
+        key = bgs[idx]
+        end = body.find('>', pos)
+        close_next = body.find('<section class="s-fig">', end)
+        inside = body[end:close_next if close_next > 0 else end + 20000]
+        if 'class="s-ixg"' in inside:          # the home index: its plate fills the grid's empty corner instead
+            g = body.find('<div class="s-ixg"', pos)
+            bn, bt, _ = _PC[key]
+            body = body[:g] + f'<div class="s-ixg" style="--ixbg:url({_gr(key)})" data-ixpl="PL. {bn:02d} \u00b7 {esc(bt)}"' + body[g + len('<div class="s-ixg"'):]
+            continue
+        open_tag = body[pos:end]
+        body = body[:pos] + open_tag.replace('<section', '<section data-plbg', 1).replace('<div', '<div data-plbg', 1) + '>' + layer(key) + body[end + 1:]
     return body
+
+# each writer's plate: on their card in the archive and behind the heading of their page
+AUTHOR_PL = {'marx': 'marx-monument', 'engels': 'grave-diggers', 'lenin': 'lenin-moon', 'trotsky': 'red-rider', 'luxemburg': 'fallen-gaze',
+             'bordiga': 'orbit-sketch', 'pannekoek': 'oort-cloud', 'bukharin': 'control-room', 'lafargue': 'flowers-wind', 'hegel': 'david-stars',
+             'plato': 'two-heads', 'aristotle': 'two-heads', 'kautsky': 'sack-of-rome', 'damen': 'luminet', 'icp': 'red-corridor'}
+_NOT_OTHERS = {'marx-monument', 'marx-silhouette', 'lenin-moon', 'imagined-meeting', 'capitalism-ascii', 'drone-sickle', 'dam', 'megastructure'}
+
+
+def author_plate(slug):
+    if slug in AUTHOR_PL:
+        return AUTHOR_PL[slug]
+    import zlib
+    keys = [k for k, _, _ in PLATE_CAT if k not in _NOT_OTHERS]
+    return keys[zlib.crc32(slug.encode()) % len(keys)]

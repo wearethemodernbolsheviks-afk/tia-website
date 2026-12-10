@@ -14,14 +14,23 @@ html[data-theme="palantir"][data-plx] .s-plx b { position: absolute; right: 18px
 html[data-theme="palantir"][data-plx] .dk-hero:has(.s-tbm) .s-plx b { display: none; }
 @keyframes plx-drift { from { background-position: 64% 36%; transform: scale(1.04); } to { background-position: 76% 48%; transform: scale(1.1); } }
 
-/* 2. between the sections of a long page: a thin band of another plate */
-html[data-theme="palantir"][data-plx] .s-plband { display: block; position: relative; height: clamp(90px, 12vw, 150px); margin: 46px 0 40px;
-  background-size: cover; background-position: center 40%; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair);
-  filter: contrast(1.05); opacity: 0.85; animation: plx-pan 50s linear infinite alternate; }
-html[data-theme="palantir"][data-plx] .s-plband::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #000 0%, transparent 18%, transparent 82%, #000 100%), repeating-linear-gradient(0deg, rgba(0,0,0,.25) 0 1px, transparent 1px 3px); }
-html[data-theme="palantir"][data-plx] .s-plband b { position: absolute; left: 14px; bottom: 10px; font: 400 10px/1 var(--mono); letter-spacing: 0.16em; color: var(--ink); text-shadow: 0 0 6px #000; font-weight: 400; }
-@keyframes plx-pan { from { background-position: center 25%; } to { background-position: center 70%; } }
-html[data-theme="palantir"][data-plx] .sh-wrap > .s-plband { margin: 0; border-left: 0; border-right: 0; }
+/* 2. the first sections of a long page: a plate behind their text, fading in from the right */
+.s-plbg { display: none; }
+html[data-theme="palantir"][data-plx] [data-plbg] { position: relative; isolation: isolate; }
+html[data-theme="palantir"][data-plx] .s-plbg { display: block; position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+  background-size: cover; background-position: 60% 45%; opacity: 0.3;
+  -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.15) 0%, rgba(0,0,0,.55) 45%, #000 85%); mask-image: linear-gradient(90deg, rgba(0,0,0,.15) 0%, rgba(0,0,0,.55) 45%, #000 85%);
+  animation: plx-drift 70s ease-in-out infinite alternate; }
+html[data-theme="palantir"][data-plx] .s-plbg::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(0,0,0,.3) 0 1px, transparent 1px 3px); }
+html[data-theme="palantir"][data-plx] .s-plbg b { position: absolute; right: 14px; bottom: 10px; font: 400 10px/1 var(--mono); letter-spacing: 0.16em; color: var(--mid); font-weight: 400; }
+/* cards inside such a section let the plate through */
+html[data-theme="palantir"][data-plx] [data-plbg] :is(.s-paths > *, .s-now > *, .s-path, .cs-box, .s-cards > *) { background-color: rgba(0, 0, 0, 0.62) !important; }
+
+/* the home index: whatever is left of its last row shows its plate in full (sheet.js sets how many columns it spans) */
+.s-ixpl { display: none; }
+html[data-theme="palantir"][data-plx] .s-ixg[style*="--ixbg"] .s-ixpl { display: flex; align-items: flex-end; grid-column: span var(--sp, 1); min-height: 200px;
+  padding: 0 0 10px 14px; font: 400 10px/1 var(--mono); letter-spacing: 0.16em; color: var(--ink); text-shadow: 0 0 6px #000;
+  background: #000 var(--ixbg) center 45% / cover no-repeat; box-shadow: inset 0 0 60px 10px rgba(0,0,0,.7); }
 
 /* 3. the home page's index: each section on its own plate */
 html[data-theme="palantir"][data-plx] .s-ixc { position: relative; isolation: isolate; overflow: hidden; }
@@ -39,3 +48,12 @@ html[data-theme="palantir"][data-plx] .s-ixc .s-ixh { padding-top: 64px; }
 html[data-theme="palantir"][data-plx] .dk-hero:has(.s-tbm) .s-plx { opacity: 0.3; background-position: 50% 40%;
   -webkit-mask-image: linear-gradient(0deg, transparent 0%, #000 45%); mask-image: linear-gradient(0deg, transparent 0%, #000 45%); }
 html[data-theme="palantir"][data-plx] .dk-hero .s-tbm { background: rgba(0, 0, 0, 0.55) !important; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+html[data-theme="palantir"][data-plx] .s-plx.s-plx-own { opacity: 0.55; }
+html[data-theme="palantir"][data-plx] .dk-hero:has(.s-tbm) .s-plx.s-plx-own { opacity: 0.42; }
+@media (prefers-reduced-motion: reduce) { html[data-plx] .s-plbg { animation: none !important; } }
+@media print { .s-plbg { display: none !important; } }
+
+/* the writers' cards in the archive: each on its writer's plate, behind the portrait */
+html[data-theme="palantir"][data-plx] .sh-wrap .s-card { isolation: isolate; overflow: hidden; }
+html[data-theme="palantir"][data-plx] .s-card .s-plx-au { height: 130px; opacity: 0.45; }
+html[data-theme="palantir"][data-plx] .s-card:hover .s-plx-au { opacity: 0.8; transform: scale(1.05); }
