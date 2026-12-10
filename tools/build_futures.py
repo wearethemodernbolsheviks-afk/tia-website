@@ -64,6 +64,17 @@ PROJECTS = [
             ('Why it needs a plan', 'There is nothing on Europa to sell. What there is to gain is knowledge, and the chance of finding out whether life began twice: the kind of return only a society that values understanding for its own sake would ever pay for.'),
         ],
     },
+    {
+        'slug': 'warp-drive', 'fx': 'warp', 'title': 'Faster than light', 'kick': 'Beyond',
+        'lede': 'Nothing can pass light in space, but space itself can move as it likes. A warp drive would ride a bubble of it: squeezed in front, stretched behind, the ship inside sitting still while the bubble carries it to the stars.',
+        'cap': 'A ship in its warp bubble. Below light speed the bubble rests; past it, space crowds forward through the bubble wall, the stars ahead shift blue and stream into a tunnel, those behind fall red. Move the speed and watch the journey times; drag to turn.',
+        'facts': [('Proxima Centauri', '4.24 light years'), ('The galaxy\u2019s centre', 'about 26,000 light years'), ('Andromeda', 'about 2.5 million light years'), ('Status', 'allowed on paper, never built')],
+        'body': [
+            ('What it is', 'In 1994 the physicist Miguel Alcubierre showed that Einstein\u2019s equations allow a region of space to move faster than light: contract the space in front of a ship, expand it behind, and the ship rides along in a flat bubble, feeling no acceleration and breaking no local speed limit. Light speed is a limit on things moving through space, not on space itself, which is how distant galaxies already recede from us faster than light.'),
+            ('What it would take', 'Something no one knows how to make: negative energy, in quantities that early estimates put beyond the mass of the observable universe. Later reworkings of the bubble\u2019s shape brought the figure down by many orders of magnitude, and a few recent papers look for versions without negative energy at all, but none is close to a design. There are other problems too: steering a bubble you cannot signal through, and what such a drive would do to cause and effect. This page is the furthest out of all of them: a picture of what physics has not ruled out.'),
+            ('Why it belongs here', 'Even the research is the kind capital does not fund: decades of theory with no product at the end. And if it ever worked, the first question would be who gets to go. A humanity that has already learned to plan together at the scale of a star system is the only kind that should be trusted with the galaxy.'),
+        ],
+    },
 ]
 
 

@@ -52,7 +52,7 @@ SECTIONS = [
         ('Build a drone', '/experiments/drone/')]),
     ('Futures', '/futures/', 'Megaprojects for a planned world', [
         ('All futures', '/futures/'), ('The Dyson swarm', '/futures/dyson-swarm/'), ('Mining the asteroids', '/futures/asteroid-mining/'),
-        ('Terraforming Mars', '/futures/terraforming-mars/'), ('Repairing the Earth', '/futures/repairing-the-earth/'), ('A town under Europa', '/futures/europa/')]),
+        ('Terraforming Mars', '/futures/terraforming-mars/'), ('Repairing the Earth', '/futures/repairing-the-earth/'), ('A town under Europa', '/futures/europa/'), ('Faster than light', '/futures/warp-drive/')]),
     ('Act', '/safety/', 'Tools for organising', [
         ('Going to a protest', '/safety/'), ('Samizdat press', '/press/'), ('Make a poster', '/make/'), ('Share a text offline', '/share/'),
         ('Read offline', '/offline/')]),

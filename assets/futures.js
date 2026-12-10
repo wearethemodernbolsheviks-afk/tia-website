@@ -191,7 +191,7 @@
       '  vec2 h = sph(ro, rd, vec3(0), 1.0); float b = dot(-ro, rd), d = length(ro + rd * max(b, 0.0));\n' +
       '  if (h.x > 0.0) { vec3 p = ro + rd * h.x, n = normalize(p), q = rotY(spin) * n;\n' +
       '    float lat = asin(clamp(q.y, -1.0, 1.0)), lon = atan(q.x, -q.z);\n' +
-      '    float lm = texture(land, vec2(lon / 6.2832 + 0.5, 0.5 - lat / 3.1416)).r; lm = smoothstep(0.4, 0.6, lm);\n' +
+      '    float lm = texture(land, vec2(0.5 - lon / 6.2832, 0.5 - lat / 3.1416)).r; lm = smoothstep(0.4, 0.6, lm);\n' +
       '    float dif = max(dot(n, L), 0.0), mu = max(dot(n, -rd), 0.0), al = abs(lat) / 1.5708;\n' +
       '    vec3 green = mix(vec3(0.12, 0.28, 0.1), vec3(0.3, 0.33, 0.16), fbm3(q * 12.0));\n' +
       '    float desert = smoothstep(0.12, 0.2, al) * smoothstep(0.42, 0.3, al) * smoothstep(0.4, 0.6, fbm3(q * 4.0 + 2.0));\n' +
@@ -206,7 +206,7 @@
       '    c = mix(c, vec3(0.92, 0.95, 1.0) * (0.05 + dif), max(snow, sea_ice));\n' +
       '    float cl = smoothstep(0.52, 0.85, fbm(q * 3.2 + vec3(spin * 0.3, 0.0, t * 0.01)) + 0.08 * sin(lat * 5.0));\n' +
       '    c = mix(c, vec3(1.0) * (0.04 + dif * 1.05), cl * 0.9);\n' +
-      '    float night = smoothstep(0.05, -0.15, dot(n, L)); c += vec3(1.0, 0.65, 0.3) * night * lm * step(0.8, noise(q * 90.0)) * smoothstep(0.5, 0.75, noise(q * 7.0)) * (1.0 - cl) * 1.4;\n' +
+      '    float night = smoothstep(0.05, -0.15, dot(n, L)); c += vec3(1.0, 0.65, 0.3) * night * lm * (1.0 - desert) * smoothstep(0.72, 0.45, al) * step(0.82, noise(q * 90.0)) * smoothstep(0.55, 0.78, noise(q * 7.0)) * (1.0 - cl) * 1.4;\n' +
       '    c += vec3(0.3, 0.55, 1.0) * pow(1.0 - mu, 3.0) * (0.25 + dif) * 0.9;\n' +
       '    col = c * (1.0 - shade * 0.01 * 6.0); }\n' +                                                     // the shade, exaggerated six times so it can be seen
       '  if (b > 0.0 && d > 1.0) col += vec3(0.3, 0.55, 1.0) * exp(-(d - 1.0) * 26.0) * 0.8 * max(dot(normalize(ro + rd * b), L) + 0.3, 0.0);\n' +
@@ -263,6 +263,54 @@
     },
     section: true
   };
+
+  S.warp = {
+    cam: { yaw: 2.86, pitch: 0.16, dist: 3.0, min: 1.4, max: 12 },
+    read: ['Speed', 'To Proxima Centauri', 'To the galaxy’s centre', 'To Andromeda', 'Felt on board'],
+    ctl: [{ type: 'range', key: 'v', label: 'Speed', min: -1, max: 3.5, step: 0.01, value: 1, fmt: function (v) { var c = Math.pow(10, v); return (c < 1 ? c.toFixed(2) : fmtBig(c)) + ' c'; } },
+          { type: 'range', key: 'spd', label: 'Time', min: 0, max: 3, step: 0.05, value: 1, fmt: function (v) { return v.toFixed(2) + '×'; } }],
+    frag: COMMON + 'uniform float v;\n' +
+      'float sdE(vec3 p, vec3 r){ float k0 = length(p / r), k1 = length(p / (r * r)); return k0 * (k0 - 1.0) / k1; }\n' +
+      'float sdT(vec3 p, vec2 t){ vec2 q = vec2(length(p.xy) - t.x, p.z); return length(q) - t.y; }\n' +
+      'float ship(vec3 p){ float d = sdE(p - vec3(0, 0, 0.1), vec3(0.16, 0.1, 0.95));\n' +                      // the hull, nose towards +z
+      '  d = min(d, sdE(p - vec3(0, 0.07, -0.15), vec3(0.08, 0.06, 0.35)));\n' +
+      '  d = min(d, sdT(p - vec3(0, 0, -0.25), vec2(0.62, 0.025)));\n' +                                       // the ring that shapes the bubble
+      '  d = min(d, max(abs(p.x) - 0.6, max(abs(p.y) - 0.012, abs(p.z + 0.25) - 0.03)));\n' +                    // the struts to it
+      '  return d; }\n' +
+      'void main(){ vec3 rd = rayDir(gl_FragCoord.xy), ro = cam; float w = smoothstep(0.0, 1.2, v);\n' +       // how hard the bubble is working: none below light speed
+      '  vec3 Z = vec3(0, 0, 1); float R = 1.7;\n' +
+      // the bubble: space bent at its wall, squeezed ahead and stretched behind, so the sky seen through it crowds forward
+      '  vec2 hb = sph(ro, rd, vec3(0), R); vec3 sd = rd; float rim = 0.0;\n' +
+      '  float bb = dot(-ro, rd); float dm = length(ro + rd * bb); rim = exp(-abs(dm - R) * 18.0) * w;\n' +
+      '  if (hb.x > 0.0 || length(ro) < R) { sd = normalize(mix(rd, Z, w * 0.4 * smoothstep(R, R * 0.2, dm))); }\n' +
+      '  float fwd = dot(sd, Z);\n' +
+      // the sky: starlight streaming past, blue ahead and red behind
+      '  vec3 col = vec3(0); float n = 1.0 + 9.0 * w;\n' +
+      '  for (int i = 0; i < 10; i++){ float fi = float(i); if (fi >= n) break; vec3 q = normalize(sd - Z * fi * 0.012 * w * (1.0 - fwd * fwd + 0.15)); col += stars(rotY(t * 0.002) * q) / n * (1.0 + fi * 0.08); }\n' +
+      '  vec3 tint = mix(vec3(1.0, 0.35, 0.25), vec3(0.45, 0.7, 1.0), smoothstep(-0.4, 0.6, fwd));\n' +
+      '  col *= mix(vec3(1.0), tint, w) * (1.0 + w * 2.0 * smoothstep(0.8, 1.0, fwd));\n' +
+      '  float ang = atan(sd.y, sd.x); float lines = pow(noise(vec3(ang * 40.0, 0.0, t * 0.3)), 8.0) * smoothstep(0.85, 0.99, fwd) * w * 1.5;\n' +   // the tunnel of light ahead
+      '  col += vec3(0.6, 0.8, 1.0) * lines + vec3(0.3, 0.55, 1.0) * pow(max(fwd, 0.0), 160.0) * w * 0.9 + vec3(1.0, 0.25, 0.15) * pow(max(-fwd, 0.0), 60.0) * w * 0.5;\n' +
+      '  col += mix(vec3(1.0, 0.2, 0.15), vec3(0.4, 0.7, 1.0), 0.5 + 0.5 * dot(normalize(ro + rd * bb), Z)) * rim * 0.7;\n' +
+      // the ship, marched
+      '  float tt = 0.0, hit = -1.0; for (int i = 0; i < 90; i++){ vec3 p = ro + rd * tt; float d = ship(p); if (d < 0.0015) { hit = tt; break; } tt += d; if (tt > 30.0) break; }\n' +
+      '  if (hit > 0.0) { vec3 p = ro + rd * hit; vec2 e = vec2(0.0015, 0.0);\n' +
+      '    vec3 nn = normalize(vec3(ship(p + e.xyy) - ship(p - e.xyy), ship(p + e.yxy) - ship(p - e.yxy), ship(p + e.yyx) - ship(p - e.yyx)));\n' +
+      '    float fr = pow(1.0 - max(dot(nn, -rd), 0.0), 3.0); vec3 base = vec3(0.05, 0.05, 0.06);\n' +
+      '    vec3 c = base * (0.3 + 0.7 * max(dot(nn, normalize(vec3(0.4, 0.8, 0.3))), 0.0));\n' +
+      '    c += vec3(0.4, 0.7, 1.0) * max(nn.z, 0.0) * (0.15 + w * 0.6) + vec3(1.0, 0.25, 0.15) * max(-nn.z, 0.0) * (0.1 + w * 0.5);\n' +   // lit by the shifted sky
+      '    c += vec3(0.8, 0.85, 1.0) * fr * 0.5;\n' +
+      '    float ring = smoothstep(0.08, 0.0, abs(length(p.xy) - 0.62)) * smoothstep(0.06, 0.0, abs(p.z + 0.25));\n' +
+      '    c += vec3(1.0, 0.18, 0.12) * ring * (0.25 + 0.9 * w) * (0.85 + 0.15 * sin(t * 12.0));\n' +
+      '    col = c; }\n' +
+      '  o = vec4(tone(col), 1.0); }',
+    tick: function (v) {
+      var c = Math.pow(10, v.v), ly = function (d) { return fmtT(d / c); };
+      return { 'Speed': [(c < 1 ? c.toFixed(2) : fmtBig(c)) + ' × light', c > 1], 'To Proxima Centauri': ly(4.24), 'To the galaxy’s centre': ly(26000),
+               'To Andromeda': ly(2.5e6), 'Felt on board': c > 1 ? 'nothing: the ship sits still in its bubble' : 'ordinary flight' };
+    }
+  };
+  function fmtT(y) { if (y < 1 / 365.25 / 24) return Math.max(1, Math.round(y * 365.25 * 24 * 60)) + ' minutes'; if (y < 2 / 365.25) return (y * 365.25 * 24).toFixed(1) + ' hours'; if (y < 1) return Math.round(y * 365.25) + ' days'; return (y < 10 ? y.toFixed(1) : fmtBig(y)) + ' years'; }
 
   // ---------------------------------------------------------------- helpers
   function smooth(x) { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); }
