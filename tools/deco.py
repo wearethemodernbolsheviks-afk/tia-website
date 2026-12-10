@@ -882,59 +882,29 @@ def pulsar_static(c=RED):
     return ''.join(out)
 
 SOUND_CSS = """
-/* the background music switch: a drop of red and black liquid glass */
-.dk-snd { --g0: rgba(255,255,255,0.22); --g1: rgba(255,42,42,0.0); position: relative; isolation: isolate; overflow: hidden;
-  display: inline-flex; align-items: center; gap: 9px; height: 38px; padding: 0 16px 0 13px; border-radius: 999px;
-  border: 1px solid rgba(255,255,255,0.16); color: #E9E2DC; cursor: pointer;
-  font: inherit; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
-  background:
-    radial-gradient(120% 90% at 50% -30%, var(--g0), rgba(255,255,255,0) 58%),
-    radial-gradient(90% 120% at 18% 130%, rgba(255,42,42,0.30), rgba(255,42,42,0) 62%),
-    linear-gradient(180deg, rgba(38,10,10,0.72), rgba(4,2,2,0.86));
-  -webkit-backdrop-filter: blur(14px) saturate(1.6); backdrop-filter: blur(14px) saturate(1.6);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.32), inset 0 -1px 0 rgba(255,42,42,0.35), inset 0 0 0 1px rgba(255,255,255,0.03),
-    inset 0 -10px 18px -8px rgba(255,42,42,0.28), 0 6px 18px -8px rgba(0,0,0,0.9);
-  transition: color .3s, border-color .3s, box-shadow .4s, transform .25s cubic-bezier(.2,.9,.3,1.4); }
-/* a sheen that runs across the glass */
-.dk-snd::before { content: ""; position: absolute; z-index: -1; top: -40%; bottom: -40%; width: 38%; left: -60%; pointer-events: none;
-  background: linear-gradient(100deg, rgba(255,255,255,0), rgba(255,255,255,0.20) 45%, rgba(255,210,210,0.06) 60%, rgba(255,255,255,0));
-  transform: skewX(-18deg); animation: dk-sheen 6.5s cubic-bezier(.6,0,.2,1) infinite; }
-/* the liquid: red pooled in the bottom of the glass, rising when the music plays */
-.dk-snd::after { content: ""; position: absolute; z-index: -2; left: -10%; right: -10%; bottom: -70%; height: 100%; border-radius: 45% 47% 0 0; pointer-events: none;
-  background: radial-gradient(60% 70% at 50% 0%, rgba(255,90,80,0.55), rgba(255,42,42,0.25) 55%, rgba(120,0,0,0.0) 100%);
-  transition: bottom .9s cubic-bezier(.2,.8,.2,1); animation: dk-slosh 5s ease-in-out infinite; }
-.dk-snd:hover { border-color: rgba(255,255,255,0.32); color: #fff; transform: translateY(-1px); }
-.dk-snd:active { transform: translateY(0) scale(0.97); }
+/* the background music switch: a plain ruled box, like every other control; red when the music plays */
+.dk-snd { position: relative; display: inline-flex; align-items: center; gap: 9px; height: 38px; padding: 0 14px 0 12px;
+  border: 1px solid rgba(241,238,234,.45); border-radius: 0; background: #000; color: #E9E2DC; cursor: pointer;
+  font: inherit; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; transition: color .2s, border-color .2s, background-color .2s; }
+.dk-snd:hover { border-color: #F1EEEA; color: #fff; }
 .dk-snd:focus-visible { outline: 2px solid #FF2A2A; outline-offset: 3px; }
 .dk-snd svg { flex: none; }
 .dk-snd[aria-pressed="false"] svg .w { opacity: 0.25; }
-.dk-snd[aria-pressed="true"] { color: #fff; border-color: rgba(255,90,80,0.65);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), inset 0 -1px 0 rgba(255,120,110,0.6), inset 0 -14px 22px -8px rgba(255,42,42,0.55),
-    0 0 0 1px rgba(255,42,42,0.25), 0 0 22px -4px rgba(255,42,42,0.55), 0 6px 18px -8px rgba(0,0,0,0.9); }
-.dk-snd[aria-pressed="true"]::after { bottom: -38%; }
-.dk-snd .eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; width: 0; overflow: hidden; transition: width .4s; }
-.dk-snd .eq b { width: 2px; height: 100%; background: currentColor; transform-origin: bottom; transform: scaleY(.2); border-radius: 1px; }
+.dk-snd[aria-pressed="true"] { color: #FF2A2A; border-color: #FF2A2A; }
+.dk-snd .eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; width: 0; overflow: hidden; transition: width .3s; }
+.dk-snd .eq b { width: 2px; height: 100%; background: currentColor; transform-origin: bottom; transform: scaleY(.2); }
 .dk-snd[aria-pressed="true"] .eq { width: 14px; }
-.dk-snd[aria-pressed="true"] .eq b { animation: dk-eq 0.9s ease-in-out infinite alternate; background: #FF2A2A; }
+.dk-snd[aria-pressed="true"] .eq b { animation: dk-eq 0.9s steps(4) infinite alternate; }
 .dk-snd[aria-pressed="true"] .eq b:nth-child(2) { animation-delay: -.35s; animation-duration: .7s; }
 .dk-snd[aria-pressed="true"] .eq b:nth-child(3) { animation-delay: -.6s; animation-duration: 1.1s; }
 .dk-snd[aria-pressed="true"] .eq b:nth-child(4) { animation-delay: -.15s; animation-duration: .8s; }
-@keyframes dk-sheen { 0%, 55% { left: -60%; } 85%, 100% { left: 130%; } }
-@keyframes dk-slosh { 0%, 100% { transform: translateX(-3%) rotate(-2deg); } 50% { transform: translateX(3%) rotate(2deg); } }
 @keyframes dk-eq { from { transform: scaleY(.2); } to { transform: scaleY(1); } }
-@media (prefers-reduced-motion: reduce) { .dk-snd::before, .dk-snd::after, .dk-snd .eq b { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .dk-snd .eq b { animation: none !important; } }
 .dk-snd-m { width: 44px; height: 44px; padding: 0; justify-content: center; }
 .dk-snd-m svg { width: 20px; height: 20px; }
 .dk-nr .dk-snd { margin-left: 8px; }
 @media (max-width: 980px) { .dk-nr .dk-snd { display: none; } }
 @media (min-width: 981px) { .dk-snd-m { display: none; } }
-/* Communist Palantir squares every corner and drops every shadow; the glass is the one exception */
-html[data-theme="palantir"] .dk-head .dk-snd, html[data-theme="palantir"] .dk-mob .dk-snd { border-radius: 999px !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.32), inset 0 -1px 0 rgba(255,42,42,0.35), inset 0 -10px 18px -8px rgba(255,42,42,0.28), 0 6px 18px -8px rgba(0,0,0,0.9) !important; }
-html[data-theme="palantir"] .dk-head .dk-snd[aria-pressed="true"], html[data-theme="palantir"] .dk-mob .dk-snd[aria-pressed="true"] {
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), inset 0 -1px 0 rgba(255,120,110,0.6), inset 0 -14px 22px -8px rgba(255,42,42,0.55), 0 0 0 1px rgba(255,42,42,0.25), 0 0 22px -4px rgba(255,42,42,0.55) !important; }
-html[data-theme="palantir"] .dk-head .dk-snd::after, html[data-theme="palantir"] .dk-mob .dk-snd::after { border-radius: 45% 47% 0 0 !important; }
-html[data-theme="palantir"] .dk-head .dk-snd .eq b { border-radius: 1px !important; }
 html[data-theme="palantir"] .dk-nr .dk-snd { margin: 10px 20px 4px !important; height: 40px; justify-content: flex-start; font-family: var(--mono) !important; text-transform: none; letter-spacing: 0.06em; }
 """
 CSS += SOUND_CSS
