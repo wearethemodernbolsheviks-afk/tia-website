@@ -853,3 +853,71 @@ def plan():
 
 
 SHEETS.update({'m-repro': repro, 'm-profit': profit, 'm-plan': plan})
+
+
+def prices():
+    S = Sheet('BP-M4', 'Values into prices of production', 'LABOUR VALUES', 'TIA · MODELS')
+    caps = [('I', 80, 20, 50), ('II', 70, 30, 51), ('III', 60, 40, 51), ('IV', 85, 15, 40), ('V', 95, 5, 10)]
+    S.panel(30, 30, 1340, 400, 'A', 'Marx’s table, recomputed (Capital III, ch. 9): five capitals of 100, s/v = 100%')
+    heads = ['CAPITAL', 'c + v', 's', 'c USED UP', 'VALUE', 'COST PRICE', 'PROFIT AT 22%', 'PRICE', 'PRICE − VALUE']
+    xs = [60, 190, 330, 420, 560, 680, 820, 980, 1110]
+    for x, h in zip(xs, heads): S.text(x, 84, h, 9.5, DIM, ls=.14)
+    rbar = sum(v for _, c, v, _ in caps) / 500
+    for i, (n, c, v, cu) in enumerate(caps):
+        y = 116 + i * 34; s = v; val = cu + v + s; cost = cu + v; pp = cost + rbar * 100
+        for x, t, col in zip(xs, [n, f'{c}c + {v}v', f'{s}', f'{cu}', f'{val}', f'{cost}', f'{rbar * 100:.0f}', f'{pp:.0f}', f'{pp - val:+.0f}'],
+                             [INK] * 8 + [RED if pp < val else '#34CFB0']):
+            S.text(x, y, t, 13, col)
+    S.line(60, 292, 1330, 292, FAINT)
+    S.text(60, 318, 'Total', 13, INK); S.text(330, 318, '110', 13, INK); S.text(560, 318, '422', 13, INK); S.text(820, 318, '110', 13, INK); S.text(980, 318, '422', 13, INK); S.text(1110, 318, '0', 13, INK)
+    S.lines(60, 352, ['Competition moves capital towards higher profit until every capital of the same size earns the same: 110 / 500 = 22%. Each good then sells at its cost',
+                      'price plus that average profit. The labour-heavy capitals (III, II) sell below value; the machine-heavy ones (V, IV) above. Totals do not change.'], 11, DIM)
+    S.panel(30, 450, 660, 340, 'B', 'Why it matters')
+    S.lines(60, 500, ['Prices are not values, and never were meant to be. But the', 'surplus value that profit shares out is still made only by', 'the labour employed. Capitals that employ few workers', 'live on surplus value pumped from those that employ many.', '',
+                      'So the rate of profit is a social average. It falls for', 'everyone when the composition of capital rises anywhere.'], 11.5, INK)
+    S.panel(710, 450, 660, 340, 'C', 'The argument since')
+    S.lines(740, 500, ['Marx kept the inputs of each capital at their values while', 'turning its output into a price. Ladislaus von Bortkiewicz', '(1907) pointed out that inputs should be priced too; done', 'that way, total price and total value cannot both equal their', 'counterparts at once.', '',
+                       'The debate has run for more than a century. This model', 'reproduces Marx’s own procedure, step by step.'], 11.5, DIM)
+    return S.svg(), S.calls
+
+
+def workday():
+    S = Sheet('BP-M5', 'The working day', 'HOURS', 'TIA · MODELS')
+    S.panel(30, 30, 1340, 330, 'A', 'One day, divided (Capital I, parts 3 to 5)')
+    x0, w, y = 80, 1240, 120; u = w / 12
+    S.rect(x0, y, 4.5 * u, 60, INK, 1, 'rgba(90,130,200,.45)'); S.rect(x0 + 4.5 * u, y, 3.5 * u, 60, RED, 1, 'rgba(255,42,42,.35)')
+    S.text(x0 + 2.25 * u, y + 36, 'NECESSARY: 4.5 h', 12, INK, 'middle'); S.text(x0 + 6.25 * u, y + 36, 'SURPLUS: 3.5 h', 12, RED, 'middle')
+    for h in range(0, 13): S.line(x0 + h * u, y + 60, x0 + h * u, y + 68, DIM); S.text(x0 + h * u, y + 84, f'{h}', 10, DIM, 'middle')
+    S.lines(80, 250, ['Necessary labour reproduces the value of the wage; the rest of the day is surplus labour, unpaid. s/v = surplus ÷ necessary.',
+                      'The split shown is an 8-hour day with the US wage share of 2023 (56.8% of GDP, Penn World Table): 0.568 × 8 = 4.5 hours.',
+                      'The wage share includes the pay of managers, so the real split for most workers is worse.'], 11, DIM)
+    S.panel(30, 380, 660, 410, 'B', 'Two roads to more surplus value')
+    S.lines(60, 430, ['Absolute surplus value: lengthen the day, or work it', 'harder. The wage stays, the unpaid part grows.', '',
+                      'Relative surplus value: make the things workers live', 'on more cheaply. The day stays, the hours needed to', 'cover the wage shrink. This is what machinery does,', 'and why rising productivity does not shorten the day', 'by itself.'], 12, INK)
+    S.panel(710, 380, 660, 410, 'C', 'The fight over the day')
+    S.lines(740, 430, ['1847  Britain’s Ten Hours Act limits the day of', '      women and young workers in textile mills.', '1866  The First International demands eight hours.', '1886  May Day: the eight-hour strike in the United States.',
+                       '1919  ILO Convention No. 1: 8 hours, 48 a week.', '1938  US Fair Labor Standards Act; 40 hours from 1940.', '', 'Every hour was won by struggle, never by productivity.'], 12, INK)
+    return S.svg(), S.calls
+
+
+def goodwin():
+    S = Sheet('BP-M6', 'The growth cycle', 'SHARES OF OUTPUT', 'TIA · MODELS')
+    S.panel(30, 30, 660, 420, 'A', 'The model (Goodwin, 1967)')
+    S.lines(60, 90, ['u  wages as a share of output', 'e  employment rate', '', 'du/dt = u · (ρe − γ − α)      wages rise faster when jobs are plenty',
+                     'de/dt = e · (sₚ(1 − u)/σ − α − β)   profit reinvested makes jobs', '', 'α  productivity growth, 2% a year', 'β  labour-force growth, 1% a year',
+                     'σ  capital per unit of output', 'sₚ share of profit reinvested', 'ρ  how strongly wages answer employment'], 12, INK)
+    S.panel(710, 30, 660, 420, 'B', 'At rest, and around it')
+    S.lines(740, 90, ['Employment at rest:  e* = (γ + α)/ρ, set here to 94%,', 'the US average since 1950.', '', 'Wage share at rest:  u* = 1 − σ(α + β)/sₚ',
+                      'With σ = 3 and sₚ = 24%: u* = 62.5%; the US average', 'since 1950 is 61.7%.', '',
+                      'Away from rest the economy circles it for ever: high', 'employment lifts wages, wages eat profit, investment', 'slows, jobs go, wages fall, profit recovers. Class', 'struggle as a cycle, not an accident.'], 12, INK)
+    S.panel(30, 470, 1340, 320, 'C', 'The data and its limits')
+    S.lines(60, 520, ['Wage share: Penn World Table 11.0, share of labour compensation in GDP, United States, 1950–2023 (via FRED).',
+                      'Employment: 1 minus the BLS unemployment rate, annual average of monthly figures (via FRED).',
+                      '',
+                      'The US path does loop the way the model turns, in several cycles (the late 1960s, the early 1980s, 2000, 2009), but it also drifts down:',
+                      'the wage share has fallen by about eight points since 1970. The model has no place for that drift, which came from outside it: defeated strikes, offshoring,',
+                      'weaker unions. Goodwin’s cycle shows the mechanism; the drift shows who has been winning.'], 11.5, DIM)
+    return S.svg(), S.calls
+
+
+SHEETS.update({'m-prices': prices, 'm-day': workday, 'm-goodwin': goodwin})

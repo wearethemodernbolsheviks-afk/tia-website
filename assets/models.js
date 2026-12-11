@@ -251,5 +251,131 @@
     }
   };
 
+
+  // ---------------------------------------------------------------- Capital III, part 2: values into prices of production
+  // Marx's own table (Capital III, ch. 9): five capitals of 100, rate of surplus value 100%, different compositions and turnover.
+  var CAPS = [['I', 80, 20, 50], ['II', 70, 30, 51], ['III', 60, 40, 51], ['IV', 85, 15, 40], ['V', 95, 5, 10]];   // name, c, v, c used up
+  M.prices = {
+    read: ['Average rate of profit', 'Total value', 'Total price', 'Surplus value made', 'Profit paid out', 'Biggest gain', 'Biggest loss'],
+    ctl: [{ type: 'range', key: 'e', label: 's : v', min: 0.2, max: 3, step: 0.05, value: 1, fmt: function (v) { return Math.round(v * 100) + '%'; } },
+          { type: 'range', key: 'mix', label: 'Competition', min: 0, max: 1, step: 0.01, value: 1, fmt: function (v) { return v === 0 ? 'none: sold at value' : v === 1 ? 'full: profit equalised' : Math.round(v * 100) + '%'; } },
+          { type: 'toggle', key: 'lab', label: 'Labels', value: true }],
+    init: function (fig) {
+      var ins = instrument(fig, this), v = ins.v, show = 0;
+      ins.on(function () {});
+      stage(fig, function (g, W, H, dt) {
+        show += (v.mix - show) * Math.min(1, dt * 3);
+        var e = v.e, rows = CAPS.map(function (c) { var s = c[2] * e, cost = c[3] + c[2]; return { n: c[0], c: c[1], v: c[2], cu: c[3], s: s, val: cost + s, cost: cost }; });
+        var S = rows.reduce(function (a, r) { return a + r.s; }, 0), K = rows.reduce(function (a, r) { return a + r.c + r.v; }, 0), rbar = S / K;
+        rows.forEach(function (r) { r.pp = r.cost + rbar * (r.c + r.v); r.p = r.val + (r.pp - r.val) * show; r.d = r.pp - r.val; });
+        var sc = Math.min(W / 14.5, H / 9), iso = new Iso(g, W * 0.1, H * 0.72, sc), mx = Math.max.apply(null, rows.map(function (r) { return Math.max(r.val, r.pp); })), k = 4.6 / mx;
+        g.lineWidth = 1; for (var i = -1; i <= 9; i++) { var a = iso.p(i, -i - 1.5, 0), b = iso.p(i + 3, -i + 1.5, 0); g.strokeStyle = FAINT; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); }
+        rows.forEach(function (r, j) {
+          var x = j * 1.75, y = -j * 1.75, z = 0;
+          iso.box(x, y, z, 1.5, 1.5, r.cu * k, [90, 130, 200], 'rgba(0,0,0,.3)'); z += r.cu * k;
+          iso.box(x, y, z, 1.5, 1.5, r.v * k, [255, 42, 42], 'rgba(0,0,0,.3)'); z += r.v * k;
+          var top = r.p - r.cost;   // what the capital takes as profit at the price it sells at
+          iso.box(x, y, z, 1.5, 1.5, Math.max(0, top) * k, show > 0.5 ? [242, 193, 78] : [242, 193, 78], 'rgba(0,0,0,.3)');
+          var ghost = iso.p(x + 0.75, y + 0.75, (r.cost + r.s) * k);   // where its own surplus value would have reached
+          if (Math.abs(r.d) * show > 0.5) { g.strokeStyle = r.d > 0 ? '#34CFB0' : '#FF2A2A'; g.setLineDash([4, 3]); g.beginPath(); var q = iso.p(x + 1.5, y, (r.cost + r.s) * k); g.moveTo(q[0] - 1.5 * 0.866 * sc * 2, q[1]); g.lineTo(q[0] + 8, q[1]); g.stroke(); g.setLineDash([]); }
+          var t = iso.p(x + 0.75, y + 0.75, Math.max(r.p, r.val) * k);
+          txt(g, r.n, t[0], t[1] - 30, 14, INK, 'center', true);
+          if (v.lab) { txt(g, 'c ' + r.c + ' · v ' + r.v, t[0], t[1] - 14, 10, DIM, 'center'); var bt = iso.p(x + 0.75, y + 1.5, 0); txt(g, (r.d >= 0 ? '+' : '−') + Math.abs(r.d * show).toFixed(0), bt[0], bt[1] + 22, 13, r.d >= 0 ? '#34CFB0' : RED, 'center', true); }
+        });
+        if (v.lab) { txt(g, 'blue: machines and materials used up · red: wages · gold: profit taken', 16, H - 14, 11, DIM); txt(g, 'Under each: surplus value gained or lost in the averaging', W - 16, H - 14, 11, DIM, 'right'); }
+        var best = rows.reduce(function (a, r) { return r.d > a.d ? r : a; }), worst = rows.reduce(function (a, r) { return r.d < a.d ? r : a; });
+        var TV = rows.reduce(function (a, r) { return a + r.val; }, 0), TP = rows.reduce(function (a, r) { return a + r.p; }, 0);
+        ins.set({ 'Average rate of profit': (rbar * 100).toFixed(1) + '%', 'Total value': TV.toFixed(0), 'Total price': TP.toFixed(0) + (Math.abs(TP - TV) < 0.5 ? ' (the same)' : ''),
+                  'Surplus value made': S.toFixed(0), 'Profit paid out': (TP - rows.reduce(function (a, r) { return a + r.cost; }, 0)).toFixed(0),
+                  'Biggest gain': best.n + ', machine-heavy: +' + (best.d * show).toFixed(0), 'Biggest loss': [worst.n + ', labour-heavy: −' + Math.abs(worst.d * show).toFixed(0), true] });
+      });
+    }
+  };
+
+  // ---------------------------------------------------------------- Capital I: the working day
+  M.day = {
+    read: ['Working day', 'Paying for the wage', 'Unpaid', 'Rate of surplus value', 'Of a 40-hour week', 'Where it comes from'],
+    ctl: [{ type: 'range', key: 'L', label: 'Length of the day', min: 4, max: 16, step: 0.25, value: 8, fmt: function (v) { return v.toFixed(2).replace(/\.00$/, '').replace(/\.?0+$/, '') + ' h'; } },
+          { type: 'range', key: 'n0', label: 'Hours to make the wage', min: 1, max: 10, step: 0.1, value: 4.5, fmt: function (v) { return v.toFixed(1) + ' h'; } },
+          { type: 'range', key: 'prod', label: 'Productivity of wage goods', min: 0.5, max: 3, step: 0.05, value: 1, fmt: function (v) { return '×' + v.toFixed(2); } },
+          { type: 'toggle', key: 'lab', label: 'Labels', value: true }],
+    init: function (fig) {
+      var ins = instrument(fig, this), v = ins.v, rot = 0;
+      stage(fig, function (g, W, H, dt) {
+        rot += dt * 0.25 * (STILL ? 0 : 1);
+        var nec = Math.min(v.L, v.n0 / v.prod), sur = Math.max(0, v.L - nec), cx = W * 0.32, cy = H * 0.52, R = Math.min(W * 0.26, H * 0.4);
+        // the day as a dial of 24 hours: work starts at the top
+        g.strokeStyle = FAINT; g.lineWidth = 1; g.beginPath(); g.arc(cx, cy, R + 14, 0, 7); g.stroke();
+        for (var h = 0; h < 24; h++) { var a = -Math.PI / 2 + h / 24 * 2 * Math.PI, r1 = R + 8, r2 = R + (h % 6 ? 14 : 22); g.strokeStyle = h % 6 ? FAINT : DIM; g.beginPath(); g.moveTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1); g.lineTo(cx + Math.cos(a) * r2, cy + Math.sin(a) * r2); g.stroke(); if (!(h % 6)) txt(g, String(h), cx + Math.cos(a) * (R + 36), cy + Math.sin(a) * (R + 36) + 4, 11, DIM, 'center'); }
+        function arc(h0, h1, col, w) { g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.arc(cx, cy, R - w / 2, -Math.PI / 2 + h0 / 24 * 2 * Math.PI, -Math.PI / 2 + h1 / 24 * 2 * Math.PI); g.stroke(); }
+        arc(0, 24, 'rgba(241,238,234,.06)', R * 0.42);
+        arc(0, nec, '#5A82C8', R * 0.42); arc(nec, v.L, RED, R * 0.42);
+        g.lineWidth = 1;
+        var hand = -Math.PI / 2 + ((rot % 1) * v.L) / 24 * 2 * Math.PI; g.strokeStyle = INK; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(hand) * (R - 4), cy + Math.sin(hand) * (R - 4)); g.stroke();
+        txt(g, (sur / nec * 100).toFixed(0) + '%', cx, cy + 8, Math.max(22, R * 0.22), INK, 'center', true);
+        txt(g, 's : v', cx, cy + 8 + Math.max(16, R * 0.12), 11, DIM, 'center');
+        if (v.lab) {
+          var am = -Math.PI / 2 + nec / 2 / 24 * 2 * Math.PI; txt(g, 'paid: ' + nec.toFixed(1) + ' h', cx + Math.cos(am) * (R + 60), cy + Math.sin(am) * (R + 60), 12, '#8FB0E6', 'center');
+          var as = -Math.PI / 2 + (nec + sur / 2) / 24 * 2 * Math.PI; txt(g, 'unpaid: ' + sur.toFixed(1) + ' h', cx + Math.cos(as) * (R + 64), cy + Math.sin(as) * (R + 64), 12, RED, 'center');
+        }
+        // the two roads to more surplus value
+        var bx = W * 0.62, bw = W * 0.34, by = H * 0.24, bh = 26;
+        function bar(y, label, n, l, note) { txt(g, label, bx, y - 8, 11, DIM); var u = bw / 16; g.fillStyle = '#5A82C8'; g.fillRect(bx, y, n * u, bh); g.fillStyle = RED; g.fillRect(bx + n * u, y, (l - n) * u, bh); g.strokeStyle = FAINT; g.strokeRect(bx, y, 16 * u, bh); txt(g, note, bx, y + bh + 16, 11, INK); }
+        bar(by, 'NOW', nec, v.L, nec.toFixed(1) + ' paid + ' + sur.toFixed(1) + ' unpaid');
+        bar(by + 90, 'ABSOLUTE: TWO HOURS LONGER', nec, Math.min(16, v.L + 2), 'the same pay, ' + (Math.min(16, v.L + 2) - nec).toFixed(1) + ' unpaid');
+        bar(by + 180, 'RELATIVE: WAGE GOODS TWICE AS CHEAP', nec / 2, v.L, 'the same day, ' + (v.L - nec / 2).toFixed(1) + ' unpaid');
+        ins.set({ 'Working day': v.L + ' h', 'Paying for the wage': nec.toFixed(1) + ' h', 'Unpaid': [sur.toFixed(1) + ' h', sur > nec], 'Rate of surplus value': (sur / nec * 100).toFixed(0) + '%',
+                  'Of a 40-hour week': (40 * nec / v.L).toFixed(1) + ' h for you, ' + (40 * sur / v.L).toFixed(1) + ' h for them',
+                  'Where it comes from': v.prod > 1.01 ? 'relative: cheaper necessities' : v.L > 8.01 ? 'absolute: a longer day' : 'the wage bargain as it stands' });
+      });
+    }
+  };
+
+  // ---------------------------------------------------------------- Goodwin's growth cycle (1967), beside the US since 1950
+  M.goodwin = {
+    read: ['Year', 'US wage share', 'US employment', 'Model: wage share at rest', 'Model: employment at rest', 'Model: one cycle'],
+    ctl: [{ type: 'range', key: 'sig', label: 'Capital : output', min: 1.5, max: 5, step: 0.05, value: 3, fmt: function (v) { return v.toFixed(2); } },
+          { type: 'range', key: 'sp', label: 'Profit reinvested', min: 0.1, max: 0.6, step: 0.01, value: 0.24, fmt: function (v) { return Math.round(v * 100) + '%'; } },
+          { type: 'range', key: 'rho', label: 'Workers’ bargaining power', min: 0.3, max: 3, step: 0.05, value: 1, fmt: function (v) { return '×' + v.toFixed(2); } },
+          { type: 'range', key: 'spd', label: 'Speed', min: 0, max: 4, step: 0.1, value: 1, fmt: function (v) { return v.toFixed(1) + '×'; } },
+          { type: 'toggle', key: 'us', label: 'US data', value: true }, { type: 'toggle', key: 'lab', label: 'Labels', value: true }],
+    init: function (fig) {
+      var ins = instrument(fig, this), v = ins.v, D = null, clock = 0, idx = 0, orbit = [], key = '', period = 0;
+      fetch('/assets/models/us-goodwin.json').then(function (r) { return r.json(); }).then(function (d) { D = d.rows; });
+      var A = 0.02, B = 0.01, VSTAR = 0.94;   // productivity growth, labour-force growth, employment at rest (the US mean since 1950)
+      function solve() {   // integrate one closed orbit through the 1950 point
+        var gam = v.rho * VSTAR - A, u = 0.628, e = 0.948, dt = 0.02, pts = [], t = 0, crossed = 0, lastSign = 0, ustar = 1 - v.sig * (A + B) / v.sp;
+        for (var i = 0; i < 40000; i++) {
+          var du = u * (v.rho * e - gam - A), de = e * (v.sp * (1 - u) / v.sig - (A + B));
+          u += du * dt; e += de * dt; t += dt; if (i % 4 === 0) pts.push([e, u]);
+          var sgn = u > ustar ? 1 : -1; if (lastSign && sgn !== lastSign && e > VSTAR) { crossed++; if (crossed === 1) var t0 = t; else if (crossed === 2) { period = t - t0; break; } } lastSign = sgn;
+          if (u < 0 || e < 0 || u > 2 || e > 2) break;
+        }
+        orbit = pts;
+      }
+      stage(fig, function (g, W, H, dt) {
+        var kk = v.sig + '|' + v.sp + '|' + v.rho; if (kk !== key) { key = kk; solve(); }
+        clock += dt * v.spd * (STILL ? 0.2 : 1); if (D && clock > 0.25) { clock = 0; idx = (idx + 1) % D.length; }
+        var x0 = 70, x1 = W - 30, y0 = 30, y1 = H - 50, EX = [0.89, 0.98], UY = [0.55, 0.67];
+        var X = function (e) { return x0 + (e - EX[0]) / (EX[1] - EX[0]) * (x1 - x0); }, Y = function (u) { return y1 - (u - UY[0]) / (UY[1] - UY[0]) * (y1 - y0); };
+        g.strokeStyle = FAINT; g.lineWidth = 1;
+        for (var e = 0.90; e <= 0.98; e += 0.02) { g.beginPath(); g.moveTo(X(e), y0); g.lineTo(X(e), y1); g.stroke(); txt(g, Math.round(e * 100) + '%', X(e), y1 + 18, 10, DIM, 'center'); }
+        for (var u = 0.56; u <= 0.665; u += 0.02) { g.beginPath(); g.moveTo(x0, Y(u)); g.lineTo(x1, Y(u)); g.stroke(); txt(g, Math.round(u * 100) + '%', x0 - 8, Y(u) + 4, 10, DIM, 'right'); }
+        txt(g, 'EMPLOYMENT RATE →', x1, y1 + 36, 10, DIM, 'right'); txt(g, '↑ WAGE SHARE OF OUTPUT', x0, y0 - 12, 10, DIM);
+        g.strokeStyle = RED; g.lineWidth = 2; g.beginPath(); orbit.forEach(function (p, i) { i ? g.lineTo(X(p[0]), Y(p[1])) : g.moveTo(X(p[0]), Y(p[1])); }); g.stroke();
+        var ustar = 1 - v.sig * (A + B) / v.sp; g.fillStyle = RED; g.beginPath(); g.arc(X(VSTAR), Y(ustar), 4, 0, 7); g.fill();
+        if (v.lab) txt(g, 'the model: wages rise with employment, profits and so investment fall, jobs go, wages fall…', x0 + 10, y1 - 10, 11, RED);
+        if (D && v.us) {
+          for (var i = 0; i <= idx; i++) { var r = D[i], a = 0.25 + 0.75 * i / D.length; g.fillStyle = 'rgba(241,238,234,' + a.toFixed(2) + ')'; g.beginPath(); g.arc(X(r[2]), Y(r[1]), 3, 0, 7); g.fill(); if (i) { var q = D[i - 1]; g.strokeStyle = 'rgba(241,238,234,' + (a * 0.5).toFixed(2) + ')'; g.beginPath(); g.moveTo(X(q[2]), Y(q[1])); g.lineTo(X(r[2]), Y(r[1])); g.stroke(); } }
+          var c = D[idx]; g.strokeStyle = INK; g.beginPath(); g.arc(X(c[2]), Y(c[1]), 7, 0, 7); g.stroke(); txt(g, String(c[0]), X(c[2]) + 10, Y(c[1]) - 8, 12, INK, 'left', true);
+          if (v.lab) [1953, 1970, 1982, 2000, 2009, 2023].forEach(function (yy) { var r = D.find(function (q) { return q[0] === yy; }); if (r && D.indexOf(r) <= idx) txt(g, yy, X(r[2]) + 6, Y(r[1]) + 14, 10, DIM); });
+        }
+        var cur = D ? D[idx] : null;
+        ins.set({ 'Year': cur ? String(cur[0]) : '–', 'US wage share': cur ? (cur[1] * 100).toFixed(1) + '%' : '–', 'US employment': cur ? (cur[2] * 100).toFixed(1) + '%' : '–',
+                  'Model: wage share at rest': (ustar * 100).toFixed(1) + '%', 'Model: employment at rest': (VSTAR * 100).toFixed(0) + '%', 'Model: one cycle': period ? period.toFixed(0) + ' years' : 'no cycle' });
+      });
+    }
+  };
+
   Array.prototype.forEach.call(document.querySelectorAll('figure.md[data-md]'), function (fig) { var m = M[fig.getAttribute('data-md')]; if (m) m.init(fig); });
 })();

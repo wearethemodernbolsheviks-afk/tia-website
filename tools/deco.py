@@ -42,12 +42,12 @@ SECTIONS = [
     ('Atlas', '/atlas/', 'Struggle on the map, 1776 to now', [
         ('The atlas', '/atlas/'), ('Borders through time', '/atlas/borders/'), ('Anatomy of an uprising', '/uprisings/'),
         ('Paris Commune, 1871', '/uprisings/paris-commune-1871/'), ('October, 1917', '/uprisings/october-1917/'),
-        ('German Revolution, 1918', '/uprisings/german-revolution-1918/'), ('Turin, 1920', '/uprisings/turin-1920/')]),
+        ('German Revolution, 1918', '/uprisings/german-revolution-1918/'), ('Turin, 1920', '/uprisings/turin-1920/'), ('Hungary, 1919', '/uprisings/hungary-1919/'), ('Shanghai, 1927', '/uprisings/shanghai-1927/'), ('Barcelona, 1937', '/uprisings/barcelona-1937/'), ('Hungary, 1956', '/uprisings/hungary-1956/')]),
     ('Analysis', '/analysis/', 'Capital as it stands, in numbers', [
         ('Overview', '/analysis/'), ('Spectre', '/spectre/'), ('Map of capital', '/spectre/capital/'), ('Strike monitor', '/spectre/strikes/'),
         ('Chokepoints', '/spectre/chokepoints/'), ('Calculators', '/calculators/'), ('Planning engine', '/plan/')]),
     ('Lab', '/lab/', 'Games, simulations and experiments', [
-        ('All of the lab', '/lab/'), ('Models: theory you can run', '/models/'), ('Plan the world economy', '/models/world-plan/'), ('Cybersyn', '/experiments/cybersyn/'), ('PLAN/1', '/arcade/plan1/'), ('Behind Jupiter', '/arcade/behind-jupiter/'),
+        ('All of the lab', '/lab/'), ('Models: theory you can run', '/models/'), ('Plan the world economy', '/models/world-plan/'), ('Values into prices', '/models/prices/'), ('The growth cycle', '/models/goodwin/'), ('Cybersyn', '/experiments/cybersyn/'), ('PLAN/1', '/arcade/plan1/'), ('Behind Jupiter', '/arcade/behind-jupiter/'),
         ('Wither', '/arcade/wither/'), ('Whose line?', '/arcade/whose-line/'), ('Where would you have stood?', '/arcade/where-would-you-stand/'),
         ('Build a drone', '/experiments/drone/')]),
     ('Futures', '/futures/', 'Megaprojects for a planned world', [

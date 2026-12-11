@@ -43,6 +43,42 @@ MODELS = [
             ('What it leaves out', 'A real plan would count labour time and physical quantities, not 2014 dollars, and would choose between methods rather than keep the old ones; it would ask what the planet can carry. This is the skeleton of the calculation, not a plan. But it answers the oldest objection to planning, that the sums are too big: the whole world’s are done here in under a second on a phone.'),
         ],
     },
+{
+        'slug': 'prices', 'md': 'prices', 'bp': 'm-prices', 'title': 'Values into prices', 'kick': 'Capital, volume III',
+        'lede': 'Every capitalist expects the same return on each dollar, whether it pays for machines or for workers. Only workers make surplus value. So where does the profit of a factory with almost no workers come from?',
+        'cap': 'Marx’s five capitals from chapter 9 of Capital III, each a tower of machines and materials used up (blue), wages (red) and the profit it takes (gold). With competition off, each sells at its value and the labour-heavy ones are the most profitable. Turn competition up and surplus value flows from them to the machine-heavy ones until every capital earns the same rate.',
+        'keys': ['Marx’s own figures: five capitals of 100, s/v = 100%', 'Inputs counted at value, as Marx did; see the blueprint for the debate', 'Totals of value and price, surplus value and profit, stay equal', 'Green: gains in the averaging; red: losses'],
+        'facts': [('Average rate', '22% in Marx’s table'), ('Biggest loser', 'the most labour-heavy capital'), ('Totals', 'unchanged'), ('From', 'Capital III, chapter 9')],
+        'body': [
+            ('The puzzle', 'If only living labour creates surplus value, a capital that employs many workers should make more profit than one of the same size that mostly owns machines. In reality the rate of profit tends to even out across industries: capital leaves low-profit lines and floods into high-profit ones until no line is much better than another. Marx had seen this problem in Ricardo, and he answered it in the third volume of Capital.'),
+            ('The answer', 'Commodities do not sell at their values. They sell at prices of production: what they cost to make plus the average rate of profit on the whole capital advanced. Labour-heavy industries sell below value, machine-heavy ones above; the surplus value produced in the first is realised as profit in the second. Nothing is created in the transfer. Total surplus value equals total profit, and total value equals total price.'),
+            ('Why it matters', 'It means capitalists exploit the working class as a class, not each their own workers. A software firm with a handful of staff takes its share of surplus value squeezed out of warehouses, farms and factories elsewhere. And it means the rate of profit is a social average: when machinery rises anywhere, it falls for everyone.'),
+        ],
+    },
+    {
+        'slug': 'working-day', 'md': 'day', 'bp': 'm-day', 'title': 'The working day', 'kick': 'Capital, volume I',
+        'lede': 'Part of the day pays for your wage. The rest is unpaid. Capital can grow the unpaid part in two ways: make the day longer, or make what you live on cheaper.',
+        'cap': 'The working day on a 24-hour dial: blue is the time it takes to produce the value of the wage, red the unpaid surplus. It opens on an 8-hour day split by the real US wage share of 2023. Lengthen the day for absolute surplus value; make wage goods cheaper for relative surplus value; the bars on the right compare the two.',
+        'keys': ['Opening split: 8 hours × the US wage share of 2023 (56.8%) = 4.5 hours paid', 'The wage share includes managers’ pay, so most workers’ split is worse', 'Productivity here means cheaper wage goods, not faster work', 'Rate of surplus value = unpaid ÷ paid hours'],
+        'facts': [('Paid, of 8 hours', 'about 4.5'), ('Unpaid', 'about 3.5'), ('Rate of surplus value', 'about 78%'), ('From', 'Capital I, parts 3 to 5')],
+        'body': [
+            ('What the wage buys', 'The worker sells not labour but labour power, the capacity to work for a day. Its price, the wage, is set by what it costs to keep a worker going: food, rent, clothes, children. If producing those takes four and a half hours of social labour, then after four and a half hours the worker has made the value of the wage. Every hour after that is surplus labour, and its product belongs to the employer.'),
+            ('Two ways to more', 'The first is to stretch the day, or fill it more densely: absolute surplus value. It meets the limits of the body and of the working class’s resistance; the history of factory acts is a history of that fight. The second is to cut the hours needed to cover the wage by making wage goods more cheaply: relative surplus value. Machines, cheaper food, cheaper clothes. The day stays the same and the unpaid part grows anyway.'),
+            ('Why productivity never set us free', 'Productivity has multiplied many times over since the eight-hour day was won, yet the working week has hardly moved since 1940. Under capital, rising productivity goes first into relative surplus value. A planned economy could turn the same gains into free time instead.'),
+        ],
+    },
+    {
+        'slug': 'goodwin', 'md': 'goodwin', 'bp': 'm-goodwin', 'title': 'The growth cycle', 'kick': 'Marxian dynamics',
+        'lede': 'Booms raise wages; wages eat profit; profit is investment; investment is jobs. Richard Goodwin turned Marx’s account of the cycle into two equations. Here they run beside the US economy since 1950.',
+        'cap': 'Employment rate across, wage share of output up. The red loop is Goodwin’s model: the economy circling its point of rest for ever. The white points are the United States, year by year from 1950 to 2023. Change how much capital each unit of output needs, how much profit is reinvested and how hard workers can bargain.',
+        'keys': ['US wage share: Penn World Table 11.0; employment: 1 minus the BLS unemployment rate', 'Model calibrated to the US averages since 1950', 'Productivity growth 2% and labour-force growth 1% a year, fixed', 'The real data loops, and also drifts: the model has no drift'],
+        'facts': [('US wage share, 1970', '64.9%'), ('US wage share, 2023', '56.8%'), ('Model cycle', 'about 29 years, as set'), ('Model', 'Goodwin, 1967')],
+        'body': [
+            ('Marx’s cycle', 'In the first volume of Capital Marx describes how accumulation draws the reserve army of the unemployed into work, wages rise, profit is squeezed, accumulation slows, the reserve army grows again and wages fall back. The rate of accumulation, he wrote, is the independent variable and wages the dependent one. In 1967 the economist Richard Goodwin wrote this down as a pair of equations borrowed from biology, where foxes and rabbits rise and fall in turn.'),
+            ('Running it', 'At the point of rest, employment and the wage share hold steady. Push the economy away from it and it circles back round, never settling: high employment lifts wages, the profit share falls, investment slows, employment drops, wages weaken, profit recovers. The cycle is built into the class relation itself; it needs no outside shock.'),
+            ('What the US shows', 'The real path loops in the way the model turns, through the late 1960s, the early 1980s, 2000 and 2009. But it also drifts downward: the wage share fell from about 65% in 1970 to under 57% in 2023. That drift is the record of defeats the model does not contain: broken strikes, moved factories, shrinking unions.'),
+        ],
+    },
 ]
 
 

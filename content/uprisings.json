@@ -534,5 +534,532 @@
     "https://libcom.org/history/italian-factory-occupations-biennio-rosso"
    ]
   ]
+ },
+ {
+  "slug": "hungary-1919",
+  "title": "The Hungarian Republic of Councils",
+  "dates": "21 March – 1 August 1919",
+  "colour": "#FFB000",
+  "lede": "For 133 days a republic of workers' councils governed Budapest and the Hungarian plain. It took power without a shot, as the liberal government collapsed, and fell to the Romanian army with the Red Army of Russia still hundreds of miles away.",
+  "places": {
+   "budapest": [
+    "Budapest",
+    47.4979,
+    19.0402
+   ],
+   "szolnok": [
+    "Szolnok, on the Tisza",
+    47.1621,
+    20.1825
+   ],
+   "debrecen": [
+    "Debrecen",
+    47.5316,
+    21.6273
+   ],
+   "kosice": [
+    "Košice (Kassa)",
+    48.7164,
+    21.2611
+   ],
+   "presov": [
+    "Prešov (Eperjes)",
+    48.9985,
+    21.2391
+   ],
+   "vienna": [
+    "Vienna",
+    48.2082,
+    16.3738
+   ]
+  },
+  "events": [
+   [
+    "20 March",
+    "budapest",
+    "The Vix Note",
+    "The Entente orders Hungarian troops to pull back further from the eastern front. Count Károlyi's government will not accept it and announces that it will resign. That night Béla Kun and the other jailed communist leaders are let out of the prison on the Margit Ring."
+   ],
+   [
+    "21 March",
+    "budapest",
+    "The republic of councils",
+    "The Social Democrats, unwilling to govern alone, merge with the Communists in an agreement drawn up in the prison. A Revolutionary Governing Council proclaims the Hungarian Soviet Republic. Sándor Garbai, a Social Democrat, chairs it; Kun, commissar for foreign affairs, is its leading figure and keeps in touch with Lenin by radio."
+   ],
+   [
+    "Late March – April",
+    "budapest",
+    "The decrees",
+    "Industrial and commercial firms are nationalised, and so are housing, transport, banking, medicine and cultural institutions, along with every landholding over 40 hectares. The big estates are kept whole and run as state farms rather than shared out, which loses the government much of the peasantry."
+   ],
+   [
+    "7–14 April",
+    "budapest",
+    "Council elections",
+    "Elections to the workers', soldiers' and peasants' councils are held across the territory the republic controls."
+   ],
+   [
+    "Late April",
+    "debrecen",
+    "The Romanian offensive",
+    "The Romanian army attacks from the east and takes the country beyond the Tisza. The Hungarian Red Army falls back to the river."
+   ],
+   [
+    "June",
+    "kosice",
+    "The northern campaign",
+    "After the Entente demands still more territory, the Red Army turns north and drives the Czechoslovak army out of much of what is now eastern Slovakia."
+   ],
+   [
+    "16 June",
+    "presov",
+    "A Slovak republic of councils",
+    "A Slovak Soviet Republic is declared in Prešov. It lasts about two weeks: at the Entente's demand, and on the promise of a Romanian withdrawal that never comes, the Hungarian Red Army leaves Slovakia."
+   ],
+   [
+    "24 June",
+    "budapest",
+    "A rising against the councils",
+    "A counter-revolutionary rising in Budapest fails. Revolutionary tribunals and the Red Terror follow."
+   ],
+   [
+    "20 July",
+    "szolnok",
+    "Across the Tisza",
+    "The Red Army crosses the Tisza to attack the Romanian positions."
+   ],
+   [
+    "30 July",
+    "szolnok",
+    "The front breaks",
+    "The Romanians break through the Hungarian lines and march on Budapest."
+   ],
+   [
+    "1 August",
+    "vienna",
+    "Resignation",
+    "The Revolutionary Governing Council resigns in favour of a purely Social Democratic government under Gyula Peidl, elected by the Budapest Workers' Council. Kun and most of the commissars leave for Austria. Peidl's government lasts only a few days; Romanian troops occupy Budapest from 3–4 August."
+   ],
+   [
+    "16 November",
+    "budapest",
+    "The White Terror",
+    "Admiral Horthy's National Army enters Budapest. Workers, communists and Jews are hunted down in the White Terror that follows, and Horthy rules Hungary until 1944."
+   ]
+  ],
+  "lesson": "The Hungarian councils came to power without a fight, handed it by a bourgeois government that could not meet the Entente's terms, and through a merger of the Communists with the Social Democrats rather than a split from them. When the front broke, the Social Democrats took the government back on their own and the merger came apart. The communist left drew two conclusions: that a party built by fusion with reformists will divide again at the first crisis, and that a revolution in one small country, ringed by armies and cut off from Russia, lives or dies by the revolution elsewhere.",
+  "read": [
+   [
+    "\"Left-Wing\" Communism, an Infantile Disorder",
+    ""
+   ],
+   [
+    "Is This the Time to Form “Soviets”?",
+    ""
+   ]
+  ],
+  "sources": [
+   [
+    "Hungarian Soviet Republic, Wikipedia",
+    "https://en.wikipedia.org/wiki/Hungarian_Soviet_Republic"
+   ],
+   [
+    "Documents of the Hungarian Soviet Republic, MIA",
+    "https://www.marxists.org/history/hungary/index.htm"
+   ],
+   [
+    "Brief chronology, Lawrence University",
+    "https://www2.lawrence.edu/fast/blitstep/History%20277/Hungarian_Revolutions.htm"
+   ]
+  ]
+ },
+ {
+  "slug": "shanghai-1927",
+  "title": "The Shanghai Uprising",
+  "dates": "21 March – 15 April 1927",
+  "colour": "#FF3D6E",
+  "lede": "On the third attempt, Shanghai's workers took China's biggest city from the warlords with a general strike and armed pickets, and handed it to the advancing Nationalist army. Three weeks later the Nationalist general Chiang Kai-shek had them shot down.",
+  "places": {
+   "zhabei": [
+    "Zhabei",
+    31.26,
+    121.459
+   ],
+   "nanshi": [
+    "Nanshi (old city)",
+    31.218,
+    121.497
+   ],
+   "pudong": [
+    "Pudong",
+    31.233,
+    121.515
+   ],
+   "wusong": [
+    "Wusong",
+    31.378,
+    121.489
+   ],
+   "longhua": [
+    "Longhua",
+    31.172,
+    121.448
+   ],
+   "baoshan": [
+    "Baoshan Road",
+    31.252,
+    121.476
+   ],
+   "concession": [
+    "French Concession",
+    31.215,
+    121.462
+   ]
+  },
+  "events": [
+   [
+    "24 October 1926",
+    "nanshi",
+    "First attempt",
+    "A rising planned against the warlord Sun Chuanfang collapses before it starts. More than ten of the workers' leaders are caught and killed by the garrison commander Li Baozhang."
+   ],
+   [
+    "19–22 February 1927",
+    "zhabei",
+    "Second attempt",
+    "As the Nationalist army reaches neighbouring Zhejiang, 360,000 Shanghai workers come out in a general strike. The rising called on 22 February fails; dozens of workers are killed, and the strike is called off to prepare for another."
+   ],
+   [
+    "21 March, noon",
+    "zhabei",
+    "The third rising",
+    "The General Labour Union calls a general strike for noon. Between 600,000 and 800,000 workers stop. Armed pickets, a few thousand strong, move on the police stations and barracks in seven districts at once; the railway is cut and the telephone and telegraph offices are taken."
+   ],
+   [
+    "22 March, 6 p.m.",
+    "zhabei",
+    "Zhabei falls",
+    "Most districts fall within hours, but around the North Station in Zhabei the fighting lasts about thirty hours. By six in the evening the city outside the foreign concessions is in the workers' hands, and a provisional city government is set up, Communists and Nationalists side by side."
+   ],
+   [
+    "Late March",
+    "longhua",
+    "The army arrives",
+    "The Nationalist army marches into a city that the workers have already taken. Chiang Kai-shek demands that the city government be dissolved and names right-wing Nationalists to run the province. The Communist Party, inside the Nationalist party on the orders of the Communist International, avoids an open break."
+   ],
+   [
+    "11 April",
+    "concession",
+    "Wang Shouhua",
+    "The chairman of the General Labour Union, Wang Shouhua, accepts a dinner invitation from the Green Gang boss Du Yuesheng. He is seized and murdered. The same day Chiang orders the provinces under his control to purge the Communists."
+   ],
+   [
+    "12 April, 4 a.m.",
+    "zhabei",
+    "The coup",
+    "A bugle from Chiang's headquarters starts the attack. Gangsters wearing workers' armbands fall on the pickets in Zhabei, Nanshi, Pudong, Wusong and elsewhere; soldiers arrive to 'mediate' and disarm the pickets. The Commercial Press building in Zhabei holds out until near noon. The Shanghai Municipal Police count nearly 400 workers killed that day."
+   ],
+   [
+    "13 April",
+    "baoshan",
+    "Baoshan Road",
+    "Some 100,000 workers answer the union's call for a general strike. A march going to petition the army is machine-gunned on Baoshan Road. More than three hundred are killed."
+   ],
+   [
+    "April – June",
+    "longhua",
+    "The purge",
+    "The union is broken, its offices taken over, and thousands of Communists and militants are arrested and executed across the territory Chiang controls. The alliance of Nationalists and Communists is over, and the party's urban base with it."
+   ]
+  ],
+  "lesson": "The Shanghai workers did what no one else in China could: they took the city. Then, on the line laid down in Moscow, their party treated the Nationalist party as a bloc of classes to be kept intact and told them not to fight the general who was preparing to kill them. The left opposition inside the International had warned against this policy in advance, and the communist left drew the conclusion it would keep: a workers' party that dissolves itself into a national front has disarmed the workers before the enemy needs to.",
+  "read": [
+   [
+    "Intervention at the 6th ECCI of the Third International",
+    ""
+   ],
+   [
+    "Party and Class",
+    ""
+   ]
+  ],
+  "sources": [
+   [
+    "Shanghai massacre, Wikipedia",
+    "https://en.wikipedia.org/wiki/Shanghai_massacre"
+   ],
+   [
+    "Harold Isaacs, The Coup of April 12, 1927",
+    "https://www.marxists.org/history/etol/writers/isaacs/1938/tcr/ch10.htm"
+   ],
+   [
+    "S.A. Smith, The Third Armed Uprising and the Shanghai Massacre",
+    "https://madeinchinajournal.com/download/24036/"
+   ],
+   [
+    "上海工人三次武装起义 (documents), MIA",
+    "https://www.marxists.org/chinese/reference-books/shanghai1927/wj-zsy-192703.htm"
+   ]
+  ]
+ },
+ {
+  "slug": "barcelona-1937",
+  "title": "The May Days in Barcelona",
+  "dates": "3 – 8 May 1937",
+  "colour": "#C33CFF",
+  "lede": "Ten months into the Spanish civil war, the police of the Republic tried to take the telephone exchange from the workers who had run it since July 1936. Barcelona went up in barricades within hours. Four days later the workers' own leaders talked them down.",
+  "places": {
+   "telefonica": [
+    "Telefónica, Pl. de Catalunya",
+    41.387,
+    2.17
+   ],
+   "generalitat": [
+    "Generalitat",
+    41.3826,
+    2.177
+   ],
+   "cnt": [
+    "Casa CNT-FAI",
+    41.3866,
+    2.1767
+   ],
+   "poum": [
+    "POUM, the Rambla",
+    41.38,
+    2.1736
+   ],
+   "raval": [
+    "Barrio Chino",
+    41.379,
+    2.169
+   ],
+   "estacio": [
+    "Estació de França",
+    41.3845,
+    2.184
+   ]
+  },
+  "events": [
+   [
+    "3 May, 3 p.m.",
+    "telefonica",
+    "The raid",
+    "Three lorry-loads of Assault Guards under Eusebio Rodríguez Salas, the PSUC commissioner of public order, arrive at the Telefónica on the Plaça de Catalunya. A workers' committee led by the CNT has run the exchange since July 1936. The guards disarm the lower floors but are stopped by a machine gun further up."
+   ],
+   [
+    "3 May, evening",
+    "telefonica",
+    "Barricades",
+    "By five in the afternoon barricades are going up. The neighbourhood defence committees in the working-class districts bring out their arms, the factories stop, and by night most of the city is in the workers' hands."
+   ],
+   [
+    "4 May",
+    "cnt",
+    "Off the barricades",
+    "The CNT's regional committee goes on the radio to urge workers to leave the barricades. At five in the afternoon delegations of the CNT and UGT national committees arrive from Valencia, among them the anarchist ministers of the Republic, to negotiate with the Catalan government."
+   ],
+   [
+    "Night of 4–5 May",
+    "raval",
+    "The Friends of Durruti",
+    "The Friends of Durruti group prints a handbill at gunpoint in a print shop in the Barrio Chino. It calls for a revolutionary junta and for the fight to go on. The CNT disowns it; the POUM supports the fighting but will not take the lead."
+   ],
+   [
+    "5 May",
+    "generalitat",
+    "Berneri",
+    "A provisional Catalan government is formed. The anarchist minister Federica Montseny appeals to the barricades. That night the Italian anarchist Camillo Berneri and his comrade Barbieri are taken from their flat; Berneri's body is found the next morning."
+   ],
+   [
+    "6 May",
+    "poum",
+    "The retreat",
+    "The POUM orders its members off the barricades. At three in the afternoon the CNT hands back the Telefónica. A first detachment of 1,500 Assault Guards sent by the central government reaches Tortosa, on the road from Valencia."
+   ],
+   [
+    "7 May",
+    "estacio",
+    "The guards arrive",
+    "Thousands of Assault Guards from Valencia enter Barcelona and disarm the workers. Between 500 and 1,000 people have been killed in the week and some 1,500 wounded."
+   ],
+   [
+    "17 May – June",
+    "poum",
+    "The aftermath",
+    "Largo Caballero is replaced as prime minister by Juan Negrín. In mid-June the POUM is outlawed and its leaders arrested; Andreu Nin is taken from custody and murdered. The workers' control patrols set up in July 1936 are disbanded."
+   ]
+  ],
+  "lesson": "In May the workers of Barcelona held their city again, and their organisations took them off the streets, because the CNT sat in the government that had sent the police. The Friends of Durruti concluded that the revolution had lacked a programme and a body to take power. The communist left around the journal Bilan went further: by joining the Popular Front to defend the Republic, the workers' organisations had already traded the class struggle for a war between two capitalist camps, and May was the bill. It is still among the hardest arguments in the movement's history.",
+  "read": [
+   [
+    "Socialism and Anarchy",
+    ""
+   ],
+   [
+    "Seize Power or Seize the Factory?",
+    ""
+   ]
+  ],
+  "sources": [
+   [
+    "May Days, Wikipedia",
+    "https://en.wikipedia.org/wiki/May_Days"
+   ],
+   [
+    "Felix Morrow, The May Days: Barricades in Barcelona",
+    "https://www.marxists.org/archive/morrow-felix/1938/revolution-spain/ch10.htm"
+   ],
+   [
+    "The May events, libcom",
+    "https://libcom.org/library/may-events"
+   ],
+   [
+    "Danny Evans, In and Against the State (2022)",
+    "https://theanarchistlibrary.org/library/danny-evans-in-and-against-the-state"
+   ],
+   [
+    "The Barcelona May Days, University of Warwick",
+    "https://warwick.ac.uk/services/library/mrc/collections/digital/scw/may/"
+   ]
+  ]
+ },
+ {
+  "slug": "hungary-1956",
+  "title": "The Hungarian Workers' Councils",
+  "dates": "23 October – 12 December 1956",
+  "colour": "#3DFFB0",
+  "lede": "A student march in Budapest turned into a national rising against a state that called itself socialist. Workers' councils took over the factories, and kept striking for five weeks after the Soviet tanks came back.",
+  "places": {
+   "budapest": [
+    "Budapest",
+    47.4979,
+    19.0402
+   ],
+   "ujpest": [
+    "Újpest",
+    47.561,
+    19.088
+   ],
+   "csepel": [
+    "Csepel",
+    47.421,
+    19.069
+   ],
+   "miskolc": [
+    "Miskolc",
+    48.1035,
+    20.7784
+   ],
+   "gyor": [
+    "Győr",
+    47.6875,
+    17.6504
+   ],
+   "salgotarjan": [
+    "Salgótarján",
+    48.0935,
+    19.7999
+   ]
+  },
+  "events": [
+   [
+    "23 October",
+    "budapest",
+    "The march",
+    "A student demonstration in support of the reforms in Poland grows into a mass protest. The statue of Stalin is pulled down. The security police (ÁVH) fire on the crowd at the radio building, and that night the party leader Ernő Gerő calls in Soviet troops."
+   ],
+   [
+    "23–24 October",
+    "ujpest",
+    "The first council",
+    "Workers' councils start to form in the factories. In Budapest the first is at the Egyesült Izzó lamp works in Újpest."
+   ],
+   [
+    "25 October",
+    "budapest",
+    "Kossuth Square",
+    "Shooting into the crowd outside Parliament kills a great many people."
+   ],
+   [
+    "26 October",
+    "miskolc",
+    "Miskolc and Győr",
+    "A mass demonstration in Miskolc ends in fighting, with about 38 thought dead. In Győr a town-wide revolutionary committee takes over. Across the country, councils and committees replace the authorities."
+   ],
+   [
+    "28 October",
+    "budapest",
+    "Ceasefire",
+    "Imre Nagy, now prime minister, agrees a ceasefire and announces that Soviet troops will leave Budapest."
+   ],
+   [
+    "31 October",
+    "budapest",
+    "The councils meet",
+    "Delegates from 24 large factories meet and adopt a resolution on the rights of the workers' councils: the factory belongs to the workers, and the council elected by them runs it."
+   ],
+   [
+    "4 November",
+    "budapest",
+    "The second intervention",
+    "Soviet forces attack Budapest and the other centres at dawn. János Kádár's new government calls on the workers to go back to work. They stay out."
+   ],
+   [
+    "7–11 November",
+    "csepel",
+    "Csepel holds out",
+    "On 7 November, the anniversary of October 1917, fighters in Tűzoltó Street run up a red flag. Armed resistance is crushed by 11 November; the workers of the Csepel island factories are among the last to stop."
+   ],
+   [
+    "14 November",
+    "ujpest",
+    "The Central Workers' Council",
+    "Delegates meeting at Egyesült Izzó found the Central Workers' Council of Greater Budapest, with the power to negotiate for the workers. That evening a delegation meets Kádár. For weeks the government has to deal with it."
+   ],
+   [
+    "21–23 November",
+    "budapest",
+    "A strike under occupation",
+    "Delegates going to found a national parliament of councils find the sports hall ringed by Soviet tanks. Budapest answers with a two-day general strike. Nagy is lured out of the Yugoslav embassy and arrested."
+   ],
+   [
+    "8 December",
+    "salgotarjan",
+    "Salgótarján",
+    "Security forces fire on demonstrating miners in Salgótarján and kill 39 of them."
+   ],
+   [
+    "11–12 December",
+    "budapest",
+    "The last strike",
+    "The Central Workers' Council calls a 48-hour general strike. The government declares the councils illegal and a state of emergency, and about 200 council leaders are arrested. In January the death penalty is announced for strike agitation."
+   ]
+  ],
+  "lesson": "Nobody planned the councils of 1956; they came back by themselves, in the form of 1917 and 1919, and against a party that claimed the inheritance of both. The tanks that crushed them came from the country of October. For the communist left this settled the question of what ruled in Moscow: a capitalist state under a red flag. It also noted that the councils' programme went no further than national independence and the running of each factory by its own workers, and that no council, however brave, can get past the borders of one small country on that basis.",
+  "read": [
+   [
+    "Workers' Councils",
+    ""
+   ],
+   [
+    "The Democratic Principle",
+    ""
+   ]
+  ],
+  "sources": [
+   [
+    "Mike Haynes, Hungary 1956",
+    "https://www.marxists.org/history/etol/writers/haynes/2006/xx/hungary56.html"
+   ],
+   [
+    "Balázs Nagy, Budapest 1956: The Central Workers' Council",
+    "https://www.marxists.org/history/etol/newspape/isj/1964/no018/nagy.htm"
+   ],
+   [
+    "Hungarian Revolution of 1956, Wikipedia",
+    "https://en.wikipedia.org/wiki/Hungarian_Revolution_of_1956"
+   ]
+  ]
  }
 ]
