@@ -17,6 +17,10 @@
   <url><loc>https://invariancetech.info/uprisings/october-1917/</loc></url>
   <url><loc>https://invariancetech.info/uprisings/german-revolution-1918/</loc></url>
   <url><loc>https://invariancetech.info/uprisings/turin-1920/</loc></url>
+  <url><loc>https://invariancetech.info/uprisings/hungary-1919/</loc></url>
+  <url><loc>https://invariancetech.info/uprisings/shanghai-1927/</loc></url>
+  <url><loc>https://invariancetech.info/uprisings/barcelona-1937/</loc></url>
+  <url><loc>https://invariancetech.info/uprisings/hungary-1956/</loc></url>
   <url><loc>https://invariancetech.info/plan/</loc></url>
   <url><loc>https://invariancetech.info/archive/galaxy/</loc></url>
   <url><loc>https://invariancetech.info/atlas/borders/</loc></url>
@@ -1101,17 +1105,22 @@
   <url><loc>https://invariancetech.info/archive/werke/39-436/</loc></url>
   <url><loc>https://invariancetech.info/archive/werke/40-465/</loc></url>
   <url><loc>https://invariancetech.info/archive/werke/42-375/</loc></url>
+  <url><loc>https://invariancetech.info/circle/</loc></url>
   <url><loc>https://invariancetech.info/futures/</loc></url>
   <url><loc>https://invariancetech.info/futures/asteroid-mining/</loc></url>
   <url><loc>https://invariancetech.info/futures/dyson-swarm/</loc></url>
   <url><loc>https://invariancetech.info/futures/europa/</loc></url>
   <url><loc>https://invariancetech.info/futures/fusion/</loc></url>
+  <url><loc>https://invariancetech.info/futures/greening-the-sahara/</loc></url>
+  <url><loc>https://invariancetech.info/futures/moon-base/</loc></url>
   <url><loc>https://invariancetech.info/futures/oneill-cylinder/</loc></url>
   <url><loc>https://invariancetech.info/futures/repairing-the-earth/</loc></url>
   <url><loc>https://invariancetech.info/futures/space-elevator/</loc></url>
   <url><loc>https://invariancetech.info/futures/terraforming-mars/</loc></url>
+  <url><loc>https://invariancetech.info/futures/venus-cloud-cities/</loc></url>
   <url><loc>https://invariancetech.info/futures/warp-drive/</loc></url>
   <url><loc>https://invariancetech.info/futures/world-grid/</loc></url>
+  <url><loc>https://invariancetech.info/futures/world-rail/</loc></url>
   <url><loc>https://invariancetech.info/lab/</loc></url>
   <url><loc>https://invariancetech.info/librarian/</loc></url>
   <url><loc>https://invariancetech.info/models/</loc></url>
@@ -1126,10 +1135,6 @@
   <url><loc>https://invariancetech.info/press/</loc></url>
   <url><loc>https://invariancetech.info/safety/photos/</loc></url>
   <url><loc>https://invariancetech.info/share/</loc></url>
-  <url><loc>https://invariancetech.info/uprisings/barcelona-1937/</loc></url>
-  <url><loc>https://invariancetech.info/uprisings/hungary-1919/</loc></url>
-  <url><loc>https://invariancetech.info/uprisings/hungary-1956/</loc></url>
-  <url><loc>https://invariancetech.info/uprisings/shanghai-1927/</loc></url>
   <url><loc>https://invariancetech.info/experiments/cybersyn/</loc></url>
   <url><loc>https://invariancetech.info/experiments/drone/</loc></url>
   <url><loc>https://invariancetech.info/archive/network/</loc></url>
