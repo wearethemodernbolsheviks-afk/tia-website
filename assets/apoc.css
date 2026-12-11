@@ -69,9 +69,50 @@ html[data-apoc] :is(.fx-big, .s-ixc, .ac-card, .fx-cards a):hover { transform: t
 .apo-nums .k { position: absolute; left: 24px; bottom: 20px; font: 400 12px/1 var(--mono); letter-spacing: 0.18em; text-transform: uppercase; color: var(--apo); }
 .apo-nums a:hover { background: rgba(255, 42, 42, 0.08); }
 
+/* ---------- everywhere else: section openings, cards, writers, the lab ---------- */
+/* a section opening: its number becomes a ghost behind the heading */
+html[data-apoc]:not(:has(.rd-facts)) .dk-sh { overflow: visible; isolation: isolate; }
+html[data-apoc]:not(:has(.rd-facts)) .dk-sh .no { position: absolute; right: 0; top: -0.28em; z-index: -1; display: block; font: 400 clamp(110px, 14vw, 220px)/0.8 var(--mono) !important; letter-spacing: -0.06em;
+  color: transparent !important; -webkit-text-stroke: 1.3px var(--apo); opacity: 0.5; pointer-events: none; }
+html[data-apoc]:not(:has(.rd-facts)) .dk-sh .no::before { display: none; }
+html[data-apoc]:not(:has(.rd-facts)) .dk-sh :is(h2, .dk-h2) { text-transform: uppercase; }
+html[data-apoc]:not(:has(.rd-facts)) .dk-sh .dk-sh-l { background: var(--apo); color: #000 !important; display: inline-block; padding: 4px 10px 3px; justify-self: start; }
+
+/* futures and models: each card a poster */
+html[data-apoc] .fx-big img { filter: grayscale(1) contrast(1.35) brightness(0.9); opacity: 0.9; }
+html[data-apoc] .fx-big:hover img { filter: none; }
+html[data-apoc] .fx-big::before { content: ""; position: absolute; right: 0; top: 0; z-index: 2; width: 34%; height: 46%; background: var(--apo); clip-path: polygon(100% 0, 100% 100%, 0 0); opacity: 0.92; mix-blend-mode: multiply; pointer-events: none; }
+html[data-apoc] .fx-n { top: 6px; left: 10px; font: 400 clamp(90px, 9vw, 150px)/0.8 var(--mono) !important; letter-spacing: -0.06em !important; color: transparent !important; -webkit-text-stroke: 1.3px #F1EEEA; opacity: 0.8; }
+html[data-apoc] .fx-t b { font: 400 clamp(30px, 3vw, 50px)/0.86 var(--mono) !important; letter-spacing: -0.035em; text-transform: uppercase; }
+html[data-apoc] .fx-t small { display: inline-block; background: var(--apo); color: #000 !important; padding: 4px 7px 3px; }
+html[data-apoc] .fx-cards img { filter: grayscale(1) contrast(1.3); }
+html[data-apoc] .fx-cards a:hover img { filter: none; }
+
+/* the lab list */
+html[data-apoc] .ac-card { border-left: 6px solid var(--apo) !important; }
+html[data-apoc] .ac-shot img { filter: grayscale(1) contrast(1.35); }
+html[data-apoc] .ac-card:hover .ac-shot img { filter: none; }
+html[data-apoc] .ac-shot .ac-rn { width: auto !important; height: auto !important; left: 10px !important; top: 2px !important; background: none !important; border: 0 !important; clip-path: none !important;
+  font: 400 clamp(80px, 8vw, 132px)/0.9 var(--mono) !important; letter-spacing: -0.05em; color: var(--apo) !important; mix-blend-mode: screen; }
+html[data-apoc] .ac-card .in b { font: 400 clamp(26px, 2.4vw, 38px)/0.9 var(--mono) !important; letter-spacing: -0.03em; text-transform: uppercase; }
+
+/* the writers */
+html[data-apoc] .sh-wrap .s-card img.s-lit { filter: grayscale(1) contrast(1.4) !important; }
+html[data-apoc] .sh-wrap .s-card:hover img.s-lit { filter: grayscale(1) contrast(1.4) drop-shadow(6px 6px 0 var(--apo)) !important; }
+html[data-apoc] .sh-wrap .s-card b { font: 400 clamp(14px, 1.25vw, 19px)/0.98 var(--mono) !important; letter-spacing: -0.03em; text-transform: uppercase; overflow-wrap: anywhere; max-width: 100%; }
+html[data-apoc] .sh-wrap .s-card .s-bal { font: 400 44px/0.85 var(--mono) !important; letter-spacing: -0.05em; color: transparent !important; -webkit-text-stroke: 1px var(--apo); background: none !important; border: 0 !important; }
+html[data-apoc] .sh-wrap .s-card::before { display: none; }
+html[data-apoc] .sh-wrap .s-card::after { content: ""; position: absolute; right: 0; bottom: 0; width: 28px; height: 28px; background: var(--c, var(--apo)); clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+
+/* the uprisings */
+html[data-apoc] .up2-card b { font: 400 clamp(30px, 3vw, 44px)/0.88 var(--mono) !important; letter-spacing: -0.035em; text-transform: uppercase; }
+html[data-apoc] .up2-card { border-top-width: 10px !important; }
+
 @media (max-width: 900px) {
   html[data-apoc]:not(:has(.rd-facts)) .dk-hero { padding-left: 64px !important; min-height: 0 !important; }
   .apo-side { font-size: 56px; } .apo-ghost { left: 40px; }
-  .apo-row, .apo-nums { grid-template-columns: 1fr; } .apo-nums a { border-left: 0; border-top: 1px solid var(--hair, rgba(241, 238, 234, 0.22)); min-height: 0; }
+  .apo-row, .apo-nums { grid-template-columns: 1fr; }
+  html[data-apoc]:not(:has(.rd-facts)) .dk-sh .no { font-size: 96px !important; }
+  html[data-apoc] .fx-n { font-size: 84px !important; } .apo-nums a { border-left: 0; border-top: 1px solid var(--hair, rgba(241, 238, 234, 0.22)); min-height: 0; }
 }
 @media print { .apo-ghost, .apo-side, .apo-row, .apo-nums { display: none !important; } }

@@ -38,7 +38,7 @@ NAV = [('I', 'Archive', '/archive/', RED), ('II', 'Atlas', '/atlas/', '#F2C14E')
 # every sheet on the site, by section: the index down the left under Communist Palantir, and the index on its home page
 SECTIONS = [
     ('Archive', '/archive/', 'Marx to the communist left, in full', [
-        ('Writers', '/archive/'), ('Ask the archive', '/librarian/'), ('All texts', '/archive/all/'), ('Timeline', '/timeline/'), ('Galaxy of texts', '/archive/galaxy/'), ('Plates', '/plates/')]),
+        ('Writers', '/archive/'), ('Ask the archive', '/librarian/'), ('Study circles', '/circle/'), ('All texts', '/archive/all/'), ('Timeline', '/timeline/'), ('Galaxy of texts', '/archive/galaxy/'), ('Plates', '/plates/')]),
     ('Atlas', '/atlas/', 'Struggle on the map, 1776 to now', [
         ('The atlas', '/atlas/'), ('Borders through time', '/atlas/borders/'), ('Anatomy of an uprising', '/uprisings/'),
         ('Paris Commune, 1871', '/uprisings/paris-commune-1871/'), ('October, 1917', '/uprisings/october-1917/'),

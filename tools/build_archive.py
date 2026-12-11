@@ -5795,7 +5795,6 @@ def main():
     nw = build_werke(ws, byslug, works)
     print(f'  german originals: {nw:,} texts')
     print(f'  daily readings from {build_daily(works, byslug)} texts')
-    redirect_stub('/circle/', '/archive/', 'Reading circles')
     print(f'  timeline: {build_timeline_page(works, byslug, nm)} years')
     print(f'  compare pages: {build_compare(works, byslug)}')
     print(f'  feed: {build_feed(works, byslug, nm)} items')
@@ -5825,11 +5824,13 @@ if __name__ == '__main__':
     build_futures.build()
     import build_models
     build_models.build()
+    import build_circle
+    build_circle.build()
     import scrub_page
     scrub_page.build(sys.modules['__main__'])
     # the sitemap again, now that every page exists: add the pages built outside the archive (Futures, Models, tools)
     sm = ROOT / 'sitemap.xml'; have = set(re.findall(r'<loc>[^<]*?(/[^<]*)</loc>', sm.read_text(encoding='utf-8').replace(SITE, '')))
-    skip = ('/proto/', '/embed/', '/arcade/', '/archive/', '/circle/', '/toolkit/', '/experiments/', '/strike/', '/unpaid/', '/labour/', '/watch/')
+    skip = ('/proto/', '/embed/', '/arcade/', '/archive/', '/toolkit/', '/experiments/', '/strike/', '/unpaid/', '/labour/', '/watch/')
     extra = sorted('/' + str(p.parent.relative_to(ROOT)).replace(chr(92), '/') + '/' for p in ROOT.glob('*/**/index.html')
                    if not p.relative_to(ROOT).parts[0].startswith(('.', 'node_modules', 'tools', 'assets', 'content', 'librarian/data')))
     extra = [u for u in extra if u not in have and not u.startswith(skip)] + [u for u in ('/experiments/cybersyn/', '/experiments/drone/', '/archive/network/', '/archive/trends/', '/archive/all/', '/archive/non-marxists/') if u not in have]
