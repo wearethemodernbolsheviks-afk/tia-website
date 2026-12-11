@@ -239,7 +239,7 @@ def home_body(authors, hosted, n_auth, tc, analysis_html, paths=(), posters=''):
 <section class="s-fig">{fig_head(3, 'Reading paths', 'All texts', '/archive/all/#texts')}<p class="s-cap">{ {1:'One',2:'Two',3:'Three',4:'Four',5:'Five',6:'Six',7:'Seven',8:'Eight'}.get(sum(1 for x in paths if x[3]), 'Several')} ways in, each a short run of whole texts in the order they were written.</p><div class="s-paths">{paths_html(paths)}</div></section>
 <section class="s-fig">{fig_head(4, 'The writers', 'Full parts list', '/archive/')}<div class="s-parts">{parts}</div></section>
 <div class="s-railglobe" data-atlas data-hero aria-hidden="true"><div class="at-globe hm-rev"></div><span class="s-rgcap"><b>FIG. R</b> The world revolution, imagined</span></div>
-{f'<section class="s-fig s-posters">{fig_head(5, "Posters", "Shop", "/shop/")}<p class="s-cap">Free to download and share. Prints and tees in the shop.</p>{posters}</section>' if posters else ''}
+{f'<section class="s-fig s-posters">{fig_head(5, "Posters", "Shop", "/shop/")}<p class="s-cap">Free to share. The Bolshevik cap is in the shop.</p>{posters}</section>' if posters else ''}
 </div>"""
 
 
@@ -524,7 +524,7 @@ def _facts_for(path):
         '/safety/': [('Section', 'Act', True), ('Sources', 'EFF · Amnesty', False), ('Prints', 'On one sheet', False), upd],
         '/safety/photos/': [('Section', 'Act', True), ('Runs', 'In your browser', False), ('Uploads', 'None', False), upd],
         '/share/': [('Section', 'Act', True), ('Needs', 'No connection', False), ('Uses', 'Screen and camera', False), upd],
-        '/shop/': [('Section', 'Shop', True), ('Shirts', '4', False), ('Made by', 'Fourthwall', False), upd],
+        '/shop/': [('Section', 'Shop', True), ('The Bolshevik', '$15', False), ('Made by', 'Fourthwall', False), upd],
         '/spectre/': [('Section', 'Analysis', True), ('Tools', '4', False), ('Data', 'SEC · BLS · WIOD', False), upd],
         '/timeline/': [('Section', 'Archive', True), ('Order', 'By year written', False), ('Beside', 'World events', False), upd],
         '/plan/': [('Section', 'Lab', True), ('Industries', '71', False), ('Counts', 'Hours of labour', False), upd],

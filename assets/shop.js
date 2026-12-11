@@ -18,7 +18,7 @@
 
   /* ---------- products, read from the page ---------- */
   var products = {};
-  $$('.prod').forEach(function (el) {
+  $$('.prod:not([data-ext])').forEach(function (el) {   // cards marked data-ext link straight to Fourthwall and skip the cart
     var pid = $('.pid', el), id = pid ? pid.textContent.trim() : '';
     var type, sku, m;
     if (el.getAttribute('data-sku')) {

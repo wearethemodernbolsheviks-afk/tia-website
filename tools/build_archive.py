@@ -1520,6 +1520,7 @@ HOME_CSS = """
 .hm-pw { display: flex; width: max-content; animation: hm-pw 90s linear infinite; }
 .hm-pw.rev { animation-duration: 105s; animation-direction: reverse; }
 .hm-wall:hover .hm-pw, .hm-wall:focus-within .hm-pw { animation-play-state: paused; }
+.hm-pw .hm-art { flex: none; display: block; } .hm-pw .hm-art:hover img { border-color: #FFFFFF; }
 .hm-pw img { flex: none; width: 210px; height: 263px; object-fit: cover; margin-right: 20px; padding: 6px; background: #000000; border: 1px solid var(--c); box-sizing: content-box; }
 .hm-pw.a3 img { height: 297px; }
 .hm-pw.a3 { animation-duration: 75s; }
@@ -1583,6 +1584,20 @@ GAMES_LIST = [('plan1', 'I', 'Plan/1', 'Run an economy without money for five ye
               ('wither', 'III', 'Wither', 'Make the state wither away in twelve terms.', 'One decree a term')]
 
 
+ART_WALL = [   # the experimental posters (assets/art/), 4:5, each linking to a page that goes further
+    [('01-icarus', 'Storm heaven. Marx on the Paris Communards, 1871', '/uprisings/paris-commune-1871/'),
+     ('02-read', 'Wages. Abolition of the wages system: Marx, Value, Price and Profit, 1865', '/archive/marx/'),
+     ('03-plan', 'Produce for need, not for profit', '/models/world-plan/'), ('04-wedge', 'Escape velocity', '/futures/'),
+     ('05-halftone', 'Wrestle the serpent', '/about/'), ('06-numbers', 'The rate of profit tends to fall: 15.2% in 1966, 4.7% in 2001', '/models/profit-rate/'),
+     ('07-eye', 'The working men have no country. Workers of all countries, unite!', '/archive/marx/'), ('08-kaleido', 'Invariance', '/about/'),
+     ('09-ask', 'Work. Consume. Stop.', '/calculators/'), ('10-grid', 'The history of all hitherto existing society is the history of class struggles', '/archive/')],
+    [('11-strike', 'Strike. When we stop, it all stops', '/spectre/strikes/'), ('12-dead-labour', 'Dead labour. Capital is dead labour that only lives by sucking living labour', '/models/reproduction/'),
+     ('13-warp', 'All that is solid melts', '/archive/marx/'), ('14-cybersyn', 'Planning is possible: Chile, 1971 to 1973', '/experiments/cybersyn/'),
+     ('15-block', 'Build for people, not rent', '/plan/'), ('16-empires', 'Empires end. Paris, 18 March to 28 May 1871', '/uprisings/paris-commune-1871/'),
+     ('17-earth', 'Repair the Earth', '/futures/repairing-the-earth/'), ('18-history', 'Make history. Men make their own history, but they do not make it as they please', '/uprisings/'),
+     ('19-grave-diggers', 'Grave-diggers. The Communist Manifesto, 1848', '/archive/marx/'), ('20-launch', 'What a planned humanity could build', '/futures/')]]
+
+
 def poster_wall(full=True):
     def row(items, rev):
         imgs = ''.join(f'<img src="/assets/{k}.webp" alt="Poster: {attr(a)}" style="--c: {SERIES[s][1]}" loading="lazy" decoding="async" width="210" height="263">' for k, s, a in items)
@@ -1596,8 +1611,11 @@ def poster_wall(full=True):
     dos_row = f'<div class="hm-pw a3 rev">{dos_imgs}{dos_imgs.replace(" alt=", " alt=\"\" aria-hidden=\"true\" data-t=")}</div>'
     dl = ' · '.join(f'<a href="/assets/posters/tia_deco_{k}.jpg" download>{esc(t)}</a>' for k, t in DECO_POSTERS)
     dl2 = ' · '.join(f'<a href="/assets/posters/tia_dossier_{k}.jpg" download>{esc(DISPLAY.get(k, k.title()))}</a>' for k in dos)
-    if not full:
-        return f'<div class="hm-wall">{row(WALL[0], False)}{row(WALL[1], True)}</div>'
+    if not full:   # the front page: the experimental posters, each a door into the page it advertises
+        def arow(items, rev):
+            one = lambda hide: ''.join(f'<a href="{h}" class="hm-art"{" tabindex=\"-1\" aria-hidden=\"true\"" if hide else ""}><img src="/assets/art/{k}.webp?v={_v("assets/art/" + k + ".webp")}" alt="{"" if hide else "Poster: " + attr(a)}" style="--c: #FF2A2A" loading="lazy" decoding="async" width="210" height="263"></a>' for k, a, h in items)
+            return f'<div class="hm-pw{" rev" if rev else ""}">{one(False)}{one(True)}</div>'
+        return f'<div class="hm-wall">{arow(ART_WALL[0], False)}{arow(ART_WALL[1], True)}</div>'
     return (f'<div class="hm-wall">{row(WALL[0], False)}{row(WALL[1], True)}{deco_row}{dos_row}</div>\n      <div class="hm-series">{leg}</div>\n'
             f'      <p class="hm-dl"><b>The Deco series, A3 at 300 dpi:</b> {dl}</p>\n      <p class="hm-dl"><b>The Dossiers, one for every Marxist:</b> {dl2}</p>')
 
@@ -1699,7 +1717,7 @@ def build_home(authors, works, cols, nm=None):
   </section>
 
   <section class="dk-sec" id="posters">
-    {sec_head('V', 'Posters', 'Free to download and share. Prints and tees in the shop.', '#FF4FA3', ('Shop', '/shop/'))}
+    {sec_head('V', 'Posters', 'Free to share. The Bolshevik cap is in the shop.', '#FF4FA3', ('Shop', '/shop/'))}
       {poster_wall(full=False)}
   </section>
 
@@ -5189,7 +5207,10 @@ SHOP_TEES = [('tee-02', 'tee_storm_serpent.webp', 'Storm Heaven tee: a statue wr
              ('tee-03', 'tee_forge.webp', 'Builder of the Future tee: a statue carving itself with a hammer under the emblem', 'Builder of the Future.', 24.40, '{"S":24.4,"M":24.4,"L":24.4,"XL":24.4,"2XL":26.4,"3XL":28.4,"4XL":30.4}'),
              ('tee-04', 'tee_red_earth.webp', 'The Spectre of Communism tee: a stone head rising behind a red planet', 'The Spectre of Communism', 28.45, '{"S":28.45,"M":28.45,"L":28.45,"XL":28.45,"2XL":30.45,"3XL":32.45,"4XL":34.45}'),
              ('tee-05', 'tee_lenin_moon.webp', 'Lenin, the red Moon in the Sky tee: a Lenin head rising like the moon over apartment blocks', 'Lenin, the red Moon in the Sky', 24.40, '{"S":24.4,"M":24.4,"L":24.4,"XL":24.4,"2XL":26.4,"3XL":28.4,"4XL":30.4}')]
-SHOP_CAP = ('cap', 'cap_emblem.webp', 'Washed black cap with the red embroidered emblem', 'Emblem Cap')
+SHOP_CAP = ('cap', 'cap_bolshevik.webp', 'The Bolshevik: a black cap with the hammer and sickle embroidered in red inside a wheat wreath, black ornament all over, and THE BOLSHEVIK on the side', 'The Bolshevik')
+SHOP_CAP_TEXT = ('A black cap built like a banner. The front carries the hammer and sickle in raised red embroidery, rising out of a sunburst inside a wreath of wheat. Around it, black-on-black embroidery covers the crown and brim in ornament you only see up close: diamonds, scrolls and borders, like the carved stone of a workers’ palace. A twisted black rope crosses the front above the brim, and “THE BOLSHEVIK” runs in red down the side.', 'Quiet from across the street, unmistakable up close.')
+SHOP_ONLY = {'cap'}
+SHOP_LINKS = {'cap': 'https://amadeus-mir-shop.fourthwall.com/products/the-bolshevik'}   # sold straight from its Fourthwall page until it has variant IDs here   # what the shop shows for now: the Bolshevik cap alone
 SHOP_PRINTS = [('print-05', 'p_mon_lenin_head.webp', 'Monumental: a giant red Lenin head with a father and children', 'The Head'),
                ('print-03', 'p_mon_motherland_flags.webp', 'Monumental: the Motherland Calls between rows of red flags', 'The Motherland Calls'),
                ('print-01', 'p_mon_moon.webp', 'Monumental: a Lenin moon over the city', 'Lenin Moon'),
@@ -5203,6 +5224,7 @@ SHOP_PRINTS = [('print-05', 'p_mon_lenin_head.webp', 'Monumental: a giant red Le
 SHOP_PRICE = 15
 SHOP_FLAG = ('flag', 'flag_ipr.webp', 'A red flag with the pulsar map in black', 'The Flag of the International Proletarian Republic')
 SHOP_CSS = """
+.sh-desc { max-width: 40em; margin-top: 8px; } .sh-desc p { font-family: var(--serif) !important; font-size: 19px; line-height: 1.6; text-transform: none; letter-spacing: 0; } .prod .add[disabled] { opacity: 0.55; cursor: default; }
 .sh-all { display: flex; flex-direction: column; gap: 18px; }
 @media (max-width: 640px) { .sh-all .sh-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } .prod.fw .nm { font-size: 16px; } .prod.fw .pr { font-size: 13px; } .prod.fw .add { min-height: 40px; font-size: 12px; letter-spacing: 0.1em; } }
 .sh-h { margin: 26px 0 0; font-family: var(--mono); font-weight: 500; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mute); }
@@ -5276,13 +5298,16 @@ SHOP_CSS = """
 """
 
 
-def shop_card(sku, typ, img, alt, name, price, prices=None, contain=False):
+def shop_card(sku, typ, img, alt, name, price, prices=None, contain=False, soon=False):
     pr = f'From ${price:.2f}' if prices else f'${price:.0f}'
     dp = f" data-prices='{prices}'" if prices else ''
     btn = 'Choose size' if typ == 'tee' else 'Add to cart'
-    return (f'<div class="prod fw{" fit" if contain else ""}" data-sku="{sku}" data-type="{typ}"{dp}>'
-            f'<div class="ph"><img loading="lazy" decoding="async" src="/assets/{img}" alt="{attr(alt)}"></div>'
-            f'<div class="bd"><span class="nm">{esc(name)}</span><span class="pr">{pr}</span><button type="button" class="add">{btn}</button></div></div>')
+    link = SHOP_LINKS.get(sku)
+    act = (f'<a class="add" href="{link}" target="_blank" rel="noopener">Buy on Fourthwall ↗</a>' if soon and link else
+           '<button type="button" class="add" disabled aria-disabled="true">Coming soon</button>' if soon else f'<button type="button" class="add">{btn}</button>')
+    return (f'<div class="prod fw{" fit" if contain else ""}"{" data-ext" if soon and link else ""}{"" if soon else f" data-sku={chr(34)}{sku}{chr(34)} data-type={chr(34)}{typ}{chr(34)}"}{dp}>'
+            f'<div class="ph"><img loading="lazy" decoding="async" src="/assets/{img}?v={_v("assets/" + img)}" alt="{attr(alt)}"></div>'
+            f'<div class="bd"><span class="nm">{esc(name)}</span><span class="pr">{pr}</span>{act}</div></div>')
 
 
 def shop_ready():
@@ -5298,16 +5323,19 @@ def shop_ready():
 
 def shop_cards(home=False):
     ok = shop_ready()
-    groups = [('T-shirts', [shop_card(k, 'tee', i, a, n, p, ps, True) for k, i, a, n, p, ps in SHOP_TEES if k in ok]),
-              ('Prints · A3', [shop_card(k, 'print', i, a, n, SHOP_PRICE) for k, i, a, n in SHOP_PRINTS if k in ok]),
-              ('Headwear', [shop_card(SHOP_CAP[0], 'cap', SHOP_CAP[1], SHOP_CAP[2], SHOP_CAP[3], SHOP_PRICE, contain=True)] if SHOP_CAP[0] in ok else []),
-              ('Flags · 3 × 5 ft', [shop_card(SHOP_FLAG[0], 'flag', SHOP_FLAG[1], SHOP_FLAG[2], SHOP_FLAG[3], SHOP_PRICE)] if SHOP_FLAG[0] in ok else [])]
+    show = lambda k: k in ok and k in SHOP_ONLY
+    groups = [('T-shirts', [shop_card(k, 'tee', i, a, n, p, ps, True) for k, i, a, n, p, ps in SHOP_TEES if show(k)]),
+              ('Prints · A3', [shop_card(k, 'print', i, a, n, SHOP_PRICE) for k, i, a, n in SHOP_PRINTS if show(k)]),
+              ('Headwear', [shop_card(SHOP_CAP[0], 'cap', SHOP_CAP[1], SHOP_CAP[2], SHOP_CAP[3], SHOP_PRICE, contain=True, soon=SHOP_CAP[0] not in ok)] if SHOP_CAP[0] in SHOP_ONLY else []),
+              ('Flags · 3 × 5 ft', [shop_card(SHOP_FLAG[0], 'flag', SHOP_FLAG[1], SHOP_FLAG[2], SHOP_FLAG[3], SHOP_PRICE)] if show(SHOP_FLAG[0]) else [])]
     return ''.join(f'<h3 class="sh-h">{h}</h3><div class="sh-grid">{"".join(c)}</div>' for h, c in groups if c)
 
 
 def shop_line():
     """What is on sale, in words, from what can actually be bought."""
     ok = shop_ready()
+    if SHOP_ONLY == {'cap'}:
+        return f'The Bolshevik, a black embroidered cap, ${SHOP_PRICE}, ' + 'made to order by Fourthwall.'
     nw = {1: 'One', 2: 'Two', 3: 'Three', 4: 'Four', 5: 'Five', 6: 'Six', 7: 'Seven', 8: 'Eight', 9: 'Nine', 10: 'Ten'}
     n = lambda k, one, many: (f'{nw.get(k, k)} {one if k == 1 else many}') if k else ''
     parts = [n(sum(t[0] in ok for t in SHOP_TEES), 'T-shirt', 'T-shirts'), n(sum(t[0] in ok for t in SHOP_PRINTS), 'poster as an A3 print', 'posters as A3 prints'),
@@ -5325,13 +5353,14 @@ def build_shop():
     <p class="dk-kick" style="color: #FF8C42">{dm('#FF8C42')}VI · Shop{dm('#FF8C42')}</p>
     <h1 class="dk-h1">Shop</h1>
     <p class="dk-lede">{shop_line()}</p>
-    <div class="sh-bar"><span id="shop-status"><span class="dot"></span>Store opening soon</span><a href="#cart" id="cart-btn" aria-haspopup="dialog">Cart · <span class="cart-count">0</span></a></div>
+    {'<div class="sh-bar"><span style="color: #34CFB0"><span class="dot"></span>Open · sold on Fourthwall</span></div>' if SHOP_ONLY == {'cap'} else '<div class="sh-bar"><span id="shop-status"><span class="dot"></span>Store opening soon</span><a href="#cart" id="cart-btn" aria-haspopup="dialog">Cart · <span class="cart-count">0</span></a></div>'}
   </section>
   <section class="dk-sec">
-    {sec_head('I', 'The collection', 'Checkout, shipping and tax are handled by Fourthwall.', '#FF8C42')}
+    {sec_head('I', 'The Bolshevik', 'Checkout, shipping and tax are handled by Fourthwall.', '#FF8C42')}
     <div class="sh-all">
 {shop_cards()}
     </div>
+    <div class="ab-prose sh-desc"><p>{esc(SHOP_CAP_TEXT[0])}</p><p><b>{esc(SHOP_CAP_TEXT[1])}</b></p></div>
   </section>
 </div>"""
     out = page('Shop · Technical Invariance Authority',
