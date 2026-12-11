@@ -14,7 +14,7 @@
 /* ---------- the sheet itself ---------- */
 /* the title block: who drew the sheet, what it shows, its number and scale */
 .s-tb { display: grid; grid-template-columns: minmax(0, 1fr) repeat(4, minmax(96px, 136px)); border-bottom: 1px solid var(--pen); }
-.s-tb > div { padding: 12px 16px 14px; border-left: 1px solid var(--hair); display: flex; flex-direction: column; justify-content: space-between; gap: 10px; min-height: 70px; }
+.s-tb > div { padding: 12px 16px 14px; border-left: 1px solid var(--hair); display: flex; flex-direction: column; justify-content: flex-start; gap: 12px; min-height: 70px; }
 .s-tb > div:first-child { border-left: 0; grid-row: span 2; padding: 26px 32px 30px; justify-content: flex-end; }
 .s-tb > div:nth-child(n+6) { border-top: 1px solid var(--hair); }
 .s-tb .s-lb { color: var(--mid); font-size: 11px; letter-spacing: 0.2em; }

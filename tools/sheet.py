@@ -449,6 +449,9 @@ def _num(n):
     return f'{n:,}'
 
 
+SPECIAL_ARC = {'all', 'galaxy', 'network', 'non-marxists', 'trends', 'werke', 'works'}
+
+
 def _facts_for(path):
     """Real facts for a page's title block: what it covers, where the data comes from, when it was built."""
     import json
@@ -472,7 +475,59 @@ def _facts_for(path):
                     ('Source', f'WIOD, {ck["year"]}', False), upd, ('Model', 'Input–output', False)]
     except Exception as e:
         print('  title block facts skipped for', path, e)
+    # sections built from their own data
+    try:
+        if path.startswith('/futures/'):
+            import build_futures as BF
+            if path == '/futures/':
+                return [('Projects', str(len(BF.PROJECTS)), True), ('Each has', 'Simulation · blueprint', False), ('Runs', 'In your browser', False), upd]
+            p = next((q for q in BF.PROJECTS if f"/futures/{q['slug']}/" == path), None)
+            if p:
+                return [('Section', 'Futures', True), ('Field', p['kick'], False)] + [(k, v, False) for k, v in p['facts'][:3]] + [upd]
+        if path.startswith('/models/'):
+            import build_models as BM
+            if path == '/models/':
+                return [('Models', str(len(BM.MODELS)), True), ('Data', 'BEA · Fed · WIOD', False), ('Runs', 'In your browser', False), upd]
+            m = next((q for q in BM.MODELS if f"/models/{q['slug']}/" == path), None)
+            if m:
+                return [('Section', 'Models', True), ('Field', m['kick'], False)] + [(k, v, False) for k, v in m['facts'][:3]] + [upd]
+        if path in ('/archive/', '/archive/all/', '/archive/trends/', '/archive/network/', '/archive/non-marxists/'):
+            arc = ROOT / 'archive'
+            writers = sum(1 for d in arc.iterdir() if d.is_dir() and d.name not in SPECIAL_ARC and (d / 'index.html').exists())
+            tool = {'/archive/trends/': ('Tool', 'Word trends'), '/archive/network/': ('Tool', 'Who shaped whom'), '/archive/non-marxists/': ('Shelf', 'Before and beside Marx')}.get(path, ('Order', 'By date'))
+            return [('Section', 'Archive', True), ('Writers', _num(writers), False), (tool[0], tool[1], False), upd]
+    except Exception as e:
+        print('  title block facts skipped for', path, e)
+    UPR = {'paris-commune-1871': ('Paris', '1871'), 'october-1917': ('Petrograd', '1917'), 'german-revolution-1918': ('Germany', '1918–19'), 'turin-1920': ('Northern Italy', '1920')}
+    for k, (pl, yr) in UPR.items():
+        if path == f'/uprisings/{k}/':
+            return [('Section', 'Uprisings', True), ('Where', pl, False), ('When', yr, False), upd]
+    run = ('Runs', 'In your browser', False)
     fixed = {
+        '/uprisings/': [('Section', 'Uprisings', True), ('Uprisings', str(len(UPR)), False), ('From', '1871 to 1920', False), upd],
+        '/archive/galaxy/': [('Section', 'Archive', True), ('Texts', '231', False), ('Arranged', 'By meaning', False), upd],
+        '/app/': [('Section', 'The app', True), ('Opens', 'Full screen', False), ('Saved texts', 'Work offline', False), upd],
+        '/arcade/': [('Section', 'Lab', True), ('Shelf', 'Games', False), run, upd],
+        '/arcade/all-power/': [('Section', 'Lab', True), ('Kind', 'Game', False), run, upd],
+        '/arcade/red-moon/': [('Section', 'Lab', True), ('Kind', 'Game', False), run, upd],
+        '/arcade/where-would-you-stand/': [('Section', 'Lab', True), ('Kind', 'Test', False), run, upd],
+        '/arcade/whose-line/': [('Section', 'Lab', True), ('Kind', 'Daily quiz', False), run, upd],
+        '/atlas/borders/': [('Section', 'Atlas', True), ('Map', 'Borders', False), ('Years', '1700 to 2010', False), upd],
+        '/experiments/cybersyn/': [('Section', 'Lab', True), ('For', 'Co-operatives', False), ('Model', 'Planning network', False), upd],
+        '/experiments/drone/': [('Section', 'Lab', True), ('Build', 'Camera drone', False), ('Carries', 'A camera only', False), upd],
+        '/lab/': [('Section', 'Lab', True), ('Holds', 'Models and games', False), ('Status', 'Experimental', False), upd],
+        '/librarian/': [('Section', 'Archive', True), ('Passages', '95,654', False), ('Runs', 'On your device', False), upd],
+        '/make/': [('Section', 'Act', True), ('Makes', 'Posters, wallpapers', False), run, upd],
+        '/offline/': [('Section', 'Act', True), ('Stored', 'On this device', False), ('Needs', 'No connection', False), upd],
+        '/plates/': [('Section', 'Plates', True), ('Plates', str(len(PLATE_CAT)), False), ('Made', 'By us', False), upd],
+        '/press/': [('Section', 'Act', True), ('Pamphlets', '5', False), ('Prints', 'At home', False), upd],
+        '/safety/': [('Section', 'Act', True), ('Sources', 'EFF · Amnesty', False), ('Prints', 'On one sheet', False), upd],
+        '/safety/photos/': [('Section', 'Act', True), ('Runs', 'In your browser', False), ('Uploads', 'None', False), upd],
+        '/share/': [('Section', 'Act', True), ('Needs', 'No connection', False), ('Uses', 'Screen and camera', False), upd],
+        '/shop/': [('Section', 'Shop', True), ('Shirts', '4', False), ('Made by', 'Fourthwall', False), upd],
+        '/spectre/': [('Section', 'Analysis', True), ('Tools', '4', False), ('Data', 'SEC · BLS · WIOD', False), upd],
+        '/timeline/': [('Section', 'Archive', True), ('Order', 'By year written', False), ('Beside', 'World events', False), upd],
+        '/plan/': [('Section', 'Lab', True), ('Industries', '71', False), ('Counts', 'Hours of labour', False), upd],
         '/analysis/': [('Readings', '3', True), ('Sources', 'SEC · BLS · WIOD', False), ('Tools', 'Calculators · Lab', False), upd],
         '/calculators/': [('Calculators', '3', True), ('Data', 'Your own numbers', False), ('Stored', 'Nowhere', False), upd],
         '/dispatches/': [('Writing', 'Substack', True), ('Films', 'YouTube', False), ('Order', 'Newest first', False), upd],
@@ -497,7 +552,7 @@ def hero_meta(path, body):
         facts = [('Section', sect or 'TIA', True)] + [(w.title(), n, False) for n, w in nums[:3]] + [('Updated', TODAY, False)]
     while len(facts) % 2:
         facts.append(('Language', 'English', False))
-    cells = ''.join(f'<div><span class="s-lb">{esc(l)}</span><span class="s-v{" s-r" if r else ""}">{esc(str(v))}</span></div>' for l, v, r in facts)
+    cells = ''.join(f'<div><span class="s-lb">{esc(l)}</span><span class="s-v{" s-r" if r else ""}{" s-long" if len(str(v)) > 17 else ""}">{esc(str(v))}</span></div>' for l, v, r in facts)
     aside = f'<aside class="s-tbm" aria-label="About this page">{cells}</aside>'
     j = body.find('</section>', i)
     return body[:j] + aside + body[j:] if j > 0 else body
