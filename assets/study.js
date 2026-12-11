@@ -651,3 +651,12 @@
   btn.addEventListener('click', open);
   document.addEventListener('tia:end', function () { if (Q) btn.classList.add('qz-pulse'); });
 })();
+
+/* pictures set as backgrounds load as they come near the screen: data-lbg="/path.webp" */
+(function () {
+  var els = document.querySelectorAll('[data-lbg]'); if (!els.length) return;
+  function set(e) { e.style.backgroundImage = 'url(' + e.getAttribute('data-lbg') + ')'; e.removeAttribute('data-lbg'); }
+  if (!('IntersectionObserver' in window)) { Array.prototype.forEach.call(els, set); return; }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { set(x.target); io.unobserve(x.target); } }); }, { rootMargin: '400px' });
+  Array.prototype.forEach.call(els, function (e) { io.observe(e); });
+})();

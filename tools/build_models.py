@@ -68,7 +68,7 @@ def page(B, m):
 </div>
 <script src="/assets/models.js?v={v('assets/models.js')}" defer></script>"""
     head = f'<link rel="stylesheet" href="/assets/sheet.css?v={v("assets/sheet.css")}"><link rel="stylesheet" href="/assets/futures.css?v={v("assets/futures.css")}">'
-    out = B.page(f"{m['title']} · Models · Technical Invariance Authority", m['lede'], f"/models/{m['slug']}/", html, script=False, active='Lab', head=head)
+    out = B.page(f"{m['title']} · Models · Technical Invariance Authority", m['lede'], f"/models/{m['slug']}/", html, script=False, active='Lab', head=head, og=f"/assets/og/models-{m['slug']}.jpg")
     d = ROOT / 'models' / m['slug']; d.mkdir(parents=True, exist_ok=True)
     (d / 'index.html').write_text(out, encoding='utf-8')
 
@@ -87,7 +87,7 @@ def index(B):
   <p class="fx-note">Models simplify on purpose; each says on its own page what it leaves out. See also <a href="/futures/">Futures</a>, the megaprojects a planned humanity could build, and <a href="/plan/">the US economy planned in hours of labour</a>.</p>
 </div>"""
     head = f'<link rel="stylesheet" href="/assets/sheet.css?v={v("assets/sheet.css")}"><link rel="stylesheet" href="/assets/futures.css?v={v("assets/futures.css")}">'
-    out = B.page('Models · Technical Invariance Authority', 'Marx’s theory and the arithmetic of planning, as live models with real data.', '/models/', html, script=False, active='Lab', head=head)
+    out = B.page('Models · Technical Invariance Authority', 'Marx’s theory and the arithmetic of planning, as live models with real data.', '/models/', html, script=False, active='Lab', head=head, og='/assets/og/models-world-plan.jpg')
     (ROOT / 'models').mkdir(exist_ok=True)
     (ROOT / 'models' / 'index.html').write_text(out, encoding='utf-8')
 

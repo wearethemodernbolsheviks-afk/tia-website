@@ -213,7 +213,7 @@ def home_body(authors, hosted, n_auth, tc, analysis_html, paths=(), posters=''):
              + r3('Strikes', '/spectre/strikes/', stk['big'], 'major US stoppages', stk['rows'][:4], 'BLS · ILOSTAT', 'Read with <em>Wage Labour and Capital</em>.', bars(stk['vals']))
              + r3('Chokepoints', '/spectre/chokepoints/', chk['big'], 'industry pairs', chk['rows'][:4], 'WIOD', 'Read with <em>Imperialism</em>, on monopoly.', bars(chk['vals'])))
     parts = ''.join(f'<a href="{a["url"]}" style="--c: {tc.get(a["tendency"], "#F1EEEA")}" title="{esc(a["display"])}"><span class="s-bal">{i:02d}</span>'
-                    f'<img class="s-lit" src="{a["img"]}" alt="" loading="lazy"><i></i><span>{esc(a["short"])}</span></a>'
+                    f'<img class="s-lit" src="{small_img(a["img"])}" alt="" loading="lazy" decoding="async"><i></i><span>{esc(a["short"])}</span></a>'
                     for i, a in enumerate([a for a in authors if not a.get('nm')], 1))
     return f"""<div class="sh-wrap">
 {title_block('An Organization for <em>World Revolution</em>', '00', 'Marx to the communist left', 'Sheet 00 · General arrangement', sheet='1 OF 6',
@@ -332,9 +332,9 @@ def archive_body(authors, hosted, tc, tname, n_texts, others=(), group_c=None):
     def row(i, slug, url, img, name, role, yrs, key, colour, label, kind):
         lf = life(yrs)
         when = f"{lf[0]}–{lf[1]}" if lf else esc(yrs.split("·")[0].strip())
-        pic = f'<img class="s-lit" src="{img}" alt="" loading="lazy">' if img else '<span class="s-nopic"></span>'
+        pic = f'<img class="s-lit" src="{small_img(img)}" alt="" loading="lazy" decoding="async">' if img else '<span class="s-nopic"></span>'
         pk = author_plate(slug)
-        pic = f'<i class="s-plx-card s-plx-au" aria-hidden="true" style="background-image:url(/assets/plates/thumbs/{pk}.webp)"></i>' + pic
+        pic = f'<i class="s-plx-card s-plx-au" aria-hidden="true" data-lbg="/assets/plates/thumbs/{pk}.webp"></i>' + pic   # the plate loads as the card comes into view (study.js)
         n = nfull.get(slug, 0)
         return (f'<a class="s-card" href="{url}" data-row data-t="{key}" data-k="{kind}" data-s="{esc(html.unescape(name + " " + role + " " + yrs).lower())}" style="--c: {colour}" title="{esc(html.unescape(re.sub(r"<[^>]+>", "", role)))}">'
                 f'<span class="s-bal">{i:02d}</span><span class="s-cn">{n} {"text" if n == 1 else "texts"}</span>{pic}'
@@ -450,6 +450,12 @@ def _num(n):
 
 
 SPECIAL_ARC = {'all', 'galaxy', 'network', 'non-marxists', 'trends', 'werke', 'works'}
+
+
+def small_img(src):
+    """The small copy of a hex portrait, for lists and grids (tools: assets/hexl/sm/)."""
+    m = re.fullmatch(r'/assets/hexl/([\w-]+)\.webp', src or '')
+    return f'/assets/hexl/sm/{m.group(1)}.webp' if m and (ROOT / 'assets' / 'hexl' / 'sm' / f'{m.group(1)}.webp').exists() else src
 
 
 def _facts_for(path):
@@ -705,7 +711,7 @@ def index_grid():
         li = ''.join(f'<li><a href="{h}">{n}</a></li>' for n, h in subs if not (len(subs) > 1 and h == href and n in ('Writers', 'Overview', 'The atlas', 'All of the lab', 'Writing', 'All futures')))
         ck = {'Archive': 'marx-silhouette', 'Atlas': 'megastructure', 'Analysis': 'capitalism-ascii', 'Lab': 'black-hole', 'Act': 'grave-diggers',
               'Dispatches': 'window-neon', 'About': 'imagined-meeting', 'Futures': 'window-earth'}.get(name, 'red-fog')
-        out += (f'<div class="s-ixc"><i class="s-plx-card" aria-hidden="true" style="background-image:url(/assets/plates/thumbs/{ck}.webp)"></i><a class="s-ixh" href="{href}"><span class="s-bal">{i:02d}</span><b>{name}</b><small>{esc(blurb)}</small></a>'
+        out += (f'<div class="s-ixc"><i class="s-plx-card" aria-hidden="true" data-lbg="/assets/plates/thumbs/{ck}.webp"></i><a class="s-ixh" href="{href}"><span class="s-bal">{i:02d}</span><b>{name}</b><small>{esc(blurb)}</small></a>'
                 f'{f"<ul>{li}</ul>" if len(subs) > 1 else ""}</div>')
     # after the last cell, filled by plates.css/js: the leftover of the last row shows a plate
     # the last cell: anything not listed is a search away

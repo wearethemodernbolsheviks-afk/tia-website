@@ -152,7 +152,7 @@ def proj_page(B, p):
 </div>
 <script src="/assets/futures.js?v={v('assets/futures.js')}" defer></script>"""
     head = (f'<link rel="stylesheet" href="/assets/sheet.css?v={v("assets/sheet.css")}"><link rel="stylesheet" href="/assets/futures.css?v={v("assets/futures.css")}">')
-    out = B.page(f"{p['title']} · Futures · Technical Invariance Authority", p['lede'], f"/futures/{p['slug']}/", html, script=False, active='Futures', head=head)
+    out = B.page(f"{p['title']} · Futures · Technical Invariance Authority", p['lede'], f"/futures/{p['slug']}/", html, script=False, active='Futures', head=head, og=f"/assets/og/futures-{p['slug']}.jpg" if (ROOT / 'assets' / 'og' / f"futures-{p['slug']}.jpg").exists() else None)
     d = ROOT / 'futures' / p['slug']; d.mkdir(parents=True, exist_ok=True)
     (d / 'index.html').write_text(out, encoding='utf-8')
 
@@ -172,7 +172,7 @@ def index_page(B):
   <p class="fx-note">The simulations are pictures of how these projects could go, built on published figures; where they compress time or distance to make something visible, the caption says so.</p>
 </div>"""
     head = f'<link rel="stylesheet" href="/assets/sheet.css?v={v("assets/sheet.css")}"><link rel="stylesheet" href="/assets/futures.css?v={v("assets/futures.css")}">'
-    out = B.page('Futures · Technical Invariance Authority', 'Megaprojects for a planned humanity, as live simulations with real figures.', '/futures/', html, script=False, active='Futures', head=head)
+    out = B.page('Futures · Technical Invariance Authority', 'Megaprojects for a planned humanity, as live simulations with real figures.', '/futures/', html, script=False, active='Futures', head=head, og='/assets/og/futures-dyson-swarm.jpg')
     (ROOT / 'futures').mkdir(exist_ok=True)
     (ROOT / 'futures' / 'index.html').write_text(out, encoding='utf-8')
 

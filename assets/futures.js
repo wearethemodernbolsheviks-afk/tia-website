@@ -884,7 +884,8 @@
     }
     var lastReal = !!v.real;
     var sec = sc.section ? fig.querySelector('canvas.fx-sec') : null;
-    var c = { yaw: sc.cam.yaw, pitch: sc.cam.pitch, dist: sc.cam.dist }, tc = { yaw: c.yaw, pitch: c.pitch, dist: c.dist };
+    var tall = (function () { var r = fig.querySelector('.fx-wrap').getBoundingClientRect(); return r.width && r.height > r.width ? Math.min(1.9, Math.pow(r.height / r.width, 0.85)) : 1; })();   // a portrait screen: step back so the whole thing fits across
+    var c = { yaw: sc.cam.yaw, pitch: sc.cam.pitch, dist: Math.min(sc.cam.max, sc.cam.dist * tall) }, tc = { yaw: c.yaw, pitch: c.pitch, dist: c.dist };
     var drag = null;
     cv.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, y: e.clientY }; cv.setPointerCapture(e.pointerId); idle = 0; });
     cv.addEventListener('pointermove', function (e) { if (!drag) return; tc.yaw -= (e.clientX - drag.x) * 0.006; tc.pitch = Math.max(-1.3, Math.min(1.3, tc.pitch + (e.clientY - drag.y) * 0.005)); drag.x = e.clientX; drag.y = e.clientY; });

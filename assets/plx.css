@@ -56,3 +56,4 @@ html[data-theme="palantir"][data-plx] .dk-hero:has(.s-tbm) .s-plx.s-plx-own { op
 html[data-theme="palantir"][data-plx] .sh-wrap .s-card { isolation: isolate; overflow: hidden; }
 html[data-theme="palantir"][data-plx] .s-card .s-plx-au { height: 130px; opacity: 0.45; }
 html[data-theme="palantir"][data-plx] .s-card:hover .s-plx-au { opacity: 0.8; transform: scale(1.05); }
+html[data-theme="palantir"][data-plx] body { overflow-x: clip; }   /* a plate behind a section never widens the page */

@@ -116,7 +116,7 @@
           var a = iso.p(-2.5, 0, z0), b = iso.p(2.5, 0, z1), mx = (a[0] + b[0]) / 2, my = Math.min(a[1], b[1]) - 40;
           g.strokeStyle = col; g.lineWidth = 2; g.beginPath(); g.moveTo(a[0], a[1]); g.quadraticCurveTo(mx, my, b[0], b[1]); g.stroke();
           for (var j = 0; j < 7; j++) { var f = (j / 7 + flow * 0.25) % 1; if (dir < 0) f = 1 - f; var X = (1 - f) * (1 - f) * a[0] + 2 * f * (1 - f) * mx + f * f * b[0], Y = (1 - f) * (1 - f) * a[1] + 2 * f * (1 - f) * my + f * f * b[1]; g.fillStyle = col; g.fillRect(X - 3, Y - 3, 6, 6); }
-          if (v.lab) { var ty = up ? my - 40 : Math.max(a[1], b[1]) + 24, tx = up ? mx + 90 : mx; txt(g, label, tx, ty, 11, col, 'center'); txt(g, fmt(val), tx, ty + 14, 12, col, 'center', true); }
+          if (v.lab && W >= 640) { var ty = up ? my - 40 : Math.max(a[1], b[1]) + 24, tx = up ? mx + 90 : mx; txt(g, label, tx, ty, 11, col, 'center'); txt(g, fmt(val), tx, ty + 14, 12, col, 'center', true); }
         }
         pipe(st.c1 * k + st.v1 * k * 0.5, st.c2 * k * 0.6, PINK, 1, 'I sells means of production to II', ex1, true);
         pipe(st.c1 * k * 0.3, st.c2 * k * 0.2, CYAN, -1, 'II sells consumer goods to I', ex2, false);
@@ -215,7 +215,7 @@
         if (k !== 'lab') solve(); });
       var cv = stage(fig, function (g, W, H) {
         if (!dx || !order) { txt(g, 'Loading the world economy…', W / 2, H / 2, 13, DIM, 'center'); return; }
-        var s = Math.min(W / 118, H * 0.66 / 50), iso = new Iso(g, W * 0.43, H * 0.17, s), RX = 44, SX = 56;
+        var small = W < 640, RX = small ? 12 : 44, SX = 56, s = small ? Math.min(W / 64, H * 0.7 / 34) : Math.min(W / 118, H * 0.66 / 50), iso = new Iso(g, small ? W / 2 - (SX - RX) / 2 * 0.866 * s : W * 0.43, small ? (H - (SX + RX) * 0.5 * s) / 2 + 40 : H * 0.17, s);
         // the plate
         iso.poly([iso.p(0, 0, 0), iso.p(SX, 0, 0), iso.p(SX, RX, 0), iso.p(0, RX, 0)], 'rgba(120,170,255,.04)', FAINT);
         var hz = []; for (var r = RX - 1; r >= 0; r--) hz.push(r);
@@ -230,13 +230,14 @@
             iso.box(sx + 0.12, row + 0.12, 0, 0.76, 0.76, h, i2 === hover ? [255, 255, 255] : colr, null);
           }
         }
-        if (v.lab) {
+        if (v.lab && !small) {
           var lx = iso.p(SX, 0, 0)[0] + 40, ly = iso.p(SX, 0, 0)[1] + 10;   // the six biggest economies, on leaders to their rows
           for (var rr = 0; rr < 6; rr++) { var p0 = iso.p(SX + 0.3, rr + 0.5, 0), Ly = ly + rr * 15; g.strokeStyle = FAINT; g.beginPath(); g.moveTo(p0[0], p0[1]); g.lineTo(lx - 6, Ly - 4); g.stroke(); txt(g, meta.countries[order[rr]][1], lx, Ly, 10, DIM); }
           txt(g, 'then 38 more, by size', lx, ly + 6 * 15, 10, FAINT);
           GROUPS.forEach(function (gp, gi) { var sx0 = gp[1][0], pp = iso.p(sx0 + 0.5, RX + 0.6, 0); g.save(); g.translate(pp[0], pp[1]); g.rotate(-0.52); txt(g, gp[0], -4, 10, 9.5, gi === 0 ? DIM : DIM, 'right'); g.restore(); });
-          var t = iso.p(0, 0, 0); txt(g, 'Each bar: one industry in one economy. Height: change in its output, as a share of its 2014 output (full height = 100%+).', 16, H - 16, 11, DIM);
+          txt(g, small ? 'The 12 biggest economies. Bar: change in output, share of 2014.' : 'Each bar: one industry in one economy. Height: change in its output, as a share of its 2014 output (full height = 100%+).', 16, H - 16, small ? 10 : 11, DIM);
         }
+        if (!iters) txt(g, small ? 'Move a dial below.' : 'Move a dial below to change what the world wants.', W / 2, H * 0.2, small ? 12 : 14, '#FF2A2A', 'center');
         if (hover >= 0) { var hc = (hover / 56) | 0, hs = hover % 56; info = meta.sectors[hs] + ', ' + meta.countries[hc][1] + ': ' + bn(dx[hover]) + ' (' + (dx[hover] / Math.max(xt[hover], 1) * 100).toFixed(1) + '%)'; }
         var nm = function (q) { return q[0] < 0 || Math.abs(q[1]) < 1 ? 'none' : meta.sectors[q[0] % 56] + ', ' + meta.countries[(q[0] / 56) | 0][1] + ', ' + bn(q[1]); };
         ins.set({ 'World output': bn(DX) + ' (' + (DX / (meta.world_x * 1e6) * 100).toFixed(2) + '%)', 'Value added': bn(DV), 'Biggest rise': nm(best), 'Biggest fall': nm(worst),
@@ -245,7 +246,7 @@
       });
       cv.addEventListener('pointermove', function (e) { var iso = cv._iso; if (!iso || !order) return; var r = cv.getBoundingClientRect(), X = e.clientX - r.left - iso.cx, Y = e.clientY - r.top - iso.cy;
         var a = X / (0.866 * iso.s), b = Y / (0.5 * iso.s), x = (a + b) / 2, y = (b - a) / 2; var sx = Math.floor(x), row = Math.floor(y);
-        hover = sx >= 0 && sx < 56 && row >= 0 && row < 44 ? order[row] * 56 + sx : -1; });
+        hover = sx >= 0 && sx < 56 && row >= 0 && row < (cv.clientWidth < 640 ? 12 : 44) ? order[row] * 56 + sx : -1; });
       cv.addEventListener('pointerleave', function () { hover = -1; });
     }
   };

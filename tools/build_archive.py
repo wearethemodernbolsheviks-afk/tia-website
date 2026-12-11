@@ -4808,7 +4808,7 @@ def rd_minutes(m):
 
 def reader_page(*, crumbs_html, colour, kick, title, sub, by_line, ed_html, facts, actions, toc, body_html, lang, tid, meta, pn, end, bust):
     """The reading room page shared by the hosted texts and the German originals."""
-    quiz = f'<button type="button" class="dk-btn alt" data-quiz="{attr(meta.get("id", ""))}">Test yourself</button>' if lang == 'en' and meta.get('id') else ''
+    quiz = f'<button type="button" class="dk-btn alt" data-quiz="{attr(meta.get("id", ""))}">Test yourself</button>' if lang == 'en' and meta.get('id') and (ROOT / 'assets' / 'quiz' / f"{meta.get('id')}.json").exists() else ''   # only where a quiz exists
     nh2 = sum(1 for _, l in toc if not l[:1] in ' \xa0')
     toc_items = ''.join(f'<li{" class=\"sub\"" if label[:1] in " \xa0" else ""}><a href="#{pid}"><i class="k" aria-hidden="true"></i>'
                         f'<span class="x">{esc(label.strip())}</span><span class="t"></span></a></li>' for pid, label in toc)
@@ -5824,6 +5824,15 @@ if __name__ == '__main__':
     build_models.build()
     import scrub_page
     scrub_page.build(sys.modules['__main__'])
+    # the sitemap again, now that every page exists: add the pages built outside the archive (Futures, Models, tools)
+    sm = ROOT / 'sitemap.xml'; have = set(re.findall(r'<loc>[^<]*?(/[^<]*)</loc>', sm.read_text(encoding='utf-8').replace(SITE, '')))
+    skip = ('/proto/', '/embed/', '/arcade/', '/archive/', '/circle/', '/toolkit/', '/experiments/', '/strike/', '/unpaid/', '/labour/', '/watch/')
+    extra = sorted('/' + str(p.parent.relative_to(ROOT)).replace(chr(92), '/') + '/' for p in ROOT.glob('*/**/index.html')
+                   if not p.relative_to(ROOT).parts[0].startswith(('.', 'node_modules', 'tools', 'assets', 'content', 'librarian/data')))
+    extra = [u for u in extra if u not in have and not u.startswith(skip)] + [u for u in ('/experiments/cybersyn/', '/experiments/drone/', '/archive/network/', '/archive/trends/', '/archive/all/', '/archive/non-marxists/') if u not in have]
+    if extra:
+        sm.write_text(sm.read_text(encoding='utf-8').replace('</urlset>', ''.join(f'  <url><loc>{SITE}{u}</loc></url>\n' for u in extra) + '</urlset>'), encoding='utf-8')
+        print('sitemap: added', len(extra), 'pages')
     import build_librarian   # the librarian reads the finished reader pages, so it comes last
     build_librarian.main()
     build_librarian.build_page()

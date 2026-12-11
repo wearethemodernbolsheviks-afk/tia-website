@@ -63,3 +63,13 @@ html[data-theme="palantir"] .fx-l i { border-radius: 50% !important; }
 .fx-key { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px 22px; font: 400 11px/1.5 var(--mono, monospace); color: var(--mid, rgba(241,238,234,.62)); letter-spacing: .03em; }
 .fx-key li::before { content: "\25B8 "; color: var(--red, #FF2A2A); }
 @media (max-width: 640px) { .fx-l small { display: none; } }
+
+/* read-outs: long values wrap instead of being cut off; on phones the picture comes first, then the controls, then the numbers */
+.fx.s-figx .s-ro b { white-space: normal; overflow: visible; font-size: 16px; line-height: 1.2; }
+@media (max-width: 700px) {
+  .fx.s-figx { display: flex; flex-direction: column; }
+  .fx.s-figx > .fx-wrap { order: 1; } .fx.s-figx > .s-ctl { order: 2; } .fx.s-figx > .s-ins { order: 3; } .fx.s-figx > figcaption { order: 4; } .fx.s-figx > .fx-key { order: 5; }
+  .fx.s-figx .s-ro b { font-size: 14px; }
+}
+.fx-wrap > canvas { height: 100% !important; }   /* a phone rule elsewhere sets figure canvases to their own shape; here the canvas fills its frame */
+@media (max-width: 700px) { .fx-wrap { height: 62vh; } }
