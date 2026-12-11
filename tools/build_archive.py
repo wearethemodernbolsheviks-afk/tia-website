@@ -2068,6 +2068,10 @@ def build_dispatches():
 
 
 ABOUT_CSS = """
+.ab-who { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: end; margin-bottom: 28px; }
+.ab-who figure { margin: 0; border: 1px solid rgba(241,238,234,.25); }
+.ab-who img { display: block; width: 100%; height: auto; filter: grayscale(.15) contrast(1.04); }
+@media (max-width: 640px) { .ab-who { grid-template-columns: 1fr; } }
 .ab-wrap { max-width: 1100px; margin: 0 auto; }
 .ab-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; margin-top: 26px; }
 .ab-card { background: #0D0D0D; border: 1px solid #262626; padding: 26px 26px 28px; background-image: linear-gradient(135deg, var(--c, var(--red)) 0 10px, transparent 10px); background-repeat: no-repeat; }
@@ -2096,18 +2100,18 @@ ABOUT_CSS = """
 """
 
 ABOUT_POSITIONS = [
-    ('#FF2A2A', 'Invariance', 'Marxism is one theory, whole since 1848', [
-        'Marxism appeared as a complete theory with the Communist Manifesto of 1848. We do not treat it as a science to be revised, updated or creatively developed by each generation. The world changes; the theory exists to explain that change, and it does not change with it.',
-        'That\'s where the name comes from. We put the texts in date order so you can read the theory as one body and see for yourself where later writers kept to it and where they dropped it.']),
-    ('#F2C14E', 'Russia', 'The revolution was defeated, and what followed was capitalism', [
-        'October 1917 was a proletarian revolution. Left isolated after the defeat of the revolution in Germany, it was overturned from within by the middle of the 1920s, under the banner of socialism in one country.',
-        "What was built afterwards in the USSR was capitalism: wage labour, commodity production and accumulation, run largely by the state. We hold the same view of the states later ruled in the movement's name. The atlas maps them because their history is the movement's history, defeat included, and not because we call them socialist."]),
-    ('#34CFB0', 'Elections', 'We reject parliament and the vote', [
-        'Parliament is an organ of bourgeois rule. We do not stand candidates, call for votes or treat elections as a road to socialism. This is the abstentionism of the Italian left, which organised as an abstentionist fraction of the Socialist Party in 1919, before it founded the Communist Party of Italy at Livorno in 1921.',
-        'Power passes to the working class through class struggle led by its party, and through revolution, not through the ballot box.']),
-    ('#FF6B3D', 'Popular fronts', 'No alliance with bourgeois parties, anti-fascist ones included', [
-        'Democracy and fascism are two ways for capital to govern. The popular fronts of the 1930s bound workers to their own exploiters in the name of defending democracy, and led them into the Second World War.',
-        'We oppose every bloc with bourgeois parties, whatever the cause it claims. The working class has to act as a class, on its own programme.']),
+    ('#FF2A2A', 'Invariance', 'Marxism has been one theory since 1848', [
+        'The theory came into the world complete, with the Communist Manifesto. We don\'t think each generation gets to revise it or bring it up to date. The world keeps changing, and the theory is there to explain how; it doesn\'t change along with it.',
+        'That\'s where our name comes from. It\'s also why the archive runs in date order: read it straight through and you can see for yourself who kept to the theory and where people let it go.']),
+    ('#F2C14E', 'Russia', 'October was defeated, and what came after was capitalism', [
+        'October 1917 was a workers\' revolution. Once the German revolution was beaten it was left on its own, and by the middle of the 1920s it had been undone from the inside, under the slogan of socialism in one country.',
+        "What the USSR built after that was capitalism: wage labour, commodities and accumulation, mostly run by the state. We say the same of the other states that have ruled in the movement\'s name. They\'re in the atlas because their history is part of ours, defeats included, not because we think they were socialist."]),
+    ('#34CFB0', 'Elections', 'We don\'t vote and we don\'t stand candidates', [
+        'Parliament is one of the ways the bourgeoisie rules. We don\'t run for it, we don\'t tell anyone how to vote, and we don\'t believe socialism can be voted in. This goes back to the Italian left, which organised in 1919 as the abstentionist fraction of the Socialist Party and founded the Communist Party of Italy at Livorno two years later.',
+        'The working class takes power through its own struggle, led by its party, in a revolution. Not at the ballot box.']),
+    ('#FF6B3D', 'Popular fronts', 'No blocs with bourgeois parties, anti-fascist ones included', [
+        'Democracy and fascism are both ways for capital to run things. In the 1930s the popular fronts tied workers to their own bosses in the name of saving democracy, and marched them into the Second World War.',
+        'So we won\'t join a bloc with any bourgeois party, whatever it says it\'s fighting for. The working class has to act as a class, on its own programme.']),
 ]
 
 
@@ -2120,38 +2124,51 @@ def build_about(byslug=None):
   <section class="dk-hero">
     <p class="dk-kick">{dm()}About{dm()}</p>
     <h1 class="dk-h1">About the Authority</h1>
-    <p class="dk-lede">The Technical Invariance Authority keeps an open archive of world Marxism, puts numbers on capitalism as it is now, and publishes its own writing and films. Politically we belong to the communist left, the current that comes out of the Italian left and Amadeo Bordiga.</p>
+    <p class="dk-lede">We run an open archive of Marxist writing from every current, put real numbers on how capitalism works today, and publish our own writing and films. Politically we come from the communist left: the tradition of the Italian left and Amadeo Bordiga.</p>
+  </section>
+  <section class="dk-sec ab-wrap" id="who">
+    {sec_head('I', 'Who we are', 'Two of us in Beijing, and the people we don’t name.', RED)}
+    <div class="ab-who">
+      <figure><img src="/assets/about/founders-1.webp?v={_v('assets/about/founders-1.webp')}" alt="The two founders of the Authority, faces hidden, one lighting the other’s cigarette by a concrete building" width="679" height="626" loading="lazy"></figure>
+      <figure><img src="/assets/about/founders-2.webp?v={_v('assets/about/founders-2.webp')}" alt="The two founders, faces hidden, smoking against a concrete wall" width="687" height="687" loading="lazy"></figure>
+    </div>
+    <div class="ab-prose">
+      <p>That’s us. We started the Authority together and we live in Beijing, which is where most of this site gets written, built and edited. We’re happy for you to know the city. We’d rather you didn’t know our faces or our names, so that’s where we stop.</p>
+      <p>Being in Beijing doesn’t make this a Chinese project, and it isn’t aimed at any one country. The archive covers writers from every continent, the numbers we chart come from all over the world, and the people who read us and write to us are spread across it. Marxism was international from the start. The class it was written for doesn’t stop at borders, so neither do we.</p>
+      <p>We aren’t the only ones doing the work. Other people translate texts, type up old scans, check our figures, fix our code, help with the films and tell us when a draft is bad. None of them is named anywhere on the site, and they won’t be. Part of the reason is safety: in plenty of places, being known as a communist can cost you a job, a visa or worse. Part of it is how the communist left has always worked. Its papers went out unsigned, because the ideas were meant to belong to the movement, not to whoever happened to write them down. We like that rule, and it applies to us too.</p>
+      <p>If you’d like to help, get in touch through any of the links at the bottom of this page. We won’t ask who you are.</p>
+    </div>
   </section>
   <section class="dk-sec ab-wrap">
-    {sec_head('I', 'What we stand for', 'Where we stand.', RED)}
+    {sec_head('II', 'What we stand for', 'Where we stand.', RED)}
     <div class="ab-grid">{cards}</div>
     <div class="ab-prose">
-      <p>Communism is a classless, stateless world society. It cannot be built in one country or reached step by step through reforms. It comes through the international revolution of the working class, led by its party on a programme that does not change. The International Proletarian Republic at the end of the atlas is our picture of that outcome.</p>
+      <p>By communism we mean a world society without classes or a state. You can’t build it in one country, and you can’t get there one reform at a time. It comes out of an international revolution of the working class, led by its party, on a programme that stays the same. The International Proletarian Republic at the end of the atlas is our attempt to picture it.</p>
     </div>
   </section>
   <section class="dk-sec ab-wrap">
-    {sec_head('II', 'Why the archive holds everyone', 'Reading the whole movement, including the currents we oppose.', '#4DA3FF')}
+    {sec_head('III', 'Why the archive has everyone in it', 'Including the people we disagree with.', '#4DA3FF')}
     <div class="ab-prose">
-      <p>The archive hosts Lenin, Trotsky, Luxemburg, Gramsci, the council communists, anarchists and the philosophers who came before Marx, alongside the communist left. You can't understand the movement without reading all of it, and you can't judge a position without reading what was actually written.</p>
-      <p>Hosting a text doesn't mean we agree with it. Texts are given whole, in date order, with no commentary from us. Where a work is still in copyright we host it with permission, or link to where it's published.</p>
+      <p>Next to the communist left you’ll find Lenin, Trotsky, Luxemburg, Gramsci, the council communists, the anarchists, and the philosophers Marx read before he wrote anything. There’s no way to understand the movement from half of it, and no fair way to argue with someone without reading what they actually said.</p>
+      <p>So a text being here doesn’t mean we agree with it. Everything is given whole, in date order, without notes from us telling you what to think. If a work is still in copyright, we either have permission to host it or we link to wherever it’s published.</p>
     </div>
   </section>
   <section class="dk-sec ab-wrap">
-    {sec_head('III', 'How it looks', 'The three sources of the design.', '#F2C14E')}
+    {sec_head('IV', 'How it looks', 'Where the design comes from.', '#F2C14E')}
     <div class="ab-look">
-      <figure><div class="sw sw-poster" aria-hidden="true"><i></i><i></i><i></i></div><figcaption><b>Soviet constructivism</b><span>Flat red, black and white, big type, and the poster as agitation, from the ROSTA windows to Lissitzky and Klutsis. It was design meant to be printed cheaply and read from across the street.</span></figcaption></figure>
-      <figure><div class="sw sw-pulsar" aria-hidden="true"><img src="/assets/pulsar.svg" alt=""></div><figcaption><b>The space age</b><span>The pulsar map is taken from the plaques that flew on Pioneer 10 and 11 in 1972 and 1973, a message for anyone who can read physics. The globe and emblems borrow from 1960s internationalist broadcasting. The theory was always meant for the whole world.</span></figcaption></figure>
-      <figure><div class="sw sw-cut" aria-hidden="true"><img src="/assets/emblem_globe.webp" alt=""></div><figcaption><b>Cut geometry</b><span>The T, I and A of our logo are built from flat shapes split by thin channels. The same cuts mark the corners, buttons and progress lines of the site, and Monogrid, our own font, is drawn square by square on a grid.</span></figcaption></figure>
+      <figure><div class="sw sw-poster" aria-hidden="true"><i></i><i></i><i></i></div><figcaption><b>Soviet constructivism</b><span>Flat red, black and white, huge type, posters as agitation: the ROSTA windows, Lissitzky, Klutsis. It was made to be printed cheaply and read from the other side of the street.</span></figcaption></figure>
+      <figure><div class="sw sw-pulsar" aria-hidden="true"><img src="/assets/pulsar.svg" alt=""></div><figcaption><b>The space age</b><span>The pulsar map comes from the plaques sent out on Pioneer 10 and 11 in 1972 and 1973, addressed to anyone out there who reads physics. The globe and the emblems borrow from 1960s internationalist broadcasting. We liked the idea of a message for the whole planet.</span></figcaption></figure>
+      <figure><div class="sw sw-cut" aria-hidden="true"><img src="/assets/emblem_globe.webp" alt=""></div><figcaption><b>Cut geometry</b><span>The T, I and A in the logo are flat shapes split by thin channels. You’ll see the same cuts on the corners, buttons and progress lines, and our font, Monogrid, is drawn one square at a time on a grid.</span></figcaption></figure>
     </div>
-    <div class="ab-prose"><p>The background is as black as a screen allows, so that the red reads as a signal.</p></div>
+    <div class="ab-prose"><p>The background is as black as a screen will go, so the red jumps out.</p></div>
   </section>
   <section class="dk-sec ab-wrap" id="reading-list">
-    {sec_head('IV', 'A communist-left reading list', 'Where to start with Bordiga and the Italian left, in the order we would read them.', RED)}
+    {sec_head('V', 'A communist-left reading list', 'Where we’d start with Bordiga and the Italian left, in the order we’d read them.', RED)}
     {left_list_html(byslug or dict())}
-    <div class="ab-prose"><p>After those, read <a href="/archive/damen/">Onorato Damen</a>, who co-founded the Internationalist Communist Party in 1943, and Herman Gorter's <a href="/archive/gorter/">Open Letter to Comrade Lenin</a> of 1920.</p></div>
+    <div class="ab-prose"><p>Once you’ve done those, try <a href="/archive/damen/">Onorato Damen</a>, one of the founders of the Internationalist Communist Party in 1943, and Herman Gorter’s <a href="/archive/gorter/">Open Letter to Comrade Lenin</a> from 1920.</p></div>
   </section>
   <section class="dk-sec ab-wrap">
-    {sec_head('V', 'Elsewhere', 'Videos, posts and written dispatches.', RED)}
+    {sec_head('VI', 'Elsewhere', 'Videos, posts and longer writing.', RED)}
     <div class="ab-links"><a class="dk-btn" href="/archive/">Open the archive</a><a class="dk-btn alt" href="{SUBSTACK}/" target="_blank" rel="noopener">Substack ↗</a><a class="dk-btn alt" href="https://www.youtube.com/@Invariance_Tech" target="_blank" rel="noopener">YouTube ↗</a><a class="dk-btn alt" href="https://x.com/Invariance_Tech" target="_blank" rel="noopener">X ↗</a></div>
   </section>
 </div>"""
