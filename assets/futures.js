@@ -11,6 +11,10 @@
      elevator   a space elevator: tether, station, counterweight, climber, and the taper each material needs
      tokamak    ITER's tokamak, cut away, with a 0-D model of its fusion power
      grid       a world grid: deserts and windy seas feeding the night side through HVDC
+     venus      a floating city in the clouds of Venus, held up by the air it breathes
+     moon       a Moon base and the electric track that throws its cargo into space
+     sahara     desalinated seawater, pumped inland to green the Sahara
+     rail       a high-speed rail network joining every inhabited continent but Australia
    Without WebGL2 the figure shows its still. Reduced motion slows everything to a crawl. */
 (function () {
   'use strict';
@@ -777,6 +781,263 @@
     }
   };
   function dot3(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+
+  // ---------------------------------------------------------------- a floating city on Venus
+  // The atmosphere after the Venus International Reference Atmosphere (VIRA), rounded: altitude km, temperature K, pressure bar.
+  var VIRA = [[40, 417.6, 3.501], [42, 403.5, 2.836], [44, 388.2, 2.274], [46, 372.2, 1.800], [48, 357.6, 1.406], [50, 350.5, 1.066], [52, 341.2, 0.798], [54, 320.4, 0.588],
+              [56, 299.9, 0.424], [58, 278.9, 0.299], [60, 262.8, 0.236], [62, 254.0, 0.180], [64, 248.0, 0.135], [66, 241.0, 0.098], [68, 235.0, 0.070], [70, 229.8, 0.037]];
+  var VWIND = [[40, 40], [50, 60], [60, 90], [70, 100]];   // the super-rotating wind, m/s, roughly
+  function interp(tab, x, col) { if (x <= tab[0][0]) return tab[0][col]; for (var i = 1; i < tab.length; i++) if (x <= tab[i][0]) { var a = tab[i - 1], b = tab[i], f = (x - a[0]) / (b[0] - a[0]); return a[col] + (b[col] - a[col]) * f; } return tab[tab.length - 1][col]; }
+  function venus(v) {
+    var T = interp(VIRA, v.alt, 1), P = interp(VIRA, v.alt, 2) * 1e5, rhoC = P * 0.04401 / (8.314 * T), rhoA = P * 0.02897 / (8.314 * T), lift = rhoC - rhoA;
+    var V = v.mass * 1e6 / lift, R = Math.cbrt(3 * V / (4 * Math.PI)), u = interp(VWIND, v.alt, 1);
+    return { T: T, P: P, lift: lift, V: V, R: R, u: u, lap: 2 * Math.PI * (6051.8 + v.alt) * 1000 / u / 86400 };
+  }
+  S.venus = {
+    cam: { yaw: 0.6, pitch: 0.12, dist: 5.2, min: 2.4, max: 14 },
+    read: ['Altitude', 'Outside', 'Air inside lifts', 'Envelope needed', 'People, at 50 t each', 'Wind', 'Once round Venus'],
+    ctl: [{ type: 'range', key: 'alt', label: 'Altitude', min: 40, max: 70, step: 0.5, value: 54, fmt: function (v) { return v.toFixed(1) + ' km'; } },
+          { type: 'range', key: 'mass', label: 'Mass to float', min: 10, max: 1000, step: 10, value: 100, fmt: function (v) { return fmtBig(v * 1000) + ' t'; } },
+          { type: 'range', key: 'spd', label: 'Time', min: 0, max: 4, step: 0.05, value: 1, fmt: function (v) { return v.toFixed(2) + '×'; } },
+          { type: 'toggle', key: 'lab', label: 'Labels', value: true }],
+    frag: COMMON + 'uniform float alt, rad;\n' +
+      'float env(vec3 p){ vec3 q = p / vec3(rad, rad * 0.82, rad); return (length(q) - 1.0) * rad * 0.82; }\n' +
+      'float deck(vec3 p){ vec3 q = p - vec3(0.0, -rad * 0.82 - 0.32, 0.0); float d = max(length(q.xz) - rad * 0.55, abs(q.y) - 0.07);\n' +
+      '  for (int i = 0; i < 5; i++){ float a = float(i) * 1.2566; vec3 c = vec3(cos(a), 0.0, sin(a)) * rad * 0.32; d = min(d, length(q - c - vec3(0.0, 0.05, 0.0)) - 0.16 * rad); }\n' +
+      '  d = min(d, length(q - vec3(0.0, 0.08, 0.0)) - 0.24 * rad);\n' +
+      '  float teth = 1e3; for (int i = 0; i < 8; i++){ float a = float(i) * 0.7854; vec2 c = vec2(cos(a), sin(a)) * rad * 0.5; teth = min(teth, max(length(p.xz - c) - 0.012, abs(p.y + rad * 0.82 * 0.6) - rad * 0.3)); }\n' +
+      '  return min(d, teth); }\n' +
+      'float map(vec3 p){ return min(env(p), deck(p)); }\n' +
+      'vec3 nrm(vec3 p){ vec2 e = vec2(0.003, 0.0); return normalize(vec3(map(p + e.xyy) - map(p - e.xyy), map(p + e.yxy) - map(p - e.yxy), map(p + e.yyx) - map(p - e.yyx))); }\n' +
+      'void main(){ vec3 rd = rayDir(gl_FragCoord.xy), ro = cam; vec3 L = normalize(vec3(0.5, 0.55, -0.4));\n' +
+      '  float hi = (alt - 40.0) / 30.0;\n' +
+      '  vec3 sky = mix(vec3(0.42, 0.24, 0.08), vec3(0.85, 0.6, 0.3), clamp(rd.y * 1.2 + 0.35, 0.0, 1.0)); sky = mix(sky * 0.55, sky, hi);\n' +
+      '  sky += vec3(1.0, 0.85, 0.55) * pow(max(dot(rd, L), 0.0), 18.0) * (0.3 + 0.9 * hi) + vec3(1.0, 0.95, 0.8) * pow(max(dot(rd, L), 0.0), 400.0) * hi * 3.0;\n' +
+      '  vec3 col = sky;\n' +
+      // the cloud deck below, streaming past in the super-rotation
+      '  float yc = -3.2 - hi * 4.0; if (rd.y < 0.0) { float tc = (yc - ro.y) / rd.y; vec3 p = ro + rd * tc; vec3 q = vec3(p.x * 0.18 + t * 0.6, 0.0, p.z * 0.18);\n' +
+      '    float c = fbm(q + fbm3(q * 0.5) * 1.5); vec3 cc = mix(vec3(0.38, 0.22, 0.08), vec3(1.0, 0.82, 0.5), smoothstep(0.3, 0.75, c)) * (0.5 + 0.5 * hi);\n' +
+      '    col = mix(cc, sky, 1.0 - exp(-tc * (0.012 + 0.02 * (1.0 - hi)))); }\n' +
+      '  float tt = 0.0, hit = -1.0; for (int i = 0; i < 90; i++){ vec3 p = ro + rd * tt; float d = map(p); if (d < 0.002) { hit = tt; break; } tt += d; if (tt > 40.0) break; }\n' +
+      '  if (hit > 0.0) { vec3 p = ro + rd * hit, n = nrm(p); float isEnv = step(env(p), deck(p) + 0.001);\n' +
+      '    float gore = smoothstep(0.96, 1.0, abs(cos(atan(p.z, p.x) * 12.0))) * 0.25 + smoothstep(0.97, 1.0, abs(cos(p.y / rad * 9.0))) * 0.12;\n' +
+      '    vec3 base = mix(vec3(0.5, 0.42, 0.33), vec3(0.88, 0.86, 0.8) * (1.0 - gore), isEnv);\n' +
+      '    base = mix(base, vec3(0.05, 0.08, 0.16), isEnv * step(0.55, p.y / (rad * 0.82)) * step(0.6, fract(atan(p.z, p.x) * 3.0)));\n' +   // solar film on the crown
+      '    float dif = max(dot(n, L), 0.0), amb = 0.35 + 0.25 * n.y;\n' +
+      '    vec3 c = base * (dif * vec3(1.0, 0.86, 0.62) * 1.1 + amb * vec3(0.6, 0.45, 0.25)) + vec3(1.0, 0.8, 0.5) * pow(max(dot(reflect(rd, n), L), 0.0), 30.0) * 0.4 * isEnv;\n' +
+      '    float win = (1.0 - isEnv) * step(0.5, fract(p.x * 14.0 + p.z * 9.0)) * step(abs(n.y), 0.6); c += vec3(1.0, 0.75, 0.4) * win * 0.35;\n' +
+      '    col = mix(c, sky, 1.0 - exp(-hit * 0.015)); }\n' +
+      '  col = mix(col, vec3(0.8, 0.6, 0.32), (1.0 - hi) * 0.12);\n' +   // the haze thickens lower down
+      '  o = vec4(tone(col * 0.9), 1.0); }',
+    uniforms: function (gl, P) { var v = this._v; if (!v) return; var r = venus(v); gl.uniform1f(P.u('rad'), Math.max(0.35, Math.min(3.2, r.R / 340))); },
+    tick: function (v) {
+      this._v = v; var r = venus(v);
+      return { 'Altitude': v.alt.toFixed(1) + ' km', 'Outside': (r.T - 273.15).toFixed(0) + ' °C, ' + (r.P / 1e5).toFixed(2) + ' bar' + (Math.abs(r.T - 293) < 15 && Math.abs(r.P / 1e5 - 1) < 0.5 ? ' (much like Earth)' : ''),
+               'Air inside lifts': r.lift.toFixed(2) + ' kg per m³', 'Envelope needed': fmtBig(r.V) + ' m³: a ball ' + Math.round(2 * r.R) + ' m across',
+               'People, at 50 t each': fmtBig(v.mass * 1000 / 50), 'Wind': r.u.toFixed(0) + ' m/s', 'Once round Venus': r.lap.toFixed(1) + ' Earth days' };
+    },
+    labels: function (v) {
+      var rad = Math.max(0.35, Math.min(3.2, venus(v).R / 340));
+      return [{ p: [rad * 0.72, rad * 0.5, 0], t: 'Envelope', s: 'filled with ordinary air: on Venus, breathable air is a lifting gas', red: true },
+              { p: [0, rad * 0.82 * 0.9, -rad * 0.3], t: 'Solar film', s: 'sunlight above the clouds: about 2,600 W/m² at the top', small: true },
+              { p: [rad * 0.55, -rad * 0.82 - 0.32, 0], t: 'The town', s: 'a shirt-sleeve deck under the envelope', small: true },
+              { p: [3.5, -3.2 - (v.alt - 40) / 30 * 4.0, 2.5], t: 'Clouds of sulphuric acid', s: 'the deck drifts west with the wind', small: true }];
+    }
+  };
+
+  // ---------------------------------------------------------------- a Moon base and its electric launch track
+  var GM_MOON = 4.9048695e12, R_MOON = 1737400;
+  function driver(v) {
+    var a = v.acc * 9.80665, L = v.len * 1000, vx = Math.sqrt(2 * a * L), tt = vx / a, vo = Math.sqrt(GM_MOON / R_MOON), ve = Math.sqrt(2 * GM_MOON / R_MOON);
+    var e = 0.5 * vx * vx, eGrid = e / 0.8;   // the electric drive at 80% efficiency
+    return { a: a, v: vx, t: tt, vo: vo, ve: ve, e: e, eg: eGrid, P: eGrid * v.cargo * 1000 / 3.156e7 };
+  }
+  S.moon = {
+    cam: { yaw: 0.35, pitch: 0.19, dist: 11, min: 4, max: 40 },
+    read: ['Exit speed', 'Time on the track', 'Where it goes', 'Energy per kilogram', 'Average power for the cargo', 'Payload feels'],
+    ctl: [{ type: 'range', key: 'len', label: 'Track length', min: 1, max: 20, step: 0.1, value: 10, fmt: function (v) { return v.toFixed(1) + ' km'; } },
+          { type: 'range', key: 'acc', label: 'Acceleration', min: 3, max: 100, step: 1, value: 30, fmt: function (v) { return v + ' g'; } },
+          { type: 'range', key: 'cargo', label: 'Cargo a year', min: 1000, max: 1000000, step: 1000, value: 100000, fmt: function (v) { return fmtBig(v) + ' t'; } },
+          { type: 'range', key: 'spd', label: 'Time', min: 0, max: 4, step: 0.05, value: 1, fmt: function (v) { return v.toFixed(2) + '×'; } },
+          { type: 'toggle', key: 'lab', label: 'Labels', value: true }],
+    N: 400,
+    frag: COMMON + 'uniform float len;\n' +
+      'float hgt(vec2 p){ float h = 0.25 * fbm3(vec3(p * 0.08, 1.0)) + 0.04 * noise(vec3(p * 1.3, 2.0));\n' +
+      '  for (int i = 0; i < 6; i++){ vec2 c = vec2(h1(float(i) * 7.1) - 0.5, h1(float(i) * 3.3) - 0.5) * 60.0; float r = 1.0 + 4.0 * h1(float(i) * 5.7); float d = length(p - c) / r;\n' +
+      '    h += (d < 1.0 ? (d * d - 1.0) * 0.35 * r * 0.15 : 0.0) + 0.12 * r * 0.15 * exp(-pow((d - 1.0) * 5.0, 2.0)); }\n' +
+      '  return h * smoothstep(0.3, 2.0, abs(p.y)); }\n' +
+      'float track(vec3 p){ float hl = len * 0.5; vec3 q = p - vec3(0.0, 0.18, 0.0); float d = max(max(abs(q.x) - hl, abs(q.y) - 0.035), abs(q.z) - 0.06);\n' +
+      '  float pyl = max(max(abs(mod(q.x + 0.25, 0.5) - 0.25) - 0.02, abs(q.z) - 0.02), max(abs(q.y + 0.1) - 0.1, abs(q.x) - hl)); return min(d, pyl); }\n' +
+      'float domes(vec3 p){ float d = 1e3; for (int i = 0; i < 4; i++){ vec3 c = vec3(-len * 0.5 - 1.2 + float(i) * 0.7, 0.0, 1.0 + float(i - (i / 2) * 2) * 0.8); d = min(d, length(p - c) - 0.35); }\n' +
+      '  d = min(d, max(length(p.xz - vec2(-len * 0.5 - 0.6, -1.0)) - 0.6, abs(p.y) - 0.04)); return d; }\n' +   // a landing pad
+      'float map(vec3 p){ return min(min(p.y - hgt(p.xz), track(p)), domes(p)); }\n' +
+      'vec3 nrm(vec3 p){ vec2 e = vec2(0.004, 0.0); return normalize(vec3(map(p + e.xyy) - map(p - e.xyy), map(p + e.yxy) - map(p - e.yxy), map(p + e.yyx) - map(p - e.yyx))); }\n' +
+      'void main(){ vec3 rd = rayDir(gl_FragCoord.xy), ro = cam; vec3 L = normalize(vec3(0.8, 0.16, 0.25)); vec3 E = normalize(vec3(-0.5, 0.18, -0.85));\n' +
+      '  vec3 col = vec3(stars(rd) * 0.8); float ed = acos(clamp(dot(rd, E), -1.0, 1.0));\n' +
+      '  if (ed < 0.0166) { vec3 n = normalize(vec3((rd - E * dot(rd, E)) / 0.0166) + E * sqrt(max(0.0, 1.0 - pow(ed / 0.0166, 2.0)))); float lm = step(0.55, fbm3(n * 4.0));\n' +
+      '    col = (mix(vec3(0.05, 0.15, 0.4), vec3(0.3, 0.32, 0.2), lm) + vec3(0.9) * smoothstep(0.55, 0.7, fbm3(n * 6.0 + 3.0))) * (0.15 + max(dot(n, L), 0.0)); }\n' +
+      '  float tt = 0.0, hit = -1.0; for (int i = 0; i < 140; i++){ vec3 p = ro + rd * tt; float d = map(p); if (d < 0.002 * tt) { hit = tt; break; } tt += d * 0.7; if (tt > 120.0) break; }\n' +
+      '  if (hit > 0.0) { vec3 p = ro + rd * hit, n = nrm(p); float dif = max(dot(n, L), 0.0);\n' +
+      '    float sh = 1.0; float s = 0.05; for (int i = 0; i < 24; i++){ float d = map(p + L * s); sh = min(sh, 12.0 * d / s); s += clamp(d, 0.05, 1.0); if (sh < 0.01 || s > 20.0) break; } sh = clamp(sh, 0.0, 1.0);\n' +
+      '    float kt = step(track(p), 0.003), kd = step(domes(p), 0.003);\n' +
+      '    vec3 base = vec3(0.2, 0.195, 0.19) * (0.7 + 0.6 * noise(p * 6.0));\n' +
+      '    base = mix(base, vec3(0.55, 0.57, 0.62) * (0.6 + 0.4 * step(0.5, fract(p.x * 8.0))), kt);\n' +   // the coils along the track
+      '    base = mix(base, vec3(0.85, 0.84, 0.8), kd);\n' +
+      '    col = base * (dif * sh * 1.9 + 0.012);\n' +
+      '    col += vec3(1.0, 0.65, 0.3) * kd * step(0.85, fract(atan(p.z - 1.0, p.x) * 6.0)) * step(0.02, p.y) * step(p.y, 0.12) * 0.6; }\n' +   // windows
+      '  o = vec4(tone(col * 1.15), 1.0); }',
+    vert: VPTS + 'uniform float N, len, acc, spd;\n' +
+      'void main(){ float id = float(gl_VertexID); float a = acc * 9.80665e-3, hl = len * 0.5; float ve = sqrt(2.0 * a * len), te = ve / a;\n' +   // km and seconds
+      '  float per = 2.0, tau = mod(t - id * per, N * per);\n' +   // one launch every two seconds
+      '  float x, y = 0.18; if (tau < te) x = -hl + 0.5 * a * tau * tau; else { float d = ve * (tau - te); x = hl + d; y += d * d / (2.0 * 1737.4) * 25.0; }\n' +   // the ground curving away, drawn 25 times higher
+      '  if (x > 160.0) { gl_Position = vec4(2, 2, 2, 1); gl_PointSize = 0.0; vC = vec4(0); return; }\n' +
+      '  if (!place(vec3(x, y, 0.0), 6.0)) { vC = vec4(0); return; } vC = vec4(1.0, 0.35, 0.25, tau < te ? 1.0 : 0.85); }',
+    tick: function (v) {
+      var r = driver(v), fate = r.v < r.vo ? ['falls back to the Moon', true] : r.v < r.ve ? 'lunar orbit (needs a kick to circularise)' : 'escapes the Moon: on to Earth orbit or L5';
+      var kwh = r.e / 3.6e6;
+      return { 'Exit speed': (r.v / 1000).toFixed(2) + ' km/s (orbit ' + (r.vo / 1000).toFixed(2) + ', escape ' + (r.ve / 1000).toFixed(2) + ')', 'Time on the track': r.t.toFixed(1) + ' s', 'Where it goes': fate,
+               'Energy per kilogram': kwh.toFixed(2) + ' kWh, ' + (r.eg / 3.6e6).toFixed(2) + ' from the grid', 'Average power for the cargo': fmtSI(r.P, 'W'), 'Payload feels': v.acc + ' g: ore and water, not people' };
+    },
+    labels: function (v) {
+      var hl = v.len / 2, r = driver(v);
+      return [{ p: [0, 0.25, 0], t: 'Mass driver', s: v.len.toFixed(1) + ' km of coils: a linear motor, powered by sunlight', red: true },
+              { p: [-hl - 1.0, 0.4, 1.4], t: 'The base', s: 'pressurised domes under regolith', small: true },
+              { p: [-hl - 0.6, 0.05, -1.0], t: 'Landing pad', small: true },
+              { p: [hl + 20, 0.18 + 400 / (2 * 1737.4) * 25, 0], t: 'Payloads', s: (r.v / 1000).toFixed(2) + ' km/s, one every two seconds', small: true },
+              { p: [-0.5 * 180, 0.18 * 180, -0.85 * 180], t: 'Earth', s: 'about 2° across, as it really looks from the Moon', small: true }];
+    }
+  };
+
+  // ---------------------------------------------------------------- greening the Sahara with desalinated water
+  var DESAL = [['Tarfaya', 27.9, -12.9], ['Nouadhibou', 20.9, -17.0], ['Gabès', 33.9, 10.1], ['Benghazi', 32.1, 20.1], ['Marsa Matruh', 31.35, 27.2], ['Hurghada', 27.2, 33.8], ['Port Sudan', 19.6, 37.2]];
+  var OASES = [[25.5, -9.0], [21.5, -12.0], [27.0, 5.5], [24.5, 9.5], [25.0, 17.5], [24.2, 23.3], [24.0, 28.5], [21.0, 33.0], [18.5, 30.0], [17.5, 8.5]];
+  var PIPES = [[0, 0], [1, 1], [0, 2], [2, 3], [2, 2], [3, 4], [3, 5], [4, 6], [5, 7], [6, 8], [2, 9]];   // [plant, oasis]
+  var SAHARA_KM2 = 9.2e6, NILE_KM3 = 84, DESAL_KM3 = 36;
+  function sahara(v) {
+    var m3 = v.water * 1e9, kwhDesal = m3 * v.kwh, kwhPump = m3 * (1000 * 9.81 * 400 / 0.8 / 3.6e6 + 0.1 * v.dist / 100);   // lift to 400 m at 80%, plus friction at 0.1 kWh/m³ per 100 km (assumed)
+    var twh = (kwhDesal + kwhPump) / 1e9, km2 = m3 / 1.0 / 1e6;   // irrigated at one metre of water a year
+    return { twh: twh, gw: twh * 1000 / 8766, km2: km2, frac: km2 / SAHARA_KM2, solar: twh * 1e9 / 220 / 1e6, co2: km2 * 100 * 5.5 };
+  }
+  S.sahara = {
+    cam: { yaw: -2.88, pitch: 0.38, dist: 2.05, min: 1.35, max: 6 },
+    read: ['Water', 'Land made green', 'Electricity for it', 'Solar land to make it', 'Carbon drawn down', 'Against today'],
+    ctl: [{ type: 'range', key: 'water', label: 'Desalinated water', min: 5, max: 1500, step: 5, value: 200, fmt: function (v) { return v + ' km³ a year'; } },
+          { type: 'range', key: 'kwh', label: 'Desalination energy', min: 2.5, max: 6, step: 0.1, value: 3.5, fmt: function (v) { return v.toFixed(1) + ' kWh/m³'; } },
+          { type: 'range', key: 'dist', label: 'Pipe length', min: 100, max: 1500, step: 50, value: 700, fmt: function (v) { return v + ' km'; } },
+          { type: 'range', key: 'spd', label: 'Time', min: 0, max: 4, step: 0.05, value: 1, fmt: function (v) { return v.toFixed(2) + '×'; } },
+          { type: 'toggle', key: 'lab', label: 'Labels', value: true }],
+    tex: '/assets/futures/land.png', N: PIPES.length * 80,
+    frag: COMMON + 'uniform sampler2D land; uniform vec3 oz[10], dz[7]; uniform float grr, gsh;\n' +
+      'void main(){ vec3 rd = rayDir(gl_FragCoord.xy), ro = cam; vec3 L = normalize(vec3(0.35, 0.55, -0.75));\n' +
+      '  vec3 col = stars(rd) * vec3(0.85, 0.9, 1.0); vec2 h = sph(ro, rd, vec3(0), 1.0); float b = dot(-ro, rd), d = length(ro + rd * max(b, 0.0));\n' +
+      '  if (h.x > 0.0) { vec3 n = normalize(ro + rd * h.x); float lat = asin(clamp(n.y, -1.0, 1.0)), lon = atan(-n.x, -n.z), la = degrees(lat), lo = degrees(lon);\n' +
+      '    float lm = smoothstep(0.4, 0.6, texture(land, vec2(0.5 + lon / 6.2832, 0.5 - lat / 3.1416)).r); float dif = max(dot(n, L), 0.0), al = abs(lat) / 1.5708;\n' +
+      '    float des = smoothstep(0.08, 0.16, al) * smoothstep(0.42, 0.3, al);\n' +
+      '    vec3 ground = mix(vec3(0.12, 0.25, 0.1), vec3(0.72, 0.55, 0.33) * (0.85 + 0.3 * fbm3(n * 30.0)), des * smoothstep(0.35, 0.6, fbm3(n * 4.0 + 2.0) + 0.3 * des));\n' +
+      '    float g = 0.0; for (int i = 0; i < 10; i++){ float k = length(n - oz[i]); g = max(g, smoothstep(grr * (1.1 + 0.5 * fbm3(n * 60.0)), grr * 0.5, k)); }\n' +   // green round each oasis
+      '    for (int i = 0; i < 7; i++){ float k = length(n - dz[i]); g = max(g, smoothstep(grr * 0.9, grr * 0.3, k)); }\n' +
+      '    float sahel = smoothstep(2.5 * gsh, 0.0, abs(la - 14.5)) * step(-17.0, lo) * step(lo, 40.0) * gsh * smoothstep(0.35, 0.55, fbm3(n * 40.0));\n' +   // and along the Sahel, a green wall
+      '    g = max(g, sahel) * lm * step(-18.0, lo) * step(lo, 40.0) * step(12.0, la) * step(la, 34.0);\n' +
+      '    ground = mix(ground, vec3(0.08, 0.3, 0.07) * (0.8 + 0.4 * fbm3(n * 80.0)), g * 0.9);\n' +
+      '    vec3 sea = vec3(0.01, 0.05, 0.13) * (0.05 + dif) + vec3(1.0, 0.92, 0.8) * pow(max(dot(n, normalize(L - rd)), 0.0), 140.0) * dif * 0.8;\n' +
+      '    vec3 c = mix(sea, ground * (0.05 + dif), lm); c = mix(c, vec3(0.9) * (0.06 + dif), smoothstep(0.76, 0.82, al) * lm);\n' +
+      '    for (int i = 0; i < 7; i++){ float k = smoothstep(0.012, 0.007, length(n - dz[i])); c = mix(c, vec3(0.4, 0.8, 1.0), k); }\n' +   // the desalination plants
+      '    c += vec3(0.3, 0.55, 1.0) * pow(1.0 - max(dot(n, -rd), 0.0), 3.0) * (0.2 + dif) * 0.8; col = c; }\n' +
+      '  if (b > 0.0 && d > 1.0) col += vec3(0.3, 0.55, 1.0) * exp(-(d - 1.0) * 26.0) * 0.8 * max(dot(normalize(ro + rd * b), L) + 0.3, 0.0);\n' +
+      '  o = vec4(tone(col * 1.1), 1.0); }',
+    vert: VPTS + 'uniform vec3 aS[' + PIPES.length + '], aD[' + PIPES.length + ']; uniform float flow;\n' +
+      'void main(){ int id = gl_VertexID; int k = id / 80; float i = float(id - k * 80);\n' +
+      '  vec3 a = aS[k], b = aD[k]; float om = acos(clamp(dot(a, b), -1.0, 1.0)); float s = fract(i / 80.0 + t * 0.05 / max(om, 0.05));\n' +
+      '  vec3 p = (sin((1.0 - s) * om) * a + sin(s * om) * b) / max(sin(om), 1e-4); p *= 1.002;\n' +
+      '  vec3 dd = p - cam; float th = sphHit(cam, normalize(dd), vec3(0), 0.998); if (th > 0.0 && th < length(dd) - 0.003) { gl_Position = vec4(2, 2, 2, 1); gl_PointSize = 0.0; vC = vec4(0); return; }\n' +
+      '  if (!place(p, 3.0 + 4.0 * flow)) { vC = vec4(0); return; } vC = vec4(0.35, 0.8, 1.0, 0.8); }',
+    uniforms: function (gl, P) {
+      var v = this._v; if (!v) return; var r = sahara(v);
+      var oz = [], dz = []; OASES.forEach(function (o) { oz.push.apply(oz, ll(o[0], o[1])); }); DESAL.forEach(function (o) { dz.push.apply(dz, ll(o[1], o[2])); });
+      gl.uniform3fv(P.u('oz'), oz); gl.uniform3fv(P.u('dz'), dz);
+      var each = r.km2 * 0.7 / (OASES.length + DESAL.length * 0.5); gl.uniform1f(P.u('grr'), Math.sqrt(each / Math.PI) / 6371 * 2.5);   // radius of each green patch (drawn 2.5 times wider, so it shows)
+      gl.uniform1f(P.u('gsh'), Math.min(1, r.km2 * 0.3 / 3e5));
+    },
+    qUniforms: function (gl, Q) {
+      var S_ = [], D_ = []; PIPES.forEach(function (pp) { var a = DESAL[pp[0]], o = OASES[pp[1]]; S_.push.apply(S_, ll(a[1], a[2])); D_.push.apply(D_, ll(o[0], o[1])); });
+      gl.uniform3fv(Q.u('aS'), S_); gl.uniform3fv(Q.u('aD'), D_); gl.uniform1f(Q.u('flow'), Math.min(1, (this._v ? this._v.water : 200) / 600));
+    },
+    tick: function (v) {
+      this._v = v; var r = sahara(v);
+      return { 'Water': v.water + ' km³ a year: ' + (v.water / NILE_KM3).toFixed(1) + ' Niles', 'Land made green': fmtBig(r.km2) + ' km², ' + (100 * r.frac).toFixed(1) + '% of the Sahara',
+               'Electricity for it': fmtBig(r.twh) + ' TWh a year (' + fmtBig(r.gw) + ' GW)', 'Solar land to make it': fmtBig(r.solar) + ' km² of desert',
+               'Carbon drawn down': fmtBig(r.co2 / 1e6) + ' million t CO₂ a year, once the trees grow', 'Against today': (v.water / DESAL_KM3).toFixed(1) + '× all the world’s desalination' };
+    },
+    labels: function (v) {
+      var out = [];
+      [0, 2, 4, 6].forEach(function (i) { var d = DESAL[i]; out.push({ p: ll(d[1], d[2]), t: d[0], s: 'desalination, solar powered', surf: true, small: true }); });
+      out.push({ p: ll(24.2, 23.3), t: 'Kufra', s: 'oasis farms here already pump fossil water', surf: true, red: true, small: true });
+      out.push({ p: ll(14.5, 0), t: 'The Sahel', s: 'a green wall against the desert', surf: true, small: true });
+      out.push({ p: ll(30.0, 31.2), t: 'The Nile', s: NILE_KM3 + ' km³ a year at Aswan', surf: true, small: true });
+      return out;
+    }
+  };
+
+  // ---------------------------------------------------------------- a world high-speed rail network
+  var CITY = { lis: ['Lisbon', 38.72, -9.14], mad: ['Madrid', 40.42, -3.7], par: ['Paris', 48.86, 2.35], lon: ['London', 51.51, -0.13], ber: ['Berlin', 52.52, 13.4], war: ['Warsaw', 52.23, 21.01], mos: ['Moscow', 55.76, 37.62],
+    eka: ['Yekaterinburg', 56.84, 60.6], nov: ['Novosibirsk', 55.03, 82.92], irk: ['Irkutsk', 52.29, 104.28], bei: ['Beijing', 39.9, 116.4], sha: ['Shanghai', 31.23, 121.47], can: ['Guangzhou', 23.13, 113.26],
+    han: ['Hanoi', 21.03, 105.85], bkk: ['Bangkok', 13.76, 100.5], kul: ['Kuala Lumpur', 3.14, 101.69], sin: ['Singapore', 1.35, 103.82], vie: ['Vienna', 48.21, 16.37], ist: ['Istanbul', 41.01, 28.98],
+    ank: ['Ankara', 39.93, 32.86], teh: ['Tehran', 35.69, 51.39], del: ['Delhi', 28.61, 77.21], kol: ['Kolkata', 22.57, 88.36], kun: ['Kunming', 25.04, 102.71], dam: ['Damascus', 33.51, 36.29],
+    cai: ['Cairo', 30.04, 31.24], kha: ['Khartoum', 15.5, 32.56], add: ['Addis Ababa', 9.03, 38.74], nai: ['Nairobi', -1.29, 36.82], dar: ['Dar es Salaam', -6.79, 39.21], lus: ['Lusaka', -15.39, 28.32],
+    jnb: ['Johannesburg', -26.2, 28.05], cpt: ['Cape Town', -33.92, 18.42], cas: ['Casablanca', 33.57, -7.59], dak: ['Dakar', 14.72, -17.47], abj: ['Abidjan', 5.36, -4.01], los: ['Lagos', 6.52, 3.38],
+    van: ['Vancouver', 49.28, -123.12], sfo: ['San Francisco', 37.77, -122.42], lax: ['Los Angeles', 34.05, -118.24], dal: ['Dallas', 32.78, -96.8], chi: ['Chicago', 41.88, -87.63], nyc: ['New York', 40.71, -74.01],
+    mex: ['Mexico City', 19.43, -99.13], pan: ['Panama City', 8.98, -79.52], bog: ['Bogotá', 4.71, -74.07], lim: ['Lima', -12.05, -77.04], scl: ['Santiago', -33.45, -70.67], bue: ['Buenos Aires', -34.6, -58.38], sao: ['São Paulo', -23.55, -46.63] };
+  var LINES = [['lis', 'mad', 'par', 'ber', 'war', 'mos', 'eka', 'nov', 'irk', 'bei', 'sha', 'can', 'han', 'bkk', 'kul', 'sin'], ['lon', 'par'], ['ber', 'vie', 'ist', 'ank', 'teh', 'del', 'kol', 'kun', 'can'],
+               ['ank', 'dam', 'cai', 'kha', 'add', 'nai', 'dar', 'lus', 'jnb', 'cpt'], ['mad', 'cas', 'dak', 'abj', 'los'], ['van', 'sfo', 'lax', 'dal', 'chi', 'nyc'], ['dal', 'mex', 'pan', 'bog', 'lim', 'scl', 'bue', 'sao']];
+  var SEGS = []; LINES.forEach(function (l) { for (var i = 1; i < l.length; i++) SEGS.push([l[i - 1], l[i]]); });
+  function ckm(a, b) { return gcKm(['', CITY[a][1], CITY[a][2]], ['', CITY[b][1], CITY[b][2]]) * 1.15; }   // track runs about 15% longer than the great circle
+  var NET_KM = SEGS.reduce(function (s, x) { return s + ckm(x[0], x[1]); }, 0);
+  function route(ids) { var k = 0; for (var i = 1; i < ids.length; i++) k += ckm(ids[i - 1], ids[i]); return [k, ids.length - 2]; }
+  var ROUTES = [['Lisbon to Beijing', ['lis', 'mad', 'par', 'ber', 'war', 'mos', 'eka', 'nov', 'irk', 'bei']], ['Cairo to Cape Town', ['cai', 'kha', 'add', 'nai', 'dar', 'lus', 'jnb', 'cpt']],
+                ['London to Singapore', ['lon', 'par', 'ber', 'vie', 'ist', 'ank', 'teh', 'del', 'kol', 'kun', 'can', 'han', 'bkk', 'kul', 'sin']], ['New York to Los Angeles', ['nyc', 'chi', 'dal', 'lax']]];
+  function fmtH(h) { var d = Math.floor(h / 24), hh = Math.round(h - d * 24); if (hh === 24) { d++; hh = 0; } return (d ? d + ' d ' : '') + hh + ' h'; }
+  S.rail = {
+    cam: { yaw: -2.09, pitch: 0.6, dist: 2.45, min: 1.5, max: 8 },
+    read: ['Network', 'Top speed', 'Lisbon to Beijing', 'Cairo to Cape Town', 'London to Singapore', 'New York to Los Angeles', 'Energy per passenger-km'],
+    ctl: [{ type: 'range', key: 'vmax', label: 'Top speed', min: 160, max: 600, step: 10, value: 350, fmt: function (v) { return v + ' km/h' + (v > 400 ? ' (maglev)' : ''); } },
+          { type: 'range', key: 'stop', label: 'Minutes at each city', min: 0, max: 30, step: 1, value: 10, fmt: function (v) { return v + ' min'; } },
+          { type: 'range', key: 'spd', label: 'Time', min: 0, max: 4, step: 0.05, value: 1, fmt: function (v) { return v.toFixed(2) + '×'; } },
+          { type: 'toggle', key: 'lab', label: 'Labels', value: true }],
+    tex: '/assets/futures/land.png', N: SEGS.length * 120,
+    frag: S.grid.frag.replace('uniform vec3 sp[13];', 'uniform vec3 sp[13]; uniform vec3 cz[' + Object.keys(CITY).length + '];')
+      .replace(/for \(int i = 0; i < 13; i\+\+\)\{[^\n]*\n/, "for (int i = 0; i < " + Object.keys(CITY).length + "; i++){ float k = smoothstep(0.012, 0.007, length(n - cz[i])); c = mix(c, vec3(1.0, 0.95, 0.85), k * 0.9); }\n"),
+    vert: VPTS + 'uniform vec3 aS[' + SEGS.length + '], aD[' + SEGS.length + ']; uniform float aL[' + SEGS.length + ']; uniform float vmax;\n' +
+      'void main(){ int id = gl_VertexID; int k = id / 120; float i = float(id - k * 120);\n' +
+      '  vec3 a = aS[k], b = aD[k]; float om = acos(clamp(dot(a, b), -1.0, 1.0)); bool train = i >= 100.0; float s;\n' +
+      '  if (train) { float j = i - 100.0; s = fract(t * vmax * 0.8 / aL[k] + floor(j / 4.0) * 0.2 + mod(j, 4.0) * 0.003 + h1(float(k) * 3.7)); }\n' +   // five trains a segment, four cars each, averaging 80% of top speed: one second is one hour
+      '  else s = i / 99.0;\n' +
+      '  vec3 p = (sin((1.0 - s) * om) * a + sin(s * om) * b) / max(sin(om), 1e-4); p *= 1.003;\n' +
+      '  vec3 dd = p - cam; float th = sphHit(cam, normalize(dd), vec3(0), 0.998); if (th > 0.0 && th < length(dd) - 0.003) { gl_Position = vec4(2, 2, 2, 1); gl_PointSize = 0.0; vC = vec4(0); return; }\n' +
+      '  if (!place(p, train ? 6.0 : 2.6)) { vC = vec4(0); return; } vC = train ? vec4(1.0, 0.95, 0.8, 1.0) : vec4(1.0, 0.25, 0.2, 0.75); }',
+    uniforms: function (gl, P, st) {
+      var Ls = ll(12, 60 + 25 * Math.sin(st.t * 0.05)); gl.uniform3fv(P.u('Ls'), Ls); this._L = Ls;
+      var sp = []; for (var i = 0; i < 13; i++) sp.push(0, 0, 0); gl.uniform3fv(P.u('sp'), sp);
+      var cz = []; Object.keys(CITY).forEach(function (k) { cz.push.apply(cz, ll(CITY[k][1], CITY[k][2])); }); gl.uniform3fv(P.u('cz'), cz);
+    },
+    qUniforms: function (gl, Q) {
+      var S_ = [], D_ = [], Lk = []; SEGS.forEach(function (s) { S_.push.apply(S_, ll(CITY[s[0]][1], CITY[s[0]][2])); D_.push.apply(D_, ll(CITY[s[1]][1], CITY[s[1]][2])); Lk.push(ckm(s[0], s[1])); });
+      gl.uniform3fv(Q.u('aS'), S_); gl.uniform3fv(Q.u('aD'), D_); gl.uniform1fv(Q.u('aL'), Lk);
+    },
+    tick: function (v) {
+      var avg = v.vmax * 0.8, out = { 'Network': fmtBig(NET_KM) + ' km, ' + Object.keys(CITY).length + ' cities', 'Top speed': v.vmax + ' km/h, averaging ' + Math.round(avg) };
+      ROUTES.forEach(function (r) { var x = route(r[1]); out[r[0]] = fmtH(x[0] / avg + x[1] * v.stop / 60) + ' (' + fmtBig(x[0]) + ' km)'; });
+      var e = 0.03 + 0.05 * Math.pow(v.vmax / 300, 2);   // kWh per passenger-km: rolling and auxiliary loads, plus air drag rising with the square of speed
+      out['Energy per passenger-km'] = e.toFixed(2) + ' kWh, against roughly 0.4 in jet fuel by air';
+      return out;
+    },
+    labels: function () {
+      var out = []; ['lis', 'bei', 'sin', 'cpt', 'nyc', 'lax', 'sao', 'del', 'mos', 'cai', 'los'].forEach(function (k, i) { out.push({ p: ll(CITY[k][1], CITY[k][2]), t: CITY[k][0], surf: true, small: true }); });
+      out.push({ p: ll(CITY.bei[1], CITY.bei[2]), t: 'Beijing', s: 'China already runs about 48,000 km of high-speed line', surf: true, red: true });
+      out.push({ p: ll(36.0, -5.6), t: 'Strait of Gibraltar', s: 'a tunnel, about 40 km', surf: true, small: true });
+      out.push({ p: ll(8.0, -77.5), t: 'Darién Gap', s: 'the one missing link in the Americas', surf: true, small: true });
+      return out;
+    }
+  };
 
   function fmtT(y) { if (y < 1 / 365.25 / 24) return Math.max(1, Math.round(y * 365.25 * 24 * 60)) + ' minutes'; if (y < 2 / 365.25) return (y * 365.25 * 24).toFixed(1) + ' hours'; if (y < 1) return Math.round(y * 365.25) + ' days'; return (y < 10 ? y.toFixed(1) : fmtBig(y)) + ' years'; }
 

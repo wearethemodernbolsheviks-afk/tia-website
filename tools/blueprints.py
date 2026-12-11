@@ -921,3 +921,192 @@ def goodwin():
 
 
 SHEETS.update({'m-prices': prices, 'm-day': workday, 'm-goodwin': goodwin})
+
+
+# ---------------------------------------------------------------- futures, set three
+VIRA = [(40, 417.6, 3.501), (44, 388.2, 2.274), (48, 357.6, 1.406), (50, 350.5, 1.066), (52, 341.2, 0.798), (54, 320.4, 0.588),
+        (56, 299.9, 0.424), (58, 278.9, 0.299), (60, 262.8, 0.236), (64, 248.0, 0.135), (70, 229.8, 0.037)]
+
+
+def venus():
+    S = Sheet('BP-11', 'A floating city on Venus', 'SCHEMATIC')
+    # --- A: the atmosphere, temperature and pressure against height
+    S.panel(30, 30, 640, 760, 'A', 'The air of Venus, 40–70 km (VIRA)')
+    gx, gy, gw, gh = 100, 90, 520, 600
+    S.line(gx, gy + gh, gx + gw, gy + gh, INK); S.line(gx, gy, gx, gy + gh, INK)
+    def Y(a): return gy + gh - (a - 40) / 30 * gh
+    def XT(T): return gx + (T - 220) / 220 * gw
+    for a in range(40, 71, 5): S.text(gx - 10, Y(a) + 4, f'{a} km', 10, DIM, 'end')
+    for T in (250, 300, 350, 400): S.text(XT(T), gy + gh + 16, f'{T - 273:.0f} °C', 10, DIM, 'middle')
+    S.rect(gx, Y(56), gw, Y(50) - Y(56), 'none', 0, 'rgba(255,42,42,.10)')
+    S.path('M' + ' L'.join(f'{XT(T):.1f} {Y(a):.1f}' for a, T, P in VIRA), RED, 2.2)
+    S.path('M' + ' L'.join(f'{gx + P / 3.6 * gw:.1f} {Y(a):.1f}' for a, T, P in VIRA), INK, 1.6, dash='6 4')
+    S.text(XT(415) - 6, Y(41.5), 'TEMPERATURE', 10, RED, 'end', ls=.14); S.text(gx + 3.3 / 3.6 * gw - 6, Y(40.6), 'PRESSURE (0–3.6 bar)', 10, INK, 'end', ls=.14)
+    S.text(gx + gw - 8, Y(53.4), 'THE BAND TO LIVE IN', 10, RED, 'end', ls=.14)
+    S.lines(gx, gy + gh + 44, ['Between 50 and 56 km: about 1.07 to 0.42 bar and 77 to 27 °C.', 'The surface below: about 465 °C and 92 bar.'], 11, DIM)
+    # --- B: why it floats
+    T, P = 320.4, 0.588e5
+    rc, ra = P * 0.04401 / (8.314 * T), P * 0.02897 / (8.314 * T)
+    S.panel(700, 30, 670, 420, 'B', 'Why breathable air floats there')
+    cx, cy, r = 880, 250, 120
+    S.ellipse(cx, cy, r, r * 0.82, INK, 1.6)
+    for k in range(-2, 3): S.ellipse(cx, cy, r * abs(math.cos(k * 0.5)), r * 0.82, FAINT, .8)
+    S.rect(cx - 60, cy + r * 0.82 + 22, 120, 16, INK, 1.2); S.line(cx - 40, cy + r * 0.82 - 4, cx - 40, cy + r * 0.82 + 22, FAINT); S.line(cx + 40, cy + r * 0.82 - 4, cx + 40, cy + r * 0.82 + 22, FAINT)
+    S.call(cx + r * 0.7, cy - r * 0.45, cx + r + 40, cy - r * 0.8, 'Envelope: the living space and the lifting gas at once. Air at the pressure outside, so a tear leaks slowly, it does not burst', True)
+    S.call(cx, cy + r * 0.82 + 30, cx - r - 30, cy + r * 0.82 + 50, 'The town deck, hung under the envelope; acid-proof skins of fluoropolymer')
+    S.lines(1060, 110, ['At 54 km (320 K, 0.59 bar):', f'CO₂ outside   {rc:.3f} kg/m³', f'air inside    {ra:.3f} kg/m³', f'lift          {rc - ra:.3f} kg/m³', '',
+                        'On Earth, helium lifts', 'about 1.06 kg/m³ at sea level.', 'Here plain air does a third', 'of that, and you can breathe it.'], 11.5, INK)
+    # --- C: sizing
+    S.box(700, 470, 670, 320, 'Sizing a town', [
+        f'Mass to float: 100,000 t (structure, people, soil, water).',
+        f'Volume needed: 1e8 kg ÷ {rc - ra:.3f} kg/m³ = {1e8 / (rc - ra) / 1e6:,.0f} million m³.',
+        f'As a sphere: {2 * (3 * 1e8 / (rc - ra) / (4 * math.pi)) ** (1 / 3):,.0f} m across. Volume grows with the cube of size,',
+        'skin only with the square: big envelopes lift more per kilogram of skin.',
+        '',
+        'Gravity 8.87 m/s², 0.9 of Earth’s.',
+        'Sunlight at Venus: about 2,600 W/m², and the clouds below reflect much of it up.',
+        'Wind at this height: about 70 m/s, round the planet in some six Earth days,',
+        'so the town sees day and night in turn, not Venus’s 117-day solar day.',
+        'Air outside gives carbon, oxygen, nitrogen and sulphur; water must be wrung',
+        'from the sulphuric acid in the clouds.'])
+    return S.svg(), S.calls
+
+
+def moon():
+    S = Sheet('BP-12', 'A Moon base and its mass driver', 'SCHEMATIC')
+    GM, R = 4.9048695e12, 1737400
+    vo, ve = math.sqrt(GM / R), math.sqrt(2 * GM / R)
+    # --- A: the track
+    S.panel(30, 30, 1340, 300, 'A', 'The mass driver: a linear motor')
+    y = 190
+    S.line(80, y, 1080, y, INK, 2.4)
+    for i in range(41): x = 80 + i * 25; S.rect(x - 6, y - 22, 12, 44, FAINT if i % 2 else INK, 1)
+    S.rect(140, y - 12, 34, 24, RED, 1.4, 'rgba(255,42,42,.25)'); S.arrow(180, y, 260, y, True)
+    S.call(157, y - 12, 200, 90, 'Bucket: a carrier with superconducting or aluminium coils, holding the cargo; it is braked at the end and sent back', True)
+    S.call(380, y - 22, 430, 90, 'Drive coils, switched on in turn just ahead of the bucket: each one pulls it forward')
+    S.line(1080, y, 1340, y - 70, RED, 1.6, dash='6 5'); S.text(1335, y - 80, 'CARGO LEAVES', 10, RED, 'end', ls=.14)
+    S.dim(80, y + 40, 1080, y + 40, 'L = 10 km at 30 g', 12)
+    a, L = 30 * 9.80665, 10000; v = math.sqrt(2 * a * L)
+    S.lines(80, 290, [f'v² = 2aL → v = √(2 × {a:.0f} m/s² × {L:,} m) = {v / 1000:.2f} km/s, reached in {v / a:.1f} s.',
+                      f'Lunar orbit needs {vo / 1000:.2f} km/s at the surface; escape needs {ve / 1000:.2f} km/s. No air, so no heat shield.'], 11, DIM)
+    # --- B: speeds and fates
+    S.panel(30, 350, 660, 440, 'B', 'What happens at each exit speed')
+    cx, cy, rr = 330, 600, 110
+    S.circle(cx, cy, rr, INK, 1.6, 'rgba(200,220,255,.05)')
+    S.ellipse(cx + 40, cy, rr + 40, rr * 0.9, DIM, 1, dash='5 4')
+    S.circle(cx, cy, rr + 18, INK, 1)
+    S.path(f'M{cx} {cy - rr} C{cx + 200} {cy - rr - 20} {cx + 280} {cy - rr - 100} {cx + 320} {cy - rr - 170}', RED, 1.6)
+    S.path(f'M{cx} {cy - rr} Q{cx + 60} {cy - rr - 30} {cx + 95} {cy - 60}', DIM, 1.2)
+    S.text(cx + 100, cy - 52, f'< {vo / 1000:.2f} km/s: FALLS BACK', 10, DIM, ls=.1)
+    S.text(cx - rr - 26, cy + rr + 40, f'{vo / 1000:.2f}–{ve / 1000:.2f} km/s: LUNAR ORBIT', 10, INK, ls=.1)
+    S.text(cx + 320, cy - rr - 180, f'> {ve / 1000:.2f} km/s: ESCAPES', 10, RED, 'end', ls=.1)
+    S.lines(60, 760, ['A purely ballistic shot that falls short of escape comes back round to hit the ground or the track:', 'it needs a small kick at the high point, or a catcher in orbit.'], 11, DIM)
+    # --- C: energy
+    em, ee = GM / R, 6.6743e-11 * 5.972e24 / 6.371e6
+    S.box(720, 350, 650, 440, 'Energy and power', [
+        f'To leave the Moon: GM/R = {em / 1e6:.2f} MJ per kg ({em / 3.6e6:.2f} kWh).',
+        f'To leave the Earth: {ee / 1e6:.1f} MJ per kg, {ee / em:.0f} times as much,',
+        'and a rocket spends most of its mass on the fuel to do it.',
+        '',
+        f'At 80% efficiency a kilogram costs {em / 0.8 / 3.6e6:.2f} kWh from the grid.',
+        f'100,000 t a year: {1e8 * em / 0.8 / 3.156e7 / 1e6:.0f} MW on average, but in pulses: storage',
+        'banks charge between shots and fire the coils in a few seconds.',
+        '',
+        'Power from the poles: crater rims there see the Sun most of the year,',
+        'and the crater floors beside them, never lit, hold ice (LCROSS, 2009).',
+        'Regolith gives oxygen (about 40% by mass), silicon, iron, aluminium',
+        'and titanium; ice gives water, air and rocket fuel.'])
+    return S.svg(), S.calls
+
+
+def sahara_bp():
+    S = Sheet('BP-13', 'Greening the Sahara', 'SCHEMATIC')
+    # --- A: the chain from sea to forest
+    S.panel(30, 30, 1340, 300, 'A', 'From the sea to the forest')
+    y = 120
+    S.box(60, y, 200, 150, 'Intake', ['Seawater, offshore,', 'screened for fish', 'and drawn in slowly'])
+    S.box(310, y, 230, 150, 'Reverse osmosis', ['Pushed at 55–80 bar', 'through membranes;', '~45% comes out fresh,', '3–4 kWh per m³'], True)
+    S.box(590, y, 230, 150, 'Pumping inland', ['Lift to ~400 m,', 'hundreds of km of', 'buried pipe;', 'about 2 kWh per m³'])
+    S.box(870, y, 230, 150, 'Oasis', ['Drip irrigation,', 'windbreaks first,', 'then orchards, fields', 'and dryland forest'])
+    S.box(1150, y, 190, 150, 'Brine', ['Back to sea through', 'diffusers, spread', 'thin, away from', 'reefs and shallows'])
+    S.arrow(260, y + 75, 310, y + 75); S.arrow(540, y + 75, 590, y + 75); S.arrow(820, y + 75, 870, y + 75)
+    S.path(f'M425 {y + 150} C425 {y + 190} 1245 {y + 190} 1245 {y + 150}', DIM, 1.1, dash='5 4', arrow='ad')
+    S.text(835, y + 200, 'THE SALT GOES BACK', 10, DIM, 'middle', ls=.14)
+    # --- B: the arithmetic, for 200 km³ a year
+    w = 200e9; e_desal, e_pump = 3.5, 1000 * 9.81 * 400 / 0.8 / 3.6e6 + 0.1 * 7
+    twh = w * (e_desal + e_pump) / 1e9
+    S.box(30, 350, 660, 440, 'The arithmetic, for 200 km³ a year', [
+        f'Water: 200 km³ a year, {200 / 84:.1f} times the Nile at Aswan,',
+        f'{200 / 36:.1f} times all the world’s desalination today.',
+        '',
+        f'Desalination: {e_desal} kWh/m³.  Pumping: lift to 400 m at 80% is',
+        f'{1000 * 9.81 * 400 / 0.8 / 3.6e6:.2f} kWh/m³, plus 0.7 for 700 km of pipe. Total {e_desal + e_pump:.2f} kWh/m³.',
+        f'Electricity: {twh:,.0f} TWh a year, {twh * 1000 / 8766:,.0f} GW on average.',
+        f'Solar land at 220 kWh/m² a year: {twh * 1e9 / 220 / 1e6:,.0f} km².',
+        '',
+        'Irrigated at one metre a year (10,000 m³ per hectare):',
+        f'{w / 1e6:,.0f} km², {w / 1e6 / 9.2e6 * 100:.1f}% of the Sahara, about the size of Senegal.',
+        f'Growing forest at an assumed 5.5 t CO₂ per hectare a year draws',
+        f'down {w / 1e6 * 100 * 5.5 / 1e6:,.0f} million t of CO₂ a year.'])
+    # --- C: a green Sahara before
+    S.panel(720, 350, 650, 440, 'C', 'The Sahara has been green before')
+    gx, gy, gw, gh = 780, 420, 540, 230
+    S.line(gx, gy + gh, gx + gw, gy + gh, INK); S.line(gx, gy, gx, gy + gh, INK)
+    pts = []
+    for i in range(121):
+        ka = 15 - i * 0.125
+        g = 1 / (1 + math.exp(-(ka - 5.2) * 3.2)) * (1 - 1 / (1 + math.exp(-(ka - 11.2) * 3.0)))
+        pts.append((gx + i / 120 * gw, gy + gh - g * gh * 0.85))
+    S.path('M' + ' L'.join(f'{a:.1f} {b:.1f}' for a, b in pts), RED, 2.2)
+    for ka in (15, 12, 9, 6, 3, 0): S.text(gx + (15 - ka) / 15 * gw, gy + gh + 16, f'{ka}k years ago' if ka else 'now', 9.5, DIM, 'middle')
+    S.text(gx + 6, gy + 14, 'GREEN (SCHEMATIC)', 10, RED, ls=.14)
+    S.lines(gx - 30, 700, ['The African Humid Period: about 11,000 to 5,000 years ago a shift in the Earth’s orbit', 'brought the monsoon north. Lakes, grassland, cattle; Lake Chad was a sea.',
+                           'Its end was fast. What people plant now would have to be watered, not rained on.'], 11, DIM)
+    return S.svg(), S.calls
+
+
+def rail():
+    S = Sheet('BP-14', 'World high-speed rail', 'SCHEMATIC')
+    # --- A: the track and the train
+    S.panel(30, 30, 1340, 300, 'A', 'A high-speed line')
+    y = 210
+    S.line(60, y + 40, 1340, y + 40, INK, 1.2)
+    S.path(f'M120 {y} L760 {y} Q820 {y} 840 {y + 18} L840 {y + 30} L120 {y + 30} Z', INK, 1.6)
+    for i in range(7): S.rect(150 + i * 90, y + 6, 60, 10, FAINT, 1)
+    for x in (160, 220, 380, 440, 600, 660): S.circle(x, y + 34, 6, INK, 1.2)
+    S.line(80, y - 40, 1300, y - 40, DIM, 1); S.line(480, y - 40, 500, y, DIM, 1.2); S.line(500, y, 520, y - 40, DIM, 1.2)
+    S.call(500, y - 40, 560, 80, 'Overhead line: 25 kV AC from the grid; a train draws around 10–20 MW at full speed')
+    S.call(820, y + 10, 900, 100, 'Nose shaped against the pressure wave in tunnels; above about 250 km/h air drag is most of the energy', True)
+    S.call(380, y + 34, 300, 100, 'Slab or ballast track built to gentle curves: radius 7 km and more at 350 km/h')
+    S.lines(60, 300, ['Steel wheel on steel rail: about a tenth of the rolling resistance of a tyre on a road. Maglev floats on magnets and goes faster, at more energy per seat.'], 11, DIM)
+    # --- B: energy per passenger against speed
+    S.panel(30, 350, 660, 440, 'B', 'Energy per passenger-km against speed')
+    gx, gy, gw, gh = 100, 410, 540, 300
+    S.line(gx, gy + gh, gx + gw, gy + gh, INK); S.line(gx, gy, gx, gy + gh, INK)
+    def X(v): return gx + (v - 100) / 500 * gw
+    def Yk(e): return gy + gh - e / 0.5 * gh
+    pts = [(X(v), Yk(0.03 + 0.05 * (v / 300) ** 2)) for v in range(100, 601, 10)]
+    S.path('M' + ' L'.join(f'{a:.1f} {b:.1f}' for a, b in pts), RED, 2.2)
+    S.line(gx, Yk(0.4), gx + gw, Yk(0.4), INK, 1.2, dash='6 5'); S.text(gx + gw - 4, Yk(0.4) - 8, 'JET, IN FUEL ≈ 0.4 kWh', 10, INK, 'end', ls=.12)
+    for v in (100, 200, 300, 400, 500, 600): S.text(X(v), gy + gh + 16, f'{v} km/h', 9.5, DIM, 'middle')
+    for e in (0, 0.1, 0.2, 0.3, 0.4, 0.5): S.text(gx - 8, Yk(e) + 4, f'{e:.1f}', 9.5, DIM, 'end')
+    S.lines(gx, gy + gh + 44, ['The model on the page: 0.03 kWh plus 0.05 × (v/300 km/h)², per passenger-km.', 'Real trains vary with load, stops and terrain.'], 11, DIM)
+    # --- C: the network
+    S.box(720, 350, 650, 440, 'The network on the page', [
+        'Seven lines, 50 cities, about 69,000 km of track:',
+        'Lisbon–Paris–Moscow–Beijing–Singapore; London–Paris;',
+        'Berlin–Istanbul–Tehran–Delhi–Kunming–Guangzhou;',
+        'Ankara–Cairo–Nairobi–Cape Town; Madrid–Dakar–Lagos;',
+        'Vancouver–Los Angeles–Chicago–New York;',
+        'Dallas–Mexico City–Bogotá–Santiago–São Paulo.',
+        '',
+        'New tunnels: Gibraltar (about 40 km, a sea floor deeper than the',
+        'Channel’s) and the Darién, the one gap in the Americas’ roads.',
+        '',
+        'For scale: China built about 48,000 km of high-speed line',
+        'from 2008 to 2024. Beijing–Shanghai, 1,318 km, takes about 4½ h.',
+        'Japan’s maglev reached 603 km/h on test in 2015.'])
+    return S.svg(), S.calls
+
+
+SHEETS.update({'venus': venus, 'moon': moon, 'sahara': sahara_bp, 'rail': rail})

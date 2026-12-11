@@ -5089,7 +5089,7 @@ def build_lab():
         ('/models/prices/', '/assets/models/prices.webp', 'III', '#B48CFF', 'Values into prices', 'Capital volume III, part 2: how surplus value made by labour-heavy capitals becomes profit for machine-heavy ones.', 'Model', 'Open →'),
         ('/models/working-day/', '/assets/models/working-day.webp', 'I', '#B48CFF', 'The working day', 'Capital volume I: the paid and unpaid parts of the day, and the two ways capital grows the second.', 'Model · real data', 'Open →'),
         ('/models/goodwin/', '/assets/models/goodwin.webp', 'G', '#B48CFF', 'The growth cycle', 'Goodwin’s Marxian cycle of wages and jobs, beside the US economy since 1950.', 'Model · real data', 'Open →'),
-        ('/futures/', '/assets/futures/dyson-swarm.webp', 'F', '#7FE3FF', 'Futures', 'Ten megaprojects for a planned humanity, from Dyson swarms to a world grid, as simulations with blueprints.', 'Simulations', 'Open →')])
+        ('/futures/', '/assets/futures/dyson-swarm.webp', 'F', '#7FE3FF', 'Futures', 'Fourteen megaprojects for a planned humanity, from Dyson swarms to cities on Venus and a world railway, as simulations with blueprints.', 'Simulations', 'Open →')])
     other = ''.join('\n      ' + _ac_card(*x) for x in [
         ('/arcade/whose-line/', 'whose-line', 'D', '#B48CFF', 'Whose line?', 'A passage from the archive: guess who wrote it in five tries, with a clue after every miss.', 'Daily · one minute', 'Play →'),
         ('/arcade/where-would-you-stand/', 'stand', '?', '#B48CFF', 'Where would you have stood?', 'Fifteen turning points from 1872 to 1945. Pick your side and find the current you are closest to.', 'Test · five minutes', 'Start →'),
