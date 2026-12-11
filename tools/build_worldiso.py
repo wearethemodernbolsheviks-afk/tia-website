@@ -41,6 +41,11 @@ for f in world['f']:
     iso = votes.most_common(1)[0][0]
     for poly in polys:
         out.setdefault(iso, []).extend([r for r in poly if len(r) >= 6])
+# countries the 2010 map lacks (India among them): take them from the Natural Earth shapes the atlas already keeps
+ne = json.loads((ROOT / 'content/ne_atlas_countries.json').read_text())
+for iso, polys in ne.items():
+    if iso not in out:
+        out[iso] = [[v for pt in ring for v in (round(pt[0] * 100), round(pt[1] * 100))] for poly in polys for ring in poly if len(ring) >= 3]
 (ROOT / 'assets/worldiso.json').write_text(json.dumps(out, separators=(',', ':')), encoding='utf-8')
 print(len(out), 'countries,', sum(len(v) for v in out.values()), 'rings; cells covered:', len(set(isos) & set(out)), 'of', len(set(isos)))
 
