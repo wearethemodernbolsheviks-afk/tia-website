@@ -2068,7 +2068,7 @@ def build_dispatches():
 
 
 ABOUT_CSS = """
-.ab-who { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: end; margin-bottom: 28px; }
+.ab-who { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; margin-bottom: 28px; }
 .ab-who figure { margin: 0; border: 1px solid rgba(241,238,234,.25); }
 .ab-who img { display: block; width: 100%; height: auto; filter: grayscale(.15) contrast(1.04); }
 @media (max-width: 640px) { .ab-who { grid-template-columns: 1fr; } }
@@ -2130,7 +2130,7 @@ def build_about(byslug=None):
     {sec_head('I', 'Who we are', 'Two of us in Beijing, and the people we don’t name.', RED)}
     <div class="ab-who">
       <figure><img src="/assets/about/founders-1.webp?v={_v('assets/about/founders-1.webp')}" alt="The two founders of the Authority, faces hidden, one lighting the other’s cigarette by a concrete building" width="679" height="626" loading="lazy"></figure>
-      <figure><img src="/assets/about/founders-2.webp?v={_v('assets/about/founders-2.webp')}" alt="The two founders, faces hidden, smoking against a concrete wall" width="687" height="687" loading="lazy"></figure>
+      <figure><img src="/assets/about/founders-2.webp?v={_v('assets/about/founders-2.webp')}" alt="The two founders, faces hidden, smoking against a concrete wall" width="687" height="633" loading="lazy"></figure>
     </div>
     <div class="ab-prose">
       <p>That’s us. We started the Authority together and we live in Beijing, which is where most of this site gets written, built and edited. We’re happy for you to know the city. We’d rather you didn’t know our faces or our names, so that’s where we stop.</p>
