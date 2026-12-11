@@ -7,7 +7,7 @@
 <meta name="description" content="Marx’s theory and the arithmetic of planning, as live models with real data.">
 <link rel="canonical" href="https://invariancetech.info/models/">
 <meta name="theme-color" content="#000000">
-<script>try{var m=document.cookie.match(/(?:^|; )tia-ui=([^;]*)/),u=JSON.parse(localStorage.getItem('tia-ui')||(m?decodeURIComponent(m[1]):'{}')),qt=new URLSearchParams(location.search).get('theme');if(qt&&/^[a-z]{2,12}$/.test(qt)){u.theme=qt;localStorage.setItem('tia-ui',JSON.stringify(u))}var t=(!u.theme||u.theme==='dark')?'palantir':u.theme;if(t!=='classic')document.documentElement.setAttribute('data-theme',t);if(u.font==='plain')document.documentElement.setAttribute('data-font','plain')}catch(e){}try{var qx=new URLSearchParams(location.search).get('plx');if(qx==='1'){localStorage.setItem('tia-plx','1');localStorage.setItem('tia-plx-seen','1')}else if(qx==='0')localStorage.setItem('tia-plx','0');if(localStorage.getItem('tia-plx')!=='0')document.documentElement.setAttribute('data-plx','');var ck=sessionStorage.getItem('tia-cut');if(ck&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.removeItem('tia-cut');var cj=JSON.parse(ck);document.documentElement.setAttribute('data-cut','');document.documentElement.style.setProperty('--cut','url('+cj.u+')');document.documentElement.style.setProperty('--cut-l',JSON.stringify(cj.l||''))}}catch(e){}</script>
+<script>try{var m=document.cookie.match(/(?:^|; )tia-ui=([^;]*)/),u=JSON.parse(localStorage.getItem('tia-ui')||(m?decodeURIComponent(m[1]):'{}')),qt=new URLSearchParams(location.search).get('theme');if(qt&&/^[a-z]{2,12}$/.test(qt)){u.theme=qt;localStorage.setItem('tia-ui',JSON.stringify(u))}var t=(!u.theme||u.theme==='dark')?'palantir':u.theme;if(t==='apocalypse'){document.documentElement.setAttribute('data-apoc','');t='palantir'}if(t!=='classic')document.documentElement.setAttribute('data-theme',t);if(u.font==='plain')document.documentElement.setAttribute('data-font','plain')}catch(e){}try{var qx=new URLSearchParams(location.search).get('plx');if(qx==='1'){localStorage.setItem('tia-plx','1');localStorage.setItem('tia-plx-seen','1')}else if(qx==='0')localStorage.setItem('tia-plx','0');if(localStorage.getItem('tia-plx')!=='0')document.documentElement.setAttribute('data-plx','');var ck=sessionStorage.getItem('tia-cut');if(ck&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.removeItem('tia-cut');var cj=JSON.parse(ck);document.documentElement.setAttribute('data-cut','');document.documentElement.style.setProperty('--cut','url('+cj.u+')');document.documentElement.style.setProperty('--cut-l',JSON.stringify(cj.l||''))}}catch(e){}</script>
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon_32.png?v=3">
 <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon_512.png?v=3">
 <link rel="apple-touch-icon" href="/assets/favicon_180.png?v=3">
@@ -33,6 +33,7 @@
 <link rel="stylesheet" href="/assets/study.css?v=9fd908fb">
 <link rel="stylesheet" href="/assets/plx.css?v=87385153">
 <link rel="stylesheet" href="/assets/cine.css?v=3f7c427d">
+<link rel="stylesheet" href="/assets/apoc.css?v=e062bdf5">
 <link rel="stylesheet" href="/assets/sheet.css?v=877355f1"><link rel="stylesheet" href="/assets/futures.css?v=3e8d1084"></head>
 <body>
 <div class="cine-cut" aria-hidden="true"><b></b></div>
@@ -60,7 +61,7 @@
     <p class="dk-kick"><i class="dm" aria-hidden="true"></i>Models<i class="dm" aria-hidden="true"></i></p>
     <h1 class="dk-h1">Theory you can run</h1>
     <p class="dk-lede">The arguments of Capital, and the arithmetic of planning, as machines with dials. Each runs on real figures where real figures exist, with a blueprint that shows the working.</p>
-  <aside class="s-tbm" aria-label="About this page"><div><span class="s-lb">Models</span><span class="s-v s-r">3</span></div><div><span class="s-lb">Data</span><span class="s-v">BEA · Fed · WIOD</span></div><div><span class="s-lb">Runs</span><span class="s-v">In your browser</span></div><div><span class="s-lb">Updated</span><span class="s-v">11.12.2026</span></div></aside></section>
+  <aside class="s-tbm" aria-label="About this page"><div><span class="s-lb">Models</span><span class="s-v s-r">3</span></div><div><span class="s-lb">Data</span><span class="s-v">BEA · Fed · WIOD</span></div><div><span class="s-lb">Runs</span><span class="s-v">In your browser</span></div><div><span class="s-lb">Updated</span><span class="s-v">12.12.2026</span></div></aside></section>
   <div class="fx-grid"><a class="fx-big" href="/models/reproduction/"><img src="/assets/models/reproduction.webp" alt="" loading="lazy"><span class="fx-n">01</span><span class="fx-t"><small>Capital, volume II</small><b>The reproduction schemes</b><em>How a whole economy renews itself year after year: one department making the means of production, the other the means of life, each needing exactly what the other makes.</em></span></a><a class="fx-big" href="/models/profit-rate/"><img src="/assets/models/profit-rate.webp" alt="" loading="lazy"><span class="fx-n">02</span><span class="fx-t"><small>Capital, volume III</small><b>The falling rate of profit</b><em>Machines replace workers, but only workers make surplus value. So the more capital is sunk in machines, the lower the profit on each dollar of it, unless something pushes back.</em></span></a><a class="fx-big" href="/models/world-plan/"><img src="/assets/models/world-plan.webp" alt="" loading="lazy"><span class="fx-n">03</span><span class="fx-t"><small>Planning</small><b>Planning the world economy</b><em>The real economy of the whole world in 2014, industry by industry and country by country. Say what people need more or less of, and solve, on your own device, for what every industry on Earth would have to make.</em></span></a></div>
   <p class="fx-note">Models simplify on purpose; each says on its own page what it leaves out. See also <a href="/futures/">Futures</a>, the megaprojects a planned humanity could build, and <a href="/plan/">the US economy planned in hours of labour</a>.</p>
 </div>
@@ -75,9 +76,10 @@
 </div>
 <script src="/assets/music.js?v=06b8112f" defer></script>
 <script src="/assets/cine.js?v=ec316aae" defer></script>
+<script src="/assets/apoc.js?v=20d116c1" defer></script>
 <script src="/assets/deco.js?v=aa4e567d" defer></script>
 <script src="/assets/app.js?v=da62e346" defer></script>
 <script src="/assets/study.js?v=abfe3ab1" defer></script>
-<script src="/assets/extras.js?v=6cd90696" defer></script>
+<script src="/assets/extras.js?v=e70d5138" defer></script>
 </body>
 </html>

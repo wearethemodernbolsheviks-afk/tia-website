@@ -1,0 +1,77 @@
+/* Apocalypse: an experimental mode on top of Communist Palantir (html[data-theme="palantir"][data-apoc]).
+   The front doors turn into posters: headings bigger than the frame, a ghost of the title in red outline running off the
+   edge, the section's name up the side, plates at full strength, figures set as type, red wedges. Reading pages stay calm:
+   nothing here touches a page that has a text open (.rd-facts). */
+html[data-apoc] { --apo: #FF2A2A; }
+
+/* ---------- page headings ---------- */
+html[data-apoc]:not(:has(.rd-facts)) .dk-hero,
+html[data-apoc]:not(:has(.rd-facts)) .s-tb { overflow: hidden !important; isolation: isolate; }
+html[data-apoc]:not(:has(.rd-facts)) .dk-hero { min-height: 440px !important; padding-left: 128px !important; }
+html[data-apoc]:not(:has(.rd-facts)) .dk-hero :is(.dk-h1, h1),
+html[data-apoc]:not(:has(.rd-facts)) .s-tb h1 { font-size: clamp(52px, 7vw, 124px) !important; line-height: 0.84 !important; letter-spacing: -0.045em !important; position: relative; z-index: 2; }
+html[data-apoc]:not(:has(.rd-facts)) .dk-hero .dk-lede { position: relative; z-index: 2; max-width: 30em; background: rgba(0, 0, 0, 0.62); padding: 10px 14px 12px; margin-left: -14px !important; }
+/* the ghost: the title again, in red outline, too big for the frame */
+.apo-ghost { position: absolute; left: 96px; bottom: -0.16em; z-index: 1; pointer-events: none; white-space: nowrap; font: 400 clamp(120px, 17vw, 300px)/0.8 var(--mono); letter-spacing: -0.05em; color: transparent; -webkit-text-stroke: 1.4px var(--apo); opacity: 0.55; }
+/* the section's name, up the left edge */
+.apo-side { position: absolute; left: 6px; bottom: 96px; max-height: none; z-index: 1; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; pointer-events: none;
+  font: 400 104px/1 var(--mono); letter-spacing: -0.02em; color: transparent; -webkit-text-stroke: 1.2px var(--apo); text-transform: uppercase; }
+/* a red wedge driving in from the bottom left */
+.apo-wedge-el { position: absolute; left: 0; bottom: 0; width: min(46%, 520px); height: 84px; z-index: 1; background: var(--apo); clip-path: polygon(0 100%, 0 25%, 100% 100%); pointer-events: none; }
+/* the heading's plate at full strength, on the right */
+html[data-apoc][data-plx]:not(:has(.rd-facts)) .dk-hero .s-plx,
+html[data-apoc][data-plx]:not(:has(.rd-facts)) .s-tb .s-plx { opacity: 0.85 !important; z-index: 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent 18%, #000 62%); mask-image: linear-gradient(90deg, transparent 18%, #000 62%); filter: contrast(1.15); }
+
+/* the front page's own heading is already crowded: a little smaller there */
+html[data-apoc]:not(:has(.rd-facts)) .s-tb.s-tb-art h1 { font-size: clamp(48px, 5.6vw, 96px) !important; }
+/* a writer's sheet: the facts sit on dark glass over the plate */
+html[data-apoc]:not(:has(.rd-facts)) .s-tb > div:not(:first-child) { position: relative; z-index: 2; background: rgba(0, 0, 0, 0.74); }
+
+/* ---------- facts set as type ---------- */
+html[data-apoc] .dk-hero .s-tbm { z-index: 3; }
+html[data-apoc] .s-tbm .s-v { font-size: 24px !important; line-height: 1.05 !important; letter-spacing: -0.01em !important; }
+html[data-apoc] .s-tbm .s-v.s-long { font-size: 16px !important; line-height: 1.25 !important; }
+html[data-apoc] .s-tbm > div:first-child .s-v { font-size: 34px !important; }
+html[data-apoc]:not(:has(.rd-facts)) .s-tb > div:not(:first-child) .s-v { font-size: 22px; }
+
+/* ---------- section heads ---------- */
+html[data-apoc] .dk-sh { position: relative; }
+html[data-apoc] .dk-sh :is(h2, .dk-h2) { font-size: clamp(40px, 5.6vw, 92px) !important; line-height: 0.86 !important; letter-spacing: -0.04em !important; }
+html[data-apoc] .dk-sh::before { content: ""; position: absolute; left: -26px; top: 0.2em; width: 14px; height: 0.9em; background: var(--apo); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+
+/* ---------- plates and cards ---------- */
+html[data-apoc][data-plx] .s-plbg i, html[data-apoc][data-plx] .s-plbg > span { opacity: 0.5 !important; }
+html[data-apoc] :is(.fx-big, .s-ixc, .ac-card, .fx-cards a) { transition: transform 200ms ease, box-shadow 200ms ease; }
+html[data-apoc] :is(.fx-big, .s-ixc, .ac-card, .fx-cards a):hover { transform: translate(-4px, -4px); box-shadow: 8px 8px 0 var(--apo); }
+
+/* ---------- the front page: posters and figures, under the heading ---------- */
+.apo-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 10px 0; }
+.apo-po { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; border: 1px solid var(--hair, rgba(241, 238, 234, 0.22)); color: #F1EEEA; background: #000; }
+.apo-po .n { position: absolute; left: 14px; top: 12px; z-index: 3; background: #000; padding: 6px 8px; font: 400 12px/1 var(--mono); letter-spacing: 0.2em; color: rgba(241, 238, 234, 0.75); }
+.apo-po .go { position: absolute; left: 14px; bottom: 14px; z-index: 3; background: #000; padding: 6px 8px; font: 400 12px/1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; }
+.apo-po h3 { position: absolute; left: 20px; right: 20px; bottom: 56px; z-index: 3; margin: 0; font: 400 clamp(30px, 3.3vw, 52px)/0.9 var(--mono); letter-spacing: -0.03em; }
+.apo-po h3 em { font-style: normal; color: var(--apo); }
+.apo-knock h3 { top: 52px; bottom: auto; font-size: clamp(110px, 13vw, 230px); line-height: 0.82; background: var(--pl) 50% 40% / cover; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-stroke: 1px rgba(241, 238, 234, 0.4); }
+.apo-slice { display: flex; } .apo-slice i { flex: 1; background-image: var(--pl); background-repeat: no-repeat; background-size: auto 112%; }
+.apo-slice .bar { position: absolute; left: 0; right: 0; top: 44%; z-index: 3; background: var(--apo); color: #000; padding: 12px 20px 10px; font: 400 clamp(24px, 2.6vw, 40px)/0.95 var(--mono); }
+.apo-wedge .c { position: absolute; right: -14%; top: 6%; width: 78%; aspect-ratio: 1; clip-path: circle(50%); background: var(--pl) 50% 35% / cover; }
+.apo-wedge .w { position: absolute; left: -6%; top: 34%; width: 82%; height: 26%; background: var(--apo); clip-path: polygon(0 0, 100% 50%, 0 100%); transform: rotate(-14deg); }
+.apo-wedge h3 { transform: rotate(-14deg); transform-origin: left bottom; }
+.apo-po:hover { box-shadow: inset 0 0 0 2px var(--apo); }
+.apo-nums { display: grid; grid-template-columns: 1.3fr 1fr 1fr; border: 1px solid var(--hair, rgba(241, 238, 234, 0.22)); margin-bottom: 10px; }
+.apo-nums a { position: relative; display: block; padding: 24px 24px 54px; border-left: 1px solid var(--hair, rgba(241, 238, 234, 0.22)); color: #F1EEEA; min-height: 250px; }
+.apo-nums a:first-child { border-left: 0; }
+.apo-nums b { display: block; font: 400 clamp(64px, 7.4vw, 124px)/0.82 var(--mono); letter-spacing: -0.05em; }
+.apo-nums b.r { color: var(--apo); }
+.apo-nums em { display: block; margin-top: 16px; max-width: 22em; font: 400 17px/1.45 var(--serif); font-style: normal; color: rgba(241, 238, 234, 0.85); }
+.apo-nums svg { display: block; margin-top: 14px; max-width: 100%; }
+.apo-nums .k { position: absolute; left: 24px; bottom: 20px; font: 400 12px/1 var(--mono); letter-spacing: 0.18em; text-transform: uppercase; color: var(--apo); }
+.apo-nums a:hover { background: rgba(255, 42, 42, 0.08); }
+
+@media (max-width: 900px) {
+  html[data-apoc]:not(:has(.rd-facts)) .dk-hero { padding-left: 64px !important; min-height: 0 !important; }
+  .apo-side { font-size: 56px; } .apo-ghost { left: 40px; }
+  .apo-row, .apo-nums { grid-template-columns: 1fr; } .apo-nums a { border-left: 0; border-top: 1px solid var(--hair, rgba(241, 238, 234, 0.22)); min-height: 0; }
+}
+@media print { .apo-ghost, .apo-side, .apo-row, .apo-nums { display: none !important; } }

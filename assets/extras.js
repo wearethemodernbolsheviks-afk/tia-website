@@ -32,7 +32,7 @@
   var ui = get();
 
   /* ---------- theme ---------- */
-  var THEMES = [['palantir', 'Communist Palantir'], ['classic', 'Classic'], ['light', 'Light'], ['paper', 'Paper'], ['contrast', 'High contrast']];
+  var THEMES = [['palantir', 'Communist Palantir'], ['apocalypse', 'Apocalypse'], ['classic', 'Classic'], ['light', 'Light'], ['paper', 'Paper'], ['contrast', 'High contrast']];
   /* hidden themes: [id, name, secret, hint, Google font, bar colour] */
   var EGGS = [
     ['red', 'Red Revolutionary', 'konami', 'The oldest cheat code in the arcade.', 'Russo+One', '#CC0000'],
@@ -52,7 +52,8 @@
 
   function theme(t) {
     if (!t || t === 'dark') t = 'palantir';   // Communist Palantir is the default; the old dark look is 'classic'
-    if (t === 'classic') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', t);
+    if (t === 'apocalypse') { root.setAttribute('data-apoc', ''); root.setAttribute('data-theme', 'palantir'); }   // Apocalypse is Palantir with the poster layer on top (assets/apoc.css, apoc.js)
+    else { root.removeAttribute('data-apoc'); if (t === 'classic') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', t); }
     extrasFor(t);
     put('theme', t);
     eggFont(t);

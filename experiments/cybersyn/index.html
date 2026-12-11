@@ -7,7 +7,7 @@
 <meta name="description" content="A planning network for co-ops, kitchens and mutual-aid groups: report stocks, get early warnings that escalate when nobody acts, and transfers worked out by linear programming. After Chile&#x27;s Project Cybersyn.">
 <link rel="canonical" href="https://invariancetech.info/experiments/cybersyn/">
 <meta name="theme-color" content="#000000">
-<script>try{var m=document.cookie.match(/(?:^|; )tia-ui=([^;]*)/),u=JSON.parse(localStorage.getItem('tia-ui')||(m?decodeURIComponent(m[1]):'{}')),qt=new URLSearchParams(location.search).get('theme');if(qt&&/^[a-z]{2,12}$/.test(qt)){u.theme=qt;localStorage.setItem('tia-ui',JSON.stringify(u))}var t=(!u.theme||u.theme==='dark')?'palantir':u.theme;if(t!=='classic')document.documentElement.setAttribute('data-theme',t);if(u.font==='plain')document.documentElement.setAttribute('data-font','plain')}catch(e){}try{var qx=new URLSearchParams(location.search).get('plx');if(qx==='1'){localStorage.setItem('tia-plx','1');localStorage.setItem('tia-plx-seen','1')}else if(qx==='0')localStorage.setItem('tia-plx','0');if(localStorage.getItem('tia-plx')!=='0')document.documentElement.setAttribute('data-plx','');var ck=sessionStorage.getItem('tia-cut');if(ck&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.removeItem('tia-cut');var cj=JSON.parse(ck);document.documentElement.setAttribute('data-cut','');document.documentElement.style.setProperty('--cut','url('+cj.u+')');document.documentElement.style.setProperty('--cut-l',JSON.stringify(cj.l||''))}}catch(e){}</script>
+<script>try{var m=document.cookie.match(/(?:^|; )tia-ui=([^;]*)/),u=JSON.parse(localStorage.getItem('tia-ui')||(m?decodeURIComponent(m[1]):'{}')),qt=new URLSearchParams(location.search).get('theme');if(qt&&/^[a-z]{2,12}$/.test(qt)){u.theme=qt;localStorage.setItem('tia-ui',JSON.stringify(u))}var t=(!u.theme||u.theme==='dark')?'palantir':u.theme;if(t==='apocalypse'){document.documentElement.setAttribute('data-apoc','');t='palantir'}if(t!=='classic')document.documentElement.setAttribute('data-theme',t);if(u.font==='plain')document.documentElement.setAttribute('data-font','plain')}catch(e){}try{var qx=new URLSearchParams(location.search).get('plx');if(qx==='1'){localStorage.setItem('tia-plx','1');localStorage.setItem('tia-plx-seen','1')}else if(qx==='0')localStorage.setItem('tia-plx','0');if(localStorage.getItem('tia-plx')!=='0')document.documentElement.setAttribute('data-plx','');var ck=sessionStorage.getItem('tia-cut');if(ck&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.removeItem('tia-cut');var cj=JSON.parse(ck);document.documentElement.setAttribute('data-cut','');document.documentElement.style.setProperty('--cut','url('+cj.u+')');document.documentElement.style.setProperty('--cut-l',JSON.stringify(cj.l||''))}}catch(e){}</script>
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon_32.png?v=3">
 <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon_512.png?v=3">
 <link rel="apple-touch-icon" href="/assets/favicon_180.png?v=3">
@@ -33,6 +33,7 @@
 <link rel="stylesheet" href="/assets/study.css?v=9fd908fb">
 <link rel="stylesheet" href="/assets/plx.css?v=87385153">
 <link rel="stylesheet" href="/assets/cine.css?v=3f7c427d">
+<link rel="stylesheet" href="/assets/apoc.css?v=e062bdf5">
 <style>
 
 .ab-who { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; margin-bottom: 28px; }
@@ -161,7 +162,7 @@
     <p class="dk-kick" style="color: #B48CFF"><i class="dm" aria-hidden="true" style="--c: #B48CFF"></i>Lab · Cybersyn<i class="dm" aria-hidden="true" style="--c: #B48CFF"></i></p>
     <h1 class="dk-h1">Cybersyn</h1>
     <p class="dk-lede">A planning network for co-ops, community kitchens, food banks, union branches and mutual-aid groups. Each group reports what it has, makes and needs. The network warns before anything runs out, raises the alarm when nobody acts, and works out who should send what to whom.</p>
-  <aside class="s-tbm" aria-label="About this page"><div><span class="s-lb">Section</span><span class="s-v s-r">Lab</span></div><div><span class="s-lb">For</span><span class="s-v">Co-operatives</span></div><div><span class="s-lb">Model</span><span class="s-v">Planning network</span></div><div><span class="s-lb">Updated</span><span class="s-v">11.12.2026</span></div></aside></section><figure class="s-plate" data-plate data-src="/assets/plates/control-room.webp" data-fy="0.45"><div class="s-pl-stage"><canvas aria-hidden="true"></canvas><img class="s-pl-fb" style="object-position: 50% 45%" src="/assets/plates/control-room.webp" alt="The control room" loading="lazy" decoding="async"></div><div class="s-pl-hud"><span class="s-pl-tl"><b>PLATE <span data-no>27</span></b></span><span class="s-pl-tr">TIA · INK / RED</span><span class="s-pl-bl" data-cap>The control room — Operators at their screens under red light.</span><span class="s-pl-br"><b data-tc>00:00:00:00</b></span></div></figure><link rel="stylesheet" href="/assets/sheet.css?v=1797013486"><script src="/assets/plates.js?v=1796929145" defer></script>
+  <aside class="s-tbm" aria-label="About this page"><div><span class="s-lb">Section</span><span class="s-v s-r">Lab</span></div><div><span class="s-lb">For</span><span class="s-v">Co-operatives</span></div><div><span class="s-lb">Model</span><span class="s-v">Planning network</span></div><div><span class="s-lb">Updated</span><span class="s-v">12.12.2026</span></div></aside></section><figure class="s-plate" data-plate data-src="/assets/plates/control-room.webp" data-fy="0.45"><div class="s-pl-stage"><canvas aria-hidden="true"></canvas><img class="s-pl-fb" style="object-position: 50% 45%" src="/assets/plates/control-room.webp" alt="The control room" loading="lazy" decoding="async"></div><div class="s-pl-hud"><span class="s-pl-tl"><b>PLATE <span data-no>27</span></b></span><span class="s-pl-tr">TIA · INK / RED</span><span class="s-pl-bl" data-cap>The control room — Operators at their screens under red light.</span><span class="s-pl-br"><b data-tc>00:00:00:00</b></span></div></figure><link rel="stylesheet" href="/assets/sheet.css?v=1797013486"><script src="/assets/plates.js?v=1796929145" defer></script>
   <section class="dk-sec ab-wrap"><div id="cy-app"><p class="cy-n">Loading…</p></div></section>
   <section class="dk-sec ab-wrap"><div class="ab-prose">
     <h2>How it works</h2>
@@ -185,11 +186,12 @@
 </div>
 <script src="/assets/music.js?v=06b8112f" defer></script>
 <script src="/assets/cine.js?v=ec316aae" defer></script>
+<script src="/assets/apoc.js?v=20d116c1" defer></script>
 <script src="/assets/deco.js?v=aa4e567d" defer></script>
 <script src="/assets/app.js?v=da62e346" defer></script>
 <script src="/assets/lp.js?v=c2ec58ab" defer></script>
 <script type="module" src="/assets/cybersyn.js?v=a2cd05f1"></script>
 <script src="/assets/study.js?v=abfe3ab1" defer></script>
-<script src="/assets/extras.js?v=6cd90696" defer></script>
+<script src="/assets/extras.js?v=e70d5138" defer></script>
 </body>
 </html>
