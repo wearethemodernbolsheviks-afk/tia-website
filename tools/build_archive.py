@@ -331,6 +331,7 @@ def page(title, desc, path, body, css='', ticker=None, current_label=None, foot_
 <title>{esc(title)}</title>
 <meta name="description" content="{attr(desc)}">
 <link rel="canonical" href="{canon}">
+{f'<link rel="preload" as="image" href="{sheet._gr(sheet.HERO_MAP[path])}" fetchpriority="high">' if path in sheet.HERO_MAP else ''}
 <meta name="theme-color" content="#000000">
 <script>try{{var m=document.cookie.match(/(?:^|; )tia-ui=([^;]*)/),u=JSON.parse(localStorage.getItem('tia-ui')||(m?decodeURIComponent(m[1]):'{{}}')),qt=new URLSearchParams(location.search).get('theme');if(qt&&/^[a-z]{{2,12}}$/.test(qt)){{u.theme=qt;localStorage.setItem('tia-ui',JSON.stringify(u))}}var t=(!u.theme||u.theme==='dark')?'palantir':u.theme;if(t==='apocalypse'){{document.documentElement.setAttribute('data-apoc','');t='palantir'}}if(t!=='classic')document.documentElement.setAttribute('data-theme',t);if(u.font==='plain')document.documentElement.setAttribute('data-font','plain')}}catch(e){{}}try{{var qx=new URLSearchParams(location.search).get('plx');if(qx==='1'){{localStorage.setItem('tia-plx','1');localStorage.setItem('tia-plx-seen','1')}}else if(qx==='0')localStorage.setItem('tia-plx','0');if(localStorage.getItem('tia-plx')!=='0')document.documentElement.setAttribute('data-plx','');var ck=sessionStorage.getItem('tia-cut');if(ck&&!matchMedia('(prefers-reduced-motion: reduce)').matches){{sessionStorage.removeItem('tia-cut');var cj=JSON.parse(ck);document.documentElement.setAttribute('data-cut','');document.documentElement.style.setProperty('--cut','url('+cj.u+')');document.documentElement.style.setProperty('--cut-l',JSON.stringify(cj.l||''))}}}}catch(e){{}}</script>
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon_32.png?v=3">
@@ -1686,7 +1687,7 @@ def build_home(authors, works, cols, nm=None):
         <div style="margin-top: 24px">{deco.thread()}</div>
         <p class="hm-links"><a href="/about/">What we stand for →</a><a href="/app/" data-app-link>Get the app: read offline →</a></p>
       </div>
-      <div class="hm-m"><div class="hm-build" role="img" aria-label="Bust of Karl Marx assembling out of red hexagons"><img src="/assets/marx_hex.webp" alt="" width="1067" height="1357" fetchpriority="high"></div><span class="hm-plinth" aria-hidden="true"></span></div>
+      <div class="hm-m"><div class="hm-build" role="img" aria-label="Bust of Karl Marx assembling out of red hexagons"><img src="/assets/marx_hex.webp" alt="" width="1067" height="1357" loading="lazy" decoding="async"></div><span class="hm-plinth" aria-hidden="true"></span></div>
     </div>
   </section>
   <div class="dk-sec dly-wrap">{DAILY_BLOCK}</div>
@@ -1825,7 +1826,7 @@ def build_search_index(authors, works, nm=None):
     for r in json.loads((ROOT / 'assets' / 'atlas_regions.json').read_text(encoding='utf-8')):
         out.append({'t': r['n'], 's': f"{r['y0']}–{'today' if r['y1'] >= 2026 else r['y1']}", 'y': str(r['y0']), 'u': '/atlas/#t-' + r['id'], 'c': r['c'], 'g': 'Territories'})
     for t, u in [('Archive · Index of Marxists', '/archive/'), ('Atlas', '/atlas/'), ('Dispatches and films', '/dispatches/'), ('Films', '/dispatches/#video'), ('Analysis: capital now', '/analysis/'), ('The map of capital', '/spectre/capital/'), ('Chokepoints', '/spectre/chokepoints/'), ('Class struggle monitor: strikes worldwide', '/spectre/strikes/'), ('Planning engine', '/plan/'), ('Spectre', '/spectre/'), ('The galaxy', '/archive/galaxy/'),
-                 ('Shop', '/shop/'), ('About', '/about/'), ('The app', '/app/'), ('Timeline', '/timeline/'), ('Make a poster or wallpaper', '/make/'), ('Influence map: who shaped whom (in Spectre)', '/spectre/'), ('Word trends', '/archive/#trends'), ('How much of your day is unpaid? Calculator', '/calculators/#unpaid'), ('Labour-time pricer', '/calculators/#labour'), ('Strike fund calculator', '/calculators/#strike'), ('Protest safety', '/safety/'), ('Receive a text shared offline', '/share/'), ('Anatomy of an uprising', '/uprisings/'), ('The Paris Commune, day by day', '/uprisings/paris-commune-1871/'), ('October 1917, hour by hour', '/uprisings/october-1917/'), ('The German Revolution, 1918–19', '/uprisings/german-revolution-1918/'), ('The occupation of the factories, 1920', '/uprisings/turin-1920/'), ('The Hungarian Republic of Councils, 1919', '/uprisings/hungary-1919/'), ('The Shanghai uprising, 1927', '/uprisings/shanghai-1927/'), ('The May Days in Barcelona, 1937', '/uprisings/barcelona-1937/'), ('The Hungarian workers\' councils, 1956', '/uprisings/hungary-1956/'), ('Planning engine: plan the economy', '/plan/'), ('Build a drone: TIA-3 camera drone', '/experiments/drone/'), ('Cybersyn: a planning network for co-ops', '/experiments/cybersyn/'), ('Borders through time: the USSR, China, France and more', '/atlas/borders/'), ('Spectre: link analysis of the archive', '/spectre/'), ('The map of capital: the 500 biggest US companies', '/spectre/capital/'), ('Chokepoints: where a strike ripples furthest', '/spectre/chokepoints/'), ('The class struggle monitor: strikes, unions, wages', '/spectre/strikes/'), ('Find the best plan: Kantorovich optimiser', '/plan/#best'), ('The galaxy: every paragraph by meaning', '/archive/galaxy/'), ('Posters', '/#posters'), ('The world revolution, imagined', '/atlas/#revolution'), ('German originals of Marx and Engels', WK_URL)]:
+                 ('Shop', '/shop/'), ('About', '/about/'), ('The app', '/app/'), ('Timeline', '/timeline/'), ('Make history: a poster or wallpaper', '/make/'), ('Influence map: who shaped whom (in Spectre)', '/spectre/'), ('Word trends', '/archive/#trends'), ('How much of your day is unpaid? Calculator', '/calculators/#unpaid'), ('Labour-time pricer', '/calculators/#labour'), ('Strike fund calculator', '/calculators/#strike'), ('Protest safety', '/safety/'), ('Receive a text shared offline', '/share/'), ('Anatomy of an uprising', '/uprisings/'), ('The Paris Commune, day by day', '/uprisings/paris-commune-1871/'), ('October 1917, hour by hour', '/uprisings/october-1917/'), ('The German Revolution, 1918–19', '/uprisings/german-revolution-1918/'), ('The occupation of the factories, 1920', '/uprisings/turin-1920/'), ('The Hungarian Republic of Councils, 1919', '/uprisings/hungary-1919/'), ('The Shanghai uprising, 1927', '/uprisings/shanghai-1927/'), ('The May Days in Barcelona, 1937', '/uprisings/barcelona-1937/'), ('The Hungarian workers\' councils, 1956', '/uprisings/hungary-1956/'), ('Planning engine: plan the economy', '/plan/'), ('Build a drone: TIA-3 camera drone', '/experiments/drone/'), ('Cybersyn: a planning network for co-ops', '/experiments/cybersyn/'), ('Borders through time: the USSR, China, France and more', '/atlas/borders/'), ('Spectre: link analysis of the archive', '/spectre/'), ('The map of capital: the 500 biggest US companies', '/spectre/capital/'), ('Chokepoints: where a strike ripples furthest', '/spectre/chokepoints/'), ('The class struggle monitor: strikes, unions, wages', '/spectre/strikes/'), ('Find the best plan: Kantorovich optimiser', '/plan/#best'), ('The galaxy: every paragraph by meaning', '/archive/galaxy/'), ('Posters', '/#posters'), ('The world revolution, imagined', '/atlas/#revolution'), ('German originals of Marx and Engels', WK_URL)]:
         out.append({'t': t, 's': '', 'y': '', 'u': u, 'c': RED, 'g': 'Pages'})
     for t, s, u in [('Dark theme', 'Setting', '#do-theme-dark'), ('Light theme', 'Setting', '#do-theme-light'), ('Paper theme', 'Setting', '#do-theme-paper'),
                     ('High contrast', 'Setting', '#do-theme-contrast'), ('Display and language', 'Setting', '#do-settings')] + \
@@ -2768,7 +2769,7 @@ def build_make():
     body = f"""<div class="dk-main">
   <section class="dk-hero ab-wrap">
     <p class="dk-kick">{dm()}Make{dm()}</p>
-    <h1 class="dk-h1">Make a poster</h1>
+    <h1 class="dk-h1">Make history</h1>
     <p class="dk-lede">Put a line from the archive, or your own words and pictures, into a poster or a wallpaper in the style of the site, and download it. Everything is drawn in your browser; your pictures never leave your device.</p>
   </section>
   <section class="dk-sec ab-wrap" id="poster">
@@ -2802,7 +2803,7 @@ def build_make():
     <div class="mk-ws">{walls}</div>
   </section>
 </div>"""
-    out = page('Make a poster · Technical Invariance Authority', 'Make a poster or wallpaper from a line of Marx, Lenin or your own words, in the style of the site, and download wallpapers.',
+    out = page('Make history · Technical Invariance Authority', 'Make a poster or wallpaper from a line of Marx, Lenin or your own words, in the style of the site, and download wallpapers.',
                '/make/', body, css=ABOUT_CSS + MAKE_CSS, script=False, active=None, scripts='<script src="/assets/make.js?v=' + _v('assets/make.js') + '" defer></script>\n')
     d = ROOT / 'make'
     d.mkdir(exist_ok=True)
@@ -5828,6 +5829,8 @@ if __name__ == '__main__':
     build_circle.build()
     import scrub_page
     scrub_page.build(sys.modules['__main__'])
+    import og_cards   # every page that still has the generic preview gets its own card
+    og_cards.build()
     # the sitemap again, now that every page exists: add the pages built outside the archive (Futures, Models, tools)
     sm = ROOT / 'sitemap.xml'; have = set(re.findall(r'<loc>[^<]*?(/[^<]*)</loc>', sm.read_text(encoding='utf-8').replace(SITE, '')))
     skip = ('/proto/', '/embed/', '/arcade/', '/archive/', '/toolkit/', '/experiments/', '/strike/', '/unpaid/', '/labour/', '/watch/')

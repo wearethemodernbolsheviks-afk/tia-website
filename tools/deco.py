@@ -55,7 +55,7 @@ SECTIONS = [
         ('Terraforming Mars', '/futures/terraforming-mars/'), ('Repairing the Earth', '/futures/repairing-the-earth/'), ('A town under Europa', '/futures/europa/'), ('Faster than light', '/futures/warp-drive/'),
         ('The O’Neill cylinder', '/futures/oneill-cylinder/'), ('The space elevator', '/futures/space-elevator/'), ('Fusion power', '/futures/fusion/'), ('The world grid', '/futures/world-grid/'), ('Cities on Venus', '/futures/venus-cloud-cities/'), ('A Moon base', '/futures/moon-base/'), ('Greening the Sahara', '/futures/greening-the-sahara/'), ('World high-speed rail', '/futures/world-rail/')]),
     ('Act', '/safety/', 'Tools for organising', [
-        ('Going to a protest', '/safety/'), ('Photo cleaner', '/safety/photos/'), ('Samizdat press', '/press/'), ('Make a poster', '/make/'), ('Share a text offline', '/share/'),
+        ('Going to a protest', '/safety/'), ('Photo cleaner', '/safety/photos/'), ('Samizdat press', '/press/'), ('Make history', '/make/'), ('Share a text offline', '/share/'),
         ('Read offline', '/offline/')]),
     ('Dispatches', '/dispatches/', 'Our writing and films', [
         ('Writing', '/dispatches/'), ('Films', '/dispatches/#video'), ('Shop', '/shop/'), ('The app', '/app/')]),
@@ -223,11 +223,14 @@ def header(active=None):
 
 
 def footer():
-    return """<footer class="dk-foot">
+    return """<aside class="tia-follow" aria-label="Follow TIA"><div class="tia-follow-in"><p class="tia-follow-k">Follow TIA</p>
+  <p class="tia-follow-t">New texts, models, maps and films, every week.</p>
+  <div class="tia-follow-b"><a class="go" href="https://technicalinvariance.substack.com/subscribe" rel="noopener">Get the newsletter ↗</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a><a href="/feed.xml">RSS</a></div></div></aside>
+<footer class="dk-foot">
   <div class="dk-foot-in">
     <p class="dk-foot-n"><img src="/assets/emblem_globe.webp" alt="" width="54" height="28"><span>Technical Invariance Authority</span></p>
     <p class="dk-foot-s">An archive of world Marxism, numbers on capitalism today, and our own writing and films.</p>
-    <nav aria-label="Site" class="dk-foot-nav dk-foot-cols"><div><b data-n="I" style="--hc: #FF2A2A">Read the theory</b><a href="/archive/">Archive</a><a href="/archive/galaxy/">The galaxy</a><a href="/timeline/">Timeline</a><a href="/atlas/">Atlas</a><a href="/uprisings/">Uprisings</a><a href="/app/">The app</a></div><div><b data-n="II" style="--hc: #FF6B3D">See capital now</b><a href="/analysis/">Analysis</a><a href="/spectre/capital/">The map of capital</a><a href="/spectre/chokepoints/">Chokepoints</a><a href="/spectre/strikes/">Class struggle monitor</a><a href="/plan/">Planning engine</a><a href="/calculators/">Calculators</a><a href="/spectre/">Spectre</a></div><div><b data-n="III" style="--hc: #34CFB0">Act on it</b><a href="/dispatches/">Dispatches and films</a><a href="/safety/">Protest safety</a><a href="/make/">Make a poster</a><a href="/shop/">Shop</a></div><div><b>TIA</b><a href="/about/">About</a><a href="#do-settings" data-settings>Display and language</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a><a href="https://technicalinvariance.substack.com" rel="noopener">Substack ↗</a><a href="/lab/" style="opacity: 0.7">Lab</a></div></nav>
+    <nav aria-label="Site" class="dk-foot-nav dk-foot-cols"><div><b data-n="I" style="--hc: #FF2A2A">Read the theory</b><a href="/archive/">Archive</a><a href="/archive/galaxy/">The galaxy</a><a href="/timeline/">Timeline</a><a href="/atlas/">Atlas</a><a href="/uprisings/">Uprisings</a><a href="/app/">The app</a></div><div><b data-n="II" style="--hc: #FF6B3D">See capital now</b><a href="/analysis/">Analysis</a><a href="/spectre/capital/">The map of capital</a><a href="/spectre/chokepoints/">Chokepoints</a><a href="/spectre/strikes/">Class struggle monitor</a><a href="/plan/">Planning engine</a><a href="/calculators/">Calculators</a><a href="/spectre/">Spectre</a></div><div><b data-n="III" style="--hc: #34CFB0">Act on it</b><a href="/dispatches/">Dispatches and films</a><a href="/safety/">Protest safety</a><a href="/make/">Make history</a><a href="/shop/">Shop</a></div><div><b>TIA</b><a href="/about/">About</a><a href="#do-settings" data-settings>Display and language</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a><a href="https://technicalinvariance.substack.com" rel="noopener">Substack ↗</a><a href="/lab/" style="opacity: 0.7">Lab</a></div></nav>
   </div>
 </footer>"""
 
