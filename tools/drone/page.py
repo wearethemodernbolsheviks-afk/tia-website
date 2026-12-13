@@ -54,7 +54,24 @@ USES = [
     ('Helping after disasters', 'After floods or storms, volunteer groups use small drones to look at damage and blocked roads. Work with the emergency services: their aircraft may be flying, and areas are often closed to drones.'),
 ]
 
+# bigger cameras: each build is sized for one camera and carries that camera only
+BIG = [
+    ('TIA-5', 'An action camera, hard-mounted', 'An action camera of 120–160 g, screwed to a TPU mount angled 20–30° up. Stabilise the video afterwards in software (Gyroflow, free).',
+     [('Frame', '5-inch, 220–230 mm wheelbase, 5 mm arms'), ('Motors', '2306 or 2207, 1700–1950 KV for 6S'), ('Propellers', '5-inch, three blades'),
+      ('Battery', '6S LiPo, 1100–1300 mAh'), ('Electronics', 'The same INAV board, GPS and receiver as TIA-3, in 30 × 30 mm')],
+     '700–800 g', '6–9 min, flown gently', 'Over 250 g: see the rules below'),
+    ('TIA-7', 'An action camera on a small gimbal', 'The same action camera on a three-axis gimbal (about 200–250 g with the camera on top of it), for smooth, steady shots without software fixes.',
+     [('Frame', '7-inch, 300–320 mm wheelbase, with a soft-mounted plate under the body for the gimbal'), ('Motors', '2806.5 or 2807, 1100–1300 KV for 6S'), ('Propellers', '7-inch, two blades'),
+      ('Battery', '6S Li-ion pack of 21700 cells, 4000–4500 mAh: heavier than LiPo for its power but much longer in the air'), ('Electronics', 'As above, with a gimbal powered from a separate 5 V supply')],
+     '1.2–1.4 kg', '15–20 min, cruising', 'Over 250 g: see the rules below'),
+    ('TIA-10', 'A mirrorless camera on a full gimbal', 'A small mirrorless body with a light prime lens (500–700 g) on a three-axis gimbal (about 500 g): proper photographs and cinema-quality video.',
+     [('Frame', '10-inch, 450–500 mm wheelbase, carbon arms, with landing legs tall enough to clear the gimbal'), ('Motors', '3110 or 3115, 800–950 KV for 6S'), ('Propellers', '10-inch, two blades, carbon'),
+      ('Battery', '6S LiPo, 5000–6000 mAh'), ('Electronics', 'As above; add a second GPS or a rangefinder for steadier hovering, and a 5 V/12 V supply for the gimbal')],
+     '3.2–3.6 kg', '10–13 min', 'Over 250 g and over 2 kg: see the rules below'),
+]
+
 LAW = [
+    ('China', 'Every drone must be registered under its owner\'s real name, whatever it weighs, with fines for flying unregistered. Drones under 250 g may fly below 50 m and light drones below 120 m, in permitted airspace only. In Beijing, since 1 May 2026, drones and their key parts may not be sold, brought into the city or stored freely: no more than three drones or ten core components at one place inside the Sixth Ring Road. Building drones in Beijing is, in practice, not allowed.', 'https://uas.caac.gov.cn/', 'CAAC drone registration'),
     ('United Kingdom', 'Under 250 g you may fly over uninvolved people, but never over crowds. You need a Flyer ID (free test) for any drone of 100 g or more, and an Operator ID if it weighs 100 g or more and has a camera. Max 120 m, in direct sight; flying by goggles (FPV) needs an observer beside you. Never in an airport\'s flight restriction zone.', 'https://www.caa.co.uk/drones/open-category/drone-code/getting-what-you-need-to-fly-legally/', 'UK Civil Aviation Authority'),
     ('European Union', 'A privately built drone under 250 g flies in subcategory A1: no training required, but you must register as an operator if it has a camera. You may fly over uninvolved people but should avoid it, and never over assemblies of people. Max 120 m.', 'https://www.easa.europa.eu/en/node/119320', 'EASA'),
     ('United States', 'Recreational flyers must pass the free TRUST test and carry proof. Under 250 g (0.55 lb) you need not register, and so need no Remote ID. Fly at or below 400 ft in uncontrolled airspace, in sight or with an observer next to you; controlled airspace needs authorisation through LAANC.', 'https://faa.gov/uas/recreational_flyers', 'FAA'),
@@ -62,6 +79,13 @@ LAW = [
 ]
 
 DRONE_CSS = """
+.dr-big { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin: 0 0 18px; }
+.dr-big article { border: 1px solid #262626; border-top: 3px solid #7FE3FF; background: #0B0B0C; padding: 16px 18px; }
+.dr-big .dr-bk { margin: 0; font: 12px var(--mono); letter-spacing: 0.14em; color: #7FE3FF; }
+.dr-big h3 { margin: 4px 0 8px; font: 600 20px/1.25 var(--serif); color: #FFFFFF; }
+.dr-big article > p:not(.dr-bk) { margin: 0 0 10px; font: 15px/1.5 var(--serif); color: #CFC6BD; }
+.dr-big dl { margin: 0; display: grid; grid-template-columns: 112px 1fr; gap: 6px 10px; font: 13px/1.45 var(--mono); }
+.dr-big dt { color: #8A807A; } .dr-big dd { margin: 0; color: #EDE6DC; }
 .dr { display: grid; grid-template-columns: 1fr 360px; border: 1px solid #262626; background: #070708; }
 @media (max-width: 920px) { .dr { grid-template-columns: 1fr; } }
 .dr-stage { position: relative; height: min(70vh, 620px); min-height: 360px; touch-action: none; }
@@ -142,6 +166,8 @@ def build_drone(page, dm, sec_head, esc, attr, ABOUT_CSS, _v):
         f'<td class="n">${b[4]}–{b[5]}{esc(b[7])}</td></tr>'
         for b in BOM)
     law = ''.join(f'<div><h3>{esc(c)}</h3><p>{esc(t)}</p><a href="{u}">{esc(s)} →</a></div>' for c, t, u, s in LAW)
+    big = ''.join(f'<article><p class="dr-bk">{esc(c)}</p><h3>{esc(t)}</h3><p>{esc(cam)}</p><dl>' + ''.join(f'<dt>{esc(a)}</dt><dd>{esc(b)}</dd>' for a, b in parts) +
+                  f'<dt>Weight, flying</dt><dd>{esc(w)}</dd><dt>In the air</dt><dd>{esc(ft)}</dd><dt>Law</dt><dd>{esc(lw)}</dd></dl></article>' for c, t, cam, parts, w, ft, lw in BIG)
     steps = lambda L: '<ol class="dr-steps">' + ''.join(f'<li><b>{esc(a)}</b><p>{esc(b)}</p></li>' for a, b in L) + '</ol>'
     body = f"""<div class="dk-main">
   <section class="dk-hero ab-wrap">
@@ -197,6 +223,16 @@ def build_drone(page, dm, sec_head, esc, attr, ABOUT_CSS, _v):
     {sec_head('VII', 'What to use it for', 'Small drones are a cheap way to see and record from above.', '#FF4FA3')}
     {steps(USES)}
     <p class="dr-warn"><b>Protect the people you film.</b> Faces in a photo of a demonstration can be used against the people in it. Blur faces before you post, ask before filming people up close, and keep the original files safe.</p>
+  </section>
+  <section class="dk-sec ab-wrap">
+    {sec_head('VIII', 'Bigger cameras', 'Three larger builds, each sized for one kind of camera and nothing else. All are heavier than 250 g, so the rules are stricter.', '#7FE3FF')}
+    <div class="dr-big">{big}</div>
+    <div class="ab-prose">
+      <p><b>Sizing for the camera.</b> A multirotor needs about twice its weight in thrust to fly safely, so every gram of camera costs motors, propellers and battery. Start from the camera you own, weigh it with its mount or gimbal, and pick the smallest build that carries it. Weights and flight times here are estimates for typical parts.</p>
+      <p><b>A camera, and only a camera.</b> Each frame has a fixed mount for its camera or gimbal and nothing else: no hooks, no release, no cargo bay. That is all these drones are for.</p>
+      <p><b>Above 250 g the rules change.</b> In the EU and UK a home-built drone over 250 g flies in the A3 subcategory: far from people and at least 150 m from homes, shops, factories and parks, with operator registration and the online test. In the US it must be registered with the FAA and broadcast Remote ID. In India a drone over 250 g needs a registration number on Digital Sky. In China it must be registered under your real name, and in Beijing you should not build one at all (see section VI).</p>
+      <p class="dr-warn"><b>Not yet flight-tested by us.</b> These are part specifications from standard builds of each size, not tested designs. Heavier drones hurt people when they fall: test over empty ground, keep well away from everyone, and never fly over a crowd.</p>
+    </div>
   </section>
 </div>"""
     (ROOT / 'assets' / 'drone' / 'cost.json').write_text(json.dumps({'lo': lo, 'hi': hi}))
