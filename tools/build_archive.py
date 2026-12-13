@@ -5827,6 +5827,8 @@ if __name__ == '__main__':
     build_models.build()
     import build_circle
     build_circle.build()
+    import build_privacy
+    build_privacy.build(sys.modules['__main__'])
     import scrub_page
     scrub_page.build(sys.modules['__main__'])
     import og_cards   # every page that still has the generic preview gets its own card

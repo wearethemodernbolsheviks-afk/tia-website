@@ -177,8 +177,15 @@ CSS = """
 .ci-f input { width: 18px; height: 18px; accent-color: var(--c); }
 .ci-note { margin: 22px 0 0; font-family: var(--mono); font-size: 12px; color: var(--mute, #8A807A); }
 .ci-note button { margin-left: 10px; padding: 4px 10px; border: 1px solid var(--line, #262626); background: none; color: var(--mute, #8A807A); font: inherit; cursor: pointer; }
+
+.ci-share { margin-top: 26px; padding: 18px 20px; border: 1px solid var(--line, #262626); background: var(--panel, #0D0D0D); }
+.ci-share h2 { margin: 0 0 6px; font-family: var(--mono); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--red, #FF2A2A); }
+.ci-share p { margin: 0 0 10px; font-family: var(--serif); font-size: 16px; line-height: 1.5; color: var(--ink, #EDE6DC); }
+.ci-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.ci-row input { flex: 1 1 220px; padding: 10px 12px; border: 1px solid #3A3A3A; background: #000000; color: #FFFFFF; font: 14px var(--mono); }
+.ci-link { word-break: break-all; font-family: var(--mono) !important; font-size: 12px !important; color: #7FE3FF !important; }
 @media (max-width: 800px) { .ci-intro { grid-template-columns: 1fr; } .ci-wk { grid-template-columns: 1fr; gap: 6px; } .ci-n b { display: inline; font-size: 28px; margin-right: 8px; } .ci-tabs button { min-width: 0; flex: 1 1 100%; } }
-@media print { .ci-tabs, .ci-f label, .ci-note, .ci-how { display: none !important; } .ci-track[hidden] { display: block !important; } .ci-wk { break-inside: avoid; } }
+@media print { .ci-share, .ci-tabs, .ci-f label, .ci-note, .ci-how { display: none !important; } .ci-track[hidden] { display: block !important; } .ci-wk { break-inside: avoid; } }
 """
 
 JS = r"""(function () {
@@ -195,6 +202,38 @@ JS = r"""(function () {
     c.addEventListener('change', function () { var a = st[t] || (st[t] = []), i = a.indexOf(w); if (c.checked && i < 0) a.push(w); if (!c.checked && i >= 0) a.splice(i, 1); li.classList.toggle('done', c.checked); save(); count(); });
   });
   var rs = document.getElementById('ci-reset'); if (rs) rs.addEventListener('click', function () { var t = st._t; st = { _t: t }; save(); [].slice.call(document.querySelectorAll('.ci-wk input')).forEach(function (c) { c.checked = false; c.closest('.ci-wk').classList.remove('done'); }); count(); });
+
+  // private links: the circle's place, encrypted with a passphrase the group shares. The secret travels in the part of
+  // the link after '#', which browsers never send to any server.
+  var te = new TextEncoder(), td = new TextDecoder();
+  function b64(u) { return btoa(String.fromCharCode.apply(null, u)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  function unb64(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+  function key(pass, salt) { return crypto.subtle.importKey('raw', te.encode(pass), 'PBKDF2', false, ['deriveKey']).then(function (k) {
+      return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: salt, iterations: 250000, hash: 'SHA-256' }, k, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']); }); }
+  var sb = document.getElementById('ci-share-go'), out = document.getElementById('ci-share-out');
+  if (sb && window.crypto && crypto.subtle) sb.addEventListener('click', function () {
+    var pass = document.getElementById('ci-pass').value, note = document.getElementById('ci-note').value.slice(0, 280);
+    if (pass.length < 8) { out.textContent = 'Use a passphrase of at least 8 characters, and tell it to the group in person.'; return; }
+    var t = st._t || 'first', data = te.encode(JSON.stringify({ t: t, w: st[t] || [], n: note })), salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+    key(pass, salt).then(function (k) { return crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, k, data); }).then(function (ct) {
+      var all = new Uint8Array(28 + ct.byteLength); all.set(salt, 0); all.set(iv, 16); all.set(new Uint8Array(ct), 28);
+      var link = location.origin + '/circle/#c=' + b64(all); out.textContent = link;
+      if (navigator.clipboard) navigator.clipboard.writeText(link).then(function () { out.textContent = link + '  (copied)'; }, function () {});
+    });
+  });
+  var m = /[#&]c=([A-Za-z0-9_-]+)/.exec(location.hash), box = document.getElementById('ci-open');
+  if (m && box && window.crypto && crypto.subtle) {
+    box.hidden = false;
+    document.getElementById('ci-open-go').addEventListener('click', function () {
+      var all = unb64(m[1]), msg = document.getElementById('ci-open-out');
+      key(document.getElementById('ci-open-pass').value, all.slice(0, 16)).then(function (k) { return crypto.subtle.decrypt({ name: 'AES-GCM', iv: all.slice(16, 28) }, k, all.slice(28)); }).then(function (pt) {
+        var d = JSON.parse(td.decode(pt)); st[d.t] = (d.w || []).slice(); save(); show(d.t);
+        [].slice.call(document.querySelectorAll('.ci-wk input[type=checkbox]')).forEach(function (c) { var on = (st[c.dataset.t] || []).indexOf(+c.dataset.w) >= 0; c.checked = on; c.closest('.ci-wk').classList.toggle('done', on); });
+        count(); msg.textContent = 'Opened. Your circle is on week ' + (Math.max.apply(null, [0].concat(d.w || [])) + 1) + '.' + (d.n ? ' Note: ' + d.n : '');
+        history.replaceState(null, '', '/circle/');
+      }, function () { msg.textContent = 'That passphrase does not open this link.'; });
+    });
+  }
   var h = (location.hash || '').replace('#', ''); show(['first', 'left', 'economy'].indexOf(h) >= 0 ? h : (st._t || 'first')); count();
 })();"""
 
@@ -237,6 +276,11 @@ def build():
     </div>
     {panels}
     <p class="ci-note">Your progress is kept in this browser only.<button type="button" id="ci-reset">Clear it</button></p>
+    <section class="ci-share" id="ci-open" hidden><h2>Open your circle's link</h2><p>Someone shared your circle's place. Enter the passphrase your group agreed.</p>
+      <div class="ci-row"><input type="password" id="ci-open-pass" placeholder="Passphrase" autocomplete="off"><button type="button" class="dk-btn" id="ci-open-go">Open</button></div><p id="ci-open-out" aria-live="polite"></p></section>
+    <section class="ci-share"><h2>Share your place privately</h2><p>Make a link that carries this track's ticked weeks and a short note, locked with a passphrase. Agree the passphrase in person. Nothing is stored on our server: the locked data travels inside the link itself, after the #, which browsers never send.</p>
+      <div class="ci-row"><input type="password" id="ci-pass" placeholder="Passphrase, 8 characters or more" autocomplete="off"><input type="text" id="ci-note" maxlength="280" placeholder="Note (optional): next meeting, who opens"><button type="button" class="dk-btn" id="ci-share-go">Make the link</button></div>
+      <p id="ci-share-out" class="ci-link" aria-live="polite"></p></section>
   </div>
 </div>
 <script>{JS}</script>"""

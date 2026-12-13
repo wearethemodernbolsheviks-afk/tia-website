@@ -1,0 +1,116 @@
+"""Two pages: /safety/digital/ (a plain digital security guide) and /futures/a-network-without-owners/ (an essay).
+Called from build_archive.py after the other pages are built."""
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+GUIDE = [
+    ('First, who are you hiding from?', '#FF2A2A', [
+        'Security is always against someone. A nosy flatmate, your employer, a platform that sells your data, police who take your phone, and a state that watches the network are five different problems with five different answers.',
+        'Write down what you need to protect (names of comrades, messages, your location, the fact that you are in a group at all) and who would want it. Then protect that, not everything.',
+        'The more powerful the opponent, the less any app can save you. Against a state, habits matter more than tools: say less, keep less, meet in person.',
+    ]),
+    ('Metadata gives you away', '#FF6B3D', [
+        'Who you talk to, when, how often and from where is metadata. It is often more revealing than what you say, and many "encrypted" apps still collect it.',
+        'A phone number is an identity. Where SIM cards are registered under real names, any account tied to your number is tied to you.',
+        'Photos carry the place and time they were taken. Strip it before you share them: our photo cleaner does this in your browser, at /safety/photos/.',
+        'A group chat is a membership list. Keep groups small and delete them when the work is done.',
+    ]),
+    ('Messaging', '#F2C14E', [
+        'Signal: end-to-end encrypted and open source, with disappearing messages. It needs a phone number to sign up, though you can hide it behind a username. It is blocked in some countries, including China.',
+        'SimpleX Chat: no phone number, no username, no user ID of any kind. Each contact gets its own separate address.',
+        'Briar: messages go straight from phone to phone, over Tor when there is internet and over Bluetooth or Wi-Fi when there is not. Android only.',
+        'Cwtch: messaging and groups over Tor, built to hide who talks to whom.',
+        'WeChat, Telegram groups, Instagram and ordinary SMS are not end-to-end encrypted by default. Assume the company, and anyone it answers to, can read them.',
+    ]),
+    ('Your phone and computer', '#34CFB0', [
+        'Use a long passcode, not a four-digit PIN. Modern iPhones and Android phones encrypt everything once a passcode is set.',
+        'In many places police can force a fingerprint or face unlock more easily than a passcode. Before a protest or a border, turn biometrics off.',
+        'Install updates as soon as they come. Most break-ins use holes that were already fixed.',
+        'Turn on disappearing messages. What does not exist cannot be seized.',
+        'A cheap second phone for organising keeps your everyday life and your political life apart.',
+    ]),
+    ('Browsing and reading', '#4DA3FF', [
+        'Tor Browser hides what you read from your network and hides who you are from the sites you visit. It is slower, and some networks block it; bridges help.',
+        'A VPN does not make you anonymous. It moves your trust from your internet provider to the VPN company.',
+        'Tails is a whole system that runs from a USB stick, sends everything through Tor and forgets everything when you shut it down.',
+        'This site works offline: install it from /app/, or share a text phone to phone from /share/. A printed copy cannot be logged.',
+    ]),
+    ('If a device is taken', '#B48CFF', [
+        'Do not unlock it, and do not answer questions without a lawyer where you have that right.',
+        'Tell the people in your contacts that it was taken, so they can leave groups and change what they need to.',
+        'Keep an encrypted backup somewhere else, so losing a phone does not mean losing your work.',
+    ]),
+    ('Where the law is against you', '#FF4FA3', [
+        'In some countries the tools on this page are themselves illegal or watched. In China, using a VPN or Tor without approval breaks the law, all SIM cards and many accounts are registered under real names, and using a blocked app can itself draw attention.',
+        'There, the safest choices are usually the oldest: talk in person, write less down, and keep the circle of people who know small.',
+        'This is general guidance, not legal advice. Know the law where you are and weigh the risk honestly.',
+    ]),
+]
+
+ESSAY = [
+    ('A network without owners', None, [
+        'Urbit is a project started by Curtis Yarvin in 2002, now developed by the company Tlon and the Urbit Foundation. It promises a personal server for everyone: your own computer in the cloud, with your own permanent identity, your own apps and your own data, talking directly to everyone else\'s. No platform in the middle, no company that can switch you off.',
+        'There is something right in that. Almost everything we do online runs on computers owned by a handful of companies, and they decide what we may say, keep what we write and sell what they learn about us. Owning your own computing is a real demand. A movement that organises on Facebook and WhatsApp has handed its membership list to its opponents.',
+    ]),
+    ('What Urbit gets wrong', None, [
+        'Urbit\'s identities are scarce on purpose. The address space is fixed and divided into ranks, and the higher ranks are sold. They are recorded on Ethereum, a public blockchain. Your name on the network is property, bought and sold like land, and the people who bought early own the rest.',
+        'That makes it sovereignty for owners, not privacy for users. An identity that is permanent, public and paid for is easy to trace. Traffic between personal servers is encrypted, but who talks to whom is not hidden. And most people run their server on a hosting company\'s machine, so the old landlord is back by the side door.',
+    ]),
+    ('What a communist network would keep, and drop', None, [
+        'Keep the personal server: everyone should be able to run their own computing, at home or in a cooperative, and move it when they like.',
+        'Drop the property in names. Addresses should be free and as many as anyone needs, like phone numbers in a commune, not plots of land. Where a stable name matters, a group can vouch for its members.',
+        'Hide the metadata. Route traffic the way Tor does, so the network itself cannot see who is talking to whom. Tools like SimpleX and Cwtch already show that this works.',
+        'Own the machines in common. Data centres run as public utilities or cooperatives, the way libraries and water works are, so that nobody rents us our own conversations.',
+    ]),
+    ('Why it matters', None, [
+        'The internet was built on public money and public research, then fenced off and sold. Taking it back is not a matter of a better app. It means owning the cables, the servers and the software together, and running them for use, not for profit. Until then, protect yourselves with the tools that exist, and keep the circle small.',
+    ]),
+]
+
+
+def build(B):
+    esc, page, dm = B.esc, B.page, B.dm
+    secs = ''.join(f'<section class="sg-s" style="--c: {c}"><h2>{esc(h)}</h2><ul>{"".join(f"<li>{esc(x)}</li>" for x in items)}</ul></section>' for h, c, items in GUIDE)
+    css = B.ABOUT_CSS + """
+.sg { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+.sg-s { padding: 20px 22px; border: 1px solid #262626; border-top: 4px solid var(--c); background: #0D0D0D; }
+.sg-s h2 { margin: 0 0 10px; font-size: 22px; color: #FFFFFF; }
+.sg-s ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; }
+.sg-s li { font-family: var(--serif); font-size: 16px; line-height: 1.55; color: #EDE6DC; }
+@media print { .dk-head, .dk-foot, .rd-mini, .tia-follow { display: none !important; } body, .sg-s { background: #FFFFFF !important; color: #000000 !important; } .sg-s * { color: #000000 !important; } }
+"""
+    body = f"""<div class="dk-main">
+  <section class="dk-hero">
+    <p class="dk-kick">{dm()}Digital security{dm()}</p>
+    <h1 class="dk-h1">Keeping your group safe online</h1>
+    <p class="dk-lede">Who to hide from, what gives you away, and which tools fit which danger. Plain guidance drawn from the EFF's Surveillance Self-Defense and the projects named below. It is not legal advice, and in some countries the tools themselves are the risk.</p>
+  </section>
+  <div class="ab-wrap sg">{secs}</div>
+  <section class="dk-sec ab-wrap"><div class="ab-prose">
+    <h2>Read more</h2>
+    <p><a href="https://ssd.eff.org/" target="_blank" rel="noopener">Surveillance Self-Defense ↗</a>, EFF: guides for every device and situation. <a href="https://www.torproject.org/" target="_blank" rel="noopener">Tor Project ↗</a> · <a href="https://simplex.chat/" target="_blank" rel="noopener">SimpleX ↗</a> · <a href="https://briarproject.org/" target="_blank" rel="noopener">Briar ↗</a> · <a href="https://cwtch.im/" target="_blank" rel="noopener">Cwtch ↗</a> · <a href="https://tails.net/" target="_blank" rel="noopener">Tails ↗</a></p>
+    <p>Also: <a href="/safety/">Going to a protest</a> · <a href="/safety/photos/">Photo cleaner</a> · <a href="/futures/a-network-without-owners/">A network without owners</a></p>
+  </div></section>
+</div>"""
+    out = page('Digital security · TIA', 'Keeping your group safe online: threat models, metadata, messaging, devices, browsing, and where the law is against you.',
+               '/safety/digital/', body, css=css, script=False, active=None)
+    d = ROOT / 'safety' / 'digital'; d.mkdir(parents=True, exist_ok=True); (d / 'index.html').write_text(out, encoding='utf-8')
+
+    prose = ''.join(f'<h2>{esc(h)}</h2>' + ''.join(f'<p>{esc(p)}</p>' for p in ps) for h, _, ps in ESSAY[1:])
+    body = f"""<div class="dk-main">
+  <section class="dk-hero">
+    <p class="dk-kick">{dm('#7FE3FF')}Futures · Essay{dm('#7FE3FF')}</p>
+    <h1 class="dk-h1">{esc(ESSAY[0][0])}</h1>
+    <p class="dk-lede">{esc(ESSAY[0][2][0])}</p>
+  </section>
+  <section class="dk-sec ab-wrap"><div class="ab-prose">
+    <p>{esc(ESSAY[0][2][1])}</p>
+    {prose}
+    <p>Next: <a href="/safety/digital/">Keeping your group safe online</a> · <a href="/futures/">All futures</a></p>
+  </div></section>
+</div>"""
+    out = page('A network without owners · TIA Futures', 'What Urbit gets right and wrong about owning our computing, and what a communist network would keep and drop.',
+               '/futures/a-network-without-owners/', body, css=B.ABOUT_CSS, script=False, active=None)
+    d = ROOT / 'futures' / 'a-network-without-owners'; d.mkdir(parents=True, exist_ok=True); (d / 'index.html').write_text(out, encoding='utf-8')
+    return 2
