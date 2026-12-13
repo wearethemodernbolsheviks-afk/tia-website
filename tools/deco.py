@@ -33,33 +33,25 @@ COL_C = {'the-programme': IVORY, 'marx-and-engels': '#FF2A2A', 'second-internati
          'lenin-and-october': '#FF6B3D', 'the-german-left': '#FF4FA3', 'the-communist-left': '#4DA3FF', 'beyond-europe': '#4CC96B', 'collected-works': '#E8C27A'}
 GAME_C = {'plan1': '#4CC96B', 'behind-jupiter': '#4DA3FF', 'wither': '#B48CFF'}
 NAV = [('I', 'Archive', '/archive/', RED), ('II', 'Atlas', '/atlas/', '#F2C14E'), ('III', 'Analysis', '/analysis/', '#FF6B3D'),
-       ('IV', 'Lab', '/lab/', '#B48CFF'), ('V', 'Act', '/safety/', '#FF4FA3'),
-       ('VI', 'Dispatches', '/dispatches/', '#34CFB0'), ('VII', 'About', '/about/', '#EDE6DC')]
-# every sheet on the site, by section: the index down the left under Communist Palantir, and the index on its home page
+       ('IV', 'Lab', '/lab/', '#B48CFF'), ('V', 'Act', '/safety/', '#FF4FA3'), ('VI', 'About', '/about/', '#EDE6DC')]
+# every sheet on the site, by section: the index down the left under Communist Palantir, and the index on its home page.
+# Kept short on purpose: one link per kind of page. Single uprisings, futures and models are reached from their own index pages.
 SECTIONS = [
     ('Archive', '/archive/', 'Marx to the communist left, in full', [
-        ('Writers', '/archive/'), ('Ask the archive', '/librarian/'), ('Study circles', '/circle/'), ('All texts', '/archive/all/'), ('Timeline', '/timeline/'), ('Galaxy of texts', '/archive/galaxy/'), ('Fingerprints', '/archive/fingerprints/'), ('Plates', '/plates/'), ('Drift', '/drift/')]),
-    ('Atlas', '/atlas/', 'Struggle on the map, 1776 to now', [
-        ('The atlas', '/atlas/'), ('Borders through time', '/atlas/borders/'), ('Anatomy of an uprising', '/uprisings/'),
-        ('Paris Commune, 1871', '/uprisings/paris-commune-1871/'), ('October, 1917', '/uprisings/october-1917/'),
-        ('German Revolution, 1918', '/uprisings/german-revolution-1918/'), ('Turin, 1920', '/uprisings/turin-1920/'), ('Hungary, 1919', '/uprisings/hungary-1919/'), ('Shanghai, 1927', '/uprisings/shanghai-1927/'), ('Barcelona, 1937', '/uprisings/barcelona-1937/'), ('Hungary, 1956', '/uprisings/hungary-1956/')]),
-    ('Analysis', '/analysis/', 'Capital as it stands, in numbers', [
-        ('Overview', '/analysis/'), ('Spectre', '/spectre/'), ('Map of capital', '/spectre/capital/'), ('Strike monitor', '/spectre/strikes/'),
-        ('Chokepoints', '/spectre/chokepoints/'), ('Calculators', '/calculators/'), ('Planning engine', '/plan/')]),
-    ('Lab', '/lab/', 'Games, simulations and experiments', [
-        ('All of the lab', '/lab/'), ('Models: theory you can run', '/models/'), ('Plan the world economy', '/models/world-plan/'), ('Values into prices', '/models/prices/'), ('The growth cycle', '/models/goodwin/'), ('Cybersyn', '/experiments/cybersyn/'), ('PLAN/1', '/arcade/plan1/'), ('Behind Jupiter', '/arcade/behind-jupiter/'),
-        ('Wither', '/arcade/wither/'), ('Whose line?', '/arcade/whose-line/'), ('Where would you have stood?', '/arcade/where-would-you-stand/'),
-        ('Drift: the plates, printed live', '/drift/'), ('Build a drone', '/experiments/drone/')]),
-    ('Futures', '/futures/', 'Megaprojects for a planned world', [
-        ('All futures', '/futures/'), ('The Dyson swarm', '/futures/dyson-swarm/'), ('Mining the asteroids', '/futures/asteroid-mining/'),
-        ('Terraforming Mars', '/futures/terraforming-mars/'), ('Repairing the Earth', '/futures/repairing-the-earth/'), ('A town under Europa', '/futures/europa/'), ('Faster than light', '/futures/warp-drive/'),
-        ('The O’Neill cylinder', '/futures/oneill-cylinder/'), ('The space elevator', '/futures/space-elevator/'), ('Fusion power', '/futures/fusion/'), ('The world grid', '/futures/world-grid/'), ('Cities on Venus', '/futures/venus-cloud-cities/'), ('A Moon base', '/futures/moon-base/'), ('Greening the Sahara', '/futures/greening-the-sahara/'), ('World high-speed rail', '/futures/world-rail/'), ('A network without owners', '/futures/a-network-without-owners/')]),
+        ('Writers', '/archive/'), ('All texts', '/archive/all/'), ('Ask the archive', '/librarian/'), ('Study circles', '/circle/'),
+        ('Galaxy of texts', '/archive/galaxy/'), ('Fingerprints', '/archive/fingerprints/'), ('Drift', '/drift/'), ('Plates', '/plates/')]),
+    ('Atlas', '/atlas/', 'Struggle on the map and in time', [
+        ('The atlas', '/atlas/'), ('Uprisings, day by day', '/uprisings/'), ('Borders through time', '/atlas/borders/'), ('Timeline', '/timeline/')]),
+    ('Analysis', '/analysis/', 'Capital as it stands, and how to plan past it', [
+        ('Overview', '/analysis/'), ('Map of capital', '/spectre/capital/'), ('Strike monitor', '/spectre/strikes/'), ('Chokepoints', '/spectre/chokepoints/'),
+        ('Spectre', '/spectre/'), ('Models: theory you can run', '/models/'), ('Planning engine', '/plan/')]),
+    ('Lab', '/lab/', 'Futures, games and things to build', [
+        ('All of the lab', '/lab/'), ('Futures', '/futures/'), ('Games', '/arcade/'), ('Cybersyn', '/experiments/cybersyn/'), ('Build a drone', '/experiments/drone/')]),
     ('Act', '/safety/', 'Tools for organising', [
-        ('Going to a protest', '/safety/'), ('Digital security', '/safety/digital/'), ('Photo cleaner', '/safety/photos/'), ('Samizdat press', '/press/'), ('Make history', '/make/'), ('Share a text offline', '/share/'),
-        ('Read offline', '/offline/')]),
-    ('Dispatches', '/dispatches/', 'Our writing and films', [
-        ('Writing', '/dispatches/'), ('Films', '/dispatches/#video'), ('Shop', '/shop/'), ('The app', '/app/')]),
-    ('About', '/about/', 'Who we are', [('About', '/about/')]),
+        ('Going to a protest', '/safety/'), ('Digital security', '/safety/digital/'), ('Photo cleaner', '/safety/photos/'), ('Calculators', '/calculators/'),
+        ('Samizdat press', '/press/'), ('Make history', '/make/'), ('Read offline', '/app/')]),
+    ('About', '/about/', 'Who we are, our writing and films', [
+        ('About', '/about/'), ('Writing', '/dispatches/'), ('Films', '/dispatches/#video'), ('Shop', '/shop/')]),
 ]
 
 

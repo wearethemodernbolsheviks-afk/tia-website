@@ -116,3 +116,55 @@ html[data-apoc] .up2-card { border-top-width: 10px !important; }
   html[data-apoc] .fx-n { font-size: 84px !important; } .apo-nums a { border-left: 0; border-top: 1px solid var(--hair, rgba(241, 238, 234, 0.22)); min-height: 0; }
 }
 @media print { .apo-ghost, .apo-side, .apo-row, .apo-nums { display: none !important; } }
+
+/* ================= Apocalypse II: images and type, nothing in between =================
+   Every frame, box, label, caption, legend, ruler and data cell goes. What is left: plates at full bleed, headings
+   bigger than the page, body text, and links. Reading pages (.rd-facts) are left alone. */
+html[data-apoc]:not(:has(.rd-facts)) :is(.s-tb > div:not(:has(h1)), .s-tb .s-lb, .s-figx .s-lb, .s-cap, .s-no, .s-pl-hud, .s-legend, .hm-legend, .dk-ix-l, .s-artcap, .s-rgcap,
+  .s-tbm, .s-fh, .s-ph, .s-th, .dk-get, .dk-snd, .dk-sh-l, .apo-side, .s-pl-more, .s-kick, .dk-kick, .hm-plinth, .dk-plinth, .s-orbit, .s-yr) { display: none !important; }
+html[data-apoc]:not(:has(.rd-facts)) :is(.dk-page, .dk-main, .dk-nr, .dk-head, .s-tb, .s-blk, .s-fig, .s-ixc, .s-ixg, .dk-sec, .dk-sh, .sg-s, .ci-wk, .ci-how, .ci-share, .ac-card,
+  .fx-big, .up2-card, .dr-big article, .s-card, .s-stats, .s-big, .s-bars, .dk-field, .hm-g, .s-co, .s-draw, .s-hm, .s-plate, .s-pl-stage, .dk-foot, .tia-follow, .dk-ix, .dk-ix-g, .dk-ix-h, .dk-find, .hm-hero, .hm-cols, .ab-wrap > *) {
+  border-color: transparent !important; box-shadow: none !important; outline: none !important; }
+html[data-apoc]:not(:has(.rd-facts)) :is(.s-blk, .s-fig, .s-ixc, .sg-s, .ci-wk, .ci-how, .ci-share, .ac-card, .up2-card, .dr-big article, .s-stats, .s-big, .hm-g, .s-co, .dk-nr, .tia-follow, .dk-field) { background: transparent !important; }
+html[data-apoc]:not(:has(.rd-facts)) :is(.dk-page, body)::before, html[data-apoc]:not(:has(.rd-facts)) :is(.dk-page, body)::after { display: none !important; }
+html[data-apoc]:not(:has(.rd-facts)) .dk-page { background-image: none !important; }
+html[data-apoc]:not(:has(.rd-facts))::before, html[data-apoc]:not(:has(.rd-facts))::after { display: none !important; }   /* the sheet's outer frame and its ticks */
+
+/* the left rail: just words */
+html[data-apoc]:not(:has(.rd-facts)) .dk-ix-h a { font: 400 22px/1.1 var(--mono) !important; text-transform: uppercase; letter-spacing: -0.02em; }
+html[data-apoc]:not(:has(.rd-facts)) .dk-ix-h a span { display: none; }
+html[data-apoc]:not(:has(.rd-facts)) .dk-ix-t { display: none !important; }
+html[data-apoc]:not(:has(.rd-facts)) .dk-ix-g ul { display: none !important; }
+html[data-apoc]:not(:has(.rd-facts)) .dk-ix-g.on .dk-ix-h a { color: var(--apo) !important; }
+html[data-apoc]:not(:has(.rd-facts)) .dk-find { background: transparent !important; border-bottom: 1px solid #FFFFFF !important; }
+
+/* headings: the plate fills the whole top of the page, the title sits on it */
+html[data-apoc]:not(:has(.rd-facts)) :is(.dk-hero, .s-tb) { min-height: 88vh !important; display: flex !important; flex-direction: column; justify-content: flex-end; padding-bottom: 7vh !important; }
+html[data-apoc][data-plx]:not(:has(.rd-facts)) :is(.dk-hero, .s-tb) .s-plx { opacity: 1 !important; -webkit-mask-image: none !important; mask-image: none !important; inset: 0 !important; width: auto !important; height: auto !important;
+  filter: grayscale(1) contrast(1.25) brightness(0.8) !important; }
+html[data-apoc][data-plx]:not(:has(.rd-facts)) :is(.dk-hero, .s-tb)::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,0.88) 92%), linear-gradient(90deg, rgba(255,42,42,0.28), rgba(255,42,42,0) 60%); mix-blend-mode: normal; }
+html[data-apoc]:not(:has(.rd-facts)) :is(.dk-hero, .s-tb) :is(h1, .dk-h1) { font-size: clamp(64px, 10vw, 200px) !important; line-height: 0.8 !important; text-transform: uppercase; z-index: 3 !important; }
+html[data-apoc]:not(:has(.rd-facts)) .dk-hero .dk-lede, html[data-apoc]:not(:has(.rd-facts)) .s-tb p { background: none !important; padding: 0 !important; margin-left: 0 !important; z-index: 3 !important; position: relative;
+  font-size: clamp(18px, 1.5vw, 24px) !important; max-width: 34em; text-shadow: 0 2px 18px #000; }
+html[data-apoc]:not(:has(.rd-facts)) .apo-ghost { opacity: 0.45; }
+
+/* section openings: a word, big */
+html[data-apoc]:not(:has(.rd-facts)) .dk-sh :is(h2, .dk-h2) { font-size: clamp(44px, 6vw, 110px) !important; line-height: 0.85 !important; }
+html[data-apoc]:not(:has(.rd-facts)) .dk-sh small, html[data-apoc]:not(:has(.rd-facts)) .dk-sh p { font-family: var(--serif) !important; font-size: 18px !important; text-transform: none !important; letter-spacing: 0 !important; }
+html[data-apoc]:not(:has(.rd-facts)) .dk-sec { padding-top: 12vh !important; }
+
+/* pictures: flat, edge to edge, no frames */
+html[data-apoc]:not(:has(.rd-facts)) :is(.s-plate, .s-pl-stage, .ac-shot, .fx-big, .s-hm-plate) { border-radius: 0 !important; }
+html[data-apoc]:not(:has(.rd-facts)) .s-plate { margin-left: -4vw !important; margin-right: -4vw !important; }
+html[data-apoc]:not(:has(.rd-facts)) :is(.s-plate, .s-hm-plate) img { filter: grayscale(1) contrast(1.3) !important; }
+html[data-apoc]:not(:has(.rd-facts)) :is(.s-plate, .s-hm-plate):hover img { filter: none !important; }
+
+/* lists of links: plain words, one to a line */
+html[data-apoc]:not(:has(.rd-facts)) .s-ixc ul a, html[data-apoc]:not(:has(.rd-facts)) .ac-list a { font-size: 15px !important; }
+html[data-apoc]:not(:has(.rd-facts)) .s-ixc .s-plx-card { opacity: 0.9 !important; filter: grayscale(1) contrast(1.3); }
+html[data-apoc]:not(:has(.rd-facts)) .s-ixh b { font-size: clamp(30px, 3vw, 48px) !important; text-transform: uppercase; }
+
+/* the footer: the name, and nothing else heavy */
+html[data-apoc]:not(:has(.rd-facts)) .dk-foot-nav { opacity: 0.75; }
+@media (max-width: 900px) { html[data-apoc]:not(:has(.rd-facts)) :is(.dk-hero, .s-tb) { min-height: 70vh !important; } }
