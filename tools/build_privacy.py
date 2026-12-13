@@ -114,3 +114,37 @@ def build(B):
                '/futures/a-network-without-owners/', body, css=B.ABOUT_CSS, script=False, active=None)
     d = ROOT / 'futures' / 'a-network-without-owners'; d.mkdir(parents=True, exist_ok=True); (d / 'index.html').write_text(out, encoding='utf-8')
     return 2
+
+
+def build_drift(B):
+    """/drift/: the plates printed live five ways, with sentences from the archive. Aesthetic first."""
+    import json
+    plates = sorted(x.stem for x in (ROOT / 'assets' / 'plates').glob('*.webp'))
+    css = B.ABOUT_CSS + """
+#dft { position: relative; height: calc(100vh - 40px); min-height: 520px; background: #000000; overflow: hidden; }
+#dft canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#dft-cap { position: absolute; left: clamp(20px, 5vw, 64px); bottom: clamp(24px, 7vh, 72px); max-width: min(760px, 82vw); text-decoration: none; opacity: 0; transform: translateY(10px); transition: opacity 0.9s, transform 0.9s; }
+#dft-cap.on { opacity: 1; transform: none; }
+#dft-q { display: block; font: 400 clamp(22px, 2.6vw, 38px)/1.28 var(--serif); color: #FFFFFF; text-shadow: 0 2px 24px rgba(0,0,0,0.85); }
+#dft-src { display: block; margin-top: 12px; font: 13px var(--mono); letter-spacing: 0.08em; color: #FF6B5E; text-shadow: 0 1px 10px #000; }
+#dft-cap:hover #dft-q { text-decoration: underline; text-decoration-color: #FF2A2A; text-underline-offset: 6px; }
+.dft-top { position: absolute; top: 18px; left: clamp(20px, 5vw, 64px); right: 18px; display: flex; justify-content: space-between; align-items: center; font: 12px var(--mono); letter-spacing: 0.14em; color: #F1EEEA; text-shadow: 0 1px 8px #000; }
+.dft-top button { padding: 7px 12px; border: 1px solid rgba(255,255,255,0.35); background: rgba(0,0,0,0.35); color: #FFFFFF; font: 12px var(--mono); cursor: pointer; }
+#dft-hint { position: absolute; right: 18px; bottom: 16px; font: 11px var(--mono); color: rgba(255,255,255,0.55); }
+#dft-load { position: absolute; inset: 0; display: grid; place-items: center; font: 13px var(--mono); color: #A89C95; }
+html.dft-ready #dft-load { display: none; } html.dft-paused #dft-hint::after { content: "  ·  PAUSED"; color: #FF2A2A; }
+html.dft-nogl #dft-load::after { content: " (this needs WebGL)"; }
+@media (max-width: 700px) { #dft { height: calc(100svh - 60px); } #dft-hint { display: none; } }
+"""
+    body = f"""<div class="dk-main" style="padding: 0; max-width: none">
+  <div id="dft" aria-label="Drift: the plates, printed live, with sentences from the archive">
+    <canvas id="dft-cv"></canvas><div id="dft-load">Loading the plates…</div>
+    <div class="dft-top"><span>TIA · DRIFT · <span id="dft-n"></span></span><button type="button" id="dft-fs">Full screen</button></div>
+    <a id="dft-cap" href="/archive/"><span id="dft-q"></span><span id="dft-src"></span></a>
+    <p id="dft-hint">Space pauses · ← → skip · click a sentence to read it</p>
+  </div>
+</div>"""
+    out = B.page('Drift · TIA', 'The plates of the archive, printed live five ways, with a sentence from the classics on each. Leave it running.',
+                 '/drift/', body, css=css, script=False, active=None,
+                 scripts=f'<script>window.DFT_PLATES={json.dumps(plates)};</script>\n<script src="/assets/drift.js?v={B._v("assets/drift.js")}" defer></script>')
+    d = ROOT / 'drift'; d.mkdir(exist_ok=True); (d / 'index.html').write_text(out, encoding='utf-8')

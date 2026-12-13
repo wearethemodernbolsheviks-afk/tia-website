@@ -38,7 +38,7 @@ NAV = [('I', 'Archive', '/archive/', RED), ('II', 'Atlas', '/atlas/', '#F2C14E')
 # every sheet on the site, by section: the index down the left under Communist Palantir, and the index on its home page
 SECTIONS = [
     ('Archive', '/archive/', 'Marx to the communist left, in full', [
-        ('Writers', '/archive/'), ('Ask the archive', '/librarian/'), ('Study circles', '/circle/'), ('All texts', '/archive/all/'), ('Timeline', '/timeline/'), ('Galaxy of texts', '/archive/galaxy/'), ('Plates', '/plates/')]),
+        ('Writers', '/archive/'), ('Ask the archive', '/librarian/'), ('Study circles', '/circle/'), ('All texts', '/archive/all/'), ('Timeline', '/timeline/'), ('Galaxy of texts', '/archive/galaxy/'), ('Plates', '/plates/'), ('Drift', '/drift/')]),
     ('Atlas', '/atlas/', 'Struggle on the map, 1776 to now', [
         ('The atlas', '/atlas/'), ('Borders through time', '/atlas/borders/'), ('Anatomy of an uprising', '/uprisings/'),
         ('Paris Commune, 1871', '/uprisings/paris-commune-1871/'), ('October, 1917', '/uprisings/october-1917/'),
@@ -49,7 +49,7 @@ SECTIONS = [
     ('Lab', '/lab/', 'Games, simulations and experiments', [
         ('All of the lab', '/lab/'), ('Models: theory you can run', '/models/'), ('Plan the world economy', '/models/world-plan/'), ('Values into prices', '/models/prices/'), ('The growth cycle', '/models/goodwin/'), ('Cybersyn', '/experiments/cybersyn/'), ('PLAN/1', '/arcade/plan1/'), ('Behind Jupiter', '/arcade/behind-jupiter/'),
         ('Wither', '/arcade/wither/'), ('Whose line?', '/arcade/whose-line/'), ('Where would you have stood?', '/arcade/where-would-you-stand/'),
-        ('Build a drone', '/experiments/drone/')]),
+        ('Drift: the plates, printed live', '/drift/'), ('Build a drone', '/experiments/drone/')]),
     ('Futures', '/futures/', 'Megaprojects for a planned world', [
         ('All futures', '/futures/'), ('The Dyson swarm', '/futures/dyson-swarm/'), ('Mining the asteroids', '/futures/asteroid-mining/'),
         ('Terraforming Mars', '/futures/terraforming-mars/'), ('Repairing the Earth', '/futures/repairing-the-earth/'), ('A town under Europa', '/futures/europa/'), ('Faster than light', '/futures/warp-drive/'),
