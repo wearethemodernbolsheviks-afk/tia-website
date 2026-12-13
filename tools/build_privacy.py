@@ -148,3 +148,40 @@ html.dft-nogl #dft-load::after { content: " (this needs WebGL)"; }
                  '/drift/', body, css=css, script=False, active=None,
                  scripts=f'<script>window.DFT_PLATES={json.dumps(plates)};</script>\n<script src="/assets/drift.js?v={B._v("assets/drift.js")}" defer></script>')
     d = ROOT / 'drift'; d.mkdir(exist_ok=True); (d / 'index.html').write_text(out, encoding='utf-8')
+
+
+def build_prints(B):
+    """/archive/fingerprints/: every text in the galaxy as a flower of its paragraphs."""
+    css = B.ABOUT_CSS + """
+.fp-hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 24px; align-items: center; min-height: min(78vh, 760px); }
+@media (max-width: 860px) { .fp-hero { grid-template-columns: 1fr; } }
+#fp-hero { width: 100%; aspect-ratio: 1; max-height: 78vh; display: block; }
+#fp-hero-t { display: block; text-align: center; font: 12px var(--mono); letter-spacing: 0.1em; color: #A89C95; margin-top: -8px; }
+#fp-count { font: 13px var(--mono); color: #FF6B5E; }
+#fp-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 18px 0 22px; font: 11px var(--mono); color: #CFC6BD; }
+#fp-legend i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; vertical-align: -1px; }
+#fp-wall { display: block; width: 100%; background: #000; }
+#fp-tip { position: fixed; z-index: 50; max-width: 280px; padding: 10px 12px; border: 1px solid #3A3A3A; background: rgba(8,8,8,0.94); pointer-events: none; }
+#fp-tip b { display: block; font: 600 15px var(--serif); color: #FFF; } #fp-tip span { display: block; font: 11px var(--mono); color: #A89C95; margin: 3px 0 6px; } #fp-tip em { font: italic 13px var(--serif); color: #EDE6DC; }
+"""
+    body = f"""<div class="dk-main">
+  <section class="fp-hero ab-wrap">
+    <div>
+      <p class="dk-kick">{B.dm()}Archive · Fingerprints{B.dm()}</p>
+      <h1 class="dk-h1" style="font-size: clamp(40px, 5.2vw, 76px)">Every book, as a flower</h1>
+      <p class="dk-lede">Each petal is one paragraph, placed round the circle in reading order. Its colour is what the paragraph is about; its length is how far it strays from the book's own centre of meaning. A treatise that keeps to one subject blooms in one colour. A book of letters bursts.</p>
+      <p id="fp-count">Loading…</p>
+    </div>
+    <div><canvas id="fp-hero" aria-label="Capital, Volume I as a flower of its paragraphs"></canvas><span id="fp-hero-t"></span></div>
+  </section>
+  <section class="dk-sec ab-wrap">
+    <div id="fp-legend"></div>
+    <canvas id="fp-wall" aria-label="Every text in the archive as a flower of its paragraphs. Click one to read it."></canvas>
+    <div id="fp-tip" hidden></div>
+    <div class="ab-prose"><p>Built from the same 30,000 paragraphs as <a href="/archive/galaxy/">the galaxy of texts</a>: the subjects are its 22 clusters, and the distances are measured in its map of meaning. Click any flower to read the book.</p></div>
+  </section>
+</div>"""
+    out = B.page('Fingerprints · TIA', 'Every book in the archive drawn as a flower of its paragraphs: colour for subject, length for how far each strays from the book\'s centre.',
+                 '/archive/fingerprints/', body, css=css, script=False, active='Archive',
+                 scripts=f'<script src="/assets/prints.js?v={B._v("assets/prints.js")}" defer></script>')
+    d = ROOT / 'archive' / 'fingerprints'; d.mkdir(parents=True, exist_ok=True); (d / 'index.html').write_text(out, encoding='utf-8')

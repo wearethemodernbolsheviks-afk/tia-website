@@ -5830,6 +5830,7 @@ if __name__ == '__main__':
     import build_privacy
     build_privacy.build(sys.modules['__main__'])
     build_privacy.build_drift(sys.modules['__main__'])
+    build_privacy.build_prints(sys.modules['__main__'])
     import scrub_page
     scrub_page.build(sys.modules['__main__'])
     import og_cards   # every page that still has the generic preview gets its own card
