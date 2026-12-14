@@ -168,3 +168,16 @@ html[data-apoc]:not(:has(.rd-facts)) .s-ixh b { font-size: clamp(30px, 3vw, 48px
 /* the footer: the name, and nothing else heavy */
 html[data-apoc]:not(:has(.rd-facts)) .dk-foot-nav { opacity: 0.75; }
 @media (max-width: 900px) { html[data-apoc]:not(:has(.rd-facts)) :is(.dk-hero, .s-tb) { min-height: 70vh !important; } }
+
+/* ================= Apocalypse home, simplified =================
+   The front page keeps five things: the title plate, one paragraph with two doors and a search,
+   three numbers, three doors, and a strip of plates. Everything the menu already lists goes. */
+html[data-apoc] .sh-wrap:has(> .s-hm) > section.s-fig,
+html[data-apoc] .s-hm :is(.s-hm-fig, .s-stats, .s-flow, .s-kick),
+html[data-apoc] .sh-wrap:has(> .s-hm) > .s-railglobe { display: none !important; }
+html[data-apoc] .s-hm { display: block !important; min-height: 0 !important; padding: clamp(48px, 8vw, 120px) 0 !important; }
+html[data-apoc] .s-hm .s-hm-spec { max-width: 860px; margin: 0 auto; text-align: center; border: 0 !important; }
+html[data-apoc] .s-hm .s-hm-spec p { font-size: clamp(20px, 2vw, 28px) !important; line-height: 1.45; }
+html[data-apoc] .s-hm .s-hm-act { justify-content: center; }
+html[data-apoc] .s-hm form, html[data-apoc] .s-hm .s-blk:has(input) { max-width: 560px; margin-left: auto; margin-right: auto; }
+html[data-apoc] .sh-wrap:has(> .s-hm) > .s-plate { margin-bottom: clamp(48px, 8vw, 120px); }
