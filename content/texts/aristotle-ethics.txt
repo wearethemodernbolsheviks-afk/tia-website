@@ -1184,7 +1184,7 @@ exactly as much as it is itself exceeded by the larger, and this mean is
 according to arithmetical proportion.
 
 [Sidenote: 1106_b_] But the mean relatively to ourselves must not be
-so found ; for it does not follow, supposing ten minæ is too large a
+so found; for it does not follow, supposing ten minæ is too large a
 quantity to eat and two too small, that the trainer will order his man
 six; because for the person who is to take it this also may be too much
 or too little: for Milo it would be too little, but for a man just
@@ -3960,7 +3960,7 @@ and it rests with us to change its value, or make it wholly useless.
 
 [Sidenote: 1113b] Very well then, there will be Reciprocation when
 the terms have been equalised so as to stand in this proportion;
-Agriculturist : Shoemaker : : wares of Shoemaker : wares of
+Agriculturist : Shoemaker : : wares of Shoemaker: wares of
 Agriculturist; but you must bring them to this form of proportion when
 they exchange, otherwise the one extreme will combine both exceedings of
 the mean: but when they have exactly their own then they are equal and

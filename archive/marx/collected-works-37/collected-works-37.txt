@@ -463,7 +463,7 @@ Now, substituting for s its equivalent s'v, we find
 
 which equation may also be expressed by the proportion
 
-  p' : s' = v : C ;
+  p' : s' = v : C;
 
 
 the rate of profit is related to the rate of surplus-value as the variable capital is to the total capital.
@@ -529,7 +529,7 @@ Again, we may derive a second formula from the above two equations by transformi
 
 Since the value of a fraction is not changed if we multiply or divide its numerator and denominator by the same number, we may reduce v/C and v1/C1 to percentages, that is, we may make C and C1 both = 100. Then we have v/C = v/100 and v1/C1 = v1/100, and may then drop the denominators in the above proportion, obtaining:
 
-  p' : p'1 = v : v1', or:
+  p' : p'1 = v: v1', or:
 
 
 Taking any two capitals operating with the same rate of surplus-value, the rates of profit are to each other as the variable portions of the capitals calculated as percentages of their respective total capitals.
@@ -585,7 +585,7 @@ still another equation through the variation of v:
 
 in which v has become v1 and p'1, the resultant changed rate of profit, is to be found. It is determined by the following proportion:
 
-  p' : p'1 = s' (v/C) : s' (v1/C) = v : v1
+  p' : p'1 = s' (v/C) : s' (v1/C) = v: v1
 
 
 Or: with the rate of surplus-value and total capital remaining the same, the original rate of profit is to the new rate of profit produced by a change in the variable capital as the original variable capital is to the changed variable capital.
@@ -682,10 +682,10 @@ Then we obtain the proportions:
 
 The previously given general formula for variations of v/C with a constant s' was:
 
-  p'1 = s' ev/EC ; now it becomes: p'1 = s' v/EC ,
+  p'1 = s' ev/EC; now it becomes: p'1 = s' v/EC,
 
 
-since v does not change, the factor e = v1/v , becomes = 1.
+since v does not change, the factor e = v1/v, becomes = 1.
 
 Since s'v = s, the quantity of surplus-value, and since both s' and v remain constant, it follows that s, too, is not affected by any variation of C. The amount of surplus-value is the same after the change as it was before it.
 
@@ -784,7 +784,7 @@ The rates of profit of two capitals of the same composition are to each other as
 
 If the absolute magnitudes of v and C are the same in both cases, the rates of profit are moreover also related to one another as the amounts of surplus-value:
 
-  p' : p'1 = s'v : s'1v = s : s1.
+  p' : p'1 = s'v: s'1v = s: s1.
 
 
 For instance:
@@ -830,7 +830,7 @@ A rise or fall in wages, therefore, influences the rate of surplus-value inverse
 
 The following proportion applies in this case:
 
-  p' : p'1 = s' (v/C) : s' (v1/C) = s'v : s'1v1 = s : s1.
+  p' : p'1 = s' (v/C) : s' (v1/C) = s'v: s'1v1 = s: s1.
 
 
 The rates of profit are related to one another as the respective amounts of surplus-value.
@@ -2507,7 +2507,7 @@ The sum total of the capitals invested in these five spheres of production = 500
 
 But to avoid entirely erroneous conclusions it must not be assumed that all cost-prices = 100.
 
-With 80c + 20v and a rate of surplus-value = 100%, the total value of commodities produced by capital I = 100 would be 80c + 20v + 20s = 120, provided the entire constant capital went into the annual product. Now, this may under certain circumstances be the case in some spheres of production. But hardly in cases where the proportion of c : v = 4 : 1. We must, therefore, remember in comparing the values produced by each 100 of the different capitals, that they will differ in accordance with the different composition of c as to its fixed and circulating parts, and that, in turn, the fixed portions of each of the different capitals depreciate slowly or rapidly as the case may be, thus transferring unequal quantities of their value to the product in equal periods of time. But this is immaterial to the rate of profit. No matter whether the 80c give up a value of 80, or 50, or 5, to the annual product, and the annual product consequently = 80c + 20v + 20s = 120, or 50c + 20v + 20s = 90, or 5v + 20v + 20s = 45; in all these cases the redundance of the product's value over its cost-price = 20, and in calculating the rate of profit these 20 are related to the capital of 100 in all of them. The rate of profit of capital I, therefore, is 20% in every case. To make this still plainer, we let different portions of constant capital go into the value of the product of the same five capitals in the following table:
+With 80c + 20v and a rate of surplus-value = 100%, the total value of commodities produced by capital I = 100 would be 80c + 20v + 20s = 120, provided the entire constant capital went into the annual product. Now, this may under certain circumstances be the case in some spheres of production. But hardly in cases where the proportion of c: v = 4 : 1. We must, therefore, remember in comparing the values produced by each 100 of the different capitals, that they will differ in accordance with the different composition of c as to its fixed and circulating parts, and that, in turn, the fixed portions of each of the different capitals depreciate slowly or rapidly as the case may be, thus transferring unequal quantities of their value to the product in equal periods of time. But this is immaterial to the rate of profit. No matter whether the 80c give up a value of 80, or 50, or 5, to the annual product, and the annual product consequently = 80c + 20v + 20s = 120, or 50c + 20v + 20s = 90, or 5v + 20v + 20s = 45; in all these cases the redundance of the product's value over its cost-price = 20, and in calculating the rate of profit these 20 are related to the capital of 100 in all of them. The rate of profit of capital I, therefore, is 20% in every case. To make this still plainer, we let different portions of constant capital go into the value of the product of the same five capitals in the following table:
 
 | Capitals   Rate of Surplus-Value   Surplus- Value   Rate of Profit   Used up c   Value of commodities   Cost- Price   
 | I. 80c + 20v   100%   20   20%   50   90   70   
@@ -2869,7 +2869,7 @@ Simple as this law appears from the foregoing statements, all of political econo
 
 We intentionally present this law before going on to the division of profit into different independent categories. The fact that this analysis is made independently of the division of profit into different parts, which fall to the share of different categories of people, shows from the outset that this law is, in its entirety, independent of this division, and just as independent of the mutual relations of the resultant categories of profit. The profit to which we are here referring is but another name for surplus-value itself, which is presented only in its relation to total capital rather than to variable capital, from which it arises. The drop in the rate of profit, therefore, expresses the falling relation of surplus-value to advanced total capital, and is for this reason independent of any division whatsoever of this surplus-value among the various categories.
 
-We have seen that at a certain stage of capitalist development, where the organic composition of capital c : v was 50 : 100, a rate of surplus-value of 100% was expressed in a rate of profit of 66⅔%, and that at a higher stage, where c : v was 400 : 100, the same rate of surplus-value was expressed in a rate of profit of only 20%. What is true of different successive stages of development in one country, is also true of different coexisting stages of development in different countries. In an undeveloped country, in which the former composition of capital is the average, the general rate of profit would = 66⅔%, while in a country with the latter composition and a much higher stage of development it would = 20%.
+We have seen that at a certain stage of capitalist development, where the organic composition of capital c: v was 50 : 100, a rate of surplus-value of 100% was expressed in a rate of profit of 66⅔%, and that at a higher stage, where c: v was 400 : 100, the same rate of surplus-value was expressed in a rate of profit of only 20%. What is true of different successive stages of development in one country, is also true of different coexisting stages of development in different countries. In an undeveloped country, in which the former composition of capital is the average, the general rate of profit would = 66⅔%, while in a country with the latter composition and a much higher stage of development it would = 20%.
 
 The difference between the two national rates of profit might disappear, or even be reversed, if labour were less productive in the less developed country, so that a larger quantity of labour were to be represented in a smaller quantity of the same commodities, and a larger exchange-value were represented in less use-value. The labourer would then spend more of his time in reproducing his own means of subsistence, or their value, and less time in producing surplus-value; consequently, he would perform less surplus-labour, with the result that the rate of surplus-value would be lower. Suppose, the labourer of the less developed country were to work ⅔ of the working-day for himself and ⅓ for the capitalist; in accordance with the above illustration, the same labour-power would then be paid with 133⅓ and would furnish a surplus of only 60⅔. A constant capital of 50 would correspond to a variable capital of 433⅓. The rate of surplus-value would amount to 66⅔ : 133⅓ = 50%, and the rate of profit to 66⅔ : 133⅓, or approximately 36%.
 
@@ -8953,7 +8953,7 @@ For constant, or even increasing, productivity of the second investment of capit
 The money-rent and proceeds are the same as in Table II. The increased regulating price of production makes good what has been lost in quantity of produce; since this price and the quantity of produce are inversely proportional, it is evident that their mathematical product will remain the same.
 
 | TABLE VII
-| Type of Soil   Acres   Invested Capital £   Profit £   Price of Prod. £   Output Qrs   Sell- ing Price £   Pro- ceeds £   Grain- Rent Qrs   Money -Rent £   Rate of Rent
+| Type of Soil   Acres   Invested Capital £   Profit £   Price of Prod. £   Output Qrs   Selling Price £   Proceeds £   Grain- Rent Qrs   Money -Rent £   Rate of Rent
 | A   1   2½ + 2½   1   6   ½ + 1¼ = 1¾   3 3/7   6   0   0   0%
 | B   1   2½ + 2½   1   6   1 + 2½ = 3½   3 3/7   12   1¾   6   120%
 | C   1   2½ + 2½   1   6   1½ + 3¾ = 5¼   3 3/7   18   3½   12   240%
@@ -8964,7 +8964,7 @@ In the above case, it was assumed that the productiveness of the second investme
 
 | TABLE VIII
 |                         Rent   
-| Type of Soil   Acres   Invested Capital £   Profit £   Price of Prod. £   Output Qrs   Sell- ing Price £   Pro- ceeds £   In Grain Qrs   In Money £   Rate of Surplus- Profit
+| Type of Soil   Acres   Invested Capital £   Profit £   Price of Prod. £   Output Qrs   Selling Price £   Proceeds £   In Grain Qrs   In Money £   Rate of Surplus- Profit
 | A   1   2½ + 2½ = 5   1   6   ½ + 1½ = 2½   4   6   0   0   0%
 | B   1   2½ + 2½ = 5   1   6   1 + 2 = 3   4   12   1½   6   120%
 | C   1   2½ + 2½ = 5   1   6   1½ + 3 = 4½   4   18   3   12   240%
@@ -8975,7 +8975,7 @@ Here, too, the price of production rising at the same rate compensates in full f
 
 | TABLE IX
 |                         Rent   
-| Type of Soil   Acres   Invested Capital £   Profit £   Price of Prod.   Output Qrs   Sell- ing Price £   Pro- ceeds £   In Grain Qrs   In Money £   Rate of Rent
+| Type of Soil   Acres   Invested Capital £   Profit £   Price of Prod.   Output Qrs   Selling Price £   Proceeds £   In Grain Qrs   In Money £   Rate of Rent
 | A   1   2½ + 2½ = 5   1   6   1 + ½ = 1½   4   6   0   0   0
 | B   1   2½ + 2½ = 5   1   6   2 + 1 = 3   4   12   1½   6   120%
 | C   1   2½ + 2½ = 5   1   6   3 + 1½ = 4½   4   18   3   12   240%
@@ -8986,7 +8986,7 @@ Table IX is the same as Table VIII, except for the fact that the decrease in pro
 
 | TABLE X
 |                         Rent   
-| Type of Soil   Acres   Invested Capital £   Profit £   Price of Prod.   Output Qrs   Sell- ing Price £   Pro- ceeds £   In Grain Qrs   In Money £   Rate of Rent
+| Type of Soil   Acres   Invested Capital £   Profit £   Price of Prod.   Output Qrs   Selling Price £   Proceeds £   In Grain Qrs   In Money £   Rate of Rent
 | A   1   2½ + 2½ = 5   1   6   1 + ¼ = 1¼   4 4/5   6   0   0   0%
 | B   1   2½ + 2½ = 5   1   6   2 + ½ = 2½   4 4/5   12   1¼   6   120%
 | C   1   2½ + 2½ = 5   1   6   3 + ¾ = 3¾   4 4/5   18   2½   12   240%
@@ -9001,7 +9001,7 @@ Let us suppose that a soil of this sort, which we shall designate by a, enters i
 
 | TABLE VIIa
 |                         Rent   
-| Type of Soil   Acres   Invested Capital £   Profit £   Price of Prod.   Output Qrs   Sell- ing Price £   Pro- ceeds £   In Grain Qrs   In Money £   Increase
+| Type of Soil   Acres   Invested Capital £   Profit £   Price of Prod.   Output Qrs   Selling Price £   Proceeds £   In Grain Qrs   In Money £   Increase
 | a   1   5   1   6   1½   4   6   0   0   0
 | A   1   2½ + 2½   1   6   ½ + 1¼ = 1¾   4   7   ¼   1   1
 | B   1   2½ + 2½   1   6   1 + 2½ = 3½   4   14   2   8   1 + 7
@@ -9011,7 +9011,7 @@ Let us suppose that a soil of this sort, which we shall designate by a, enters i
 
 | TABLE VIIIa
 |                         Rent   
-| Type of Soil   Acres   Invested Capital £   Profit £   Price of Prod.   Output Qrs   Sell- ing Price £   Pro- ceeds £   In Grain Qrs   In Money £   Increase
+| Type of Soil   Acres   Invested Capital £   Profit £   Price of Prod.   Output Qrs   Selling Price £   Proceeds £   In Grain Qrs   In Money £   Increase
 | a   1   5   1   6   1¼   4 4/5   6   0   0   0
 | A   1   2½ + 2½   1   6   ½ + 1 = 1½   4 4/5   7 1/5   ¼   1 1/5   1 1/5
 | B   1   2½ + 2½   1   6   1 + 2 = 3   4 4/5   14 2/5   1¾   8 2/5   1 1/5 + 7 1/5
@@ -9024,7 +9024,7 @@ Let us suppose that a soil of this sort, which we shall designate by a, enters i
 
 | TABLE Xa
 |                         Rent   
-| Type of Soil   Acres   Invested Capital £   Profit £   Price of Prod.   Output Qrs   Sell- ing Price £   Pro- ceeds £   In Grain Qrs   In Money £   Increase
+| Type of Soil   Acres   Invested Capital £   Profit £   Price of Prod.   Output Qrs   Selling Price £   Proceeds £   In Grain Qrs   In Money £   Increase
 | a   1   5   1   6   1 1/8   5⅓   6   0   0   0
 | A   1   2½ + 2½   1   6   1 + ¼ = 1¼   5⅓   6⅔   ⅔   ⅔   
 | B   1   2½ + 2½   1   6   2 + ½ = 2½   5⅓   13⅓   1 3/8   7⅓   ⅔ + 6⅔
@@ -9105,7 +9105,7 @@ Variant 1: Productivity of the second investment of capital remains the same.
 Variant 2: Productivity of the second investment of capital declines; no second investment in soil A. 1) Soil B ceases to yield rent.
 
 | TABLE XIII
-| Type of Soil   Price of Production Sh.   Output Bushels   Selling Price Sh.   Pro- ceeds Sh.   Rent Sh.   Rent Increase
+| Type of Soil   Price of Production Sh.   Output Bushels   Selling Price Sh.   Proceeds Sh.   Rent Sh.   Rent Increase
 | A   60   10   6   60   0   0
 | B   60 + 60 = 120   12 + 8 = 20   6   120   0   0
 | C   60 + 60 = 120   14 + 9⅓ = 23⅓   6   140   20   20
@@ -9317,7 +9317,7 @@ This shows, at any rate, that with additional investments of capital in the bett
 Let us now assume that, as a result of four successive investments of capital (£2½, £2½, £5 and £5) with decreasing productivity, the average price per quarter of B coincides with the general price of production.
 
 |          Price of Production         Surplus for Rent
-| Capital £   Profit £   Out- put Qrs   Per Qr £   Total £   Selling Price £   Pro- ceeds £   Qrs   £
+| Capital £   Profit £   Output Qrs   Per Qr £   Total £   Selling Price £   Proceeds £   Qrs   £
 | 1)   2½   ½   2   1½   3   3   6   1   3
 | 2)   2½   ½   1½   2   3   3   4½   ½   1½
 | 3)   5   1   1½   4   6   3   4½   -½   -1½

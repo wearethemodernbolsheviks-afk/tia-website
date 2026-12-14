@@ -1043,7 +1043,7 @@ The umlaut has disappeared from the inflexion. In the declension singular and pl
 
 Ald, alt, old, olt, uld, ult turn into oud, out. This transition is already present in Middle Dutch, in which, however, guldin, hulde, sculde still occur alongside goudin, houde, scoude (sollte) [should], so that it is possible to establish roughly the time when it was introduced. It is also peculiar to Dutch, at least as opposed to all the other continental Germanic dialects; it does, however, exist in the Lancashire dialect of English: gowd, howd, owd for gold, hold, old.
 
-As far as the consonants are concerned, Dutch has no pure g (the guttural Italian, French or English g). This consonant is pronounced as a strongly aspirated gh, which in certain sound combinations does not differ from the deeply guttural (Swiss, Modern Greek or Russian) ch. We have seen that this transition of g into ch was already known in Old Salic. It is also found in a part of Ripuarian and the Saxon dialects that developed on formerly Frankish soil, e.g. in Münsterland, where, as in Bergish, even initial j , especially in foreign words, on occasion sounds like ch, and it is possible to hear Choseph and even Chahr (Jahr) [year]. If M. Heyne had taken this into account,[72] he might have spared himself his difficulty with the frequent confusion and mutual alliteration of j , g and ch in the Heliand.
+As far as the consonants are concerned, Dutch has no pure g (the guttural Italian, French or English g). This consonant is pronounced as a strongly aspirated gh, which in certain sound combinations does not differ from the deeply guttural (Swiss, Modern Greek or Russian) ch. We have seen that this transition of g into ch was already known in Old Salic. It is also found in a part of Ripuarian and the Saxon dialects that developed on formerly Frankish soil, e.g. in Münsterland, where, as in Bergish, even initial j, especially in foreign words, on occasion sounds like ch, and it is possible to hear Choseph and even Chahr (Jahr) [year]. If M. Heyne had taken this into account,[72] he might have spared himself his difficulty with the frequent confusion and mutual alliteration of j, g and ch in the Heliand.
 
 In some cases Dutch retains the initial wr: wringen—ringen [ring], wreed—cruel, harsh, wreken—rächen [avenge]. There is also a remnant of this in Ripuarian.
 
@@ -1085,7 +1085,7 @@ r is lost before s, st, d, t, z, the preceding vowel remaining short in some dia
 
 Similarly, initial si, sw, st, sp have become schl, etc., through High German influence.
 
-As in Dutch, pure g is unknown in Ripuarian. Some of the dialects on the Salic border, as well as Bergish, have aspirated gh for initial and medial g, though softer than in Dutch. Thé rest have j . Final g is everywhere pronounced as ch, though not like the hard Dutch sound, but like the soft Rhenish Franconian ch, which sounds like a hardened j. The essentially Low German character of Ripuarian is attested by terms such as boven for oben [above].
+As in Dutch, pure g is unknown in Ripuarian. Some of the dialects on the Salic border, as well as Bergish, have aspirated gh for initial and medial g, though softer than in Dutch. Thé rest have j. Final g is everywhere pronounced as ch, though not like the hard Dutch sound, but like the soft Rhenish Franconian ch, which sounds like a hardened j. The essentially Low German character of Ripuarian is attested by terms such as boven for oben [above].
 
 The majority of the voiceless consonants are everywhere at the first stage of the sound shift. Only t and medial and final k, occasionally p, show the High German sound shift in the southern dialects: they have lôsze for löten—lassen [let], holz for holt [wood], rich for rik—reich [rich], êch for ek—ich [I], pief for pipe—Pfeife [pipe]. But et, dat, wat and a few others are retained.
 
@@ -1311,7 +1311,7 @@ _Notes_
 
 [70] The reference is to the bourgeois revolution of 1566-1609 in the Netherlands. It combined the national liberation war against absolutist Spain with the anti-feudal struggle and ended in victory in the north of the country (now the territory of the Netherlands) where the first bourgeois republic in Europe was formed.
 
-[71] H. Kern, Die Glossen in der Lex Salica..., p. Ill , Note 1.— Ed.
+[71] H. Kern, Die Glossen in der Lex Salica..., p. Ill, Note 1.— Ed.
 
 [72] M. Heyne, Kleine altsächsische und altniederfränkische Grammatik, p. 21.— Ed.
 
@@ -3260,7 +3260,7 @@ _[Speech of Karl Marx]_
 
 Gentlemen of the jury, if this action had been brought before December 5, I could have understood the charge made by the public prosecutor. Now, after the 5th of December, I do not understand how he dares to invoke against us laws which the Crown itself has trampled in the dirt.
 
-On what does the public prosecutor base his criticism of the National Assembly and the resolution not to pay taxes? On the laws of April 6 and 8, 1848. And what did the government do on December 5, when it arbitrarily imposed a constitution and a new electoral law on the country? It tore up the laws of April 6 and 8, 1848. These laws are no longer valid for the supporters of the government, so why should they still be valid for the opponents of the government? On December 5 the government took its stand on a revolutionary basis, namely, on a counter- revolutionary basis. It is now confronted only by revolutionaries or accomplices. Even the mass of citizens who act on the basis of the existing law, who uphold the existing law in face of infringements of that law, have been turned into rebels by this government. Before December 5 opinion concerning the removal of the National Assembly, its dispersal and the introduction of a state of siege in Berlin could have been divided. After December 5 ' it is a well-established fact that these measures were intended to usher in the counterrevolution and that therefore every means could be used against a group that itself no longer recognized the conditions under which it governed and consequently could no longer be recognized as a government by the country. Gentlemen, the Crown could have preserved at least the semblance of legality, but it has not deigned to do so. It could have dispersed the National Assembly and then let the cabinet come forward and tell the country: "We have dared to carry out a coup d'etat — circumstances have forced us to do it. We have disregarded the convention of the law, but there are moments of crisis when the very existence of the state is at stake. At such moments there is only one inviolable law-the existence of the state. There was no valid constitution when we dispersed the Assembly. Therefore no constitution could be infringed. But there existed two organic laws — those of April 6 and 8, 1848. Actually there is only one organic law, the electoral law. We ask the country to carry through elections in accordance with this law. We, the responsible government, will then appear before the Assembly that has emerged from these primary elections. This Assembly, we trust, will recognize that the coup d'etat was an act of deliverance necessitated by circumstances. It will subsequently sanction the coup d'etat. It will declare that we infringed a legal form in order to save the country. Let it pass judgment on us.
+On what does the public prosecutor base his criticism of the National Assembly and the resolution not to pay taxes? On the laws of April 6 and 8, 1848. And what did the government do on December 5, when it arbitrarily imposed a constitution and a new electoral law on the country? It tore up the laws of April 6 and 8, 1848. These laws are no longer valid for the supporters of the government, so why should they still be valid for the opponents of the government? On December 5 the government took its stand on a revolutionary basis, namely, on a counterrevolutionary basis. It is now confronted only by revolutionaries or accomplices. Even the mass of citizens who act on the basis of the existing law, who uphold the existing law in face of infringements of that law, have been turned into rebels by this government. Before December 5 opinion concerning the removal of the National Assembly, its dispersal and the introduction of a state of siege in Berlin could have been divided. After December 5 ' it is a well-established fact that these measures were intended to usher in the counterrevolution and that therefore every means could be used against a group that itself no longer recognized the conditions under which it governed and consequently could no longer be recognized as a government by the country. Gentlemen, the Crown could have preserved at least the semblance of legality, but it has not deigned to do so. It could have dispersed the National Assembly and then let the cabinet come forward and tell the country: "We have dared to carry out a coup d'etat — circumstances have forced us to do it. We have disregarded the convention of the law, but there are moments of crisis when the very existence of the state is at stake. At such moments there is only one inviolable law-the existence of the state. There was no valid constitution when we dispersed the Assembly. Therefore no constitution could be infringed. But there existed two organic laws — those of April 6 and 8, 1848. Actually there is only one organic law, the electoral law. We ask the country to carry through elections in accordance with this law. We, the responsible government, will then appear before the Assembly that has emerged from these primary elections. This Assembly, we trust, will recognize that the coup d'etat was an act of deliverance necessitated by circumstances. It will subsequently sanction the coup d'etat. It will declare that we infringed a legal form in order to save the country. Let it pass judgment on us.
 
 If the cabinet had done this, it would have had a semblance of right to arraign us. The Crown would have kept a semblance of legality, but it could not or would not do it.
 
@@ -5978,18 +5978,18 @@ CHRONOLOGICAL TABLE
 | July 20.   RIOTS [in] Newcastle.
 | August 2   Vincent & Co. sentenced to imprisonment AT Monmouth.
 | August 3.   Birmingham RIOTERS TRIED, 3 sentenced to death, but REPRIEVED.
-| August 6.   Chartist CONVENTION, now in Arunde l Coffee House , London , decides to postpone the SACRED MONTH set for August 12 owing to lack of preparation, but on the 12th the TRADES which can are to take 2-3 days off and to hold processions an d meetings ON THE PRESENT AWFUL STATE OF.THE COUNTRY.
+| August 6.   Chartist CONVENTION, now in Arunde l Coffee House, London, decides to postpone the SACRED MONTH set for August 12 owing to lack of preparation, but on the 12th the TRADES which can are to take 2-3 days off and to hold processions an d meetings ON THE PRESENT AWFUL STATE OF.THE COUNTRY.
 | August 11.   St. Paul's Churc h [in London ] and the Manchester OLD CHURCH occupied by Chartists durin g the sermon, which did not lead to anything.
 | August 12.   Manchester, Macclesfield, Bolton, etc. Attempt to go throug h with the three-day SACRED MONTH. Feeble and unsuccessful
-| August 15.   Chester ASSIZES. J. R. Stephens' TRIAL for UNLAWFUL MEETING AND EXCITING TO RIOT AT Cotton Tree, Hyde . That was the meeting where the volleys were fired.— 18 MONTHS Knutsford.
+| August 15.   Chester ASSIZES. J. R. Stephens' TRIAL for UNLAWFUL MEETING AND EXCITING TO RIOT AT Cotton Tree, Hyde. That was the meeting where the volleys were fired.— 18 MONTHS Knutsford.
 | August 27.   PARLIAMENT PROROGUED.
 | August 30.   Nouveau replâtrage ministeriel.[7]
 | September 14.   DISSOLUTION OF CHARTIST NATIONAL CONVENTION.
 | September 20.   F. O'Conno r ARRESTED, Manchester, SEDITION.
 | September 23.   Ebenezer Elliott accuses the Chartists of being Tor y agents (Sheffield).
-| November 4.   Newport RIOTS. The HILL MEN under Frost and Williams march on the town, meet up at Tredegar Park with Jones' column (from Pontypool) and attack the soldiers, who had already been summoned (to protect the assembled magistrates). Skirmish. 9 dead are left lying there, others ... and the wounded carried off. Frost arrested the next morning. The soldiers commanded by a lieutenant! Williams apprehended soon after.—TRIAL December 31-January 8. According to one witness, the Welsh Mail to Birmingham was to be stopped, and its non-arrival was to be the signal to strike in the Midlands and the North . Frost, Williams and Jones sentenced to death, TRANSPORTED FOR LIFE.
+| November 4.   Newport RIOTS. The HILL MEN under Frost and Williams march on the town, meet up at Tredegar Park with Jones' column (from Pontypool) and attack the soldiers, who had already been summoned (to protect the assembled magistrates). Skirmish. 9 dead are left lying there, others ... and the wounded carried off. Frost arrested the next morning. The soldiers commanded by a lieutenant! Williams apprehended soon after.—TRIAL December 31-January 8. According to one witness, the Welsh Mail to Birmingham was to be stopped, and its non-arrival was to be the signal to strike in the Midlands and the North. Frost, Williams and Jones sentenced to death, TRANSPORTED FOR LIFE.
 | 1840 January 13.   Resumption of ANTI-CORN LAW agitation with BANQUET and meeting in Manchester.
-| January 16.   Parliament opened .
+| January 16.   Parliament opened.
 | March 16.   The ministry twice defeated in the HOUSE OF COMMONS. Start of the BLASPHEMY PROSECUTIONS by HOME SECRETARY'S COMMITTEE.
 | March 17.   F. O'Conno r TRIED at York ASSIZE. NOW DEFERRED.
 | March 25.   Meeting of the ANTI-CORN LAW LEAGUE. Palace Yard. Resolution PASSED.
@@ -6000,7 +6000,7 @@ CHRONOLOGICAL TABLE
 | August 11.   Parliament closed.
 | November 6.   Hetheringto n condemne d for BLASPHEMY, SENTENCE DEFERRED.
 | 1841. January 21.   RADICAL MEETING AT Leeds for unity with the Chartists. But only agreed on UNIVERSAL SUFFRAGE, not on the other points of the Charter.
-| January 26.   Parliament opened .
+| January 26.   Parliament opened.
 | February 16.   MINISTRY DEFEATED BY 31 OUT OF 223.
 | April 29.   ANTI-CORN LAW MEETINGS in Deptford, in vain, in Leeds actually broken up by Chartists. Russell wishes to tinker with CORN LAWS.
 | May 7.   MINISTRY DEFEATED 36 OUT OF 598.
@@ -6013,7 +6013,7 @@ CHRONOLOGICAL TABLE
 | October 7.   Parliament closed. GREAT DISTRESS IN MANUFACTURING DISTRICTS Leeds, Paisley, Glasgow, Bradford, Nottingham, etc.
 | November 10.   Trade Convention in Derby, for FREE TRADE
 | December 29.   Bankruptcies in Glasgow.
-| 1842. January 7.   CHARTIST CONVENTION in Glasgow, F. O'Conn or there .
+| 1842. January 7.   CHARTIST CONVENTION in Glasgow, F. O'Conn or there.
 | February 1.   ANTI-CORN LAW Meeting broken up by Chartists in Southampton with Tory help?
 | February 2.   ANTI-CORN LAW Bazar in Manchester.
 | February 3.   Parliament opened.
@@ -6022,7 +6022,7 @@ CHRONOLOGICAL TABLE
 | May 2.   Chartist Petition with 3,317,702 signatures carried to Parliament in procession from Lincoln's Inn Fields. Ha d to be taken to pieces because the door too small. Duncombs demands that the Petition should be heard by COUNCIL AT THE BAR. 49:287.
 | May 25.   Meeting in Stockport t ON DISTRESS. POOR RATES risen fro m £2,62 8 in 1836/3 7 t o £7,120 ; over V2 the spinners ruined; over 3,00 0 house s empty (Stockport TO LET); in Heaton Norris V4 of the houses empty an d 1,000 OCCUPANTS RELIEVED BY PARISH.
 | June 1.   STRIKE OF COLLIERS in Dudle y DISTRICT.
-| June 3.   Large meeting of UNEMPLOYED in Glasgow , ending in a BEGGING PROCESSION through the town. In Ireland PROVISION RIOTS, in Ennis a ship carrying flour looted, in Cork futile assault on the POTATO MARKET.
+| June 3.   Large meeting of UNEMPLOYED in Glasgow, ending in a BEGGING PROCESSION through the town. In Ireland PROVISION RIOTS, in Ennis a ship carrying flour looted, in Cork futile assault on the POTATO MARKET.
 | June 7.   Ashley introduces a FACTORY BILL, RESTRICTING WOMEN'S AND CHILDREN'S LABOUR IN MINES AND FACTORIES.
 | June 25   Leeds Mercury says 4,025 FAMILIES, = 1/s of the town's population receiving POOR RELIEF. Great "DISTRESS" everywhere.
 | June 28.   Peel's tariff throug h the Commons. July 4 throug h the Lords 2ND READING.
@@ -6030,7 +6030,7 @@ CHRONOLOGICAL TABLE
 | July 2.   FOOD RIOTS [in] Dumfries, several mealmongers' shops looted.
 | July 5.   ANTI-CORN LAW CONFERENCE in London. Bright's threatening speech. Reports that in Sheffield 10,000 PEOPLE IN EXTREME DISTRESS, in Wolverhampton 62 blast furnaces idle, in Stockport the POOR RATE of 2/- in the £ produce s only £3,600, whereas in 1839 l/8d. had produced £5,000. More POOR RATE 3/4d. in the £ and almost daily meetings of workers and SHOPKEEPERS TO SEE WHAT TO DO. Burslem great agitation, MILITARY CALLED OUT.
 | July 5.   FREETRADE CONFERENCE [in] Sheffield. REVEREND W. Bailey: IT WAS NOT WORDS WHICH WOULD MOVE PARLIAMENT, BUT FORCE, a GENTLEMAN is reported to have spoken of Peel's assassination, etc.
-| July 11.   Villiers' MOTION FOR COMMITTEE OF WHOLE HOUSE TO CONSIDER CORN LAWS rejected, 117:231. At the same time several attempts on the Queen's life and Peel's protective law against causing a nuisance to the Queen : transportation and the [colonies].
+| July 11.   Villiers' MOTION FOR COMMITTEE OF WHOLE HOUSE TO CONSIDER CORN LAWS rejected, 117:231. At the same time several attempts on the Queen's life and Peel's protective law against causing a nuisance to the Queen: transportation and the [colonies].
 | July 18.   Meetings in Liverpool, Manchester, Leeds ON DISTRESS, deputation to Peel to do something before the closing of Parliament.
 | August 1.   STRIKE of the COAL and IRON MINERS, Airdrie and Coatbridge, immediately followed by the Glaswegians, FOR ADVANCING WAGES
 | August 4.   Ashton AND Oldham STRIKE—Manchester RIOTS.
@@ -6046,7 +6046,7 @@ CHRONOLOGICAL TABLE
 | December 31.   REVENUE FOR QUARTER SHOWS DECREASE £940,062.
 | 1843. January 9.   O'Connell announces REPEAL[10] for this year—hence renewed agitation.
 | January 26.   ANTI-CORN LAW WEEKLY MEETING, Wilson announce s renewed agitation, 400,000 TRACTS SENT OUT LAST WEEK, 3 TONS MORE TOMORROW.
-| February 11.   Parliament opened .
+| February 11.   Parliament opened.
 | February 13.   Ld. Howick's motion for COMMITTEE OF WHOLE HOUSE ON DISTRESS. Debate till 17, then defeated, 301:191. Cobden threatening towards Peel.
 | February 23.   Walter's motion for easing the POOR LAW, during which it emerged that the Government has been implementing the new POOR LAW with increasing severity.
 | March 1.   TRIAL OF F. O'Connor and Co. in Lancaster. O'Connor guilty and many others, now RESERVED ON POINT OF LAW.
@@ -6056,30 +6056,30 @@ CHRONOLOGICAL TABLE
 | April 27.   Irish Arms Bill,[12] as many arms bought up there.
 | May 9.   Villiers' CORN LAW Motion, after 5 evening debates, defeated 381:125. Peel declares that he intends to oppose REPEAL absolutely.
 | May 24.   Richard Arkwright's WILL PROVED— £8,000,000.
-| June 8.   MONSTER REPEAL MEETING [in] Kilkenny— 300,000 men .
+| June 8.   MONSTER REPEAL MEETING [in] Kilkenny— 300,000 men.
 | June 10.   Rebecca RIOTS in Wales[13] BEGAN: ABOLITION OF TURNPIKES, OF TITHES AND COMMUTED RENT CHARGES, CHURCH RATE AND NEW POOR LAW.
 | June 15.   REPEAL MEETING [in] Ennis — 500,000 MEN. EDUCATIONAL CLAUSES[14] — IN FACT BILL ABANDONED on account of opposition of the DISSENTERS[15] (petition over 2,000,000 signatures). (All REPEAL MAGISTRATES in Ireland dismissed up to now.)
 | July 19.   Still over a week's debat e Smith O'Brien's MOTION FOR INQUIRY INTO DISTRESS in Ireland defeated 243:164.
 | July 25.   Bright M.P. FOR Durham City
 | August 15.   MONSTER REPEAL MEETING [at] Tar a Hill.
-| August 24.   Parliament closed. Rebecca in Wales continuing.—OUTRAGES in Ireland.—Threat to withhold rent payment , CUTTING CROPS, etc .
+| August 24.   Parliament closed. Rebecca in Wales continuing.—OUTRAGES in Ireland.—Threat to withhold rent payment, CUTTING CROPS, etc.
 | September 28.   ANTI-CORN-LAW agitation in London re - sumed with meeting in Covent Garden Theatre . 9,000,00 0 TRACTS distributed in previous year.
-| October 1.   REPEAL MONSTER MEETING in Mullaghmust .
+| October 1.   REPEAL MONSTER MEETING in Mullaghmust.
 | October 7.   REPEAL MONSTER MEETING [in] Clontarf banned BY PROCLAMATION.
 | October 10.   ROYAL COMMISSION TO INQUIRE INTO Rebecc a CAUSES.
-| October 14.   O'Connel l accused—still no point formu - lated , but QUIT UNDER BAIL TO APPEAR NEXT TERM TO ANSWER ANY CHARGE BY ATTORNEY GENERAL.
-| October 21.   ANTI-CORN-LAW VICTORY AT CITY LONDON ELECTION: Pattison OVER Baring .
+| October 14.   O'Connel l accused—still no point formu - lated, but QUIT UNDER BAIL TO APPEAR NEXT TERM TO ANSWER ANY CHARGE BY ATTORNEY GENERAL.
+| October 21.   ANTI-CORN-LAW VICTORY AT CITY LONDON ELECTION: Pattison OVER Baring.
 | October 23.   COUNCIL AT HALL in Dublin opened. — O'Connel l now "PEACEFUL" !
 | October 26.   TRIALS OF Rebecca—heavy sentences (Cardiff).
-| November 8.   O'Connel l finally charged .
-| 1844. January 1.   Marquis [of] Westminster goes over to the ANTI-CORN LAW LEAGUE. Many ANTI - CORN LAW and PRO-CORN LAW MEETINGS held throughout the country .
-| January 15.   O'Connell's TRIAL. Sentenced , confirmed on May 24 by QUEENS BENCH.[16] 12 MONTHS.
-| February 1.   Parliament opened .
+| November 8.   O'Connel l finally charged.
+| 1844. January 1.   Marquis [of] Westminster goes over to the ANTI-CORN LAW LEAGUE. Many ANTI - CORN LAW and PRO-CORN LAW MEETINGS held throughout the country.
+| January 15.   O'Connell's TRIAL. Sentenced, confirmed on May 24 by QUEENS BENCH.[16] 12 MONTHS.
+| February 1.   Parliament opened.
 | February 6.   New FACTORY BILL (no t passe d previou s year).
 | February 12.   REVEREND Oastler freed after 3 years in debtors gaol.
-| 1845. June 6.   FACTORY ACT , LAW. Railway speculation and autumn potato blight.
+| 1845. June 6.   FACTORY ACT, LAW. Railway speculation and autumn potato blight.
 | July '46-February '62 . Russell
-| 1847 . July 28 .   Elections. F. O'Connor and Walter elected in Nottingham .
+| 1847 . July 28 .   Elections. F. O'Connor and Walter elected in Nottingham.
 | December 7.   F. O'Connor's motion to investigate how the Union with Ireland had been made and what it had achieved, 23:255.
 | 1848. March 13.   Chartist Demonstration [on] Kennington Common. Jones spoke forcefully. In Ireland Young Ireland[17] revolutionary, demanding arms. At Trafalgar Square meeting, March 6, ostensibly about INCOME TAX, police knocked down, strengthened to 500 men, new ROW in the evening.—On the 6th RIOT in Glasgow by UNEMPLOYED, some looting, military called out, but the mass dispersed without shooting. Similar in Edinburgh and Liverpool.
 | April 1.   RIFLE CLUBS formed in Ireland.
@@ -6097,11 +6097,11 @@ CHRONOLOGICAL TABLE
 | June 12.   Chartist demonstration a failure it seems, very pitiful. June. Insurrection.[20]
 | July 7.   Jones and 5 others 2 years an d BOUND OVER AFTERWARDS.
 | July 22.   Russell demands suspension OF habeas corpus[21] in Ireland, BILL introduced.
-| July 25.   Smith O'Brien's attempt at insurrection.— [On the] 29th Smith O'Brien apprehended .
+| July 25.   Smith O'Brien's attempt at insurrection.— [On the] 29th Smith O'Brien apprehended.
 | August 8.   Berkeley's BALLOT MOTION CARRIED AGAINST GOVERNMENT 86:81.
-| August 14.   Chartists' rising [in] Ashton under Lyne. MIDNIGHT ATTACK AGAINST TOWN HALL with pistols and lances—one POLICEMAN shot— broken up .
+| August 14.   Chartists' rising [in] Ashton under Lyne. MIDNIGHT ATTACK AGAINST TOWN HALL with pistols and lances—one POLICEMAN shot— broken up.
 | August 15.   14 Chartist leaders arrested in Manchester for INCITING TO RISE IN ARMS.
-| August 16.   18 Chartist leaders arrested in London , Orange Street, armed; others in Moor Street. Allegedly they were due to strike during the night. Lot of ammunition seized.
+| August 16.   18 Chartist leaders arrested in London, Orange Street, armed; others in Moor Street. Allegedly they were due to strike during the night. Lot of ammunition seized.
 | August 25.   TRIAL of the London Chartists, 26th, TRIAL of Manchester Chartists. Condemned to 2 YEARS HARD LABOUR.
 | August 26.   TRIAL of those arrested on August 16 in London—TRANSPORTATION FOR LIFE.
 | 1852. June 8.   F. O'Connor gets up to silly tricks in HOUSE OF COMMONS, arrested by SERGEANT AT ARMS, taken to madhouse.

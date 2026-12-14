@@ -2383,7 +2383,7 @@ other, which makes itself identical with it. “Proportion” (ἀναλογία
 is best adapted to effect such a fusion; that is, whenever of three
 numbers or magnitudes or powers, that which is the mean is to the
 last term what the first term is to the mean, and again when the mean
-is to the first term as the last term is to the mean (a : b = b : c)
+is to the first term as the last term is to the mean (a: b = b: c)
 “then the mean having become the first and last, and the first and
 last both having become means, all things will necessarily come to be
 the same; but having come to be the same, everything will be one.”[48]

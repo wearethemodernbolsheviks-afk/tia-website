@@ -1254,7 +1254,7 @@ It contradicts the concept of the atom that the atom should have properties, bec
 
 In the following analysis I therefore take no account of the assertion made by _Schneider_ and _Nürnberger_ that "Epicurus attributed no qualities to the atoms, paragraphs 44 and 54 of the letter to Herodotus in Diogenes Laertius have been interpolated". If this were truly so, how is one to invalidate the evidence of Lucretius, Plutarch, and indeed of all other authors who speak of Epicurus? Moreover, Diogenes Laertius mentions the qualities of the atom not in two, but in ten paragraphs: Nos. 42, 43, 44, 54, 55, 56, 57, 58, 59 and 61. The grounds these critics give for their contention — that "they did not know how to reconcile the qualities of the atom with its concept" - are very shallow."[95] _Spinoza_ says that ignorance is no argument. [Spinoza, _Ethics_, Part I, Prop. 36, Appendix] If one was to delete the passages in the ancients which he does not understand, how quickly would we have a _tabula rasa_!
 
-Through the qualities the atom acquires an existence which contradicts its concept; it is assumed as an _externalised being different_ from _its essence._ It is this contradiction which mainly interests Epicurus. Hence, as soon as he posits a property and thus draws the consequence of the material nature of the atom, he counterposits at the same time determinations which again destroy this property in its own sphere and validate instead the concept of the atom. _He therefore determines all properties in such a way that they contradict themselves_. Democritus, on the other hand, nowhere considers the properties in relation to the atom itself, nor does he objectify the contradiction between concept and existence which is inherent in them. His whole interest lies rather in representing the qualities in relation to concrete nature, which is to be formed out of them. To him they are merely hypotheses to explain the plurality . which makes its appearance. It follows that the concept of the atom has nothing to do with them.
+Through the qualities the atom acquires an existence which contradicts its concept; it is assumed as an _externalised being different_ from _its essence._ It is this contradiction which mainly interests Epicurus. Hence, as soon as he posits a property and thus draws the consequence of the material nature of the atom, he counterposits at the same time determinations which again destroy this property in its own sphere and validate instead the concept of the atom. _He therefore determines all properties in such a way that they contradict themselves_. Democritus, on the other hand, nowhere considers the properties in relation to the atom itself, nor does he objectify the contradiction between concept and existence which is inherent in them. His whole interest lies rather in representing the qualities in relation to concrete nature, which is to be formed out of them. To him they are merely hypotheses to explain the plurality which makes its appearance. It follows that the concept of the atom has nothing to do with them.
 
 In order to prove our assertion it is first of all necessary to elucidate the sources which here seem to contradict one another.
 
@@ -1778,7 +1778,7 @@ _Notes_
 
 [47] Cicero, _On Fate_, x [22, 23]. Epicurus [thinks] that the necessity of fate can be avoided.... Democritus preferred to accept the view that all events are caused by necessity.
 
-[48] Aristotle, On the Generation of Animals, V, 8 [7 Sgb , 2-3]. Democritus ... reduces to _necessity_ all the operations of Nature.
+[48] Aristotle, On the Generation of Animals, V, 8 [7 Sgb, 2-3]. Democritus ... reduces to _necessity_ all the operations of Nature.
 
 [49] Diogenes Laertius, IX, 45. All things happen by virtue of necessity, the vortex being the cause of the creation of all things, and this he (Democritus) calls _necessity._
 
@@ -6540,7 +6540,7 @@ It is necessary to study the passage on page 50 and the beginning of page 51, wh
   "Again, the bodies often _encounter non-specific_ accidentals, some of
   which, of course, are invisible and incorporeal. Thus, by using this
   word in the manner in which it is most frequently used, we make it
-  clear that the accidentals neither pos- sess the nature of the whole
+  clear that the accidentals neither possess the nature of the whole
   to which, as the composite whole, we give the name of body, nor that
   [of the] specific qualities without which a body is unthinkable." p.
   51.
@@ -12762,7 +12762,7 @@ Since I have found the Highest of things and the Depths of them also,
 
 Rude am I as a God, cloaked by the dark like a God.
 
-Long have I searched and sailed on Thought's deep billowing ocean ;
+Long have I searched and sailed on Thought's deep billowing ocean;
 
 There I found me the Word: now I hold on to it fast.
 
@@ -16567,7 +16567,7 @@ Nowhere does He express more clearly the necessity of union with Himself than in
 
 One must, however, understand this as applying only to those who have been able to learn the word of Christ; for we cannot judge of God's decision in regard to such peoples and individuals, since we are not capable even of grasping it.
 
-Our hearts, reason, history , the word of Christ, therefore, tell us loudly and convincingly that union with Him is absolutely essential, that without Him we cannot fulfil our goal, that without Him we would be rejected by God, that only He can redeem us.
+Our hearts, reason, history, the word of Christ, therefore, tell us loudly and convincingly that union with Him is absolutely essential, that without Him we cannot fulfil our goal, that without Him we would be rejected by God, that only He can redeem us.
 
 Thus, penetrated with the conviction that this union is absolutely essential, we are desirous of finding out in what this lofty gift, consists, this ray of light which descends from higher worlds to animate our hearts, and bears us purified aloft to heaven, what its inner nature and basis is.
 
@@ -17146,7 +17146,7 @@ The first of all human virtues is the strength and will to sacrifice oneself, to
 
 You yourself have described so beautifully the life of your excellent mother, so deeply felt that her whole life is a continual sacrifice of love and loyalty, and truly you have not exaggerated. But what is the good of beautiful examples if they do not inspire one to copy them? But can you, with your hand on your heart, pride yourself on having done this up to now?
 
-I do not want to press you too hard, certainly I do not want to offend you, for as a matter of fact I am weak enough to regret having offended you. But it is not merely that I, and your good mother, suffer from it, perhaps I would let that pass. In no one's heart is there so little selfishness as in that of good parents. But for your own good I must not and will not ever abandon this text until I am convinced that this stain on your otherwise so noble character has disappeared. Quite soon you will and must be the father of a family. But neither honour nor wealth nor fame will make your wife and children happy; you alone can do that, your better self, your love, your tender behaviour, the putting behind you of stormy idiosyncrasies, of violent outbreaks of passion , of morbid sensitivity, etc., etc., etc. I am hardly speaking any longer on my own behalf, I am calling your attention to the bond that is to be tied.
+I do not want to press you too hard, certainly I do not want to offend you, for as a matter of fact I am weak enough to regret having offended you. But it is not merely that I, and your good mother, suffer from it, perhaps I would let that pass. In no one's heart is there so little selfishness as in that of good parents. But for your own good I must not and will not ever abandon this text until I am convinced that this stain on your otherwise so noble character has disappeared. Quite soon you will and must be the father of a family. But neither honour nor wealth nor fame will make your wife and children happy; you alone can do that, your better self, your love, your tender behaviour, the putting behind you of stormy idiosyncrasies, of violent outbreaks of passion, of morbid sensitivity, etc., etc., etc. I am hardly speaking any longer on my own behalf, I am calling your attention to the bond that is to be tied.
 
 You say yourself that good fortune has made you its pet child. May God in His infinite goodness make it ever attend you closely, as much as frail humanity permits. But even the happiest man experiences gloomy hours, no mortal basks in eternal sunshine. But from him who is happy one has every right to demand that he meet the storm with manly courage, calm, resignation, cheerfulness. One can rightly demand that past happiness be an armour against temporary suffering. The heart of the happy man is full and wide and strong, it must not allow itself to be easily shattered.
 

@@ -10772,11 +10772,11 @@ Gleichung verändert; es bleibt daher keine Gleichung mehr, sondern es
 ist nur ein Verhältniß entstanden zwischen der ersten Funktion der
 einen veränderlichen Größe zu der ersten Funktion der andern; statt
 px = y[hoch 2] hat man p : 2y oder statt 2 ax--x[hoch 2] = y[hoch 2]
-hat man a--x : y, was nachher als das Verhältniß dy/dx bezeichnet zu
+hat man a--x: y, was nachher als das Verhältniß dy/dx bezeichnet zu
 werden pflegte.  Die Gleichung ist Gleichung der Curve, dieß
 Verhältniß, das ganz von derselben abhängig, aus derselben (oben nach
 einer bloßen Regel) abgeleitet ist, ist dagegen ein lineares, mit
-welchem gewisse Linien in Proportion sind; p : 2y oder a--x : y sind
+welchem gewisse Linien in Proportion sind; p : 2y oder a--x: y sind
 selbst Verhältnisse aus geraden Linien der Kurve, den Koordinaten und
 den Parameters; aber damit weiß man noch nichts.  Das Interesse ist,
 von andern an der Kurve vorkommenden Linien zu wissen, daß ihnen
@@ -11852,12 +11852,12 @@ eintritt, von einer niedrigern Potenz als die Größe, deren Elemente
 oder Faktoren sie sind.  Arithmetisch erscheint dieser Unterschied
 als ein bloß quantitativer, der Wurzel und der Potenz oder welcher
 Potenzenbestimmtheit es sey; jedoch wenn der Ausdruck nur auf das
-Quantitative als solches geht, z.B. a : a[hoch 2] oder d.a[hoch 2]
-= 2a : a[hoch 2] = 2 : a, oder für das Gesetz des Falles, t : at[hoch
+Quantitative als solches geht, z.B. a: a[hoch 2] oder d.a[hoch 2]
+= 2a: a[hoch 2] = 2 : a, oder für das Gesetz des Falles, t: at[hoch
 2] so giebt er die nichtssagenden Verhältnisse von 1 : a, 2 : a, 1:
 at; die Seiten müßten gegen ihre bloß quantitative Bestimmung durch
 die unterschiedene qualitative Bedeutung auseinander gehalten werden,
-wie s : at[hoch]2; wodurch die Größe als eine Qualität ausgesprochen
+wie s: at[hoch]2; wodurch die Größe als eine Qualität ausgesprochen
 wird, als Funktion der Größe einer andern Qualität.  Hierbei steht
 dann bloß die quantitative Bestimmtheit vor dem Bewußtseyn, mit der
 nach ihrer Art ohne Schwierigkeit operirt wird, und man kann kein
@@ -18599,7 +18599,7 @@ wird damit selbst zur wesentlichen Identität oder zum Ding-an-sich.
 Ding-an-sich ihre Reflexion in sich; sie bezieht sich dar-auf
 zunächst als auf ihr Anderes; aber als das Andre gegen das, was an
 sich ist, ist sie nur das Aufheben ihrer selbst, und das Werden zum
-An- sich-seyn.  Das Ding-an-sich ist somit identisch mit der
+Ansich-seyn.  Das Ding-an-sich ist somit identisch mit der
 äußerlichen Existenz.
 
 Dieß stellt sich am Ding-an-sich so dar.  Das Ding-an-sich ist die

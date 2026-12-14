@@ -6652,9 +6652,9 @@ prophetic, then, in this odious refrain.
 In England (not including Scotland and Ireland) the poor-rate
 was:
 
-1801.--L4,078,891 for a population of. . . . .8,872,980
-1818.--L7,870,801  "  "      "      " . . . .11,978,875
-1833.--L8,000,000  "  "      "      " . . . .14,000,000
+1801.--L£4,078,891 for a population of. . . . .8,872,980
+1818.--L£7,870,801  "  "      "      " . . . .11,978,875
+1833.--L£8,000,000  "  "      "      " . . . .14,000,000
 
 The progress of poverty, then, has been more rapid than that of
 population; in face of this fact, what becomes of the hypotheses
@@ -7005,7 +7005,7 @@ supply is sufficient for the demand.
 Moreover it is very necessary, if it be desired to increase the
 mass of transportation, that a fresh impetus be given to labor in
 other industries.  Now, admitting that the laborers displaced by
-this over- production find employment, and that their
+this overproduction find employment, and that their
 distribution among the various kinds of labor proves as easy in
 practice as in theory, the difficulty is still far from settled.
 For the number of those engaged in circulation being to the
