@@ -660,3 +660,10 @@
   var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { set(x.target); io.unobserve(x.target); } }); }, { rootMargin: '400px' });
   Array.prototype.forEach.call(els, function (e) { io.observe(e); });
 })();
+
+/* reading-room menus: one open at a time, closed by a click elsewhere or Escape */
+(function () {
+  function closeAll(except) { document.querySelectorAll('details.rd-menu[open]').forEach(function (d) { if (d !== except) d.removeAttribute('open'); }); }
+  document.addEventListener('click', function (e) { var d = e.target.closest && e.target.closest('details.rd-menu'); closeAll(d); if (d && e.target.closest('.rd-menu-l')) setTimeout(function () { d.removeAttribute('open'); }, 0); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(null); });
+})();

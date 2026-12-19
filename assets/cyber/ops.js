@@ -275,8 +275,8 @@
       var o = '';
       CTL.forEach(function (c) {
         if (c[0] === 'h') { o += '<h3>' + esc(c[1]) + '</h3>'; return; }
-        if (c[2] === 'sel') { o += '<div class="cy-ctl"><label>' + esc(c[1]) + '</label><select data-k="' + c[0] + '">' + c[3].map(function (op) { return '<option value="' + op[0] + '">' + esc(op[1]) + '</option>'; }).join('') + '</select></div>'; return; }
-        o += '<div class="cy-ctl"><label>' + esc(c[1]) + ' <b data-o="' + c[0] + '"></b></label><input type="range" data-k="' + c[0] + '" min="' + c[2] + '" max="' + c[3] + '" step="' + c[4] + '"><small>' + esc(c[6]) + '</small></div>';
+        if (c[2] === 'sel') { o += '<div class="cy-ctl"><label>' + esc(c[1]) + '</label><select aria-label="' + esc(c[1]) + '" data-k="' + c[0] + '">' + c[3].map(function (op) { return '<option value="' + op[0] + '">' + esc(op[1]) + '</option>'; }).join('') + '</select></div>'; return; }
+        o += '<div class="cy-ctl"><label>' + esc(c[1]) + ' <b data-o="' + c[0] + '"></b></label><input type="range" aria-label="' + esc(c[1]) + '" data-k="' + c[0] + '" min="' + c[2] + '" max="' + c[3] + '" step="' + c[4] + '"><small>' + esc(c[6]) + '</small></div>';
       });
       o += '<button type="button" class="cy-btn" id="cy-def">Back to 2019</button>';
       $('cy-pol').innerHTML = o;

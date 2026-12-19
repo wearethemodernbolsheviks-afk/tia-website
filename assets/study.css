@@ -392,7 +392,7 @@ html[data-theme="palantir"] .dk-foot a { font-family: var(--mono); }
   html[data-theme="palantir"] .dk-logo img { width: 46px; height: auto; }
   html[data-theme="palantir"] :is(.dk-nl, .dk-nr) { display: flex !important; flex-direction: column; align-items: stretch !important; justify-content: flex-start !important; gap: 0 !important; padding: 0 !important; border: 0 !important; }
   html[data-theme="palantir"] .dk-nl { padding-top: 12px !important; counter-reset: idx; }
-  html[data-theme="palantir"] .dk-nl::before { content: "INDEX OF SHEETS"; display: block; margin: 0 20px 10px; font: 400 11px/1 var(--mono); letter-spacing: 0.2em; color: var(--mid); }
+  html[data-theme="palantir"] .dk-nl::before { content: "SECTIONS"; display: block; margin: 0 20px 10px; font: 400 11px/1 var(--mono); letter-spacing: 0.2em; color: var(--mid); }
   html[data-theme="palantir"] .dk-nav .tri, html[data-theme="palantir"] .dk-mob { display: none !important; }
   html[data-theme="palantir"] :is(.dk-nl, .dk-nr) > a:not(.dk-get) { counter-increment: idx; display: grid !important; grid-template-columns: 26px 1fr; align-items: baseline; padding: 8px 20px !important; font: 400 15px/1.2 var(--mono) !important; letter-spacing: 0.04em !important; text-transform: none !important; color: var(--ink) !important; box-shadow: none !important; position: relative; }
   html[data-theme="palantir"] :is(.dk-nl, .dk-nr) > a:not(.dk-get)::before { content: counter(idx, decimal-leading-zero); font-size: 11px; color: var(--mid); }
@@ -481,9 +481,9 @@ html[data-theme="palantir"] .sh-wrap { counter-reset: fig 1; }
 html[data-theme="palantir"] .sh-wrap.s-c0 { counter-reset: fig; }
 html[data-theme="palantir"] :is(.s-figx:not(.s-sub), .dk-sh, .s-fh) { counter-increment: fig; }
 html[data-theme="palantir"] .s-figx figcaption b, html[data-theme="palantir"] .dk-sh .no, html[data-theme="palantir"] .s-fh .s-no { font-size: 0 !important; letter-spacing: 0 !important; }
-html[data-theme="palantir"] .s-figx figcaption b::before { content: "FIG. " counter(fig); font: 400 11px/1 var(--mono); letter-spacing: 0.16em; color: var(--red); }
-html[data-theme="palantir"] .s-figx.s-sub figcaption b::before { content: "FIG. " counter(fig) "A"; }
-html[data-theme="palantir"] .dk-sh .no::after, html[data-theme="palantir"] .s-fh .s-no::after { content: "FIG. " counter(fig); font: 400 11px/1 var(--mono); letter-spacing: 0.16em; color: var(--red); }
+html[data-theme="palantir"] .s-figx figcaption b::before { content: counter(fig, decimal-leading-zero) "  "; font: 400 11px/1 var(--mono); letter-spacing: 0.16em; color: var(--red); }
+html[data-theme="palantir"] .s-figx.s-sub figcaption b::before { content: counter(fig, decimal-leading-zero) "A  "; }
+html[data-theme="palantir"] .dk-sh .no::after, html[data-theme="palantir"] .s-fh .s-no::after { content: counter(fig, decimal-leading-zero); font: 400 11px/1 var(--mono); letter-spacing: 0.16em; color: var(--red); }
 html[data-theme="palantir"] .dk-sh .no::before { content: none !important; }
 
 /* ===== the reader as a sheet: a title block on top, numbered paragraphs, section marks, a reading scale ===== */
@@ -620,3 +620,26 @@ html:not([data-theme="palantir"]) .dk-ix { display: none !important; }   /* the 
 .tia-follow-b a.go:hover { background: #FFFFFF; border-color: #FFFFFF; }
 @media (max-width: 860px) { .tia-follow-in { grid-template-columns: 1fr; } .tia-follow-b a { flex: 1 1 auto; text-align: center; } }
 @media print { .tia-follow { display: none; } }
+
+/* ---------- the professional pass: no drawing-office decoration in the default theme ---------- */
+/* plate corner labels, timecodes and figure captions were set dressing; the pictures speak for themselves */
+.s-pl-hud, .s-pl-tl, .s-pl-tr, .s-pl-bl, .s-pl-br, .s-artcap, .s-fl, .s-cap, .s-legend, .dk-snd, .cine-cut, .cine-intro, .s-pc-tg, .s-corr { display: none !important; }
+.s-plx > b { display: none !important; }
+.s-rgcap { display: none !important; }
+
+/* reading room: two actions and two menus instead of a wall of buttons */
+.rd-act { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; }
+.rd-menu { position: relative; }
+.rd-menu > summary { list-style: none; cursor: pointer; }
+.rd-menu > summary::-webkit-details-marker { display: none; }
+.rd-menu > summary::after { content: " ▾"; }
+.rd-menu[open] > summary { border-color: var(--red, #FF2A2A); }
+.rd-menu-l { position: absolute; z-index: 40; top: calc(100% + 6px); left: 0; min-width: 230px; display: flex; flex-direction: column; padding: 6px; background: #0A0A0A; border: 1px solid #333; box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6); }
+.rd-menu-l > .dk-btn { display: block; width: 100%; margin: 0; text-align: left; border: 0 !important; background: none !important; padding: 10px 12px; color: #EDE6DC !important; }
+.rd-menu-l > .dk-btn::before, .rd-menu-l > .dk-btn::after { content: none !important; display: none !important; }
+.rd-menu-l > .dk-btn:hover, .rd-menu-l > .dk-btn:focus-visible { background: #1A1A1A !important; color: #FFFFFF !important; }
+.rd-menu-l > [hidden] { display: none !important; }
+/* the reading streak was gamification; the time you spend reading is your own business */
+.st-week, [data-week], .st-week-bars, .st-week-t { display: none !important; }
+html[data-theme] .rd-top .rd-act .rd-menu-l > .dk-btn, html[data-theme] .rd-menu-l > .dk-btn { background-image: none !important; background-color: transparent !important; min-height: 0 !important; height: auto !important; padding: 11px 14px !important; justify-content: flex-start !important; line-height: 1.3 !important; }
+html[data-theme] .rd-menu-l > .dk-btn:hover, html[data-theme] .rd-menu-l > .dk-btn:focus-visible { background-color: #1C1C1C !important; }

@@ -25,9 +25,8 @@
       '<div class="up-clock"><span>Start ' + clock(start) + '</span><span>Your wage is covered by ' + clock(endPaid) + '</span><span>' + clock(start + h) + '</span></div>' +
       '<div class="up-stats"><div><b>' + v.toFixed(2) + '</b><small>value added per hour</small></div><div><b>' + Math.round(rate * 100) + '%</b><small>rate of surplus value</small></div>' +
       '<div><b>' + money(year) + '</b><small>unpaid value in a year</small></div><div><b>' + Math.round(unpaid / h * d) + '</b><small>whole days a year worked unpaid</small></div></div>' +
-      '<div class="up-acts"><button type="button" class="dk-btn" id="up-share-b">Share</button><a class="dk-btn alt" id="up-poster" href="#">Make it a poster</a></div>';
+      '<div class="up-acts"><button type="button" class="dk-btn" id="up-share-b">Share</button></div>';
     var line = 'Of my ' + h + '-hour working day, about ' + hm(unpaid) + ' is unpaid.';
-    $('up-poster').href = '/make/?q=' + encodeURIComponent(line) + '&a=' + encodeURIComponent('Rate of surplus value: ' + Math.round(rate * 100) + '%');
     $('up-share-b').addEventListener('click', function () {
       var b = this, txt = line + ' Rate of surplus value: ' + Math.round(rate * 100) + '%.\nWork yours out: invariancetech.info/calculators/#unpaid';
       if (navigator.share) navigator.share({ text: txt }).catch(function () {});

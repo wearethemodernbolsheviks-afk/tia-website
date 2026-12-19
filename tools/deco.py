@@ -39,17 +39,17 @@ NAV = [('I', 'Archive', '/archive/', RED), ('II', 'Atlas', '/atlas/', '#F2C14E')
 SECTIONS = [
     ('Archive', '/archive/', 'Marx to the communist left, in full', [
         ('Writers', '/archive/'), ('All texts', '/archive/all/'), ('Ask the archive', '/librarian/'), ('Study circles', '/circle/'),
-        ('Galaxy of texts', '/archive/galaxy/'), ('Fingerprints', '/archive/fingerprints/'), ('Drift', '/drift/'), ('Plates', '/plates/')]),
+        ('Galaxy of texts', '/archive/galaxy/'), ('Plates', '/plates/')]),
     ('Atlas', '/atlas/', 'Struggle on the map and in time', [
-        ('The atlas', '/atlas/'), ('Uprisings, day by day', '/uprisings/'), ('Borders through time', '/atlas/borders/'), ('Timeline', '/timeline/')]),
+        ('The atlas', '/atlas/'), ('Uprisings, day by day', '/uprisings/'), ('Borders through time', '/atlas/borders/')]),
     ('Analysis', '/analysis/', 'Capital as it stands, and how to plan past it', [
         ('Overview', '/analysis/'), ('Map of capital', '/spectre/capital/'), ('Strike monitor', '/spectre/strikes/'), ('Chokepoints', '/spectre/chokepoints/'),
-        ('Spectre', '/spectre/'), ('Models: theory you can run', '/models/'), ('The cybernetic plan', '/plan/')]),
+        ('Models: theory you can run', '/models/'), ('The cybernetic plan', '/plan/')]),
     ('Lab', '/lab/', 'Futures, games and things to build', [
-        ('All of the lab', '/lab/'), ('Futures', '/futures/'), ('Games', '/arcade/'), ('Cybersyn', '/experiments/cybersyn/'), ('Build a drone', '/experiments/drone/')]),
+        ('All of the lab', '/lab/'), ('Futures', '/futures/'), ('Cybersyn', '/experiments/cybersyn/'), ('Build a drone', '/experiments/drone/')]),
     ('Act', '/safety/', 'Tools for organising', [
         ('Going to a protest', '/safety/'), ('Digital security', '/safety/digital/'), ('Photo cleaner', '/safety/photos/'), ('Calculators', '/calculators/'),
-        ('Samizdat press', '/press/'), ('Make history', '/make/'), ('Read offline', '/app/')]),
+        ('Samizdat press', '/press/'), ('Read offline', '/app/')]),
     ('About', '/about/', 'Who we are, our writing and films', [
         ('About', '/about/'), ('Writing', '/dispatches/'), ('Films', '/dispatches/#video'), ('Shop', '/shop/')]),
 ]
@@ -57,7 +57,7 @@ SECTIONS = [
 
 def sheet_index():
     """The index of sheets: each section a heading that opens to its pages. Shown only under Communist Palantir."""
-    out = ['<div class="dk-ix" data-ix><p class="dk-ix-l">Index of sheets</p>']
+    out = ['<div class="dk-ix" data-ix><p class="dk-ix-l">Sections</p>']
     for i, (name, href, _, subs) in enumerate(SECTIONS, 1):
         sub = ''.join(f'<li><a href="{h}">{n}</a></li>' for n, h in subs) if len(subs) > 1 else ''
         tog = (f'<button type="button" class="dk-ix-t" aria-expanded="false" aria-controls="ix-{i}" aria-label="Show the pages in {name}"><i></i></button>'
@@ -201,9 +201,8 @@ def header(active=None):
     <div class="dk-nl" id="dk-menu-l">{left}<span class="tri" aria-hidden="true"></span></div>
     <a class="dk-logo" href="/"><img src="/assets/emblem_globe.webp" alt="" width="54" height="28"><span>Technical Invariance Authority</span></a>
     {sheet_index()}
-    <div class="dk-nr" id="dk-menu-r"><span class="tri" aria-hidden="true"></span>{right}{search}{app}{SOUND}</div>
-    {legend}
-    <div class="dk-mob">{SOUND_M}<button type="button" class="dk-find dk-find-m" data-find aria-label="Search"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2"/></svg></button><button type="button" class="dk-burger" aria-expanded="false" aria-controls="dk-menu-l dk-menu-r" aria-label="Menu"><i></i><i></i><i></i></button></div>
+    <div class="dk-nr" id="dk-menu-r"><span class="tri" aria-hidden="true"></span>{right}{search}{app}</div>
+    <div class="dk-mob"><button type="button" class="dk-find dk-find-m" data-find aria-label="Search"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2"/></svg></button><button type="button" class="dk-burger" aria-expanded="false" aria-controls="dk-menu-l dk-menu-r" aria-label="Menu"><i></i><i></i><i></i></button></div>
   </nav>
 </header>
 <div class="dk-bar" aria-hidden="true" inert><a href="/" class="dk-bar-l" tabindex="-1"><img src="/assets/emblem_globe.webp" alt="" width="40" height="21"><span>TIA</span></a><nav>{''.join(f'<a href="{h}" tabindex="-1" style="--c: {c}"{" class=on" if n == active else ""}>{n}</a>' for _, n, h, c in NAV)}<button type="button" class="dk-find" data-find tabindex="-1"><span>Search</span><kbd>/</kbd></button></nav></div>
@@ -222,7 +221,7 @@ def footer():
   <div class="dk-foot-in">
     <p class="dk-foot-n"><img src="/assets/emblem_globe.webp" alt="" width="54" height="28"><span>Technical Invariance Authority</span></p>
     <p class="dk-foot-s">An archive of world Marxism, numbers on capitalism today, and our own writing and films.</p>
-    <nav aria-label="Site" class="dk-foot-nav dk-foot-cols"><div><b data-n="I" style="--hc: #FF2A2A">Read the theory</b><a href="/archive/">Archive</a><a href="/archive/galaxy/">The galaxy</a><a href="/timeline/">Timeline</a><a href="/atlas/">Atlas</a><a href="/uprisings/">Uprisings</a><a href="/app/">The app</a></div><div><b data-n="II" style="--hc: #FF6B3D">See capital now</b><a href="/analysis/">Analysis</a><a href="/spectre/capital/">The map of capital</a><a href="/spectre/chokepoints/">Chokepoints</a><a href="/spectre/strikes/">Class struggle monitor</a><a href="/plan/">The cybernetic plan</a><a href="/calculators/">Calculators</a><a href="/spectre/">Spectre</a></div><div><b data-n="III" style="--hc: #34CFB0">Act on it</b><a href="/dispatches/">Dispatches and films</a><a href="/safety/">Protest safety</a><a href="/make/">Make history</a><a href="/shop/">Shop</a></div><div><b>TIA</b><a href="/about/">About</a><a href="#do-settings" data-settings>Display and language</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a><a href="https://technicalinvariance.substack.com" rel="noopener">Substack ↗</a><a href="/lab/" style="opacity: 0.7">Lab</a></div></nav>
+    <nav aria-label="Site" class="dk-foot-nav dk-foot-cols"><div><b data-n="I" style="--hc: #FF2A2A">Read the theory</b><a href="/archive/">Archive</a><a href="/archive/galaxy/">The galaxy</a><a href="/atlas/">Atlas</a><a href="/uprisings/">Uprisings</a><a href="/app/">The app</a></div><div><b data-n="II" style="--hc: #FF6B3D">See capital now</b><a href="/analysis/">Analysis</a><a href="/spectre/capital/">The map of capital</a><a href="/spectre/chokepoints/">Chokepoints</a><a href="/spectre/strikes/">Class struggle monitor</a><a href="/plan/">The cybernetic plan</a><a href="/calculators/">Calculators</a></div><div><b data-n="III" style="--hc: #34CFB0">Act on it</b><a href="/dispatches/">Dispatches and films</a><a href="/safety/">Protest safety</a><a href="/shop/">Shop</a></div><div><b>TIA</b><a href="/about/">About</a><a href="#do-settings" data-settings>Display and language</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a><a href="https://technicalinvariance.substack.com" rel="noopener">Substack ↗</a><a href="/lab/" style="opacity: 0.7">Lab</a></div></nav>
   </div>
 </footer>"""
 

@@ -221,7 +221,7 @@ def index_page(B):
   <p class="fx-note">The simulations are pictures of how these projects could go, built on published figures; where they compress time or distance to make something visible, the caption says so.</p>
 </div>"""
     head = f'<link rel="stylesheet" href="/assets/sheet.css?v={v("assets/sheet.css")}"><link rel="stylesheet" href="/assets/futures.css?v={v("assets/futures.css")}">'
-    out = B.page('Futures · Technical Invariance Authority', 'Megaprojects for a planned humanity, as live simulations with real figures.', '/futures/', html, script=False, active='Futures', head=head, og='/assets/og/futures-dyson-swarm.jpg')
+    out = B.page('Futures · Technical Invariance Authority', 'Fourteen megaprojects for a planned humanity, from fusion and a world power grid to cities on Venus, each a live simulation with the real figures beside it.', '/futures/', html, script=False, active='Futures', head=head, og='/assets/og/futures-dyson-swarm.jpg')
     (ROOT / 'futures').mkdir(exist_ok=True)
     (ROOT / 'futures' / 'index.html').write_text(out, encoding='utf-8')
 

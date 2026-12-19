@@ -311,15 +311,14 @@ mark { background: rgba(232, 34, 42, 0.42); color: #FFFFFF; padding: 0 2px; }
 def page(title, desc, path, body, css='', ticker=None, current_label=None, foot_label=None, script=True, bg=None,
          active='Archive', reader=False, wrap=False, head='', scripts='', og=None):
     """Wrap body markup in the shared chrome: the frame, the header with its colour key, the footer."""
+    title = re.sub(r'(?: · Spectre)? · TIA(?: Lab| Futures| Atlas)?$', ' · Technical Invariance Authority', title)   # one brand name in every tab
     body = sheet.with_more_plates(path, sheet.with_plate(path, sheet.with_figure(path, sheet.hero_meta(path, body))))
     canon = SITE + path
-    links = f'<link rel="stylesheet" href="/assets/deco.css?v={DECO_CSS_V}">\n<link rel="stylesheet" href="/assets/study.css?v={STUDY_CSS_V}">\n<link rel="stylesheet" href="/assets/plx.css?v={_v('assets/plx.css')}">\n<link rel="stylesheet" href="/assets/cine.css?v={_v('assets/cine.css')}">\n<link rel="stylesheet" href="/assets/apoc.css?v={_v('assets/apoc.css')}">'
+    links = f'<link rel="stylesheet" href="/assets/deco.css?v={DECO_CSS_V}">\n<link rel="stylesheet" href="/assets/study.css?v={STUDY_CSS_V}">\n<link rel="stylesheet" href="/assets/plx.css?v={_v('assets/plx.css')}">\n<link rel="stylesheet" href="/assets/apoc.css?v={_v('assets/apoc.css')}">'
     if reader:
         links += f'\n<link rel="stylesheet" href="/assets/reader.css?v={READER_CSS_V}">'
     style = f'<style>\n{remap(css)}</style>\n' if css.strip() else ''
     js = f'<script src="/assets/archive.js?v={ARCHIVE_JS_V}" defer></script>\n' if script else ''
-    js += f'<script src="/assets/music.js?v={_v("assets/music.js")}" defer></script>\n'
-    js += f'<script src="/assets/cine.js?v={_v("assets/cine.js")}" defer></script>\n'
     js += f'<script src="/assets/apoc.js?v={_v("assets/apoc.js")}" defer></script>\n'
     js += f'<script src="/assets/deco.js?v={DECO_JS_V}" defer></script>\n<script src="/assets/app.js?v={APP_JS_V}" defer></script>\n' + scripts + f'<script src="/assets/study.js?v={STUDY_JS_V}" defer></script>\n<script src="/assets/extras.js?v={_v("assets/extras.js")}" defer></script>\n'
     main_cls = ' class="dk-main"' if wrap else ''
@@ -358,7 +357,6 @@ def page(title, desc, path, body, css='', ticker=None, current_label=None, foot_
 {links}
 {style}{head}</head>
 <body>
-<div class="cine-cut" aria-hidden="true"><b></b></div>
 <a class="skip" href="#main">Skip to the content</a>
 <div class="dk-page">
 {NEWS[0]}{deco.header(active)}
@@ -373,6 +371,48 @@ def page(title, desc, path, body, css='', ticker=None, current_label=None, foot_
 
 
 # ---------------------------------------------------------------- data
+
+
+_page_raw = page
+
+
+def _dedupe_assets(out):
+    """A page sometimes asks for the same stylesheet or script twice (from its own head and from a shared block): keep the first."""
+    seen = set()
+    def keep(m):
+        key = re.sub(r'\?v=[^"]*', '', m.group(1))
+        if key in seen:
+            return ''
+        seen.add(key)
+        return m.group(0)
+    out = re.sub(r'<link rel="stylesheet" href="([^"]+)">\n?', keep, out)
+    return re.sub(r'<script src="([^"]+)"[^>]*></script>\n?', keep, out)
+
+
+def _jsonld(title, desc, path):
+    """Structured data, so search engines know what a page is: the organisation and its search on the home page,
+    and each full text as a book by its author."""
+    if path == '/':
+        d = [{'@context': 'https://schema.org', '@type': 'Organization', 'name': 'Technical Invariance Authority', 'url': SITE + '/',
+              'logo': SITE + '/assets/favicon_512.png', 'sameAs': ['https://www.youtube.com/@Invariance_Tech', 'https://x.com/Invariance_Tech', 'https://technicalinvariance.substack.com']},
+             {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Technical Invariance Authority', 'url': SITE + '/',
+              'potentialAction': {'@type': 'SearchAction', 'target': SITE + '/archive/all/?q={q}', 'query-input': 'required name=q'}}]
+    elif path.startswith('/archive/') and not path.startswith(('/archive/compare/', '/archive/collections/', '/archive/galaxy/', '/archive/all/')) and path.count('/') == 4 and ' · ' in title:
+        parts = title.split(' · ')
+        if len(parts) < 3:
+            return ''
+        d = [{'@context': 'https://schema.org', '@type': 'Book', 'name': parts[0], 'author': {'@type': 'Person', 'name': parts[1]},
+              'url': SITE + path, 'description': desc, 'isAccessibleForFree': True,
+              'publisher': {'@type': 'Organization', 'name': 'Technical Invariance Authority'}}]
+    else:
+        return ''
+    return ''.join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False).replace('<', '\\u003c') + '</script>\n' for x in d)
+
+
+def page(title, desc, path, body, *a, **k):
+    out = _dedupe_assets(_page_raw(title, desc, path, body, *a, **k))
+    ld = _jsonld(title, desc, path)
+    return out.replace('</head>', ld + '</head>', 1) if ld else out
 
 def load():
     cat = json.loads((CONTENT / 'catalogue.json').read_text(encoding='utf-8'))
@@ -1825,8 +1865,8 @@ def build_search_index(authors, works, nm=None):
             out.append({'t': i['t'], 's': i['p'], 'y': str(i['y']), 'u': '/atlas/#' + i['id'], 'c': kc[i['k']], 'g': 'Atlas'})
     for r in json.loads((ROOT / 'assets' / 'atlas_regions.json').read_text(encoding='utf-8')):
         out.append({'t': r['n'], 's': f"{r['y0']}–{'today' if r['y1'] >= 2026 else r['y1']}", 'y': str(r['y0']), 'u': '/atlas/#t-' + r['id'], 'c': r['c'], 'g': 'Territories'})
-    for t, u in [('Archive · Index of Marxists', '/archive/'), ('Atlas', '/atlas/'), ('Dispatches and films', '/dispatches/'), ('Films', '/dispatches/#video'), ('Analysis: capital now', '/analysis/'), ('The map of capital', '/spectre/capital/'), ('Chokepoints', '/spectre/chokepoints/'), ('Class struggle monitor: strikes worldwide', '/spectre/strikes/'), ('The cybernetic plan', '/plan/'), ('Cybernetics, as one science', '/plan/theory/'), ('Spectre', '/spectre/'), ('The galaxy', '/archive/galaxy/'),
-                 ('Shop', '/shop/'), ('About', '/about/'), ('The app', '/app/'), ('Timeline', '/timeline/'), ('Make history: a poster or wallpaper', '/make/'), ('Influence map: who shaped whom (in Spectre)', '/spectre/'), ('Word trends', '/archive/#trends'), ('How much of your day is unpaid? Calculator', '/calculators/#unpaid'), ('Labour-time pricer', '/calculators/#labour'), ('Strike fund calculator', '/calculators/#strike'), ('Protest safety', '/safety/'), ('Receive a text shared offline', '/share/'), ('Anatomy of an uprising', '/uprisings/'), ('The Paris Commune, day by day', '/uprisings/paris-commune-1871/'), ('October 1917, hour by hour', '/uprisings/october-1917/'), ('The German Revolution, 1918–19', '/uprisings/german-revolution-1918/'), ('The occupation of the factories, 1920', '/uprisings/turin-1920/'), ('The Hungarian Republic of Councils, 1919', '/uprisings/hungary-1919/'), ('The Shanghai uprising, 1927', '/uprisings/shanghai-1927/'), ('The May Days in Barcelona, 1937', '/uprisings/barcelona-1937/'), ('The Hungarian workers\' councils, 1956', '/uprisings/hungary-1956/'), ('The cybernetic plan: labour vouchers and a planned economy', '/plan/'), ('Build a drone: TIA-3 camera drone', '/experiments/drone/'), ('Cybersyn: a planning network for co-ops', '/experiments/cybersyn/'), ('Borders through time: the USSR, China, France and more', '/atlas/borders/'), ('Spectre: link analysis of the archive', '/spectre/'), ('The map of capital: the 500 biggest US companies', '/spectre/capital/'), ('Chokepoints: where a strike ripples furthest', '/spectre/chokepoints/'), ('The class struggle monitor: strikes, unions, wages', '/spectre/strikes/'), ('Recursion: the world planned by its parts', '/plan/#world'), ('Can a plan scale to billions? Test it', '/plan/#scale'), ('The galaxy: every paragraph by meaning', '/archive/galaxy/'), ('Posters', '/#posters'), ('The world revolution, imagined', '/atlas/#revolution'), ('German originals of Marx and Engels', WK_URL)]:
+    for t, u in [('Archive · Index of Marxists', '/archive/'), ('Atlas', '/atlas/'), ('Dispatches and films', '/dispatches/'), ('Films', '/dispatches/#video'), ('Analysis: capital now', '/analysis/'), ('The map of capital', '/spectre/capital/'), ('Chokepoints', '/spectre/chokepoints/'), ('Class struggle monitor: strikes worldwide', '/spectre/strikes/'), ('The cybernetic plan', '/plan/'), ('Cybernetics, as one science', '/plan/theory/'), ('The galaxy', '/archive/galaxy/'),
+                 ('Shop', '/shop/'), ('About', '/about/'), ('The app', '/app/'), ('Word trends', '/archive/#trends'), ('How much of your day is unpaid? Calculator', '/calculators/#unpaid'), ('Labour-time pricer', '/calculators/#labour'), ('Strike fund calculator', '/calculators/#strike'), ('Protest safety', '/safety/'), ('Receive a text shared offline', '/share/'), ('Anatomy of an uprising', '/uprisings/'), ('The Paris Commune, day by day', '/uprisings/paris-commune-1871/'), ('October 1917, hour by hour', '/uprisings/october-1917/'), ('The German Revolution, 1918–19', '/uprisings/german-revolution-1918/'), ('The occupation of the factories, 1920', '/uprisings/turin-1920/'), ('The Hungarian Republic of Councils, 1919', '/uprisings/hungary-1919/'), ('The Shanghai uprising, 1927', '/uprisings/shanghai-1927/'), ('The May Days in Barcelona, 1937', '/uprisings/barcelona-1937/'), ('The Hungarian workers\' councils, 1956', '/uprisings/hungary-1956/'), ('The cybernetic plan: labour vouchers and a planned economy', '/plan/'), ('Build a drone: TIA-3 camera drone', '/experiments/drone/'), ('Cybersyn: a planning network for co-ops', '/experiments/cybersyn/'), ('Borders through time: the USSR, China, France and more', '/atlas/borders/'), ('The map of capital: the 500 biggest US companies', '/spectre/capital/'), ('Chokepoints: where a strike ripples furthest', '/spectre/chokepoints/'), ('The class struggle monitor: strikes, unions, wages', '/spectre/strikes/'), ('Recursion: the world planned by its parts', '/plan/#world'), ('Can a plan scale to billions? Test it', '/plan/#scale'), ('The galaxy: every paragraph by meaning', '/archive/galaxy/'), ('Posters', '/#posters'), ('The world revolution, imagined', '/atlas/#revolution'), ('German originals of Marx and Engels', WK_URL)]:
         out.append({'t': t, 's': '', 'y': '', 'u': u, 'c': RED, 'g': 'Pages'})
     for t, s, u in [('Dark theme', 'Setting', '#do-theme-dark'), ('Light theme', 'Setting', '#do-theme-light'), ('Paper theme', 'Setting', '#do-theme-paper'),
                     ('High contrast', 'Setting', '#do-theme-contrast'), ('Display and language', 'Setting', '#do-settings')] + \
@@ -1837,7 +1877,7 @@ def build_search_index(authors, works, nm=None):
 
 
 def build_sitemap(authors, works, cols, ws=(), nm=None):
-    urls = ['/', '/archive/', '/atlas/', '/dispatches/', '/analysis/', '/shop/', '/about/', '/app/', '/timeline/', '/make/', '/calculators/', '/safety/', '/uprisings/', '/uprisings/paris-commune-1871/', '/uprisings/october-1917/', '/uprisings/german-revolution-1918/', '/uprisings/turin-1920/', '/uprisings/hungary-1919/', '/uprisings/shanghai-1927/', '/uprisings/barcelona-1937/', '/uprisings/hungary-1956/', '/plan/', '/archive/galaxy/', '/atlas/borders/', '/spectre/', '/spectre/capital/', '/spectre/chokepoints/', '/spectre/strikes/']
+    urls = ['/', '/archive/', '/atlas/', '/dispatches/', '/analysis/', '/shop/', '/about/', '/app/', '/calculators/', '/safety/', '/uprisings/', '/uprisings/paris-commune-1871/', '/uprisings/october-1917/', '/uprisings/german-revolution-1918/', '/uprisings/turin-1920/', '/uprisings/hungary-1919/', '/uprisings/shanghai-1927/', '/uprisings/barcelona-1937/', '/uprisings/hungary-1956/', '/plan/', '/archive/galaxy/', '/atlas/borders/', '/spectre/capital/', '/spectre/chokepoints/', '/spectre/strikes/']
     urls += [a['url'] for a in authors]
     urls += [a['url'] + 'works/' for a in authors if a.get('bib')]
     urls += [w['path'] for w in sorted(works.values(), key=lambda w: w['id']) if w['kind'] == 'hosted']
@@ -4699,6 +4739,17 @@ def rd_minutes(m):
     return f'{m // 60} h {m % 60:02d} min' if m >= 60 else f'{max(1, m)} min'
 
 
+def rd_actions(html_):
+    """Two plain actions (read, listen) and the rest folded into a Download menu and a More menu."""
+    items = [m.group(0) for m in re.finditer(r'<(a|button)\b.*?</\1>', html_, re.S)]
+    text = lambda x: re.sub(r'<[^>]+>', '', x).strip()
+    prim = [x for x in items if text(x) in ('Start reading', '▶ Listen', 'Weiterlesen', 'Lesen')]
+    down = [x for x in items if text(x) in ('EPUB', 'PDF', 'Text file')]
+    more = [x for x in items if x not in prim and x not in down]
+    menu = lambda name, xs: (f'<details class="rd-menu"><summary class="dk-btn alt">{name}</summary><div class="rd-menu-l">{"".join(xs)}</div></details>' if xs else '')
+    return ''.join(prim) + menu('Download', down) + menu('More', more)
+
+
 def reader_page(*, crumbs_html, colour, kick, title, sub, by_line, ed_html, facts, actions, toc, body_html, lang, tid, meta, pn, end, bust):
     """The reading room page shared by the hosted texts and the German originals."""
     quiz = f'<button type="button" class="dk-btn alt" data-quiz="{attr(meta.get("id", ""))}">Test yourself</button>' if lang == 'en' and meta.get('id') and (ROOT / 'assets' / 'quiz' / f"{meta.get('id')}.json").exists() else ''   # only where a quiz exists
@@ -4762,7 +4813,7 @@ def reader_page(*, crumbs_html, colour, kick, title, sub, by_line, ed_html, fact
     <p class="rd-by">{by_line}</p>
     <p class="rd-ed">{ed_html}</p>
     <ul class="rd-facts">{lis}</ul>
-    <div class="rd-act">{actions}<button type="button" class="dk-btn alt" data-save-offline data-title="{attr(title)}" hidden>Save offline</button>{quiz}<a class="dk-btn alt" href="/press/?t={attr(meta.get('url', ''))}" rel="nofollow">Print as booklet</a><a class="dk-btn alt" href="/share/?t={attr(meta.get('url', ''))}" rel="nofollow">Share offline</a></div>
+    <div class="rd-act">{rd_actions(actions + f'<button type="button" class="dk-btn alt" data-save-offline data-title="{attr(title)}" hidden>Save offline</button>' + quiz + f'<a class="dk-btn alt" href="/press/?t={attr(meta.get("url", ""))}" rel="nofollow">Print as booklet</a><a class="dk-btn alt" href="/share/?t={attr(meta.get("url", ""))}" rel="nofollow">Share offline</a>')}</div>
   </header>
 {player}
   <div class="{layout}">
@@ -4862,7 +4913,7 @@ THEORY = {
     '/spectre/': [('/archive/', 'The archive', 'every writer and text the graph is built from')],
 }
 ANALYSIS = [
-    ('Capital, now', 'Ownership, and the weak points in production.', '#F2C14E', [
+    ('Who owns, and where it breaks', 'Ownership, and the weak points in production.', '#F2C14E', [
         ('/spectre/capital/', 'capital', '$', '#F2C14E', 'The map of capital', 'The 500 biggest US companies and what they earned in their last year. Ten of them took more than a third of the profit.', 'Map · S&P 500'),
         ('/spectre/chokepoints/', 'chokepoints', 'X', '#FF4FA3', 'Chokepoints', 'If one industry in one country stopped for a week, how much output would be lost down the line, and where? Worked out for 44 economies.', 'Model · 44 economies')]),
     ('The class struggle', 'Strikes, and what they cost.', '#FF2A2A', [
@@ -4870,8 +4921,6 @@ ANALYSIS = [
         ('/calculators/', 'unpaid', '%', '#FF2A2A', 'Calculators', 'Work out how much of your day goes unpaid, how many hours of labour sit behind a price, and how long a strike can hold out.', 'Three calculators')]),
     ('After capital', 'Production for use, tried on a real economy.', '#4CC96B', [
         ('/plan/', 'plan', 'P', '#4CC96B', 'The cybernetic plan', 'A planned economy running on the real US table: labour vouchers, feedback from what people take, Beer’s viable system model, and a test that scales it to billions.', 'Cybernetics · real data')]),
-    ('The movement', 'The movement as one network.', '#4DA3FF', [
-        ('/spectre/', 'spectre', 'S', '#4DA3FF', 'Spectre', 'The people, parties, states, texts and events on this site, joined up. Follow who influenced whom and who split from whom.', 'Graph · the whole site')]),
 ]
 
 
@@ -4973,8 +5022,7 @@ def add_theory_boxes():
 
 
 def build_lab():
-    """The Lab: side projects kept online but out of the menus, the search and the sitemap."""
-    games = ''.join('\n      ' + _ac_card(f'/arcade/{s}/', s, rn, GAME_C[s], n, ARCADE_LONG[s][0], ARCADE_LONG[s][1], 'Play ' + n + ' →') for s, rn, n, _, _ in GAMES_LIST)
+    """The Lab: models, the cybernetic plan, futures and prototypes."""
     models = ''.join('\n      ' + _ac_card(*x) for x in [
         ('/plan/', '/assets/models/world-plan.webp', 'P', '#B48CFF', 'The cybernetic plan', 'Labour vouchers, a plan that answers to what people take, and the world planned by its parts, on real data.', 'Cybernetics · real data', 'Open →'),
         ('/models/reproduction/', '/assets/models/reproduction.webp', 'II', '#B48CFF', 'The reproduction schemes', 'Capital volume II as a machine: two departments trading year after year, from Marx’s own figures.', 'Model', 'Open →'),
@@ -4984,15 +5032,13 @@ def build_lab():
         ('/models/goodwin/', '/assets/models/goodwin.webp', 'G', '#B48CFF', 'The growth cycle', 'Goodwin’s Marxian cycle of wages and jobs, beside the US economy since 1950.', 'Model · real data', 'Open →'),
         ('/futures/', '/assets/futures/dyson-swarm.webp', 'F', '#7FE3FF', 'Futures', 'Fourteen megaprojects for a planned humanity, from Dyson swarms to cities on Venus and a world railway, as simulations with blueprints.', 'Simulations', 'Open →')])
     other = ''.join('\n      ' + _ac_card(*x) for x in [
-        ('/arcade/whose-line/', 'whose-line', 'D', '#B48CFF', 'Whose line?', 'A passage from the archive: guess who wrote it in five tries, with a clue after every miss.', 'Daily · one minute', 'Play →'),
-        ('/arcade/where-would-you-stand/', 'stand', '?', '#B48CFF', 'Where would you have stood?', 'Fifteen turning points from 1872 to 1945. Pick your side and find the current you are closest to.', 'Test · five minutes', 'Start →'),
         ('/experiments/cybersyn/', 'cybersyn', 'C', '#34CFB0', 'Cybersyn', "A planning network for co-ops, kitchens and mutual-aid groups, after Chile's 1970s Project Cybersyn.", 'Prototype', 'Open →'),
         ('/experiments/drone/', 'drone', 'D', '#FF6B3D', 'Build a drone', 'TIA-3: a small GPS camera drone under 250 g, from bought parts and flat-printed plates. Not yet flight-tested.', 'Experimental', 'Open →')])
     body = f"""<div class="dk-main">
   <section class="dk-hero">
     <p class="dk-kick" style="color: #B48CFF">{dm('#B48CFF')}Lab{dm('#B48CFF')}</p>
     <h1 class="dk-h1">Lab</h1>
-    <p class="dk-lede">Games, quizzes and half-finished prototypes. We've kept them up, but they're side projects. The real work is in the <a href="/archive/">archive</a>, the <a href="/analysis/">analysis</a> and the <a href="/dispatches/">dispatches</a>.</p>
+    <p class="dk-lede">Where the theory is put to work: models of Marx's economics on real data, a planned economy you can run, the megaprojects a planned humanity could build, and tools to build ourselves.</p>
   </section>
   <section class="dk-sec">
     {sec_head('I', 'Models and simulations', 'Theory and planning you can run.', '#B48CFF')}
@@ -5000,18 +5046,12 @@ def build_lab():
     </div>
   </section>
   <section class="dk-sec">
-    {sec_head('II', 'Prototypes and quizzes', 'Unfinished, or just for fun.', '#B48CFF')}
+    {sec_head('II', 'Build', 'Prototypes for organising and making things.', '#B48CFF')}
     <div class="ac-list">{other}
     </div>
   </section>
-  <section class="dk-sec" id="games">
-    {sec_head('III', 'Games', 'Each opens in this window.', '#B48CFF')}
-    <div class="ac-list">{games}
-    </div>
-  </section>
 </div>"""
-    out = page('Lab · Technical Invariance Authority', 'Games, quizzes and prototypes from the Technical Invariance Authority.', '/lab/', body, css=ARCADE_CSS, script=False, active=None)
-    out = out.replace('<link rel="canonical"', '<meta name="robots" content="noindex">\n<link rel="canonical"', 1)
+    out = page('Lab · Technical Invariance Authority', 'Models of Marx\'s economics on real data, a planned economy you can run, futures for a planned humanity, and prototypes to build.', '/lab/', body, css=ARCADE_CSS, script=False, active='Lab')
     (ROOT / 'lab').mkdir(exist_ok=True)
     (ROOT / 'lab' / 'index.html').write_text(out, encoding='utf-8')
 
@@ -5025,7 +5065,7 @@ def build_plates():
   </section>
   {sheet.plates_page()}
 </div>"""
-    out = page('Plates · Technical Invariance Authority', 'Every picture on the site, through one grade.', '/plates/', body, script=False, active=None)
+    out = page('Plates · Technical Invariance Authority', 'Every picture on the site in one place, from the grave-diggers of the Manifesto to the dam of a planned economy, each with what it shows and where it is used.', '/plates/', body, script=False, active=None)
     (ROOT / 'plates').mkdir(exist_ok=True)
     (ROOT / 'plates' / 'index.html').write_text(out, encoding='utf-8')
 
@@ -5608,7 +5648,7 @@ def news_banner(works):
 
 def main():
     authors, byslug, works, cols = load()
-    NEWS[0] = news_banner(works)
+    NEWS[0] = ''   # no banner: news goes in the dispatches
     # clear old generated output so removed works disappear
     for a in authors:
         shutil.rmtree(ROOT / 'archive' / a['slug'], ignore_errors=True)
@@ -5688,19 +5728,15 @@ def main():
     nw = build_werke(ws, byslug, works)
     print(f'  german originals: {nw:,} texts')
     print(f'  daily readings from {build_daily(works, byslug)} texts')
-    print(f'  timeline: {build_timeline_page(works, byslug, nm)} years')
     print(f'  compare pages: {build_compare(works, byslug)}')
     print(f'  feed: {build_feed(works, byslug, nm)} items')
-    build_make()
-    print(f'  whose line: {build_whoseline(works, byslug)} writers')
     print(f'  quizzes: {build_quizzes(works, byslug, nm)} texts')
-    redirect_stub('/archive/network/', '/spectre/', 'Influence map')
+    redirect_stub('/archive/network/', '/analysis/', 'Influence map')
     for g, t in [('red-moon', 'Red Moon Terminal'), ('all-power', 'All Power')]:   # retired games
         redirect_stub(f'/arcade/{g}/', '/lab/', t)   # Spectre holds every link the old map had
     print('  word trends: %d texts, %d words' % build_trends(works, byslug))
     print(f'  calendar: {build_calendar()} days')
     build_embed()
-    print(f'  where would you stand: {build_stand(works, byslug)} questions')
     build_title_index(works, byslug)
     build_calculators(); build_safety(); build_press_share(); build_galaxy_page(); build_drone_page(); build_cybersyn_page(); build_borders_page(); build_spectre_pages(); add_theory_boxes()
     print(f'  share list: {build_share_list(works, nm)} texts; uprisings: {build_uprisings()}')
@@ -5721,11 +5757,18 @@ if __name__ == '__main__':
     build_circle.build()
     import build_privacy
     build_privacy.build(sys.modules['__main__'])
-    build_privacy.build_drift(sys.modules['__main__'])
-    build_privacy.build_prints(sys.modules['__main__'])
     import build_cyber   # the cybernetic plan and its theory
     build_cyber.build(sys.modules['__main__'])
     redirect_stub('/models/world-plan/', '/plan/#world', 'Planning the world economy')
+    for old, new, title in [('/arcade/whose-line/', '/lab/', 'Whose line?'), ('/arcade/where-would-you-stand/', '/lab/', 'Where would you have stood?'),
+                            ('/arcade/wither/', '/lab/', 'Wither'), ('/arcade/behind-jupiter/', '/lab/', 'Behind Jupiter'), ('/arcade/plan1/', '/plan/', 'Plan/1'),
+                            ('/drift/', '/plates/', 'Drift'), ('/archive/fingerprints/', '/archive/galaxy/', 'Fingerprints'), ('/make/', '/lab/', 'Make history'),
+                            ('/timeline/', '/atlas/', 'Timeline'), ('/spectre/', '/analysis/', 'Spectre')]:
+        if old.startswith('/arcade/'):   # the retired games keep only their redirect, not their code
+            for extra in (ROOT / old.strip('/')).glob('*'):
+                if extra.name != 'index.html':
+                    shutil.rmtree(extra) if extra.is_dir() else extra.unlink()
+        redirect_stub(old, new, title)
     import scrub_page
     scrub_page.build(sys.modules['__main__'])
     import og_cards   # every page that still has the generic preview gets its own card
@@ -5735,7 +5778,7 @@ if __name__ == '__main__':
     skip = ('/proto/', '/embed/', '/arcade/', '/archive/', '/toolkit/', '/experiments/', '/strike/', '/unpaid/', '/labour/', '/watch/')
     extra = sorted('/' + str(p.parent.relative_to(ROOT)).replace(chr(92), '/') + '/' for p in ROOT.glob('*/**/index.html')
                    if not p.relative_to(ROOT).parts[0].startswith(('.', 'node_modules', 'tools', 'assets', 'content', 'librarian/data')))
-    extra = [u for u in extra if u not in have and not u.startswith(skip)] + [u for u in ('/experiments/cybersyn/', '/experiments/drone/', '/archive/network/', '/archive/trends/', '/archive/all/', '/archive/non-marxists/') if u not in have]
+    extra = [u for u in extra if u not in have and not u.startswith(skip) and 'http-equiv="refresh"' not in (ROOT / u.strip('/') / 'index.html').read_text(encoding='utf-8')[:2000]] + [u for u in ('/experiments/cybersyn/', '/experiments/drone/', '/archive/network/', '/archive/trends/', '/archive/all/', '/archive/non-marxists/') if u not in have]
     if extra:
         sm.write_text(sm.read_text(encoding='utf-8').replace('</urlset>', ''.join(f'  <url><loc>{SITE}{u}</loc></url>\n' for u in extra) + '</urlset>'), encoding='utf-8')
         print('sitemap: added', len(extra), 'pages')

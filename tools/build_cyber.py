@@ -188,8 +188,8 @@ def page_engine(B):
     <div class="cy-two">
       <canvas id="cy-world" aria-label="44 economies in a ring; lines are the flows of inputs between them; the rings fill as each regional planner converges"></canvas>
       <div>
-        <div class="cy-ctl"><label>Change world demand for <select id="cy-wg" style="width: auto; margin: 0"></select></label></div>
-        <div class="cy-ctl"><label>By <b id="cy-wpv">+20%</b></label><input type="range" id="cy-wp" min="-50" max="100" value="20" step="5"></div>
+        <div class="cy-ctl"><label>Change world demand for <select aria-label="Group of products" id="cy-wg" style="width: auto; margin: 0"></select></label></div>
+        <div class="cy-ctl"><label>By <b id="cy-wpv">+20%</b></label><input type="range" aria-label="Change in demand, per cent" id="cy-wp" min="-50" max="100" value="20" step="5"></div>
         <button type="button" class="cy-btn" id="cy-wrun">Solve it both ways</button>
         <div class="cy-out" id="cy-wout" style="margin-top: 14px">Loading the world table…</div>
       </div>
@@ -201,16 +201,16 @@ def page_engine(B):
     <p class="cy-sub">The question Mises and Hayek put a century ago, and Engelhardt put again in 2013 with a number attached: is a whole economy too big to compute? Here your own device builds an economy of up to a million products, each made from about ten others, finds every labour value, balances a full plan against labour and capacity, and runs a ledger of voucher accounts. Then it scales what it measured up to the world.</p>
     <div class="cy-two">
       <div>
-        <div class="cy-ctl"><label>Products <b id="cy-snv">100,000</b></label><input type="range" id="cy-sn" min="0" max="2" value="1" step="1"></div>
-        <div class="cy-ctl"><label>Inputs per product <b id="cy-smv">10</b></label><input type="range" id="cy-sm" min="4" max="40" value="10" step="2"></div>
+        <div class="cy-ctl"><label>Products <b id="cy-snv">100,000</b></label><input type="range" aria-label="Products" id="cy-sn" min="0" max="2" value="1" step="1"></div>
+        <div class="cy-ctl"><label>Inputs per product <b id="cy-smv">10</b></label><input type="range" aria-label="Inputs per product" id="cy-sm" min="4" max="40" value="10" step="2"></div>
         <button type="button" class="cy-btn" id="cy-srun">Run the test on this device</button>
         <div id="cy-scale-bar"><i></i></div>
         <div class="cy-out" id="cy-sout">Nothing measured yet. The test runs in a background thread; the page stays usable.</div>
       </div>
       <div>
-        <div class="cy-ctl"><label>World products to plan <b id="cy-wnv">100 million</b></label><input type="range" id="cy-wn" min="6" max="10" value="8" step="0.5"><small>Nove counted about 12 million distinct products in the Soviet economy. A world catalogue of every size and colour of everything may run to billions.</small></div>
-        <div class="cy-ctl"><label>People <b id="cy-wpopv">8.2 billion</b></label><input type="range" id="cy-wpop" min="1" max="10" value="8.2" step="0.1"></div>
-        <div class="cy-ctl"><label>Voucher purchases per person per day <b id="cy-wtxv">10</b></label><input type="range" id="cy-wtx" min="1" max="50" value="10" step="1"></div>
+        <div class="cy-ctl"><label>World products to plan <b id="cy-wnv">100 million</b></label><input type="range" aria-label="World products to plan" id="cy-wn" min="6" max="10" value="8" step="0.5"><small>Nove counted about 12 million distinct products in the Soviet economy. A world catalogue of every size and colour of everything may run to billions.</small></div>
+        <div class="cy-ctl"><label>People <b id="cy-wpopv">8.2 billion</b></label><input type="range" aria-label="People" id="cy-wpop" min="1" max="10" value="8.2" step="0.1"></div>
+        <div class="cy-ctl"><label>Voucher purchases per person per day <b id="cy-wtxv">10</b></label><input type="range" aria-label="Voucher purchases per person per day" id="cy-wtx" min="1" max="50" value="10" step="1"></div>
         <div class="cy-tiles" id="cy-wtiles"><div>Run the test first<b>—</b>to measure this device</div></div>
       </div>
     </div>

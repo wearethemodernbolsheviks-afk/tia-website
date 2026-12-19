@@ -16,10 +16,19 @@ def assets():
             f'<script src="/assets/sheet.js?v={v("assets/sheet.js")}" defer></script>\n')
 
 
+FAKE_FIELDS = {'Plate', 'Scale', 'Sheet', 'Date', 'Rev.', 'Status', 'Drawn', 'Updated', 'Section'}
+
+
 def title_block(title, plate, subject, kick, lede='', sheet='', extra=('Drawn', 'TIA'), scale='1 : 1', art='', facts=None):
     cells = facts or [('Plate', plate, True), ('Scale', scale, False), ('Sheet', sheet, False), ('Date', TODAY, False),
              ('Subject', subject, False), (extra[0], extra[1], False), ('Rev.', 'B', False), ('Status', 'Filed', True)]
+    # real facts only: the drawing-office fields (plate, scale, sheet, date, revision...) are decoration, so they go
+    cells = [x for x in cells if x[0] not in FAKE_FIELDS]
+    if len(cells) % 2:
+        cells = cells[:-1]
     c = ''.join(f'<div><span class="s-lb">{l}</span><span class="s-v{" s-r" if r else ""}">{esc(str(v))}</span></div>' for l, v, r in cells)
+    if kick.startswith('Sheet '):
+        kick = subject
     ld = f'<p class="s-lede">{lede}</p>' if lede else ''
     if art:
         return (f'<section class="s-tb s-tb-art"><div><div class="s-kick"><span class="s-lb">{esc(kick)}</span><i></i></div><h1>{title}</h1>{ld}</div>'
@@ -29,7 +38,8 @@ def title_block(title, plate, subject, kick, lede='', sheet='', extra=('Drawn', 
 
 def fig_head(no, name, note='', href='', tag='h2'):
     n = f'<a class="s-note" href="{href}">{esc(note)} →</a>' if href else (f'<span class="s-note">{esc(note)}</span>' if note else '')
-    return f'<div class="s-fh"><span class="s-no">FIG. {no}</span><{tag}>{esc(name)}</{tag}><span class="s-ld"></span>{n}</div>'
+    num = str(no).zfill(2) if str(no).isdigit() else str(no)
+    return f'<div class="s-fh"><span class="s-no">{num}</span><{tag}>{esc(name)}</{tag}><span class="s-ld"></span>{n}</div>'
 
 
 def plate_svg(points, labels):
@@ -233,13 +243,12 @@ def home_body(authors, hosted, n_auth, tc, analysis_html, paths=(), posters=''):
     </div></div>
   </div>
 </section>
-{plate_fig(HOME_STRIP, 's-pl-wide')}<p class="s-pl-more"><a href="/plates/">All {len(PLATE_CAT)} plates \u2192</a></p>{plates_assets()}
-<section class="s-fig">{fig_head(2, 'Index of sheets', 'Search everything', '/archive/all/')}<p class="s-cap">Everything on the site, by section.</p><div class="s-ixg">{index_grid()}</div></section>
-<section class="s-fig">{fig_head(2, 'Capital now', 'All analysis', '/analysis/')}<p class="s-cap">Three readings of the present, each with the text it rests on.</p><div class="s-read3">{read3}</div></section>
-<section class="s-fig">{fig_head(3, 'Reading paths', 'All texts', '/archive/all/#texts')}<p class="s-cap">{ {1:'One',2:'Two',3:'Three',4:'Four',5:'Five',6:'Six',7:'Seven',8:'Eight'}.get(sum(1 for x in paths if x[3]), 'Several')} ways in, each a short run of whole texts in the order they were written.</p><div class="s-paths">{paths_html(paths)}</div></section>
-<section class="s-fig">{fig_head(4, 'The writers', 'Full parts list', '/archive/')}<div class="s-parts">{parts}</div></section>
+{plates_assets()}
+<section class="s-fig">{fig_head(1, 'Capital now', 'All analysis', '/analysis/')}<p class="s-cap">Three readings of the present, each with the text it rests on.</p><div class="s-read3">{read3}</div></section>
+<section class="s-fig">{fig_head(2, 'Reading paths', 'All texts', '/archive/all/#texts')}<p class="s-cap">{ {1:'One',2:'Two',3:'Three',4:'Four',5:'Five',6:'Six',7:'Seven',8:'Eight'}.get(sum(1 for x in paths if x[3]), 'Several')} ways in, each a short run of whole texts in the order they were written.</p><div class="s-paths">{paths_html(paths)}</div></section>
+<section class="s-fig">{fig_head(3, 'The writers', 'Full parts list', '/archive/')}<div class="s-parts">{parts}</div></section>
 <div class="s-railglobe" data-atlas data-hero aria-hidden="true"><div class="at-globe hm-rev"></div><span class="s-rgcap"><b>FIG. R</b> The world revolution, imagined</span></div>
-{f'<section class="s-fig s-posters">{fig_head(5, "Posters", "Shop", "/shop/")}<p class="s-cap">Free to share. The Bolshevik cap is in the shop.</p>{posters}</section>' if posters else ''}
+{f'<section class="s-fig s-posters">{fig_head(4, "Posters", "Shop", "/shop/")}<p class="s-cap">Free to share. The Bolshevik cap is in the shop.</p>{posters}</section>' if posters else ''}
 </div>"""
 
 
@@ -377,7 +386,7 @@ def archive_body(authors, hosted, tc, tname, n_texts, others=(), group_c=None):
     more = [('Search inside the full texts', '/archive/all/#ar-form', 'Every word of every text here'), ('Word trends', '/archive/all/#trends', 'How often a word was used, year by year'),
 ('Lifespans', '/archive/all/#lifespans', 'Every writer on one time scale'),
             ('Reading room', '/archive/all/#texts', 'All the full texts, by date'), ('Collections', '/archive/all/#collections', 'Works grouped by period and current'),
-            ('The galaxy', '/archive/galaxy/', 'The whole archive as a map of words'), ('Timeline', '/timeline/', 'The movement, year by year')]
+            ('The galaxy', '/archive/galaxy/', 'The whole archive as a map of words')]
     mrows = ''.join(f'<tr data-href="{h}"><td class="s-d s-n">S-{i:02d}</td><td class="s-t"><a href="{h}">{esc(t)}</a><small>{esc(s)}</small></td><td class="s-go">Open →</td></tr>' for i, (t, h, s) in enumerate(more, 1))
     return f"""<div class="sh-wrap s-c0">
 {title_block('Archive', '01', 'Writers and works', 'Sheet 01 · Schedule of writers', lede=f'Every writer’s works listed by date, and the full text of {n_texts} of them to read, hear and download.',
@@ -543,7 +552,8 @@ def _facts_for(path):
 
 
 def hero_meta(path, body):
-    """Give the page heading a fact panel: shown as the right half of a title block under Communist Palantir."""
+    """Retired: pages no longer carry a fact panel beside the title."""
+    return body
     i = body.find('class="dk-hero')
     if i < 0 or 's-tbm' in body:
         return body
