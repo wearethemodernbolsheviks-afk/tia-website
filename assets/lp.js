@@ -1,7 +1,7 @@
 /* A small linear-programming solver: maximise c·x subject to A x ≤ b and x ≥ 0, with b ≥ 0.
    Dense tableau simplex with Bland's rule (it cannot cycle). Returns the plan, its value and the shadow price of every
    constraint: how much the objective would rise if that limit were loosened by one unit. Kantorovich called these
-   "objectively determined valuations". Used by the planning engine and by Cybersyn. Works in the browser and in Node. */
+   "objectively determined valuations". Used by Cybersyn. Works in the browser and in Node. */
 (function (root) {
   'use strict';
   function maximize(c, A, b, opts) {

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Planning engine · TIA</title>
-<meta name="description" content="Plan the US economy in 71 industries. Choose what to produce and see what each industry has to make and how many hours of work it takes.">
+<title>The cybernetic plan · TIA</title>
+<meta name="description" content="A planned economy built from cybernetics: labour vouchers, feedback from what people take, the viable system model, and arithmetic that scales to billions.">
 <link rel="canonical" href="https://invariancetech.info/plan/">
 <link rel="preload" as="image" href="/assets/plates/graded/dam.webp" fetchpriority="high">
 <meta name="theme-color" content="#000000">
@@ -20,10 +20,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Technical Invariance Authority">
-<meta property="og:title" content="Planning engine · TIA">
-<meta property="og:description" content="Plan the US economy in 71 industries. Choose what to produce and see what each industry has to make and how many hours of work it takes.">
+<meta property="og:title" content="The cybernetic plan · TIA">
+<meta property="og:description" content="A planned economy built from cybernetics: labour vouchers, feedback from what people take, the viable system model, and arithmetic that scales to billions.">
 <meta property="og:url" content="https://invariancetech.info/plan/">
-<meta property="og:image" content="https://invariancetech.info/assets/og/p/0e3c8bc10b8c02.jpg">
+<meta property="og:image" content="https://invariancetech.info/assets/og/p/ec96011e4492a8.jpg">
 <link rel="alternate" type="application/rss+xml" title="TIA Dispatches" href="https://technicalinvariance.substack.com/feed">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -67,82 +67,86 @@
 .ab-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
 @media (max-width: 900px) { .ab-grid, .ab-look { grid-template-columns: minmax(0, 1fr); } }
 
-.pl { display: grid; grid-template-columns: minmax(260px, 340px) 1fr; gap: 28px; align-items: start; }
-@media (max-width: 860px) { .pl { grid-template-columns: 1fr; } }
-.pl-pre { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
-.pl-share { margin: 18px 0 0; }
-.pl-o-ctl label { display: block; margin-bottom: 14px; font: 13px/1.3 var(--mono, ui-monospace, monospace); color: #EDE6DC; }
-.pl-o-ctl label b { float: right; color: #FF2A2A; font-weight: 500; }
-.pl-o-ctl input[type=range] { display: block; width: 100%; accent-color: #FF2A2A; }
-.pl-o-ctl small { display: block; font-size: 12px; color: #D9605A; }
-.pl-o-tbl { display: grid; grid-template-columns: 1fr 90px 74px; gap: 6px 10px; align-items: center; margin-top: 6px; font: 12px var(--mono, ui-monospace, monospace); color: #EDE6DC; }
-.pl-o-tbl .h { font-size: 11px; color: #D9605A; text-transform: uppercase; letter-spacing: .06em; }
-.pl-o-tbl .nm { padding-left: 8px; border-left: 3px solid var(--c); }
-.pl-o-tbl input { width: 100%; accent-color: #FF2A2A; }
-.pl-o-tbl select { padding: 4px; background: #0D0D0D; color: #EDE6DC; border: 1px solid #3A3A3A; font: 12px var(--mono, ui-monospace, monospace); }
-.pl-o-b { margin: 0; padding-left: 20px; font: 15px/1.5 var(--serif); color: #EDE6DC; }
-.pl-o-b b { font-weight: 600; } .pl-o-b em { font-style: normal; font-family: var(--mono, ui-monospace, monospace); font-size: 13px; color: #34CFB0; }
-.pl-h { width: 100%; border-collapse: collapse; margin: 12px 0; font: 13px var(--mono, ui-monospace, monospace); color: #EDE6DC; }
-.pl-h th, .pl-h td { padding: 6px 8px; border-bottom: 1px solid #1F1F1F; text-align: right; white-space: nowrap; }
-.pl-h thead th { font-size: 11px; font-weight: 500; color: #D9605A; text-transform: uppercase; letter-spacing: 0.06em; }
-.pl-h tbody th { text-align: left; font-weight: 500; border-left: 3px solid var(--c); }
-.pl-h td button { width: 34px; height: 30px; margin: 0 1px; border: 1px solid #3A3A3A; background: #0D0D0D; color: #EDE6DC; font: 12px var(--mono, ui-monospace, monospace); cursor: pointer; }
-.pl-h input { width: 58px; height: 30px; margin: 0 2px; text-align: center; background: #000; color: #FFFFFF; border: 1px solid #3A3A3A; font: 14px var(--mono, ui-monospace, monospace); }
-.pl-h .b.ok { color: #34CFB0; } .pl-h .b.short { color: #FF2A2A; } .pl-h .b.over { color: #D9605A; }
-@media (max-width: 700px) { .pl-h { display: block; overflow-x: auto; } .pl-h td button[data-d="-10"], .pl-h td button[data-d="10"] { display: none; } }
-.pl-hs { font: 16px/1.5 var(--serif); color: #CFC6BD; } .pl-hs b { color: #FFFFFF; font-weight: 600; }
-.pl-solve { padding: 9px 14px; border: 1px solid #FF2A2A; background: #FF2A2A; color: #000; font: 13px var(--mono, ui-monospace, monospace); cursor: pointer; }
-.pl-pre button[aria-pressed=true] { border-color: #FF2A2A; color: #FFFFFF; }
-.pl-unit { align-items: center; margin: 18px 0 0; }
-.pl-unit span { font: 12px var(--mono, ui-monospace, monospace); color: #D9605A; margin-right: 4px; }
-.pl-unit button[aria-pressed=true] { border-color: #FF2A2A; color: #FFFFFF; }
-#pl-copied { font: 12px var(--mono, ui-monospace, monospace); color: #34CFB0; }
-.pl-pre button, .pl-scale button, #pl-copy { padding: 7px 11px; border: 1px solid #3A3A3A; background: #0D0D0D; color: #EDE6DC; font: 12px/1.2 var(--mono, ui-monospace, monospace); letter-spacing: 0.04em; cursor: pointer; }
-.pl-pre button:hover, .pl-scale button:hover, #pl-copy:hover { border-color: #FF2A2A; color: #FFFFFF; }
-.pl-s { margin-bottom: 14px; padding-left: 10px; border-left: 3px solid var(--c); }
-.pl-s label { display: flex; justify-content: space-between; font: 13px/1.3 var(--mono, ui-monospace, monospace); color: #EDE6DC; }
-.pl-s label b { color: var(--c); font-weight: 500; }
-.pl-s input { width: 100%; accent-color: var(--c); }
-.pl-s small { display: block; font-size: 12px; color: #D9605A; }
-.pl-out, .pl-scale-box { padding: 20px; border: 1px solid #262626; background: #0A0A0A; }
-.pl-big { margin: 0 0 6px; font-family: var(--head); font-size: clamp(24px, 4vw, 36px); line-height: 1.15; color: #FFFFFF; }
-.pl-big b { color: #FF2A2A; font-weight: 500; }
-.pl-sub { margin: 0 0 18px; font-family: var(--serif); font-size: 16px; line-height: 1.5; color: #CFC6BD; }
-.pl-out h3, .pl-emb h3 { margin: 18px 0 8px; font: 12px/1.3 var(--mono, ui-monospace, monospace); letter-spacing: 0.08em; text-transform: uppercase; color: #D9605A; }
-.pl-bars { list-style: none; margin: 0; padding: 0; }
-.pl-bars li { display: grid; grid-template-columns: 150px 1fr 48px; gap: 10px; align-items: center; margin: 4px 0; font: 13px/1.3 var(--mono, ui-monospace, monospace); color: #EDE6DC; }
-.pl-bars .tr { position: relative; height: 16px; }
-.pl-bars i { position: absolute; left: 0; display: block; height: 7px; }
-.pl-bars i.t { top: 0; background: #4A4A4A; }
-.pl-bars i.p { top: 8px; background: var(--c); transition: width .2s; }
-.pl-bars em { font-style: normal; text-align: right; color: #D9605A; }
-@media (max-width: 520px) { .pl-bars li { grid-template-columns: 96px 1fr 42px; font-size: 12px; } }
-.pl-key { font: 12px/1 var(--mono, ui-monospace, monospace); color: #D9605A; }
-.pl-key i { display: inline-block; width: 14px; height: 7px; margin: 0 4px 0 10px; background: #4A4A4A; }
-.pl-key i.p { background: #FF2A2A; }
-.pl-two, .pl-emb { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-@media (max-width: 620px) { .pl-two, .pl-emb { grid-template-columns: 1fr; } }
-.pl-two ol, .pl-emb ol { margin: 0; padding-left: 20px; font-family: var(--serif); font-size: 15px; line-height: 1.45; color: #EDE6DC; }
-.pl-two b { font: 13px var(--mono, ui-monospace, monospace); color: #34CFB0; }
-.pl-two div:last-child b { color: #FF6B3D; }
-.pl-emb li { display: flex; justify-content: space-between; gap: 10px; }
-.pl-emb li b { font: 14px var(--mono, ui-monospace, monospace); color: #F2C14E; }
-.pl-n { font-family: var(--serif); font-size: 14px; line-height: 1.5; color: #D9605A; }
-.pl-scale { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
-.pl-scale select { padding: 7px; background: #0D0D0D; color: #EDE6DC; border: 1px solid #3A3A3A; font: 13px var(--mono, ui-monospace, monospace); }
-#pl-scale-out { font-family: var(--serif); font-size: 17px; line-height: 1.5; color: #EDE6DC; min-height: 1.5em; }
-#pl-scale-out b { color: #FFFFFF; }
+.cy-wrap { max-width: 1480px; margin: 0 auto; padding: 0 clamp(14px, 3vw, 40px); }
+.cy-hero h1 { font-size: clamp(42px, 6vw, 92px) !important; line-height: 0.95; margin: 0 0 18px; }
+.cy-hero .dk-lede { max-width: 820px; }
+.cy-sec { margin: clamp(40px, 7vw, 96px) 0; }
+.cy-sec > h2 { font: 700 clamp(26px, 3vw, 44px)/1.05 var(--display, inherit); margin: 0 0 10px; }
+.cy-sec > .cy-sub { max-width: 860px; font: 400 18px/1.55 var(--serif); color: #CFC6BD; margin: 0 0 22px; }
+.cy-n { font: 12px var(--mono); letter-spacing: 0.16em; color: #FF6B5E; display: block; margin-bottom: 8px; }
+#cy-ops { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 14px; }
+@media (max-width: 1100px) { #cy-ops { grid-template-columns: 1fr; } }
+.cy-bar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font: 12px var(--mono); color: #CFC6BD; }
+.cy-bar button, .cy-tabs button, .cy-btn { padding: 8px 12px; border: 1px solid #3A3A3A; background: #0B0B0B; color: #F1EEEA; font: 12px var(--mono); letter-spacing: 0.06em; cursor: pointer; }
+.cy-bar button:hover, .cy-btn:hover { border-color: #FF2A2A; }
+.cy-bar button.on, .cy-tabs button.on { background: #FF2A2A; border-color: #FF2A2A; color: #000; }
+.cy-bar .cy-clock { font: 700 15px var(--mono); color: #FFFFFF; margin-right: 8px; min-width: 150px; }
+.cy-bar .cy-sp { flex: 1; }
+.cy-shock { border-color: #5A2A2A !important; color: #FFB3AC !important; }
+#cy-room { width: 100%; height: min(70vh, 720px); min-height: 460px; display: block; background: #050505; border: 1px solid #222; cursor: crosshair; }
+.cy-side { border: 1px solid #222; background: #070707; display: flex; flex-direction: column; min-height: 0; max-height: min(70vh, 720px); }
+@media (max-width: 1100px) { .cy-side { max-height: none; } }
+.cy-tabs { display: flex; } .cy-tabs button { flex: 1; border-width: 0 0 1px 0; padding: 10px 6px; }
+.cy-pane { padding: 14px 16px; overflow: auto; font: 14px/1.45 var(--serif); color: #DED6CD; }
+.cy-pane[hidden] { display: none; }
+.cy-pane h3 { font: 600 12px var(--mono); letter-spacing: 0.14em; color: #FF6B5E; margin: 16px 0 8px; text-transform: uppercase; }
+.cy-pane h3:first-child { margin-top: 0; }
+.cy-ctl { margin: 0 0 12px; } .cy-ctl label { display: flex; justify-content: space-between; gap: 10px; font: 12px var(--mono); color: #EDE6DC; }
+.cy-ctl label b { color: #FFFFFF; font-weight: 600; } .cy-ctl input[type=range] { width: 100%; accent-color: #FF2A2A; margin: 6px 0 0; }
+.cy-ctl small { display: block; font: 12px/1.4 var(--serif); color: #9A9089; margin-top: 2px; }
+.cy-ctl select { width: 100%; margin-top: 6px; background: #0B0B0B; color: #F1EEEA; border: 1px solid #3A3A3A; padding: 6px; font: 12px var(--mono); }
+.cy-kv { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; font: 12px var(--mono); color: #CFC6BD; margin: 0 0 10px; }
+.cy-kv b { color: #FFFFFF; font-weight: 600; text-align: right; }
+.cy-charts { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 1000px) { .cy-charts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .cy-charts { grid-template-columns: 1fr; } }
+.cy-ch { border: 1px solid #222; background: #070707; padding: 10px 12px; }
+.cy-ch b { display: block; font: 600 11px var(--mono); letter-spacing: 0.12em; color: #FF6B5E; text-transform: uppercase; }
+.cy-ch span { display: block; font: 12px var(--serif); color: #9A9089; min-height: 18px; }
+.cy-ch canvas { width: 100%; height: 120px; display: block; margin-top: 6px; }
+#cy-log { grid-column: 1 / -1; border: 1px solid #222; background: #070707; padding: 10px 14px; max-height: 170px; overflow: auto; font: 12px/1.6 var(--mono); color: #CFC6BD; }
+#cy-log p { margin: 0; } #cy-log .l3 { color: #FF4A3D; } #cy-log .l2 { color: #FF9F43; } #cy-log .l1 { color: #F2C14E; } #cy-log .ok { color: #7FD88A; }
+.cy-law { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin: 20px 0 0; }
+.cy-law div { border-left: 2px solid #FF2A2A; padding: 6px 0 6px 14px; font: 15px/1.5 var(--serif); color: #DED6CD; }
+.cy-law b { display: block; font: 600 12px var(--mono); letter-spacing: 0.1em; color: #FFFFFF; text-transform: uppercase; margin-bottom: 4px; }
+#cy-world { width: 100%; height: min(62vh, 620px); min-height: 420px; display: block; background: #050505; border: 1px solid #222; }
+.cy-two { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 1000px) { .cy-two { grid-template-columns: 1fr; } }
+.cy-out { font: 13px/1.7 var(--mono); color: #CFC6BD; border: 1px solid #222; background: #070707; padding: 14px 16px; white-space: pre-wrap; }
+.cy-out b { color: #FFFFFF; } .cy-out em { color: #FF6B5E; font-style: normal; }
+.cy-big { font: 700 clamp(28px, 3.2vw, 46px)/1.05 var(--mono); color: #FFFFFF; display: block; margin: 6px 0 2px; }
+.cy-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin: 16px 0; }
+.cy-tiles div { border: 1px solid #222; background: #070707; padding: 12px 14px; font: 12px var(--mono); color: #9A9089; }
+.cy-tiles div b { display: block; font: 700 24px var(--mono); color: #FFFFFF; margin: 4px 0; }
+#cy-scale-bar { height: 4px; background: #1A1A1A; margin: 10px 0; } #cy-scale-bar i { display: block; height: 100%; width: 0; background: #FF2A2A; transition: width 0.2s; }
+.cy-prose { max-width: 820px; font: 18px/1.65 var(--serif); color: #DED6CD; }
+.cy-prose p { margin: 0 0 1em; } .cy-prose a { color: #FF6B5E; }
+.cy-prose blockquote { margin: 1.2em 0; padding: 4px 0 4px 18px; border-left: 2px solid #FF2A2A; color: #FFFFFF; font-style: italic; }
+.cy-prose blockquote cite { display: block; margin-top: 6px; font: normal 12px var(--mono); color: #9A9089; }
+.dk-main .cy-prose h2, .cy-prose h2 { font: 700 clamp(26px, 2.8vw, 40px)/1.1 var(--display, inherit) !important; color: #FFFFFF; margin: 2em 0 0.6em; letter-spacing: 0; }
+.cy-prose h3 { font: 600 13px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: #FF6B5E; margin: 1.8em 0 0.6em; }
+.cy-prose ol, .cy-prose ul { padding-left: 1.2em; } .cy-prose li { margin: 0 0 0.55em; }
+.cy-ax { counter-reset: ax; list-style: none; padding: 0 !important; }
+.cy-ax li { counter-increment: ax; position: relative; padding: 12px 0 12px 64px; border-top: 1px solid #222; }
+.cy-ax li::before { content: counter(ax, upper-roman); position: absolute; left: 0; top: 12px; font: 700 20px var(--mono); color: #FF2A2A; }
+.cy-ax li b { color: #FFFFFF; } .cy-ax li code { font: 12px var(--mono); color: #9CE37D; }
+.cy-map { width: 100%; border-collapse: collapse; font: 13px/1.45 var(--serif); margin: 1em 0; }
+.cy-map th, .cy-map td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid #262626; }
+.cy-map th { font: 600 11px var(--mono); letter-spacing: 0.1em; color: #FF6B5E; text-transform: uppercase; }
+.cy-src { font: 13px/1.6 var(--serif); color: #D9605A; } .cy-src li, .cy-prose .cy-src li { margin-bottom: 0.4em; color: #CFC6BD; } .cy-src li b { color: #FFFFFF; }
+.cy-prose li { color: #DED6CD; }
+.cy-noscript { border: 1px solid #5A2A2A; padding: 14px; color: #FFB3AC; }
 </style>
 </head>
 <body>
 <div class="cine-cut" aria-hidden="true"><b></b></div>
 <a class="skip" href="#main">Skip to the content</a>
 <div class="dk-page">
-<aside class="dk-news" data-news-until="2027-02-15" hidden><span class="k">New in the archive</span><b>Capital is now complete here.</b> <span>Free to read, hear and download: <a href="/archive/marx/capital-volume-two/">Capital, Volume II</a> · <a href="/archive/marx/capital-volume-three/">Capital, Volume III</a> · <a href="/archive/engels/origin-of-the-family/">The Origin of the Family, Private Property and the State</a> · <a href="/archive/collections/collected-works/">the Collected Works of Marx and Engels, all fifty volumes</a>. And every theme is open now, from Sputnik to Full Communism: <a href="#do-settings" data-settings>try them under Display</a>.</span><button type="button" aria-label="Close">×</button></aside><header class="dk-head">
+<header class="dk-head">
   <nav aria-label="Main" class="dk-nav">
     <div class="dk-nl" id="dk-menu-l"><a href="/archive/" style="--c: #FF2A2A"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">I</span>Archive</a><a href="/atlas/" style="--c: #F2C14E"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">II</span>Atlas</a><a href="/analysis/" aria-current="page" style="--c: #FF6B3D"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">III</span>Analysis</a><a href="/lab/" style="--c: #B48CFF"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">IV</span>Lab</a><span class="tri" aria-hidden="true"></span></div>
     <a class="dk-logo" href="/"><img src="/assets/emblem_globe.webp" alt="" width="54" height="28"><span>Technical Invariance Authority</span></a>
-    <div class="dk-ix" data-ix><p class="dk-ix-l">Index of sheets</p><div class="dk-ix-g"><div class="dk-ix-h"><a href="/archive/"><span>01</span>Archive</a><button type="button" class="dk-ix-t" aria-expanded="false" aria-controls="ix-1" aria-label="Show the pages in Archive"><i></i></button></div><ul id="ix-1" hidden><li><a href="/archive/">Writers</a></li><li><a href="/archive/all/">All texts</a></li><li><a href="/librarian/">Ask the archive</a></li><li><a href="/circle/">Study circles</a></li><li><a href="/archive/galaxy/">Galaxy of texts</a></li><li><a href="/archive/fingerprints/">Fingerprints</a></li><li><a href="/drift/">Drift</a></li><li><a href="/plates/">Plates</a></li></ul></div><div class="dk-ix-g"><div class="dk-ix-h"><a href="/atlas/"><span>02</span>Atlas</a><button type="button" class="dk-ix-t" aria-expanded="false" aria-controls="ix-2" aria-label="Show the pages in Atlas"><i></i></button></div><ul id="ix-2" hidden><li><a href="/atlas/">The atlas</a></li><li><a href="/uprisings/">Uprisings, day by day</a></li><li><a href="/atlas/borders/">Borders through time</a></li><li><a href="/timeline/">Timeline</a></li></ul></div><div class="dk-ix-g"><div class="dk-ix-h"><a href="/analysis/"><span>03</span>Analysis</a><button type="button" class="dk-ix-t" aria-expanded="false" aria-controls="ix-3" aria-label="Show the pages in Analysis"><i></i></button></div><ul id="ix-3" hidden><li><a href="/analysis/">Overview</a></li><li><a href="/spectre/capital/">Map of capital</a></li><li><a href="/spectre/strikes/">Strike monitor</a></li><li><a href="/spectre/chokepoints/">Chokepoints</a></li><li><a href="/spectre/">Spectre</a></li><li><a href="/models/">Models: theory you can run</a></li><li><a href="/plan/">Planning engine</a></li></ul></div><div class="dk-ix-g"><div class="dk-ix-h"><a href="/lab/"><span>04</span>Lab</a><button type="button" class="dk-ix-t" aria-expanded="false" aria-controls="ix-4" aria-label="Show the pages in Lab"><i></i></button></div><ul id="ix-4" hidden><li><a href="/lab/">All of the lab</a></li><li><a href="/futures/">Futures</a></li><li><a href="/arcade/">Games</a></li><li><a href="/experiments/cybersyn/">Cybersyn</a></li><li><a href="/experiments/drone/">Build a drone</a></li></ul></div><div class="dk-ix-g"><div class="dk-ix-h"><a href="/safety/"><span>05</span>Act</a><button type="button" class="dk-ix-t" aria-expanded="false" aria-controls="ix-5" aria-label="Show the pages in Act"><i></i></button></div><ul id="ix-5" hidden><li><a href="/safety/">Going to a protest</a></li><li><a href="/safety/digital/">Digital security</a></li><li><a href="/safety/photos/">Photo cleaner</a></li><li><a href="/calculators/">Calculators</a></li><li><a href="/press/">Samizdat press</a></li><li><a href="/make/">Make history</a></li><li><a href="/app/">Read offline</a></li></ul></div><div class="dk-ix-g"><div class="dk-ix-h"><a href="/about/"><span>06</span>About</a><button type="button" class="dk-ix-t" aria-expanded="false" aria-controls="ix-6" aria-label="Show the pages in About"><i></i></button></div><ul id="ix-6" hidden><li><a href="/about/">About</a></li><li><a href="/dispatches/">Writing</a></li><li><a href="/dispatches/#video">Films</a></li><li><a href="/shop/">Shop</a></li></ul></div></div>
+    <div class="dk-ix" data-ix><p class="dk-ix-l">Index of sheets</p><div class="dk-ix-g"><div class="dk-ix-h"><a href="/archive/"><span>01</span>Archive</a><button type="button" class="dk-ix-t" aria-expanded="false" aria-controls="ix-1" aria-label="Show the pages in Archive"><i></i></button></div><ul id="ix-1" hidden><li><a href="/archive/">Writers</a></li><li><a href="/archive/all/">All texts</a></li><li><a href="/librarian/">Ask the archive</a></li><li><a href="/circle/">Study circles</a></li><li><a href="/archive/galaxy/">Galaxy of texts</a></li><li><a href="/archive/fingerprints/">Fingerprints</a></li><li><a href="/drift/">Drift</a></li><li><a href="/plates/">Plates</a></li></ul></div><div class="dk-ix-g"><div class="dk-ix-h"><a href="/atlas/"><span>02</span>Atlas</a><button type="button" class="dk-ix-t" aria-expanded="false" aria-controls="ix-2" aria-label="Show the pages in Atlas"><i></i></button></div><ul id="ix-2" hidden><li><a href="/atlas/">The atlas</a></li><li><a href="/uprisings/">Uprisings, day by day</a></li><li><a href="/atlas/borders/">Borders through time</a></li><li><a href="/timeline/">Timeline</a></li></ul></div><div class="dk-ix-g"><div class="dk-ix-h"><a href="/analysis/"><span>03</span>Analysis</a><button type="button" class="dk-ix-t" aria-expanded="false" aria-controls="ix-3" aria-label="Show the pages in Analysis"><i></i></button></div><ul id="ix-3" hidden><li><a href="/analysis/">Overview</a></li><li><a href="/spectre/capital/">Map of capital</a></li><li><a href="/spectre/strikes/">Strike monitor</a></li><li><a href="/spectre/chokepoints/">Chokepoints</a></li><li><a href="/spectre/">Spectre</a></li><li><a href="/models/">Models: theory you can run</a></li><li><a href="/plan/">The cybernetic plan</a></li></ul></div><div class="dk-ix-g"><div class="dk-ix-h"><a href="/lab/"><span>04</span>Lab</a><button type="button" class="dk-ix-t" aria-expanded="false" aria-controls="ix-4" aria-label="Show the pages in Lab"><i></i></button></div><ul id="ix-4" hidden><li><a href="/lab/">All of the lab</a></li><li><a href="/futures/">Futures</a></li><li><a href="/arcade/">Games</a></li><li><a href="/experiments/cybersyn/">Cybersyn</a></li><li><a href="/experiments/drone/">Build a drone</a></li></ul></div><div class="dk-ix-g"><div class="dk-ix-h"><a href="/safety/"><span>05</span>Act</a><button type="button" class="dk-ix-t" aria-expanded="false" aria-controls="ix-5" aria-label="Show the pages in Act"><i></i></button></div><ul id="ix-5" hidden><li><a href="/safety/">Going to a protest</a></li><li><a href="/safety/digital/">Digital security</a></li><li><a href="/safety/photos/">Photo cleaner</a></li><li><a href="/calculators/">Calculators</a></li><li><a href="/press/">Samizdat press</a></li><li><a href="/make/">Make history</a></li><li><a href="/app/">Read offline</a></li></ul></div><div class="dk-ix-g"><div class="dk-ix-h"><a href="/about/"><span>06</span>About</a><button type="button" class="dk-ix-t" aria-expanded="false" aria-controls="ix-6" aria-label="Show the pages in About"><i></i></button></div><ul id="ix-6" hidden><li><a href="/about/">About</a></li><li><a href="/dispatches/">Writing</a></li><li><a href="/dispatches/#video">Films</a></li><li><a href="/shop/">Shop</a></li></ul></div></div>
     <div class="dk-nr" id="dk-menu-r"><span class="tri" aria-hidden="true"></span><a href="/safety/" style="--c: #FF4FA3"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">V</span>Act</a><a href="/about/" style="--c: #EDE6DC"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">VI</span>About</a><button type="button" class="dk-find" data-find aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2"/></svg><span>Search</span><kbd>/</kbd></button><a class="dk-get" href="/app/" data-app-link><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><rect x="6" y="2.5" width="12" height="19" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.5 18h3" stroke="currentColor" stroke-width="2"/></svg><span>Get the app</span></a><button type="button" class="dk-snd" data-snd aria-pressed="false" title="Background music"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path d="M4 9h4l5-4v14l-5-4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Sound off</span><i class="eq" aria-hidden="true"><b></b><b></b><b></b><b></b></i></button></div>
     <div class="s-legend"><p>Legend</p><ul><li><a href="/archive/?t=precursor" style="--c: #C9824A"><i></i>Precursors</a></li><li><a href="/archive/?t=founders" style="--c: #FF2A2A"><i></i>Founders</a></li><li><a href="/archive/?t=second" style="--c: #F2C14E"><i></i>Second International</a></li><li><a href="/archive/?t=bolsheviks" style="--c: #FF6B3D"><i></i>Bolsheviks</a></li><li><a href="/archive/?t=spartacists" style="--c: #FF4FA3"><i></i>Spartacists</a></li><li><a href="/archive/?t=western" style="--c: #B48CFF"><i></i>Western Marxism</a></li><li><a href="/archive/?t=left" style="--c: #4DA3FF"><i></i>Communist left</a></li><li><a href="/archive/?t=council" style="--c: #34CFB0"><i></i>Council communism</a></li><li><a href="/archive/?t=mg" style="--c: #F3EDE5"><i></i>Marxistische Gruppe</a></li></ul></div>
     <div class="dk-mob"><button type="button" class="dk-snd dk-snd-m" data-snd aria-pressed="false" aria-label="Background music"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path d="M4 9h4l5-4v14l-5-4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button type="button" class="dk-find dk-find-m" data-find aria-label="Search"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2"/></svg></button><button type="button" class="dk-burger" aria-expanded="false" aria-controls="dk-menu-l dk-menu-r" aria-label="Menu"><i></i><i></i><i></i></button></div>
@@ -155,69 +159,105 @@
   <p class="dk-pal-f"><span>↑ ↓ to move · Enter to open</span><a data-full href="/archive/">Search inside the full texts →</a></p>
 </div></div>
 <main id="main">
-<div class="dk-main">
-  <section class="dk-hero ab-wrap">
-    <p class="dk-kick"><i class="dm" aria-hidden="true"></i>Planning engine<i class="dm" aria-hidden="true"></i></p>
-    <h1 class="dk-h1">Plan the economy</h1>
-    <p class="dk-lede">This is the US economy as 71 industries and what each one sells to the others. Decide what society should produce and the engine works out what each industry has to make, and how many hours of labour it all takes.</p>
-  <aside class="s-tbm" aria-label="About this page"><div><span class="s-lb">Section</span><span class="s-v s-r">Lab</span></div><div><span class="s-lb">Industries</span><span class="s-v">71</span></div><div><span class="s-lb">Counts</span><span class="s-v">Hours of labour</span></div><div><span class="s-lb">Updated</span><span class="s-v">14.12.2026</span></div></aside></section>
-  <section class="dk-sec ab-wrap" id="pl-app">
-    <div class="pl">
-      <div id="pl-ctl"><p class="pl-n">Loading the economy…</p></div>
-      <div class="pl-out" id="pl-out" aria-live="polite"></div>
+<div class="dk-main" style="max-width: none; padding: 0">
+<div class="cy-wrap">
+  <section class="cy-hero ab-wrap" style="padding-top: clamp(28px, 5vw, 64px)">
+    <p class="dk-kick"><i class="dm" aria-hidden="true"></i>Analysis · The cybernetic plan<i class="dm" aria-hidden="true"></i></p>
+    <h1 class="dk-h1">The cybernetic plan</h1>
+    <p class="dk-lede">One engine for a planned economy, built law by law from the science of control. Labour is counted in hours and paid in vouchers that cannot circulate. The plan answers to what people actually take, through feedback rather than profit. The same structure nests from a workshop to the world, and the arithmetic stays light enough for billions of people and hundreds of millions of products.</p>
+    <p class="cy-sub" style="margin-top: 14px">The theory comes first, and it has <a href="/plan/theory/">its own page: cybernetics as one field of study</a>. Every part of the engine below is one of its laws, put to work.</p>
+    <div class="cy-law">
+      <div><b>Feedback</b>Prices in vouchers that clear the shelves tell the plan what to make more of, and less of.</div>
+      <div><b>Requisite variety</b>No centre can see everything. Units handle their own trouble; only what they cannot absorb climbs.</div>
+      <div><b>A model inside</b>The planners forecast every series with a Kalman filter, as Cybersyn's Cyberstride did.</div>
+      <div><b>Recursion</b>Every unit is a whole viable system, so the world can be planned as nested parts that only exchange what crosses between them.</div>
+      <div><b>Valuation</b>Hours are the budget. Shadow prices on bottlenecks are Kantorovich's objectively determined valuations.</div>
+      <div><b>Complexity</b>Everything is solved by iteration over real input links: cost grows with the links, not with the square of the products.</div>
     </div>
   </section>
-  <section data-plbg class="dk-sec ab-wrap"><i class="s-plbg" aria-hidden="true" style="background-image:url(/assets/plates/graded/marx-silhouette.webp)"><b>PL. 11 · Marx, in shadow</b></i>
-    <h2 class="dk-h2">Where the work goes</h2>
-    <p class="pl-n" id="pl-emb-note"></p>
-    <div class="pl-emb" id="pl-emb"></div>
-  </section>
-  <section data-plbg class="dk-sec ab-wrap" id="best"><i class="s-plbg" aria-hidden="true" style="background-image:url(/assets/plates/graded/fallen-angel.webp)"><b>PL. 19 · Fallen</b></i>
-    <h2 class="dk-h2">Find the best plan</h2>
-    <p class="pl-n">Above, you choose the plan and the engine counts what it costs. Here the engine chooses: set the limits and what matters most, and it finds the plan that gives the most of it. This is the problem Leonid Kantorovich solved for Soviet industry in 1939, and later won the Nobel prize for: linear programming.</p>
-    <div class="pl" id="pl-opt"><div class="pl-o-ctl"></div><div class="pl-out pl-o-out" aria-live="polite"></div></div>
-  </section>
-  <section data-plbg class="dk-sec ab-wrap"><i class="s-plbg" aria-hidden="true" style="background-image:url(/assets/plates/graded/black-hole.webp)"><b>PL. 26 · The black hole</b></i>
-    <h2 class="dk-h2">Try it by hand</h2>
-    <p class="pl-n">A small economy where every good is made from the others. Balance it yourself so nothing runs short and nothing is wasted, then let the solver do it.</p>
-    <div class="pl-scale-box" id="pl-hand"></div>
-  </section>
-  <section class="dk-sec ab-wrap">
-    <h2 class="dk-h2">Can it scale?</h2>
-    <p class="pl-n">The old objection to planning is that no one could ever solve the equations for a whole economy. Here is a made-up economy, far bigger than the one above, each industry drawing on 12 others, solved in your browser.</p>
-    <div class="pl-scale-box">
-      <div class="pl-scale"><label for="pl-scale-n">Industries</label><select id="pl-scale-n"><option value="1000">1,000</option><option value="10000" selected>10,000</option><option value="100000">100,000</option><option value="250000">250,000</option></select><button type="button" id="pl-scale-go">Solve it</button></div>
-      <p id="pl-scale-out" aria-live="polite"></p>
+  
+<section class="cy-sec" id="ops">
+  <span class="cy-n">I · THE OPERATIONS ROOM</span>
+  <h2>A planned economy, running</h2>
+  <p class="cy-sub">The 71 industries of the United States as they really were in 2019, with what each buys from every other and how many hours of work it takes. 3,000 simulated people, each standing for about 110,000 real ones, work, are credited in labour vouchers and spend them. The plan is redrawn every four weeks from what they took. Each hexagon is a production unit; it turns amber, orange and red as an alarm climbs from the unit to the planners to you. Press <b>Run</b>, then break something.</p>
+  <div id="cy-ops">
+    <div class="cy-bar">
+      <span class="cy-clock" id="cy-clock">Loading…</span>
+      <button type="button" id="cy-run">Run</button><button type="button" id="cy-step">One week</button>
+      <button type="button" data-speed="1">1×</button><button type="button" data-speed="4" class="on">4×</button><button type="button" data-speed="16">16×</button>
+      <button type="button" id="cy-reset">Reset</button>
+      <span class="cy-sp"></span>
+      <button type="button" class="cy-shock" data-shock="drought">Drought</button>
+      <button type="button" class="cy-shock" data-shock="fire">Chip plant fire</button>
+      <button type="button" class="cy-shock" data-shock="pandemic">Epidemic</button>
+      <button type="button" class="cy-shock" data-shock="taste">Change of taste</button>
+      <button type="button" class="cy-shock" data-shock="lies">Units lie</button>
+    </div>
+    <canvas id="cy-room" aria-label="The operations room: the viable system model of the economy, with every industry as a hexagon coloured by its alarm state"></canvas>
+    <aside class="cy-side">
+      <div class="cy-tabs" role="tablist"><button type="button" class="on" data-tab="pol">Policy</button><button type="button" data-tab="unit">Unit</button><button type="button" data-tab="hh">A person</button><button type="button" data-tab="eye">Systems</button></div>
+      <div class="cy-pane" data-pane="pol" id="cy-pol"></div>
+      <div class="cy-pane" data-pane="unit" id="cy-unit" hidden><p>Click a hexagon.</p></div>
+      <div class="cy-pane" data-pane="hh" id="cy-hh" hidden></div>
+      <div class="cy-pane" data-pane="eye" id="cy-eye" hidden></div>
+    </aside>
+    <div class="cy-charts">
+      <div class="cy-ch"><b>Algedonic meter</b><span id="cy-c1t"></span><canvas id="cy-c1"></canvas></div>
+      <div class="cy-ch"><b>Social labour, hours a week</b><span id="cy-c2t"></span><canvas id="cy-c2"></canvas></div>
+      <div class="cy-ch"><b>Voucher price ÷ labour value</b><span id="cy-c3t"></span><canvas id="cy-c3"></canvas></div>
+      <div class="cy-ch"><b id="cy-c4h">Selected good</b><span id="cy-c4t"></span><canvas id="cy-c4"></canvas></div>
+    </div>
+    <div id="cy-log" aria-live="polite"><p class="ok">The operations room is quiet.</p></div>
+  </div>
+  <noscript><p class="cy-noscript">The operations room runs in your browser and needs JavaScript.</p></noscript>
+</section>
+  <section class="cy-sec" id="world">
+    <span class="cy-n">II · RECURSION</span>
+    <h2>The world, planned by its parts</h2>
+    <p class="cy-sub">The real input-output table of the whole world in 2014: 56 industries in each of 43 economies and the rest of the world, 2,464 in all, 181,152 links. Beer's viable system model says each economy can plan itself and talk to the others only about what crosses its borders. Here that is tested, not assumed: the same world plan is solved twice, once by one central computer and once by 44 regional ones that never see each other's insides.</p>
+    <div class="cy-two">
+      <canvas id="cy-world" aria-label="44 economies in a ring; lines are the flows of inputs between them; the rings fill as each regional planner converges"></canvas>
+      <div>
+        <div class="cy-ctl"><label>Change world demand for <select id="cy-wg" style="width: auto; margin: 0"></select></label></div>
+        <div class="cy-ctl"><label>By <b id="cy-wpv">+20%</b></label><input type="range" id="cy-wp" min="-50" max="100" value="20" step="5"></div>
+        <button type="button" class="cy-btn" id="cy-wrun">Solve it both ways</button>
+        <div class="cy-out" id="cy-wout" style="margin-top: 14px">Loading the world table…</div>
+      </div>
     </div>
   </section>
-  <section class="dk-sec ab-wrap"><div class="ab-prose">
-    <h2>How it works</h2>
-    <p>Every industry uses up the products of other industries. The input-output table records, for each dollar of output, how much each industry buys from each of the others: the steel in a car, the electricity in the steel, the coal in the electricity. Wassily Leontief built the first of these tables for the United States in the 1930s, and Soviet planners worked with the same mathematics under the name of material balances.</p>
-    <p>If <i>A</i> is that table and <i>y</i> is what society wants for its own use (food on tables, housing, hospitals, buses), then the total each industry must produce, <i>x</i>, has to cover <i>y</i> and also everything the industries use up making each other's inputs: <i>x</i> = <i>A</i><i>x</i> + <i>y</i>, so <i>x</i> = (<i>I</i> − <i>A</i>)<sup>−1</sup><i>y</i>. Labour is counted in hours actually worked: each industry's wage bill per dollar of output, turned into hours using the government's figures for hours worked in its sector. You can switch to counting wages instead.</p>
-    <p>The scale test works the same equation by repetition: start from what is wanted, add what is needed to make it, then what is needed to make that, until the totals stop changing. Paul Cockshott and Allin Cottrell argued in <i>Towards a New Socialism</i> (1993) that methods like this put the plan for a whole economy within reach of ordinary computers.</p>
-    <h2>What it leaves out</h2>
-    <p>This is a demonstration, not a plan. Hours are known for 18 broad sectors, not for each of the 71 industries, so industries in the same sector share an hourly rate. An hour of a surgeon's work counts the same as an hour of a cleaner's; Marx treated skilled labour as a multiple of simple labour, and this leaves that out. The table is in money at 2019 prices, and at this level a whole industry is treated as one product. It assumes each industry keeps today's methods and that more output always takes the same inputs per unit, with no limits on machines, land or resources, and no growth or investment beyond what is in final use. Imports are counted as if they were made at home. The source table leaves the trade margins of wholesalers and some shops blank, so here those are counted as final use.</p>
-    <p class="pl-n">Data: US Bureau of Economic Analysis, 2019 Use table at summary level (public domain), as gathered in Umer Farooq's open input-output repository on GitHub. Hours worked: BEA NIPA Table 6.9D, 2019, through FRED.</p>
-  </div></section>
-<section class="dk-sec ab-wrap th-box" style="--c: #FF2A2A"><div class="th-in">
-    <p class="th-k">Read the theory</p><ul><li><a href="/archive/marx/critique-of-the-gotha-programme/">Marx, Critique of the Gotha Programme</a><span>labour time as the measure in the first phase of communism</span></li><li><a href="/archive/bukharin/the-politics-and-economics-of-the-transition-period/">Bukharin, The Politics and Economics of the Transition Period</a><span>planning after the revolution</span></li></ul>
-    <p class="th-more"><a href="/analysis/">More analysis</a> · <a href="/dispatches/">What we make of it: Dispatches</a></p>
-  </div></section><style>
-.th-box { margin-top: 10px; }
-.th-in { border: 1px solid #3A2326; border-left: 4px solid var(--c); background: #0B0606; padding: 22px 24px; max-width: 900px; }
-.th-k { margin: 0 0 10px; font-family: var(--mono, monospace); font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--c); }
-.th-in ul { list-style: none; margin: 0; padding: 0; }
-.th-in li { padding: 8px 0; border-top: 1px solid #241718; }
-.th-in li:first-child { border-top: 0; }
-.th-in li a { font-family: var(--serif); font-size: 20px; color: #F2ECE4; text-decoration: underline; text-decoration-color: #5A2226; text-underline-offset: 4px; }
-.th-in li span { display: block; margin-top: 2px; font-family: var(--serif); font-size: 16px; color: #A89C95; }
-.th-more { margin: 14px 0 0; font-family: var(--mono, monospace); font-size: 13px; letter-spacing: 0.08em; color: #A89C95; }
-.th-more a { color: #EDE6DC; }
-.ac-item { display: flex; flex-direction: column; }
-.ac-item > .ac-card { flex: 1; }
-.ac-th { margin: 0; padding: 10px 16px; border: 1px solid #262626; border-top: 0; background: #0B0606; font-family: var(--serif); font-size: 15px; color: #A89C95; }
-.ac-th a { color: #EDE6DC; text-decoration: underline; text-decoration-color: #5A2226; text-underline-offset: 3px; }
-</style></div>
+  <section class="cy-sec" id="scale">
+    <span class="cy-n">III · SCALE</span>
+    <h2>Billions of people, hundreds of millions of products</h2>
+    <p class="cy-sub">The question Mises and Hayek put a century ago, and Engelhardt put again in 2013 with a number attached: is a whole economy too big to compute? Here your own device builds an economy of up to a million products, each made from about ten others, finds every labour value, balances a full plan against labour and capacity, and runs a ledger of voucher accounts. Then it scales what it measured up to the world.</p>
+    <div class="cy-two">
+      <div>
+        <div class="cy-ctl"><label>Products <b id="cy-snv">100,000</b></label><input type="range" id="cy-sn" min="0" max="2" value="1" step="1"></div>
+        <div class="cy-ctl"><label>Inputs per product <b id="cy-smv">10</b></label><input type="range" id="cy-sm" min="4" max="40" value="10" step="2"></div>
+        <button type="button" class="cy-btn" id="cy-srun">Run the test on this device</button>
+        <div id="cy-scale-bar"><i></i></div>
+        <div class="cy-out" id="cy-sout">Nothing measured yet. The test runs in a background thread; the page stays usable.</div>
+      </div>
+      <div>
+        <div class="cy-ctl"><label>World products to plan <b id="cy-wnv">100 million</b></label><input type="range" id="cy-wn" min="6" max="10" value="8" step="0.5"><small>Nove counted about 12 million distinct products in the Soviet economy. A world catalogue of every size and colour of everything may run to billions.</small></div>
+        <div class="cy-ctl"><label>People <b id="cy-wpopv">8.2 billion</b></label><input type="range" id="cy-wpop" min="1" max="10" value="8.2" step="0.1"></div>
+        <div class="cy-ctl"><label>Voucher purchases per person per day <b id="cy-wtxv">10</b></label><input type="range" id="cy-wtx" min="1" max="50" value="10" step="1"></div>
+        <div class="cy-tiles" id="cy-wtiles"><div>Run the test first<b>—</b>to measure this device</div></div>
+      </div>
+    </div>
+  </section>
+  <section class="cy-sec" id="limits">
+    <span class="cy-n">IV · WHAT IT LEAVES OUT</span>
+    <h2>Honest about the model</h2>
+    <div class="cy-prose">
+      <p><b>The data.</b> The operations room runs on the US Bureau of Economic Analysis table for 2019 (71 industries) and its count of hours worked. Imports are taken out using each product's domestic share of supply, so the plan covers what the country made itself. Units are 2019 dollars' worth of each industry's output, because that is how the table counts; a real plan would count tonnes, kilowatt-hours and beds, and millions of products, not 71 industries.</p>
+      <p><b>Who gets what.</b> Which final output goes to people's vouchers and which to common funds follows a rough rule: health, care and education are provided in common, as Marx's own list of deductions has it; government work is common needs and administration; capital goods are mostly investment; everything else is bought with vouchers.</p>
+      <p><b>People.</b> Each simulated person has their own hours and their own tastes, which drift. Nobody saves to get rich: vouchers do not circulate, cannot be lent and earn nothing. Children, retired people and anyone unable to work draw an allowance from the common fund.</p>
+      <p><b>What a real system needs that this does not have.</b> Physical units; choices between methods of production, not one fixed recipe per industry; new products and new techniques; foreign trade; the work of collecting honest data from millions of workplaces; and, above all, the democratic bodies that decide the policy settings you are moving with a slider. The model shows that the arithmetic and the control loops work. It does not show that the politics will.</p>
+      <p>The world section uses the World Input-Output Database (2016 release, year 2014), with very small coefficients dropped. The scale test uses an invented economy with the shape of a real one: most products made from a handful of others, and a few, like electricity, going into almost everything.</p>
+    </div>
+  </section>
+</div>
+</div>
 </main>
 <aside class="tia-follow" aria-label="Follow TIA"><div class="tia-follow-in"><p class="tia-follow-k">Follow TIA</p>
   <p class="tia-follow-t">New texts, models, maps and films, every week.</p>
@@ -226,18 +266,20 @@
   <div class="dk-foot-in">
     <p class="dk-foot-n"><img src="/assets/emblem_globe.webp" alt="" width="54" height="28"><span>Technical Invariance Authority</span></p>
     <p class="dk-foot-s">An archive of world Marxism, numbers on capitalism today, and our own writing and films.</p>
-    <nav aria-label="Site" class="dk-foot-nav dk-foot-cols"><div><b data-n="I" style="--hc: #FF2A2A">Read the theory</b><a href="/archive/">Archive</a><a href="/archive/galaxy/">The galaxy</a><a href="/timeline/">Timeline</a><a href="/atlas/">Atlas</a><a href="/uprisings/">Uprisings</a><a href="/app/">The app</a></div><div><b data-n="II" style="--hc: #FF6B3D">See capital now</b><a href="/analysis/">Analysis</a><a href="/spectre/capital/">The map of capital</a><a href="/spectre/chokepoints/">Chokepoints</a><a href="/spectre/strikes/">Class struggle monitor</a><a href="/plan/">Planning engine</a><a href="/calculators/">Calculators</a><a href="/spectre/">Spectre</a></div><div><b data-n="III" style="--hc: #34CFB0">Act on it</b><a href="/dispatches/">Dispatches and films</a><a href="/safety/">Protest safety</a><a href="/make/">Make history</a><a href="/shop/">Shop</a></div><div><b>TIA</b><a href="/about/">About</a><a href="#do-settings" data-settings>Display and language</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a><a href="https://technicalinvariance.substack.com" rel="noopener">Substack ↗</a><a href="/lab/" style="opacity: 0.7">Lab</a></div></nav>
+    <nav aria-label="Site" class="dk-foot-nav dk-foot-cols"><div><b data-n="I" style="--hc: #FF2A2A">Read the theory</b><a href="/archive/">Archive</a><a href="/archive/galaxy/">The galaxy</a><a href="/timeline/">Timeline</a><a href="/atlas/">Atlas</a><a href="/uprisings/">Uprisings</a><a href="/app/">The app</a></div><div><b data-n="II" style="--hc: #FF6B3D">See capital now</b><a href="/analysis/">Analysis</a><a href="/spectre/capital/">The map of capital</a><a href="/spectre/chokepoints/">Chokepoints</a><a href="/spectre/strikes/">Class struggle monitor</a><a href="/plan/">The cybernetic plan</a><a href="/calculators/">Calculators</a><a href="/spectre/">Spectre</a></div><div><b data-n="III" style="--hc: #34CFB0">Act on it</b><a href="/dispatches/">Dispatches and films</a><a href="/safety/">Protest safety</a><a href="/make/">Make history</a><a href="/shop/">Shop</a></div><div><b>TIA</b><a href="/about/">About</a><a href="#do-settings" data-settings>Display and language</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a><a href="https://technicalinvariance.substack.com" rel="noopener">Substack ↗</a><a href="/lab/" style="opacity: 0.7">Lab</a></div></nav>
   </div>
 </footer>
 </div>
 <script src="/assets/music.js?v=06b8112f" defer></script>
 <script src="/assets/cine.js?v=ec316aae" defer></script>
-<script src="/assets/apoc.js?v=20d116c1" defer></script>
+<script src="/assets/apoc.js?v=0c4f4cb4" defer></script>
 <script src="/assets/deco.js?v=aa4e567d" defer></script>
 <script src="/assets/app.js?v=da62e346" defer></script>
-<script src="/assets/lp.js?v=c2ec58ab" defer></script>
-<script src="/assets/plan.js?v=2210555c" defer></script>
-<script src="/assets/study.js?v=aec8b83a" defer></script>
+<script src="/assets/cyber/core.js?v=3dd73dee" defer></script>
+<script src="/assets/cyber/ops.js?v=52bc50b6" defer></script>
+<script src="/assets/cyber/world.js?v=c9b47b83" defer></script>
+<script>window.CY_SCALE="/assets/cyber/scale.js?v=6b90810b";window.CY_CORE="/assets/cyber/core.js?v=3dd73dee";</script>
+<script src="/assets/cyber/scaleui.js?v=dcf25a87" defer></script><script src="/assets/study.js?v=aec8b83a" defer></script>
 <script src="/assets/extras.js?v=0caef9c8" defer></script>
 </body>
 </html>

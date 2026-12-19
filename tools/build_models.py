@@ -31,18 +31,6 @@ MODELS = [
             ('The record', 'Measured on US nonfinancial corporations, the rate ran around 12 to 15 per cent in the 1950s and 60s, fell through the 1970s, and has spent most of the time since between 5 and 9 per cent, with lows in the early 1980s, in 2001 and in 2009. It has risen since 2021. Economists argue over how best to measure it, but the long fall from the post-war boom is in nearly every version. The data here are public: the code that draws the chart reads the same file.'),
         ],
     },
-    {
-        'slug': 'world-plan', 'md': 'plan', 'bp': 'm-plan', 'title': 'Planning the world economy', 'kick': 'Planning',
-        'lede': 'The real economy of the whole world in 2014, industry by industry and country by country. Say what people need more or less of, and solve, on your own device, for what every industry on Earth would have to make.',
-        'cap': '2,464 bars: 56 industries in each of 43 economies and the rest of the world, from the World Input-Output Database. Move a dial to change final demand for a group of products, worldwide or in one economy; the page solves x = Ax + y for every industry at once and raises or lowers each bar by its change in output. Point at a bar to see it.',
-        'keys': ['WIOD 2016 release, year 2014; values in 2014 US dollars', 'Coefficients under 0.05% dropped, columns rescaled: changes within a few per cent of the full table', 'Fixed coefficients: same methods, same trade patterns, no prices adjusting', 'Bar height: change as a share of the industry’s 2014 output, capped'],
-        'facts': [('Industries', '2,464'), ('Coefficients', '181,152'), ('World output, 2014', 'about $161 trillion'), ('Solved', 'in your browser')],
-        'body': [
-            ('What it does', 'Every industry buys from others to make what it sells. Steel goes into cars, electricity into steel, cars into delivery, delivery into food. An input-output table records all of these flows for one year; from it you can work out, for any list of final needs, exactly how much every industry must produce, including everything needed to make the things needed to make them. That is x = (I − A)⁻¹ y, and the page computes it in a few dozen rounds every time you move a dial.'),
-            ('What to try', 'Double health care everywhere and see how much chemistry, electricity and construction it pulls in, and from where. Cut fossil fuels to nothing and see which economies’ mining and refining go with them, and what they were feeding. Cut finance and advertising and see how little else depends on them. Build housing in one country and watch the ripples cross borders.'),
-            ('What it leaves out', 'A real plan would count labour time and physical quantities, not 2014 dollars, and would choose between methods rather than keep the old ones; it would ask what the planet can carry. This is the skeleton of the calculation, not a plan. But it answers the oldest objection to planning, that the sums are too big: the whole world’s are done here in under a second on a phone.'),
-        ],
-    },
 {
         'slug': 'prices', 'md': 'prices', 'bp': 'm-prices', 'title': 'Values into prices', 'kick': 'Capital, volume III',
         'lede': 'Every capitalist expects the same return on each dollar, whether it pays for machines or for workers. Only workers make surplus value. So where does the profit of a factory with almost no workers come from?',
@@ -100,7 +88,7 @@ def page(B, m):
   <div class="fx-facts">{facts}</div>
   <section class="fx-bp"><h2 class="dk-h2">Blueprint: how it works</h2><div class="fx-bp-sheet">{svg}</div>{calls_html}</section>
   {body}
-  <section class="fx-more"><h2 class="dk-h2">The other models</h2><div class="fx-cards">{others}<a href="/plan/"><img src="/assets/models/world-plan.webp" alt="" loading="lazy"><span><small>Planning</small>The US economy, in hours of labour</span></a></div></section>
+  <section class="fx-more"><h2 class="dk-h2">The other models</h2><div class="fx-cards">{others}<a href="/plan/"><img src="/assets/models/world-plan.webp" alt="" loading="lazy"><span><small>Planning</small>The cybernetic plan</span></a></div></section>
 </div>
 <script src="/assets/models.js?v={v('assets/models.js')}" defer></script>"""
     head = f'<link rel="stylesheet" href="/assets/sheet.css?v={v("assets/sheet.css")}"><link rel="stylesheet" href="/assets/futures.css?v={v("assets/futures.css")}">'

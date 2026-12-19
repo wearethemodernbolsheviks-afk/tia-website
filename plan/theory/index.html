@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cybernetics, as one science · TIA</title>
+<meta name="description" content="The laws of cybernetics joined into one field of study for a planned economy: feedback, labour time, requisite variety, the good regulator, recursion, duality, harmony and complexity.">
+<link rel="canonical" href="https://invariancetech.info/plan/theory/">
+<link rel="preload" as="image" href="/assets/plates/graded/drone-sickle.webp" fetchpriority="high">
+<meta name="theme-color" content="#000000">
+<script>try{var m=document.cookie.match(/(?:^|; )tia-ui=([^;]*)/),u=JSON.parse(localStorage.getItem('tia-ui')||(m?decodeURIComponent(m[1]):'{}')),qt=new URLSearchParams(location.search).get('theme');if(qt&&/^[a-z]{2,12}$/.test(qt)){u.theme=qt;localStorage.setItem('tia-ui',JSON.stringify(u))}var t=(!u.theme||u.theme==='dark')?'palantir':u.theme;if(t==='apocalypse'){document.documentElement.setAttribute('data-apoc','');t='palantir'}if(t!=='classic')document.documentElement.setAttribute('data-theme',t);if(u.font==='plain')document.documentElement.setAttribute('data-font','plain')}catch(e){}try{var qx=new URLSearchParams(location.search).get('plx');if(qx==='1'){localStorage.setItem('tia-plx','1');localStorage.setItem('tia-plx-seen','1')}else if(qx==='0')localStorage.setItem('tia-plx','0');if(localStorage.getItem('tia-plx')!=='0')document.documentElement.setAttribute('data-plx','');var ck=sessionStorage.getItem('tia-cut');if(ck&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.removeItem('tia-cut');var cj=JSON.parse(ck);document.documentElement.setAttribute('data-cut','');document.documentElement.style.setProperty('--cut','url('+cj.u+')');document.documentElement.style.setProperty('--cut-l',JSON.stringify(cj.l||''))}}catch(e){}</script>
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon_32.png?v=3">
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon_512.png?v=3">
+<link rel="apple-touch-icon" href="/assets/favicon_180.png?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="TIA Archive: new texts" href="/feed.xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TIA">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Technical Invariance Authority">
+<meta property="og:title" content="Cybernetics, as one science · TIA">
+<meta property="og:description" content="The laws of cybernetics joined into one field of study for a planned economy: feedback, labour time, requisite variety, the good regulator, recursion, duality, harmony and complexity.">
+<meta property="og:url" content="https://invariancetech.info/plan/theory/">
+<meta property="og:image" content="https://invariancetech.info/assets/og/p/7451b93f73cf0a.jpg">
+<link rel="alternate" type="application/rss+xml" title="TIA Dispatches" href="https://technicalinvariance.substack.com/feed">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Invariance_Tech">
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=1">
+<link rel="stylesheet" href="/assets/deco.css?v=7d5a2fb7">
+<link rel="stylesheet" href="/assets/study.css?v=6e570dc4">
+<link rel="stylesheet" href="/assets/plx.css?v=a0f1bbc5">
+<link rel="stylesheet" href="/assets/cine.css?v=3f7c427d">
+<link rel="stylesheet" href="/assets/apoc.css?v=1fa268df">
+<style>
+
+.ab-who { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; margin-bottom: 28px; }
+.ab-who figure { margin: 0; border: 1px solid rgba(241,238,234,.25); }
+.ab-who img { display: block; width: 100%; height: auto; filter: grayscale(.15) contrast(1.04); }
+@media (max-width: 640px) { .ab-who { grid-template-columns: 1fr; } }
+.ab-wrap { max-width: 1100px; margin: 0 auto; }
+.ab-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; margin-top: 26px; }
+.ab-card { background: #0D0D0D; border: 1px solid #262626; padding: 26px 26px 28px; background-image: linear-gradient(135deg, var(--c, var(--red)) 0 10px, transparent 10px); background-repeat: no-repeat; }
+.ab-card h3 { margin: 0 0 10px; font-size: 26px; line-height: 1.1; color: #FFFFFF; }
+.ab-card .k { display: block; margin-bottom: 14px; font-family: var(--mono); font-size: 12px; color: var(--c, var(--red)); }
+.ab-card p, .ab-prose p { margin: 0 0 12px; font-family: var(--serif); font-weight: 500; font-size: 18px; line-height: 1.6; color: #D9D2C9; }
+.ab-card p:last-child, .ab-prose p:last-child { margin-bottom: 0; }
+.ab-prose { max-width: 44em; margin-top: 22px; }
+.ab-prose a, .ab-card a { color: #FFFFFF; border-bottom: 1px solid #4A403C; }
+.ab-prose a:hover, .ab-card a:hover { border-color: #FFFFFF; }
+.ab-look { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 26px; }
+.ab-look figure { margin: 0; background: #0D0D0D; border: 1px solid #262626; }
+.ab-look .sw { position: relative; height: 150px; overflow: hidden; border-bottom: 1px solid #262626; background: #000000; }
+.ab-look figcaption { padding: 20px 22px 24px; }
+.ab-look figcaption b { display: block; margin-bottom: 8px; font-family: var(--head); font-weight: 500; font-size: 22px; color: #FFFFFF; }
+.ab-look figcaption span { display: block; font-family: var(--serif); font-weight: 500; font-size: 17px; line-height: 1.55; color: #D9D2C9; }
+.sw-poster { background: #FF2A2A !important; }
+.sw-poster i { position: absolute; background: #000000; }
+.sw-poster i:nth-child(1) { left: -10%; top: 58%; width: 120%; height: 26px; transform: rotate(-14deg); }
+.sw-poster i:nth-child(2) { left: 18%; top: 14%; width: 70px; height: 70px; border-radius: 50%; background: #FF2A2A; }
+.sw-poster i:nth-child(3) { right: 12%; top: 0; width: 18px; height: 100%; transform: skewX(-18deg); }
+.sw-pulsar img { position: absolute; left: 50%; top: 50%; width: 230px; max-width: none; transform: translate(-50%, -50%); opacity: 0.95; }
+.sw-cut img { position: absolute; left: 50%; top: 50%; width: 120px; transform: translate(-50%, -50%); }
+.ab-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+@media (max-width: 900px) { .ab-grid, .ab-look { grid-template-columns: minmax(0, 1fr); } }
+
+.cy-wrap { max-width: 1480px; margin: 0 auto; padding: 0 clamp(14px, 3vw, 40px); }
+.cy-hero h1 { font-size: clamp(42px, 6vw, 92px) !important; line-height: 0.95; margin: 0 0 18px; }
+.cy-hero .dk-lede { max-width: 820px; }
+.cy-sec { margin: clamp(40px, 7vw, 96px) 0; }
+.cy-sec > h2 { font: 700 clamp(26px, 3vw, 44px)/1.05 var(--display, inherit); margin: 0 0 10px; }
+.cy-sec > .cy-sub { max-width: 860px; font: 400 18px/1.55 var(--serif); color: #CFC6BD; margin: 0 0 22px; }
+.cy-n { font: 12px var(--mono); letter-spacing: 0.16em; color: #FF6B5E; display: block; margin-bottom: 8px; }
+#cy-ops { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 14px; }
+@media (max-width: 1100px) { #cy-ops { grid-template-columns: 1fr; } }
+.cy-bar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font: 12px var(--mono); color: #CFC6BD; }
+.cy-bar button, .cy-tabs button, .cy-btn { padding: 8px 12px; border: 1px solid #3A3A3A; background: #0B0B0B; color: #F1EEEA; font: 12px var(--mono); letter-spacing: 0.06em; cursor: pointer; }
+.cy-bar button:hover, .cy-btn:hover { border-color: #FF2A2A; }
+.cy-bar button.on, .cy-tabs button.on { background: #FF2A2A; border-color: #FF2A2A; color: #000; }
+.cy-bar .cy-clock { font: 700 15px var(--mono); color: #FFFFFF; margin-right: 8px; min-width: 150px; }
+.cy-bar .cy-sp { flex: 1; }
+.cy-shock { border-color: #5A2A2A !important; color: #FFB3AC !important; }
+#cy-room { width: 100%; height: min(70vh, 720px); min-height: 460px; display: block; background: #050505; border: 1px solid #222; cursor: crosshair; }
+.cy-side { border: 1px solid #222; background: #070707; display: flex; flex-direction: column; min-height: 0; max-height: min(70vh, 720px); }
+@media (max-width: 1100px) { .cy-side { max-height: none; } }
+.cy-tabs { display: flex; } .cy-tabs button { flex: 1; border-width: 0 0 1px 0; padding: 10px 6px; }
+.cy-pane { padding: 14px 16px; overflow: auto; font: 14px/1.45 var(--serif); color: #DED6CD; }
+.cy-pane[hidden] { display: none; }
+.cy-pane h3 { font: 600 12px var(--mono); letter-spacing: 0.14em; color: #FF6B5E; margin: 16px 0 8px; text-transform: uppercase; }
+.cy-pane h3:first-child { margin-top: 0; }
+.cy-ctl { margin: 0 0 12px; } .cy-ctl label { display: flex; justify-content: space-between; gap: 10px; font: 12px var(--mono); color: #EDE6DC; }
+.cy-ctl label b { color: #FFFFFF; font-weight: 600; } .cy-ctl input[type=range] { width: 100%; accent-color: #FF2A2A; margin: 6px 0 0; }
+.cy-ctl small { display: block; font: 12px/1.4 var(--serif); color: #9A9089; margin-top: 2px; }
+.cy-ctl select { width: 100%; margin-top: 6px; background: #0B0B0B; color: #F1EEEA; border: 1px solid #3A3A3A; padding: 6px; font: 12px var(--mono); }
+.cy-kv { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; font: 12px var(--mono); color: #CFC6BD; margin: 0 0 10px; }
+.cy-kv b { color: #FFFFFF; font-weight: 600; text-align: right; }
+.cy-charts { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 1000px) { .cy-charts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .cy-charts { grid-template-columns: 1fr; } }
+.cy-ch { border: 1px solid #222; background: #070707; padding: 10px 12px; }
+.cy-ch b { display: block; font: 600 11px var(--mono); letter-spacing: 0.12em; color: #FF6B5E; text-transform: uppercase; }
+.cy-ch span { display: block; font: 12px var(--serif); color: #9A9089; min-height: 18px; }
+.cy-ch canvas { width: 100%; height: 120px; display: block; margin-top: 6px; }
+#cy-log { grid-column: 1 / -1; border: 1px solid #222; background: #070707; padding: 10px 14px; max-height: 170px; overflow: auto; font: 12px/1.6 var(--mono); color: #CFC6BD; }
+#cy-log p { margin: 0; } #cy-log .l3 { color: #FF4A3D; } #cy-log .l2 { color: #FF9F43; } #cy-log .l1 { color: #F2C14E; } #cy-log .ok { color: #7FD88A; }
+.cy-law { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin: 20px 0 0; }
+.cy-law div { border-left: 2px solid #FF2A2A; padding: 6px 0 6px 14px; font: 15px/1.5 var(--serif); color: #DED6CD; }
+.cy-law b { display: block; font: 600 12px var(--mono); letter-spacing: 0.1em; color: #FFFFFF; text-transform: uppercase; margin-bottom: 4px; }
+#cy-world { width: 100%; height: min(62vh, 620px); min-height: 420px; display: block; background: #050505; border: 1px solid #222; }
+.cy-two { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 1000px) { .cy-two { grid-template-columns: 1fr; } }
+.cy-out { font: 13px/1.7 var(--mono); color: #CFC6BD; border: 1px solid #222; background: #070707; padding: 14px 16px; white-space: pre-wrap; }
+.cy-out b { color: #FFFFFF; } .cy-out em { color: #FF6B5E; font-style: normal; }
+.cy-big { font: 700 clamp(28px, 3.2vw, 46px)/1.05 var(--mono); color: #FFFFFF; display: block; margin: 6px 0 2px; }
+.cy-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin: 16px 0; }
+.cy-tiles div { border: 1px solid #222; background: #070707; padding: 12px 14px; font: 12px var(--mono); color: #9A9089; }
+.cy-tiles div b { display: block; font: 700 24px var(--mono); color: #FFFFFF; margin: 4px 0; }
+#cy-scale-bar { height: 4px; background: #1A1A1A; margin: 10px 0; } #cy-scale-bar i { display: block; height: 100%; width: 0; background: #FF2A2A; transition: width 0.2s; }
+.cy-prose { max-width: 820px; font: 18px/1.65 var(--serif); color: #DED6CD; }
+.cy-prose p { margin: 0 0 1em; } .cy-prose a { color: #FF6B5E; }
+.cy-prose blockquote { margin: 1.2em 0; padding: 4px 0 4px 18px; border-left: 2px solid #FF2A2A; color: #FFFFFF; font-style: italic; }
+.cy-prose blockquote cite { display: block; margin-top: 6px; font: normal 12px var(--mono); color: #9A9089; }
+.dk-main .cy-prose h2, .cy-prose h2 { font: 700 clamp(26px, 2.8vw, 40px)/1.1 var(--display, inherit) !important; color: #FFFFFF; margin: 2em 0 0.6em; letter-spacing: 0; }
+.cy-prose h3 { font: 600 13px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: #FF6B5E; margin: 1.8em 0 0.6em; }
+.cy-prose ol, .cy-prose ul { padding-left: 1.2em; } .cy-prose li { margin: 0 0 0.55em; }
+.cy-ax { counter-reset: ax; list-style: none; padding: 0 !important; }
+.cy-ax li { counter-increment: ax; position: relative; padding: 12px 0 12px 64px; border-top: 1px solid #222; }
+.cy-ax li::before { content: counter(ax, upper-roman); position: absolute; left: 0; top: 12px; font: 700 20px var(--mono); color: #FF2A2A; }
+.cy-ax li b { color: #FFFFFF; } .cy-ax li code { font: 12px var(--mono); color: #9CE37D; }
+.cy-map { width: 100%; border-collapse: collapse; font: 13px/1.45 var(--serif); margin: 1em 0; }
+.cy-map th, .cy-map td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid #262626; }
+.cy-map th { font: 600 11px var(--mono); letter-spacing: 0.1em; color: #FF6B5E; text-transform: uppercase; }
+.cy-src { font: 13px/1.6 var(--serif); color: #D9605A; } .cy-src li, .cy-prose .cy-src li { margin-bottom: 0.4em; color: #CFC6BD; } .cy-src li b { color: #FFFFFF; }
+.cy-prose li { color: #DED6CD; }
+.cy-noscript { border: 1px solid #5A2A2A; padding: 14px; color: #FFB3AC; }
+</style>
+</head>
+<body>
+<div class="cine-cut" aria-hidden="true"><b></b></div>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="dk-page">
+<header class="dk-head">
+  <nav aria-label="Main" class="dk-nav">
+    <div class="dk-nl" id="dk-menu-l"><a href="/archive/" style="--c: #FF2A2A"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">I</span>Archive</a><a href="/atlas/" style="--c: #F2C14E"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">II</span>Atlas</a><a href="/analysis/" aria-current="page" style="--c: #FF6B3D"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">III</span>Analysis</a><a href="/lab/" style="--c: #B48CFF"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">IV</span>Lab</a><span class="tri" aria-hidden="true"></span></div>
+    <a class="dk-logo" href="/"><img src="/assets/emblem_globe.webp" alt="" width="54" height="28"><span>Technical Invariance Authority</span></a>
+    <div class="dk-ix" data-ix><p class="dk-ix-l">Index of sheets</p><div class="dk-ix-g"><div class="dk-ix-h"><a href="/archive/"><span>01</span>Archive</a><button type="button" class="dk-ix-t" aria-expanded="false" aria-controls="ix-1" aria-label="Show the pages in Archive"><i></i></button></div><ul id="ix-1" hidden><li><a href="/archive/">Writers</a></li><li><a href="/archive/all/">All texts</a></li><li><a href="/librarian/">Ask the archive</a></li><li><a href="/circle/">Study circles</a></li><li><a href="/archive/galaxy/">Galaxy of texts</a></li><li><a href="/archive/fingerprints/">Fingerprints</a></li><li><a href="/drift/">Drift</a></li><li><a href="/plates/">Plates</a></li></ul></div><div class="dk-ix-g"><div class="dk-ix-h"><a href="/atlas/"><span>02</span>Atlas</a><button type="button" class="dk-ix-t" aria-expanded="false" aria-controls="ix-2" aria-label="Show the pages in Atlas"><i></i></button></div><ul id="ix-2" hidden><li><a href="/atlas/">The atlas</a></li><li><a href="/uprisings/">Uprisings, day by day</a></li><li><a href="/atlas/borders/">Borders through time</a></li><li><a href="/timeline/">Timeline</a></li></ul></div><div class="dk-ix-g"><div class="dk-ix-h"><a href="/analysis/"><span>03</span>Analysis</a><button type="button" class="dk-ix-t" aria-expanded="false" aria-controls="ix-3" aria-label="Show the pages in Analysis"><i></i></button></div><ul id="ix-3" hidden><li><a href="/analysis/">Overview</a></li><li><a href="/spectre/capital/">Map of capital</a></li><li><a href="/spectre/strikes/">Strike monitor</a></li><li><a href="/spectre/chokepoints/">Chokepoints</a></li><li><a href="/spectre/">Spectre</a></li><li><a href="/models/">Models: theory you can run</a></li><li><a href="/plan/">The cybernetic plan</a></li></ul></div><div class="dk-ix-g"><div class="dk-ix-h"><a href="/lab/"><span>04</span>Lab</a><button type="button" class="dk-ix-t" aria-expanded="false" aria-controls="ix-4" aria-label="Show the pages in Lab"><i></i></button></div><ul id="ix-4" hidden><li><a href="/lab/">All of the lab</a></li><li><a href="/futures/">Futures</a></li><li><a href="/arcade/">Games</a></li><li><a href="/experiments/cybersyn/">Cybersyn</a></li><li><a href="/experiments/drone/">Build a drone</a></li></ul></div><div class="dk-ix-g"><div class="dk-ix-h"><a href="/safety/"><span>05</span>Act</a><button type="button" class="dk-ix-t" aria-expanded="false" aria-controls="ix-5" aria-label="Show the pages in Act"><i></i></button></div><ul id="ix-5" hidden><li><a href="/safety/">Going to a protest</a></li><li><a href="/safety/digital/">Digital security</a></li><li><a href="/safety/photos/">Photo cleaner</a></li><li><a href="/calculators/">Calculators</a></li><li><a href="/press/">Samizdat press</a></li><li><a href="/make/">Make history</a></li><li><a href="/app/">Read offline</a></li></ul></div><div class="dk-ix-g"><div class="dk-ix-h"><a href="/about/"><span>06</span>About</a><button type="button" class="dk-ix-t" aria-expanded="false" aria-controls="ix-6" aria-label="Show the pages in About"><i></i></button></div><ul id="ix-6" hidden><li><a href="/about/">About</a></li><li><a href="/dispatches/">Writing</a></li><li><a href="/dispatches/#video">Films</a></li><li><a href="/shop/">Shop</a></li></ul></div></div>
+    <div class="dk-nr" id="dk-menu-r"><span class="tri" aria-hidden="true"></span><a href="/safety/" style="--c: #FF4FA3"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">V</span>Act</a><a href="/about/" style="--c: #EDE6DC"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">VI</span>About</a><button type="button" class="dk-find" data-find aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2"/></svg><span>Search</span><kbd>/</kbd></button><a class="dk-get" href="/app/" data-app-link><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><rect x="6" y="2.5" width="12" height="19" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.5 18h3" stroke="currentColor" stroke-width="2"/></svg><span>Get the app</span></a><button type="button" class="dk-snd" data-snd aria-pressed="false" title="Background music"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path d="M4 9h4l5-4v14l-5-4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Sound off</span><i class="eq" aria-hidden="true"><b></b><b></b><b></b><b></b></i></button></div>
+    <div class="s-legend"><p>Legend</p><ul><li><a href="/archive/?t=precursor" style="--c: #C9824A"><i></i>Precursors</a></li><li><a href="/archive/?t=founders" style="--c: #FF2A2A"><i></i>Founders</a></li><li><a href="/archive/?t=second" style="--c: #F2C14E"><i></i>Second International</a></li><li><a href="/archive/?t=bolsheviks" style="--c: #FF6B3D"><i></i>Bolsheviks</a></li><li><a href="/archive/?t=spartacists" style="--c: #FF4FA3"><i></i>Spartacists</a></li><li><a href="/archive/?t=western" style="--c: #B48CFF"><i></i>Western Marxism</a></li><li><a href="/archive/?t=left" style="--c: #4DA3FF"><i></i>Communist left</a></li><li><a href="/archive/?t=council" style="--c: #34CFB0"><i></i>Council communism</a></li><li><a href="/archive/?t=mg" style="--c: #F3EDE5"><i></i>Marxistische Gruppe</a></li></ul></div>
+    <div class="dk-mob"><button type="button" class="dk-snd dk-snd-m" data-snd aria-pressed="false" aria-label="Background music"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path d="M4 9h4l5-4v14l-5-4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button type="button" class="dk-find dk-find-m" data-find aria-label="Search"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2"/></svg></button><button type="button" class="dk-burger" aria-expanded="false" aria-controls="dk-menu-l dk-menu-r" aria-label="Menu"><i></i><i></i><i></i></button></div>
+  </nav>
+</header>
+<div class="dk-bar" aria-hidden="true" inert><a href="/" class="dk-bar-l" tabindex="-1"><img src="/assets/emblem_globe.webp" alt="" width="40" height="21"><span>TIA</span></a><nav><a href="/archive/" tabindex="-1" style="--c: #FF2A2A">Archive</a><a href="/atlas/" tabindex="-1" style="--c: #F2C14E">Atlas</a><a href="/analysis/" tabindex="-1" style="--c: #FF6B3D" class=on>Analysis</a><a href="/lab/" tabindex="-1" style="--c: #B48CFF">Lab</a><a href="/safety/" tabindex="-1" style="--c: #FF4FA3">Act</a><a href="/about/" tabindex="-1" style="--c: #EDE6DC">About</a><button type="button" class="dk-find" data-find tabindex="-1"><span>Search</span><kbd>/</kbd></button></nav></div>
+<div class="dk-pal" id="dk-pal" role="dialog" aria-modal="true" aria-label="Search everything" hidden><div class="dk-pal-in">
+  <div class="dk-pal-q"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2"/></svg><input type="search" placeholder="Search authors, works, events, territories" aria-label="Search everything" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+  <ul class="dk-pal-r" role="listbox" aria-label="Results"></ul>
+  <p class="dk-pal-f"><span>↑ ↓ to move · Enter to open</span><a data-full href="/archive/">Search inside the full texts →</a></p>
+</div></div>
+<main id="main">
+<div class="dk-main">
+<section class="ab-wrap cy-hero" style="padding-top: clamp(28px, 5vw, 64px)">
+  <p class="dk-kick"><i class="dm" aria-hidden="true"></i>Analysis · The cybernetic plan · Theory<i class="dm" aria-hidden="true"></i></p>
+  <h1 class="dk-h1">Cybernetics, as one science</h1>
+  <div class="cy-prose">
+<p class="dk-lede">Cybernetics was born split into pieces. Control engineers took the feedback loops, statisticians took the forecasting, operations researchers took the optimisation, systems theorists took the diagrams, and economists took the argument about whether any of it could run a society. Each piece is solid. Together they answer a question none of them answers alone: how can millions of people govern the work they do together, on purpose, without a market and without a tyrant? This page puts the pieces back into one field and states its laws. <a href="/plan/">The cybernetic plan</a> is built from them, law by law.</p>
+
+<h2>What the field is about</h2>
+<p>Norbert Wiener gave the science its name in 1948, in a book subtitled <i>Control and Communication in the Animal and the Machine</i>. The word comes from the Greek for a steersman. A steersman does not calculate the whole voyage in advance and then shut his eyes. He watches the drift, corrects, watches again. That is the core idea: a system keeps to its goal by measuring the difference between where it is and where it should be, and feeding that difference back into what it does next.</p>
+<p>The object of this field is narrower and harder: <b>the social labour of a whole society, treated as a system to be regulated</b>. Its parts are workplaces, households and the flows of goods and work between them. It is disturbed constantly, by weather, breakdowns, epidemics and changes of taste, and by new ideas. The thing to be kept steady, what Ross Ashby called the essential variables, is not profit. It is whether people get what they need and want, how many hours they have to work for it, and whether the planet can carry it.</p>
+<p>Marx and Engels already saw the measure. In a society that holds the means of production in common, Engels wrote,</p>
+<blockquote>Society can simply calculate how many hours of labour are contained in a steam-engine, a bushel of wheat of the last harvest, or a hundred square yards of cloth of a certain quality.<cite><a href="/archive/marx/collected-works-25/#p1245">Engels, Anti-Dühring, 1878</a></cite></blockquote>
+<p>What they did not have was a way to do that calculation for millions of products, keep it current, and act on it fast enough to matter. That is the gap cybernetics fills.</p>
+
+<h2>Where it comes from</h2>
+<ul class="cy-src" style="font-size: 16px">
+<li><b>1875.</b> Marx, in the <a href="/archive/marx/critique-of-the-gotha-programme/">Critique of the Gotha Programme</a>, describes certificates for hours worked, paid after deductions for common funds, which cannot circulate as money.</li>
+<li><b>1912–1917.</b> Alexander Bogdanov publishes <i>Tektology</i>, a universal science of organisation. It anticipates much of what Wiener and von Bertalanffy later made famous, and was largely forgotten for half a century.</li>
+<li><b>1920.</b> Ludwig von Mises argues that without market prices for means of production, rational economic calculation under socialism is impossible. The socialist calculation debate begins.</li>
+<li><b>1939.</b> Leonid Kantorovich, in Leningrad, publishes <i>Mathematical Methods of Organizing and Planning Production</i>, the birth of linear programming. He finds that every optimal plan carries a set of numbers valuing its scarce resources. To get past the censors he calls them "objectively determined valuations"; the West later calls them shadow prices.</li>
+<li><b>1945.</b> Friedrich Hayek's "The Use of Knowledge in Society": the knowledge a plan needs is scattered, local and often unspoken, and prices gather it as no centre could.</li>
+<li><b>1948.</b> Wiener's <i>Cybernetics</i>; Claude Shannon's mathematical theory of communication. Information becomes something that can be measured.</li>
+<li><b>1952 and 1956.</b> Ross Ashby's <i>Design for a Brain</i> and <i>An Introduction to Cybernetics</i>, the first textbook of the field, with the law of requisite variety.</li>
+<li><b>1959.</b> Anatoly Kitov writes to Khrushchev proposing a national network of computer centres to manage the Soviet economy. It is rejected, in part because the military will not share its computers with civilian planners.</li>
+<li><b>1960.</b> Rudolf Kálmán publishes the filter that bears his name: the best estimate of a hidden state from noisy measurements, updated one observation at a time.</li>
+<li><b>1962–1970.</b> Viktor Glushkov proposes OGAS: a computer centre in Moscow, up to 200 regional centres and up to 20,000 local terminals, planning the economy in real time. Ministries resist; in 1970 the funding is refused.</li>
+<li><b>1967.</b> Oskar Lange, near the end of his life, answers Hayek: "Let us put the simultaneous equations on an electronic computer and we shall obtain the solution in less than a second."</li>
+<li><b>1970.</b> Roger Conant and Ross Ashby prove "Every good regulator of a system must be a model of that system".</li>
+<li><b>1971.</b> P. J. Harrison and C. F. Stevens publish a Bayesian method of short-term forecasting that spots sudden changes in a series.</li>
+<li><b>1971–1973.</b> In Chile, under Allende, Stafford Beer's team builds Project Cybersyn: a telex network to factories, Cyberstride (forecasting software built on Harrison and Stevens), an economic simulator and an operations room. It is built on Beer's viable system model, which he sets out in <i>Brain of the Firm</i> (1972). The coup of September 1973 ends it.</li>
+<li><b>1970s.</b> Heinz von Foerster's second-order cybernetics, the cybernetics of observing systems; Humberto Maturana and Francisco Varela's autopoiesis, systems that produce themselves.</li>
+<li><b>1993.</b> Paul Cockshott and Allin Cottrell, <i>Towards a New Socialism</i>: labour-time accounting, a plan-balancing algorithm with a "harmony" objective, and consumer goods marketed so that their prices feed back into the plan. They show that labour values for a whole economy can be computed by iteration in minutes, not centuries.</li>
+<li><b>2013 to now.</b> Lucas Engelhardt puts a number on the old objection: even the world's fastest computers would need years. Allin Cottrell (2021) replies that the algorithm was the wrong one, and a suitable iterative method on a petaflop machine needs minutes; Cwik and Engelhardt reply in turn. Jan Philipp Dapprich simulates optimal planning with consumer feedback and argues for non-circulating tokens; with Dan Greenwood he argues that the hard part is knowledge, not computation.</li>
+</ul>
+
+<h2>The laws</h2>
+<p>These are the laws of the field as one body. Each says where it comes from, what it demands of a planned economy, and which part of <a href="/plan/">the engine</a> obeys it.</p>
+<ol class="cy-ax">
+<li><b>The closed loop.</b> A system is governed by comparing what happened with what was meant to happen and feeding the difference back. An open plan, drawn once and executed blind, fails at the first disturbance. <i>Wiener, 1948.</i> In the engine: the plan is redrawn every four weeks from what people actually took. <code>ops.js · week(), replan()</code></li>
+<li><b>One measure.</b> Social labour time is the common measure of what things cost society. It is objective, additive and the same for everyone: an hour is an hour. The labour value of a product is its direct labour plus the labour in all its inputs, all the way back: v = l + vA. <i>Marx; Engels, 1878.</i> In the engine: every product's labour value, from the real US table. <code>core.js · labourValues()</code></li>
+<li><b>Requisite variety.</b> A regulator can only hold down as much variety as it has itself. In Ashby's words, "only variety can destroy variety". No centre can see or decide everything. Variety must be <i>attenuated</i> on the way up (summaries, exceptions, alarms) and <i>amplified</i> on the way down (local autonomy to act). <i>Ashby, 1956.</i> In the engine: the operations room sees four alarm states per unit, not every number; units fix their own trouble first. <code>ops.js · alarms</code></li>
+<li><b>A model inside.</b> Every good regulator of a system must be a model of that system. A planner who only reacts to price signals is always late; one who models demand can act before the shelves empty. <i>Conant and Ashby, 1970.</i> In the engine: choose "a model of demand" or "feedback on prices alone" and watch the difference. <code>ops.js · P.model</code></li>
+<li><b>Signal and noise.</b> Measurements are noisy. A regulator must estimate the true state, know how surprised to be by each new figure, and tell a change of level from a bad week. <i>Kálmán, 1960; Harrison and Stevens, 1971.</i> In the engine: a Kalman filter on every unit's performance and every good's demand, with a two-sided change detector, as Cyberstride did for Cybersyn. <code>core.js · kfStep()</code></li>
+<li><b>Recursion.</b> Viable systems contain viable systems. A workshop, a factory, an industry, a region and the world each have the same structure, and each can govern itself, talking to the level above only about what it cannot settle alone. <i>Beer, 1972.</i> In the engine: the world economy is solved by 44 regional planners that share only what crosses their borders, and gets the same answer as one central solve. <code>world.js</code></li>
+<li><b>Five functions.</b> Every viable system needs five: System 1 does the work; System 2 stops the parts from oscillating against each other; System 3 allocates resources and runs the here and now; System 3* audits; System 4 looks outward and ahead; System 5 sets policy and identity. Remove one and the system fails in a predictable way. <i>Beer, 1972, 1979.</i> In the engine: each is a working part of the operations room. <code>ops.js</code></li>
+<li><b>Delay breeds oscillation.</b> A feedback loop with a long delay and a strong response swings: too little, then too much, then too little. The farmer who plants what sold dear last year is the classic case. Damping is not timidity; it is stability. <i>Control theory; Beer's System 2.</i> In the engine: switch System 2 off and watch the targets swing. <code>ops.js · P.s2</code></li>
+<li><b>Escalation with a clock.</b> What cannot be absorbed below must reach the top, and quickly. Beer's algedonic signals (from the Greek for pain and pleasure) bypass the normal channels when a lower level has failed to cope within a set time. <i>Beer, 1972.</i> In the engine: an alarm stays with the unit, then goes to the planners after four weeks, then to policy after nine. <code>ops.js · U.age</code></li>
+<li><b>Duality.</b> Every optimal plan carries valuations of whatever limits it. The value of one more hour of labour, or one more unit of a bottleneck's capacity, falls out of the same calculation as the plan itself. These are not market prices; they are facts about the plan. <i>Kantorovich, 1939.</i> In the engine: λ, the shadow price of an hour, and μ, the shadow price of each unit's capacity. New investment goes where μ is highest. <code>core.js · plan()</code></li>
+<li><b>Harmony.</b> A shortfall below target hurts more than a surplus above it pleases. So the plan's objective must be concave, punishing shortages steeply, and it can weight necessities above luxuries. <i>Cockshott, 1990; Cockshott and Cottrell, 1993.</i> In the engine: H(s) = s/2 above target, −s² below; every good is cut by λ/(2p) when labour is short, less for high priority p. <code>core.js · harmony()</code></li>
+<li><b>Computational economy.</b> A method of planning is only as good as its cost. The input-output structure of a real economy is sparse: each product is made from a handful of others. Methods that work over the actual links, by iteration, cost in proportion to the links; methods that invert the whole matrix cost in proportion to its cube and are hopeless. <i>Cockshott and Cottrell, 1993; Cottrell, 2021.</i> In the engine: nothing is ever inverted. The scale test runs a million products on your device. <code>core.js · fixpoint()</code></li>
+<li><b>Non-circulation.</b> Tokens that distribute the social product must be cancelled when they are used. They cannot be lent, cannot earn, cannot buy means of production and so cannot become capital. They are, as Marx said of Owen's labour money, no more money than a theatre ticket. <i>Marx, 1875; Cockshott and Cottrell, 1993; Dapprich, 2022.</i> In the engine: vouchers are credited per hour after the deductions and cancelled on purchase. <code>ops.js · agents</code></li>
+<li><b>The observer is inside.</b> Planners are part of the system they plan. Reports are actions, and people who report have reasons. Units that produce themselves, in Maturana and Varela's sense, have their own interests and their own knowledge. A cybernetics that forgets this becomes surveillance. <i>Von Foerster; Maturana and Varela.</i> In the engine: units can lie, and System 3* audits catch them; and System 5, the policy, is in your hands, standing for the democratic bodies a real plan would answer to. <code>ops.js · bias, audit</code></li>
+</ol>
+
+<h2>How the laws fit together</h2>
+<p>Put the laws side by side and they turn out to be one loop, seen from different sides.</p>
+<table class="cy-map">
+<tr><th>Function</th><th>What it does</th><th>Laws</th><th>Method</th></tr>
+<tr><td>System 5: policy</td><td>Decides the working week, the size of the common funds, priorities, ecological limits</td><td>XIV, XI</td><td>Democratic decision; harmony weights</td></tr>
+<tr><td>System 4: intelligence</td><td>Forecasts demand, invests in new capacity</td><td>IV, V, X</td><td>Kalman filters; investment by shadow price</td></tr>
+<tr><td>System 3: control</td><td>Draws the plan for the coming period</td><td>II, X, XI, XII</td><td>Harmony maximised under labour and capacity limits, by dual ascent over the sparse table</td></tr>
+<tr><td>System 3*: audit</td><td>Checks that reports are true</td><td>XIV</td><td>Random spot checks</td></tr>
+<tr><td>System 2: coordination</td><td>Damps swings between plans</td><td>VIII</td><td>Limits on the change of each target per cycle</td></tr>
+<tr><td>System 1: operations</td><td>Produces; fixes its own trouble</td><td>III, VI</td><td>Local autonomy; capacity, efficiency and inputs bind</td></tr>
+<tr><td>Algedonic channel</td><td>Carries what the lower levels cannot absorb straight to policy</td><td>IX, III</td><td>Alarms with time limits</td></tr>
+<tr><td>Distribution</td><td>Gets the product to people and reads what they want</td><td>I, XIII</td><td>Labour vouchers; voucher prices that clear stocks, read back by the plan</td></tr>
+</table>
+<p>In words: people work and are credited in hours, minus what society keeps back for its common funds. They spend their vouchers on goods priced at labour value. Where a good runs short, its voucher price rises above its value; where it piles up, it falls. The planners read those ratios, and their forecasts of what people would take at value, and set new targets. They find the plan that comes closest to the targets, in the harmony sense, within the hours people are willing to work and the capacity that exists, and they learn as they do it which hours and which machines are scarcest. Units carry out the plan and handle what they can; what they cannot handle rises, on a clock, until someone with the power to act sees it. Investment goes where the bottlenecks are. Then the loop turns again.</p>
+<p>Nothing in this loop is a market. Nobody buys labour, nobody owns the means of production, nothing earns interest. But nothing in it is blind command either. It is a steersman's loop, at the scale of a society.</p>
+
+<h2>The objections, and where they stand</h2>
+<h3>Mises: no prices, no calculation</h3>
+<p>Mises argued in 1920 that without markets in means of production there would be no prices to compare one way of producing with another, so a socialist economy would be groping in the dark. Two answers have accumulated. The labour value of every product can be computed exactly from the input-output structure, and Kantorovich showed that an optimal plan produces its own valuations of every scarce resource as a by-product. Calculation does not need a market. It needs data and arithmetic.</p>
+<h3>Hayek: the knowledge is scattered</h3>
+<p>Hayek's objection runs deeper. The knowledge that matters is local, changing and often unspoken: the man on the spot knows things no form can capture, and prices gather that knowledge without anyone having to know it all. This is a serious point, and it is a cybernetic point: it is the law of requisite variety. The answer the field gives is not a bigger centre. It is a structure in which most variety is absorbed where it arises, by units with real autonomy, while feedback from what people actually take tells the plan what it could not have known in advance. Whether that is enough, especially for invention and new products, is the most important open question.</p>
+<h3>Computation: the numbers are too big</h3>
+<p>Engelhardt (2013) estimated that solving a whole economy would take the world's fastest computers years. Cottrell (2021) showed that the estimate rests on Gaussian elimination, the wrong method for a sparse problem, and that a suitable iterative method on a petaflop machine needs minutes; Cwik and Engelhardt replied, correcting errors on both sides and adding production to the problem. The engine's own scale test lets anyone check the order of magnitude on their own device.</p>
+<h3>The epistemological critique</h3>
+<p>Dapprich and Greenwood argue that recent "cybersocialist" proposals answer the computational side and leave the epistemological side open: how the information gets known in the first place, how incentives shape what is reported, how innovation happens. That is fair, and it is where the field's research has to go.</p>
+
+<h2>What is still open</h2>
+<ul>
+<li><b>Physical units and choice of method.</b> A real plan counts tonnes and kilowatt-hours across millions of products, and chooses between ways of making each. That turns the plan into a very large linear programme. Iterative and decomposed methods exist; they have to be proved at scale.</li>
+<li><b>Innovation.</b> New products and techniques are a change in the table itself. The field needs a theory of how a planned economy searches, tests and adopts, and of System 4 as a place where that happens.</li>
+<li><b>Ecology.</b> Labour time alone undercounts nature. Multi-criteria plans, or valuations of resources as Dapprich computes them, must keep the economy within what the planet can carry.</li>
+<li><b>Honest data.</b> Reports are actions (law XIV). Audit, transparency and the absence of reasons to lie matter more than any algorithm.</li>
+<li><b>Democracy as System 5.</b> Beer experimented with "syntegrity" for groups to reach decisions as equals, and with meters through which people could signal satisfaction directly. How millions decide the policy settings, and how fast, is a design problem as real as the arithmetic.</li>
+<li><b>Trade and transition.</b> A planned economy will border unplanned ones for a long time.</li>
+</ul>
+
+<h2>Read further</h2>
+<h3>In the archive</h3>
+<ul class="cy-src">
+<li>Marx, <a href="/archive/marx/critique-of-the-gotha-programme/#p58">Critique of the Gotha Programme</a> (1875): the deductions for common funds, and the <a href="/archive/marx/critique-of-the-gotha-programme/#p71">certificates for hours worked</a>.</li>
+<li>Engels, <a href="/archive/marx/collected-works-25/#p1245">Anti-Dühring</a> (1878): society calculating the hours in a steam-engine.</li>
+<li><a href="/archive/marx/">Marx</a> and <a href="/archive/engels/">Engels</a>, in full; <a href="/archive/lenin/">Lenin</a> on accounting and control.</li>
+</ul>
+<h3>Elsewhere</h3>
+<ul class="cy-src">
+<li>Norbert Wiener, <i>Cybernetics: Or Control and Communication in the Animal and the Machine</i>, 1948.</li>
+<li>W. Ross Ashby, <i>An Introduction to Cybernetics</i>, 1956, <a href="https://archive.org/details/introductiontocy00ashb">free at the Internet Archive</a>.</li>
+<li>Roger C. Conant and W. Ross Ashby, "Every good regulator of a system must be a model of that system", <i>International Journal of Systems Science</i>, 1970.</li>
+<li>Stafford Beer, <i>Brain of the Firm</i>, 1972; <i>The Heart of Enterprise</i>, 1979.</li>
+<li>Eden Medina, <i>Cybernetic Revolutionaries: Technology and Politics in Allende's Chile</i>, 2011.</li>
+<li>Benjamin Peters, <i>How Not to Network a Nation: The Uneasy History of the Soviet Internet</i>, 2016; and his essay <a href="https://aeon.co/essays/how-the-soviets-invented-the-internet-and-why-it-didn-t-work">on Kitov and Glushkov at Aeon</a>.</li>
+<li>L. V. Kantorovich, "Mathematical Methods of Organizing and Planning Production", 1939; English translation in <i>Management Science</i>, 1960.</li>
+<li>Oskar Lange, "The Computer and the Market", 1967, <a href="https://calculemus.org/lect/L-I-MNS/12/ekon-i-modele/lange-comp-market.htm">online</a>.</li>
+<li>W. Paul Cockshott and Allin Cottrell, <i>Towards a New Socialism</i>, 1993, <a href="https://www.dcs.gla.ac.uk/~wpc/reports/tns.epub">free from the author</a>; Cockshott, <a href="https://www.dcs.gla.ac.uk/~wpc/reports/plan_with_AIT.html">"Application of Artificial Intelligence Techniques to Economic Planning"</a>; Cottrell and Cockshott, <a href="https://users.wfu.edu/cottrell/socialism_book/calculation_debate.pdf">"Calculation, Complexity and Planning"</a>, 1993.</li>
+<li>Allin Cottrell, <a href="https://users.wfu.edu/cottrell/socialism_book/engelhardt_critique.pdf">"Critique of Engelhardt on planning"</a>, 2021; Paul Cwik and Lucas Engelhardt, <a href="https://qjae.mises.org/article/93079.pdf">"Revisiting the Computation Problem"</a>.</li>
+<li>Jan Philipp Dapprich, <a href="https://ideas.repec.org/a/taf/revpoe/v35y2023i4p1136-1156.html">"Optimal Planning with Consumer Feedback: A Simulation of a Socialist Economy"</a>, <i>Review of Political Economy</i>, 2023; <a href="https://link.springer.com/10.1007/s43253-022-00091-6">on non-circulating tokens</a>, 2022; with Dan Greenwood, <a href="https://westminsterresearch.westminster.ac.uk/download/9a880fc75c3050f2def2f72fa685b90c8d5db4734bef96d7801677306bed3e50/191339/17-1-art-4.pdf">on cybersocialism and the calculation debate</a>.</li>
+<li>F. A. Hayek, "The Use of Knowledge in Society", <i>American Economic Review</i>, 1945. Ludwig von Mises, "Economic Calculation in the Socialist Commonwealth", 1920.</li>
+<li>Alexander Bogdanov, <i>Essays in Tektology</i>, translated by George Gorelik, 1980.</li>
+</ul>
+
+  <p style="margin-top: 2em"><a href="/plan/" class="cy-btn" style="text-decoration: none">Run the engine built on it →</a></p>
+  </div>
+</section>
+</div>
+</main>
+<aside class="tia-follow" aria-label="Follow TIA"><div class="tia-follow-in"><p class="tia-follow-k">Follow TIA</p>
+  <p class="tia-follow-t">New texts, models, maps and films, every week.</p>
+  <div class="tia-follow-b"><a class="go" href="https://technicalinvariance.substack.com/subscribe" rel="noopener">Get the newsletter ↗</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a><a href="/feed.xml">RSS</a></div></div></aside>
+<footer class="dk-foot">
+  <div class="dk-foot-in">
+    <p class="dk-foot-n"><img src="/assets/emblem_globe.webp" alt="" width="54" height="28"><span>Technical Invariance Authority</span></p>
+    <p class="dk-foot-s">An archive of world Marxism, numbers on capitalism today, and our own writing and films.</p>
+    <nav aria-label="Site" class="dk-foot-nav dk-foot-cols"><div><b data-n="I" style="--hc: #FF2A2A">Read the theory</b><a href="/archive/">Archive</a><a href="/archive/galaxy/">The galaxy</a><a href="/timeline/">Timeline</a><a href="/atlas/">Atlas</a><a href="/uprisings/">Uprisings</a><a href="/app/">The app</a></div><div><b data-n="II" style="--hc: #FF6B3D">See capital now</b><a href="/analysis/">Analysis</a><a href="/spectre/capital/">The map of capital</a><a href="/spectre/chokepoints/">Chokepoints</a><a href="/spectre/strikes/">Class struggle monitor</a><a href="/plan/">The cybernetic plan</a><a href="/calculators/">Calculators</a><a href="/spectre/">Spectre</a></div><div><b data-n="III" style="--hc: #34CFB0">Act on it</b><a href="/dispatches/">Dispatches and films</a><a href="/safety/">Protest safety</a><a href="/make/">Make history</a><a href="/shop/">Shop</a></div><div><b>TIA</b><a href="/about/">About</a><a href="#do-settings" data-settings>Display and language</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a><a href="https://technicalinvariance.substack.com" rel="noopener">Substack ↗</a><a href="/lab/" style="opacity: 0.7">Lab</a></div></nav>
+  </div>
+</footer>
+</div>
+<script src="/assets/music.js?v=06b8112f" defer></script>
+<script src="/assets/cine.js?v=ec316aae" defer></script>
+<script src="/assets/apoc.js?v=0c4f4cb4" defer></script>
+<script src="/assets/deco.js?v=aa4e567d" defer></script>
+<script src="/assets/app.js?v=da62e346" defer></script>
+<script src="/assets/study.js?v=aec8b83a" defer></script>
+<script src="/assets/extras.js?v=0caef9c8" defer></script>
+</body>
+</html>

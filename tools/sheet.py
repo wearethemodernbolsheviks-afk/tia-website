@@ -533,7 +533,7 @@ def _facts_for(path):
         '/shop/': [('Section', 'Shop', True), ('The Bolshevik', '$15', False), ('Made by', 'Fourthwall', False), upd],
         '/spectre/': [('Section', 'Analysis', True), ('Tools', '4', False), ('Data', 'SEC · BLS · WIOD', False), upd],
         '/timeline/': [('Section', 'Archive', True), ('Order', 'By year written', False), ('Beside', 'World events', False), upd],
-        '/plan/': [('Section', 'Lab', True), ('Industries', '71', False), ('Counts', 'Hours of labour', False), upd],
+        '/plan/': [('Section', 'Analysis', True), ('Built on', 'Cybernetics', False), ('Counts', 'Hours of labour', False), upd],
         '/analysis/': [('Readings', '3', True), ('Sources', 'SEC · BLS · WIOD', False), ('Tools', 'Calculators · Lab', False), upd],
         '/calculators/': [('Calculators', '3', True), ('Data', 'Your own numbers', False), ('Stored', 'Nowhere', False), upd],
         '/dispatches/': [('Writing', 'Substack', True), ('Films', 'YouTube', False), ('Order', 'Newest first', False), upd],

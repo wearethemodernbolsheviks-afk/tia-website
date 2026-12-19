@@ -19,7 +19,7 @@
     for (var i = 0; i < 7; i++) slices += '<i style="background-position:' + (-i * 60 - 220) + 'px ' + off[i] + 'px"></i>';
     var row = el('div', 'apo-row',
       '<a class="apo-po apo-knock" href="/archive/" style="--pl:' + GR('red-corridor') + '"><span class="n">I · READ</span><h3>RE<br>AD.</h3><span class="go">245 full texts →</span></a>' +
-      '<a class="apo-po apo-slice" href="/models/world-plan/" style="--pl:' + GR('dam') + '">' + slices + '<span class="n">II · ANALYSE</span><div class="bar">PLAN THE<br>WORLD ECONOMY</div><span class="go">2,464 industries →</span></a>' +
+      '<a class="apo-po apo-slice" href="/plan/" style="--pl:' + GR('dam') + '">' + slices + '<span class="n">II · ANALYSE</span><div class="bar">THE CYBERNETIC<br>PLAN</div><span class="go">Run the economy →</span></a>' +
       '<a class="apo-po apo-wedge" href="/models/" style="--pl:' + GR('shuttle') + '"><div class="c"></div><div class="w"></div><span class="n">III · RUN</span><h3>THEORY<br>YOU CAN<br><em>RUN.</em></h3><span class="go">Models · Futures →</span></a>');
     after.parentNode.insertBefore(row, after.nextSibling);
     after.parentNode.insertBefore(nums, row);
