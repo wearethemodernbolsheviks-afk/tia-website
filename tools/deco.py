@@ -39,7 +39,7 @@ NAV = [('I', 'Archive', '/archive/', RED), ('II', 'Atlas', '/atlas/', '#F2C14E')
 SECTIONS = [
     ('Archive', '/archive/', 'Marx to the communist left, in full', [
         ('Writers', '/archive/'), ('All texts', '/archive/all/'), ('Ask the archive', '/librarian/'), ('Study circles', '/circle/'),
-        ('Galaxy of texts', '/archive/galaxy/'), ('Plates', '/plates/')]),
+        ('Galaxy of texts', '/archive/galaxy/'), ('Translators\' choices', '/archive/translation/'), ('Plates', '/plates/')]),
     ('Atlas', '/atlas/', 'Struggle on the map and in time', [
         ('The atlas', '/atlas/'), ('Uprisings, day by day', '/uprisings/'), ('Borders through time', '/atlas/borders/')]),
     ('Analysis', '/analysis/', 'Capital as it stands, and how to plan past it', [
