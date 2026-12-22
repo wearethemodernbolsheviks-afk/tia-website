@@ -8,15 +8,4 @@
 @font-face { font-family: 'Rajdhani'; src: url('/assets/fonts/Rajdhani-Bold.woff?v=1') format('woff'); font-style: normal; font-weight: 700; font-display: swap; }
 @font-face { font-family: 'Inter'; src: url('/assets/fonts/Inter.woff?v=1') format('woff'); font-style: normal; font-weight: 400 900; font-display: swap; }
 @font-face { font-family: 'JetBrains Mono'; src: url('/assets/fonts/JetBrainsMono.woff?v=1') format('woff'); font-style: normal; font-weight: 100 800; font-display: swap; }
-@font-face { font-family: 'Russo One'; src: url('/assets/fonts/RussoOne.woff?v=1') format('woff'); font-style: normal; font-weight: 400; font-display: swap; }
-@font-face { font-family: 'Audiowide'; src: url('/assets/fonts/Audiowide.woff?v=1') format('woff'); font-style: normal; font-weight: 400; font-display: swap; }
-@font-face { font-family: 'Pacifico'; src: url('/assets/fonts/Pacifico.woff?v=1') format('woff'); font-style: normal; font-weight: 400; font-display: swap; }
-@font-face { font-family: 'Special Elite'; src: url('/assets/fonts/SpecialElite.woff?v=1') format('woff'); font-style: normal; font-weight: 400; font-display: swap; }
-@font-face { font-family: 'Orbitron'; src: url('/assets/fonts/Orbitron.woff?v=1') format('woff'); font-style: normal; font-weight: 400 900; font-display: swap; }
-@font-face { font-family: 'Michroma'; src: url('/assets/fonts/Michroma.woff?v=1') format('woff'); font-style: normal; font-weight: 400; font-display: swap; }
-@font-face { font-family: 'Nunito'; src: url('/assets/fonts/Nunito.woff?v=1') format('woff'); font-style: normal; font-weight: 200 1000; font-display: swap; }
-@font-face { font-family: 'Limelight'; src: url('/assets/fonts/Limelight.woff?v=1') format('woff'); font-style: normal; font-weight: 400; font-display: swap; }
-@font-face { font-family: 'Cinzel'; src: url('/assets/fonts/Cinzel.woff?v=1') format('woff'); font-style: normal; font-weight: 400 900; font-display: swap; }
-@font-face { font-family: 'Jost'; src: url('/assets/fonts/Jost.woff?v=1') format('woff'); font-style: normal; font-weight: 100 900; font-display: swap; }
-@font-face { font-family: 'Anton'; src: url('/assets/fonts/Anton.woff?v=1') format('woff'); font-style: normal; font-weight: 400; font-display: swap; }
 @font-face { font-family: 'Abril Fatface'; src: url('/assets/fonts/AbrilFatface.woff?v=1') format('woff'); font-style: normal; font-weight: 400; font-display: swap; }
