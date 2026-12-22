@@ -537,6 +537,7 @@ def _facts_for(path):
         '/plates/': [('Section', 'Plates', True), ('Plates', str(len(PLATE_CAT)), False), ('Made', 'By us', False), upd],
         '/press/': [('Section', 'Act', True), ('Pamphlets', '5', False), ('Prints', 'At home', False), upd],
         '/safety/': [('Section', 'Act', True), ('Sources', 'EFF · Amnesty', False), ('Prints', 'On one sheet', False), upd],
+        '/rooms/how/': [('Section', 'Act', True), ('Encryption', 'End to end', False), ('Accounts', 'None', False), upd],
         '/safety/photos/': [('Section', 'Act', True), ('Runs', 'In your browser', False), ('Uploads', 'None', False), upd],
         '/share/': [('Section', 'Act', True), ('Needs', 'No connection', False), ('Uses', 'Screen and camera', False), upd],
         '/shop/': [('Section', 'Shop', True), ('The Bolshevik', '$15', False), ('Made by', 'Fourthwall', False), upd],

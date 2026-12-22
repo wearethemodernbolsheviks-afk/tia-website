@@ -272,6 +272,7 @@ def build():
         <li>One person opens with ten minutes on the text, a different person each week.</li>
         <li>Use the questions to start, not to finish. Stay on the text before moving to the news.</li>
         <li>End by agreeing the next week’s reading.</li>
+        <li>To keep talking between meetings, open a <a href="/rooms/">Council room</a>: private, no accounts, and the group decides everything by vote.</li>
       </ol><p>Print this page for the group: every track prints in full.</p></aside>
     </div>
     {panels}

@@ -50,12 +50,12 @@ GUIDE = [
 
 ESSAY = [
     ('A network without owners', None, [
-        'Urbit is a project started by Curtis Yarvin in 2002, now developed by the company Tlon and the Urbit Foundation. It promises a personal server for everyone: your own computer in the cloud, with your own permanent identity, your own apps and your own data, talking directly to everyone else\'s. No platform in the middle, no company that can switch you off.',
-        'There is something right in that. Almost everything we do online runs on computers owned by a handful of companies, and they decide what we may say, keep what we write and sell what they learn about us. Owning your own computing is a real demand. A movement that organises on Facebook and WhatsApp has handed its membership list to its opponents.',
+        'Almost everything we do online runs on computers owned by a handful of companies. They decide what we may say, keep what we write and sell what they learn about us. A movement that organises on Facebook and WhatsApp has handed its membership list to its opponents.',
+        'Owning your own computing is a real demand: your own machine, your own data, talking directly to everyone else\'s, with no platform in the middle and no company that can switch you off. The question is who would own such a network, and what they could do with it.',
     ]),
-    ('What Urbit gets wrong', None, [
-        'Urbit\'s identities are scarce on purpose. The address space is fixed and divided into ranks, and the higher ranks are sold. They are recorded on Ethereum, a public blockchain. Your name on the network is property, bought and sold like land, and the people who bought early own the rest.',
-        'That makes it sovereignty for owners, not privacy for users. An identity that is permanent, public and paid for is easy to trace. Traffic between personal servers is encrypted, but who talks to whom is not hidden. And most people run their server on a hosting company\'s machine, so the old landlord is back by the side door.',
+    ('The landlord comes back', None, [
+        'There is a kind of decentralised network that only spreads the landlords out. Names are made scarce on purpose, written to a public ledger, and bought and sold like land. Whoever came early owns the rest.',
+        'That is sovereignty for owners, not privacy for users. An identity that is permanent, public and paid for is easy to trace. The messages may be encrypted while who talks to whom stays in plain view. And if most people run their server on a hosting company\'s machine, the old landlord is back by the side door.',
     ]),
     ('What a communist network would keep, and drop', None, [
         'Keep the personal server: everyone should be able to run their own computing, at home or in a cooperative, and move it when they like.',
@@ -90,7 +90,7 @@ def build(B):
   <section class="dk-sec ab-wrap"><div class="ab-prose">
     <h2>Read more</h2>
     <p><a href="https://ssd.eff.org/" target="_blank" rel="noopener">Surveillance Self-Defense ↗</a>, EFF: guides for every device and situation. <a href="https://www.torproject.org/" target="_blank" rel="noopener">Tor Project ↗</a> · <a href="https://simplex.chat/" target="_blank" rel="noopener">SimpleX ↗</a> · <a href="https://briarproject.org/" target="_blank" rel="noopener">Briar ↗</a> · <a href="https://cwtch.im/" target="_blank" rel="noopener">Cwtch ↗</a> · <a href="https://tails.net/" target="_blank" rel="noopener">Tails ↗</a></p>
-    <p>Also: <a href="/safety/">Going to a protest</a> · <a href="/safety/photos/">Photo cleaner</a> · <a href="/futures/a-network-without-owners/">A network without owners</a></p>
+    <p>Also: <a href="/safety/">Going to a protest</a> · <a href="/safety/photos/">Photo cleaner</a> · <a href="/rooms/">Council rooms</a> · <a href="/futures/a-network-without-owners/">A network without owners</a></p>
   </div></section>
 </div>"""
     out = page('Digital security · TIA', 'Keeping your group safe online: threat models, metadata, messaging, devices, browsing, and where the law is against you.',
@@ -107,10 +107,11 @@ def build(B):
   <section class="dk-sec ab-wrap"><div class="ab-prose">
     <p>{esc(ESSAY[0][2][1])}</p>
     {prose}
+    <p>We have built a small piece of it: <a href="/rooms/">Council rooms</a>, private group rooms with free names, no owner, and a vote on everything.</p>
     <p>Next: <a href="/safety/digital/">Keeping your group safe online</a> · <a href="/futures/">All futures</a></p>
   </div></section>
 </div>"""
-    out = page('A network without owners · TIA Futures', 'What Urbit gets right and wrong about owning our computing, and what a communist network would keep and drop.',
+    out = page('A network without owners · TIA Futures', 'Who should own the network we talk on, why scarce names bring the landlord back, and what a communist network would keep and drop.',
                '/futures/a-network-without-owners/', body, css=B.ABOUT_CSS, script=False, active=None)
     d = ROOT / 'futures' / 'a-network-without-owners'; d.mkdir(parents=True, exist_ok=True); (d / 'index.html').write_text(out, encoding='utf-8')
     return 2

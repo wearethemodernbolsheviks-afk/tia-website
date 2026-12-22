@@ -8,10 +8,11 @@
 // which is thrown away after two days. Referring sites are kept by domain only, countries by code.
 
 import { cybRoute, Cybersyn } from './cybersyn.js';
+import { roomRoute, RoomLane } from './rooms.js';
 // written by tools/build_archive.py; if a deploy ever runs without the built archive, this import fails,
 // the deploy is refused and the site stays as it was
 import { BUILT } from '../archive/_build.js';
-export { Cybersyn };
+export { Cybersyn, RoomLane };
 
 const PUB = 'https://technicalinvariance.substack.com';
 
@@ -20,6 +21,7 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === '/api/substack') return substack(request, ctx);
     if (url.pathname.startsWith('/api/cyb/')) return cybRoute(request, env, url);
+    if (url.pathname.startsWith('/api/room/')) return roomRoute(request, env, url);
     if (url.pathname === '/api/hit') return hit(request, env, ctx);
     if (url.pathname === '/api/stats') return statsApi(request, env);
     if (url.pathname === '/api/build') return new Response(JSON.stringify(BUILT), { headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });

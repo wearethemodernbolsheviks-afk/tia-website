@@ -26,7 +26,7 @@ self.addEventListener('fetch', function (e) {
   if (url.pathname.indexOf('/api/') === 0 || url.pathname === '/stats' || url.pathname === '/sw.js') return;
   if (req.mode === 'navigate') {
     e.respondWith(fetch(req).then(function (res) {
-      if (res.ok) { var copy = res.clone(); caches.open(PAGES).then(function (c) { c.put(req, copy); trim(PAGES, 80); }); }
+      if (res.ok) { var copy = res.clone(); caches.open(PAGES).then(function (c) { c.put(url.pathname.indexOf('/rooms/') === 0 ? url.pathname : req, copy); trim(PAGES, 80); }); }
       return res;
     }).catch(function () {
       return fromCache(req).then(function (hit) { return hit || caches.match('/offline/'); });

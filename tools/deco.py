@@ -48,7 +48,7 @@ SECTIONS = [
     ('Lab', '/lab/', 'Futures, games and things to build', [
         ('All of the lab', '/lab/'), ('Futures', '/futures/'), ('Cybersyn', '/experiments/cybersyn/'), ('Build a drone', '/experiments/drone/')]),
     ('Act', '/safety/', 'Tools for organising', [
-        ('Going to a protest', '/safety/'), ('Digital security', '/safety/digital/'), ('Photo cleaner', '/safety/photos/'), ('Calculators', '/calculators/'),
+        ('Going to a protest', '/safety/'), ('Digital security', '/safety/digital/'), ('Council rooms', '/rooms/'), ('Photo cleaner', '/safety/photos/'), ('Calculators', '/calculators/'),
         ('Samizdat press', '/press/'), ('Read offline', '/app/')]),
     ('About', '/about/', 'Who we are, our writing and films', [
         ('About', '/about/'), ('Writing', '/dispatches/'), ('Films', '/dispatches/#video'), ('Shop', '/shop/')]),
