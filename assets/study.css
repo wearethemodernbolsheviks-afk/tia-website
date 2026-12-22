@@ -201,6 +201,20 @@ html[data-theme="commune"] :is(h1, h2, .dk-h1, .hm-h1, .rd-h1, .au-h1) { font-we
 html[data-theme="commune"] body::before { content: "RÉPUBLIQUE FRANÇAISE  ·  LIBERTÉ — ÉGALITÉ — FRATERNITÉ  ·  COMMUNE DE PARIS" !important; inset: auto 0 0 0 !important; position: fixed; z-index: 2147483001; padding: 4px 12px; background: #B5121B !important; color: #F1E8D4; font: 400 13px 'Abril Fatface', Georgia, serif; letter-spacing: 0.14em; text-align: center; pointer-events: none; white-space: nowrap; overflow: hidden; }
 html[data-theme="commune"] :is(img, video) { filter: grayscale(1) contrast(1.3); mix-blend-mode: multiply; }
 
+/* Digger: an orange ground, black typewritten type, burnt-brown accents. The dark page is inverted and an orange sheet screened over it */
+html[data-theme="digger"] { background: #000000; filter: invert(1) hue-rotate(180deg); --red: #FFA2A1; --head: 'Special Elite', 'Courier New', monospace; }
+html[data-theme="digger"]::after { content: ""; position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; mix-blend-mode: screen; background: #EA6C12; }
+html[data-theme="digger"] :is(img, video, canvas, picture, iframe, .no-inv, .at-globe, .st-card) { filter: invert(1) hue-rotate(180deg); }
+html[data-theme="digger"] .at-globe canvas, html[data-theme="digger"] .at-globe img { filter: none; }
+html[data-theme="digger"] :is(h1, h2, .dk-h1, .hm-h1, .rd-h1, .au-h1) { font-family: 'Special Elite', 'Courier New', monospace !important; }
+/* reds, oranges and greys that would melt into the orange are printed in ink instead */
+html[data-theme="digger"] body *:not(svg, svg *, mark, .no-inv, .no-inv *, .at-globe *, .st-card, .st-card *, .dk-btn:not(.alt), .dk-btn:not(.alt) *, .dk-get, .dk-get *, .rd-play, .hm-h1 .r) { color: #FFFFFF !important; }
+html[data-theme="digger"] body :is(small, small a, th, .dk-kick, .dk-kick *, .dk-lede, .cnt, .cnt a, .y, .by, .n, .lab, figcaption):not(.dk-btn *) { color: #D9CCC4 !important; }
+html[data-theme="digger"] body .hm-h1 .r { color: var(--red) !important; }
+html[data-theme="digger"] body :is(a.skip, .ac-rn, .au-cw:not(.au-wk), .au-cw:not(.au-wk) *, .at-tools .chip.on, .at-tools .chip.on *, .yr .now em, .now em, .yi em, .up-day .p):is(*, #x) { color: #000000 !important; }
+html[data-theme="digger"] body .at-tools .chip.on[style*="FF2A2A" i] { background-color: var(--red) !important; }
+html[data-theme="digger"] body :is(.ar-tabs, .rd-grp, .at-view, .sp-top, .cx-tabs) :is([aria-pressed="true"], [aria-selected="true"], [aria-current], .on):is(*, #x) { color: #000000 !important; }
+
 /* Primetime: an LED screen in broadcast blue, light-blue type in a tall condensed face, colour fringes and signal glitches */
 
 /* Oppenheimer: the implosion sphere in the furnace. Ember-black, a fire glow from below, orange smoke, sparks rising,

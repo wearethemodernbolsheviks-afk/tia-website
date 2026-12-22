@@ -1,1 +1,1 @@
-try{var u=JSON.parse(localStorage.getItem('tia-ui')||'{}').theme;if(/^(light|commune|contrast)$/.test(u))document.documentElement.setAttribute('data-theme',u)}catch(e){}
+try{var u=JSON.parse(localStorage.getItem('tia-ui')||'{}').theme;if(/^(light|commune|digger|contrast)$/.test(u))document.documentElement.setAttribute('data-theme',u)}catch(e){}

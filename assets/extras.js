@@ -20,8 +20,8 @@
     try { localStorage.setItem(KEY, s); } catch (e) {}
     document.cookie = 'tia-ui=' + encodeURIComponent(s) + '; max-age=34560000; path=/; samesite=lax' + DOM + (location.protocol === 'https:' ? '; secure' : '');
   }
-  /* five themes; a reader who had one of the retired ones gets the nearest that is left */
-  var THEMES = [['palantir', 'Communist Palantir'], ['apocalypse', 'Apocalypse'], ['light', 'Light'], ['commune', 'Paris Commune'], ['contrast', 'High contrast']];
+  /* six themes; a reader who had one of the retired ones gets the nearest that is left */
+  var THEMES = [['palantir', 'Communist Palantir'], ['apocalypse', 'Apocalypse'], ['light', 'Light'], ['commune', 'Paris Commune'], ['digger', 'Digger'], ['contrast', 'High contrast']];
   function known(t) { return THEMES.some(function (x) { return x[0] === t; }) ? t : t === 'paper' ? 'commune' : t === 'full' || t === 'late' ? 'light' : 'palantir'; }
   (function () { var u = get(); if (!u.found && (!u.theme || known(u.theme) === u.theme)) return;
     delete u.found; if (u.theme) u.theme = known(u.theme); var s = JSON.stringify(u);
@@ -38,7 +38,7 @@
     else { root.removeAttribute('data-apoc'); root.setAttribute('data-theme', t); }
     put('theme', t);
     var m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.setAttribute('content', t === 'light' ? '#FFFFFF' : t === 'commune' ? '#EFE6D2' : '#000000');
+    if (m) m.setAttribute('content', t === 'light' ? '#FFFFFF' : t === 'commune' ? '#EFE6D2' : t === 'digger' ? '#EA6C12' : '#000000');
     syncDlg();
   }
   function font(f) { if (f === 'plain') root.setAttribute('data-font', 'plain'); else root.removeAttribute('data-font'); put('font', f || 'grid'); syncDlg(); }

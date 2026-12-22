@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://invariancetech.info/rooms/how/">
 <link rel="preload" as="image" href="/assets/plates/graded/drone-sickle.webp" fetchpriority="high">
 <meta name="theme-color" content="#000000">
-<script>try{var m=document.cookie.match(/(?:^|; )tia-ui=([^;]*)/),u=JSON.parse(localStorage.getItem('tia-ui')||(m?decodeURIComponent(m[1]):'{}')),qt=new URLSearchParams(location.search).get('theme');var ok=/^(palantir|apocalypse|light|commune|contrast)$/;if(qt&&ok.test(qt)){u.theme=qt;localStorage.setItem('tia-ui',JSON.stringify(u))}var t=ok.test(u.theme)?u.theme:u.theme==='paper'?'commune':u.theme==='full'||u.theme==='late'?'light':'palantir';if(t==='apocalypse'){document.documentElement.setAttribute('data-apoc','');t='palantir'}document.documentElement.setAttribute('data-theme',t);if(u.font==='plain')document.documentElement.setAttribute('data-font','plain')}catch(e){}try{var qx=new URLSearchParams(location.search).get('plx');if(qx==='1'){localStorage.setItem('tia-plx','1');localStorage.setItem('tia-plx-seen','1')}else if(qx==='0')localStorage.setItem('tia-plx','0');if(localStorage.getItem('tia-plx')!=='0')document.documentElement.setAttribute('data-plx','');var ck=sessionStorage.getItem('tia-cut');if(ck&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.removeItem('tia-cut');var cj=JSON.parse(ck);document.documentElement.setAttribute('data-cut','');document.documentElement.style.setProperty('--cut','url('+cj.u+')');document.documentElement.style.setProperty('--cut-l',JSON.stringify(cj.l||''))}}catch(e){}</script>
+<script>try{var m=document.cookie.match(/(?:^|; )tia-ui=([^;]*)/),u=JSON.parse(localStorage.getItem('tia-ui')||(m?decodeURIComponent(m[1]):'{}')),qt=new URLSearchParams(location.search).get('theme');var ok=/^(palantir|apocalypse|light|commune|digger|contrast)$/;if(qt&&ok.test(qt)){u.theme=qt;localStorage.setItem('tia-ui',JSON.stringify(u))}var t=ok.test(u.theme)?u.theme:u.theme==='paper'?'commune':u.theme==='full'||u.theme==='late'?'light':'palantir';if(t==='apocalypse'){document.documentElement.setAttribute('data-apoc','');t='palantir'}document.documentElement.setAttribute('data-theme',t);if(u.font==='plain')document.documentElement.setAttribute('data-font','plain')}catch(e){}try{var qx=new URLSearchParams(location.search).get('plx');if(qx==='1'){localStorage.setItem('tia-plx','1');localStorage.setItem('tia-plx-seen','1')}else if(qx==='0')localStorage.setItem('tia-plx','0');if(localStorage.getItem('tia-plx')!=='0')document.documentElement.setAttribute('data-plx','');var ck=sessionStorage.getItem('tia-cut');if(ck&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.removeItem('tia-cut');var cj=JSON.parse(ck);document.documentElement.setAttribute('data-cut','');document.documentElement.style.setProperty('--cut','url('+cj.u+')');document.documentElement.style.setProperty('--cut-l',JSON.stringify(cj.l||''))}}catch(e){}</script>
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon_32.png?v=3">
 <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon_512.png?v=3">
 <link rel="apple-touch-icon" href="/assets/favicon_180.png?v=3">
@@ -31,7 +31,7 @@
 <meta name="twitter:site" content="@Invariance_Tech">
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=1">
 <link rel="stylesheet" href="/assets/deco.css?v=7d5a2fb7">
-<link rel="stylesheet" href="/assets/study.css?v=0457123c">
+<link rel="stylesheet" href="/assets/study.css?v=4005cfc7">
 <link rel="stylesheet" href="/assets/plx.css?v=a0f1bbc5">
 <link rel="stylesheet" href="/assets/apoc.css?v=1fa268df">
 <style>
@@ -131,9 +131,9 @@
     <p>And it’s new. People have been picking Signal apart for more than ten years, and nobody has done that to this. If you can use Signal and you don’t mind giving it a phone number, use Signal for the dangerous stuff. For the really dangerous stuff, go for a walk together and leave the phones at home.</p>
 
     <h2>Keep your own copy</h2>
-    <p>The whole thing is one file, 345 KB. Save it, open it in a browser and it works the same, except that the program no longer comes from us. Put it on a USB stick and pass it round.</p>
+    <p>The whole thing is one file, 346 KB. Save it, open it in a browser and it works the same, except that the program no longer comes from us. Put it on a USB stick and pass it round.</p>
     <p><a href="/assets/rooms/council-rooms.html" download="council-rooms.html">Download council-rooms.html</a></p>
-    <p>To make sure nobody has tampered with it, check its SHA-256, which should be <code>1c843e66b7bd0471c18326ba6ea121890cc9c5f42395fc705594b317c6dc4f82</code>. Run <code>shasum -a 256 council-rooms.html</code> on a Mac or Linux, or <code>certutil -hashfile council-rooms.html SHA256</code> on Windows. Better still, compare yours with one a friend downloaded somewhere else.</p>
+    <p>To make sure nobody has tampered with it, check its SHA-256, which should be <code>d4377eeb035e6a6059ef7ce0036e1742657239d9b5af528b8c6a7065acd8ebc5</code>. Run <code>shasum -a 256 council-rooms.html</code> on a Mac or Linux, or <code>certutil -hashfile council-rooms.html SHA256</code> on Windows. Better still, compare yours with one a friend downloaded somewhere else.</p>
 
     <h2>Run your own relay</h2>
     <p>You don’t have to use ours. An old laptop or the cheapest server you can rent will do, and the room can vote to move there. Just do it while the old relay is still up, because the vote has to go through it. If a relay dies on you, everyone keeps the messages they’ve already got, but you’ll need to start a new room.</p>
@@ -166,6 +166,6 @@
 <script src="/assets/deco.js?v=aa4e567d" defer></script>
 <script src="/assets/app.js?v=da62e346" defer></script>
 <script src="/assets/study.js?v=53d8f8ff" defer></script>
-<script src="/assets/extras.js?v=600564fd" defer></script>
+<script src="/assets/extras.js?v=a18d0881" defer></script>
 </body>
 </html>
