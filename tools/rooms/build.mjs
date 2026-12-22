@@ -11,7 +11,7 @@ const theme = "try{var u=JSON.parse(localStorage.getItem('tia-ui')||'{}').theme;
 const page = (head, csp, relay, tail) => `<!doctype html>
 <html lang="en"${relay ? ` data-relay="${relay}"` : ''}><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; ${csp}; img-src data: blob: 'self'; connect-src 'self' https: wss: http://localhost:* ws://localhost:* http://127.0.0.1:* ws://127.0.0.1:*; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="referrer" content="no-referrer"><title>Council rooms</title>
-<meta name="description" content="Private rooms that nobody owns: end-to-end encrypted, no accounts, and every change to a room decided by a vote of the people in it.">
+<meta name="description" content="Encrypted group chat that nobody owns. No account needed, and the members vote on everything.">
 ${head}</head><body>
 <aside id="side" hidden><div class="top"><a href="${relay}/">Technical Invariance Authority</a><b>Council rooms</b></div><div id="rooms"></div><div class="bot"><button type="button" id="new">Open or join a room</button></div></aside>
 <main id="main"><noscript>Council rooms does its encryption in your browser, so it needs JavaScript.</noscript></main><div id="flash" role="status" hidden></div><div id="live" aria-live="polite"></div>
@@ -19,7 +19,7 @@ ${tail}</body></html>
 `;
 const full = lic + js; writeFileSync(OUT + 'app.js', full); writeFileSync(OUT + 'app.css', css); writeFileSync(OUT + 'theme.js', theme);
 writeFileSync('../../rooms/index.html', page(`<link rel="canonical" href="https://invariancetech.info/rooms/"><link rel="icon" href="/favicon.ico"><link rel="manifest" href="/manifest.webmanifest">
-<meta property="og:title" content="Council rooms"><meta property="og:description" content="Private rooms that nobody owns. No accounts, no landlord, and the room decides by vote.">
+<meta property="og:title" content="Council rooms"><meta property="og:description" content="Encrypted group chat that nobody owns. The members vote on everything.">
 <script src="/assets/rooms/theme.js?v=${v(theme)}" integrity="sha384-${h(theme, 'sha384')}"></script><link rel="stylesheet" href="/assets/rooms/app.css?v=${v(css)}" integrity="sha384-${h(css, 'sha384')}">\n`, "script-src 'self'; style-src 'self'; font-src 'self'", '', `<script src="/assets/rooms/app.js?v=${v(full)}" integrity="sha384-${h(full, 'sha384')}"></script>\n`));
 const safe = full.replace(/<\/script/gi, '<\\/script'), bare = css.replace(/@font-face\{[^}]*\}/g, '');
 const one = page(`<style>${bare}</style>\n`, `script-src 'sha256-${h(safe)}'; style-src 'sha256-${h(bare)}'`, 'https://invariancetech.info', `<script>${safe}</script>\n`); writeFileSync(OUT + 'council-rooms.html', one);

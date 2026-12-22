@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>How Council rooms work · Technical Invariance Authority</title>
-<meta name="description" content="Private group rooms with no owner and no accounts: who decides, what the relay can see, how the encryption works, and what it cannot do.">
+<meta name="description" content="Encrypted group chat that nobody owns. How the voting works, what our server can see, and when you should use Signal instead.">
 <link rel="canonical" href="https://invariancetech.info/rooms/how/">
 <link rel="preload" as="image" href="/assets/plates/graded/drone-sickle.webp" fetchpriority="high">
 <meta name="theme-color" content="#000000">
@@ -21,9 +21,9 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Technical Invariance Authority">
 <meta property="og:title" content="How Council rooms work · Technical Invariance Authority">
-<meta property="og:description" content="Private group rooms with no owner and no accounts: who decides, what the relay can see, how the encryption works, and what it cannot do.">
+<meta property="og:description" content="Encrypted group chat that nobody owns. How the voting works, what our server can see, and when you should use Signal instead.">
 <meta property="og:url" content="https://invariancetech.info/rooms/how/">
-<meta property="og:image" content="https://invariancetech.info/assets/og/p/794cf9317d7f2b.jpg">
+<meta property="og:image" content="https://invariancetech.info/assets/og/p/ca6be0f77fa777.jpg">
 <link rel="alternate" type="application/rss+xml" title="TIA Dispatches" href="https://technicalinvariance.substack.com/feed">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -99,54 +99,54 @@
   <section class="dk-hero"><i class="s-plx" aria-hidden="true" style="background-image:url(/assets/plates/graded/drone-sickle.webp)" title="Plate 10: Lights over the city"><b>PL. 10 · Lights over the city</b></i>
     <p class="dk-kick"><i class="dm" aria-hidden="true"></i>Council rooms<i class="dm" aria-hidden="true"></i></p>
     <h1 class="dk-h1">How the rooms work</h1>
-    <p class="dk-lede">A Council room is a private group chat with no owner. Messages are sealed on your device and opened on the devices of the people in the room. Who comes in, who is put out and what the rules are is up to the room.</p>
-    <p class="cr-go"><a href="/rooms/">Open a room</a><a href="#limits">What it cannot do</a></p>
+    <p class="dk-lede">A Council room is a group chat that nobody owns. It’s encrypted, you don’t need an account, and anything that changes the room goes to a vote.</p>
+    <p class="cr-go"><a href="/rooms/">Open a room</a><a href="#limits">What it can’t do</a></p>
   </section>
   <section class="dk-sec ab-wrap"><div class="ab-prose">
     <h2>Who runs it</h2>
-    <p>The room does. In most group chats somebody made the group, and that person, or the company, holds the power to add, expel and delete. Here whoever opens the room has one vote, the same as whoever came in last.</p>
-    <p>Letting someone in, removing someone, renaming the room, making messages vanish, moving to another server and closing for good are all proposals. A proposal carries when more than half of everybody in the room is for it. Staying away counts for nothing, so three people cannot run a room of twenty by turning up late. The person whose removal is proposed does not vote on it.</p>
-    <p>Voting on every newcomer gets tiresome, so a room can make somebody a delegate. A delegate may open the door and nothing else, and a majority can recall them at any moment. Marx praised the Paris Commune for that rule: its delegates were elected, bound by the instructions of those who sent them, and could be recalled at any time.</p>
-    <p>Votes are checked by every device separately. If somebody alters their copy of the program to expel a person without a vote, the other devices see that no vote was carried and throw the change away.</p>
+    <p>Everybody in it. Most group chats belong to whoever pressed “new group”: they can throw you out, let their friends in or wipe the lot, and above them sits a company that can do the same to them. Open a room here and you get one vote, like the person who joined five minutes ago.</p>
+    <p>If you want to let someone in, or get rid of them, you propose it and people vote. The same goes for renaming the room, setting messages to vanish, or shutting the whole thing down. You need more than half of all the members, including the ones who are asleep, so in a room of twenty that’s eleven people. If the vote is about removing you, you don’t get one.</p>
+    <p>Voting on every single newcomer gets old fast. So a room can pick a delegate, who is allowed to let people in and has no other powers. If they start letting in the wrong people, a majority can sack them on the spot. We took that from the Paris Commune, whose delegates could be recalled at any time. Marx singled that out for praise.</p>
+    <p>Could someone hack their copy and kick people out anyway? They can try. Every other phone and laptop in the room does its own count, sees there was no vote, and ignores them.</p>
 
-    <h2>What the relay knows</h2>
-    <p>People are not all online at once, so something has to hold the parcels until they are collected. That is the relay. It has no accounts and no list of rooms or members. It holds sealed blobs under a random address, padded to a few standard sizes, and deletes them after 30 days. It cannot open them, and it cannot tell a message from a vote.</p>
-    <p>It does see the internet address each device connects from, and when. So does your network. Our relay runs on Cloudflare, so Cloudflare sees it too. Somebody who can watch a relay for long enough could work out which addresses use the same room. Tor Browser hides yours, where Tor is available and safe to use.</p>
+    <h2>What the server sees</h2>
+    <p>You won’t all be online at the same moment, so a server has to hold messages until people pick them up. We call it the relay. What it holds is scrambled and filed under a random address, and it’s padded out so that a short message and a vote look alike. After 30 days it’s deleted.</p>
+    <p>The relay does see your IP address and the time you connect, and there’s no way round that. Your internet provider sees it too, and so does Cloudflare, because our relay runs on their network. Somebody who watched it for long enough could work out which addresses share a room. If you can use Tor safely where you live, Tor Browser hides your address.</p>
 
     <h2>The encryption</h2>
-    <p>Rooms use Messaging Layer Security, an open standard for encrypted groups published by the Internet Engineering Task Force as RFC 9420. Keys change whenever somebody comes or goes. A newcomer cannot read what was said before they came in, and a person who was removed cannot read what is said after.</p>
-    <p>The key exchange combines two methods, X25519 and ML-KEM-768. The second was designed to hold against quantum computers, for the case where somebody records traffic now to break it later.</p>
-    <p>We did not invent any cryptography. We use an existing library, ts-mls, together with hpke-js and noble-curves. <strong>That library has had no formal security audit, and neither has our code on top of it.</strong></p>
-    <p>Each person has eight words that belong to their keys, and the room as a whole has eight more. Read them to each other in person or by voice. If they match, nobody is sitting in between.</p>
+    <p>It’s called Messaging Layer Security. The Internet Engineering Task Force published it as an open standard, RFC 9420, and it was made for groups. The keys change each time somebody joins or leaves, which is why new people can’t scroll back through old messages and people who’ve been removed can’t read new ones.</p>
+    <p>For the key exchange we use X25519 together with ML-KEM-768. That second one is there because of quantum computers: someone could record your traffic today and hope to crack it in fifteen years.</p>
+    <p>None of the cryptography is ours. It comes from a library called ts-mls, which uses hpke-js and noble-curves. <strong>Nobody has formally audited that library, or the code we wrote around it.</strong></p>
+    <p>You’ll find eight words next to every name on the People tab, and eight more for the room. Ring each other up and read them out. If they match, nobody has got in between you.</p>
 
     <h2>Next to an ordinary group chat</h2>
-    <p>We argued for something like this in <a href="/futures/a-network-without-owners/">A network without owners</a>. The usual group chat on a company’s app looks like this beside it.</p>
-    <table class="cr-t"><thead><tr><td></td><th scope="col">Ordinary group chat</th><th scope="col">Council rooms</th></tr></thead><tbody><tr><th scope="row">Your name</th><td data-h="Ordinary group chat">An account, often tied to your phone number and the same everywhere</td><td data-h="Council rooms">Made on your device, free, a new one for every room, and thrown away with it</td></tr><tr><th scope="row">Who is above you</th><td data-h="Ordinary group chat">The admin, and the company above the admin</td><td data-h="Council rooms">Nobody</td></tr><tr><th scope="row">Who decides</th><td data-h="Ordinary group chat">Whoever made the group, and whoever they appoint</td><td data-h="Council rooms">A majority of everyone in the room</td></tr><tr><th scope="row">Who can be recalled</th><td data-h="Ordinary group chat">Not the person who made the group</td><td data-h="Council rooms">Every delegate, at any time</td></tr><tr><th scope="row">Whose server</th><td data-h="Ordinary group chat">The company’s, and there is no other</td><td data-h="Council rooms">Any relay the room votes for, including your own</td></tr></tbody></table>
+    <p>We made the longer argument in <a href="/futures/a-network-without-owners/">A network without owners</a>.</p>
+    <table class="cr-t"><thead><tr><td></td><th scope="col">Ordinary group chat</th><th scope="col">Council rooms</th></tr></thead><tbody><tr><th scope="row">Your name</th><td data-h="Ordinary group chat">Usually your phone number, the same one everywhere</td><td data-h="Council rooms">Whatever you type. It’s free, and each room gets its own</td></tr><tr><th scope="row">In charge</th><td data-h="Ordinary group chat">The admin, and the company above them</td><td data-h="Council rooms">More than half of the members</td></tr><tr><th scope="row">Bad admins</th><td data-h="Ordinary group chat">You put up with them or start a new group</td><td data-h="Council rooms">Delegates can be voted out at any time</td></tr><tr><th scope="row">Server</th><td data-h="Ordinary group chat">The company’s</td><td data-h="Council rooms">Ours, or any the room votes for</td></tr></tbody></table>
 
-    <h2 id="limits">What it cannot do</h2>
-    <p><strong>It does not hide that you are using it.</strong> Where the state watches the network, using an unusual encrypted service can draw attention by itself, whatever you say on it. Know the law where you live.</p>
-    <p><strong>It cannot stop a member from talking.</strong> Anybody in the room can copy what they read or photograph the screen. Vanishing and withdrawn messages are deleted by the honest devices, and that is all.</p>
-    <p><strong>It cannot protect a device that has been taken or broken into.</strong> Set a passphrase under “This device” on the front page, and lock the device itself. A forgotten passphrase cannot be recovered.</p>
-    <p><strong>You have to trust the page.</strong> The program is fetched from this site when you open it. If this site were broken into, or forced to, it could serve you a poisoned one. The downloaded copy below avoids that, once you have checked it.</p>
-    <p><strong>It has no history to lean on.</strong> Signal has had years of outside scrutiny and this has had none. If a phone number is not a problem for you and Signal works where you live, use Signal for anything dangerous. If your safety depends on a conversation, have it in person.</p>
+    <h2 id="limits">What it can’t do</h2>
+    <p>The big one first: anyone watching your connection can tell you’re using it, even though they can’t read a word. In some countries that alone will get you noticed. You know your own situation better than we do, so think about that before you open a room, and find out what the law says.</p>
+    <p>Nothing here stops a member from taking a screenshot or repeating what they read. When a message vanishes or gets withdrawn, that works because the other people’s apps cooperate and delete it.</p>
+    <p>If the police have your phone and it’s unlocked, they have your rooms. Lock the phone. You can also set a passphrase for the rooms, under “This device” on the front page, but write it down somewhere safe, since we have no way of getting it back for you.</p>
+    <p>You’re also trusting this website. Your browser downloads the program from us each time, and if somebody broke in here, or forced our hand, they could swap it for a bad one. That’s what the downloadable copy below is for.</p>
+    <p>And it’s new. People have been picking Signal apart for more than ten years, and nobody has done that to this. If you can use Signal and you don’t mind giving it a phone number, use Signal for the dangerous stuff. For the really dangerous stuff, go for a walk together and leave the phones at home.</p>
 
     <h2>Keep your own copy</h2>
-    <p>The whole program fits in one file of 345 KB. Save it, open it in a browser from your disk or a USB stick, and it works the same way without fetching any code. Pass it on to whoever needs it.</p>
+    <p>The whole thing is one file, 345 KB. Save it, open it in a browser and it works the same, except that the program no longer comes from us. Put it on a USB stick and pass it round.</p>
     <p><a href="/assets/rooms/council-rooms.html" download="council-rooms.html">Download council-rooms.html</a></p>
-    <p>Its SHA-256 fingerprint is <code>861404abd2961cdb0f8b91f3b751baf3a688ced90a9e573b212784597345ffa1</code>. Check it with <code>shasum -a 256 council-rooms.html</code> on a Mac or Linux, or <code>certutil -hashfile council-rooms.html SHA256</code> on Windows. Compare it with the one a friend got, on another network.</p>
+    <p>To make sure nobody has tampered with it, check its SHA-256, which should be <code>1c843e66b7bd0471c18326ba6ea121890cc9c5f42395fc705594b317c6dc4f82</code>. Run <code>shasum -a 256 council-rooms.html</code> on a Mac or Linux, or <code>certutil -hashfile council-rooms.html SHA256</code> on Windows. Better still, compare yours with one a friend downloaded somewhere else.</p>
 
     <h2>Run your own relay</h2>
-    <p>A room is not tied to us. Any group can run a relay on an old laptop or a cheap server, and a room can vote to move to it. Move while the old relay still works, because the vote travels through it. If a relay disappears without warning, everybody keeps what they already have, and you open a new room somewhere else.</p>
-    <p>It is a single file with nothing to install besides Node 22.13 or newer: <a href="/assets/rooms/relay.mjs" download="relay.mjs">relay.mjs</a> (8 KB, SHA-256 <code>80f26ea4bb3037ace3110909c3a88503fff2a5d20ed6702d4c7e29a9ba3f0d6b</code>).</p>
+    <p>You don’t have to use ours. An old laptop or the cheapest server you can rent will do, and the room can vote to move there. Just do it while the old relay is still up, because the vote has to go through it. If a relay dies on you, everyone keeps the messages they’ve already got, but you’ll need to start a new room.</p>
+    <p>You need Node 22.13 or newer and this file: <a href="/assets/rooms/relay.mjs" download="relay.mjs">relay.mjs</a> (8 KB, SHA-256 <code>80f26ea4bb3037ace3110909c3a88503fff2a5d20ed6702d4c7e29a9ba3f0d6b</code>).</p>
     <pre>node relay.mjs</pre>
-    <p>It listens on port 8790 and keeps its parcels in a folder called relay-data. Set <code>PORT</code> and <code>DATA</code> to change either. Browsers insist on https, so put a web server in front of it. With Caddy that is three lines:</p>
+    <p>It runs on port 8790 and saves to a folder called relay-data (set <code>PORT</code> or <code>DATA</code> if you want something else). Browsers will only talk to it over https, so you’ll need a web server in front. In Caddy:</p>
     <pre>relay.example.org {
     reverse_proxy localhost:8790
 }</pre>
-    <p>Then open the room, go to the Room tab and propose the new address.</p>
+    <p>Then propose the new address in the Room tab.</p>
 
     <h2>Small print</h2>
-    <p>A room holds up to fifty people. Each device is its own member, so to use a phone and a laptop, let both in. A device that stays away for more than 30 days loses the thread and has to knock again. Pictures are shrunk and stripped of location, camera and time before they are sent. The page itself has no visitor counter on it.</p>
+    <p>Fifty people is the limit. Your phone and your laptop count as two members, so if you want both, both have to be let in. If a device is offline for more than 30 days it can’t catch up and will have to ask to join again. We shrink pictures and strip out the location, camera and time before they’re sent. There’s no visitor counter on the rooms page.</p>
     <p>Also: <a href="/safety/digital/">Digital security</a> · <a href="/safety/photos/">Photo cleaner</a> · <a href="/circle/">Study circles</a></p>
   </div></section>
 </div>

@@ -50,21 +50,22 @@ GUIDE = [
 
 ESSAY = [
     ('A network without owners', None, [
-        'Almost everything we do online runs on computers owned by a handful of companies. They decide what we may say, keep what we write and sell what they learn about us. A movement that organises on Facebook and WhatsApp has handed its membership list to its opponents.',
-        'Owning your own computing is a real demand: your own machine, your own data, talking directly to everyone else\'s, with no platform in the middle and no company that can switch you off. The question is who would own such a network, and what they could do with it.',
+        'WhatsApp can’t read your group’s messages. It does know who is in the group, who set it up, what their phone numbers are and when each of them was last online. If you organise there, Meta has your membership list, and a court can get it from them.',
+        'Most of us have accepted this as the price of being reachable. A few companies own the computers we talk through, so they set the rules. They can close an account with ten years of someone’s life in it and never have to explain why.',
     ]),
     ('The landlord comes back', None, [
-        'There is a kind of decentralised network that only spreads the landlords out. Names are made scarce on purpose, written to a public ledger, and bought and sold like land. Whoever came early owns the rest.',
-        'That is sovereignty for owners, not privacy for users. An identity that is permanent, public and paid for is easy to trace. The messages may be encrypted while who talks to whom stays in plain view. And if most people run their server on a hosting company\'s machine, the old landlord is back by the side door.',
+        'So people build alternatives, and some of them end up selling plots. You get your own little server, which is a good idea. Then you find out that names on the network are limited, that somebody bought most of them early on, and that you’ll be buying yours from him. It’s all written to a public ledger, forever.',
+        'We don’t see how that is meant to be freedom. A name you paid for, that never changes and that anyone can look up, is about the easiest thing in the world to trace back to you. And since hardly anyone wants a server humming in the hall cupboard, people rent one from a hosting company, which can pull the plug whenever it likes. We’ve been here before.',
     ]),
-    ('What a communist network would keep, and drop', None, [
-        'Keep the personal server: everyone should be able to run their own computing, at home or in a cooperative, and move it when they like.',
-        'Drop the property in names. Addresses should be free and as many as anyone needs, like phone numbers in a commune, not plots of land. Where a stable name matters, a group can vouch for its members.',
-        'Hide the metadata. Route traffic the way Tor does, so the network itself cannot see who is talking to whom. Tools like SimpleX and Cwtch already show that this works.',
-        'Own the machines in common. Data centres run as public utilities or cooperatives, the way libraries and water works are, so that nobody rents us our own conversations.',
+    ('What we’d do with it', None, [
+        'The personal server is worth keeping. You should be able to run one at home, or share one with your building or your union branch, and pack up and move it if you fall out with whoever hosts it.',
+        'Names should cost nothing, and you should have as many as you want. If a group needs to know that somebody is who they say they are, the group can vouch for them.',
+        'Then there’s the question of who talks to whom, which the police often care about more than what was said. Tor has been hiding that since the early 2000s by bouncing traffic between volunteers. Cwtch does it for group chat. It’s slower and a bit clumsy, but it works, and with public money behind it, it would work a lot better.',
+        'The machines themselves are the hard part, because data centres cost a fortune and eat electricity. We’d run them the way a decent town runs its waterworks: publicly owned, with the people who work there and the people who depend on it deciding what happens.',
     ]),
-    ('Why it matters', None, [
-        'The internet was built on public money and public research, then fenced off and sold. Taking it back is not a matter of a better app. It means owning the cables, the servers and the software together, and running them for use, not for profit. Until then, protect yourselves with the tools that exist, and keep the circle small.',
+    ('Whose internet was it?', None, [
+        'The American state paid for the early internet, through the military and then through the National Science Foundation, whose network was the backbone until 1995. Then it was given to private companies, and we’ve been paying them for access ever since.',
+        'No app is going to undo that, ours included. Somebody has to take back the cables and the buildings. In the meantime use what there is, and be careful who you let in.',
     ]),
 ]
 
@@ -107,11 +108,11 @@ def build(B):
   <section class="dk-sec ab-wrap"><div class="ab-prose">
     <p>{esc(ESSAY[0][2][1])}</p>
     {prose}
-    <p>We have built a small piece of it: <a href="/rooms/">Council rooms</a>, private group rooms with free names, no owner, and a vote on everything.</p>
+    <p>We’ve made a start: <a href="/rooms/">Council rooms</a>, an encrypted group chat where the members vote on everything.</p>
     <p>Next: <a href="/safety/digital/">Keeping your group safe online</a> · <a href="/futures/">All futures</a></p>
   </div></section>
 </div>"""
-    out = page('A network without owners · TIA Futures', 'Who should own the network we talk on, why scarce names bring the landlord back, and what a communist network would keep and drop.',
+    out = page('A network without owners · TIA Futures', 'WhatsApp can’t read your messages, but it has your membership list. On who owns the network we talk through, and who should.',
                '/futures/a-network-without-owners/', body, css=B.ABOUT_CSS, script=False, active=None)
     d = ROOT / 'futures' / 'a-network-without-owners'; d.mkdir(parents=True, exist_ok=True); (d / 'index.html').write_text(out, encoding='utf-8')
     return 2
