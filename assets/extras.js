@@ -21,8 +21,8 @@
     document.cookie = 'tia-ui=' + encodeURIComponent(s) + '; max-age=34560000; path=/; samesite=lax' + DOM + (location.protocol === 'https:' ? '; secure' : '');
   }
   /* seven themes; a reader who had one of the retired ones gets the nearest that is left */
-  var THEMES = [['masses', 'Masses'], ['palantir', 'Communist Palantir'], ['apocalypse', 'Apocalypse'], ['light', 'Light'], ['commune', 'Paris Commune'], ['digger', 'Digger'], ['contrast', 'High contrast']];
-  function known(t) { return THEMES.some(function (x) { return x[0] === t; }) ? t : t === 'paper' ? 'commune' : t === 'full' || t === 'late' ? 'light' : 'masses'; }
+  var THEMES = [['palantir', 'Communist Palantir'], ['masses', 'Masses'], ['apocalypse', 'Apocalypse'], ['light', 'Light'], ['commune', 'Paris Commune'], ['digger', 'Digger'], ['contrast', 'High contrast']];
+  function known(t) { return THEMES.some(function (x) { return x[0] === t; }) ? t : t === 'paper' ? 'commune' : t === 'full' || t === 'late' ? 'light' : 'palantir'; }
   (function () { var u = get(); if (!u.found && (!u.theme || known(u.theme) === u.theme)) return;
     delete u.found; if (u.theme) u.theme = known(u.theme); var s = JSON.stringify(u);
     try { localStorage.setItem(KEY, s); } catch (e) {}

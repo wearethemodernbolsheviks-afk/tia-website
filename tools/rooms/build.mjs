@@ -7,7 +7,7 @@ const js = (await build({ entryPoints: ['src/app.js'], bundle: true, minify: tru
 const css = (await build({ entryPoints: ['src/app.css'], bundle: true, minify: true, write: false, external: ['/assets/*'] })).outputFiles[0].text;
 const lic = '/* Council rooms, Technical Invariance Authority. MIT. Source: tools/rooms in the site repository. Contains ts-mls (MIT, Luka Jacobowitz), hpke-js (MIT, Ajitomi Daisuke), noble-curves and noble-hashes (MIT, Paul Miller), QR Code generator (MIT, Project Nayuki). */\n';
 const h = (s, a) => createHash(a || 'sha256').update(s).digest('base64'), v = (s) => createHash('sha256').update(s).digest('hex').slice(0, 10);
-const theme = "try{var u=JSON.parse(localStorage.getItem('tia-ui')||'{}').theme;document.documentElement.setAttribute('data-theme',/^(palantir|apocalypse|light|commune|digger|contrast)$/.test(u)?u:'masses')}catch(e){}";
+const theme = "try{var u=JSON.parse(localStorage.getItem('tia-ui')||'{}').theme;if(/^(masses|light|commune|digger|contrast)$/.test(u))document.documentElement.setAttribute('data-theme',u)}catch(e){}";
 const page = (head, csp, relay, tail) => `<!doctype html>
 <html lang="en"${relay ? ` data-relay="${relay}"` : ''}><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; ${csp}; img-src data: blob: 'self'; connect-src 'self' https: wss: http://localhost:* ws://localhost:* http://127.0.0.1:* ws://127.0.0.1:*; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="referrer" content="no-referrer"><title>Council rooms</title>
