@@ -130,9 +130,9 @@
   function close() { if (dlg) dlg.hidden = true; if (last && last.focus) last.focus(); }
 
   /* ---------- keyboard shortcuts ---------- */
-  var GO = { h: '/', a: '/archive/', t: '/atlas/', w: '/dispatches/#video', d: '/dispatches/', r: '/analysis/', s: '/shop/', l: '/lab/', c: '/calculators/', p: '/app/', f: '/archive/#trends', b: '/about/' };
+  var GO = { h: '/', a: '/archive/', t: '/atlas/', w: '/dispatches/#video', d: '/dispatches/', r: '/analysis/', l: '/lab/', c: '/calculators/', p: '/app/', f: '/archive/#trends', b: '/about/' };
   var KEYS = [['/', 'Search everything'], ['?', 'This panel'], ['g h', 'Home'], ['g a', 'Archive'], ['g t', 'Atlas'], ['g d', 'Dispatches and films'], ['g r', 'Analysis'], ['g l', 'Lab'], ['g f', 'Word trends'],
-    ['g c', 'Calculators'], ['g s', 'Shop'], ['g p', 'The app'], ['g b', 'About'], ['f', 'Focus mode, in a text'], ['Esc', 'Close']];
+    ['g c', 'Calculators'], ['g p', 'The app'], ['g b', 'About'], ['f', 'Focus mode, in a text'], ['Esc', 'Close']];
   var pend = 0;
   document.addEventListener('keydown', function (e) {
     var t = e.target, typing = t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));

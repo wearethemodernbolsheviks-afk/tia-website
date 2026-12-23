@@ -32,7 +32,7 @@ def body(facts, paths, basics, cap, stk, chk):
             _links([('Going to a protest', '/safety/', 'one sheet'), ('Keeping your group safe online', '/safety/digital/', 'guide'), ('Council rooms', '/rooms/', 'encrypted, run by vote'), ('Photo cleaner', '/safety/photos/', 'in your browser'), ('Samizdat press', '/press/', 'print at home')])
             + '<p class="mx-b"><a class="mx-go" href="/circle/">Start a study circle</a></p>', 'tradition', 'tradition')
     chapter('bands', 'What we make of it', 'Our own writing on the crisis, the war and the programme, and our films.',
-            _links([('Writing', '/dispatches/', 'Substack'), ('Films', '/dispatches/#video', 'YouTube'), ('Who we are', '/about/', 'About'), ('The Bolshevik cap', '/shop/', 'Shop')])
+            _links([('Writing', '/dispatches/', 'Substack'), ('Films', '/dispatches/#video', 'YouTube'), ('Who we are', '/about/', 'About')])
             + '<p class="mx-b"><a class="mx-go" href="/dispatches/">Read the latest</a></p>', 'tradition', 'tradition', ' mx-last')
 
     return f"""<div class="mx-home">

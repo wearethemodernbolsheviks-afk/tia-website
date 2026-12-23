@@ -19,7 +19,7 @@ RED, INK, MUTE, BG = (255, 42, 42), (241, 238, 234), (138, 128, 122), (10, 10, 1
 
 SECTION = {'archive': 'Archive', 'uprisings': 'Anatomy of an uprising', 'spectre': 'Spectre', 'atlas': 'Atlas', 'analysis': 'Analysis', 'lab': 'Lab',
            'circle': 'Study circles', 'plan': 'Planning', 'timeline': 'Timeline', 'dispatches': 'Dispatches', 'about': 'About', 'press': 'Press',
-           'librarian': 'Ask the archive', 'plates': 'Plates', 'make': 'Make history', 'shop': 'Shop', 'calculators': 'Calculators', 'arcade': 'Arcade',
+           'librarian': 'Ask the archive', 'plates': 'Plates', 'make': 'Make history', 'calculators': 'Calculators', 'arcade': 'Arcade',
            'experiments': 'Experiments', 'app': 'The app', 'share': 'Share', 'safety': 'Safety', 'strike': 'Strike map', 'unpaid': 'Unpaid labour',
            'labour': 'Labour', 'watch': 'Watch', 'toolkit': 'Toolkit', 'models': 'Models', 'futures': 'Futures'}
 SHARED = {'werke': ('Marx-Engels-Werke', 'The German originals, text by text', 'Archive'),

@@ -1759,7 +1759,7 @@ def build_home(authors, works, cols, nm=None):
   </section>
 
   <section class="dk-sec" id="posters">
-    {sec_head('V', 'Posters', 'Free to share. The Bolshevik cap is in the shop.', '#FF4FA3', ('Shop', '/shop/'))}
+    {sec_head('V', 'Posters', 'Free to share.', '#FF4FA3')}
       {poster_wall(full=False)}
   </section>
 
@@ -1875,7 +1875,7 @@ def build_search_index(authors, works, nm=None):
     for r in json.loads((ROOT / 'assets' / 'atlas_regions.json').read_text(encoding='utf-8')):
         out.append({'t': r['n'], 's': f"{r['y0']}–{'today' if r['y1'] >= 2026 else r['y1']}", 'y': str(r['y0']), 'u': '/atlas/#t-' + r['id'], 'c': r['c'], 'g': 'Territories'})
     for t, u in [('Archive · Index of Marxists', '/archive/'), ('Atlas', '/atlas/'), ('Dispatches and films', '/dispatches/'), ('Films', '/dispatches/#video'), ('Analysis: capital now', '/analysis/'), ('The map of capital', '/spectre/capital/'), ('Chokepoints', '/spectre/chokepoints/'), ('Class struggle monitor: strikes worldwide', '/spectre/strikes/'), ('The cybernetic plan', '/plan/'), ('Cybernetics, as one science', '/plan/theory/'), ('The galaxy', '/archive/galaxy/'),
-                 ('Council rooms: private group chat', '/rooms/'), ('How Council rooms work', '/rooms/how/'), ('Shop', '/shop/'), ('About', '/about/'), ('The app', '/app/'), ('Word trends', '/archive/#trends'), ('How much of your day is unpaid? Calculator', '/calculators/#unpaid'), ('Labour-time pricer', '/calculators/#labour'), ('Strike fund calculator', '/calculators/#strike'), ('Protest safety', '/safety/'), ('Receive a text shared offline', '/share/'), ('Anatomy of an uprising', '/uprisings/'), ('The Paris Commune, day by day', '/uprisings/paris-commune-1871/'), ('October 1917, hour by hour', '/uprisings/october-1917/'), ('The German Revolution, 1918–19', '/uprisings/german-revolution-1918/'), ('The occupation of the factories, 1920', '/uprisings/turin-1920/'), ('The Hungarian Republic of Councils, 1919', '/uprisings/hungary-1919/'), ('The Shanghai uprising, 1927', '/uprisings/shanghai-1927/'), ('The May Days in Barcelona, 1937', '/uprisings/barcelona-1937/'), ('The Hungarian workers\' councils, 1956', '/uprisings/hungary-1956/'), ('The cybernetic plan: labour vouchers and a planned economy', '/plan/'), ('Build a drone: TIA-3 camera drone', '/experiments/drone/'), ('Cybersyn: a planning network for co-ops', '/experiments/cybersyn/'), ('Borders through time: the USSR, China, France and more', '/atlas/borders/'), ('The map of capital: the 500 biggest US companies', '/spectre/capital/'), ('Chokepoints: where a strike ripples furthest', '/spectre/chokepoints/'), ('The class struggle monitor: strikes, unions, wages', '/spectre/strikes/'), ('Recursion: the world planned by its parts', '/plan/#world'), ('Translators\' choices: how Marx and Engels were put into English', '/archive/translation/'), ('Can a plan scale to billions? Test it', '/plan/#scale'), ('The galaxy: every paragraph by meaning', '/archive/galaxy/'), ('Posters', '/#posters'), ('The world revolution, imagined', '/atlas/#revolution'), ('German originals of Marx and Engels', WK_URL)]:
+                 ('Council rooms: private group chat', '/rooms/'), ('How Council rooms work', '/rooms/how/'), ('About', '/about/'), ('The app', '/app/'), ('Word trends', '/archive/#trends'), ('How much of your day is unpaid? Calculator', '/calculators/#unpaid'), ('Labour-time pricer', '/calculators/#labour'), ('Strike fund calculator', '/calculators/#strike'), ('Protest safety', '/safety/'), ('Receive a text shared offline', '/share/'), ('Anatomy of an uprising', '/uprisings/'), ('The Paris Commune, day by day', '/uprisings/paris-commune-1871/'), ('October 1917, hour by hour', '/uprisings/october-1917/'), ('The German Revolution, 1918–19', '/uprisings/german-revolution-1918/'), ('The occupation of the factories, 1920', '/uprisings/turin-1920/'), ('The Hungarian Republic of Councils, 1919', '/uprisings/hungary-1919/'), ('The Shanghai uprising, 1927', '/uprisings/shanghai-1927/'), ('The May Days in Barcelona, 1937', '/uprisings/barcelona-1937/'), ('The Hungarian workers\' councils, 1956', '/uprisings/hungary-1956/'), ('The cybernetic plan: labour vouchers and a planned economy', '/plan/'), ('Build a drone: TIA-3 camera drone', '/experiments/drone/'), ('Cybersyn: a planning network for co-ops', '/experiments/cybersyn/'), ('Borders through time: the USSR, China, France and more', '/atlas/borders/'), ('The map of capital: the 500 biggest US companies', '/spectre/capital/'), ('Chokepoints: where a strike ripples furthest', '/spectre/chokepoints/'), ('The class struggle monitor: strikes, unions, wages', '/spectre/strikes/'), ('Recursion: the world planned by its parts', '/plan/#world'), ('Translators\' choices: how Marx and Engels were put into English', '/archive/translation/'), ('Can a plan scale to billions? Test it', '/plan/#scale'), ('The galaxy: every paragraph by meaning', '/archive/galaxy/'), ('Posters', '/#posters'), ('The world revolution, imagined', '/atlas/#revolution'), ('German originals of Marx and Engels', WK_URL)]:
         out.append({'t': t, 's': '', 'y': '', 'u': u, 'c': RED, 'g': 'Pages'})
     for t, s, u in [('Masses theme', 'Setting', '#do-theme-masses'), ('Communist Palantir theme', 'Setting', '#do-theme-palantir'), ('Apocalypse theme', 'Setting', '#do-theme-apocalypse'), ('Light theme', 'Setting', '#do-theme-light'), ('Paris Commune theme', 'Setting', '#do-theme-commune'), ('Digger theme', 'Setting', '#do-theme-digger'),
                     ('High contrast theme', 'Setting', '#do-theme-contrast'), ('Display and language', 'Setting', '#do-settings')] + \
@@ -1886,7 +1886,7 @@ def build_search_index(authors, works, nm=None):
 
 
 def build_sitemap(authors, works, cols, ws=(), nm=None):
-    urls = ['/', '/archive/translation/', '/archive/', '/atlas/', '/dispatches/', '/analysis/', '/shop/', '/about/', '/app/', '/calculators/', '/safety/', '/uprisings/', '/uprisings/paris-commune-1871/', '/uprisings/october-1917/', '/uprisings/german-revolution-1918/', '/uprisings/turin-1920/', '/uprisings/hungary-1919/', '/uprisings/shanghai-1927/', '/uprisings/barcelona-1937/', '/uprisings/hungary-1956/', '/plan/', '/archive/galaxy/', '/atlas/borders/', '/spectre/capital/', '/spectre/chokepoints/', '/spectre/strikes/']
+    urls = ['/', '/archive/translation/', '/archive/', '/atlas/', '/dispatches/', '/analysis/', '/about/', '/app/', '/calculators/', '/safety/', '/uprisings/', '/uprisings/paris-commune-1871/', '/uprisings/october-1917/', '/uprisings/german-revolution-1918/', '/uprisings/turin-1920/', '/uprisings/hungary-1919/', '/uprisings/shanghai-1927/', '/uprisings/barcelona-1937/', '/uprisings/hungary-1956/', '/plan/', '/archive/galaxy/', '/atlas/borders/', '/spectre/capital/', '/spectre/chokepoints/', '/spectre/strikes/']
     urls += [a['url'] for a in authors]
     urls += [a['url'] + 'works/' for a in authors if a.get('bib')]
     urls += [w['path'] for w in sorted(works.values(), key=lambda w: w['id']) if w['kind'] == 'hosted']
@@ -5146,174 +5146,6 @@ def build_onthisday(authors, byslug):
     return total
 
 
-# (sku, type, image, alt, name, from-price, size prices) — tee prices and sizes as on the Fourthwall shop
-SHOP_TEES = [('tee-02', 'tee_storm_serpent.webp', 'Storm Heaven tee: a statue wrestling a serpent under the emblem', 'Storm Heaven!', 24.40, '{"S":24.4,"M":24.4,"L":24.4,"XL":24.4,"2XL":26.4,"3XL":28.4,"4XL":30.4}'),
-             ('tee-03', 'tee_forge.webp', 'Builder of the Future tee: a statue carving itself with a hammer under the emblem', 'Builder of the Future.', 24.40, '{"S":24.4,"M":24.4,"L":24.4,"XL":24.4,"2XL":26.4,"3XL":28.4,"4XL":30.4}'),
-             ('tee-04', 'tee_red_earth.webp', 'The Spectre of Communism tee: a stone head rising behind a red planet', 'The Spectre of Communism', 28.45, '{"S":28.45,"M":28.45,"L":28.45,"XL":28.45,"2XL":30.45,"3XL":32.45,"4XL":34.45}'),
-             ('tee-05', 'tee_lenin_moon.webp', 'Lenin, the red Moon in the Sky tee: a Lenin head rising like the moon over apartment blocks', 'Lenin, the red Moon in the Sky', 24.40, '{"S":24.4,"M":24.4,"L":24.4,"XL":24.4,"2XL":26.4,"3XL":28.4,"4XL":30.4}')]
-SHOP_CAP = ('cap', 'cap_bolshevik.webp', 'The Bolshevik: a black cap with the hammer and sickle embroidered in red inside a wheat wreath, black ornament all over, and THE BOLSHEVIK on the side', 'The Bolshevik')
-SHOP_CAP_TEXT = ('A black cap built like a banner. The front carries the hammer and sickle in raised red embroidery, rising out of a sunburst inside a wreath of wheat. Around it, black-on-black embroidery covers the crown and brim in ornament you only see up close: diamonds, scrolls and borders, like the carved stone of a workers’ palace. A twisted black rope crosses the front above the brim, and “THE BOLSHEVIK” runs in red down the side.', 'Quiet from across the street, unmistakable up close.')
-SHOP_ONLY = {'cap'}
-SHOP_LINKS = {'cap': 'https://amadeus-mir-shop.fourthwall.com/products/the-bolshevik'}   # sold straight from its Fourthwall page until it has variant IDs here   # what the shop shows for now: the Bolshevik cap alone
-SHOP_PRINTS = [('print-05', 'p_mon_lenin_head.webp', 'Monumental: a giant red Lenin head with a father and children', 'The Head'),
-               ('print-03', 'p_mon_motherland_flags.webp', 'Monumental: the Motherland Calls between rows of red flags', 'The Motherland Calls'),
-               ('print-01', 'p_mon_moon.webp', 'Monumental: a Lenin moon over the city', 'Lenin Moon'),
-               ('print-07', 'p_mon_worker_kolkhoz.webp', 'Monumental: Worker and Kolkhoz Woman', 'Worker and Kolkhoz Woman'),
-               ('print-15', 'p_rom_romantics.webp', 'Make more Romantics: a red flag among bougainvillea', 'Make More Romantics'),
-               ('print-16', 'p_audit_no_country.webp', 'The Audit: 195 borders, 1 class, over a red world map', '195 Borders. 1 Class.'),
-               ('print-18', 'p_raise_it_higher.webp', 'Raise it higher: two workers raising a red flag', 'Raise It Higher'),
-               ('print-11', 'p_hp_napoleon.webp', 'Historically progressive: Napoleon at Arcole', 'Arcole'),
-               ('print-20', 'p_min_marx.webp', 'Karl Marx, a red bust on black', 'Karl Marx'),
-               ('print-21', 'p_min_luxemburg.webp', 'Rosa Luxemburg, a red bust on black', 'Rosa Luxemburg')]
-SHOP_PRICE = 15
-SHOP_FLAG = ('flag', 'flag_ipr.webp', 'A red flag with the pulsar map in black', 'The Flag of the International Proletarian Republic')
-SHOP_CSS = """
-.sh-desc { max-width: 40em; margin-top: 8px; } .sh-desc p { font-family: var(--serif) !important; font-size: 19px; line-height: 1.6; text-transform: none; letter-spacing: 0; } .prod .add[disabled] { opacity: 0.55; cursor: default; }
-.sh-all { display: flex; flex-direction: column; gap: 18px; }
-@media (max-width: 640px) { .sh-all .sh-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } .prod.fw .nm { font-size: 16px; } .prod.fw .pr { font-size: 13px; } .prod.fw .add { min-height: 40px; font-size: 12px; letter-spacing: 0.1em; } }
-.sh-h { margin: 26px 0 0; font-family: var(--mono); font-weight: 500; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mute); }
-.prod.fw { background: none; border: 0; gap: 0; }
-.prod.fw .ph { margin: 0; aspect-ratio: 1; border: 0; border-radius: 4px; background: #F2F2F2; }
-.prod.fw .ph img { object-fit: cover; }
-.prod.fw.fit .ph img { object-fit: contain; padding: 6%; box-sizing: border-box; background: none; }
-.prod.fw[data-sku="cap"] .ph { background: #050505; }
-.prod.fw[data-type="print"] .ph { aspect-ratio: 4 / 5; }
-.prod.fw[data-type="print"] .ph img { object-fit: contain; padding: 7%; box-sizing: border-box; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35)); }
-.prod.fw .bd { padding: 14px 2px 6px; gap: 2px; }
-.prod.fw .nm { font-family: var(--font); font-weight: 600; font-size: 19px; letter-spacing: 0.01em; text-transform: none; color: #FFFFFF; }
-.prod.fw .pr { margin-top: 2px; padding-top: 0; font-family: var(--mono); font-weight: 500; font-size: 15px; color: var(--mute); }
-.prod.fw .add { clip-path: none; border-radius: 3px; }
-.sh-bar { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 22px; }
-#shop-status { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #F2C14E; }
-#shop-status .dot { display: inline-block; width: 8px; height: 8px; background: currentColor; transform: rotate(45deg); }
-#cart-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 20px; border: 1px solid var(--red); font-weight: 600; font-size: 14px; letter-spacing: 0.18em; text-transform: uppercase; }
-.sh-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 20px; }
-.prod { display: flex; flex-direction: column; }
-.prod[hidden] { display: none; }
-.prod .ph { position: relative; aspect-ratio: 4 / 5; overflow: hidden; margin: 18px 18px 0; border: 1px solid var(--c); }
-.prod .ph img { width: 100%; height: 100%; object-fit: cover; transition: transform 300ms ease; }
-.prod.capi .ph img { object-fit: contain; padding: 8%; box-sizing: border-box; background: #120404; }
-.prod:hover .ph img { transform: scale(1.03); }
-.pid { position: absolute; top: 8px; left: 8px; padding: 2px 8px; background: #000000; font-weight: 600; font-size: 11px; letter-spacing: 0.14em; color: var(--c); }
-.bd { padding: 14px 18px 20px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
-.cat { font-weight: 600; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--c); }
-.nm { font-weight: 700; font-size: 21px; line-height: 1.15; letter-spacing: 0.04em; text-transform: uppercase; }
-.pr { margin-top: auto; padding-top: 6px; font-weight: 700; font-size: 22px; }
-.add { margin-top: 10px; min-height: 46px; border: 0; background: var(--red); color: #000000; font-family: var(--font); font-weight: 700; font-size: 14px; letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer; clip-path: var(--step); }
-.add:hover { background: #FFFFFF; }
-.add.ok { background: #34CFB0; }
-.add.soon, .add:disabled { background: var(--slab); color: var(--dim); cursor: default; }
-.sizes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-.sizes[hidden] { display: none; }
-.sz { flex: 1 0 auto; min-height: 40px; padding: 0 10px; border: 1px solid var(--line); background: #000000; color: var(--red); font-family: var(--font); font-weight: 600; font-size: 13px; letter-spacing: 0.1em; cursor: pointer; }
-.cart-count { color: #FFFFFF; }
-.cart-ov { position: fixed; inset: 0; z-index: 96; background: rgba(0, 0, 0, 0.7); opacity: 0; transition: opacity 200ms ease; }
-.cart-ov.in { opacity: 1; }
-.cart-dr { position: fixed; top: 0; right: 0; bottom: 0; z-index: 97; width: min(440px, 100vw); box-sizing: border-box; display: flex; flex-direction: column; background: var(--panel); color: var(--red); border-left: 2px solid var(--red); box-shadow: -20px 0 60px #000000; transform: translateX(100%); transition: transform 220ms ease; font-family: var(--font); }
-.cart-dr.in { transform: none; }
-.cart-dr[hidden], .cart-ov[hidden] { display: none; }
-.cart-h { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--line); font-weight: 700; font-size: 16px; letter-spacing: 0.18em; }
-.cart-h b { color: #FFFFFF; }
-.cart-x { width: 44px; height: 44px; border: 1px solid var(--line); background: transparent; color: var(--red); font-size: 24px; line-height: 1; cursor: pointer; }
-.cart-l { list-style: none; margin: 0; padding: 0 20px; overflow-y: auto; flex: 1; }
-.cart-l li { display: flex; gap: 12px; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid var(--faint); }
-.cart-l img { flex: 0 0 64px; width: 64px; height: 64px; object-fit: cover; }
-.cart-l li > b { font-size: 16px; }
-.cart-l li.cart-empty { display: block; padding: 28px 0; color: var(--dim); border: 0; }
-.ci { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-.cn { font-weight: 700; font-size: 16px; line-height: 1.25; text-transform: uppercase; letter-spacing: 0.04em; }
-.cs { font-size: 13px; letter-spacing: 0.1em; color: var(--dim); }
-.cq { display: flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 15px; }
-.cq button { min-width: 34px; height: 34px; border: 1px solid var(--line); background: #000000; color: var(--red); font-size: 16px; cursor: pointer; }
-.cq .rm { margin-left: auto; min-width: 0; border: 0; background: none; color: var(--dim); font-size: 12px; letter-spacing: 0.14em; }
-.cart-f { padding: 18px 20px 22px; border-top: 1px solid var(--line); }
-.cart-t { display: flex; justify-content: space-between; align-items: baseline; font-weight: 600; font-size: 15px; letter-spacing: 0.16em; }
-.cart-t b { font-size: 24px; }
-.cart-note { margin: 8px 0 0; font-size: 14px; color: var(--dim); }
-.cart-go { width: 100%; margin-top: 14px; min-height: 52px; border: 0; background: var(--red); color: #000000; font-family: var(--font); font-weight: 700; font-size: 16px; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; clip-path: var(--step); }
-.cart-go:hover { background: #FFFFFF; }
-.cart-go:disabled { opacity: 0.45; cursor: default; }
-.cart-msg { margin: 10px 0 0; min-height: 1em; font-size: 15px; line-height: 1.5; color: #F2C14E; }
-.cart-msg a { color: var(--red); }
-.cart-toast { position: fixed; left: 50%; bottom: 28px; z-index: 98; max-width: calc(100vw - 40px); box-sizing: border-box; display: flex; gap: 14px; align-items: center; padding: 12px 18px; background: var(--panel); border: 1px solid #34CFB0; font-weight: 600; font-size: 14px; letter-spacing: 0.12em; color: var(--red); transform: translate(-50%, 180%); transition: transform 250ms ease; }
-.cart-toast.in { transform: translate(-50%, 0); }
-.cart-toast button { border: 0; background: none; color: #34CFB0; font: inherit; letter-spacing: 0.14em; white-space: nowrap; cursor: pointer; }
-@media (prefers-reduced-motion: reduce) { .cart-dr, .cart-ov, .cart-toast { transition: none; } }
-"""
-
-
-def shop_card(sku, typ, img, alt, name, price, prices=None, contain=False, soon=False):
-    pr = f'From ${price:.2f}' if prices else f'${price:.0f}'
-    dp = f" data-prices='{prices}'" if prices else ''
-    btn = 'Choose size' if typ == 'tee' else 'Add to cart'
-    link = SHOP_LINKS.get(sku)
-    act = (f'<a class="add" href="{link}" target="_blank" rel="noopener">Buy on Fourthwall ↗</a>' if soon and link else
-           '<button type="button" class="add" disabled aria-disabled="true">Coming soon</button>' if soon else f'<button type="button" class="add">{btn}</button>')
-    return (f'<div class="prod fw{" fit" if contain else ""}"{" data-ext" if soon and link else ""}{"" if soon else f" data-sku={chr(34)}{sku}{chr(34)} data-type={chr(34)}{typ}{chr(34)}"}{dp}>'
-            f'<div class="ph"><img loading="lazy" decoding="async" src="/assets/{img}?v={_v("assets/" + img)}" alt="{attr(alt)}"></div>'
-            f'<div class="bd"><span class="nm">{esc(name)}</span><span class="pr">{pr}</span>{act}</div></div>')
-
-
-def shop_ready():
-    """The SKUs that can actually be bought: those with Fourthwall variant IDs, or a slug once the storefront token is set.
-    Items without them stay off the page until they are added to the Fourthwall shop."""
-    try:
-        cfg = json.loads((ROOT / 'shop' / 'fourthwall.json').read_text(encoding='utf-8'))
-    except Exception:
-        return set()
-    tok = bool(cfg.get('storefrontToken'))
-    return {k for k, v in (cfg.get('products') or {}).items() if any((v.get('variants') or {}).values()) or (tok and v.get('slug'))}
-
-
-def shop_cards(home=False):
-    ok = shop_ready()
-    show = lambda k: k in ok and k in SHOP_ONLY
-    groups = [('T-shirts', [shop_card(k, 'tee', i, a, n, p, ps, True) for k, i, a, n, p, ps in SHOP_TEES if show(k)]),
-              ('Prints · A3', [shop_card(k, 'print', i, a, n, SHOP_PRICE) for k, i, a, n in SHOP_PRINTS if show(k)]),
-              ('Headwear', [shop_card(SHOP_CAP[0], 'cap', SHOP_CAP[1], SHOP_CAP[2], SHOP_CAP[3], SHOP_PRICE, contain=True, soon=SHOP_CAP[0] not in ok)] if SHOP_CAP[0] in SHOP_ONLY else []),
-              ('Flags · 3 × 5 ft', [shop_card(SHOP_FLAG[0], 'flag', SHOP_FLAG[1], SHOP_FLAG[2], SHOP_FLAG[3], SHOP_PRICE)] if show(SHOP_FLAG[0]) else [])]
-    return ''.join(f'<h3 class="sh-h">{h}</h3><div class="sh-grid">{"".join(c)}</div>' for h, c in groups if c)
-
-
-def shop_line():
-    """What is on sale, in words, from what can actually be bought."""
-    ok = shop_ready()
-    if SHOP_ONLY == {'cap'}:
-        return f'The Bolshevik, a black embroidered cap, ${SHOP_PRICE}, ' + 'made to order by Fourthwall.'
-    nw = {1: 'One', 2: 'Two', 3: 'Three', 4: 'Four', 5: 'Five', 6: 'Six', 7: 'Seven', 8: 'Eight', 9: 'Nine', 10: 'Ten'}
-    n = lambda k, one, many: (f'{nw.get(k, k)} {one if k == 1 else many}') if k else ''
-    parts = [n(sum(t[0] in ok for t in SHOP_TEES), 'T-shirt', 'T-shirts'), n(sum(t[0] in ok for t in SHOP_PRINTS), 'poster as an A3 print', 'posters as A3 prints'),
-             'the emblem cap' if SHOP_CAP[0] in ok else '', 'the Flag of the International Proletarian Republic' if SHOP_FLAG[0] in ok else '']
-    parts = [p for p in parts if p]
-    if not parts:
-        return 'The store is opening soon.'
-    words = parts[0] if len(parts) == 1 else ', '.join(parts[:-1]) + ' and ' + parts[-1]
-    return words[0].upper() + words[1:] + ', made to order by Fourthwall. More is on the way.'
-
-
-def build_shop():
-    body = f"""<div class="dk-main">
-  <section class="dk-hero">
-    <p class="dk-kick" style="color: #FF8C42">{dm('#FF8C42')}VI · Shop{dm('#FF8C42')}</p>
-    <h1 class="dk-h1">Shop</h1>
-    <p class="dk-lede">{shop_line()}</p>
-    {'<div class="sh-bar"><span style="color: #34CFB0"><span class="dot"></span>Open · sold on Fourthwall</span></div>' if SHOP_ONLY == {'cap'} else '<div class="sh-bar"><span id="shop-status"><span class="dot"></span>Store opening soon</span><a href="#cart" id="cart-btn" aria-haspopup="dialog">Cart · <span class="cart-count">0</span></a></div>'}
-  </section>
-  <section class="dk-sec">
-    {sec_head('I', 'The Bolshevik', 'Checkout, shipping and tax are handled by Fourthwall.', '#FF8C42')}
-    <div class="sh-all">
-{shop_cards()}
-    </div>
-    <div class="ab-prose sh-desc"><p>{esc(SHOP_CAP_TEXT[0])}</p><p><b>{esc(SHOP_CAP_TEXT[1])}</b></p></div>
-  </section>
-</div>"""
-    out = page('Shop · Technical Invariance Authority',
-               shop_line().replace(' More is on the way.', ''),
-               '/shop/', body, css=SHOP_CSS, script=False, active='Shop',
-               scripts=f'<script src="/assets/shop.js?v={_v("assets/shop.js")}" defer></script>\n')
-    (ROOT / 'shop' / 'index.html').write_text(out, encoding='utf-8')
-
-
 ATLAS_CSS = """
 .at-home { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 40px; align-items: center; }
 .at-globe { position: relative; width: 100%; max-width: 640px; margin: 0 auto; aspect-ratio: 1; }
@@ -5728,7 +5560,7 @@ def main():
     build_plates()
     (ROOT / 'assets' / 'plates' / 'map.json').write_text(json.dumps({'paths': sheet.HERO_MAP, 'plates': {k: [n, t] for k, (n, t, _) in sheet._PC.items()}},
                                                                  ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
-    build_shop()
+    redirect_stub('/shop/', '/', 'Technical Invariance Authority')   # the shop is gone; old links land on the home page
     print(f'  on this day: {build_onthisday(authors, byslug):,} dated items')
     build_catalogue_json(authors, byslug, works, cols, nm)
     nb = build_bibliography_json(authors)
