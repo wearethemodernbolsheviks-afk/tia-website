@@ -4,6 +4,7 @@
    Land and country shapes: Natural Earth (public domain). */
 (function () {
   'use strict';
+  var AC = document.documentElement.hasAttribute('data-mass') ? '150,104,255' : '255,42,42';   // the land and the glow take the look's accent
   var boxes = document.querySelectorAll('[data-atlas]');
   if (!boxes.length) return;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -128,13 +129,13 @@
       var end = Math.max(0, Math.min(1, (e - (REV_END - 3)) / 3));
       // the sea warms as the world turns red
       if (end > 0) {
-        ctx.fillStyle = 'rgba(255,42,42,' + (0.10 * end).toFixed(3) + ')'; ctx.beginPath(); if (flat) ctx.rect(0, 0, W, H); else ctx.arc(cx, cy, R, 0, 7); ctx.fill();
+        ctx.fillStyle = 'rgba(' + AC + ',' + (0.10 * end).toFixed(3) + ')'; ctx.beginPath(); if (flat) ctx.rect(0, 0, W, H); else ctx.arc(cx, cy, R, 0, 7); ctx.fill();
       }
       for (var i = 0; i < LAND.length; i++) {
         var p = pr(LAND[i][0], LAND[i][1]);
         if (p[2] <= 0) continue;
         var dt = e - rev.ta[i];
-        if (dt < 0) { ctx.fillStyle = 'rgba(255,42,42,' + (hero ? 0.22 + 0.4 * p[2] : 0.08 + 0.14 * p[2]).toFixed(2) + ')'; hex(p[0], p[1], s * 0.8); }
+        if (dt < 0) { ctx.fillStyle = 'rgba(' + AC + ',' + (hero ? 0.22 + 0.4 * p[2] : 0.08 + 0.14 * p[2]).toFixed(2) + ')'; hex(p[0], p[1], s * 0.8); }
         else if (dt < 0.7) { ctx.fillStyle = 'rgba(255,244,230,' + (0.5 + 0.5 * p[2]).toFixed(2) + ')'; hex(p[0], p[1], s * (1.5 - dt * 0.6)); }
         else { ctx.fillStyle = 'rgba(255,' + Math.round(42 + 40 * end) + ',' + Math.round(42 + 10 * end) + ',' + (0.55 + 0.45 * p[2]).toFixed(2) + ')'; hex(p[0], p[1], s * 1.08); }
       }
@@ -165,7 +166,7 @@
       });
       if (end > 0 && !flat) {
         var gl = ctx.createRadialGradient(cx, cy, R * 0.82, cx, cy, R + 5);
-        gl.addColorStop(0, 'rgba(255,42,42,0)'); gl.addColorStop(1, 'rgba(255,42,42,' + (0.6 * end).toFixed(2) + ')');
+        gl.addColorStop(0, 'rgba(' + AC + ',0)'); gl.addColorStop(1, 'rgba(' + AC + ',' + (0.6 * end).toFixed(2) + ')');
         ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(cx, cy, R + 5, 0, 7); ctx.fill();
         ctx.strokeStyle = 'rgba(255,120,90,' + (0.9 * end).toFixed(2) + ')'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, cy, R + 1, 0, 7); ctx.stroke();
       }
@@ -183,19 +184,19 @@
       var cx = V.cx, cy = V.cy;
       ctx.save();
       if (flat) {
-        ctx.fillStyle = 'rgba(255,42,42,0.035)'; ctx.fillRect(0, 0, W, H);
-        ctx.strokeStyle = 'rgba(255,42,42,0.12)'; ctx.lineWidth = 1; ctx.beginPath();
+        ctx.fillStyle = 'rgba(' + AC + ',0.035)'; ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = 'rgba(' + AC + ',0.12)'; ctx.lineWidth = 1; ctx.beginPath();
         for (var gl = -180; gl <= 180; gl += 30) { var gx = pr(gl * rad, 0)[0]; ctx.moveTo(gx, 0); ctx.lineTo(gx, H); }
         for (var gp = -60; gp <= 75; gp += 15) { var gy = pr(V.l0, gp * rad)[1]; ctx.moveTo(0, gy); ctx.lineTo(W, gy); }
         ctx.stroke();
-        ctx.strokeStyle = 'rgba(255,42,42,0.5)'; ctx.strokeRect(0.5, 0.5, W - 1, H - 1);
+        ctx.strokeStyle = 'rgba(' + AC + ',0.5)'; ctx.strokeRect(0.5, 0.5, W - 1, H - 1);
       } else {
       if (Z > 1.01) { ctx.beginPath(); ctx.arc(cx, cy, R0 + 4, 0, 7); ctx.clip(); }
       var g = ctx.createRadialGradient(cx - R * 0.3, cy - R * 0.3, R * 0.1, cx, cy, R);
-      g.addColorStop(0, hero ? 'rgba(255,42,42,0.05)' : 'rgba(255,42,42,0.10)'); g.addColorStop(1, 'rgba(255,42,42,0.01)');
+      g.addColorStop(0, hero ? 'rgba(' + AC + ',0.05)' : 'rgba(' + AC + ',0.10)'); g.addColorStop(1, 'rgba(' + AC + ',0.01)');
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill();
-      ctx.strokeStyle = 'rgba(255,42,42,0.55)'; ctx.lineWidth = 1.2; ctx.stroke();
-      ctx.beginPath(); ctx.arc(cx, cy, R + 4, 0, 7); ctx.strokeStyle = 'rgba(255,42,42,0.25)'; ctx.stroke();
+      ctx.strokeStyle = 'rgba(' + AC + ',0.55)'; ctx.lineWidth = 1.2; ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx, cy, R + 4, 0, 7); ctx.strokeStyle = 'rgba(' + AC + ',0.25)'; ctx.stroke();
       }
       if (revShown) { drawRev(t); ctx.restore(); return; }
       var s = Math.max(1.1, R0 / 170 * Math.pow(Z, 0.55));
@@ -206,7 +207,7 @@
         if (hide[i]) continue;
         var p = pr(LAND[i][0], LAND[i][1]);
         if (p[2] <= 0) continue;
-        ctx.fillStyle = 'rgba(255,42,42,' + (0.2 + 0.6 * p[2]).toFixed(2) + ')';
+        ctx.fillStyle = 'rgba(' + AC + ',' + (0.2 + 0.6 * p[2]).toFixed(2) + ')';
         hex(p[0], p[1], s * (0.75 + 0.35 * p[2]));
       }
       // territories
@@ -330,7 +331,7 @@
         }
       }
       ctx.restore();
-      if (Z > 1.01 && !flat) { ctx.beginPath(); ctx.arc(cx, cy, R0 + 4, 0, 7); ctx.strokeStyle = 'rgba(255,42,42,0.6)'; ctx.lineWidth = 1.5; ctx.stroke(); }
+      if (Z > 1.01 && !flat) { ctx.beginPath(); ctx.arc(cx, cy, R0 + 4, 0, 7); ctx.strokeStyle = 'rgba(' + AC + ',0.6)'; ctx.lineWidth = 1.5; ctx.stroke(); }
     }
     function near(x, y, r) {
       return proj.filter(function (p) { var dx = p.x - x, dy = p.y - y; return dx * dx + dy * dy < r * r; })

@@ -32,11 +32,11 @@ html[data-theme="palantir"] :is(.s-big, .s-hm b, .s-ro b) { text-shadow: 0 0 1px
 
 /* ---------------------------------------------------------------- 6. the opening titles (first visit to the home page) */
 .cine-intro { position: fixed; inset: 0; z-index: 2147483645; background: #000; display: grid; place-items: center; cursor: pointer; overflow: hidden; }
-.cine-intro::before { content: ""; position: absolute; left: 0; right: 0; height: 2px; top: 0; background: #FF2A2A; box-shadow: 0 0 22px 6px rgba(255,42,42,.6); animation: in-scan 1.1s cubic-bezier(.6,0,.3,1) .15s both; }
+.cine-intro::before { content: ""; position: absolute; left: 0; right: 0; height: 2px; top: 0; background: var(--red); box-shadow: 0 0 22px 6px color-mix(in srgb, var(--red) 60%, transparent); animation: in-scan 1.1s cubic-bezier(.6,0,.3,1) .15s both; }
 .cine-intro .ci { display: grid; justify-items: center; gap: 26px; text-align: center; }
-.cine-intro img { width: 120px; height: auto; opacity: 0; filter: drop-shadow(0 0 18px rgba(255,42,42,.7)); animation: in-emblem .9s ease-out 1.05s both; }
+.cine-intro img { width: 120px; height: auto; opacity: 0; filter: drop-shadow(0 0 18px color-mix(in srgb, var(--red) 70%, transparent)); animation: in-emblem .9s ease-out 1.05s both; }
 .cine-intro h2 { margin: 0; font: 400 clamp(22px, 4.4vw, 56px)/1.05 Monogrid, var(--mono), monospace; color: #F1EEEA; letter-spacing: .02em; min-height: 1.1em; }
-.cine-intro h2 em { font-style: normal; color: #FF2A2A; }
+.cine-intro h2 em { font-style: normal; color: var(--red); }
 .cine-intro p { margin: 0; font: 400 11px/1 var(--mono, monospace); letter-spacing: .3em; text-transform: uppercase; color: rgba(241,238,234,.55); opacity: 0; animation: in-fade .6s ease 2.2s both; }
 .cine-intro.out { animation: in-out .55s cubic-bezier(.6,0,.2,1) forwards; }
 @keyframes in-scan { from { top: 0; } to { top: 100%; } }
@@ -54,14 +54,14 @@ html[data-theme="palantir"] :is(.s-big, .s-hm b, .s-ro b) { text-shadow: 0 0 1px
 .s-corr .cw { position: absolute; left: 50%; top: 46%; transform-style: preserve-3d; }
 .s-corr .cc { position: absolute; width: 300px; height: 380px; margin: -190px 0 0 -150px; background: #000 center / cover no-repeat; border: 1px solid rgba(241,238,234,.25); cursor: pointer; backface-visibility: hidden; will-change: transform, opacity; }
 .s-corr .cc span { position: absolute; left: 10px; bottom: 9px; font: 400 10px/1.3 var(--mono, monospace); letter-spacing: .12em; text-transform: uppercase; color: #F1EEEA; text-shadow: 0 0 6px #000; }
-.s-corr .cc span b { color: #FF2A2A; font-weight: 400; margin-right: 6px; }
-.s-corr .cc:hover { border-color: #FF2A2A; box-shadow: 0 0 30px -4px rgba(255,42,42,.6); }
+.s-corr .cc span b { color: var(--red); font-weight: 400; margin-right: 6px; }
+.s-corr .cc:hover { border-color: var(--red); box-shadow: 0 0 30px -4px color-mix(in srgb, var(--red) 60%, transparent); }
 .s-corr .hint { position: absolute; left: 16px; bottom: 14px; font: 400 10px/1 var(--mono, monospace); letter-spacing: .16em; text-transform: uppercase; color: rgba(241,238,234,.55); }
 
 /* ---------------------------------------------------------------- 8. writers set into their plates: one composed picture per card */
 html[data-theme="palantir"][data-plx] .s-card .s-plx-au { height: 100%; opacity: .62; -webkit-mask-image: linear-gradient(180deg, #000 30%, transparent 92%); mask-image: linear-gradient(180deg, #000 30%, transparent 92%); }
 html[data-theme="palantir"][data-plx] .s-card img.s-lit { mix-blend-mode: screen; filter: contrast(1.15) brightness(1.1); position: relative; }
-html[data-theme="palantir"][data-plx] .s-card:hover img.s-lit { filter: contrast(1.2) brightness(1.3) drop-shadow(0 0 14px rgba(255,42,42,.5)); }
+html[data-theme="palantir"][data-plx] .s-card:hover img.s-lit { filter: contrast(1.2) brightness(1.3) drop-shadow(0 0 14px color-mix(in srgb, var(--red) 50%, transparent)); }
 
 @media (prefers-reduced-motion: reduce) {
   html :is(.s-big, .s-hm b, .s-ro b) { animation: none !important; }

@@ -165,13 +165,13 @@ html[data-read="paper"] .toc-m { background: #FBF6F3; border-color: #D8C3BB; col
 /* a book page: the text in a serif, ivory on black, at a comfortable measure */
 :root { --rd-size: 20px; }
 .text { max-width: 700px; font-family: var(--serif, Georgia, serif); font-weight: 400; line-height: 1.72; color: var(--ink, #EDE6DC); }
-.text h2 { font-family: var(--font); color: var(--hc, #FFFFFF); text-shadow: 0 0 22px rgba(255, 42, 42, 0.35); }
+.text h2 { font-family: var(--font); color: var(--hc, #FFFFFF); text-shadow: 0 0 22px color-mix(in srgb, var(--red) 35%, transparent); }
 .text h3 { font-family: var(--font); color: var(--hc, #FFFFFF); }
 .text .pl { font-family: var(--mono, monospace); font-weight: 500; }
 .text .cap, .text .sig { font-family: var(--font); color: var(--mute, #ABA097); }
 .text .fn, .text .tn { color: var(--mute, #ABA097); }
 .text sup.fr a { color: var(--red); border-bottom: 0; font-family: var(--mono, monospace); font-size: 0.75em; padding: 0 2px; }
-.text sup.fr a:hover { color: #FFFFFF; background: rgba(255, 42, 42, 0.2); }
+.text sup.fr a:hover { color: #FFFFFF; background: color-mix(in srgb, var(--red) 20%, transparent); }
 .rd-sub, .rd-by { font-family: var(--serif, Georgia, serif); font-weight: 400; color: var(--mute, #ABA097); }
 .rd-ed { font-family: var(--serif, Georgia, serif); font-weight: 400; color: var(--mute, #ABA097); }
 .rd-ib { color: var(--ink, #EDE6DC); }

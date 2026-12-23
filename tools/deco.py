@@ -796,6 +796,17 @@ def remap(s):
     return s
 
 
+def reds(s):
+    """The accent as var(--red), so a look can change it: for CSS text and for style attributes, not for scripts or SVG attributes."""
+    s = re.sub(r'(?<!--red: )(?<!--red:)(?<!%23)#FF2A2A\b', 'var(--red)', s, flags=re.I)
+    s = re.sub(r'#FF6B5E\b', 'var(--red2, #FF6B5E)', re.sub(r'(?<!--dim: )#D9605A\b', 'var(--dim, #D9605A)', s, flags=re.I), flags=re.I)
+    return re.sub(r'rgba?\(\s*255\s*,\s*42\s*,\s*42\s*,\s*([\d.]+)\s*\)', lambda m: f'color-mix(in srgb, var(--red) {float(m.group(1)) * 100:g}%, transparent)', s)
+
+
+def red_attrs(s):
+    return re.sub(r' style="[^"]*"', lambda m: reds(m.group(0)), re.sub(r'(?s)<style[^>]*>.*?</style>', lambda m: reds(m.group(0)), s))
+
+
 # ---------------------------------------------------------------- the pulsar map
 # after the map on the Pioneer plaques: lines from the Sun to fourteen pulsars, each line's length its distance,
 # the ticks along it the pulsar's period written in binary; the long horizontal line runs to the centre of the galaxy

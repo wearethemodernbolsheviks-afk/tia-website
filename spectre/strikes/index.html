@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://invariancetech.info/spectre/strikes/">
 <link rel="preload" as="image" href="/assets/plates/graded/drone-sickle.webp" fetchpriority="high">
 <meta name="theme-color" content="#000000">
-<script>try{var m=document.cookie.match(/(?:^|; )tia-ui=([^;]*)/),u=JSON.parse(localStorage.getItem('tia-ui')||(m?decodeURIComponent(m[1]):'{}')),qt=new URLSearchParams(location.search).get('theme');var ok=/^(palantir|apocalypse|light|commune|digger|contrast)$/;if(qt&&ok.test(qt)){u.theme=qt;localStorage.setItem('tia-ui',JSON.stringify(u))}var t=ok.test(u.theme)?u.theme:u.theme==='paper'?'commune':u.theme==='full'||u.theme==='late'?'light':'palantir';if(t==='apocalypse'){document.documentElement.setAttribute('data-apoc','');t='palantir'}document.documentElement.setAttribute('data-theme',t);if(u.font==='plain')document.documentElement.setAttribute('data-font','plain')}catch(e){}try{var qx=new URLSearchParams(location.search).get('plx');if(qx==='1'){localStorage.setItem('tia-plx','1');localStorage.setItem('tia-plx-seen','1')}else if(qx==='0')localStorage.setItem('tia-plx','0');if(localStorage.getItem('tia-plx')!=='0')document.documentElement.setAttribute('data-plx','');var ck=sessionStorage.getItem('tia-cut');if(ck&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.removeItem('tia-cut');var cj=JSON.parse(ck);document.documentElement.setAttribute('data-cut','');document.documentElement.style.setProperty('--cut','url('+cj.u+')');document.documentElement.style.setProperty('--cut-l',JSON.stringify(cj.l||''))}}catch(e){}</script>
+<script>try{var m=document.cookie.match(/(?:^|; )tia-ui=([^;]*)/),u=JSON.parse(localStorage.getItem('tia-ui')||(m?decodeURIComponent(m[1]):'{}')),qt=new URLSearchParams(location.search).get('theme');var ok=/^(masses|palantir|apocalypse|light|commune|digger|contrast)$/;if(qt&&ok.test(qt)){u.theme=qt;localStorage.setItem('tia-ui',JSON.stringify(u))}var t=ok.test(u.theme)?u.theme:u.theme==='paper'?'commune':u.theme==='full'||u.theme==='late'?'light':'masses';if(t==='masses'){document.documentElement.setAttribute('data-mass','');t='palantir'}if(t==='apocalypse'){document.documentElement.setAttribute('data-apoc','');t='palantir'}document.documentElement.setAttribute('data-theme',t);if(u.font==='plain')document.documentElement.setAttribute('data-font','plain')}catch(e){}try{var qx=new URLSearchParams(location.search).get('plx');if(qx==='1'){localStorage.setItem('tia-plx','1');localStorage.setItem('tia-plx-seen','1')}else if(qx==='0')localStorage.setItem('tia-plx','0');if(localStorage.getItem('tia-plx')!=='0')document.documentElement.setAttribute('data-plx','');var ck=sessionStorage.getItem('tia-cut');if(ck&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.removeItem('tia-cut');var cj=JSON.parse(ck);document.documentElement.setAttribute('data-cut','');document.documentElement.style.setProperty('--cut','url('+cj.u+')');document.documentElement.style.setProperty('--cut-l',JSON.stringify(cj.l||''))}}catch(e){}</script>
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon_32.png?v=3">
 <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon_512.png?v=3">
 <link rel="apple-touch-icon" href="/assets/favicon_180.png?v=3">
@@ -31,7 +31,7 @@
 <meta name="twitter:site" content="@Invariance_Tech">
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=1">
 <link rel="stylesheet" href="/assets/deco.css?v=7d5a2fb7">
-<link rel="stylesheet" href="/assets/study.css?v=4005cfc7">
+<link rel="stylesheet" href="/assets/study.css?v=f27d3635">
 <link rel="stylesheet" href="/assets/plx.css?v=a0f1bbc5">
 <link rel="stylesheet" href="/assets/apoc.css?v=1fa268df">
 <style>
@@ -56,10 +56,10 @@
 .ab-look figcaption { padding: 20px 22px 24px; }
 .ab-look figcaption b { display: block; margin-bottom: 8px; font-family: var(--head); font-weight: 500; font-size: 22px; color: #FFFFFF; }
 .ab-look figcaption span { display: block; font-family: var(--serif); font-weight: 500; font-size: 17px; line-height: 1.55; color: #D9D2C9; }
-.sw-poster { background: #FF2A2A !important; }
+.sw-poster { background: var(--red) !important; }
 .sw-poster i { position: absolute; background: #000000; }
 .sw-poster i:nth-child(1) { left: -10%; top: 58%; width: 120%; height: 26px; transform: rotate(-14deg); }
-.sw-poster i:nth-child(2) { left: 18%; top: 14%; width: 70px; height: 70px; border-radius: 50%; background: #FF2A2A; }
+.sw-poster i:nth-child(2) { left: 18%; top: 14%; width: 70px; height: 70px; border-radius: 50%; background: var(--red); }
 .sw-poster i:nth-child(3) { right: 12%; top: 0; width: 18px; height: 100%; transform: skewX(-18deg); }
 .sw-pulsar img { position: absolute; left: 50%; top: 50%; width: 230px; max-width: none; transform: translate(-50%, -50%); opacity: 0.95; }
 .sw-cut img { position: absolute; left: 50%; top: 50%; width: 120px; transform: translate(-50%, -50%); }
@@ -70,16 +70,16 @@
 .sp-top { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 10px }
 .sp-search { position: relative; flex: 1 1 320px }
 #sp-q { width: 100%; box-sizing: border-box; background: #050505; color: #EDE6DC; border: 1px solid #333; padding: 12px 14px 12px 38px; font: 500 16px/1.2 Archivo, 'Helvetica Neue', Arial, sans-serif; border-radius: 2px }
-#sp-q:focus { outline: none; border-color: #FF2A2A; box-shadow: 0 0 0 1px #FF2A2A, 0 0 24px rgba(255,42,42,.25) }
-.sp-search::before { content: '⌕'; position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: #FF2A2A; font-size: 18px }
+#sp-q:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 1px var(--red), 0 0 24px color-mix(in srgb, var(--red) 25%, transparent) }
+.sp-search::before { content: '⌕'; position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--red); font-size: 18px }
 #sp-res { position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 4px); background: #0A0A0A; border: 1px solid #333; max-height: 360px; overflow: auto; margin: 0; padding: 4px 0; list-style: none; box-shadow: 0 18px 40px rgba(0,0,0,.6) }
 #sp-res li { padding: 0 !important; margin: 0 }
 #sp-res li::before, .sp-dos li::before, #sp-board li::before { display: none !important }
 #sp-res button { all: unset; box-sizing: border-box; width: 100%; display: flex; gap: 10px; align-items: center; padding: 9px 12px; color: #EDE6DC; cursor: pointer; font: 500 15px Archivo, 'Helvetica Neue', Arial, sans-serif }
 #sp-res button:hover, #sp-res button:focus-visible { background: #1A0A0A }
-#sp-res small { margin-left: auto; font: 11px 'JetBrains Mono', monospace; color: #D9605A; letter-spacing: .04em; white-space: nowrap }
+#sp-res small { margin-left: auto; font: 11px 'JetBrains Mono', monospace; color: var(--dim, #D9605A); letter-spacing: .04em; white-space: nowrap }
 #sp-res i, .sp-dos li i, #sp-board i { flex: none; width: 8px; height: 8px; border-radius: 50%; display: inline-block }
-.sp-count { font: 12px 'JetBrains Mono', monospace; color: #D9605A; letter-spacing: .06em; text-transform: uppercase }
+.sp-count { font: 12px 'JetBrains Mono', monospace; color: var(--dim, #D9605A); letter-spacing: .06em; text-transform: uppercase }
 #sp-bt { background: #FF6B3D; color: #000; border: 0; font: 700 13px 'JetBrains Mono', monospace; padding: 12px 14px; cursor: pointer; letter-spacing: .06em; text-transform: uppercase }
 #sp-bt b { background: #000; color: #FF6B3D; padding: 1px 6px; margin-left: 6px }
 .sp-types { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px }
@@ -91,20 +91,20 @@
 .sp-stage::before { content: ''; position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 48px 48px }
 .sp-stage::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px); mix-blend-mode: multiply }
 #sp-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab }
-.sp-hud { position: absolute; z-index: 2; left: 12px; right: 12px; top: 10px; display: flex; justify-content: space-between; align-items: center; font: 11px 'JetBrains Mono', monospace; color: #D9605A; letter-spacing: .1em; text-transform: uppercase; pointer-events: none }
-.sp-hud b { color: #FF2A2A; font-weight: 500 }
+.sp-hud { position: absolute; z-index: 2; left: 12px; right: 12px; top: 10px; display: flex; justify-content: space-between; align-items: center; font: 11px 'JetBrains Mono', monospace; color: var(--dim, #D9605A); letter-spacing: .1em; text-transform: uppercase; pointer-events: none }
+.sp-hud b { color: var(--red); font-weight: 500 }
 .sp-hud b::before { content: '●'; margin-right: 6px; animation: sp-blink 1.6s steps(2) infinite }
 @keyframes sp-blink { 50% { opacity: .2 } }
 .sp-hud button { pointer-events: auto; background: rgba(0,0,0,.6); color: #EDE6DC; border: 1px solid #333; font: inherit; padding: 5px 9px; cursor: pointer; letter-spacing: .1em; text-transform: uppercase }
 .sp-help { position: absolute; z-index: 2; left: 12px; bottom: 10px; font: 11px 'JetBrains Mono', monospace; color: #5E5450; pointer-events: none }
-.sp-dos { background: #070707; border: 1px solid #222; border-top: 2px solid #FF2A2A; padding: 16px 18px; height: 70vh; min-height: 460px; overflow: auto; box-sizing: border-box }
+.sp-dos { background: #070707; border: 1px solid #222; border-top: 2px solid var(--red); padding: 16px 18px; height: 70vh; min-height: 460px; overflow: auto; box-sizing: border-box }
 .sp-dos h2 { font: 800 26px/1.1 Archivo, 'Helvetica Neue', Arial, sans-serif; margin: 6px 0 8px; color: #F5EFE6 }
 .sp-t { font: 11px 'JetBrains Mono', monospace; letter-spacing: .12em; text-transform: uppercase; display: inline-flex; gap: 6px; align-items: center }
-.sp-meta { font: 12px 'JetBrains Mono', monospace; color: #D9605A; margin: 0 0 10px }
+.sp-meta { font: 12px 'JetBrains Mono', monospace; color: var(--dim, #D9605A); margin: 0 0 10px }
 .sp-d { color: #D6CEC6; line-height: 1.55; margin: 0 0 12px }
 .sp-facts { list-style: none; margin: 0 0 14px !important; padding: 0; display: grid; gap: 0 }
 .sp-facts li { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0 !important; border-bottom: 1px solid #161616; font-size: 14px }
-.sp-facts span { font: 11px 'JetBrains Mono', monospace; color: #D9605A; text-transform: uppercase; letter-spacing: .06em; padding-top: 2px }
+.sp-facts span { font: 11px 'JetBrains Mono', monospace; color: var(--dim, #D9605A); text-transform: uppercase; letter-spacing: .06em; padding-top: 2px }
 .sp-facts b { color: #EDE6DC; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums }
 .sp-acts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px }
 .sp-acts .dk-btn { padding: 8px 12px; font-size: 13px }
@@ -115,8 +115,8 @@
 .sp-dos li button { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: grid; grid-template-columns: 8px auto 1fr; column-gap: 8px; align-items: baseline; padding: 5px 4px; color: #EDE6DC; border-bottom: 1px solid #141414; line-height: 1.4 }
 .sp-dos li button:hover, .sp-dos li button:focus-visible { background: #140808; color: #fff }
 .sp-dos li button i { align-self: center }
-.sp-dos li button small { font: 11px 'JetBrains Mono', monospace; color: #D9605A }
-.sp-dos li button em { grid-column: 2 / -1; font-style: normal; color: #D9605A; font-size: 13px }
+.sp-dos li button small { font: 11px 'JetBrains Mono', monospace; color: var(--dim, #D9605A) }
+.sp-dos li button em { grid-column: 2 / -1; font-style: normal; color: var(--dim, #D9605A); font-size: 13px }
 .sp-dos li.none { color: #5E5450; padding: 5px 4px !important }
 .sp-pass li a { color: #EDE6DC; text-decoration: none; display: block }
 .sp-pass { margin-top: 12px }
@@ -124,10 +124,10 @@
 .sp-pass li { border-left: 2px solid #B48CFF; padding: 6px 0 6px 10px !important; margin: 0 0 8px; color: #CFC6BE; line-height: 1.5 }
 .sp-x { background: transparent; border: 1px dashed #B48CFF; color: #B48CFF; font: 12px 'JetBrains Mono', monospace; padding: 8px 10px; cursor: pointer; width: 100%; text-align: left }
 .sp-x:hover { background: rgba(180,140,255,.08) }
-.sp-n { color: #D9605A; font-size: 13px; line-height: 1.5 }
+.sp-n { color: var(--dim, #D9605A); font-size: 13px; line-height: 1.5 }
 .sp-under { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; margin-top: 12px }
 .sp-under > div { background: #070707; border: 1px solid #222; padding: 12px 14px; min-width: 0 }
-.sp-under h3 { margin: 0 0 8px; font: 11px 'JetBrains Mono', monospace; color: #D9605A; letter-spacing: .12em; text-transform: uppercase }
+.sp-under h3 { margin: 0 0 8px; font: 11px 'JetBrains Mono', monospace; color: var(--dim, #D9605A); letter-spacing: .12em; text-transform: uppercase }
 #sp-tl { overflow-x: auto }
 #sp-map { width: 100%; height: 200px; display: block }
 .sp-bw { background: #0B0603; border: 1px solid #3A1D10; border-left: 3px solid #FF6B3D; padding: 14px 16px; margin: 0 0 12px }
@@ -135,7 +135,7 @@
 #sp-board ul { list-style: none; padding: 0; margin: 8px 0; display: flex; flex-wrap: wrap; gap: 8px }
 #sp-board li { background: #140A05; border: 1px solid #3A1D10; padding: 4px 6px !important; display: flex; gap: 6px; align-items: center; font-size: 14px }
 #sp-board li button { all: unset; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; color: #EDE6DC }
-#sp-board li button[data-unpin] { color: #D9605A; padding: 0 4px }
+#sp-board li button[data-unpin] { color: var(--dim, #D9605A); padding: 0 4px }
 #sp-board li button:hover { color: #FF6B3D }
 .sp-why { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 18px 0 }
 .sp-why div { border: 1px solid #1E1E1E; padding: 14px; background: #060606 }
@@ -148,7 +148,7 @@
 .ck-stage { flex: 1; position: relative; background: radial-gradient(ellipse at 50% 40%, #120814 0%, #050307 65%, #000 100%); border: 1px solid #221A26; min-height: 520px; overflow: hidden }
 .ck-stage::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,.2) 0 1px, transparent 1px 3px) }
 #ck-map { position: absolute; inset: 0; width: 100%; height: 100%; display: block }
-.ck-hud { position: absolute; z-index: 2; top: 10px; left: 12px; right: 12px; display: flex; justify-content: space-between; font: 11px 'JetBrains Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: #D9605A; pointer-events: none }
+.ck-hud { position: absolute; z-index: 2; top: 10px; left: 12px; right: 12px; display: flex; justify-content: space-between; font: 11px 'JetBrains Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--dim, #D9605A); pointer-events: none }
 .ck-hud b { color: #FF4FA3; font-weight: 500 }
 .ck-hud b::before { content: '◉ '; }
 .ck-pick { position: absolute; z-index: 3; left: 12px; bottom: 12px; display: flex; flex-wrap: wrap; gap: 6px }
@@ -163,15 +163,15 @@
 .ck-chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 0 0 14px }
 .ck-chips div { border: 1px solid #221A26; padding: 8px; background: #0B0710 }
 .ck-chips b { display: block; font: 800 20px Archivo, 'Helvetica Neue', Arial, sans-serif; color: #F5EFE6 }
-.ck-chips span { display: block; font: 10px/1.3 'JetBrains Mono', monospace; color: #D9605A; margin-top: 3px }
-#ck-read h3, .ck-sec h3 { font: 11px 'JetBrains Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: #D9605A; margin: 12px 0 6px }
+.ck-chips span { display: block; font: 10px/1.3 'JetBrains Mono', monospace; color: var(--dim, #D9605A); margin-top: 3px }
+#ck-read h3, .ck-sec h3 { font: 11px 'JetBrains Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--dim, #D9605A); margin: 12px 0 6px }
 .ck-bars { list-style: none; padding: 0; margin: 0 }
 .ck-bars li { display: grid; grid-template-columns: 130px 1fr 66px; gap: 8px; align-items: center; padding: 3px 0 !important; font-size: 13px }
 .ck-bars li::before, #ck-board li::before { display: none !important }
 .ck-bars span { color: #CFC6BE; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
 .ck-bars i { display: block; height: 8px; background: #140E18 }
 .ck-bars i b { display: block; height: 100% }
-.ck-bars em { font: normal 11px 'JetBrains Mono', monospace; color: #D9605A; text-align: right }
+.ck-bars em { font: normal 11px 'JetBrains Mono', monospace; color: var(--dim, #D9605A); text-align: right }
 .ck-wide li { grid-template-columns: 220px 1fr 60px }
 .ck-n { color: #A59A93; font-size: 14px; line-height: 1.55 }
 .ck-n a { color: #7FE3FF }
@@ -196,14 +196,14 @@
 @media (max-width: 480px) { .dk-hero .dk-h1 { font-size: 15vw } }
 
 .cs-mon { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin: 0 0 12px }
-.cs-mon div { background: #070505; border: 1px solid #221616; border-left: 3px solid var(--c, #FF2A2A); padding: 12px 14px; position: relative; overflow: hidden }
-.cs-mon div::after { content: ''; position: absolute; top: 10px; right: 10px; width: 7px; height: 7px; border-radius: 50%; background: var(--c, #FF2A2A); box-shadow: 0 0 10px var(--c, #FF2A2A); animation: sp-blink 2s steps(2) infinite }
+.cs-mon div { background: #070505; border: 1px solid #221616; border-left: 3px solid var(--c, var(--red)); padding: 12px 14px; position: relative; overflow: hidden }
+.cs-mon div::after { content: ''; position: absolute; top: 10px; right: 10px; width: 7px; height: 7px; border-radius: 50%; background: var(--c, var(--red)); box-shadow: 0 0 10px var(--c, var(--red)); animation: sp-blink 2s steps(2) infinite }
 .cs-mon b { display: block; font: 900 clamp(26px, 3.6vw, 40px)/1 Archivo, 'Helvetica Neue', Arial, sans-serif; color: #F5EFE6; font-variant-numeric: tabular-nums }
-.cs-mon span { display: block; font: 11px/1.4 'JetBrains Mono', monospace; color: #D9605A; letter-spacing: .06em; text-transform: uppercase; margin-top: 8px }
+.cs-mon span { display: block; font: 11px/1.4 'JetBrains Mono', monospace; color: var(--dim, #D9605A); letter-spacing: .06em; text-transform: uppercase; margin-top: 8px }
 #cs-tick { overflow: hidden; border-top: 1px solid #2A1414; border-bottom: 1px solid #2A1414; background: #0A0404; padding: 8px 0; margin: 0 0 24px; font: 12px 'JetBrains Mono', monospace; color: #CFC6BE; white-space: nowrap; mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent) }
 #cs-tick > div { display: inline-block; animation: cs-scroll 160s linear infinite }
 #cs-tick:hover > div { animation-play-state: paused }
-#cs-tick span { margin-right: 34px } #cs-tick b { color: #FF2A2A; font-weight: 500 } #cs-tick em { color: #F2C14E; font-style: normal }
+#cs-tick span { margin-right: 34px } #cs-tick b { color: var(--red); font-weight: 500 } #cs-tick em { color: #F2C14E; font-style: normal }
 @keyframes cs-scroll { to { transform: translateX(-50%) } }
 @media (prefers-reduced-motion: reduce) { #cs-tick > div { animation: none } }
 .cs-box { background: #060404; border: 1px solid #1E1414; padding: 16px 18px; margin: 0 0 18px; position: relative }
@@ -215,14 +215,14 @@
 #cs-map { position: absolute; inset: 0; width: 100%; height: 100%; display: block }
 .cs-clock { position: absolute; z-index: 2; left: 14px; top: 10px; pointer-events: none; font-family: 'JetBrains Mono', monospace }
 .cs-clock b { display: block; font: 900 clamp(34px, 6vw, 72px)/1 Archivo, 'Helvetica Neue', Arial, sans-serif; color: #F5EFE6; letter-spacing: -.02em; font-variant-numeric: tabular-nums }
-.cs-clock span { font-size: 12px; color: #FF2A2A; letter-spacing: .12em; text-transform: uppercase }
-.cs-count { position: absolute; z-index: 2; right: 14px; top: 12px; text-align: right; font: 11px 'JetBrains Mono', monospace; color: #D9605A; text-transform: uppercase; letter-spacing: .08em; pointer-events: none }
+.cs-clock span { font-size: 12px; color: var(--red); letter-spacing: .12em; text-transform: uppercase }
+.cs-count { position: absolute; z-index: 2; right: 14px; top: 12px; text-align: right; font: 11px 'JetBrains Mono', monospace; color: var(--dim, #D9605A); text-transform: uppercase; letter-spacing: .08em; pointer-events: none }
 .cs-count b { display: block; font: 800 22px Archivo, 'Helvetica Neue', Arial, sans-serif; color: #F5EFE6; letter-spacing: 0 }
-#cs-tip { position: absolute; z-index: 4; background: #0B0505; border: 1px solid #FF2A2A; padding: 8px 10px; max-width: 250px; font-size: 13px; pointer-events: none }
+#cs-tip { position: absolute; z-index: 4; background: #0B0505; border: 1px solid var(--red); padding: 8px 10px; max-width: 250px; font-size: 13px; pointer-events: none }
 #cs-tip b { display: block; color: #F5EFE6 } #cs-tip span { display: block; font: 11px 'JetBrains Mono', monospace; color: #A59A93; margin-top: 2px }
 .cs-ctl { display: flex; gap: 10px; align-items: center; margin: 10px 0 }
-#cs-play { background: #FF2A2A; color: #000; border: 0; font: 700 13px 'JetBrains Mono', monospace; padding: 9px 16px; text-transform: uppercase; letter-spacing: .08em; cursor: pointer; min-width: 110px }
-#cs-slider { flex: 1; accent-color: #FF2A2A }
+#cs-play { background: var(--red); color: #000; border: 0; font: 700 13px 'JetBrains Mono', monospace; padding: 9px 16px; text-transform: uppercase; letter-spacing: .08em; cursor: pointer; min-width: 110px }
+#cs-slider { flex: 1; accent-color: var(--red) }
 .cs-chips { display: flex; flex-wrap: wrap; gap: 6px }
 .cs-chips button { background: transparent; border: 1px solid #2A2020; color: #CFC6BE; font: 12px 'JetBrains Mono', monospace; padding: 5px 9px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center }
 .cs-chips button i { width: 8px; height: 8px; border-radius: 50%; background: var(--c) }
@@ -232,37 +232,38 @@
 .cs-two svg { width: 100%; height: auto; display: block } .cs-two svg text { font-family: 'JetBrains Mono', monospace }
 #cs-tiles g { cursor: default } #cs-tiles g:focus rect, #cs-tiles g:hover rect { stroke: #fff; stroke-width: 2 }
 .cs-tbl { width: 100%; border-collapse: collapse; font-size: 14px }
-.cs-tbl th { text-align: left; font: 11px 'JetBrains Mono', monospace; color: #D9605A; text-transform: uppercase; letter-spacing: .06em; padding: 6px 8px; border-bottom: 1px solid #2A1414 }
+.cs-tbl th { text-align: left; font: 11px 'JetBrains Mono', monospace; color: var(--dim, #D9605A); text-transform: uppercase; letter-spacing: .06em; padding: 6px 8px; border-bottom: 1px solid #2A1414 }
 .cs-tbl td { padding: 7px 8px; border-bottom: 1px solid #151010; vertical-align: top } .cs-tbl td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap }
-.cs-tbl small { display: block; color: #D9605A; font-size: 12px } .cs-tbl a { color: #FF6B3D }
-#ws-tip { position: absolute; z-index: 4; background: #0B0505; border: 1px solid #FF2A2A; padding: 8px 10px; max-width: 240px; font-size: 13px; pointer-events: none }
+.cs-tbl small { display: block; color: var(--dim, #D9605A); font-size: 12px } .cs-tbl a { color: #FF6B3D }
+#ws-tip { position: absolute; z-index: 4; background: #0B0505; border: 1px solid var(--red); padding: 8px 10px; max-width: 240px; font-size: 13px; pointer-events: none }
 #ws-tip b { display: block; color: #F5EFE6 } #ws-tip span { display: block; font: 11px 'JetBrains Mono', monospace; color: #A59A93; margin-top: 2px }
 .ws-stage { aspect-ratio: 2 !important }
 #ws-map { position: absolute; inset: 0; width: 100%; height: 100%; display: block }
-#ws-play { background: #FF2A2A; color: #000; border: 0; font: 700 13px 'JetBrains Mono', monospace; padding: 9px 16px; text-transform: uppercase; letter-spacing: .08em; cursor: pointer; min-width: 110px }
-#ws-slider { flex: 1; accent-color: #FF2A2A }
+#ws-play { background: var(--red); color: #000; border: 0; font: 700 13px 'JetBrains Mono', monospace; padding: 9px 16px; text-transform: uppercase; letter-spacing: .08em; cursor: pointer; min-width: 110px }
+#ws-slider { flex: 1; accent-color: var(--red) }
 .cs-heat { overflow-x: auto } .cs-heat svg { min-width: 640px; width: 100%; height: auto; display: block } .cs-heat svg text { font-family: 'JetBrains Mono', monospace }
 .cs-heat rect:hover { stroke: #fff; stroke-width: 1 }
 .ws-u em small { font-size: 10px }
 .ws-u li { grid-template-columns: 150px 1fr 70px !important }
-#ws-union details { margin-top: 8px } #ws-union summary { cursor: pointer; font: 12px 'JetBrains Mono', monospace; color: #D9605A }
+#ws-union details { margin-top: 8px } #ws-union summary { cursor: pointer; font: 12px 'JetBrains Mono', monospace; color: var(--dim, #D9605A) }
 .cs-wagebox svg { width: 100%; height: auto; display: block; max-height: 460px } .cs-wagebox svg text { font-family: 'JetBrains Mono', monospace }
 @media (max-width: 900px) { .ws-stage { aspect-ratio: 1.6 !important } .cs-two { grid-template-columns: 1fr } #cs-stage { aspect-ratio: 1.3 } .cs-count { top: auto; bottom: 10px } .cs-tbl .h { display: none } }
 </style>
+<link rel="stylesheet" href="/assets/mass.css?v=1b24585c">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
 <div class="dk-page">
 <header class="dk-head">
   <nav aria-label="Main" class="dk-nav">
-    <div class="dk-nl" id="dk-menu-l"><a href="/archive/" style="--c: #FF2A2A"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">I</span>Archive</a><a href="/atlas/" style="--c: #F2C14E"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">II</span>Atlas</a><a href="/analysis/" aria-current="page" style="--c: #FF6B3D"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">III</span>Analysis</a><a href="/lab/" style="--c: #B48CFF"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">IV</span>Lab</a><span class="tri" aria-hidden="true"></span></div>
+    <div class="dk-nl" id="dk-menu-l"><a href="/archive/" style="--c: var(--red)"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">I</span>Archive</a><a href="/atlas/" style="--c: #F2C14E"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">II</span>Atlas</a><a href="/analysis/" aria-current="page" style="--c: #FF6B3D"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">III</span>Analysis</a><a href="/lab/" style="--c: #B48CFF"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">IV</span>Lab</a><span class="tri" aria-hidden="true"></span></div>
     <a class="dk-logo" href="/"><img src="/assets/emblem_globe.webp" alt="" width="54" height="28"><span>Technical Invariance Authority</span></a>
     <div class="dk-ix" data-ix><p class="dk-ix-l">Sections</p><div class="dk-ix-g"><div class="dk-ix-h"><a href="/archive/"><span>01</span>Archive</a><button type="button" class="dk-ix-t" aria-expanded="false" aria-controls="ix-1" aria-label="Show the pages in Archive"><i></i></button></div><ul id="ix-1" hidden><li><a href="/archive/">Writers</a></li><li><a href="/archive/all/">All texts</a></li><li><a href="/librarian/">Ask the archive</a></li><li><a href="/circle/">Study circles</a></li><li><a href="/archive/galaxy/">Galaxy of texts</a></li><li><a href="/archive/translation/">Translators' choices</a></li><li><a href="/plates/">Plates</a></li></ul></div><div class="dk-ix-g"><div class="dk-ix-h"><a href="/atlas/"><span>02</span>Atlas</a><button type="button" class="dk-ix-t" aria-expanded="false" aria-controls="ix-2" aria-label="Show the pages in Atlas"><i></i></button></div><ul id="ix-2" hidden><li><a href="/atlas/">The atlas</a></li><li><a href="/uprisings/">Uprisings, day by day</a></li><li><a href="/atlas/borders/">Borders through time</a></li></ul></div><div class="dk-ix-g"><div class="dk-ix-h"><a href="/analysis/"><span>03</span>Analysis</a><button type="button" class="dk-ix-t" aria-expanded="false" aria-controls="ix-3" aria-label="Show the pages in Analysis"><i></i></button></div><ul id="ix-3" hidden><li><a href="/analysis/">Overview</a></li><li><a href="/spectre/capital/">Map of capital</a></li><li><a href="/spectre/strikes/">Strike monitor</a></li><li><a href="/spectre/chokepoints/">Chokepoints</a></li><li><a href="/models/">Models: theory you can run</a></li><li><a href="/plan/">The cybernetic plan</a></li></ul></div><div class="dk-ix-g"><div class="dk-ix-h"><a href="/lab/"><span>04</span>Lab</a><button type="button" class="dk-ix-t" aria-expanded="false" aria-controls="ix-4" aria-label="Show the pages in Lab"><i></i></button></div><ul id="ix-4" hidden><li><a href="/lab/">All of the lab</a></li><li><a href="/futures/">Futures</a></li><li><a href="/experiments/cybersyn/">Cybersyn</a></li><li><a href="/experiments/drone/">Build a drone</a></li></ul></div><div class="dk-ix-g"><div class="dk-ix-h"><a href="/safety/"><span>05</span>Act</a><button type="button" class="dk-ix-t" aria-expanded="false" aria-controls="ix-5" aria-label="Show the pages in Act"><i></i></button></div><ul id="ix-5" hidden><li><a href="/safety/">Going to a protest</a></li><li><a href="/safety/digital/">Digital security</a></li><li><a href="/rooms/">Council rooms</a></li><li><a href="/safety/photos/">Photo cleaner</a></li><li><a href="/calculators/">Calculators</a></li><li><a href="/press/">Samizdat press</a></li><li><a href="/app/">Read offline</a></li></ul></div><div class="dk-ix-g"><div class="dk-ix-h"><a href="/about/"><span>06</span>About</a><button type="button" class="dk-ix-t" aria-expanded="false" aria-controls="ix-6" aria-label="Show the pages in About"><i></i></button></div><ul id="ix-6" hidden><li><a href="/about/">About</a></li><li><a href="/dispatches/">Writing</a></li><li><a href="/dispatches/#video">Films</a></li><li><a href="/shop/">Shop</a></li></ul></div></div>
     <div class="dk-nr" id="dk-menu-r"><span class="tri" aria-hidden="true"></span><a href="/safety/" style="--c: #FF4FA3"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">V</span>Act</a><a href="/about/" style="--c: #EDE6DC"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">VI</span>About</a><button type="button" class="dk-find" data-find aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2"/></svg><span>Search</span><kbd>/</kbd></button><a class="dk-get" href="/app/" data-app-link><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><rect x="6" y="2.5" width="12" height="19" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.5 18h3" stroke="currentColor" stroke-width="2"/></svg><span>Get the app</span></a></div>
     <div class="dk-mob"><button type="button" class="dk-find dk-find-m" data-find aria-label="Search"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2"/></svg></button><button type="button" class="dk-burger" aria-expanded="false" aria-controls="dk-menu-l dk-menu-r" aria-label="Menu"><i></i><i></i><i></i></button></div>
   </nav>
 </header>
-<div class="dk-bar" aria-hidden="true" inert><a href="/" class="dk-bar-l" tabindex="-1"><img src="/assets/emblem_globe.webp" alt="" width="40" height="21"><span>TIA</span></a><nav><a href="/archive/" tabindex="-1" style="--c: #FF2A2A">Archive</a><a href="/atlas/" tabindex="-1" style="--c: #F2C14E">Atlas</a><a href="/analysis/" tabindex="-1" style="--c: #FF6B3D" class=on>Analysis</a><a href="/lab/" tabindex="-1" style="--c: #B48CFF">Lab</a><a href="/safety/" tabindex="-1" style="--c: #FF4FA3">Act</a><a href="/about/" tabindex="-1" style="--c: #EDE6DC">About</a><button type="button" class="dk-find" data-find tabindex="-1"><span>Search</span><kbd>/</kbd></button></nav></div>
+<div class="dk-bar" aria-hidden="true" inert><a href="/" class="dk-bar-l" tabindex="-1"><img src="/assets/emblem_globe.webp" alt="" width="40" height="21"><span>TIA</span></a><nav><a href="/archive/" tabindex="-1" style="--c: var(--red)">Archive</a><a href="/atlas/" tabindex="-1" style="--c: #F2C14E">Atlas</a><a href="/analysis/" tabindex="-1" style="--c: #FF6B3D" class=on>Analysis</a><a href="/lab/" tabindex="-1" style="--c: #B48CFF">Lab</a><a href="/safety/" tabindex="-1" style="--c: #FF4FA3">Act</a><a href="/about/" tabindex="-1" style="--c: #EDE6DC">About</a><button type="button" class="dk-find" data-find tabindex="-1"><span>Search</span><kbd>/</kbd></button></nav></div>
 <div class="dk-pal" id="dk-pal" role="dialog" aria-modal="true" aria-label="Search everything" hidden><div class="dk-pal-in">
   <div class="dk-pal-q"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2"/></svg><input type="search" placeholder="Search authors, works, events, territories" aria-label="Search everything" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
   <ul class="dk-pal-r" role="listbox" aria-label="Results"></ul>
@@ -271,12 +272,12 @@
 <main id="main">
 <div class="dk-main">
   <section class="dk-hero" style="padding-bottom: 18px"><i class="s-plx s-plx-own" aria-hidden="true" style="background-image:url(/assets/plates/graded/drone-sickle.webp)" title="Plate 10: Lights over the city"><b>PL. 10 · Lights over the city</b></i>
-    <p class="dk-kick" style="color: #FF2A2A"><i class="dm" aria-hidden="true" style="--c: #FF2A2A"></i>Analysis<i class="dm" aria-hidden="true" style="--c: #FF2A2A"></i></p>
+    <p class="dk-kick" style="color: var(--red)"><i class="dm" aria-hidden="true" style="--c: var(--red)"></i>Analysis<i class="dm" aria-hidden="true" style="--c: var(--red)"></i></p>
     <h1 class="dk-h1">The class struggle monitor</h1>
     <p class="dk-lede">Every strike is somebody deciding they've had enough. Put enough of them on one screen, from São Paulo to Seoul, and you can see the tide: where it came in, when it went out, and where it's turning again.</p>
   </section>
   <div class="sp-wrap" id="cs-app">
-    <div class="cs-mon"><div style="--c: #FF2A2A"><b>127</b><span>countries with strike counts, 1969 to 2024</span></div><div style="--c: #F2C14E"><b>16.8m</b><span>workers on strike in Brazil in 1991, the biggest year in the data</span></div><div style="--c: #FF6B3D"><b>33%</b><span>of 2,211 labour protests against governments were met with force</span></div><div style="--c: #34CFB0"><b>91%</b><span>of workers in a union in Iceland, the most organised country</span></div><div style="--c: #B48CFF"><b>30</b><span>major US strikes began in 2023, up from 23</span></div></div>
+    <div class="cs-mon"><div style="--c: var(--red)"><b>127</b><span>countries with strike counts, 1969 to 2024</span></div><div style="--c: #F2C14E"><b>16.8m</b><span>workers on strike in Brazil in 1991, the biggest year in the data</span></div><div style="--c: #FF6B3D"><b>33%</b><span>of 2,211 labour protests against governments were met with force</span></div><div style="--c: #34CFB0"><b>91%</b><span>of workers in a union in Iceland, the most organised country</span></div><div style="--c: #B48CFF"><b>30</b><span>major US strikes began in 2023, up from 23</span></div></div>
     <div id="cs-tick" aria-label="Recent strikes and labour protests"></div>
 
     <section data-plbg class="cs-box"><i class="s-plbg" aria-hidden="true" style="background-image:url(/assets/plates/graded/flowers-towers.webp)"><b>PL. 07 · Towers and flowers</b></i>
@@ -394,15 +395,16 @@
   <div class="dk-foot-in">
     <p class="dk-foot-n"><img src="/assets/emblem_globe.webp" alt="" width="54" height="28"><span>Technical Invariance Authority</span></p>
     <p class="dk-foot-s">An archive of world Marxism, numbers on capitalism today, and our own writing and films.</p>
-    <nav aria-label="Site" class="dk-foot-nav dk-foot-cols"><div><b data-n="I" style="--hc: #FF2A2A">Read the theory</b><a href="/archive/">Archive</a><a href="/archive/galaxy/">The galaxy</a><a href="/atlas/">Atlas</a><a href="/uprisings/">Uprisings</a><a href="/app/">The app</a></div><div><b data-n="II" style="--hc: #FF6B3D">See capital now</b><a href="/analysis/">Analysis</a><a href="/spectre/capital/">The map of capital</a><a href="/spectre/chokepoints/">Chokepoints</a><a href="/spectre/strikes/">Class struggle monitor</a><a href="/plan/">The cybernetic plan</a><a href="/calculators/">Calculators</a></div><div><b data-n="III" style="--hc: #34CFB0">Act on it</b><a href="/dispatches/">Dispatches and films</a><a href="/safety/">Protest safety</a><a href="/shop/">Shop</a></div><div><b>TIA</b><a href="/about/">About</a><a href="#do-settings" data-settings>Display and language</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a><a href="https://technicalinvariance.substack.com" rel="noopener">Substack ↗</a><a href="/lab/" style="opacity: 0.7">Lab</a></div></nav>
+    <nav aria-label="Site" class="dk-foot-nav dk-foot-cols"><div><b data-n="I" style="--hc: var(--red)">Read the theory</b><a href="/archive/">Archive</a><a href="/archive/galaxy/">The galaxy</a><a href="/atlas/">Atlas</a><a href="/uprisings/">Uprisings</a><a href="/app/">The app</a></div><div><b data-n="II" style="--hc: #FF6B3D">See capital now</b><a href="/analysis/">Analysis</a><a href="/spectre/capital/">The map of capital</a><a href="/spectre/chokepoints/">Chokepoints</a><a href="/spectre/strikes/">Class struggle monitor</a><a href="/plan/">The cybernetic plan</a><a href="/calculators/">Calculators</a></div><div><b data-n="III" style="--hc: #34CFB0">Act on it</b><a href="/dispatches/">Dispatches and films</a><a href="/safety/">Protest safety</a><a href="/shop/">Shop</a></div><div><b>TIA</b><a href="/about/">About</a><a href="#do-settings" data-settings>Display and language</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a><a href="https://technicalinvariance.substack.com" rel="noopener">Substack ↗</a><a href="/lab/" style="opacity: 0.7">Lab</a></div></nav>
   </div>
 </footer>
 </div>
 <script src="/assets/apoc.js?v=0c4f4cb4" defer></script>
+<script src="/assets/mass.js?v=1a5a5f96" defer></script>
 <script src="/assets/deco.js?v=aa4e567d" defer></script>
 <script src="/assets/app.js?v=da62e346" defer></script>
 <script src="/assets/blobs.js?v=2aa0cd2d" defer></script><script src="/assets/strikes.js?v=c19fa772" defer></script>
 <script src="/assets/study.js?v=53d8f8ff" defer></script>
-<script src="/assets/extras.js?v=a18d0881" defer></script>
+<script src="/assets/extras.js?v=9a56467a" defer></script>
 </body>
 </html>
