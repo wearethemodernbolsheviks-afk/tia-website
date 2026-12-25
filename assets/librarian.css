@@ -1,5 +1,5 @@
 /* the archive librarian (librarian.js). Works in both looks; Palantir squares it off by itself */
-.lb { --lb-line: var(--hair, rgba(241, 238, 234, 0.18)); --lb-mid: var(--mid, rgba(241, 238, 234, 0.62)); --lb-ink: var(--ink, #F1EEEA); --lb-red: var(--red, var(--red)); --lb-mono: var(--mono, ui-monospace, monospace); }
+.lb { --lb-line: var(--hair, rgba(241, 238, 234, 0.18)); --lb-mid: var(--mid, rgba(241, 238, 234, 0.62)); --lb-ink: var(--ink, var(--t0,#F1EEEA)); --lb-red: var(--red, var(--red)); --lb-mono: var(--mono, ui-monospace, monospace); }
 .lb .lb-count { font: 400 12px/1 var(--lb-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--lb-mid); margin-top: 18px; }
 .lb-ask { margin: 28px 0 10px; }
 .lb-l, .lb-h { display: block; font: 400 12px/1 var(--lb-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--lb-mid); margin: 0 0 12px; }
@@ -62,5 +62,5 @@
   .lb-row input { font-size: 17px; padding: 14px; } .lb-row button { padding: 0 16px; }
   .lb-answer { padding: 18px; font-size: 17px; } .lb-two { grid-template-columns: 1fr; }
 }
-html:not([data-theme]) .lb-mode, html:not([data-theme]) .lb-mdl { background: var(--panel, #0b0b0b); }
+html:not([data-theme]) .lb-mode, html:not([data-theme]) .lb-mdl { background: var(--panel, var(--k0,#0b0b0b)); }
 .lb-x mark { padding: 0; margin: 0; }

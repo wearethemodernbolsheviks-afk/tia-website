@@ -6,7 +6,6 @@
 <title>The cybernetic plan · Technical Invariance Authority</title>
 <meta name="description" content="A planned economy built from cybernetics: labour vouchers, feedback from what people take, the viable system model, and arithmetic that scales to billions.">
 <link rel="canonical" href="https://invariancetech.info/plan/">
-<link rel="preload" as="image" href="/assets/plates/graded/dam.webp" fetchpriority="high">
 <meta name="theme-color" content="#000000">
 <script>try{var m=document.cookie.match(/(?:^|; )tia-ui=([^;]*)/),u=JSON.parse(localStorage.getItem('tia-ui')||(m?decodeURIComponent(m[1]):'{}')),qt=new URLSearchParams(location.search).get('theme');var ok=/^(masses|palantir|apocalypse|light|commune|digger|contrast)$/;if(qt&&ok.test(qt)){u.theme=qt;localStorage.setItem('tia-ui',JSON.stringify(u))}var t=ok.test(u.theme)?u.theme:u.theme==='paper'?'commune':u.theme==='full'||u.theme==='late'?'light':'palantir';if(t==='palantir')document.documentElement.setAttribute('data-sig','');if(t==='masses'){document.documentElement.setAttribute('data-mass','');t='palantir'}if(t==='apocalypse'){document.documentElement.setAttribute('data-apoc','');t='palantir'}document.documentElement.setAttribute('data-theme',t);if(u.font==='plain')document.documentElement.setAttribute('data-font','plain')}catch(e){}try{var qx=new URLSearchParams(location.search).get('plx');if(qx==='1'){localStorage.setItem('tia-plx','1');localStorage.setItem('tia-plx-seen','1')}else if(qx==='0')localStorage.setItem('tia-plx','0');if(localStorage.getItem('tia-plx')!=='0')document.documentElement.setAttribute('data-plx','');var ck=sessionStorage.getItem('tia-cut');if(ck&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.removeItem('tia-cut');var cj=JSON.parse(ck);document.documentElement.setAttribute('data-cut','');document.documentElement.style.setProperty('--cut','url('+cj.u+')');document.documentElement.style.setProperty('--cut-l',JSON.stringify(cj.l||''))}}catch(e){}</script>
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon_32.png?v=3">
@@ -31,7 +30,7 @@
 <meta name="twitter:site" content="@Invariance_Tech">
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=1">
 <link rel="stylesheet" href="/assets/deco.css?v=7d5a2fb7">
-<link rel="stylesheet" href="/assets/study.css?v=f27d3635">
+<link rel="stylesheet" href="/assets/study.css?v=7f83db33">
 <link rel="stylesheet" href="/assets/plx.css?v=a0f1bbc5">
 <link rel="stylesheet" href="/assets/apoc.css?v=1fa268df">
 <style>
@@ -42,20 +41,20 @@
 @media (max-width: 640px) { .ab-who { grid-template-columns: 1fr; } }
 .ab-wrap { max-width: 1100px; margin: 0 auto; }
 .ab-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; margin-top: 26px; }
-.ab-card { background: #0D0D0D; border: 1px solid #262626; padding: 26px 26px 28px; background-image: linear-gradient(135deg, var(--c, var(--red)) 0 10px, transparent 10px); background-repeat: no-repeat; }
+.ab-card { background: var(--k0,#0D0D0D); border: 1px solid var(--k2,#262626); padding: 26px 26px 28px; background-image: linear-gradient(135deg, var(--c, var(--red)) 0 10px, transparent 10px); background-repeat: no-repeat; }
 .ab-card h3 { margin: 0 0 10px; font-size: 26px; line-height: 1.1; color: #FFFFFF; }
 .ab-card .k { display: block; margin-bottom: 14px; font-family: var(--mono); font-size: 12px; color: var(--c, var(--red)); }
-.ab-card p, .ab-prose p { margin: 0 0 12px; font-family: var(--serif); font-weight: 500; font-size: 18px; line-height: 1.6; color: #D9D2C9; }
+.ab-card p, .ab-prose p { margin: 0 0 12px; font-family: var(--serif); font-weight: 500; font-size: 18px; line-height: 1.6; color: var(--t1,#D9D2C9); }
 .ab-card p:last-child, .ab-prose p:last-child { margin-bottom: 0; }
 .ab-prose { max-width: 44em; margin-top: 22px; }
-.ab-prose a, .ab-card a { color: #FFFFFF; border-bottom: 1px solid #4A403C; }
+.ab-prose a, .ab-card a { color: #FFFFFF; border-bottom: 1px solid var(--k4,#4A403C); }
 .ab-prose a:hover, .ab-card a:hover { border-color: #FFFFFF; }
 .ab-look { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 26px; }
-.ab-look figure { margin: 0; background: #0D0D0D; border: 1px solid #262626; }
-.ab-look .sw { position: relative; height: 150px; overflow: hidden; border-bottom: 1px solid #262626; background: #000000; }
+.ab-look figure { margin: 0; background: var(--k0,#0D0D0D); border: 1px solid var(--k2,#262626); }
+.ab-look .sw { position: relative; height: 150px; overflow: hidden; border-bottom: 1px solid var(--k2,#262626); background: #000000; }
 .ab-look figcaption { padding: 20px 22px 24px; }
 .ab-look figcaption b { display: block; margin-bottom: 8px; font-family: var(--head); font-weight: 500; font-size: 22px; color: #FFFFFF; }
-.ab-look figcaption span { display: block; font-family: var(--serif); font-weight: 500; font-size: 17px; line-height: 1.55; color: #D9D2C9; }
+.ab-look figcaption span { display: block; font-family: var(--serif); font-weight: 500; font-size: 17px; line-height: 1.55; color: var(--t1,#D9D2C9); }
 .sw-poster { background: var(--red) !important; }
 .sw-poster i { position: absolute; background: #000000; }
 .sw-poster i:nth-child(1) { left: -10%; top: 58%; width: 120%; height: 26px; transform: rotate(-14deg); }
@@ -71,85 +70,82 @@
 .cy-hero .dk-lede { max-width: 820px; }
 .cy-sec { margin: clamp(40px, 7vw, 96px) 0; }
 .cy-sec > h2 { font: 700 clamp(26px, 3vw, 44px)/1.05 var(--display, inherit); margin: 0 0 10px; }
-.cy-sec > .cy-sub { max-width: 860px; font: 400 18px/1.55 var(--serif); color: #CFC6BD; margin: 0 0 22px; }
+.cy-sec > .cy-sub { max-width: 860px; font: 400 18px/1.55 var(--serif); color: var(--t1,#CFC6BD); margin: 0 0 22px; }
 .cy-n { font: 12px var(--mono); letter-spacing: 0.16em; color: var(--red2, #FF6B5E); display: block; margin-bottom: 8px; }
 #cy-ops { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 14px; }
 @media (max-width: 1100px) { #cy-ops { grid-template-columns: 1fr; } }
-.cy-bar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font: 12px var(--mono); color: #CFC6BD; }
-.cy-bar button, .cy-tabs button, .cy-btn { padding: 8px 12px; border: 1px solid #3A3A3A; background: #0B0B0B; color: #F1EEEA; font: 12px var(--mono); letter-spacing: 0.06em; cursor: pointer; }
+.cy-bar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font: 12px var(--mono); color: var(--t1,#CFC6BD); }
+.cy-bar button, .cy-tabs button, .cy-btn { padding: 8px 12px; border: 1px solid var(--k3,#3A3A3A); background: var(--k0,#0B0B0B); color: var(--t0,#F1EEEA); font: 12px var(--mono); letter-spacing: 0.06em; cursor: pointer; }
 .cy-bar button:hover, .cy-btn:hover { border-color: var(--red); }
 .cy-bar button.on, .cy-tabs button.on { background: var(--red); border-color: var(--red); color: #000; }
 .cy-bar .cy-clock { font: 700 15px var(--mono); color: #FFFFFF; margin-right: 8px; min-width: 150px; }
 .cy-bar .cy-sp { flex: 1; }
-.cy-shock { border-color: #5A2A2A !important; color: #FFB3AC !important; }
-#cy-room { width: 100%; height: min(70vh, 720px); min-height: 460px; display: block; background: #050505; border: 1px solid #222; cursor: crosshair; }
-.cy-side { border: 1px solid #222; background: #070707; display: flex; flex-direction: column; min-height: 0; max-height: min(70vh, 720px); }
+.cy-shock { border-color: var(--k4,#5A2A2A) !important; color: #FFB3AC !important; }
+#cy-room { width: 100%; height: min(70vh, 720px); min-height: 460px; display: block; background: var(--k0,#050505); border: 1px solid var(--k2,#222); cursor: crosshair; }
+.cy-side { border: 1px solid var(--k2,#222); background: var(--k0,#070707); display: flex; flex-direction: column; min-height: 0; max-height: min(70vh, 720px); }
 @media (max-width: 1100px) { .cy-side { max-height: none; } }
 .cy-tabs { display: flex; } .cy-tabs button { flex: 1; border-width: 0 0 1px 0; padding: 10px 6px; }
-.cy-pane { padding: 14px 16px; overflow: auto; font: 14px/1.45 var(--serif); color: #DED6CD; }
+.cy-pane { padding: 14px 16px; overflow: auto; font: 14px/1.45 var(--serif); color: var(--t1,#DED6CD); }
 .cy-pane[hidden] { display: none; }
 .cy-pane h3 { font: 600 12px var(--mono); letter-spacing: 0.14em; color: var(--red2, #FF6B5E); margin: 16px 0 8px; text-transform: uppercase; }
 .cy-pane h3:first-child { margin-top: 0; }
-.cy-ctl { margin: 0 0 12px; } .cy-ctl label { display: flex; justify-content: space-between; gap: 10px; font: 12px var(--mono); color: #EDE6DC; }
+.cy-ctl { margin: 0 0 12px; } .cy-ctl label { display: flex; justify-content: space-between; gap: 10px; font: 12px var(--mono); color: var(--t0,#EDE6DC); }
 .cy-ctl label b { color: #FFFFFF; font-weight: 600; } .cy-ctl input[type=range] { width: 100%; accent-color: var(--red); margin: 6px 0 0; }
-.cy-ctl small { display: block; font: 12px/1.4 var(--serif); color: #9A9089; margin-top: 2px; }
-.cy-ctl select { width: 100%; margin-top: 6px; background: #0B0B0B; color: #F1EEEA; border: 1px solid #3A3A3A; padding: 6px; font: 12px var(--mono); }
-.cy-kv { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; font: 12px var(--mono); color: #CFC6BD; margin: 0 0 10px; }
+.cy-ctl small { display: block; font: 12px/1.4 var(--serif); color: var(--t3,#9A9089); margin-top: 2px; }
+.cy-ctl select { width: 100%; margin-top: 6px; background: var(--k0,#0B0B0B); color: var(--t0,#F1EEEA); border: 1px solid var(--k3,#3A3A3A); padding: 6px; font: 12px var(--mono); }
+.cy-kv { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; font: 12px var(--mono); color: var(--t1,#CFC6BD); margin: 0 0 10px; }
 .cy-kv b { color: #FFFFFF; font-weight: 600; text-align: right; }
 .cy-charts { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 @media (max-width: 1000px) { .cy-charts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .cy-charts { grid-template-columns: 1fr; } }
-.cy-ch { border: 1px solid #222; background: #070707; padding: 10px 12px; }
+.cy-ch { border: 1px solid var(--k2,#222); background: var(--k0,#070707); padding: 10px 12px; }
 .cy-ch b { display: block; font: 600 11px var(--mono); letter-spacing: 0.12em; color: var(--red2, #FF6B5E); text-transform: uppercase; }
-.cy-ch span { display: block; font: 12px var(--serif); color: #9A9089; min-height: 18px; }
+.cy-ch span { display: block; font: 12px var(--serif); color: var(--t3,#9A9089); min-height: 18px; }
 .cy-ch canvas { width: 100%; height: 120px; display: block; margin-top: 6px; }
-#cy-log { grid-column: 1 / -1; border: 1px solid #222; background: #070707; padding: 10px 14px; max-height: 170px; overflow: auto; font: 12px/1.6 var(--mono); color: #CFC6BD; }
+#cy-log { grid-column: 1 / -1; border: 1px solid var(--k2,#222); background: var(--k0,#070707); padding: 10px 14px; max-height: 170px; overflow: auto; font: 12px/1.6 var(--mono); color: var(--t1,#CFC6BD); }
 #cy-log p { margin: 0; } #cy-log .l3 { color: #FF4A3D; } #cy-log .l2 { color: #FF9F43; } #cy-log .l1 { color: #F2C14E; } #cy-log .ok { color: #7FD88A; }
 .cy-law { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin: 20px 0 0; }
-.cy-law div { border-left: 2px solid var(--red); padding: 6px 0 6px 14px; font: 15px/1.5 var(--serif); color: #DED6CD; }
+.cy-law div { border-left: 2px solid var(--red); padding: 6px 0 6px 14px; font: 15px/1.5 var(--serif); color: var(--t1,#DED6CD); }
 .cy-law b { display: block; font: 600 12px var(--mono); letter-spacing: 0.1em; color: #FFFFFF; text-transform: uppercase; margin-bottom: 4px; }
-#cy-world { width: 100%; height: min(62vh, 620px); min-height: 420px; display: block; background: #050505; border: 1px solid #222; }
+#cy-world { width: 100%; height: min(62vh, 620px); min-height: 420px; display: block; background: var(--k0,#050505); border: 1px solid var(--k2,#222); }
 .cy-two { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 18px; align-items: start; }
 @media (max-width: 1000px) { .cy-two { grid-template-columns: 1fr; } }
-.cy-out { font: 13px/1.7 var(--mono); color: #CFC6BD; border: 1px solid #222; background: #070707; padding: 14px 16px; white-space: pre-wrap; }
+.cy-out { font: 13px/1.7 var(--mono); color: var(--t1,#CFC6BD); border: 1px solid var(--k2,#222); background: var(--k0,#070707); padding: 14px 16px; white-space: pre-wrap; }
 .cy-out b { color: #FFFFFF; } .cy-out em { color: var(--red2, #FF6B5E); font-style: normal; }
 .cy-big { font: 700 clamp(28px, 3.2vw, 46px)/1.05 var(--mono); color: #FFFFFF; display: block; margin: 6px 0 2px; }
 .cy-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin: 16px 0; }
-.cy-tiles div { border: 1px solid #222; background: #070707; padding: 12px 14px; font: 12px var(--mono); color: #9A9089; }
+.cy-tiles div { border: 1px solid var(--k2,#222); background: var(--k0,#070707); padding: 12px 14px; font: 12px var(--mono); color: var(--t3,#9A9089); }
 .cy-tiles div b { display: block; font: 700 24px var(--mono); color: #FFFFFF; margin: 4px 0; }
-#cy-scale-bar { height: 4px; background: #1A1A1A; margin: 10px 0; } #cy-scale-bar i { display: block; height: 100%; width: 0; background: var(--red); transition: width 0.2s; }
-.cy-prose { max-width: 820px; font: 18px/1.65 var(--serif); color: #DED6CD; }
+#cy-scale-bar { height: 4px; background: var(--k2,#1A1A1A); margin: 10px 0; } #cy-scale-bar i { display: block; height: 100%; width: 0; background: var(--red); transition: width 0.2s; }
+.cy-prose { max-width: 820px; font: 18px/1.65 var(--serif); color: var(--t1,#DED6CD); }
 .cy-prose p { margin: 0 0 1em; } .cy-prose a { color: var(--red2, #FF6B5E); }
 .cy-prose blockquote { margin: 1.2em 0; padding: 4px 0 4px 18px; border-left: 2px solid var(--red); color: #FFFFFF; font-style: italic; }
-.cy-prose blockquote cite { display: block; margin-top: 6px; font: normal 12px var(--mono); color: #9A9089; }
+.cy-prose blockquote cite { display: block; margin-top: 6px; font: normal 12px var(--mono); color: var(--t3,#9A9089); }
 .dk-main .cy-prose h2, .cy-prose h2 { font: 700 clamp(26px, 2.8vw, 40px)/1.1 var(--display, inherit) !important; color: #FFFFFF; margin: 2em 0 0.6em; letter-spacing: 0; }
 .cy-prose h3 { font: 600 13px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--red2, #FF6B5E); margin: 1.8em 0 0.6em; }
 .cy-prose ol, .cy-prose ul { padding-left: 1.2em; } .cy-prose li { margin: 0 0 0.55em; }
 .cy-ax { counter-reset: ax; list-style: none; padding: 0 !important; }
-.cy-ax li { counter-increment: ax; position: relative; padding: 12px 0 12px 64px; border-top: 1px solid #222; }
+.cy-ax li { counter-increment: ax; position: relative; padding: 12px 0 12px 64px; border-top: 1px solid var(--k2,#222); }
 .cy-ax li::before { content: counter(ax, upper-roman); position: absolute; left: 0; top: 12px; font: 700 20px var(--mono); color: var(--red); }
 .cy-ax li b { color: #FFFFFF; } .cy-ax li code { font: 12px var(--mono); color: #9CE37D; }
 .cy-map { width: 100%; border-collapse: collapse; font: 13px/1.45 var(--serif); margin: 1em 0; }
-.cy-map th, .cy-map td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid #262626; }
+.cy-map th, .cy-map td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid var(--k2,#262626); }
 .cy-map th { font: 600 11px var(--mono); letter-spacing: 0.1em; color: var(--red2, #FF6B5E); text-transform: uppercase; }
-.cy-src { font: 13px/1.6 var(--serif); color: var(--dim, #D9605A); } .cy-src li, .cy-prose .cy-src li { margin-bottom: 0.4em; color: #CFC6BD; } .cy-src li b { color: #FFFFFF; }
-.cy-prose li { color: #DED6CD; }
-.cy-noscript { border: 1px solid #5A2A2A; padding: 14px; color: #FFB3AC; }
+.cy-src { font: 13px/1.6 var(--serif); color: var(--dim, #D9605A); } .cy-src li, .cy-prose .cy-src li { margin-bottom: 0.4em; color: var(--t1,#CFC6BD); } .cy-src li b { color: #FFFFFF; }
+.cy-prose li { color: var(--t1,#DED6CD); }
+.cy-noscript { border: 1px solid var(--k4,#5A2A2A); padding: 14px; color: #FFB3AC; }
 </style>
 <link rel="stylesheet" href="/assets/mass.css?v=1b24585c">
-<link rel="stylesheet" href="/assets/signal.css?v=9b25380f">
+<style>html:not([data-sig]) .nt{display:none!important}</style>
+<script>if(document.documentElement.hasAttribute('data-sig'))document.write('<link rel="stylesheet" href="/assets/look.css?v=4de7f98e">')</script>
 </head>
-<body>
+<body data-door="build">
 <a class="skip" href="#main">Skip to the content</a>
 <div class="dk-page">
-<header class="sg-head" data-door="build" data-pic="dam"><div class="sg-bar">
-  <a class="sg-logo" href="/"><img src="/assets/emblem_globe.webp" alt="" width="40" height="20"><span>Technical Invariance Authority</span></a>
-  <nav class="sg-nav" aria-label="Main"><a href="/archive/">Read</a><a href="/atlas/">Map</a><a href="/analysis/">Analyse</a><a href="/lab/" aria-current=true>Build</a><a href="/act/">Act</a><a href="/about/">About</a></nav>
-  <button type="button" class="sg-find" data-find aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2"/></svg><span>Search</span></button>
-  <button type="button" class="sg-menu" aria-expanded="false" aria-controls="sg-index"><i></i><span>Menu</span></button></div>
-  <div class="sg-rule" aria-hidden="true"><i></i></div><nav class="sg-row" aria-label="Pages in this section"><a href="/lab/">All of the lab</a><a href="/plan/" aria-current=page>The cybernetic plan</a><a href="/models/">Models</a><a href="/futures/">Futures</a><a href="/experiments/cybersyn/">Cybersyn</a><a href="/experiments/drone/">Build a drone</a></nav></header>
-<div class="sg-index" id="sg-index" role="dialog" aria-modal="true" aria-label="Every page" hidden><div class="sg-cols"><section><h2><a href="/archive/">Read</a></h2><p>Marx to the communist left, in full</p><ul><li><a href="/archive/"><b>Writers</b><span>Everyone in the archive</span></a></li><li><a href="/archive/all/"><b>All texts</b><span>Sort, filter, search inside</span></a></li><li><a href="/circle/"><b>Study circles</b><span>A plan for reading together</span></a></li><li><a href="/librarian/"><b>Ask the archive</b><span>A question in, passages out</span></a></li><li><a href="/archive/galaxy/"><b>Galaxy of texts</b><span>Every subject as a star map</span></a></li><li><a href="/archive/translation/"><b>Translators’ choices</b><span>One German sentence, many Englishes</span></a></li><li><a href="/plates/"><b>Plates</b><span>The pictures on this site</span></a></li></ul></section><section><h2><a href="/atlas/">Map</a></h2><p>Where it happened, year by year</p><ul><li><a href="/atlas/"><b>The atlas</b><span>Struggle on one globe since 1776</span></a></li><li><a href="/uprisings/"><b>Uprisings</b><span>Four revolutions, day by day</span></a></li><li><a href="/atlas/borders/"><b>Borders</b><span>How the states were drawn</span></a></li></ul></section><section><h2><a href="/analysis/">Analyse</a></h2><p>Capital today, in numbers</p><ul><li><a href="/analysis/"><b>Overview</b><span>The latest readings</span></a></li><li><a href="/spectre/capital/"><b>Map of capital</b><span>Who made the profit</span></a></li><li><a href="/spectre/strikes/"><b>Strikes</b><span>Who stopped work</span></a></li><li><a href="/spectre/chokepoints/"><b>Chokepoints</b><span>What depends on what</span></a></li><li><a href="/calculators/"><b>Calculators</b><span>Your own hours and wages</span></a></li></ul></section><section><h2><a href="/lab/">Build</a></h2><p>Planning, machines and futures</p><ul><li><a href="/lab/"><b>All of the lab</b><span>Everything in one place</span></a></li><li><a href="/plan/"><b>The cybernetic plan</b><span>An economy run on hours</span></a></li><li><a href="/models/"><b>Models</b><span>Marx’s theory, running</span></a></li><li><a href="/futures/"><b>Futures</b><span>What planning could build</span></a></li><li><a href="/experiments/cybersyn/"><b>Cybersyn</b><span>A control room for co-ops</span></a></li><li><a href="/experiments/drone/"><b>Build a drone</b><span>A camera drone, part by part</span></a></li></ul></section><section><h2><a href="/act/">Act</a></h2><p>Tools for organising</p><ul><li><a href="/act/"><b>All the tools</b><span>Everything in one place</span></a></li><li><a href="/safety/"><b>Going to a protest</b><span>Before, during and after</span></a></li><li><a href="/safety/digital/"><b>Digital security</b><span>Phones, chats, accounts</span></a></li><li><a href="/rooms/"><b>Council rooms</b><span>Encrypted group chat</span></a></li><li><a href="/safety/photos/"><b>Photo cleaner</b><span>Strip a picture before posting</span></a></li><li><a href="/press/"><b>Samizdat press</b><span>Print a text as a booklet</span></a></li><li><a href="/app/"><b>Read offline</b><span>Take the archive with you</span></a></li></ul></section><section><h2><a href="/about/">About</a></h2><p>Who we are</p><ul><li><a href="/about/"><b>About</b><span>Who we are and what we want</span></a></li><li><a href="/dispatches/"><b>Writing</b><span>Essays on the crisis and the war</span></a></li><li><a href="/dispatches/#video"><b>Films</b><span>Our videos</span></a></li></ul></section></div>
-  <p class="sg-util"><a href="#do-settings" data-settings>Display and language</a><a href="https://technicalinvariance.substack.com" rel="noopener">Newsletter ↗</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a></p></div><header class="dk-head">
+<header class="nt nt-shell" data-pic="control-room"><div class="nt-bar"><a class="nt-logo" href="/">Technical Invariance Authority</a><nav class="nt-nav" aria-label="Main"><a href="/archive/">Read</a><a href="/atlas/">Map</a><a href="/analysis/">Analyse</a><a href="/lab/" aria-current=true>Build</a><a href="/act/">Act</a><a href="/about/">About</a></nav>
+<button type="button" data-find aria-haspopup="dialog">Search</button><button type="button" class="nt-menu" aria-expanded="false" aria-controls="nt-board">All pages</button></div><nav class="nt-row" aria-label="Pages in this section"><a href="/lab/">All of the lab</a><a href="/plan/" aria-current=page>The cybernetic plan</a><a href="/models/">Models</a><a href="/futures/">Futures</a><a href="/experiments/cybersyn/">Cybersyn</a><a href="/experiments/drone/">Build a drone</a></nav></header>
+<div class="nt nt-board" id="nt-board" role="dialog" aria-modal="true" aria-label="Every page" hidden><button type="button" class="nt-close">Close</button><div class="nt-cols"><section><h2><a href="/archive/">Read</a></h2><ul><li><a href="/archive/">Writers</a></li><li><a href="/archive/all/">All texts</a></li><li><a href="/circle/">Study circles</a></li><li><a href="/librarian/">Ask the archive</a></li><li><a href="/archive/galaxy/">Galaxy of texts</a></li><li><a href="/archive/translation/">Translators’ choices</a></li><li><a href="/plates/">Plates</a></li></ul></section><section><h2><a href="/atlas/">Map</a></h2><ul><li><a href="/atlas/">The atlas</a></li><li><a href="/uprisings/">Uprisings</a></li><li><a href="/atlas/borders/">Borders</a></li></ul></section><section><h2><a href="/analysis/">Analyse</a></h2><ul><li><a href="/analysis/">Overview</a></li><li><a href="/spectre/capital/">Map of capital</a></li><li><a href="/spectre/strikes/">Strikes</a></li><li><a href="/spectre/chokepoints/">Chokepoints</a></li><li><a href="/calculators/">Calculators</a></li></ul></section><section><h2><a href="/lab/">Build</a></h2><ul><li><a href="/lab/">All of the lab</a></li><li><a href="/plan/">The cybernetic plan</a></li><li><a href="/models/">Models</a></li><li><a href="/futures/">Futures</a></li><li><a href="/experiments/cybersyn/">Cybersyn</a></li><li><a href="/experiments/drone/">Build a drone</a></li></ul></section><section><h2><a href="/act/">Act</a></h2><ul><li><a href="/act/">All the tools</a></li><li><a href="/safety/">Going to a protest</a></li><li><a href="/safety/digital/">Digital security</a></li><li><a href="/rooms/">Council rooms</a></li><li><a href="/safety/photos/">Photo cleaner</a></li><li><a href="/press/">Samizdat press</a></li><li><a href="/app/">Read offline</a></li></ul></section><section><h2><a href="/about/">About</a></h2><ul><li><a href="/about/">About</a></li><li><a href="/dispatches/">Writing</a></li><li><a href="/dispatches/#video">Films</a></li></ul></section></div>
+<p class="nt-util"><a href="#do-settings" data-settings>Display and language</a><a href="https://technicalinvariance.substack.com" rel="noopener">Newsletter ↗</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a></p></div><header class="dk-head">
   <nav aria-label="Main" class="dk-nav">
     <div class="dk-nl" id="dk-menu-l"><a href="/archive/" style="--c: var(--red)"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">I</span>Archive</a><a href="/atlas/" style="--c: #F2C14E"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">II</span>Atlas</a><a href="/analysis/" aria-current="page" style="--c: #FF6B3D"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">III</span>Analysis</a><a href="/lab/" style="--c: #B48CFF"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">IV</span>Lab</a><span class="tri" aria-hidden="true"></span></div>
     <a class="dk-logo" href="/"><img src="/assets/emblem_globe.webp" alt="" width="54" height="28"><span>Technical Invariance Authority</span></a>
@@ -276,7 +272,7 @@
   </div>
 </footer>
 </div>
-<script src="/assets/signal.js?v=63901d61" defer></script>
+<script src="/assets/look.js?v=79c2f049" defer></script>
 <script src="/assets/apoc.js?v=0c4f4cb4" defer></script>
 <script src="/assets/mass.js?v=33461990" defer></script>
 <script src="/assets/deco.js?v=aa4e567d" defer></script>
@@ -286,6 +282,6 @@
 <script src="/assets/cyber/world.js?v=c9b47b83" defer></script>
 <script>window.CY_SCALE="/assets/cyber/scale.js?v=6b90810b";window.CY_CORE="/assets/cyber/core.js?v=3dd73dee";</script>
 <script src="/assets/cyber/scaleui.js?v=dcf25a87" defer></script><script src="/assets/study.js?v=53d8f8ff" defer></script>
-<script src="/assets/extras.js?v=d353aa71" defer></script>
+<script src="/assets/extras.js?v=bba7b963" defer></script>
 </body>
 </html>

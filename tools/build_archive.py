@@ -29,7 +29,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import deco  # noqa: E402
 import sheet  # noqa: E402
-import build_signal  # noqa: E402
+import build_look  # noqa: E402
 from deco import remap, sec_head, dm, TEND_C, GROUP_C, COL_C, GAME_C, RED, IVORY  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -309,22 +309,37 @@ mark { background: rgba(232, 34, 42, 0.42); color: #FFFFFF; padding: 0 2px; }
 .scan-bar i { display: block; height: 100%; width: 0; background: #E8222A; box-shadow: 0 0 8px rgba(232, 34, 42, 0.8); transition: width 160ms linear; }
 """
 
+def tone(t):
+    """Greys written straight into a style become variables with the same grey as the fallback, so that a look can set them (the default one does, in look.css)."""
+    def grey(m):
+        h = m.group(0)[1:]; h = ''.join(c * 2 for c in h) if len(h) == 3 else h
+        c = [int(h[i:i + 2], 16) for i in (0, 2, 4)]; hi, d = max(c), max(c) - min(c)
+        if h.upper() in ('000000', 'FFFFFF') or not (d <= 24 or (hi < 0x60 and d <= 56 and c[0] == hi)):
+            return m.group(0)
+        n = next(n for n, top in (('k0', 0x0D), ('k1', 0x18), ('k2', 0x26), ('k3', 0x3F), ('k4', 0x66), ('t3', 0x9F), ('t2', 0xC0), ('t1', 0xDF), ('t0', 0xFF)) if hi <= top)
+        return f'var(--{n},{m.group(0)})'
+    css = lambda x: re.sub(r'(?<![\w,&/-])(?<!,)#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3})(?![0-9a-zA-Z_-])(?=[^{}]*[;}"]|[^{}]*$)', grey, x)
+    t = re.sub(r'<style>.*?</style>', lambda m: css(m.group(0)), t, flags=re.S)
+    return re.sub(r' style="[^"]*"', lambda m: css(m.group(0)), t)
+
+
 def page(title, desc, path, body, css='', ticker=None, current_label=None, foot_label=None, script=True, bg=None,
          active='Archive', reader=False, wrap=False, head='', scripts='', og=None):
     """Wrap body markup in the shared chrome: the frame, the header with its colour key, the footer."""
     title = re.sub(r'(?: · Spectre)? · TIA(?: Lab| Futures| Atlas)?$', ' · Technical Invariance Authority', title)   # one brand name in every tab
     body = sheet.with_more_plates(path, sheet.with_plate(path, sheet.with_figure(path, sheet.hero_meta(path, body))))
-    if path in build_signal.HUB_PATH:
-        body = build_signal.hub(build_signal.HUB_PATH[path]) + body
+    if path in build_look.HUB_PATH:
+        body = build_look.hub(build_look.HUB_PATH[path]) + body
     canon = SITE + path
     links = f'<link rel="stylesheet" href="/assets/deco.css?v={DECO_CSS_V}">\n<link rel="stylesheet" href="/assets/study.css?v={STUDY_CSS_V}">\n<link rel="stylesheet" href="/assets/plx.css?v={_v('assets/plx.css')}">\n<link rel="stylesheet" href="/assets/apoc.css?v={_v('assets/apoc.css')}">'
     masses = f'<link rel="stylesheet" href="/assets/mass.css?v={_v("assets/mass.css")}">\n'   # last, over the page's own styles
-    signal = f'<link rel="stylesheet" href="/assets/signal.css?v={_v("assets/signal.css")}">\n'
+    # the default look's own sheet and typeface are only asked for when it is the look in use
+    signal = f"""<style>html:not([data-sig]) .nt{{display:none!important}}</style>\n<script>if(document.documentElement.hasAttribute('data-sig'))document.write('<link rel="stylesheet" href="/assets/look.css?v={_v("assets/look.css")}">')</script>\n"""
     if reader:
         links += f'\n<link rel="stylesheet" href="/assets/reader.css?v={READER_CSS_V}">'
     style = f'<style>\n{remap(css)}</style>\n' if css.strip() else ''
     js = f'<script src="/assets/archive.js?v={ARCHIVE_JS_V}" defer></script>\n' if script else ''
-    js += f'<script src="/assets/signal.js?v={_v("assets/signal.js")}" defer></script>\n'
+    js += f'<script src="/assets/look.js?v={_v("assets/look.js")}" defer></script>\n'
     js += f'<script src="/assets/apoc.js?v={_v("assets/apoc.js")}" defer></script>\n<script src="/assets/mass.js?v={_v("assets/mass.js")}" defer></script>\n'
     js += f'<script src="/assets/deco.js?v={DECO_JS_V}" defer></script>\n<script src="/assets/app.js?v={APP_JS_V}" defer></script>\n' + scripts + f'<script src="/assets/study.js?v={STUDY_JS_V}" defer></script>\n<script src="/assets/extras.js?v={_v("assets/extras.js")}" defer></script>\n'
     main_cls = ' class="dk-main"' if wrap else ''
@@ -336,7 +351,6 @@ def page(title, desc, path, body, css='', ticker=None, current_label=None, foot_
 <title>{esc(title)}</title>
 <meta name="description" content="{attr(desc)}">
 <link rel="canonical" href="{canon}">
-{f'<link rel="preload" as="image" href="{sheet._gr(sheet.HERO_MAP[path])}" fetchpriority="high">' if path in sheet.HERO_MAP else ''}
 <meta name="theme-color" content="#000000">
 <script>try{{var m=document.cookie.match(/(?:^|; )tia-ui=([^;]*)/),u=JSON.parse(localStorage.getItem('tia-ui')||(m?decodeURIComponent(m[1]):'{{}}')),qt=new URLSearchParams(location.search).get('theme');var ok=/^(masses|palantir|apocalypse|light|commune|digger|contrast)$/;if(qt&&ok.test(qt)){{u.theme=qt;localStorage.setItem('tia-ui',JSON.stringify(u))}}var t=ok.test(u.theme)?u.theme:u.theme==='paper'?'commune':u.theme==='full'||u.theme==='late'?'light':'palantir';if(t==='palantir')document.documentElement.setAttribute('data-sig','');if(t==='masses'){{document.documentElement.setAttribute('data-mass','');t='palantir'}}if(t==='apocalypse'){{document.documentElement.setAttribute('data-apoc','');t='palantir'}}document.documentElement.setAttribute('data-theme',t);if(u.font==='plain')document.documentElement.setAttribute('data-font','plain')}}catch(e){{}}try{{var qx=new URLSearchParams(location.search).get('plx');if(qx==='1'){{localStorage.setItem('tia-plx','1');localStorage.setItem('tia-plx-seen','1')}}else if(qx==='0')localStorage.setItem('tia-plx','0');if(localStorage.getItem('tia-plx')!=='0')document.documentElement.setAttribute('data-plx','');var ck=sessionStorage.getItem('tia-cut');if(ck&&!matchMedia('(prefers-reduced-motion: reduce)').matches){{sessionStorage.removeItem('tia-cut');var cj=JSON.parse(ck);document.documentElement.setAttribute('data-cut','');document.documentElement.style.setProperty('--cut','url('+cj.u+')');document.documentElement.style.setProperty('--cut-l',JSON.stringify(cj.l||''))}}}}catch(e){{}}</script>
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon_32.png?v=3">
@@ -361,13 +375,13 @@ def page(title, desc, path, body, css='', ticker=None, current_label=None, foot_
 <meta name="twitter:site" content="@Invariance_Tech">
 {deco.FONTS}
 {links}
-{style}{head}{masses}{signal}</head>
-<body>
+{tone(style)}{tone(head)}{masses}{signal}</head>
+<body data-door="{build_look.door_of(path) or ''}">
 <a class="skip" href="#main">Skip to the content</a>
 <div class="dk-page">
-{NEWS[0]}{build_signal.header(path, sheet.HERO_MAP.get(path, ''))}{deco.header(active)}
+{NEWS[0]}{build_look.header(path, sheet.HERO_MAP.get(path, ''))}{deco.header(active)}
 <main id="main"{main_cls}>
-{remap(body)}
+{tone(remap(body))}
 </main>
 {deco.footer()}
 </div>
@@ -1248,7 +1262,7 @@ def build_author(a, prev_a, next_a, byslug, cols):
     lk += [('In German', WK_URL)] if a.get('wk') else []
     lk += [('Poster', f'/assets/posters/tia_dossier_{a["slug"]}.jpg')] if poster_dl else []
     lk += [(u(mia), a['mia'])]
-    body = build_signal.author(u(a['display']), a['role'], u(a['yr']), f'/assets/plates/{sheet.author_plate(a["slug"])}.webp', a.get('img') or '',
+    body = build_look.author(u(a['display']), a['role'], u(a['yr']), f'/assets/plates/{sheet.author_plate(a["slug"])}.webp', a.get('img') or '',
                                [(u(w['title']), u(w['year']), w['path'], work_cover(w, byslug), u(w.get('subtitle'))) for w in hosted_here],
                                [(u(w['title']), u(w['year']), w.get('url', '#')) for w in allw if w['kind'] != 'hosted'], lk,
                                (u(prev_a['display']), prev_a['url']), (u(next_a['display']), next_a['url']), note) + body
@@ -1418,7 +1432,7 @@ def build_index(authors, byslug, works, cols, nm=None):
     (ROOT / 'archive' / 'all' / 'index.html').write_text(out.replace('<link rel="canonical"', '<meta name="robots" content="noindex">\n<link rel="canonical"', 1), encoding='utf-8')
     alt = sheet.archive_body(every, hosted, deco.TEND_C, dict(CHIPS), len(hosted), [x for x in every if x.get('nm')] + nm_people, GROUP_C)
     body = body.replace('<div class="dk-main', '<div class="cl-only dk-main', 1) + alt
-    body = build_signal.read(sheet.WRITERS, {'texts': len(hosted), 'writers': sum(len(w) for _, w in sheet.WRITERS), 'words': f'{sum(sheet.words_of(w["path"]) for w in hosted) / 1e6:.1f} million'}) + body
+    body = build_look.read(sheet.WRITERS, {'texts': len(hosted), 'writers': sum(len(w) for _, w in sheet.WRITERS), 'words': f'{sum(sheet.words_of(w["path"]) for w in hosted) / 1e6:.1f} million'}) + body
     out = page('Index of Marxists · TIA Archive', ar_desc, '/archive/', body, css=INDEX_CSS + TRENDS_CSS + AR_TABS_CSS, scripts=ar_scripts + sheet.assets())
     (ROOT / 'archive' / 'index.html').write_text(out, encoding='utf-8')
 
@@ -1792,7 +1806,7 @@ def build_home(authors, works, cols, nm=None):
     basics = next((ws for t, _, _, ws in sheet_paths if t == 'The basics'), [])
     body = mass_home.body({'texts': nh, 'words': f'{sum(sheet.words_of(w["path"]) for w in own + [x for x in own_nm if x["kind"] == "hosted"]) / 1e6:.1f} million', 'writers': len(mass['authors']), 'events': n_ev, 'parties': n_pa, 'wars': n_wa},
                           [(t, bl, ws[0]['path'], len(ws)) for t, _, bl, ws in sheet_paths if ws], [(w['title'], w['path'], str(w['year'])[:4]) for w in basics], *caps) + body
-    body = build_signal.home({'texts': nh, 'events': n_ev, 'profit': caps[0]}) + body   # the default look's home page
+    body = build_look.home({'texts': nh, 'events': n_ev, 'writers': len(authors) + sum(1 for p in (nm['people'] if nm else []) if not p.get('author'))}) + body   # the default look's home page
     out = page('Technical Invariance Authority', HOME_DESC, '/', body, css=HOME_CSS, script=False, active=None,
                scripts='<script src="/assets/atlas.js?v=' + _v('assets/atlas.js') + '" defer></script>\n' + sheet.assets())
     (ROOT / 'index.html').write_text(out, encoding='utf-8')
@@ -1893,7 +1907,7 @@ def build_search_index(authors, works, nm=None):
     for t, u in [('Archive · Index of Marxists', '/archive/'), ('Atlas', '/atlas/'), ('Dispatches and films', '/dispatches/'), ('Films', '/dispatches/#video'), ('Analysis: capital now', '/analysis/'), ('The map of capital', '/spectre/capital/'), ('Chokepoints', '/spectre/chokepoints/'), ('Class struggle monitor: strikes worldwide', '/spectre/strikes/'), ('The cybernetic plan', '/plan/'), ('Cybernetics, as one science', '/plan/theory/'), ('The galaxy', '/archive/galaxy/'),
                  ('Council rooms: private group chat', '/rooms/'), ('How Council rooms work', '/rooms/how/'), ('About', '/about/'), ('The app', '/app/'), ('Word trends', '/archive/#trends'), ('How much of your day is unpaid? Calculator', '/calculators/#unpaid'), ('Labour-time pricer', '/calculators/#labour'), ('Strike fund calculator', '/calculators/#strike'), ('Protest safety', '/safety/'), ('Receive a text shared offline', '/share/'), ('Anatomy of an uprising', '/uprisings/'), ('The Paris Commune, day by day', '/uprisings/paris-commune-1871/'), ('October 1917, hour by hour', '/uprisings/october-1917/'), ('The German Revolution, 1918–19', '/uprisings/german-revolution-1918/'), ('The occupation of the factories, 1920', '/uprisings/turin-1920/'), ('The Hungarian Republic of Councils, 1919', '/uprisings/hungary-1919/'), ('The Shanghai uprising, 1927', '/uprisings/shanghai-1927/'), ('The May Days in Barcelona, 1937', '/uprisings/barcelona-1937/'), ('The Hungarian workers\' councils, 1956', '/uprisings/hungary-1956/'), ('The cybernetic plan: labour vouchers and a planned economy', '/plan/'), ('Build a drone: TIA-3 camera drone', '/experiments/drone/'), ('Cybersyn: a planning network for co-ops', '/experiments/cybersyn/'), ('Borders through time: the USSR, China, France and more', '/atlas/borders/'), ('The map of capital: the 500 biggest US companies', '/spectre/capital/'), ('Chokepoints: where a strike ripples furthest', '/spectre/chokepoints/'), ('The class struggle monitor: strikes, unions, wages', '/spectre/strikes/'), ('Recursion: the world planned by its parts', '/plan/#world'), ('Translators\' choices: how Marx and Engels were put into English', '/archive/translation/'), ('Can a plan scale to billions? Test it', '/plan/#scale'), ('The galaxy: every paragraph by meaning', '/archive/galaxy/'), ('Posters', '/#posters'), ('The world revolution, imagined', '/atlas/#revolution'), ('German originals of Marx and Engels', WK_URL)]:
         out.append({'t': t, 's': '', 'y': '', 'u': u, 'c': RED, 'g': 'Pages'})
-    for t, s, u in [('Communist Palantir theme', 'Setting', '#do-theme-palantir'), ('Masses theme', 'Setting', '#do-theme-masses'), ('Apocalypse theme', 'Setting', '#do-theme-apocalypse'), ('Light theme', 'Setting', '#do-theme-light'), ('Paris Commune theme', 'Setting', '#do-theme-commune'), ('Digger theme', 'Setting', '#do-theme-digger'),
+    for t, s, u in [('Red corridor theme', 'Setting', '#do-theme-palantir'), ('Masses theme', 'Setting', '#do-theme-masses'), ('Apocalypse theme', 'Setting', '#do-theme-apocalypse'), ('Light theme', 'Setting', '#do-theme-light'), ('Paris Commune theme', 'Setting', '#do-theme-commune'), ('Digger theme', 'Setting', '#do-theme-digger'),
                     ('High contrast theme', 'Setting', '#do-theme-contrast'), ('Display and language', 'Setting', '#do-settings')] + \
                    [(f'Language: {n}', 'Setting', f'#do-lang-{k}') for k, n in [('en', 'English'), ('es', 'Español'), ('fr', 'Français'), ('de', 'Deutsch'), ('pt', 'Português'), ('hi', 'हिन्दी')]]:
         out.append({'t': t, 's': s, 'y': '', 'u': u, 'c': IVORY, 'g': 'Actions'})
@@ -4546,7 +4560,7 @@ def build_nm_person(p, prev_p, next_p, byslug):
   <div class="pn"><a href="{prev_p['url']}">← {esc(prev_p['name'])}</a><a href="{NM_HOME}">All other thinkers</a><a href="{next_p['url']}">{esc(next_p['name'])} →</a></div>
 </div>"""
     u = lambda x: html.unescape(re.sub(r'<[^>]+>', '', str(x or '')))
-    body = build_signal.author(u(p['name']), esc(p['role']), f'{u(p["years"])} · {u(p["place"])}', f'/assets/plates/{sheet.author_plate(p["slug"])}.webp', p.get('img') or '',
+    body = build_look.author(u(p['name']), esc(p['role']), f'{u(p["years"])} · {u(p["place"])}', f'/assets/plates/{sheet.author_plate(p["slug"])}.webp', p.get('img') or '',
                                [(u(w['title']), u(w['year']), w['path'], work_cover(w, byslug), u(w.get('subtitle'))) for w in hosted],
                                [(u(w['title']), u(w['year']), w.get('url', '#')) for w in links],
                                [(f'{p["name"]} on marxists.org', p['mia'])] if p.get('mia') else [],
@@ -5052,8 +5066,8 @@ def add_theory_boxes():
 
 
 def build_act():
-    """Act: the tools in one place. The default look draws its own version from build_signal.HUBS; the other looks get this list."""
-    t, lede, items = build_signal.HUBS['act']
+    """Act: the tools in one place. The default look draws its own version from build_look.HUBS; the other looks get this list."""
+    t, lede, items = build_look.HUBS['act']
     rows = ''.join(f'<li><a href="{u}"><b>{esc(n)}</b></a><br>{esc(d)}</li>' for n, u, d, _, _ in items)
     body = f'<div class="dk-main"><section class="dk-hero"><h1 class="dk-h1">{t}</h1><p class="dk-lede">{esc(lede)}</p></section><section class="dk-sec ab-wrap"><div class="ab-prose"><ul>{rows}</ul></div></section></div>'
     out = page('Act · Technical Invariance Authority', 'Free tools for people who organise: a protest sheet, a security guide, encrypted rooms, a photo cleaner and booklets to print.', '/act/', body, css=ABOUT_CSS, script=False, active=None)

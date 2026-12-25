@@ -6,7 +6,6 @@
 <title>Atlas · Technical Invariance Authority</title>
 <meta name="description" content="A turning globe of the movement on every continent: events, wars, parties, people and the territories of the revolutions, year by year from 1776, with an imagined world revolution at the end.">
 <link rel="canonical" href="https://invariancetech.info/atlas/">
-<link rel="preload" as="image" href="/assets/plates/graded/megastructure.webp" fetchpriority="high">
 <meta name="theme-color" content="#000000">
 <script>try{var m=document.cookie.match(/(?:^|; )tia-ui=([^;]*)/),u=JSON.parse(localStorage.getItem('tia-ui')||(m?decodeURIComponent(m[1]):'{}')),qt=new URLSearchParams(location.search).get('theme');var ok=/^(masses|palantir|apocalypse|light|commune|digger|contrast)$/;if(qt&&ok.test(qt)){u.theme=qt;localStorage.setItem('tia-ui',JSON.stringify(u))}var t=ok.test(u.theme)?u.theme:u.theme==='paper'?'commune':u.theme==='full'||u.theme==='late'?'light':'palantir';if(t==='palantir')document.documentElement.setAttribute('data-sig','');if(t==='masses'){document.documentElement.setAttribute('data-mass','');t='palantir'}if(t==='apocalypse'){document.documentElement.setAttribute('data-apoc','');t='palantir'}document.documentElement.setAttribute('data-theme',t);if(u.font==='plain')document.documentElement.setAttribute('data-font','plain')}catch(e){}try{var qx=new URLSearchParams(location.search).get('plx');if(qx==='1'){localStorage.setItem('tia-plx','1');localStorage.setItem('tia-plx-seen','1')}else if(qx==='0')localStorage.setItem('tia-plx','0');if(localStorage.getItem('tia-plx')!=='0')document.documentElement.setAttribute('data-plx','');var ck=sessionStorage.getItem('tia-cut');if(ck&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.removeItem('tia-cut');var cj=JSON.parse(ck);document.documentElement.setAttribute('data-cut','');document.documentElement.style.setProperty('--cut','url('+cj.u+')');document.documentElement.style.setProperty('--cut-l',JSON.stringify(cj.l||''))}}catch(e){}</script>
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon_32.png?v=3">
@@ -31,7 +30,7 @@
 <meta name="twitter:site" content="@Invariance_Tech">
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=1">
 <link rel="stylesheet" href="/assets/deco.css?v=7d5a2fb7">
-<link rel="stylesheet" href="/assets/study.css?v=f27d3635">
+<link rel="stylesheet" href="/assets/study.css?v=7f83db33">
 <link rel="stylesheet" href="/assets/plx.css?v=a0f1bbc5">
 <link rel="stylesheet" href="/assets/apoc.css?v=1fa268df">
 <style>
@@ -83,14 +82,14 @@
 .at-tl-bar { position: absolute; left: var(--g); right: var(--g); top: 22px; height: 8px; }
 .at-tl-bar b { position: absolute; top: 0; bottom: 0; }
 .at-tl-bar .past { left: 0; width: calc(var(--f) * 100%); background: color-mix(in srgb, var(--red) 12%, transparent); box-shadow: inset 0 0 0 1px var(--line); }
-.at-tl-bar .fill { left: 0; width: calc(var(--p) * 100%); background: linear-gradient(90deg, #3A0808, var(--red)); box-shadow: 0 0 14px color-mix(in srgb, var(--red) 70%, transparent); }
+.at-tl-bar .fill { left: 0; width: calc(var(--p) * 100%); background: linear-gradient(90deg, var(--k3,#3A0808), var(--red)); box-shadow: 0 0 14px color-mix(in srgb, var(--red) 70%, transparent); }
 .at-tl-bar .fut { left: calc(var(--f) * 100%); right: 0; background: repeating-linear-gradient(-45deg, rgba(242, 193, 78, 0.55) 0 3px, transparent 3px 8px); background-size: 22px 22px; box-shadow: inset 0 0 0 1px rgba(242, 193, 78, 0.6), 0 0 14px rgba(242, 193, 78, 0.25); animation: tl-flow 1.6s linear infinite; }
 @keyframes tl-flow { to { background-position: 22px 0; } }
 .at-tl-scale i { position: absolute; left: calc(var(--g) + (100% - 2 * var(--g)) * var(--x)); top: 34px; width: 1px; height: 5px; background: var(--dim); opacity: 0.6; }
 .at-tl-scale i.mj { height: 10px; opacity: 1; }
 .at-tl-scale em { position: absolute; top: 12px; left: 0; transform: translateX(-50%); font-style: normal; font-weight: 600; font-size: 11px; letter-spacing: 0.12em; color: var(--dim); white-space: nowrap; }
-.at-tl-scale i.now { top: 12px; height: 28px; width: 2px; margin-left: -1px; background: #F3EDE5; box-shadow: 0 0 8px #F3EDE5; }
-.at-tl-scale i.now em, .at-tl-scale i.yi em { top: auto; bottom: 100%; margin-bottom: 2px; transform: translateX(-100%); padding-right: 6px; font-weight: 700; font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: #F3EDE5; }
+.at-tl-scale i.now { top: 12px; height: 28px; width: 2px; margin-left: -1px; background: var(--t0,#F3EDE5); box-shadow: 0 0 8px var(--t0,#F3EDE5); }
+.at-tl-scale i.now em, .at-tl-scale i.yi em { top: auto; bottom: 100%; margin-bottom: 2px; transform: translateX(-100%); padding-right: 6px; font-weight: 700; font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--t0,#F3EDE5); }
 .at-tl-scale i.yi { top: 12px; height: 28px; width: 2px; margin-left: -1px; background: #F2C14E; }
 .at-tl-scale i.yi em { color: #F2C14E; transform: none; padding: 0 0 0 0; right: 0; left: auto; }
 .at-tl-head { position: absolute; left: calc(var(--g) + (100% - 2 * var(--g)) * var(--p)); top: 8px; width: 2px; height: 36px; margin-left: -1px; background: #FFF4E6; box-shadow: 0 0 10px var(--red), 0 0 2px #FFF; pointer-events: none; }
@@ -101,7 +100,7 @@
 .at-tl input::-webkit-slider-thumb { -webkit-appearance: none; width: calc(var(--g) * 2); height: 64px; background: transparent; border: 0; }
 .at-tl input::-moz-range-track { background: transparent; }
 .at-tl input::-moz-range-thumb { width: calc(var(--g) * 2); height: 64px; background: transparent; border: 0; }
-.at-tl input:focus-visible { outline: 1px dashed #F3EDE5; outline-offset: 2px; }
+.at-tl input:focus-visible { outline: 1px dashed var(--t0,#F3EDE5); outline-offset: 2px; }
 .at-tl-read { position: relative; z-index: 1; min-width: 150px; padding: 6px 14px; text-align: right; border-left: 1px solid var(--line); }
 .at-tl-read small { display: block; font-weight: 600; font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--dim); }
 .at-tl-read output { display: block; font-weight: 700; font-size: 36px; line-height: 1; letter-spacing: 0.06em; font-variant-numeric: tabular-nums; color: #FFFFFF; text-shadow: none; text-transform: uppercase; }
@@ -125,15 +124,15 @@
 .at-tour-nav button:disabled { opacity: 0.4; cursor: default; }
 .at-view { display: inline-flex; border: 1px solid var(--line); }
 .at-view button { min-height: 42px; padding: 0 16px; border: 0; background: none; color: var(--mute); font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; }
-.at-view button[aria-pressed="true"] { background: var(--ink); color: #070404; }
+.at-view button[aria-pressed="true"] { background: var(--ink); color: var(--k0,#070404); }
 .at-globe.flat { max-width: none; aspect-ratio: 5 / 3; }
 .at-page:has(.at-globe.flat) { grid-template-columns: minmax(0, 1.7fr) minmax(0, 0.75fr); }
 .at-search { position: relative; flex: 1 1 240px; max-width: 360px; margin-left: auto; }
-.at-search input { width: 100%; box-sizing: border-box; padding: 12px 14px; background: #050000; border: 1px solid var(--line); color: #FFFFFF; font-family: var(--font); font-weight: 600; font-size: 15px; letter-spacing: 0.06em; }
+.at-search input { width: 100%; box-sizing: border-box; padding: 12px 14px; background: var(--k0,#050000); border: 1px solid var(--line); color: #FFFFFF; font-family: var(--font); font-weight: 600; font-size: 15px; letter-spacing: 0.06em; }
 .at-search input:focus { outline: none; border-color: var(--red); box-shadow: 0 0 12px color-mix(in srgb, var(--red) 40%, transparent); }
-.at-res { position: absolute; z-index: 20; left: 0; right: 0; top: 100%; margin: 4px 0 0; padding: 0; list-style: none; max-height: 340px; overflow: auto; background: #070000; border: 1px solid var(--red); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8); }
+.at-res { position: absolute; z-index: 20; left: 0; right: 0; top: 100%; margin: 4px 0 0; padding: 0; list-style: none; max-height: 340px; overflow: auto; background: var(--k0,#070000); border: 1px solid var(--red); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8); }
 .at-res button { display: flex; gap: 10px; align-items: baseline; width: 100%; padding: 10px 12px; border: 0; border-bottom: 1px solid var(--faint); background: none; color: var(--red); font-family: var(--font); font-weight: 600; font-size: 15px; text-align: left; cursor: pointer; }
-.at-res button:hover, .at-res button:focus { background: #1C0303; color: #FFFFFF; outline: none; }
+.at-res button:hover, .at-res button:focus { background: var(--k2,#1C0303); color: #FFFFFF; outline: none; }
 .at-res .at-y { width: 40px; }
 .at-res small { margin-left: auto; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c); white-space: nowrap; }
 .at-res .none { padding: 10px 12px; color: var(--dim); }
@@ -166,19 +165,16 @@
 @media (max-width: 900px) { .at-home, .at-page { grid-template-columns: 1fr; } }
 </style>
 <link rel="stylesheet" href="/assets/mass.css?v=1b24585c">
-<link rel="stylesheet" href="/assets/signal.css?v=9b25380f">
+<style>html:not([data-sig]) .nt{display:none!important}</style>
+<script>if(document.documentElement.hasAttribute('data-sig'))document.write('<link rel="stylesheet" href="/assets/look.css?v=4de7f98e">')</script>
 </head>
-<body>
+<body data-door="map">
 <a class="skip" href="#main">Skip to the content</a>
 <div class="dk-page">
-<header class="sg-head" data-door="map" data-pic="megastructure"><div class="sg-bar">
-  <a class="sg-logo" href="/"><img src="/assets/emblem_globe.webp" alt="" width="40" height="20"><span>Technical Invariance Authority</span></a>
-  <nav class="sg-nav" aria-label="Main"><a href="/archive/">Read</a><a href="/atlas/" aria-current=true>Map</a><a href="/analysis/">Analyse</a><a href="/lab/">Build</a><a href="/act/">Act</a><a href="/about/">About</a></nav>
-  <button type="button" class="sg-find" data-find aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2"/></svg><span>Search</span></button>
-  <button type="button" class="sg-menu" aria-expanded="false" aria-controls="sg-index"><i></i><span>Menu</span></button></div>
-  <div class="sg-rule" aria-hidden="true"><i></i></div><nav class="sg-row" aria-label="Pages in this section"><a href="/atlas/" aria-current=page>The atlas</a><a href="/uprisings/">Uprisings</a><a href="/atlas/borders/">Borders</a></nav></header>
-<div class="sg-index" id="sg-index" role="dialog" aria-modal="true" aria-label="Every page" hidden><div class="sg-cols"><section><h2><a href="/archive/">Read</a></h2><p>Marx to the communist left, in full</p><ul><li><a href="/archive/"><b>Writers</b><span>Everyone in the archive</span></a></li><li><a href="/archive/all/"><b>All texts</b><span>Sort, filter, search inside</span></a></li><li><a href="/circle/"><b>Study circles</b><span>A plan for reading together</span></a></li><li><a href="/librarian/"><b>Ask the archive</b><span>A question in, passages out</span></a></li><li><a href="/archive/galaxy/"><b>Galaxy of texts</b><span>Every subject as a star map</span></a></li><li><a href="/archive/translation/"><b>Translators’ choices</b><span>One German sentence, many Englishes</span></a></li><li><a href="/plates/"><b>Plates</b><span>The pictures on this site</span></a></li></ul></section><section><h2><a href="/atlas/">Map</a></h2><p>Where it happened, year by year</p><ul><li><a href="/atlas/"><b>The atlas</b><span>Struggle on one globe since 1776</span></a></li><li><a href="/uprisings/"><b>Uprisings</b><span>Four revolutions, day by day</span></a></li><li><a href="/atlas/borders/"><b>Borders</b><span>How the states were drawn</span></a></li></ul></section><section><h2><a href="/analysis/">Analyse</a></h2><p>Capital today, in numbers</p><ul><li><a href="/analysis/"><b>Overview</b><span>The latest readings</span></a></li><li><a href="/spectre/capital/"><b>Map of capital</b><span>Who made the profit</span></a></li><li><a href="/spectre/strikes/"><b>Strikes</b><span>Who stopped work</span></a></li><li><a href="/spectre/chokepoints/"><b>Chokepoints</b><span>What depends on what</span></a></li><li><a href="/calculators/"><b>Calculators</b><span>Your own hours and wages</span></a></li></ul></section><section><h2><a href="/lab/">Build</a></h2><p>Planning, machines and futures</p><ul><li><a href="/lab/"><b>All of the lab</b><span>Everything in one place</span></a></li><li><a href="/plan/"><b>The cybernetic plan</b><span>An economy run on hours</span></a></li><li><a href="/models/"><b>Models</b><span>Marx’s theory, running</span></a></li><li><a href="/futures/"><b>Futures</b><span>What planning could build</span></a></li><li><a href="/experiments/cybersyn/"><b>Cybersyn</b><span>A control room for co-ops</span></a></li><li><a href="/experiments/drone/"><b>Build a drone</b><span>A camera drone, part by part</span></a></li></ul></section><section><h2><a href="/act/">Act</a></h2><p>Tools for organising</p><ul><li><a href="/act/"><b>All the tools</b><span>Everything in one place</span></a></li><li><a href="/safety/"><b>Going to a protest</b><span>Before, during and after</span></a></li><li><a href="/safety/digital/"><b>Digital security</b><span>Phones, chats, accounts</span></a></li><li><a href="/rooms/"><b>Council rooms</b><span>Encrypted group chat</span></a></li><li><a href="/safety/photos/"><b>Photo cleaner</b><span>Strip a picture before posting</span></a></li><li><a href="/press/"><b>Samizdat press</b><span>Print a text as a booklet</span></a></li><li><a href="/app/"><b>Read offline</b><span>Take the archive with you</span></a></li></ul></section><section><h2><a href="/about/">About</a></h2><p>Who we are</p><ul><li><a href="/about/"><b>About</b><span>Who we are and what we want</span></a></li><li><a href="/dispatches/"><b>Writing</b><span>Essays on the crisis and the war</span></a></li><li><a href="/dispatches/#video"><b>Films</b><span>Our videos</span></a></li></ul></section></div>
-  <p class="sg-util"><a href="#do-settings" data-settings>Display and language</a><a href="https://technicalinvariance.substack.com" rel="noopener">Newsletter ↗</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a></p></div><header class="dk-head">
+<header class="nt nt-shell" data-pic="megastructure"><div class="nt-bar"><a class="nt-logo" href="/">Technical Invariance Authority</a><nav class="nt-nav" aria-label="Main"><a href="/archive/">Read</a><a href="/atlas/" aria-current=true>Map</a><a href="/analysis/">Analyse</a><a href="/lab/">Build</a><a href="/act/">Act</a><a href="/about/">About</a></nav>
+<button type="button" data-find aria-haspopup="dialog">Search</button><button type="button" class="nt-menu" aria-expanded="false" aria-controls="nt-board">All pages</button></div><nav class="nt-row" aria-label="Pages in this section"><a href="/atlas/" aria-current=page>The atlas</a><a href="/uprisings/">Uprisings</a><a href="/atlas/borders/">Borders</a></nav></header>
+<div class="nt nt-board" id="nt-board" role="dialog" aria-modal="true" aria-label="Every page" hidden><button type="button" class="nt-close">Close</button><div class="nt-cols"><section><h2><a href="/archive/">Read</a></h2><ul><li><a href="/archive/">Writers</a></li><li><a href="/archive/all/">All texts</a></li><li><a href="/circle/">Study circles</a></li><li><a href="/librarian/">Ask the archive</a></li><li><a href="/archive/galaxy/">Galaxy of texts</a></li><li><a href="/archive/translation/">Translators’ choices</a></li><li><a href="/plates/">Plates</a></li></ul></section><section><h2><a href="/atlas/">Map</a></h2><ul><li><a href="/atlas/">The atlas</a></li><li><a href="/uprisings/">Uprisings</a></li><li><a href="/atlas/borders/">Borders</a></li></ul></section><section><h2><a href="/analysis/">Analyse</a></h2><ul><li><a href="/analysis/">Overview</a></li><li><a href="/spectre/capital/">Map of capital</a></li><li><a href="/spectre/strikes/">Strikes</a></li><li><a href="/spectre/chokepoints/">Chokepoints</a></li><li><a href="/calculators/">Calculators</a></li></ul></section><section><h2><a href="/lab/">Build</a></h2><ul><li><a href="/lab/">All of the lab</a></li><li><a href="/plan/">The cybernetic plan</a></li><li><a href="/models/">Models</a></li><li><a href="/futures/">Futures</a></li><li><a href="/experiments/cybersyn/">Cybersyn</a></li><li><a href="/experiments/drone/">Build a drone</a></li></ul></section><section><h2><a href="/act/">Act</a></h2><ul><li><a href="/act/">All the tools</a></li><li><a href="/safety/">Going to a protest</a></li><li><a href="/safety/digital/">Digital security</a></li><li><a href="/rooms/">Council rooms</a></li><li><a href="/safety/photos/">Photo cleaner</a></li><li><a href="/press/">Samizdat press</a></li><li><a href="/app/">Read offline</a></li></ul></section><section><h2><a href="/about/">About</a></h2><ul><li><a href="/about/">About</a></li><li><a href="/dispatches/">Writing</a></li><li><a href="/dispatches/#video">Films</a></li></ul></section></div>
+<p class="nt-util"><a href="#do-settings" data-settings>Display and language</a><a href="https://technicalinvariance.substack.com" rel="noopener">Newsletter ↗</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a></p></div><header class="dk-head">
   <nav aria-label="Main" class="dk-nav">
     <div class="dk-nl" id="dk-menu-l"><a href="/archive/" style="--c: var(--red)"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">I</span>Archive</a><a href="/atlas/" aria-current="page" style="--c: #F2C14E"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">II</span>Atlas</a><a href="/analysis/" style="--c: #FF6B3D"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">III</span>Analysis</a><a href="/lab/" style="--c: #B48CFF"><i class="dm" aria-hidden="true"></i><span class="n" aria-hidden="true">IV</span>Lab</a><span class="tri" aria-hidden="true"></span></div>
     <a class="dk-logo" href="/"><img src="/assets/emblem_globe.webp" alt="" width="54" height="28"><span>Technical Invariance Authority</span></a>
@@ -204,7 +200,7 @@
   <section class="dk-sec" data-atlas>
     <div class="at-tools">
       <button type="button" class="chip on" data-k="event" aria-pressed="true" style="--k: #F2C14E"><i class="k ev" aria-hidden="true"></i>Events <span>149</span></button>
-      <button type="button" class="chip on" data-k="war" aria-pressed="true" style="--k: #F3EDE5"><i class="k wa" aria-hidden="true"></i>Wars <span>27</span></button>
+      <button type="button" class="chip on" data-k="war" aria-pressed="true" style="--k: var(--t0,#F3EDE5)"><i class="k wa" aria-hidden="true"></i>Wars <span>27</span></button>
       <button type="button" class="chip on" data-k="party" aria-pressed="true" style="--k: #34CFB0"><i class="k pa" aria-hidden="true"></i>Parties <span>74</span></button>
       <button type="button" class="chip on" data-k="person" aria-pressed="true" style="--k: var(--red)"><i class="k pe" aria-hidden="true"></i>People <span>100</span></button>
       <button type="button" class="chip on" data-k="terr" aria-pressed="true" style="--k: #FF9F43"><i class="k te" aria-hidden="true"></i>Territories <span>33</span></button>
@@ -222,7 +218,7 @@
       </div>
       <div class="at-tl-read"><small>Year</small><output>Today</output></div>
     </div>
-    <ul class="at-fam" aria-label="Territory colours"><li style="--c: #9AD0EC"><i aria-hidden="true"></i>The bourgeois revolutions</li><li style="--c: #F2C14E"><i aria-hidden="true"></i>USSR and Mongolia</li><li style="--c: #FF9F43"><i aria-hidden="true"></i>Eastern Bloc</li><li style="--c: #B48CFF"><i aria-hidden="true"></i>Yugoslavia and Albania</li><li style="--c: #FF5FA2"><i aria-hidden="true"></i>East Asia</li><li style="--c: #4DA3FF"><i aria-hidden="true"></i>The Americas</li><li style="--c: #34CFB0"><i aria-hidden="true"></i>Africa, Arabia and South Asia</li><li style="--c: #F3EDE5"><i aria-hidden="true"></i>Short-lived soviet republics</li></ul>
+    <ul class="at-fam" aria-label="Territory colours"><li style="--c: #9AD0EC"><i aria-hidden="true"></i>The bourgeois revolutions</li><li style="--c: #F2C14E"><i aria-hidden="true"></i>USSR and Mongolia</li><li style="--c: #FF9F43"><i aria-hidden="true"></i>Eastern Bloc</li><li style="--c: #B48CFF"><i aria-hidden="true"></i>Yugoslavia and Albania</li><li style="--c: #FF5FA2"><i aria-hidden="true"></i>East Asia</li><li style="--c: #4DA3FF"><i aria-hidden="true"></i>The Americas</li><li style="--c: #34CFB0"><i aria-hidden="true"></i>Africa, Arabia and South Asia</li><li style="--c: var(--t0,#F3EDE5)"><i aria-hidden="true"></i>Short-lived soviet republics</li></ul>
     <div class="at-page">
       <div class="at-globe">
         <div class="at-zoom"><button type="button" data-zoom-in aria-label="Zoom in">+</button><span data-zoom-level aria-live="polite">1.0×</span><button type="button" data-zoom-out aria-label="Zoom out">−</button></div>
@@ -262,12 +258,12 @@
   </div>
 </footer>
 </div>
-<script src="/assets/signal.js?v=63901d61" defer></script>
+<script src="/assets/look.js?v=79c2f049" defer></script>
 <script src="/assets/apoc.js?v=0c4f4cb4" defer></script>
 <script src="/assets/mass.js?v=33461990" defer></script>
 <script src="/assets/deco.js?v=aa4e567d" defer></script>
 <script src="/assets/app.js?v=da62e346" defer></script>
 <script src="/assets/atlas.js?v=f86efd8c" defer></script>\n<script src="/assets/study.js?v=53d8f8ff" defer></script>
-<script src="/assets/extras.js?v=d353aa71" defer></script>
+<script src="/assets/extras.js?v=bba7b963" defer></script>
 </body>
 </html>

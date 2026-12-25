@@ -1,0 +1,154 @@
+"""The default look: red and black, one picture filling the screen, heavy capitals. This file writes its bar, its board of every page,
+the home page, the section pages and the writers' pages. The styles are in tools/look/look.css, the moving pictures in assets/look.js,
+the typeface in tools/build_font.py.
+
+DOORS is the only place the menu is written: everything that lists pages is made from it."""
+import html
+import re
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+esc = html.escape
+
+# id, name, first page, what it is, [(page, address, what it is)]
+DOORS = [
+    ('read', 'Read', '/archive/', 'Marx to the communist left, in full', [
+        ('Writers', '/archive/', 'Everyone in the archive'), ('All texts', '/archive/all/', 'Sort, filter, search inside'), ('Study circles', '/circle/', 'A plan for reading together'),
+        ('Ask the archive', '/librarian/', 'A question in, passages out'), ('Galaxy of texts', '/archive/galaxy/', 'Every subject as a star map'),
+        ('Translators’ choices', '/archive/translation/', 'One German sentence, many Englishes'), ('Plates', '/plates/', 'The pictures on this site')]),
+    ('map', 'Map', '/atlas/', 'Where it happened, year by year', [
+        ('The atlas', '/atlas/', 'Struggle on one globe since 1776'), ('Uprisings', '/uprisings/', 'Four revolutions, day by day'), ('Borders', '/atlas/borders/', 'How the states were drawn')]),
+    ('analyse', 'Analyse', '/analysis/', 'Capital today, in numbers', [
+        ('Overview', '/analysis/', 'The latest readings'), ('Map of capital', '/spectre/capital/', 'Who made the profit'), ('Strikes', '/spectre/strikes/', 'Who stopped work'),
+        ('Chokepoints', '/spectre/chokepoints/', 'What depends on what'), ('Calculators', '/calculators/', 'Your own hours and wages')]),
+    ('build', 'Build', '/lab/', 'Planning, machines and futures', [
+        ('All of the lab', '/lab/', 'Everything in one place'), ('The cybernetic plan', '/plan/', 'An economy run on hours'), ('Models', '/models/', 'Marx’s theory, running'),
+        ('Futures', '/futures/', 'What planning could build'), ('Cybersyn', '/experiments/cybersyn/', 'A control room for co-ops'), ('Build a drone', '/experiments/drone/', 'A camera drone, part by part')]),
+    ('act', 'Act', '/act/', 'Tools for organising', [
+        ('All the tools', '/act/', 'Everything in one place'), ('Going to a protest', '/safety/', 'Before, during and after'), ('Digital security', '/safety/digital/', 'Phones, chats, accounts'), ('Council rooms', '/rooms/', 'Encrypted group chat'),
+        ('Photo cleaner', '/safety/photos/', 'Strip a picture before posting'), ('Samizdat press', '/press/', 'Print a text as a booklet'), ('Read offline', '/app/', 'Take the archive with you')]),
+    ('about', 'About', '/about/', 'Who we are', [
+        ('About', '/about/', 'Who we are and what we want'), ('Writing', '/dispatches/', 'Essays on the crisis and the war'), ('Films', '/dispatches/#video', 'Our videos')]),
+]
+MORE = {'/spectre/': 'analyse', '/experiments/': 'build', '/models/': 'build', '/safety/': 'act', '/rooms/': 'act', '/archive/': 'read', '/share/': 'act', '/tendencies/': 'read'}
+
+
+def door_of(path):
+    if path == '/':
+        return None
+    best = ('', None)
+    for k, _, _, _, subs in DOORS:
+        for _, u, _ in subs:
+            u = u.split('#')[0]
+            if path.startswith(u) and len(u) > len(best[0]):
+                best = (u, k)
+    for u, k in MORE.items():
+        if path.startswith(u) and len(u) > len(best[0]):
+            best = (u, k)
+    return best[1]
+
+
+# the picture behind each section: a plate
+FRONT = {'read': 'marx-silhouette', 'map': 'lenin-moon', 'analyse': 'night-towers', 'build': 'megastructure', 'act': 'self-made', 'about': 'dusk-train'}
+
+
+def board():
+    """every page on the site, by section"""
+    return ''.join(f'<section><h2><a href="{u}">{n}</a></h2><ul>' + ''.join(f'<li><a href="{h}">{esc(a)}</a></li>' for a, h, _ in s) + '</ul></section>' for k, n, u, _, s in DOORS)
+
+
+def header(path, plate=''):
+    cur = door_of(path)
+    own = max(((u, im) for _, _, its in HUBS.values() for _, u, _, _, im in its if path.startswith(u)), key=lambda x: len(x[0]), default=('', ''))[1]   # the picture its line on the section page has
+    plate = own or plate or FRONT.get(cur, 'red-corridor')
+    subs = next((s for k, _, _, _, s in DOORS if k == cur), [])
+    best = max((u for _, u, _ in subs if path.startswith(u)), key=len, default='')
+    nav = ''.join(f'<a href="{u}"{" aria-current=true" if k == cur else ""}>{n}</a>' for k, n, u, _, _ in DOORS)
+    row = ''.join(f'<a href="{u}"{" aria-current=page" if u == best else ""}>{esc(n)}</a>' for n, u, _ in subs)
+    row = f'<nav class="nt-row" aria-label="Pages in this section">{row}</nav>' if row else ''
+    return f"""<header class="nt nt-shell" data-pic="{plate}"><div class="nt-bar"><a class="nt-logo" href="/">Technical Invariance Authority</a><nav class="nt-nav" aria-label="Main">{nav}</nav>
+<button type="button" data-find aria-haspopup="dialog">Search</button><button type="button" class="nt-menu" aria-expanded="false" aria-controls="nt-board">All pages</button></div>{row}</header>
+<div class="nt nt-board" id="nt-board" role="dialog" aria-modal="true" aria-label="Every page" hidden><button type="button" class="nt-close">Close</button><div class="nt-cols">{board()}</div>
+<p class="nt-util"><a href="#do-settings" data-settings>Display and language</a><a href="https://technicalinvariance.substack.com" rel="noopener">Newsletter ↗</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a></p></div>"""
+
+
+def picture(name, first=True):
+    """the picture that fills the screen: a plain one straight away, then the moving one drawn over it (assets/look.js)"""
+    return f'<div class="nt-pic" aria-hidden="true"><img src="/assets/plates/{name}.webp" alt=""{" fetchpriority=high" if first else ""}><canvas></canvas><i></i></div>'
+
+
+def home(f):
+    """f: counts. One picture at a time, cut to the next as you scroll: the title, then each section with its pages, then every page."""
+    line = {'read': f'{f["texts"]} complete texts by {f["writers"]} writers.', 'map': f'{f["events"]} uprisings, wars and turning points since 1776.', 'analyse': 'Who made the profit, who stopped work, where production is weak.',
+            'build': '71 industries, planned in hours of labour.', 'act': 'Free to use, copy and hand on.', 'about': 'An organization for world revolution.'}
+    secs = ''.join(f'<section class="nt-scene" id="s-{k}" data-pic="{FRONT[k]}"><ol class="nt-list">' + ''.join(f'<li><a href="{h}"><b>{esc(a)}</b><span>{esc(d)}</span></a></li>' for a, h, d in s) + f'</ol><div class="nt-foot"><h2><a href="{u}">{n}</a></h2><p>{esc(line[k])}</p></div></section>' for k, n, u, _, s in DOORS)
+    return f"""<div class="nt nt-home">{picture('red-corridor')}
+<section class="nt-scene nt-first" data-pic="red-corridor"><div class="nt-foot"><h1>World revolution</h1><p>Read the theory. Look at capital as it is. Organise.</p><a class="nt-go" href="/archive/marx/communist-manifesto/">Start with the Manifesto →</a></div></section>
+{secs}</div>"""
+
+
+# ---------------------------------------------------------------- the pages the doors open on
+# a list, one word, and the picture of whatever is under the hand
+HUBS = {
+    'analyse': ('Analyse', 'Who owns what, who has stopped work, and where production is weak. All of it from company filings and official statistics.', [
+        ('The map of capital', '/spectre/capital/', 'The 500 biggest US companies and what they earned. Ten of them took more than a third of the profit.', '500 companies', 'night-towers'),
+        ('Strikes', '/spectre/strikes/', 'Strikes in 127 countries since 1969, on a map you can play year by year.', '127 countries', 'dusk-train'),
+        ('Chokepoints', '/spectre/chokepoints/', 'If one industry in one country stopped for a week, what would be lost down the line?', '44 economies', 'dam'),
+        ('Calculators', '/calculators/', 'How much of your day goes unpaid, what a price is made of, how long a strike can hold out.', 'Your own numbers', 'control-room')]),
+    'build': ('Build', 'What production for use would take, tried on real numbers. Run it, break it, or build it yourself.', [
+        ('The cybernetic plan', '/plan/', 'An economy planned in hours of labour, paid in vouchers, steered by feedback.', '71 industries', 'control-room'),
+        ('Models', '/models/', 'Marx’s schemes of value and reproduction, with the numbers in your hands.', 'Theory, running', 'orbit-sphere'),
+        ('Futures', '/futures/', 'Mars, Europa, fusion, a rail line round the world: what a planned humanity could attempt.', 'Worked out in full', 'ship-sun'),
+        ('Cybersyn', '/experiments/cybersyn/', 'Chile’s control room of 1973, rebuilt for co-ops and union branches.', 'Free to use', 'megastructure'),
+        ('Build a drone', '/experiments/drone/', 'A camera drone you can print and solder, part by part.', 'Plans and parts', 'drone-sickle')]),
+    'act': ('Act', 'Things a group needs. They’re free to use, copy and hand on.', [
+        ('Going to a protest', '/safety/', 'What to bring, what to leave at home, and what to do if somebody is arrested.', 'One sheet', 'red-rider'),
+        ('Digital security', '/safety/digital/', 'Phones, chats and accounts, for people who organise.', 'Guide', 'eye-bomb'),
+        ('Council rooms', '/rooms/', 'Encrypted group chat that nobody owns. The members vote on everything.', 'In your browser', 'window-neon'),
+        ('Photo cleaner', '/safety/photos/', 'Take the place, time and phone out of a picture before you post it.', 'In your browser', 'two-heads'),
+        ('Samizdat press', '/press/', 'Turn any text in the archive into a booklet you can print and fold.', 'Print at home', 'marx-silhouette'),
+        ('Study circles', '/circle/', 'A reading plan for a group, week by week, with questions.', 'For two or more', 'imagined-meeting'),
+        ('Read offline', '/app/', 'Put the archive on a phone that has no signal.', 'Free app', 'window-earth')]),
+}
+HUB_PATH = {'/analysis/': 'analyse', '/lab/': 'build', '/act/': 'act'}
+
+
+def hub(k):
+    t, lede, items = HUBS[k]
+    li = ''.join(f'<li><a href="{u}" data-pic="{im}"><b>{esc(a)}</b><span>{esc(d)}</span></a></li>' for a, u, d, _, im in items)
+    return f"""<div class="nt nt-hub">{picture(FRONT[k]).replace('nt-pic"', 'nt-pic side"')}<section class="nt-scene"><ol class="nt-list">{li}</ol><div class="nt-foot"><h1>{t}</h1><p>{esc(lede)}</p></div></section></div>"""
+
+
+def read(groups, facts):
+    """The writers by name. groups: [(name, [(name, address, years, texts, portrait, plate, words to search)])]"""
+    out = ''.join(f'<section data-g><h2>{esc(g)}</h2><ul>' + ''.join(f'<li data-s="{esc(s)}"><a href="{u}" data-face="{im}"><b>{esc(n)}</b><span>{esc(y.replace(' — ', '–').replace('TODAY', 'today'))}</span><em>{t or ""}</em></a></li>' for n, u, y, t, im, pl, s in ws) + '</ul></section>' for g, ws in groups)
+    return f"""<div class="nt nt-hub nt-read">{picture(FRONT['read'])}<section class="nt-scene nt-short"><div class="nt-foot"><h1>Read</h1><p>{facts["texts"]} complete texts by {facts["writers"]} writers, {facts["words"]} words. Read them, listen to them or download them.</p></div>
+<form class="nt-q" role="search" action="/archive/all/"><label class="sr" for="ntq">Find a writer, or press Enter to search inside every text</label><input id="ntq" name="q" type="search" placeholder="A writer, or any phrase" autocomplete="off"><button>Search the texts</button></form>
+<p class="nt-quick"><a href="/archive/marx/communist-manifesto/">Start with the Manifesto</a><a href="/archive/marx/capital-volume-one/">Capital, volume I</a><a href="/archive/all/">Every text by date</a></p></section>
+<div class="nt-names">{out}<p class="nt-none" hidden>No writer by that name. Press Enter to search inside the texts.</p></div><div class="nt-face" aria-hidden="true"></div></div>"""
+
+
+# the writers who have a picture of their own among the plates
+OWN = {'Karl Marx': 'marx-silhouette', 'V. I. Lenin': 'lenin-moon'}
+START = {'Manifesto of the Communist Party', 'Capital, Volume I', 'Capital, Volume One', 'The Eighteenth Brumaire of Louis Bonaparte', 'The Civil War in France', 'Critique of the Gotha Programme', 'Wage Labour and Capital'}
+
+
+def author(name, role, when, plate, face, here, away, links, prev, nxt, note=''):
+    """One writer: a few texts to start with, the name, the face; under them every text, then what is elsewhere."""
+    vol = sorted(((int(m.group(1)), y, u) for t, y, u, im, s in here if (m := re.match(r'Collected Works, Volume (\d+)$', t))))
+    here = [x for x in here if not re.match(r'Collected Works, Volume \d+$', x[0])]
+    when = when.replace(' — ', '–')
+    if ' · ' in when and when.split(' · ', 1)[1].isupper():
+        a, b = when.split(' · ', 1); when = f'{a} · {b.title()}'
+    row = lambda t, y, u, s='': f'<li><a href="{u}"><b>{esc(t)}</b><em>{esc(y)}</em>' + (f'<span>{esc(s)}</span>' if s else '') + '</a></li>'
+    first = here if len(here) <= 7 else ([x for x in here if x[0] in START] or [x for x in here if not re.search(r'Band|Erster|Zweiter', x[0])])[:6]
+    top = '<ol class="nt-list nt-works">' + ''.join(row(t, y, u) for t, y, u, im, s in first) + '</ol>' if first else ''
+    rest = f'<h2 class="nt-h">All {len(here)} texts</h2><ol class="nt-list nt-works nt-two">' + ''.join(row(t, y, u, s) for t, y, u, im, s in here) + '</ol>' if len(here) > 7 else ''
+    vols = '<h2 class="nt-h">Collected Works, by volume</h2><p class="nt-vols">' + ''.join(f'<a href="{u}" title="{esc(y)}" aria-label="Volume {n}, {esc(y)}">{n}</a>' for n, y, u in vol) + '</p>' if vol else ''
+    small = '<h2 class="nt-h">On other sites</h2><ol class="nt-list nt-works nt-two nt-small">' + ''.join(f'<li><a href="{esc(u)}" target="_blank" rel="noopener"><b>{esc(t)}</b><em>{esc(y)}</em></a></li>' for t, y, u in away) + '</ol>' if away else ''
+    more = ''.join(f'<a href="{esc(u)}"{" download" if u.startswith("/assets") else ""}>{esc(t)}</a>' for t, u in links)
+    pic = picture(OWN[name]) if name in OWN else f'<div class="nt-pic side nt-still" aria-hidden="true"><img class="face" src="{face}" alt="" fetchpriority="high"><i></i></div>'
+    none = '' if here or vols else '<p class="nt-none">We don’t have a full text by this writer yet. The links below go to other sites.</p>'
+    return f"""<div class="nt nt-hub nt-one">{pic}<section class="nt-scene">{top}{none}<div class="nt-foot"><h1>{esc(name)}</h1><p>{esc(when)}</p></div></section>
+<div class="nt-under"><p class="nt-role">{role}</p><p class="nt-quick">{more}</p>{note}{rest}{vols}{small}<p class="nt-pn"><a href="{prev[1]}">← {esc(prev[0])}</a><a href="{nxt[1]}">{esc(nxt[0])} →</a></p></div></div>"""
