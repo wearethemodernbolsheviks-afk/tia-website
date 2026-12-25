@@ -34,7 +34,7 @@
   /* ---------- theme ---------- */
   function theme(t) {
     t = known(t);
-    var was = root.hasAttribute('data-mass'); if (was !== (t === 'masses')) { put('theme', t); location.reload(); return; }   // Masses brings its own drawing engine, so moving in or out of it starts the page afresh
+    var was = root.hasAttribute('data-mass') ? 'masses' : root.hasAttribute('data-sig') ? 'palantir' : ''; if (was !== t && (was || t === 'masses' || t === 'palantir')) { put('theme', t); location.reload(); return; }   // Masses and the default look each bring their own engine and layout, so moving in or out of them starts the page afresh
     if (t === 'masses') { syncDlg(); put('theme', t); return; }
     if (t === 'apocalypse') { root.setAttribute('data-apoc', ''); root.setAttribute('data-theme', 'palantir'); }   // Apocalypse is Palantir with the poster layer on top (assets/apoc.css, apoc.js)
     else { root.removeAttribute('data-apoc'); root.setAttribute('data-theme', t); }

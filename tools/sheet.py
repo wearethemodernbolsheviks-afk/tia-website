@@ -382,6 +382,12 @@ def archive_body(authors, hosted, tc, tname, n_texts, others=(), group_c=None):
             + ''.join(f'<button type="button" aria-pressed="false" data-tab="{t}" style="--c: {tc.get(t, "#F1EEEA")}"><i></i>{esc(tname.get(t, t).title())} <sup>{cnt(t)}</sup></button>' for t in tend)
             + (f'<button type="button" aria-pressed="false" data-tab="o" style="--c: #F1EEEA">Other thinkers <sup>{len(oth)}</sup></button>' if oth else '')
             + ''.join(f'<button type="button" aria-pressed="false" data-tab="g-{g["slug"]}" style="--c: {group_c.get(g["slug"], "#F1EEEA")}"><i></i>{esc(gname(g))} <sup>{gcnt(g["slug"])}</sup></button>' for g in groups))
+    global WRITERS   # the same people, by group, for the default look's list of names (build_signal.read)
+    def entry(p, g):
+        lf = life(p['yr'] if g is None else yrs_of(p)); y = f'{lf[0]}–{lf[1]}' if lf else (p.get('yr') or yrs_of(p)).split('·')[0].strip()
+        return (html.unescape(p['display']), p['url'], html.unescape(re.sub(r'<[^>]+>', '', y)), nfull.get(p['slug'], 0), p.get('img') or '', f'/assets/plates/{author_plate(p["slug"])}.webp',
+                html.unescape(re.sub(r'<[^>]+>', '', p['display'] + ' ' + p['role'])).lower())
+    WRITERS = [(tname.get(t, t).title(), [entry(a, None) for a in marx if a['tendency'] == t]) for t in tend] + [(html.unescape(gname(g)), [entry(p, g) for p in oth if p['grp']['slug'] == g['slug']]) for g in groups]
     authors = marx + oth
     more = [('Search inside the full texts', '/archive/all/#ar-form', 'Every word of every text here'), ('Word trends', '/archive/all/#trends', 'How often a word was used, year by year'),
 ('Lifespans', '/archive/all/#lifespans', 'Every writer on one time scale'),

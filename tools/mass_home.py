@@ -20,8 +20,8 @@ def body(facts, paths, basics, cap, stk, chk):
     chapter('marx', 'Start with Marx', 'If you’ve never read any of it, these five will get you a long way. The Manifesto takes about an hour.', _links(basics)
             + '<p class="mx-b"><a class="mx-go" href="/archive/marx/communist-manifesto/">Begin with the Manifesto</a><a class="mx-go alt" href="/circle/">Read it with a group</a></p>', 'tradition', 'tradition')
     chapter('columns', 'Then look at capital now', 'The books say what to look for. These pages count it, from company filings, labour statistics and trade tables.',
-            f'<dl class="mx-n"><div><dt><a href="/spectre/capital/">Profit of the S&amp;P 500, last annual reports</a></dt><dd>{cap}</dd></div><div><dt><a href="/spectre/strikes/">Major US stoppages</a></dt><dd>{stk}</dd></div>'
-            f'<div><dt><a href="/spectre/chokepoints/">Chokepoints between industries</a></dt><dd>{chk}</dd></div></dl><p class="mx-b"><a class="mx-go" href="/analysis/">All the analysis</a></p>', 'tradition', 'tradition')
+            f'<dl class="mx-n"><div><dt><a href="/spectre/capital/">The map of capital</a></dt><dd>500 companies</dd></div><div><dt><a href="/spectre/strikes/">Strikes since 1969</a></dt><dd>127 countries</dd></div>'
+            f'<div><dt><a href="/spectre/chokepoints/">Chokepoints</a></dt><dd>44 economies</dd></div></dl><p class="mx-b"><a class="mx-go" href="/analysis/">All the analysis</a></p>', 'tradition', 'tradition')
     chapter('globe', 'Where it happened', f'{f["events"]} uprisings and turning points, {f["parties"]} parties and {f["wars"]} wars on one globe, year by year since 1776. Four revolutions are told day by day.',
             _links([('Paris, 1871', '/uprisings/paris-commune-1871/', '72 days'), ('Petrograd, 1917', '/uprisings/october-1917/', 'October'), ('Germany, 1918', '/uprisings/german-revolution-1918/', '1918–19'), ('Turin, 1920', '/uprisings/turin-1920/', 'the factories')])
             + '<p class="mx-b"><a class="mx-go" href="/atlas/">Open the atlas</a></p>', 'tradition', 'subject')

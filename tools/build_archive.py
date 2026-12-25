@@ -29,6 +29,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import deco  # noqa: E402
 import sheet  # noqa: E402
+import build_signal  # noqa: E402
 from deco import remap, sec_head, dm, TEND_C, GROUP_C, COL_C, GAME_C, RED, IVORY  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -313,13 +314,17 @@ def page(title, desc, path, body, css='', ticker=None, current_label=None, foot_
     """Wrap body markup in the shared chrome: the frame, the header with its colour key, the footer."""
     title = re.sub(r'(?: · Spectre)? · TIA(?: Lab| Futures| Atlas)?$', ' · Technical Invariance Authority', title)   # one brand name in every tab
     body = sheet.with_more_plates(path, sheet.with_plate(path, sheet.with_figure(path, sheet.hero_meta(path, body))))
+    if path in build_signal.HUB_PATH:
+        body = build_signal.hub(build_signal.HUB_PATH[path]) + body
     canon = SITE + path
     links = f'<link rel="stylesheet" href="/assets/deco.css?v={DECO_CSS_V}">\n<link rel="stylesheet" href="/assets/study.css?v={STUDY_CSS_V}">\n<link rel="stylesheet" href="/assets/plx.css?v={_v('assets/plx.css')}">\n<link rel="stylesheet" href="/assets/apoc.css?v={_v('assets/apoc.css')}">'
     masses = f'<link rel="stylesheet" href="/assets/mass.css?v={_v("assets/mass.css")}">\n'   # last, over the page's own styles
+    signal = f'<link rel="stylesheet" href="/assets/signal.css?v={_v("assets/signal.css")}">\n'
     if reader:
         links += f'\n<link rel="stylesheet" href="/assets/reader.css?v={READER_CSS_V}">'
     style = f'<style>\n{remap(css)}</style>\n' if css.strip() else ''
     js = f'<script src="/assets/archive.js?v={ARCHIVE_JS_V}" defer></script>\n' if script else ''
+    js += f'<script src="/assets/signal.js?v={_v("assets/signal.js")}" defer></script>\n'
     js += f'<script src="/assets/apoc.js?v={_v("assets/apoc.js")}" defer></script>\n<script src="/assets/mass.js?v={_v("assets/mass.js")}" defer></script>\n'
     js += f'<script src="/assets/deco.js?v={DECO_JS_V}" defer></script>\n<script src="/assets/app.js?v={APP_JS_V}" defer></script>\n' + scripts + f'<script src="/assets/study.js?v={STUDY_JS_V}" defer></script>\n<script src="/assets/extras.js?v={_v("assets/extras.js")}" defer></script>\n'
     main_cls = ' class="dk-main"' if wrap else ''
@@ -333,7 +338,7 @@ def page(title, desc, path, body, css='', ticker=None, current_label=None, foot_
 <link rel="canonical" href="{canon}">
 {f'<link rel="preload" as="image" href="{sheet._gr(sheet.HERO_MAP[path])}" fetchpriority="high">' if path in sheet.HERO_MAP else ''}
 <meta name="theme-color" content="#000000">
-<script>try{{var m=document.cookie.match(/(?:^|; )tia-ui=([^;]*)/),u=JSON.parse(localStorage.getItem('tia-ui')||(m?decodeURIComponent(m[1]):'{{}}')),qt=new URLSearchParams(location.search).get('theme');var ok=/^(masses|palantir|apocalypse|light|commune|digger|contrast)$/;if(qt&&ok.test(qt)){{u.theme=qt;localStorage.setItem('tia-ui',JSON.stringify(u))}}var t=ok.test(u.theme)?u.theme:u.theme==='paper'?'commune':u.theme==='full'||u.theme==='late'?'light':'palantir';if(t==='masses'){{document.documentElement.setAttribute('data-mass','');t='palantir'}}if(t==='apocalypse'){{document.documentElement.setAttribute('data-apoc','');t='palantir'}}document.documentElement.setAttribute('data-theme',t);if(u.font==='plain')document.documentElement.setAttribute('data-font','plain')}}catch(e){{}}try{{var qx=new URLSearchParams(location.search).get('plx');if(qx==='1'){{localStorage.setItem('tia-plx','1');localStorage.setItem('tia-plx-seen','1')}}else if(qx==='0')localStorage.setItem('tia-plx','0');if(localStorage.getItem('tia-plx')!=='0')document.documentElement.setAttribute('data-plx','');var ck=sessionStorage.getItem('tia-cut');if(ck&&!matchMedia('(prefers-reduced-motion: reduce)').matches){{sessionStorage.removeItem('tia-cut');var cj=JSON.parse(ck);document.documentElement.setAttribute('data-cut','');document.documentElement.style.setProperty('--cut','url('+cj.u+')');document.documentElement.style.setProperty('--cut-l',JSON.stringify(cj.l||''))}}}}catch(e){{}}</script>
+<script>try{{var m=document.cookie.match(/(?:^|; )tia-ui=([^;]*)/),u=JSON.parse(localStorage.getItem('tia-ui')||(m?decodeURIComponent(m[1]):'{{}}')),qt=new URLSearchParams(location.search).get('theme');var ok=/^(masses|palantir|apocalypse|light|commune|digger|contrast)$/;if(qt&&ok.test(qt)){{u.theme=qt;localStorage.setItem('tia-ui',JSON.stringify(u))}}var t=ok.test(u.theme)?u.theme:u.theme==='paper'?'commune':u.theme==='full'||u.theme==='late'?'light':'palantir';if(t==='palantir')document.documentElement.setAttribute('data-sig','');if(t==='masses'){{document.documentElement.setAttribute('data-mass','');t='palantir'}}if(t==='apocalypse'){{document.documentElement.setAttribute('data-apoc','');t='palantir'}}document.documentElement.setAttribute('data-theme',t);if(u.font==='plain')document.documentElement.setAttribute('data-font','plain')}}catch(e){{}}try{{var qx=new URLSearchParams(location.search).get('plx');if(qx==='1'){{localStorage.setItem('tia-plx','1');localStorage.setItem('tia-plx-seen','1')}}else if(qx==='0')localStorage.setItem('tia-plx','0');if(localStorage.getItem('tia-plx')!=='0')document.documentElement.setAttribute('data-plx','');var ck=sessionStorage.getItem('tia-cut');if(ck&&!matchMedia('(prefers-reduced-motion: reduce)').matches){{sessionStorage.removeItem('tia-cut');var cj=JSON.parse(ck);document.documentElement.setAttribute('data-cut','');document.documentElement.style.setProperty('--cut','url('+cj.u+')');document.documentElement.style.setProperty('--cut-l',JSON.stringify(cj.l||''))}}}}catch(e){{}}</script>
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon_32.png?v=3">
 <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon_512.png?v=3">
 <link rel="apple-touch-icon" href="/assets/favicon_180.png?v=3">
@@ -356,11 +361,11 @@ def page(title, desc, path, body, css='', ticker=None, current_label=None, foot_
 <meta name="twitter:site" content="@Invariance_Tech">
 {deco.FONTS}
 {links}
-{style}{head}{masses}</head>
+{style}{head}{masses}{signal}</head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
 <div class="dk-page">
-{NEWS[0]}{deco.header(active)}
+{NEWS[0]}{build_signal.header(path, sheet.HERO_MAP.get(path, ''))}{deco.header(active)}
 <main id="main"{main_cls}>
 {remap(body)}
 </main>
@@ -1238,6 +1243,15 @@ def build_author(a, prev_a, next_a, byslug, cols):
            + (f'<section class="dk-sec">{sec_head(nfig + 1, "Collections", "Where these works are filed.", "#F2C14E")}<div>{colrows}</div></section>' if colrows.strip() else '')
            + f'{pn}</div>')
     body = body.replace('<div class="dk-main au"', '<div class="dk-main au cl-only"', 1) + alt
+    u = lambda x: html.unescape(re.sub(r'<[^>]+>', '', str(x or '')))
+    lk = [(f'Complete works, {len(a["bib"]):,} items', f'{a["url"]}works/')] if a['bib'] else []
+    lk += [('In German', WK_URL)] if a.get('wk') else []
+    lk += [('Poster', f'/assets/posters/tia_dossier_{a["slug"]}.jpg')] if poster_dl else []
+    lk += [(u(mia), a['mia'])]
+    body = build_signal.author(u(a['display']), a['role'], u(a['yr']), f'/assets/plates/{sheet.author_plate(a["slug"])}.webp', a.get('img') or '',
+                               [(u(w['title']), u(w['year']), w['path'], work_cover(w, byslug), u(w.get('subtitle'))) for w in hosted_here],
+                               [(u(w['title']), u(w['year']), w.get('url', '#')) for w in allw if w['kind'] != 'hosted'], lk,
+                               (u(prev_a['display']), prev_a['url']), (u(next_a['display']), next_a['url']), note) + body
     title = f'{a["display"]} · TIA Archive'
     desc = f'{html.unescape(a["role"])} Works by {a["display"]} in order, with full texts and sources.'
     out = page(title, desc, a['url'], body, css=AU_CSS, og=make_og(a), scripts=sheet.assets())
@@ -1315,7 +1329,7 @@ def build_index(authors, byslug, works, cols, nm=None):
         return (f'<button type="button" class="chip{" on" if on else ""}" data-f="{k}" aria-pressed="{"true" if on else "false"}" style="--c: {c}">'
                 f'{dm() if k != "all" else ""}{label}<span>{n}</span></button>')
     chips = [chip('all', 'All', len(authors) + len(nm_people), RED)]
-    chips += [chip(k, label, counts[k], TEND_C.get(k, RED)) for k, label in CHIPS if k != 'all' and counts.get(k)]
+    chips += [chip(k, label.title() if label.isupper() else label, counts[k], TEND_C.get(k, RED)) for k, label in CHIPS if k != 'all' and counts.get(k)]
     if nm:
         chips += ['<span class="chip-br" aria-hidden="true"></span>', chip('nm', 'Other thinkers', len(nm_people), IVORY)]
         chips += [chip(g['slug'], g['title'].replace('The ', ''), len(g['people']), GROUP_C.get(g['slug'], IVORY)) for g in groups]
@@ -1333,7 +1347,7 @@ def build_index(authors, byslug, works, cols, nm=None):
   <section class="dk-hero">
     <p class="dk-kick">{dm()}I · Archive{dm()}</p>
     <h1 class="dk-h1">Archive</h1>
-    <p class="dk-lede">Every writer's works listed by date, and the full text of 185 of them to read, hear and download.</p>
+    <p class="dk-lede">Every writer's works listed by date, and the full text of 245 of them to read, hear and download.</p>
     <div style="margin: 18px 0 6px">{deco.thread(0)}</div>
     <div class="ar-tabs" role="tablist" aria-label="Search"><button type="button" role="tab" aria-selected="true" data-pane="find">Search</button><button type="button" role="tab" aria-selected="false" data-pane="trends">Word trends</button></div>
     <div class="ar-pane" data-pane="find">
@@ -1398,12 +1412,13 @@ def build_index(authors, byslug, works, cols, nm=None):
   </section>
 </div>"""
     ar_scripts = '<script src="/assets/trends.js?v=' + _v('assets/trends.js') + '" defer></script>\n<script src="/assets/ar-tabs.js?v=' + _v('assets/ar-tabs.js') + '" defer></script>\n'
-    ar_desc = 'The major Marxists by tendency, with their works by date and 185 full texts to read, listen to and download.'
-    out = page('Index of Marxists · TIA Archive', ar_desc, '/archive/all/', body, css=INDEX_CSS + TRENDS_CSS + AR_TABS_CSS, scripts=ar_scripts)
+    ar_desc = 'The major Marxists by tendency, with their works by date and 245 full texts to read, listen to and download.'
+    out = page('All texts · TIA Archive', ar_desc, '/archive/all/', body.replace('>Archive</h1>', '>All texts</h1>', 1), css=INDEX_CSS + TRENDS_CSS + AR_TABS_CSS, scripts=ar_scripts)
     (ROOT / 'archive' / 'all').mkdir(parents=True, exist_ok=True)
     (ROOT / 'archive' / 'all' / 'index.html').write_text(out.replace('<link rel="canonical"', '<meta name="robots" content="noindex">\n<link rel="canonical"', 1), encoding='utf-8')
     alt = sheet.archive_body(every, hosted, deco.TEND_C, dict(CHIPS), len(hosted), [x for x in every if x.get('nm')] + nm_people, GROUP_C)
     body = body.replace('<div class="dk-main', '<div class="cl-only dk-main', 1) + alt
+    body = build_signal.read(sheet.WRITERS, {'texts': len(hosted), 'writers': sum(len(w) for _, w in sheet.WRITERS), 'words': f'{sum(sheet.words_of(w["path"]) for w in hosted) / 1e6:.1f} million'}) + body
     out = page('Index of Marxists · TIA Archive', ar_desc, '/archive/', body, css=INDEX_CSS + TRENDS_CSS + AR_TABS_CSS, scripts=ar_scripts + sheet.assets())
     (ROOT / 'archive' / 'index.html').write_text(out, encoding='utf-8')
 
@@ -1777,6 +1792,7 @@ def build_home(authors, works, cols, nm=None):
     basics = next((ws for t, _, _, ws in sheet_paths if t == 'The basics'), [])
     body = mass_home.body({'texts': nh, 'words': f'{sum(sheet.words_of(w["path"]) for w in own + [x for x in own_nm if x["kind"] == "hosted"]) / 1e6:.1f} million', 'writers': len(mass['authors']), 'events': n_ev, 'parties': n_pa, 'wars': n_wa},
                           [(t, bl, ws[0]['path'], len(ws)) for t, _, bl, ws in sheet_paths if ws], [(w['title'], w['path'], str(w['year'])[:4]) for w in basics], *caps) + body
+    body = build_signal.home({'texts': nh, 'events': n_ev, 'profit': caps[0]}) + body   # the default look's home page
     out = page('Technical Invariance Authority', HOME_DESC, '/', body, css=HOME_CSS, script=False, active=None,
                scripts='<script src="/assets/atlas.js?v=' + _v('assets/atlas.js') + '" defer></script>\n' + sheet.assets())
     (ROOT / 'index.html').write_text(out, encoding='utf-8')
@@ -1886,7 +1902,7 @@ def build_search_index(authors, works, nm=None):
 
 
 def build_sitemap(authors, works, cols, ws=(), nm=None):
-    urls = ['/', '/archive/translation/', '/archive/', '/atlas/', '/dispatches/', '/analysis/', '/about/', '/app/', '/calculators/', '/safety/', '/uprisings/', '/uprisings/paris-commune-1871/', '/uprisings/october-1917/', '/uprisings/german-revolution-1918/', '/uprisings/turin-1920/', '/uprisings/hungary-1919/', '/uprisings/shanghai-1927/', '/uprisings/barcelona-1937/', '/uprisings/hungary-1956/', '/plan/', '/archive/galaxy/', '/atlas/borders/', '/spectre/capital/', '/spectre/chokepoints/', '/spectre/strikes/']
+    urls = ['/', '/archive/translation/', '/archive/', '/atlas/', '/dispatches/', '/analysis/', '/act/', '/about/', '/app/', '/calculators/', '/safety/', '/uprisings/', '/uprisings/paris-commune-1871/', '/uprisings/october-1917/', '/uprisings/german-revolution-1918/', '/uprisings/turin-1920/', '/uprisings/hungary-1919/', '/uprisings/shanghai-1927/', '/uprisings/barcelona-1937/', '/uprisings/hungary-1956/', '/plan/', '/archive/galaxy/', '/atlas/borders/', '/spectre/capital/', '/spectre/chokepoints/', '/spectre/strikes/']
     urls += [a['url'] for a in authors]
     urls += [a['url'] + 'works/' for a in authors if a.get('bib')]
     urls += [w['path'] for w in sorted(works.values(), key=lambda w: w['id']) if w['kind'] == 'hosted']
@@ -4529,6 +4545,12 @@ def build_nm_person(p, prev_p, next_p, byslug):
   </section>
   <div class="pn"><a href="{prev_p['url']}">← {esc(prev_p['name'])}</a><a href="{NM_HOME}">All other thinkers</a><a href="{next_p['url']}">{esc(next_p['name'])} →</a></div>
 </div>"""
+    u = lambda x: html.unescape(re.sub(r'<[^>]+>', '', str(x or '')))
+    body = build_signal.author(u(p['name']), esc(p['role']), f'{u(p["years"])} · {u(p["place"])}', f'/assets/plates/{sheet.author_plate(p["slug"])}.webp', p.get('img') or '',
+                               [(u(w['title']), u(w['year']), w['path'], work_cover(w, byslug), u(w.get('subtitle'))) for w in hosted],
+                               [(u(w['title']), u(w['year']), w.get('url', '#')) for w in links],
+                               [(f'{p["name"]} on marxists.org', p['mia'])] if p.get('mia') else [],
+                               (u(prev_p['name']), prev_p['url']), (u(next_p['name']), next_p['url']), note) + body
     out = page(f'{p["name"]} · Other thinkers · TIA Archive', f'{p["role"]} Works by {p["name"]}, with full texts and sources.',
                p['url'], body, css=AU_CSS)
     dd = ROOT / p['url'].strip('/')
@@ -5027,6 +5049,15 @@ def add_theory_boxes():
         i = t.rindex('</main>')
         j = t.rindex('</div>', 0, i)   # the end of .dk-main
         f.write_text(t[:j] + theory_box(url) + css + t[j:], encoding='utf-8')
+
+
+def build_act():
+    """Act: the tools in one place. The default look draws its own version from build_signal.HUBS; the other looks get this list."""
+    t, lede, items = build_signal.HUBS['act']
+    rows = ''.join(f'<li><a href="{u}"><b>{esc(n)}</b></a><br>{esc(d)}</li>' for n, u, d, _, _ in items)
+    body = f'<div class="dk-main"><section class="dk-hero"><h1 class="dk-h1">{t}</h1><p class="dk-lede">{esc(lede)}</p></section><section class="dk-sec ab-wrap"><div class="ab-prose"><ul>{rows}</ul></div></section></div>'
+    out = page('Act · Technical Invariance Authority', 'Free tools for people who organise: a protest sheet, a security guide, encrypted rooms, a photo cleaner and booklets to print.', '/act/', body, css=ABOUT_CSS, script=False, active=None)
+    (ROOT / 'act').mkdir(exist_ok=True); (ROOT / 'act' / 'index.html').write_text(out, encoding='utf-8')
 
 
 def build_lab():
@@ -5555,7 +5586,7 @@ def main():
     build_dispatches()
     build_about(byslug)
     build_app()
-    build_analysis(); build_lab()
+    build_analysis(); build_lab(); build_act()
     build_404()
     build_plates()
     (ROOT / 'assets' / 'plates' / 'map.json').write_text(json.dumps({'paths': sheet.HERO_MAP, 'plates': {k: [n, t] for k, (n, t, _) in sheet._PC.items()}},
