@@ -77,13 +77,83 @@ def picture(name, first=True):
     return f'<div class="nt-pic" aria-hidden="true"><img src="/assets/plates/{name}.webp" alt=""{" fetchpriority=high" if first else ""}><canvas></canvas><i></i></div>'
 
 
+def word(t):
+    """a heading that knows how long its longest word is, so that it can be set as wide as the page"""
+    return f'style="--n:{max(len(w) for w in t.split())}"'
+
+
+def own_words(face):
+    """the name of the file with a writer's own words, if there is one (one_data), from the address of their portrait"""
+    m = re.search(r'/hexl/([\w-]+)\.webp', face or '')
+    return m.group(1) if m and (ROOT / 'assets' / 'one' / 'words' / f'{m.group(1)}.txt').exists() else ''
+
+
+# what each picture on the home page is made of, in the Invariance look
+MADE = {'open': 'Scroll, and the photograph comes apart into points', 'read': 'Karl Marx, typed in the words of the Manifesto', 'map': 'Every red needle is an event in the atlas', 'analyse': 'A year of profit at the 500 biggest US companies. Every point is the same amount of money. The ten in white took more than a third',
+        'build': 'The same points, as strokes of an engraving', 'act': 'The same points, now a man with a hammer', 'about': 'Hammer, sickle and sword, out of the same points'}
+
+
+def one_data(root=ROOT):
+    """What the points of the Invariance look are arranged into (assets/one.js): the profits of the 500 companies, the places in the atlas,
+    and for every writer a page of their own words, to print their face with."""
+    import unicodedata
+    out = root / 'assets' / 'one'; (out / 'words').mkdir(parents=True, exist_ok=True)
+    cap = json.loads((root / 'assets' / 'spectre' / 'capital.json').read_text(encoding='utf-8'))
+    rows = []
+    for n in cap['nodes']:
+        if n['t'] == 'company':
+            v = dict(n.get('facts') or []).get('Net profit') or dict(n.get('facts') or []).get('Net loss') or ''
+            m = re.search(r'(-|−|loss of )?\$([\d.,]+) (billion|million|trillion)', v)
+            x = float(m.group(2).replace(',', '')) * {'million': .001, 'billion': 1, 'trillion': 1000}[m.group(3)] * (-1 if m.group(1) else 1) if m else 0
+            rows.append([n.get('g', '').split(' · ')[0], round(x, 3)])
+    order = {g: -sum(x for h, x in rows if h == g) for g in {g for g, _ in rows}}
+    rows.sort(key=lambda r: (order[r[0]], r[0], -r[1]))
+    # each company that made a profit is a disc, as big as the profit, packed round the biggest (the ten biggest come first)
+    import math
+    rs = [math.sqrt(x) for x in sorted((x for _, x in rows if x > 0), reverse=True)]; put = []
+    for r in rs:
+        if not put:
+            put.append((0.0, 0.0, r)); continue
+        best, g = None, max(.06, r * .05) + .05
+        for a in range(0, 720):          # slide in from every side until it touches, and keep the place nearest the middle
+            ux, uy = math.cos(a * math.pi / 360), math.sin(a * math.pi / 360); d = 0.0
+            for x, y, q in put:
+                s = q + r + g; along = x * ux + y * uy; off = x * x + y * y - along * along
+                if off < s * s:
+                    d = max(d, along + math.sqrt(s * s - off))
+            if best is None or d < best[0]:
+                best = (d, ux * d, uy * d)
+        put.append((best[1], best[2], r))
+    R = max(math.hypot(x, y) + r for x, y, r in put) * 2
+    (out / 'profits.json').write_text(json.dumps([[round(x / R, 4), round(y / R, 4), round(r / R, 5)] for x, y, r in put]))
+    atl = json.loads((root / 'archive' / 'atlas.json').read_text(encoding='utf-8'))
+    (out / 'events.json').write_text(json.dumps([[round(e['lon'], 1), round(e['lat'], 1)] for e in atl if e['k'] == 'event']))
+
+    def plain(p):
+        s = p.read_text(encoding='utf-8'); i = s.find('<article class="text"')
+        if i < 0:
+            return ''
+        t = ' '.join(re.findall(r'<p id="p\d+"[^>]*>(.*?)</p>', s[i:i + 60000], re.S)); t = html.unescape(re.sub(r'<[^>]+>', '', t)).replace('ß', 'ss').replace('æ', 'ae').replace('œ', 'oe').replace('’', "'").replace('‘', "'").replace('“', '"').replace('”', '"').replace('—', '-').replace('–', '-')
+        t = unicodedata.normalize('NFKD', t); return re.sub(r'\s+', ' ', ''.join(c for c in t if 32 <= ord(c) < 127)).strip()
+    n = 0
+    for d in sorted((root / 'archive').iterdir()):
+        if not d.is_dir():
+            continue
+        pages = sorted(d.glob('*/index.html'), key=lambda p: ('manifesto' not in p.parent.name, 'capital-volume-one' not in p.parent.name, 'collected' in p.parent.name or 'briefwechsel' in p.parent.name, p.parent.name))
+        for p in pages[:6]:
+            t = plain(p)
+            if len(t) > 3000:
+                (out / 'words' / f'{d.name}.txt').write_text(t[:12000]); n += 1; break
+    return n, len(rows), sum(1 for _, x in rows if x)
+
+
 def home(f):
     """f: counts. One picture at a time, cut to the next as you scroll: the title, then each section with its pages, then every page."""
     line = {'read': f'{f["texts"]} complete texts by {f["writers"]} writers.', 'map': f'{f["events"]} uprisings, wars and turning points since 1776.', 'analyse': 'Who made the profit, who stopped work, where production is weak.',
             'build': '71 industries, planned in hours of labour.', 'act': 'Free to use, copy and hand on.', 'about': 'An organization for world revolution.'}
-    secs = ''.join(f'<section class="nt-scene" id="s-{k}" data-pic="{FRONT[k]}"><ol class="nt-list">' + ''.join(f'<li><a href="{h}"><b>{esc(a)}</b><span>{esc(d)}</span></a></li>' for a, h, d in s) + f'</ol><div class="nt-foot"><h2><a href="{u}">{n}</a></h2><p>{esc(line[k])}</p></div></section>' for k, n, u, _, s in DOORS)
+    secs = ''.join(f'<section class="nt-scene" id="s-{k}" data-pic="{FRONT[k]}"><ol class="nt-list">' + ''.join(f'<li><a href="{h}"><b>{esc(a)}</b><span>{esc(d)}</span></a></li>' for a, h, d in s) + f'</ol><div class="nt-foot"><h2 {word(n)}><a href="{u}">{n}</a></h2><p>{esc(line[k])}</p></div><p class="nt-cap" aria-hidden="true">{MADE[k]}</p></section>' for k, n, u, _, s in DOORS)
     return f"""<div class="nt nt-home">{picture('red-corridor')}
-<section class="nt-scene nt-first" data-pic="red-corridor"><div class="nt-foot"><h1>World revolution</h1><p>Read the theory. Look at capital as it is. Organise.</p><a class="nt-go" href="/archive/marx/communist-manifesto/">Start with the Manifesto →</a></div></section>
+<section class="nt-scene nt-first" data-pic="red-corridor"><div class="nt-foot"><h1 {word('World revolution')}>World revolution</h1><p>Read the theory. Look at capital as it is. Organise.</p><a class="nt-go" href="/archive/marx/communist-manifesto/">Start with the Manifesto →</a></div></section>
 {secs}</div>"""
 
 
@@ -116,13 +186,13 @@ HUB_PATH = {'/analysis/': 'analyse', '/lab/': 'build', '/act/': 'act'}
 def hub(k):
     t, lede, items = HUBS[k]
     li = ''.join(f'<li><a href="{u}" data-pic="{im}"><b>{esc(a)}</b><span>{esc(d)}</span></a></li>' for a, u, d, _, im in items)
-    return f"""<div class="nt nt-hub">{picture(FRONT[k]).replace('nt-pic"', 'nt-pic side"')}<section class="nt-scene"><ol class="nt-list">{li}</ol><div class="nt-foot"><h1>{t}</h1><p>{esc(lede)}</p></div></section></div>"""
+    return f"""<div class="nt nt-hub">{picture(FRONT[k]).replace('nt-pic"', 'nt-pic side"')}<section class="nt-scene"><ol class="nt-list">{li}</ol><div class="nt-foot"><h1 {word(t)}>{t}</h1><p>{esc(lede)}</p></div></section></div>"""
 
 
 def read(groups, facts):
     """The writers by name. groups: [(name, [(name, address, years, texts, portrait, plate, words to search)])]"""
-    out = ''.join(f'<section data-g><h2>{esc(g)}</h2><ul>' + ''.join(f'<li data-s="{esc(s)}"><a href="{u}" data-face="{im}"><b>{esc(n)}</b><span>{esc(y.replace(' — ', '–').replace('TODAY', 'today'))}</span><em>{t or ""}</em></a></li>' for n, u, y, t, im, pl, s in ws) + '</ul></section>' for g, ws in groups)
-    return f"""<div class="nt nt-hub nt-read">{picture(FRONT['read'])}<section class="nt-scene nt-short"><div class="nt-foot"><h1>Read</h1><p>{facts["texts"]} complete texts by {facts["writers"]} writers, {facts["words"]} words. Read them, listen to them or download them.</p></div>
+    out = ''.join(f'<section data-g><h2>{esc(g)}</h2><ul>' + ''.join(f'<li data-s="{esc(s)}"><a href="{u}" data-face="{im}" data-words="{own_words(im)}"><b>{esc(n)}</b><span>{esc(y.replace(' — ', '–').replace('TODAY', 'today'))}</span><em>{t or ""}</em></a></li>' for n, u, y, t, im, pl, s in ws) + '</ul></section>' for g, ws in groups)
+    return f"""<div class="nt nt-hub nt-read">{picture(FRONT['read'])}<section class="nt-scene nt-short"><div class="nt-foot"><h1 {word('Read')}>Read</h1><p>{facts["texts"]} complete texts by {facts["writers"]} writers, {facts["words"]} words. Read them, listen to them or download them.</p></div>
 <form class="nt-q" role="search" action="/archive/all/"><label class="sr" for="ntq">Find a writer, or press Enter to search inside every text</label><input id="ntq" name="q" type="search" placeholder="A writer, or any phrase" autocomplete="off"><button>Search the texts</button></form>
 <p class="nt-quick"><a href="/archive/marx/communist-manifesto/">Start with the Manifesto</a><a href="/archive/marx/capital-volume-one/">Capital, volume I</a><a href="/archive/all/">Every text by date</a></p></section>
 <div class="nt-names">{out}<p class="nt-none" hidden>No writer by that name. Press Enter to search inside the texts.</p></div><div class="nt-face" aria-hidden="true"></div></div>"""
@@ -149,5 +219,5 @@ def author(name, role, when, plate, face, here, away, links, prev, nxt, note='')
     more = ''.join(f'<a href="{esc(u)}"{" download" if u.startswith("/assets") else ""}>{esc(t)}</a>' for t, u in links)
     pic = picture(OWN[name]) if name in OWN else f'<div class="nt-pic side nt-still" aria-hidden="true"><img class="face" src="{face}" alt="" fetchpriority="high"><i></i></div>'
     none = '' if here or vols else '<p class="nt-none">We don’t have a full text by this writer yet. The links below go to other sites.</p>'
-    return f"""<div class="nt nt-hub nt-one">{pic}<section class="nt-scene">{top}{none}<div class="nt-foot"><h1 style="--n:{max(len(w) for w in name.split())}">{esc(name)}</h1><p>{esc(when)}</p></div></section>
+    return f"""<div class="nt nt-hub nt-one" data-face="{face}" data-words="{own_words(face)}">{pic}<section class="nt-scene">{top}{none}<div class="nt-foot"><h1 {word(name)}>{esc(name)}</h1><p>{esc(when)}</p></div></section>
 <div class="nt-under"><p class="nt-role">{role}</p><p class="nt-quick">{more}</p>{note}{rest}{vols}{small}<p class="nt-pn"><a href="{prev[1]}">← {esc(prev[0])}</a><a href="{nxt[1]}">{esc(nxt[0])} →</a></p></div></div>"""

@@ -334,15 +334,16 @@ def page(title, desc, path, body, css='', ticker=None, current_label=None, foot_
     links = f'<link rel="stylesheet" href="/assets/deco.css?v={DECO_CSS_V}">\n<link rel="stylesheet" href="/assets/study.css?v={STUDY_CSS_V}">\n<link rel="stylesheet" href="/assets/plx.css?v={_v('assets/plx.css')}">'
     masses = f'<link rel="stylesheet" href="/assets/mass.css?v={_v("assets/mass.css")}">\n'   # last, over the page's own styles
     # the Red corridor look's own sheet is only asked for when it is the look in use
-    signal = f"""<style>html:not([data-sig]) .nt{{display:none!important}}</style>\n<script>if(document.documentElement.hasAttribute('data-sig'))document.write('<link rel="stylesheet" href="/assets/look.css?v={_v("assets/look.css")}">')</script>\n"""
+    signal = f"""<style>html:not([data-sig]):not([data-one]) .nt,html:not([data-one]) .nt-cap{{display:none!important}}</style>\n<script>if(document.documentElement.hasAttribute('data-sig'))document.write('<link rel="stylesheet" href="/assets/look.css?v={_v("assets/look.css")}">');if(document.documentElement.hasAttribute('data-one'))document.write('<link rel="stylesheet" href="/assets/one.css?v={_v("assets/one.css")}">')</script>\n"""
     if reader:
         links += f'\n<link rel="stylesheet" href="/assets/reader.css?v={READER_CSS_V}">'
     style = f'<style>\n{remap(css)}</style>\n' if css.strip() else ''
     js = f'<script src="/assets/archive.js?v={ARCHIVE_JS_V}" defer></script>\n' if script else ''
-    js += f'<script src="/assets/look.js?v={_v("assets/look.js")}" defer></script>\n'
+    js += f'<script src="/assets/look.js?v={_v("assets/look.js")}" defer></script>\n<script src="/assets/one.js?v={_v("assets/one.js")}" defer></script>\n'
     js += f'<script src="/assets/mass.js?v={_v("assets/mass.js")}" defer></script>\n'
     js += f'<script src="/assets/deco.js?v={DECO_JS_V}" defer></script>\n<script src="/assets/app.js?v={APP_JS_V}" defer></script>\n' + scripts + f'<script src="/assets/study.js?v={STUDY_JS_V}" defer></script>\n<script src="/assets/extras.js?v={_v("assets/extras.js")}" defer></script>\n'
     main_cls = ' class="dk-main"' if wrap else ''
+    m = re.match(r'/archive/([\w-]+)/[\w-]+/$', path); words = f' data-words="{m.group(1)}"' if m and build_look.own_words(f'/hexl/{m.group(1)}.webp') else ''
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -353,7 +354,7 @@ def page(title, desc, path, body, css='', ticker=None, current_label=None, foot_
 <link rel="canonical" href="{canon}">
 {f'<link rel="preload" as="image" href="{sheet._gr(sheet.HERO_MAP[path])}" fetchpriority="high">' if path in sheet.HERO_MAP else ''}
 <meta name="theme-color" content="#000000">
-<script>try{{var m=document.cookie.match(/(?:^|; )tia-ui=([^;]*)/),u=JSON.parse(localStorage.getItem('tia-ui')||(m?decodeURIComponent(m[1]):'{{}}')),qt=new URLSearchParams(location.search).get('theme');var ok=/^(palantir|corridor|masses|light|commune|digger|contrast)$/;if(qt==='apocalypse')qt='corridor';if(u.theme==='apocalypse')u.theme='corridor';if(qt&&ok.test(qt)){{u.theme=qt;localStorage.setItem('tia-ui',JSON.stringify(u))}}var t=ok.test(u.theme)?u.theme:u.theme==='paper'?'commune':u.theme==='full'||u.theme==='late'?'light':'palantir';if(t==='corridor'){{document.documentElement.setAttribute('data-sig','');t='palantir'}}if(t==='masses'){{document.documentElement.setAttribute('data-mass','');t='palantir'}}document.documentElement.setAttribute('data-theme',t);if(u.font==='plain')document.documentElement.setAttribute('data-font','plain')}}catch(e){{}}try{{var qx=new URLSearchParams(location.search).get('plx');if(qx==='1'){{localStorage.setItem('tia-plx','1');localStorage.setItem('tia-plx-seen','1')}}else if(qx==='0')localStorage.setItem('tia-plx','0');if(localStorage.getItem('tia-plx')!=='0')document.documentElement.setAttribute('data-plx','');var ck=sessionStorage.getItem('tia-cut');if(ck&&!matchMedia('(prefers-reduced-motion: reduce)').matches){{sessionStorage.removeItem('tia-cut');var cj=JSON.parse(ck);document.documentElement.setAttribute('data-cut','');document.documentElement.style.setProperty('--cut','url('+cj.u+')');document.documentElement.style.setProperty('--cut-l',JSON.stringify(cj.l||''))}}}}catch(e){{}}</script>
+<script>try{{var m=document.cookie.match(/(?:^|; )tia-ui=([^;]*)/),u=JSON.parse(localStorage.getItem('tia-ui')||(m?decodeURIComponent(m[1]):'{{}}')),qt=new URLSearchParams(location.search).get('theme');var ok=/^(one|palantir|corridor|masses|light|commune|digger|contrast)$/;if(qt==='apocalypse')qt='corridor';if(u.theme==='apocalypse')u.theme='corridor';if(qt&&ok.test(qt)){{u.theme=qt;localStorage.setItem('tia-ui',JSON.stringify(u))}}var t=ok.test(u.theme)?u.theme:u.theme==='paper'?'commune':u.theme==='full'||u.theme==='late'?'light':'one';if(t==='one'){{document.documentElement.setAttribute('data-one','');t='palantir';if(!/tia-read/.test(Object.keys(localStorage).join()))document.documentElement.setAttribute('data-read','paper')}}if(t==='corridor'){{document.documentElement.setAttribute('data-sig','');t='palantir'}}if(t==='masses'){{document.documentElement.setAttribute('data-mass','');t='palantir'}}document.documentElement.setAttribute('data-theme',t);if(u.font==='plain')document.documentElement.setAttribute('data-font','plain')}}catch(e){{}}try{{var qx=new URLSearchParams(location.search).get('plx');if(qx==='1'){{localStorage.setItem('tia-plx','1');localStorage.setItem('tia-plx-seen','1')}}else if(qx==='0')localStorage.setItem('tia-plx','0');if(localStorage.getItem('tia-plx')!=='0')document.documentElement.setAttribute('data-plx','');var ck=sessionStorage.getItem('tia-cut');if(ck&&!matchMedia('(prefers-reduced-motion: reduce)').matches){{sessionStorage.removeItem('tia-cut');var cj=JSON.parse(ck);document.documentElement.setAttribute('data-cut','');document.documentElement.style.setProperty('--cut','url('+cj.u+')');document.documentElement.style.setProperty('--cut-l',JSON.stringify(cj.l||''))}}}}catch(e){{}}</script>
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon_32.png?v=3">
 <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon_512.png?v=3">
 <link rel="apple-touch-icon" href="/assets/favicon_180.png?v=3">
@@ -377,7 +378,7 @@ def page(title, desc, path, body, css='', ticker=None, current_label=None, foot_
 {deco.FONTS}
 {links}
 {tone(style)}{tone(head)}{masses}{signal}</head>
-<body data-door="{build_look.door_of(path) or ''}">
+<body data-door="{build_look.door_of(path) or ''}"{words}>
 <a class="skip" href="#main">Skip to the content</a>
 <div class="dk-page">
 {NEWS[0]}{build_look.header(path, sheet.HERO_MAP.get(path, ''))}{deco.header(active)}
@@ -1908,7 +1909,7 @@ def build_search_index(authors, works, nm=None):
     for t, u in [('Archive · Index of Marxists', '/archive/'), ('Atlas', '/atlas/'), ('Dispatches and films', '/dispatches/'), ('Films', '/dispatches/#video'), ('Analysis: capital now', '/analysis/'), ('The map of capital', '/spectre/capital/'), ('Chokepoints', '/spectre/chokepoints/'), ('Class struggle monitor: strikes worldwide', '/spectre/strikes/'), ('The cybernetic plan', '/plan/'), ('Cybernetics, as one science', '/plan/theory/'), ('The galaxy', '/archive/galaxy/'),
                  ('Council rooms: private group chat', '/rooms/'), ('How Council rooms work', '/rooms/how/'), ('About', '/about/'), ('The app', '/app/'), ('Word trends', '/archive/#trends'), ('How much of your day is unpaid? Calculator', '/calculators/#unpaid'), ('Labour-time pricer', '/calculators/#labour'), ('Strike fund calculator', '/calculators/#strike'), ('Protest safety', '/safety/'), ('Receive a text shared offline', '/share/'), ('Anatomy of an uprising', '/uprisings/'), ('The Paris Commune, day by day', '/uprisings/paris-commune-1871/'), ('October 1917, hour by hour', '/uprisings/october-1917/'), ('The German Revolution, 1918–19', '/uprisings/german-revolution-1918/'), ('The occupation of the factories, 1920', '/uprisings/turin-1920/'), ('The Hungarian Republic of Councils, 1919', '/uprisings/hungary-1919/'), ('The Shanghai uprising, 1927', '/uprisings/shanghai-1927/'), ('The May Days in Barcelona, 1937', '/uprisings/barcelona-1937/'), ('The Hungarian workers\' councils, 1956', '/uprisings/hungary-1956/'), ('The cybernetic plan: labour vouchers and a planned economy', '/plan/'), ('Build a drone: TIA-3 camera drone', '/experiments/drone/'), ('Cybersyn: a planning network for co-ops', '/experiments/cybersyn/'), ('Borders through time: the USSR, China, France and more', '/atlas/borders/'), ('The map of capital: the 500 biggest US companies', '/spectre/capital/'), ('Chokepoints: where a strike ripples furthest', '/spectre/chokepoints/'), ('The class struggle monitor: strikes, unions, wages', '/spectre/strikes/'), ('Recursion: the world planned by its parts', '/plan/#world'), ('Translators\' choices: how Marx and Engels were put into English', '/archive/translation/'), ('Can a plan scale to billions? Test it', '/plan/#scale'), ('The galaxy: every paragraph by meaning', '/archive/galaxy/'), ('Posters', '/#posters'), ('The world revolution, imagined', '/atlas/#revolution'), ('German originals of Marx and Engels', WK_URL)]:
         out.append({'t': t, 's': '', 'y': '', 'u': u, 'c': RED, 'g': 'Pages'})
-    for t, s, u in [('Communist Palantir theme', 'Setting', '#do-theme-palantir'), ('Red corridor theme', 'Setting', '#do-theme-corridor'), ('Masses theme', 'Setting', '#do-theme-masses'), ('Light theme', 'Setting', '#do-theme-light'), ('Paris Commune theme', 'Setting', '#do-theme-commune'), ('Digger theme', 'Setting', '#do-theme-digger'),
+    for t, s, u in [('Invariance theme', 'Setting', '#do-theme-one'), ('Communist Palantir theme', 'Setting', '#do-theme-palantir'), ('Red corridor theme', 'Setting', '#do-theme-corridor'), ('Masses theme', 'Setting', '#do-theme-masses'), ('Light theme', 'Setting', '#do-theme-light'), ('Paris Commune theme', 'Setting', '#do-theme-commune'), ('Digger theme', 'Setting', '#do-theme-digger'),
                     ('High contrast theme', 'Setting', '#do-theme-contrast'), ('Display and language', 'Setting', '#do-settings')] + \
                    [(f'Language: {n}', 'Setting', f'#do-lang-{k}') for k, n in [('en', 'English'), ('es', 'Español'), ('fr', 'Français'), ('de', 'Deutsch'), ('pt', 'Português'), ('hi', 'हिन्दी')]]:
         out.append({'t': t, 's': s, 'y': '', 'u': u, 'c': IVORY, 'g': 'Actions'})
@@ -5600,7 +5601,7 @@ def main():
     build_dispatches()
     build_about(byslug)
     build_app()
-    build_analysis(); build_lab(); build_act()
+    build_analysis(); build_lab(); build_act(); build_look.one_data()
     build_404()
     build_plates()
     (ROOT / 'assets' / 'plates' / 'map.json').write_text(json.dumps({'paths': sheet.HERO_MAP, 'plates': {k: [n, t] for k, (n, t, _) in sheet._PC.items()}},

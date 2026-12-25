@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://invariancetech.info/analysis/">
 <link rel="preload" as="image" href="/assets/plates/graded/red-fog.webp" fetchpriority="high">
 <meta name="theme-color" content="#000000">
-<script>try{var m=document.cookie.match(/(?:^|; )tia-ui=([^;]*)/),u=JSON.parse(localStorage.getItem('tia-ui')||(m?decodeURIComponent(m[1]):'{}')),qt=new URLSearchParams(location.search).get('theme');var ok=/^(palantir|corridor|masses|light|commune|digger|contrast)$/;if(qt==='apocalypse')qt='corridor';if(u.theme==='apocalypse')u.theme='corridor';if(qt&&ok.test(qt)){u.theme=qt;localStorage.setItem('tia-ui',JSON.stringify(u))}var t=ok.test(u.theme)?u.theme:u.theme==='paper'?'commune':u.theme==='full'||u.theme==='late'?'light':'palantir';if(t==='corridor'){document.documentElement.setAttribute('data-sig','');t='palantir'}if(t==='masses'){document.documentElement.setAttribute('data-mass','');t='palantir'}document.documentElement.setAttribute('data-theme',t);if(u.font==='plain')document.documentElement.setAttribute('data-font','plain')}catch(e){}try{var qx=new URLSearchParams(location.search).get('plx');if(qx==='1'){localStorage.setItem('tia-plx','1');localStorage.setItem('tia-plx-seen','1')}else if(qx==='0')localStorage.setItem('tia-plx','0');if(localStorage.getItem('tia-plx')!=='0')document.documentElement.setAttribute('data-plx','');var ck=sessionStorage.getItem('tia-cut');if(ck&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.removeItem('tia-cut');var cj=JSON.parse(ck);document.documentElement.setAttribute('data-cut','');document.documentElement.style.setProperty('--cut','url('+cj.u+')');document.documentElement.style.setProperty('--cut-l',JSON.stringify(cj.l||''))}}catch(e){}</script>
+<script>try{var m=document.cookie.match(/(?:^|; )tia-ui=([^;]*)/),u=JSON.parse(localStorage.getItem('tia-ui')||(m?decodeURIComponent(m[1]):'{}')),qt=new URLSearchParams(location.search).get('theme');var ok=/^(one|palantir|corridor|masses|light|commune|digger|contrast)$/;if(qt==='apocalypse')qt='corridor';if(u.theme==='apocalypse')u.theme='corridor';if(qt&&ok.test(qt)){u.theme=qt;localStorage.setItem('tia-ui',JSON.stringify(u))}var t=ok.test(u.theme)?u.theme:u.theme==='paper'?'commune':u.theme==='full'||u.theme==='late'?'light':'one';if(t==='one'){document.documentElement.setAttribute('data-one','');t='palantir';if(!/tia-read/.test(Object.keys(localStorage).join()))document.documentElement.setAttribute('data-read','paper')}if(t==='corridor'){document.documentElement.setAttribute('data-sig','');t='palantir'}if(t==='masses'){document.documentElement.setAttribute('data-mass','');t='palantir'}document.documentElement.setAttribute('data-theme',t);if(u.font==='plain')document.documentElement.setAttribute('data-font','plain')}catch(e){}try{var qx=new URLSearchParams(location.search).get('plx');if(qx==='1'){localStorage.setItem('tia-plx','1');localStorage.setItem('tia-plx-seen','1')}else if(qx==='0')localStorage.setItem('tia-plx','0');if(localStorage.getItem('tia-plx')!=='0')document.documentElement.setAttribute('data-plx','');var ck=sessionStorage.getItem('tia-cut');if(ck&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.removeItem('tia-cut');var cj=JSON.parse(ck);document.documentElement.setAttribute('data-cut','');document.documentElement.style.setProperty('--cut','url('+cj.u+')');document.documentElement.style.setProperty('--cut-l',JSON.stringify(cj.l||''))}}catch(e){}</script>
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon_32.png?v=3">
 <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon_512.png?v=3">
 <link rel="apple-touch-icon" href="/assets/favicon_180.png?v=3">
@@ -75,8 +75,8 @@
 .ac-th a { color: var(--t0,#EDE6DC); text-decoration: underline; text-decoration-color: var(--k4,#5A2226); text-underline-offset: 3px; }
 </style>
 <link rel="stylesheet" href="/assets/mass.css?v=1b24585c">
-<style>html:not([data-sig]) .nt{display:none!important}</style>
-<script>if(document.documentElement.hasAttribute('data-sig'))document.write('<link rel="stylesheet" href="/assets/look.css?v=783c8831">')</script>
+<style>html:not([data-sig]):not([data-one]) .nt,html:not([data-one]) .nt-cap{display:none!important}</style>
+<script>if(document.documentElement.hasAttribute('data-sig'))document.write('<link rel="stylesheet" href="/assets/look.css?v=7619b517">');if(document.documentElement.hasAttribute('data-one'))document.write('<link rel="stylesheet" href="/assets/one.css?v=304a1529">')</script>
 </head>
 <body data-door="analyse">
 <a class="skip" href="#main">Skip to the content</a>
@@ -100,7 +100,7 @@
   <p class="dk-pal-f"><span>↑ ↓ to move · Enter to open</span><a data-full href="/archive/">Search inside the full texts →</a></p>
 </div></div>
 <main id="main">
-<div class="nt nt-hub"><div class="nt-pic side" aria-hidden="true"><img src="/assets/plates/night-towers.webp" alt="" fetchpriority=high><canvas></canvas><i></i></div><section class="nt-scene"><ol class="nt-list"><li><a href="/spectre/capital/" data-pic="night-towers"><b>The map of capital</b><span>The 500 biggest US companies and what they earned. Ten of them took more than a third of the profit.</span></a></li><li><a href="/spectre/strikes/" data-pic="dusk-train"><b>Strikes</b><span>Strikes in 127 countries since 1969, on a map you can play year by year.</span></a></li><li><a href="/spectre/chokepoints/" data-pic="dam"><b>Chokepoints</b><span>If one industry in one country stopped for a week, what would be lost down the line?</span></a></li><li><a href="/calculators/" data-pic="control-room"><b>Calculators</b><span>How much of your day goes unpaid, what a price is made of, how long a strike can hold out.</span></a></li></ol><div class="nt-foot"><h1>Analyse</h1><p>Who owns what, who has stopped work, and where production is weak. All of it from company filings and official statistics.</p></div></section></div><div class="dk-main">
+<div class="nt nt-hub"><div class="nt-pic side" aria-hidden="true"><img src="/assets/plates/night-towers.webp" alt="" fetchpriority=high><canvas></canvas><i></i></div><section class="nt-scene"><ol class="nt-list"><li><a href="/spectre/capital/" data-pic="night-towers"><b>The map of capital</b><span>The 500 biggest US companies and what they earned. Ten of them took more than a third of the profit.</span></a></li><li><a href="/spectre/strikes/" data-pic="dusk-train"><b>Strikes</b><span>Strikes in 127 countries since 1969, on a map you can play year by year.</span></a></li><li><a href="/spectre/chokepoints/" data-pic="dam"><b>Chokepoints</b><span>If one industry in one country stopped for a week, what would be lost down the line?</span></a></li><li><a href="/calculators/" data-pic="control-room"><b>Calculators</b><span>How much of your day goes unpaid, what a price is made of, how long a strike can hold out.</span></a></li></ol><div class="nt-foot"><h1 style="--n:7">Analyse</h1><p>Who owns what, who has stopped work, and where production is weak. All of it from company filings and official statistics.</p></div></section></div><div class="dk-main">
   <section class="dk-hero"><i class="s-plx s-plx-own" aria-hidden="true" style="background-image:url(/assets/plates/graded/red-fog.webp)" title="Plate 06: Red fog"><b>PL. 06 · Red fog</b></i>
     <p class="dk-kick" style="color: #FF6B3D"><i class="dm" aria-hidden="true" style="--c: #FF6B3D"></i>III · Analysis<i class="dm" aria-hidden="true" style="--c: #FF6B3D"></i></p>
     <h1 class="dk-h1">Capital, now</h1>
@@ -156,10 +156,11 @@
 </footer>
 </div>
 <script src="/assets/look.js?v=77096c55" defer></script>
+<script src="/assets/one.js?v=3524672e" defer></script>
 <script src="/assets/mass.js?v=33461990" defer></script>
 <script src="/assets/deco.js?v=aa4e567d" defer></script>
 <script src="/assets/app.js?v=da62e346" defer></script>
 <script src="/assets/study.js?v=53d8f8ff" defer></script>
-<script src="/assets/extras.js?v=d63b0b4e" defer></script>
+<script src="/assets/extras.js?v=eddb022b" defer></script>
 </body>
 </html>

@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://invariancetech.info/models/working-day/">
 <link rel="preload" as="image" href="/assets/plates/graded/luminet.webp" fetchpriority="high">
 <meta name="theme-color" content="#000000">
-<script>try{var m=document.cookie.match(/(?:^|; )tia-ui=([^;]*)/),u=JSON.parse(localStorage.getItem('tia-ui')||(m?decodeURIComponent(m[1]):'{}')),qt=new URLSearchParams(location.search).get('theme');var ok=/^(palantir|corridor|masses|light|commune|digger|contrast)$/;if(qt==='apocalypse')qt='corridor';if(u.theme==='apocalypse')u.theme='corridor';if(qt&&ok.test(qt)){u.theme=qt;localStorage.setItem('tia-ui',JSON.stringify(u))}var t=ok.test(u.theme)?u.theme:u.theme==='paper'?'commune':u.theme==='full'||u.theme==='late'?'light':'palantir';if(t==='corridor'){document.documentElement.setAttribute('data-sig','');t='palantir'}if(t==='masses'){document.documentElement.setAttribute('data-mass','');t='palantir'}document.documentElement.setAttribute('data-theme',t);if(u.font==='plain')document.documentElement.setAttribute('data-font','plain')}catch(e){}try{var qx=new URLSearchParams(location.search).get('plx');if(qx==='1'){localStorage.setItem('tia-plx','1');localStorage.setItem('tia-plx-seen','1')}else if(qx==='0')localStorage.setItem('tia-plx','0');if(localStorage.getItem('tia-plx')!=='0')document.documentElement.setAttribute('data-plx','');var ck=sessionStorage.getItem('tia-cut');if(ck&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.removeItem('tia-cut');var cj=JSON.parse(ck);document.documentElement.setAttribute('data-cut','');document.documentElement.style.setProperty('--cut','url('+cj.u+')');document.documentElement.style.setProperty('--cut-l',JSON.stringify(cj.l||''))}}catch(e){}</script>
+<script>try{var m=document.cookie.match(/(?:^|; )tia-ui=([^;]*)/),u=JSON.parse(localStorage.getItem('tia-ui')||(m?decodeURIComponent(m[1]):'{}')),qt=new URLSearchParams(location.search).get('theme');var ok=/^(one|palantir|corridor|masses|light|commune|digger|contrast)$/;if(qt==='apocalypse')qt='corridor';if(u.theme==='apocalypse')u.theme='corridor';if(qt&&ok.test(qt)){u.theme=qt;localStorage.setItem('tia-ui',JSON.stringify(u))}var t=ok.test(u.theme)?u.theme:u.theme==='paper'?'commune':u.theme==='full'||u.theme==='late'?'light':'one';if(t==='one'){document.documentElement.setAttribute('data-one','');t='palantir';if(!/tia-read/.test(Object.keys(localStorage).join()))document.documentElement.setAttribute('data-read','paper')}if(t==='corridor'){document.documentElement.setAttribute('data-sig','');t='palantir'}if(t==='masses'){document.documentElement.setAttribute('data-mass','');t='palantir'}document.documentElement.setAttribute('data-theme',t);if(u.font==='plain')document.documentElement.setAttribute('data-font','plain')}catch(e){}try{var qx=new URLSearchParams(location.search).get('plx');if(qx==='1'){localStorage.setItem('tia-plx','1');localStorage.setItem('tia-plx-seen','1')}else if(qx==='0')localStorage.setItem('tia-plx','0');if(localStorage.getItem('tia-plx')!=='0')document.documentElement.setAttribute('data-plx','');var ck=sessionStorage.getItem('tia-cut');if(ck&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.removeItem('tia-cut');var cj=JSON.parse(ck);document.documentElement.setAttribute('data-cut','');document.documentElement.style.setProperty('--cut','url('+cj.u+')');document.documentElement.style.setProperty('--cut-l',JSON.stringify(cj.l||''))}}catch(e){}</script>
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon_32.png?v=3">
 <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon_512.png?v=3">
 <link rel="apple-touch-icon" href="/assets/favicon_180.png?v=3">
@@ -34,8 +34,8 @@
 <link rel="stylesheet" href="/assets/study.css?v=8d2653b2">
 <link rel="stylesheet" href="/assets/plx.css?v=a0f1bbc5">
 <link rel="stylesheet" href="/assets/sheet.css?v=1b7b814c"><link rel="stylesheet" href="/assets/futures.css?v=6adb1b6a"><link rel="stylesheet" href="/assets/mass.css?v=1b24585c">
-<style>html:not([data-sig]) .nt{display:none!important}</style>
-<script>if(document.documentElement.hasAttribute('data-sig'))document.write('<link rel="stylesheet" href="/assets/look.css?v=783c8831">')</script>
+<style>html:not([data-sig]):not([data-one]) .nt,html:not([data-one]) .nt-cap{display:none!important}</style>
+<script>if(document.documentElement.hasAttribute('data-sig'))document.write('<link rel="stylesheet" href="/assets/look.css?v=7619b517">');if(document.documentElement.hasAttribute('data-one'))document.write('<link rel="stylesheet" href="/assets/one.css?v=304a1529">')</script>
 </head>
 <body data-door="build">
 <a class="skip" href="#main">Skip to the content</a>
@@ -85,10 +85,11 @@
 </footer>
 </div>
 <script src="/assets/look.js?v=77096c55" defer></script>
+<script src="/assets/one.js?v=3524672e" defer></script>
 <script src="/assets/mass.js?v=33461990" defer></script>
 <script src="/assets/deco.js?v=aa4e567d" defer></script>
 <script src="/assets/app.js?v=da62e346" defer></script>
 <script src="/assets/study.js?v=53d8f8ff" defer></script>
-<script src="/assets/extras.js?v=d63b0b4e" defer></script>
+<script src="/assets/extras.js?v=eddb022b" defer></script>
 </body>
 </html>
