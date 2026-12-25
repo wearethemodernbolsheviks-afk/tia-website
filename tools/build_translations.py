@@ -227,6 +227,7 @@ CSS = """
 .tr-stats { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 18px 0 8px; font: 13px var(--mono); color: #CFC6BD; }
 .tr-stats b { color: #FFFFFF; font-size: 22px; display: block; }
 .tr-ix { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; margin: 26px 0 10px; }
+@media (max-width: 760px) { .tr-wrap table, main table { display: block; max-width: 100%; overflow-x: auto; } }
 .tr-ix a { min-width: 0; overflow-wrap: anywhere; display: flex; justify-content: space-between; gap: 8px; padding: 10px 12px; border: 1px solid #2A2A2A; background: #0A0A0A; color: #EDE6DC; font: 14px var(--serif); text-decoration: none; }
 .tr-ix a:hover { border-color: #FF2A2A; color: #FFFFFF; }
 .tr-ix a span { font: 11px var(--mono); color: #8A817A; align-self: center; }
