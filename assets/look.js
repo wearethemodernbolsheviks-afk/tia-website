@@ -1,4 +1,4 @@
-/* The default look, moving. One picture fills the screen in red and black; when the page asks for another, the old one is torn into lines,
+/* The Red corridor look, moving. One picture fills the screen in red and black; when the page asks for another, the old one is torn into lines,
    drawn as an outline, and the next is built from its blocks. On the home page scrolling asks; on section pages the list does; from page to page, the last picture is carried over. */
 (function () {
   'use strict';

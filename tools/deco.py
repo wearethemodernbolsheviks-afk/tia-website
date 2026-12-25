@@ -9,7 +9,9 @@ import re
 BG, RED, DIM, LINE, FAINT, SLAB, PANEL = '#000000', '#FF2A2A', '#D9605A', '#5C0D0D', '#3A0808', '#1C0303', '#0B0101'
 IVORY = '#F3EDE5'          # written one step off #F2ECE4 so the old-palette remap below never touches it
 
-FONTS = '<link rel="stylesheet" href="/assets/fonts/fonts.css?v=1">'
+# Monogrid for everything, unless the reader has asked for plain letters
+FONTS = ('<link rel="stylesheet" href="/assets/fonts/fonts.css?v=5"><link rel="stylesheet" href="/assets/fonts/monogrid-all.css?v=3" id="mg-all"><link rel="stylesheet" href="/assets/fonts/plain.css?v=1" id="mg-plain" disabled>'
+         '<script>if(document.documentElement.getAttribute("data-font")==="plain"){document.getElementById("mg-all").disabled=true;document.getElementById("mg-plain").disabled=false}</script>')
 FONT = "Archivo, 'Helvetica Neue', Arial, sans-serif"
 
 # ---------------------------------------------------------------- the colour code
@@ -231,7 +233,7 @@ FRAME = (f'<div class="dk-frame" aria-hidden="true">{corner_svg("tl")}{corner_sv
 
 
 # ---------------------------------------------------------------- the stylesheet
-CSS = r"""@font-face { font-family: "Monogrid"; src: url("/assets/fonts/Monogrid.woff?v=2") format("woff"), url("/assets/fonts/Monogrid.ttf?v=2") format("truetype"); font-weight: 100 900; font-display: swap; }
+CSS = r"""@font-face { font-family: "Monogrid"; src: url("/assets/fonts/Monogrid.woff?v=3") format("woff"), url("/assets/fonts/Monogrid.ttf?v=3") format("truetype"); font-weight: 100 900; font-display: swap; }
 
 :root { --bg: #000000; --red: #FF2A2A; --dim: #D9605A; --line: #5C0D0D; --faint: #3A0808; --slab: #1C0303; --panel: #0B0101; --ivory: #F2ECE4;
   --font: Rajdhani, 'Arial Narrow', 'Roboto Condensed', sans-serif; --step: polygon(0 8px, 8px 8px, 8px 0, calc(100% - 8px) 0, calc(100% - 8px) 8px, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 8px), 0 calc(100% - 8px)); }

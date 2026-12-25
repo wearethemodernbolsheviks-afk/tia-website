@@ -122,7 +122,7 @@ html.rd-pages .rd-end, html.rd-pages .rd-keep, html.rd-pages .pn, html.rd-pages 
 @media print { .st-bar, .st-note, .st-gl, .st-toast, .st-pgn, .st-focus-x, .ch-intro { display: none !important; } mark.hl { background: none; box-shadow: none; } }
 
 /* ---------- site themes (extras.js) ----------
-   Communist Palantir (default) and Apocalypse live in sheet.css and apoc.css. Light and Paris Commune share the one-ink
+   Communist Palantir (default) lives in sheet.css, Red corridor in tools/look. Light and Paris Commune share the one-ink
    paper rules further down; High contrast is a filter over the dark design. */
 html[data-theme="light"] { --pg: #FFFFFF; --tx: var(--k1,#141414); --ac: #C4121A; --ln: rgba(20, 20, 20, 0.24); --pn: #FFFFFF; --red: #C4121A; --head: 'Monogrid', monospace; background: #FFFFFF; }
 html[data-theme="contrast"] { filter: contrast(1.3) brightness(1.12); }

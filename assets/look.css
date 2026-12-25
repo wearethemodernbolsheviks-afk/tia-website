@@ -1,14 +1,10 @@
 /* look.css */
-@font-face {
-  font-family: "TIA Sektor";
-  src: url(/assets/fonts/TIASektor-Wide.woff2) format("woff2");
-  font-display: swap;
-}
 html[data-sig]:root {
   --head:
-    "TIA Sektor",
-    "Arial Black",
-    sans-serif;
+    Monogrid,
+    ui-monospace,
+    Menlo,
+    monospace;
   --text:
     Monogrid,
     ui-monospace,
@@ -342,7 +338,7 @@ html[data-sig]:root .nt-foot {
 }
 html[data-sig]:root .nt-foot :is(h1, h2) {
   margin: 0;
-  font: 400 clamp(46px, 9.4vw, 176px)/.9 var(--head) !important;
+  font: 400 min(clamp(52px, 10.6vw, 200px), calc(92vw / (.58 * var(--n, 8))))/.88 var(--head) !important;
   text-transform: uppercase !important;
   color: var(--t0);
   letter-spacing: 0;
@@ -366,6 +362,10 @@ html[data-sig]:root .nt h1,
 html[data-sig]:root .nt h2.nt-h,
 html[data-sig]:root .nt-cols h2 a {
   text-transform: uppercase !important;
+}
+html[data-sig]:root :is(.nt-foot, .nt-has, .nt-board) :is(h1, h2) {
+  -webkit-text-stroke: .016em currentColor;
+  letter-spacing: .012em !important;
 }
 html[data-sig]:root .nt-go {
   display: inline-block;
@@ -469,7 +469,7 @@ html[data-sig]:root .nt-first .nt-foot {
 }
 html[data-sig]:root .nt-first .nt-foot h1 {
   grid-column: 1 / -1;
-  font-size: clamp(46px, 11.1vw, 208px) !important;
+  font-size: clamp(52px, 10.7vw, 220px) !important;
 }
 html[data-sig]:root .nt-first .nt-foot p {
   margin-top: 28px;
@@ -726,7 +726,7 @@ html[data-sig]:root .nt-has h1 {
   padding: 0 !important;
   background: none !important;
   color: var(--t0) !important;
-  font: 400 clamp(34px, 6.4vw, 118px)/.94 var(--head) !important;
+  font: 400 clamp(38px, 7vw, 128px)/.92 var(--head) !important;
   letter-spacing: 0 !important;
   text-transform: uppercase !important;
   text-align: left !important;
@@ -775,7 +775,7 @@ html[data-sig]:root body:is([data-door=map], [data-door=analyse], [data-door=bui
   min-height: 370px;
 }
 html[data-sig]:root body:is([data-door=map], [data-door=analyse], [data-door=build]) .nt-has h1 {
-  font-size: clamp(32px, 4.8vw, 86px) !important;
+  font-size: clamp(36px, 5.6vw, 100px) !important;
 }
 html[data-sig]:root body[data-door=map] .dk-hero > p:has(.dk-btn) {
   display: none;
@@ -868,7 +868,7 @@ html[data-sig]:root .chip[data-k]:not(.on) {
   opacity: .6;
 }
 html[data-sig]:root :is(.dk-sh h2, .dk-sh h3, .s-fh h2, .s-fh h3, .s-fig-h h2, .dk-main h2) {
-  font: 400 clamp(20px, 2.2vw, 34px)/1.08 var(--head) !important;
+  font: 400 clamp(23px, 2.4vw, 38px)/1.08 var(--head) !important;
   letter-spacing: 0 !important;
   text-transform: uppercase !important;
   color: var(--t0) !important;
@@ -990,7 +990,7 @@ html[data-sig]:root .rd-top.nt-has > :not(.nt-pic):not(.rd-cover) {
   justify-content: flex-start !important;
 }
 html[data-sig]:root .rd-top.nt-has h1 {
-  font-size: clamp(32px, 5vw, 92px) !important;
+  font-size: clamp(36px, 5.6vw, 104px) !important;
 }
 html[data-sig]:root .rd-top.nt-has > .rd-cover {
   display: block !important;
@@ -1165,7 +1165,7 @@ html[data-sig]:root .dk-pal-r a:is([aria-selected=true], .on, :hover) > * {
     padding-top: 30px;
   }
   html[data-sig]:root .nt-foot :is(h1, h2) {
-    font-size: clamp(38px, 12.4vw, 60px) !important;
+    font-size: min(15vw, calc(88vw / (.58 * var(--n, 8)))) !important;
   }
   html[data-sig]:root .nt-foot p {
     margin-top: 16px;
@@ -1175,7 +1175,7 @@ html[data-sig]:root .dk-pal-r a:is([aria-selected=true], .on, :hover) > * {
     display: block;
   }
   html[data-sig]:root .nt-first .nt-foot h1 {
-    font-size: clamp(36px, 11.6vw, 56px) !important;
+    font-size: 14.6vw !important;
   }
   html[data-sig]:root .nt-list b {
     font-size: 18px;
@@ -1252,7 +1252,7 @@ html[data-sig]:root .dk-pal-r a:is([aria-selected=true], .on, :hover) > * {
     padding-top: calc(var(--bar) + 50px) !important;
   }
   html[data-sig]:root .nt-has h1 {
-    font-size: clamp(28px, 9vw, 46px) !important;
+    font-size: clamp(30px, 10vw, 52px) !important;
   }
   html[data-sig]:root .nt-has :is(p, .dk-lede, .lede) {
     font-size: 16px;
@@ -1261,7 +1261,7 @@ html[data-sig]:root .dk-pal-r a:is([aria-selected=true], .on, :hover) > * {
     min-height: 320px;
   }
   html[data-sig]:root body:is([data-door=map], [data-door=analyse], [data-door=build]) .nt-has h1 {
-    font-size: clamp(26px, 8.4vw, 42px) !important;
+    font-size: clamp(28px, 9.4vw, 48px) !important;
   }
   html[data-sig]:root .s-tb.nt-has > div:not(.nt-pic):not(:has(h1)) {
     flex: 1 0 40%;

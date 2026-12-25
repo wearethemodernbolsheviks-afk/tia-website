@@ -21,8 +21,8 @@
     document.cookie = 'tia-ui=' + encodeURIComponent(s) + '; max-age=34560000; path=/; samesite=lax' + DOM + (location.protocol === 'https:' ? '; secure' : '');
   }
   /* seven themes; a reader who had one of the retired ones gets the nearest that is left */
-  var THEMES = [['palantir', 'Red corridor'], ['masses', 'Masses'], ['apocalypse', 'Apocalypse'], ['light', 'Light'], ['commune', 'Paris Commune'], ['digger', 'Digger'], ['contrast', 'High contrast']];
-  function known(t) { return THEMES.some(function (x) { return x[0] === t; }) ? t : t === 'paper' ? 'commune' : t === 'full' || t === 'late' ? 'light' : 'palantir'; }
+  var THEMES = [['palantir', 'Communist Palantir'], ['corridor', 'Red corridor'], ['masses', 'Masses'], ['light', 'Light'], ['commune', 'Paris Commune'], ['digger', 'Digger'], ['contrast', 'High contrast']];
+  function known(t) { return THEMES.some(function (x) { return x[0] === t; }) ? t : t === 'apocalypse' ? 'corridor' : t === 'paper' ? 'commune' : t === 'full' || t === 'late' ? 'light' : 'palantir'; }
   (function () { var u = get(); if (!u.found && (!u.theme || known(u.theme) === u.theme)) return;
     delete u.found; if (u.theme) u.theme = known(u.theme); var s = JSON.stringify(u);
     try { localStorage.setItem(KEY, s); } catch (e) {}
@@ -34,16 +34,15 @@
   /* ---------- theme ---------- */
   function theme(t) {
     t = known(t);
-    var was = root.hasAttribute('data-mass') ? 'masses' : root.hasAttribute('data-sig') ? 'palantir' : ''; if (was !== t && (was || t === 'masses' || t === 'palantir')) { put('theme', t); location.reload(); return; }   // Masses and the default look each bring their own engine and layout, so moving in or out of them starts the page afresh
-    if (t === 'masses') { syncDlg(); put('theme', t); return; }
-    if (t === 'apocalypse') { root.setAttribute('data-apoc', ''); root.setAttribute('data-theme', 'palantir'); }   // Apocalypse is Palantir with the poster layer on top (assets/apoc.css, apoc.js)
-    else { root.removeAttribute('data-apoc'); root.setAttribute('data-theme', t); }
+    var was = root.hasAttribute('data-mass') ? 'masses' : root.hasAttribute('data-sig') ? 'corridor' : ''; if (was !== t && (was || t === 'masses' || t === 'corridor')) { put('theme', t); location.reload(); return; }   // Masses and Red corridor each bring their own engine and layout, so moving in or out of them starts the page afresh
+    if (t === 'masses' || t === 'corridor') { syncDlg(); put('theme', t); return; }
+    root.setAttribute('data-theme', t);
     put('theme', t);
     var m = document.querySelector('meta[name="theme-color"]');
     if (m) m.setAttribute('content', t === 'light' ? '#FFFFFF' : t === 'commune' ? '#EFE6D2' : t === 'digger' ? '#EA6C12' : '#000000');
     syncDlg();
   }
-  function font(f) { if (f === 'plain') root.setAttribute('data-font', 'plain'); else root.removeAttribute('data-font'); put('font', f || 'grid'); syncDlg(); }
+  function font(f) { if (f === 'plain') root.setAttribute('data-font', 'plain'); else root.removeAttribute('data-font'); var all = document.getElementById('mg-all'); var pl = document.getElementById('mg-plain'); if (all) all.disabled = f === 'plain'; if (pl) pl.disabled = f !== 'plain'; put('font', f || 'grid'); syncDlg(); }
 
   /* ---------- language ---------- */
   var dict = null, LANGS = { en: 'English', es: 'Español', fr: 'Français', de: 'Deutsch', pt: 'Português', hi: 'हिन्दी' };

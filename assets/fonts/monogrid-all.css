@@ -1,0 +1,26 @@
+/* Monogrid for the whole site: every typeface a page may ask for by name is Monogrid here, so nothing has to be renamed page by page.
+   Greek and other scripts it doesn't have fall back to a serif. The Plain letters setting switches this sheet off (extras.js). */
+@font-face { font-family: 'Source Serif 4'; src: url('/assets/fonts/Monogrid.woff?v=3') format('woff'); font-weight: 100 500; font-display: swap; }
+@font-face { font-family: 'Lora'; src: url('/assets/fonts/Monogrid.woff?v=3') format('woff'); font-weight: 100 500; font-display: swap; }
+@font-face { font-family: 'Georgia'; src: url('/assets/fonts/Monogrid.woff?v=3') format('woff'); font-weight: 100 500; font-display: swap; }
+@font-face { font-family: 'Times New Roman'; src: url('/assets/fonts/Monogrid.woff?v=3') format('woff'); font-weight: 100 500; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('/assets/fonts/Monogrid.woff?v=3') format('woff'); font-weight: 100 500; font-display: swap; }
+@font-face { font-family: 'Archivo'; src: url('/assets/fonts/Monogrid.woff?v=3') format('woff'); font-weight: 100 500; font-display: swap; }
+@font-face { font-family: 'Rajdhani'; src: url('/assets/fonts/Monogrid.woff?v=3') format('woff'); font-weight: 100 500; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url('/assets/fonts/Monogrid.woff?v=3') format('woff'); font-weight: 100 500; font-display: swap; }
+@font-face { font-family: 'Abril Fatface'; src: url('/assets/fonts/Monogrid.woff?v=3') format('woff'); font-weight: 100 500; font-display: swap; }
+@font-face { font-family: 'Special Elite'; src: url('/assets/fonts/Monogrid.woff?v=3') format('woff'); font-weight: 100 500; font-display: swap; }
+@font-face { font-family: 'Helvetica Neue'; src: url('/assets/fonts/Monogrid.woff?v=3') format('woff'); font-weight: 100 500; font-display: swap; }
+@font-face { font-family: 'Helvetica'; src: url('/assets/fonts/Monogrid.woff?v=3') format('woff'); font-weight: 100 500; font-display: swap; }
+@font-face { font-family: 'Arial'; src: url('/assets/fonts/Monogrid.woff?v=3') format('woff'); font-weight: 100 500; font-display: swap; }
+@font-face { font-family: 'Arial Black'; src: url('/assets/fonts/Monogrid.woff?v=3') format('woff'); font-weight: 100 500; font-display: swap; }
+@font-face { font-family: 'Arial Narrow'; src: url('/assets/fonts/Monogrid.woff?v=3') format('woff'); font-weight: 100 500; font-display: swap; }
+@font-face { font-family: 'Verdana'; src: url('/assets/fonts/Monogrid.woff?v=3') format('woff'); font-weight: 100 500; font-display: swap; }
+@font-face { font-family: 'Menlo'; src: url('/assets/fonts/Monogrid.woff?v=3') format('woff'); font-weight: 100 500; font-display: swap; }
+@font-face { font-family: 'Consolas'; src: url('/assets/fonts/Monogrid.woff?v=3') format('woff'); font-weight: 100 500; font-display: swap; }
+@font-face { font-family: 'Courier New'; src: url('/assets/fonts/Monogrid.woff?v=3') format('woff'); font-weight: 100 500; font-display: swap; }
+@font-face { font-family: 'Source Serif 4'; src: url('/assets/fonts/SourceSerif4.woff?v=1') format('woff'); font-weight: 100 500; font-display: swap; unicode-range: U+0370-03FF, U+0400-052F, U+1F00-1FFF; }
+@font-face { font-family: 'Lora'; src: url('/assets/fonts/SourceSerif4.woff?v=1') format('woff'); font-weight: 100 500; font-display: swap; unicode-range: U+0370-03FF, U+0400-052F, U+1F00-1FFF; }
+@font-face { font-family: 'Georgia'; src: url('/assets/fonts/SourceSerif4.woff?v=1') format('woff'); font-weight: 100 500; font-display: swap; unicode-range: U+0370-03FF, U+0400-052F, U+1F00-1FFF; }
+/* bold and italics are made from the one weight there is, or emphasis in the texts would be lost */
+html body { font-synthesis: weight style; }

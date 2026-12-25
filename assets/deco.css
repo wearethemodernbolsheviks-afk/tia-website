@@ -1,4 +1,4 @@
-@font-face { font-family: "Monogrid"; src: url("/assets/fonts/Monogrid.woff?v=2") format("woff"), url("/assets/fonts/Monogrid.ttf?v=2") format("truetype"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Monogrid"; src: url("/assets/fonts/Monogrid.woff?v=3") format("woff"), url("/assets/fonts/Monogrid.ttf?v=3") format("truetype"); font-weight: 100 900; font-display: swap; }
 
 :root { --bg: #000000; --red: #FF2A2A; --dim: #D9605A; --line: #5C0D0D; --faint: #3A0808; --slab: #1C0303; --panel: #0B0101; --ivory: #F2ECE4;
   --font: Rajdhani, 'Arial Narrow', 'Roboto Condensed', sans-serif; --step: polygon(0 8px, 8px 8px, 8px 0, calc(100% - 8px) 0, calc(100% - 8px) 8px, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 8px), 0 calc(100% - 8px)); }

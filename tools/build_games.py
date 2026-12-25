@@ -51,7 +51,7 @@ SHELL = """<!doctype html>
 <meta property="og:url" content="{site}/arcade/{slug}/">
 <meta property="og:image" content="{site}/assets/og_tia_v2.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/fonts/fonts.css?v=1">
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=5">
 <link rel="stylesheet" href="/assets/games/game.css">
 <link rel="stylesheet" href="/assets/games/{js}.css">
 </head>

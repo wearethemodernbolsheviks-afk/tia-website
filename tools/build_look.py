@@ -1,6 +1,5 @@
-"""The default look: red and black, one picture filling the screen, heavy capitals. This file writes its bar, its board of every page,
-the home page, the section pages and the writers' pages. The styles are in tools/look/look.css, the moving pictures in assets/look.js,
-the typeface in tools/build_font.py.
+"""The Red corridor look: red and black, one picture filling the screen, heavy capitals. This file writes its bar, its board of every page,
+the home page, the section pages and the writers' pages. The styles are in tools/look/look.css, the moving pictures in assets/look.js.
 
 DOORS is the only place the menu is written: everything that lists pages is made from it."""
 import html
@@ -150,5 +149,5 @@ def author(name, role, when, plate, face, here, away, links, prev, nxt, note='')
     more = ''.join(f'<a href="{esc(u)}"{" download" if u.startswith("/assets") else ""}>{esc(t)}</a>' for t, u in links)
     pic = picture(OWN[name]) if name in OWN else f'<div class="nt-pic side nt-still" aria-hidden="true"><img class="face" src="{face}" alt="" fetchpriority="high"><i></i></div>'
     none = '' if here or vols else '<p class="nt-none">We don’t have a full text by this writer yet. The links below go to other sites.</p>'
-    return f"""<div class="nt nt-hub nt-one">{pic}<section class="nt-scene">{top}{none}<div class="nt-foot"><h1>{esc(name)}</h1><p>{esc(when)}</p></div></section>
+    return f"""<div class="nt nt-hub nt-one">{pic}<section class="nt-scene">{top}{none}<div class="nt-foot"><h1 style="--n:{max(len(w) for w in name.split())}">{esc(name)}</h1><p>{esc(when)}</p></div></section>
 <div class="nt-under"><p class="nt-role">{role}</p><p class="nt-quick">{more}</p>{note}{rest}{vols}{small}<p class="nt-pn"><a href="{prev[1]}">← {esc(prev[0])}</a><a href="{nxt[1]}">{esc(nxt[0])} →</a></p></div></div>"""
