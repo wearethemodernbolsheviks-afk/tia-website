@@ -1,7 +1,6 @@
-/* The look called "Red corridor": red and black and nothing else, one picture filling the screen, one word across it.
-   Asked for only when it is the look in use. Written nested; tools/look/build.mjs flattens it into assets/look.css.
-   Monogrid for headings, menus, lists and short paragraphs; Source Serif for long reading. */
-html[data-sig]:root {
+/* Invariance, first half: the frame, the menu, lists, reading pages, red and black. one.css follows it and sets the rest.
+   Written nested; build.mjs flattens the two into assets/one.css. */
+html[data-one]:root {
   --head: Monogrid, ui-monospace, Menlo, monospace; --text: Monogrid, ui-monospace, Menlo, monospace; --font: var(--text); --mono: var(--text);
   --red: #F0232B; --hot: #FF4A4A; --night: #070102; --k0: #0F0405; --k1: #160608; --k2: #24090C; --k3: #3E1216; --k4: #7A2429; --t0: #FFE9E4; --t1: #EFCFC8; --t2: #CDA19A; --t3: #A97A74; --grid: transparent;
   --ink: var(--t0); --mid: var(--t2); --mute: var(--t2); --dim: var(--t2); --hair: rgba(255,233,228,.26); --line: var(--k3); --faint: var(--k2); --panel: var(--k0); --slab: var(--k1); --bg: var(--night); --ivory: var(--t0); --pen: var(--t2); --shf: rgba(240,35,43,.1);
@@ -118,4 +117,4 @@ html[data-sig]:root {
   @media print { .nt-shell, .nt-pic { display: none !important; } body { background: #FFF !important; } .nt-has { min-height: 0; } }
 }
 @keyframes nt-in { from { transform: translateY(-100%); } }
-@media (prefers-reduced-motion: reduce) { html[data-sig]:root .nt-shell { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { html[data-one]:root .nt-shell { animation: none !important; } }

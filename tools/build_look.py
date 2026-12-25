@@ -1,5 +1,5 @@
-"""The Red corridor look: red and black, one picture filling the screen, heavy capitals. This file writes its bar, its board of every page,
-the home page, the section pages and the writers' pages. The styles are in tools/look/look.css, the moving pictures in assets/look.js.
+"""The Invariance look. This file writes its bar, its board of every page,
+the home page, the section pages and the writers' pages. The styles are in tools/look, the moving pictures in assets/one.js.
 
 DOORS is the only place the menu is written: everything that lists pages is made from it."""
 import html
@@ -73,7 +73,7 @@ def header(path, plate=''):
 
 
 def picture(name, first=True):
-    """the picture that fills the screen: a plain one straight away, then the moving one drawn over it (assets/look.js)"""
+    """the picture that fills the screen: a plain one straight away, then the moving one drawn over it (assets/one.js)"""
     return f'<div class="nt-pic" aria-hidden="true"><img src="/assets/plates/{name}.webp" alt=""{" fetchpriority=high" if first else ""}><canvas></canvas><i></i></div>'
 
 

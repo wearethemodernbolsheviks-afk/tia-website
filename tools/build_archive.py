@@ -310,7 +310,7 @@ mark { background: rgba(232, 34, 42, 0.42); color: #FFFFFF; padding: 0 2px; }
 """
 
 def tone(t):
-    """Greys written straight into a style become variables with the same grey as the fallback, so that a look can set them (Red corridor does, in look.css)."""
+    """Greys written straight into a style become variables with the same grey as the fallback, so that a look can set them (Invariance does, in one.css)."""
     def grey(m):
         h = m.group(0)[1:]; h = ''.join(c * 2 for c in h) if len(h) == 3 else h
         c = [int(h[i:i + 2], 16) for i in (0, 2, 4)]; hi, d = max(c), max(c) - min(c)
@@ -332,15 +332,13 @@ def page(title, desc, path, body, css='', ticker=None, current_label=None, foot_
         body = build_look.hub(build_look.HUB_PATH[path]) + body
     canon = SITE + path
     links = f'<link rel="stylesheet" href="/assets/deco.css?v={DECO_CSS_V}">\n<link rel="stylesheet" href="/assets/study.css?v={STUDY_CSS_V}">\n<link rel="stylesheet" href="/assets/plx.css?v={_v('assets/plx.css')}">'
-    masses = f'<link rel="stylesheet" href="/assets/mass.css?v={_v("assets/mass.css")}">\n'   # last, over the page's own styles
-    # the Red corridor look's own sheet is only asked for when it is the look in use
-    signal = f"""<style>html:not([data-sig]):not([data-one]) .nt,html:not([data-one]) .nt-cap{{display:none!important}}</style>\n<script>if(document.documentElement.hasAttribute('data-sig'))document.write('<link rel="stylesheet" href="/assets/look.css?v={_v("assets/look.css")}">');if(document.documentElement.hasAttribute('data-one'))document.write('<link rel="stylesheet" href="/assets/one.css?v={_v("assets/one.css")}">')</script>\n"""
+    # Invariance's own sheet, last, over the page's own styles; high contrast does without it
+    signal = f"""<style>html:not([data-one]) .nt{{display:none!important}}</style>\n<script>if(document.documentElement.hasAttribute('data-one'))document.write('<link rel="stylesheet" href="/assets/one.css?v={_v("assets/one.css")}">')</script>\n"""
     if reader:
         links += f'\n<link rel="stylesheet" href="/assets/reader.css?v={READER_CSS_V}">'
     style = f'<style>\n{remap(css)}</style>\n' if css.strip() else ''
     js = f'<script src="/assets/archive.js?v={ARCHIVE_JS_V}" defer></script>\n' if script else ''
-    js += f'<script src="/assets/look.js?v={_v("assets/look.js")}" defer></script>\n<script src="/assets/one.js?v={_v("assets/one.js")}" defer></script>\n'
-    js += f'<script src="/assets/mass.js?v={_v("assets/mass.js")}" defer></script>\n'
+    js += f'<script src="/assets/one.js?v={_v("assets/one.js")}" defer></script>\n'
     js += f'<script src="/assets/deco.js?v={DECO_JS_V}" defer></script>\n<script src="/assets/app.js?v={APP_JS_V}" defer></script>\n' + scripts + f'<script src="/assets/study.js?v={STUDY_JS_V}" defer></script>\n<script src="/assets/extras.js?v={_v("assets/extras.js")}" defer></script>\n'
     main_cls = ' class="dk-main"' if wrap else ''
     m = re.match(r'/archive/([\w-]+)/[\w-]+/$', path); words = f' data-words="{m.group(1)}"' if m and build_look.own_words(f'/hexl/{m.group(1)}.webp') else ''
@@ -354,7 +352,7 @@ def page(title, desc, path, body, css='', ticker=None, current_label=None, foot_
 <link rel="canonical" href="{canon}">
 {f'<link rel="preload" as="image" href="{sheet._gr(sheet.HERO_MAP[path])}" fetchpriority="high">' if path in sheet.HERO_MAP else ''}
 <meta name="theme-color" content="#000000">
-<script>try{{var m=document.cookie.match(/(?:^|; )tia-ui=([^;]*)/),u=JSON.parse(localStorage.getItem('tia-ui')||(m?decodeURIComponent(m[1]):'{{}}')),qt=new URLSearchParams(location.search).get('theme');var ok=/^(one|palantir|corridor|masses|light|commune|digger|contrast)$/;if(qt==='apocalypse')qt='corridor';if(u.theme==='apocalypse')u.theme='corridor';if(qt&&ok.test(qt)){{u.theme=qt;localStorage.setItem('tia-ui',JSON.stringify(u))}}var t=ok.test(u.theme)?u.theme:u.theme==='paper'?'commune':u.theme==='full'||u.theme==='late'?'light':'one';if(t==='one'){{document.documentElement.setAttribute('data-one','');t='palantir';if(!/tia-read/.test(Object.keys(localStorage).join()))document.documentElement.setAttribute('data-read','paper')}}if(t==='corridor'){{document.documentElement.setAttribute('data-sig','');t='palantir'}}if(t==='masses'){{document.documentElement.setAttribute('data-mass','');t='palantir'}}document.documentElement.setAttribute('data-theme',t);if(u.font==='plain')document.documentElement.setAttribute('data-font','plain')}}catch(e){{}}try{{var qx=new URLSearchParams(location.search).get('plx');if(qx==='1'){{localStorage.setItem('tia-plx','1');localStorage.setItem('tia-plx-seen','1')}}else if(qx==='0')localStorage.setItem('tia-plx','0');if(localStorage.getItem('tia-plx')!=='0')document.documentElement.setAttribute('data-plx','');var ck=sessionStorage.getItem('tia-cut');if(ck&&!matchMedia('(prefers-reduced-motion: reduce)').matches){{sessionStorage.removeItem('tia-cut');var cj=JSON.parse(ck);document.documentElement.setAttribute('data-cut','');document.documentElement.style.setProperty('--cut','url('+cj.u+')');document.documentElement.style.setProperty('--cut-l',JSON.stringify(cj.l||''))}}}}catch(e){{}}</script>
+<script>try{{var m=document.cookie.match(/(?:^|; )tia-ui=([^;]*)/),u=JSON.parse(localStorage.getItem('tia-ui')||(m?decodeURIComponent(m[1]):'{{}}')),qt=new URLSearchParams(location.search).get('theme');var ok=/^(one|contrast)$/;if(qt&&ok.test(qt)){{u.theme=qt;localStorage.setItem('tia-ui',JSON.stringify(u))}}var t=u.theme==='contrast'?'contrast':'one';if(t==='one'){{document.documentElement.setAttribute('data-one','');t='palantir';if(!/tia-read/.test(Object.keys(localStorage).join()))document.documentElement.setAttribute('data-read','paper')}}document.documentElement.setAttribute('data-theme',t);if(u.font==='plain')document.documentElement.setAttribute('data-font','plain')}}catch(e){{}}try{{var qx=new URLSearchParams(location.search).get('plx');if(qx==='1'){{localStorage.setItem('tia-plx','1');localStorage.setItem('tia-plx-seen','1')}}else if(qx==='0')localStorage.setItem('tia-plx','0');if(localStorage.getItem('tia-plx')!=='0')document.documentElement.setAttribute('data-plx','');var ck=sessionStorage.getItem('tia-cut');if(ck&&!matchMedia('(prefers-reduced-motion: reduce)').matches){{sessionStorage.removeItem('tia-cut');var cj=JSON.parse(ck);document.documentElement.setAttribute('data-cut','');document.documentElement.style.setProperty('--cut','url('+cj.u+')');document.documentElement.style.setProperty('--cut-l',JSON.stringify(cj.l||''))}}}}catch(e){{}}</script>
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon_32.png?v=3">
 <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon_512.png?v=3">
 <link rel="apple-touch-icon" href="/assets/favicon_180.png?v=3">
@@ -377,7 +375,7 @@ def page(title, desc, path, body, css='', ticker=None, current_label=None, foot_
 <meta name="twitter:site" content="@Invariance_Tech">
 {deco.FONTS}
 {links}
-{tone(style)}{tone(head)}{masses}{signal}</head>
+{tone(style)}{tone(head)}{signal}</head>
 <body data-door="{build_look.door_of(path) or ''}"{words}>
 <a class="skip" href="#main">Skip to the content</a>
 <div class="dk-page">
@@ -1800,15 +1798,7 @@ def build_home(authors, works, cols, nm=None):
     body = body.replace('<div class="dk-main">', '<div class="dk-main cl-only">', 1) + sheet.home_body(
         authors, [x for x in works.values() if x['kind'] == 'hosted'], len(authors), deco.TEND_C, an_p.read_text(encoding='utf-8') if an_p.exists() else '',
         sheet_paths, poster_wall(full=False))
-    import build_mass   # the Masses look: its data, and its own home page of eight chapters
-    import mass_home
-    mass = build_mass.build(None)
-    own = [x for x in works.values() if x['kind'] == 'hosted']
-    caps = [r['big'] for r in sheet.ops_rows(an_p.read_text(encoding='utf-8') if an_p.exists() else '')]
-    basics = next((ws for t, _, _, ws in sheet_paths if t == 'The basics'), [])
-    body = mass_home.body({'texts': nh, 'words': f'{sum(sheet.words_of(w["path"]) for w in own + [x for x in own_nm if x["kind"] == "hosted"]) / 1e6:.1f} million', 'writers': len(mass['authors']), 'events': n_ev, 'parties': n_pa, 'wars': n_wa},
-                          [(t, bl, ws[0]['path'], len(ws)) for t, _, bl, ws in sheet_paths if ws], [(w['title'], w['path'], str(w['year'])[:4]) for w in basics], *caps) + body
-    body = build_look.home({'texts': nh, 'events': n_ev, 'writers': len(authors) + sum(1 for p in (nm['people'] if nm else []) if not p.get('author'))}) + body   # the Red corridor's home page
+    body = build_look.home({'texts': nh, 'events': n_ev, 'writers': len(authors) + sum(1 for p in (nm['people'] if nm else []) if not p.get('author'))}) + body   # the home page
     out = page('Technical Invariance Authority', HOME_DESC, '/', body, css=HOME_CSS, script=False, active=None,
                scripts='<script src="/assets/atlas.js?v=' + _v('assets/atlas.js') + '" defer></script>\n' + sheet.assets())
     (ROOT / 'index.html').write_text(out, encoding='utf-8')
@@ -1909,7 +1899,7 @@ def build_search_index(authors, works, nm=None):
     for t, u in [('Archive · Index of Marxists', '/archive/'), ('Atlas', '/atlas/'), ('Dispatches and films', '/dispatches/'), ('Films', '/dispatches/#video'), ('Analysis: capital now', '/analysis/'), ('The map of capital', '/spectre/capital/'), ('Chokepoints', '/spectre/chokepoints/'), ('Class struggle monitor: strikes worldwide', '/spectre/strikes/'), ('The cybernetic plan', '/plan/'), ('Cybernetics, as one science', '/plan/theory/'), ('The galaxy', '/archive/galaxy/'),
                  ('Council rooms: private group chat', '/rooms/'), ('How Council rooms work', '/rooms/how/'), ('About', '/about/'), ('The app', '/app/'), ('Word trends', '/archive/#trends'), ('How much of your day is unpaid? Calculator', '/calculators/#unpaid'), ('Labour-time pricer', '/calculators/#labour'), ('Strike fund calculator', '/calculators/#strike'), ('Protest safety', '/safety/'), ('Receive a text shared offline', '/share/'), ('Anatomy of an uprising', '/uprisings/'), ('The Paris Commune, day by day', '/uprisings/paris-commune-1871/'), ('October 1917, hour by hour', '/uprisings/october-1917/'), ('The German Revolution, 1918–19', '/uprisings/german-revolution-1918/'), ('The occupation of the factories, 1920', '/uprisings/turin-1920/'), ('The Hungarian Republic of Councils, 1919', '/uprisings/hungary-1919/'), ('The Shanghai uprising, 1927', '/uprisings/shanghai-1927/'), ('The May Days in Barcelona, 1937', '/uprisings/barcelona-1937/'), ('The Hungarian workers\' councils, 1956', '/uprisings/hungary-1956/'), ('The cybernetic plan: labour vouchers and a planned economy', '/plan/'), ('Build a drone: TIA-3 camera drone', '/experiments/drone/'), ('Cybersyn: a planning network for co-ops', '/experiments/cybersyn/'), ('Borders through time: the USSR, China, France and more', '/atlas/borders/'), ('The map of capital: the 500 biggest US companies', '/spectre/capital/'), ('Chokepoints: where a strike ripples furthest', '/spectre/chokepoints/'), ('The class struggle monitor: strikes, unions, wages', '/spectre/strikes/'), ('Recursion: the world planned by its parts', '/plan/#world'), ('Translators\' choices: how Marx and Engels were put into English', '/archive/translation/'), ('Can a plan scale to billions? Test it', '/plan/#scale'), ('The galaxy: every paragraph by meaning', '/archive/galaxy/'), ('Posters', '/#posters'), ('The world revolution, imagined', '/atlas/#revolution'), ('German originals of Marx and Engels', WK_URL)]:
         out.append({'t': t, 's': '', 'y': '', 'u': u, 'c': RED, 'g': 'Pages'})
-    for t, s, u in [('Invariance theme', 'Setting', '#do-theme-one'), ('Communist Palantir theme', 'Setting', '#do-theme-palantir'), ('Red corridor theme', 'Setting', '#do-theme-corridor'), ('Masses theme', 'Setting', '#do-theme-masses'), ('Light theme', 'Setting', '#do-theme-light'), ('Paris Commune theme', 'Setting', '#do-theme-commune'), ('Digger theme', 'Setting', '#do-theme-digger'),
+    for t, s, u in [('Invariance theme', 'Setting', '#do-theme-one'),
                     ('High contrast theme', 'Setting', '#do-theme-contrast'), ('Display and language', 'Setting', '#do-settings')] + \
                    [(f'Language: {n}', 'Setting', f'#do-lang-{k}') for k, n in [('en', 'English'), ('es', 'Español'), ('fr', 'Français'), ('de', 'Deutsch'), ('pt', 'Português'), ('hi', 'हिन्दी')]]:
         out.append({'t': t, 's': s, 'y': '', 'u': u, 'c': IVORY, 'g': 'Actions'})
@@ -5067,7 +5057,7 @@ def add_theory_boxes():
 
 
 def build_act():
-    """Act: the tools in one place. Red corridor draws its own version from build_look.HUBS; the other looks get this list."""
+    """Act: the tools in one place. Invariance draws its own version from build_look.HUBS; high contrast gets this list."""
     t, lede, items = build_look.HUBS['act']
     rows = ''.join(f'<li><a href="{u}"><b>{esc(n)}</b></a><br>{esc(d)}</li>' for n, u, d, _, _ in items)
     body = f'<div class="dk-main"><section class="dk-hero"><h1 class="dk-h1">{t}</h1><p class="dk-lede">{esc(lede)}</p></section><section class="dk-sec ab-wrap"><div class="ab-prose"><ul>{rows}</ul></div></section></div>'

@@ -124,7 +124,7 @@ html.rd-pages .rd-end, html.rd-pages .rd-keep, html.rd-pages .pn, html.rd-pages 
 /* ---------- site themes (extras.js) ----------
    Communist Palantir (default) lives in sheet.css, Red corridor in tools/look. Light and Paris Commune share the one-ink
    paper rules further down; High contrast is a filter over the dark design. */
-html[data-theme="light"] { --pg: #FFFFFF; --tx: var(--k1,#141414); --ac: #C4121A; --ln: rgba(20, 20, 20, 0.24); --pn: #FFFFFF; --red: #C4121A; --head: 'Monogrid', monospace; background: #FFFFFF; }
+
 html[data-theme="contrast"] { filter: contrast(1.3) brightness(1.12); }
 html[data-theme="contrast"] body { --mute: var(--t0,#E6E6E6); --dim: var(--t1,#D0D0D0); }
 
@@ -168,57 +168,7 @@ html[data-font="plain"] { --head: Archivo, 'Helvetica Neue', Arial, sans-serif; 
 html[data-font="plain"] :is(h1, h2, h3, h4, .dk-h1, .rd-h1, .hm-h1, .au-h1, .dk-sh h2, .dk-sh h1, .dh) { font-weight: 800 !important; font-stretch: 88% !important; letter-spacing: -0.01em !important; }
 html[data-font="plain"] .ex-plain, .ex-plain { font-family: Archivo, Arial, sans-serif !important; }
 
-
-
-/* paper themes: every colour on the page set again, in one ink */
-html:is([data-theme="light"], [data-theme="commune"]) body { background: var(--pg) fixed !important; color: var(--tx) !important; }
-html:is([data-theme="light"], [data-theme="commune"]) body *:not(svg, svg *, canvas, img, video, i, mark, .tr-dec span, .tr-bars i) {
-  color: var(--tx) !important; border-color: var(--ln) !important; background-color: transparent !important; background-image: none !important; box-shadow: none !important; text-shadow: none !important; }
-html:is([data-theme="light"], [data-theme="commune"]) :is(h1, h2, h3, .dk-h1, .hm-h1, .rd-h1, .au-h1, .dk-kick, .dk-kick *, .hm-h1 .r, .lab, a:hover, .dk-nav a[aria-current], .ex-l, .qz-n, .tl-y, .cc-now b) { color: var(--ac) !important; }
-html:is([data-theme="light"], [data-theme="commune"]) :is(h1, h2, h3, .dk-h1, .hm-h1, .rd-h1, .au-h1) { font-family: var(--head) !important; }
-html:is([data-theme="light"], [data-theme="commune"]) body :is(.rd-mini, .st-bar, .st-note, .st-gl, .ex-box, .qz-box, .st-pgn, .dk-pal-box, [id="dk-pal"] > div, .rd-side, .dk-panel, .st-card, .dly, .wl-q, .tr-box, .nw-side, .mk-pv, .cmp-l, .tl-dec h2, .sh-bar, .dk-nav, header.dk-head) { background-color: var(--pn) !important; }
-html:is([data-theme="light"], [data-theme="commune"]) :is(.dk-btn:not(.alt), button.dk-btn:not(.alt), .dk-get, .rd-play, .ex-row button[aria-pressed="true"], .tl-ctl button[aria-pressed="true"]) { background-color: var(--ac) !important; color: var(--pn) !important; }
-html:is([data-theme="light"], [data-theme="commune"]) :is(.dk-btn:not(.alt), .dk-get, .rd-play, .ex-row button[aria-pressed="true"]) * { color: var(--pn) !important; }
-html:is([data-theme="light"], [data-theme="commune"]) .at-globe canvas { filter: grayscale(1) contrast(1.3); }
-html:is([data-theme="light"], [data-theme="commune"]) mark.hl { color: inherit !important; }
-
-/* Sputnik: navy, cream and gold, and a satellite crossing the sky */
-
-/* Metropolis: silver and black, the machine age */
-
-/* Late Stage: the parody adverts and the cookie banner */
-
 .ex-try { margin-top: 6px; padding: 6px 12px; border: 1px solid #000000; background: none; font: inherit; cursor: pointer; }
-
-/* Barbie: a 1950s dream house of the consumer age in deep hot pink: polka dots, white diner script, pearls of chrome */
-
-html:is([data-theme="light"], [data-theme="commune"]) body *::before, html:is([data-theme="light"], [data-theme="commune"]) body *::after { background-color: transparent !important; background-image: none !important; box-shadow: none !important; }
-
-/* Paris Commune, 1871: a proclamation pasted on a Paris wall. Rag paper, black ink, red headlines in a fat poster face */
-html[data-theme="commune"] { --pg: linear-gradient(180deg, #F1E8D4, #E7DABE); --tx: var(--k1,#17130E); --ac: #B5121B; --ln: rgba(23, 19, 14, 0.4); --pn: #F1E8D4; --red: #B5121B; --head: 'Abril Fatface', 'Bodoni 72', Didot, Georgia, serif; background: #EFE6D2; }
-html[data-theme="commune"] body { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.25 0 0 0 0 0.15 0 0 0 0.16 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E"), var(--pg) !important; }
-html[data-theme="commune"] :is(h1, h2, .dk-h1, .hm-h1, .rd-h1, .au-h1) { font-weight: 400 !important; letter-spacing: 0 !important; text-transform: uppercase; }
-html[data-theme="commune"] body::before { content: "RÉPUBLIQUE FRANÇAISE  ·  LIBERTÉ — ÉGALITÉ — FRATERNITÉ  ·  COMMUNE DE PARIS" !important; inset: auto 0 0 0 !important; position: fixed; z-index: 2147483001; padding: 4px 12px; background: #B5121B !important; color: #F1E8D4; font: 400 13px 'Abril Fatface', Georgia, serif; letter-spacing: 0.14em; text-align: center; pointer-events: none; white-space: nowrap; overflow: hidden; }
-html[data-theme="commune"] :is(img, video) { filter: grayscale(1) contrast(1.3); mix-blend-mode: multiply; }
-
-/* Digger: an orange ground, black typewritten type, burnt-brown accents. The dark page is inverted and an orange sheet screened over it */
-html[data-theme="digger"] { background: #000000; filter: invert(1) hue-rotate(180deg); --red: #FFA2A1; --head: 'Special Elite', 'Courier New', monospace; }
-html[data-theme="digger"]::after { content: ""; position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; mix-blend-mode: screen; background: #EA6C12; }
-html[data-theme="digger"] :is(img, video, canvas, picture, iframe, .no-inv, .at-globe, .st-card) { filter: invert(1) hue-rotate(180deg); }
-html[data-theme="digger"] .at-globe canvas, html[data-theme="digger"] .at-globe img { filter: none; }
-html[data-theme="digger"] :is(h1, h2, .dk-h1, .hm-h1, .rd-h1, .au-h1) { font-family: 'Special Elite', 'Courier New', monospace !important; }
-/* reds, oranges and greys that would melt into the orange are printed in ink instead */
-html[data-theme="digger"] body *:not(svg, svg *, mark, .no-inv, .no-inv *, .at-globe *, .st-card, .st-card *, .dk-btn:not(.alt), .dk-btn:not(.alt) *, .dk-get, .dk-get *, .rd-play, .hm-h1 .r) { color: #FFFFFF !important; }
-html[data-theme="digger"] body :is(small, small a, th, .dk-kick, .dk-kick *, .dk-lede, .cnt, .cnt a, .y, .by, .n, .lab, figcaption):not(.dk-btn *) { color: var(--t1,#D9CCC4) !important; }
-html[data-theme="digger"] body .hm-h1 .r { color: var(--red) !important; }
-html[data-theme="digger"] body :is(a.skip, .ac-rn, .au-cw:not(.au-wk), .au-cw:not(.au-wk) *, .at-tools .chip.on, .at-tools .chip.on *, .yr .now em, .now em, .yi em, .up-day .p):is(*, #x) { color: #000000 !important; }
-html[data-theme="digger"] body .at-tools .chip.on[style*="FF2A2A" i] { background-color: var(--red) !important; }
-html[data-theme="digger"] body :is(.ar-tabs, .rd-grp, .at-view, .sp-top, .cx-tabs) :is([aria-pressed="true"], [aria-selected="true"], [aria-current], .on):is(*, #x) { color: #000000 !important; }
-
-/* Primetime: an LED screen in broadcast blue, light-blue type in a tall condensed face, colour fringes and signal glitches */
-
-/* Oppenheimer: the implosion sphere in the furnace. Ember-black, a fire glow from below, orange smoke, sparks rising,
-   and the title type: thin geometric capitals spread wide */
 
 /* ===================================================================== Communist Palantir
    The sheet style as a theme: the page as a drafting sheet, a framed border with zone marks, the menu as an index
@@ -548,15 +498,4 @@ html:not([data-theme="palantir"]) .dk-ix { display: none !important; }   /* the 
 html[data-theme] .rd-top .rd-act .rd-menu-l > .dk-btn, html[data-theme] .rd-menu-l > .dk-btn { background-image: none !important; background-color: transparent !important; min-height: 0 !important; height: auto !important; padding: 11px 14px !important; justify-content: flex-start !important; line-height: 1.3 !important; }
 html[data-theme] .rd-menu-l > .dk-btn:hover, html[data-theme] .rd-menu-l > .dk-btn:focus-visible { background-color: var(--k2,#1C1C1C) !important; }
 
-/* paper themes: things that need a ground or a colour of their own */
-html:is([data-theme="light"], [data-theme="commune"]) body details.rd-menu > div.rd-menu-l.rd-menu-l { background-color: var(--pn, #FFFFFF) !important; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18) !important; }
 html[data-theme] body .tr-leg span::before { background: var(--c) !important; }
-html:is([data-theme="light"], [data-theme="commune"]) body .tr-par mark { border-bottom-color: var(--c, currentColor) !important; }
-html:is([data-theme="light"], [data-theme="commune"]) body :is(.dk-lede, .cy-sub, .cy-prose, .tr-method) a { color: var(--ac) !important; text-decoration: underline; }
-html:is([data-theme="light"], [data-theme="commune"]) body .dk-bar.dk-bar.dk-bar { background-color: var(--pn, #FFFFFF) !important; }
-html:is([data-theme="light"], [data-theme="commune"]) body :is(.cy-bar, .cy-tabs) button.on.on.on { background-color: var(--ac) !important; color: #FFFFFF !important; border-color: var(--ac) !important; }
-html:is([data-theme="light"], [data-theme="commune"]) body :is(.dk-btn, .btn, .au-cw, .dsp-btn, .cy-btn).alt.alt:hover, html:is([data-theme="light"], [data-theme="commune"]) body .rd-menu[open] > summary.dk-btn.dk-btn.dk-btn,
-html:is([data-theme="light"], [data-theme="commune"]) body :is(.btn, .au-cw, .dsp-btn, .cy-btn):hover:hover:hover { color: var(--ac) !important; border-color: var(--ac) !important; background-color: transparent !important; }
-html:is([data-theme="light"], [data-theme="commune"]) body .dk-btn:not(.alt):hover:hover:hover { color: #FFFFFF !important; background-color: var(--tx) !important; }
-html:is([data-theme="light"], [data-theme="commune"]) body .rd-menu .rd-menu-l > .dk-btn.dk-btn.dk-btn { color: var(--tx) !important; }
-html:is([data-theme="light"], [data-theme="commune"]) body .rd-menu .rd-menu-l > .dk-btn.dk-btn.dk-btn:is(:hover, :focus-visible) { color: #FFFFFF !important; background-color: var(--ac) !important; }

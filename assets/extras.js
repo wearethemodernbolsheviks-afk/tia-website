@@ -1,4 +1,4 @@
-/* Site-wide settings: theme (dark, light, paper, high contrast), interface language, keyboard shortcuts.
+/* Site-wide settings: theme (Invariance, high contrast), interface language, keyboard shortcuts.
    Settings stay in this browser. Only menus and buttons are translated; the texts stay in their own language. */
 (function () {
   'use strict';
@@ -20,9 +20,9 @@
     try { localStorage.setItem(KEY, s); } catch (e) {}
     document.cookie = 'tia-ui=' + encodeURIComponent(s) + '; max-age=34560000; path=/; samesite=lax' + DOM + (location.protocol === 'https:' ? '; secure' : '');
   }
-  /* eight themes; a reader who had one of the retired ones gets the nearest that is left */
-  var THEMES = [['one', 'Invariance'], ['palantir', 'Communist Palantir'], ['corridor', 'Red corridor'], ['masses', 'Masses'], ['light', 'Light'], ['commune', 'Paris Commune'], ['digger', 'Digger'], ['contrast', 'High contrast']];
-  function known(t) { return THEMES.some(function (x) { return x[0] === t; }) ? t : t === 'apocalypse' ? 'corridor' : t === 'paper' ? 'commune' : t === 'full' || t === 'late' ? 'light' : 'one'; }
+  /* one look, and a high-contrast setting for those who need it; anyone who had picked a retired look gets Invariance */
+  var THEMES = [['one', 'Invariance'], ['contrast', 'High contrast']];
+  function known(t) { return t === 'contrast' ? t : 'one'; }
   (function () { var u = get(); if (!u.found && (!u.theme || known(u.theme) === u.theme)) return;
     delete u.found; if (u.theme) u.theme = known(u.theme); var s = JSON.stringify(u);
     try { localStorage.setItem(KEY, s); } catch (e) {}
@@ -34,12 +34,8 @@
   /* ---------- theme ---------- */
   function theme(t) {
     t = known(t);
-    var was = root.hasAttribute('data-mass') ? 'masses' : root.hasAttribute('data-sig') ? 'corridor' : root.hasAttribute('data-one') ? 'one' : ''; if (was !== t && (was || t === 'masses' || t === 'corridor' || t === 'one')) { put('theme', t); location.reload(); return; }   // Masses and Red corridor each bring their own engine and layout, so moving in or out of them starts the page afresh
-    if (t === 'masses' || t === 'corridor' || t === 'one') { syncDlg(); put('theme', t); return; }
-    root.setAttribute('data-theme', t);
     put('theme', t);
-    var m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.setAttribute('content', t === 'light' ? '#FFFFFF' : t === 'commune' ? '#EFE6D2' : t === 'digger' ? '#EA6C12' : '#000000');
+    if (t !== (root.hasAttribute('data-one') ? 'one' : 'contrast')) { location.reload(); return; }   // Invariance has its own sheet and engine, so moving in or out of it starts the page afresh
     syncDlg();
   }
   function font(f) { if (f === 'plain') root.setAttribute('data-font', 'plain'); else root.removeAttribute('data-font'); var all = document.getElementById('mg-all'); var pl = document.getElementById('mg-plain'); if (all) all.disabled = f === 'plain'; if (pl) pl.disabled = f !== 'plain'; put('font', f || 'grid'); syncDlg(); }

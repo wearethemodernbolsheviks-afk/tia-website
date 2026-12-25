@@ -4,7 +4,7 @@
    Land and country shapes: Natural Earth (public domain). */
 (function () {
   'use strict';
-  var AC = document.documentElement.hasAttribute('data-mass') ? '150,104,255' : '255,42,42';   // the land and the glow take the look's accent
+  var AC = '255,42,42';   // the land and the glow
   var boxes = document.querySelectorAll('[data-atlas]');
   if (!boxes.length) return;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;

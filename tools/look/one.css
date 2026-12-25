@@ -1,5 +1,5 @@
-/* The look called "Invariance", the default. It starts from Red corridor's sheet (look.css, copied in by build.mjs) and changes the rest:
-   every section stands on its own ground, the words are as wide as the page, and the pictures are points (assets/one.js). */
+/* Invariance, second half, after base.css: every section stands on its own ground, the words are as wide as the page,
+   and the pictures are points (assets/one.js). */
 html[data-one]:root {
   --ground: #070102; --on: #FFE9E4; --on2: #E9BFB8; --word: #FFE9E4; --hr: rgba(255,233,228,.3);
   --red: #FF2D33; --hot: #FF4A4A; --night: #040607; --k0: #0D0F10; --k1: #14171A; --k2: #1E2327; --k3: #30373D; --k4: #58626B; --t0: #F3EEE4; --t1: #D8D2C6; --t2: #ABA59A; --t3: #8A847A; --hair: rgba(243,238,228,.24);
