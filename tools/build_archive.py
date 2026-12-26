@@ -1897,7 +1897,7 @@ def build_search_index(authors, works, nm=None):
     for r in json.loads((ROOT / 'assets' / 'atlas_regions.json').read_text(encoding='utf-8')):
         out.append({'t': r['n'], 's': f"{r['y0']}–{'today' if r['y1'] >= 2026 else r['y1']}", 'y': str(r['y0']), 'u': '/atlas/#t-' + r['id'], 'c': r['c'], 'g': 'Territories'})
     for t, u in [('Archive · Index of Marxists', '/archive/'), ('Atlas', '/atlas/'), ('Dispatches and films', '/dispatches/'), ('Films', '/dispatches/#video'), ('Analysis: capital now', '/analysis/'), ('The map of capital', '/spectre/capital/'), ('Chokepoints', '/spectre/chokepoints/'), ('Class struggle monitor: strikes worldwide', '/spectre/strikes/'), ('The cybernetic plan', '/plan/'), ('Cybernetics, as one science', '/plan/theory/'), ('The galaxy', '/archive/galaxy/'),
-                 ('Council rooms: private group chat', '/rooms/'), ('How Council rooms work', '/rooms/how/'), ('About', '/about/'), ('The app', '/app/'), ('Word trends', '/archive/#trends'), ('How much of your day is unpaid? Calculator', '/calculators/#unpaid'), ('Labour-time pricer', '/calculators/#labour'), ('Strike fund calculator', '/calculators/#strike'), ('Protest safety', '/safety/'), ('Receive a text shared offline', '/share/'), ('Anatomy of an uprising', '/uprisings/'), ('The Paris Commune, day by day', '/uprisings/paris-commune-1871/'), ('October 1917, hour by hour', '/uprisings/october-1917/'), ('The German Revolution, 1918–19', '/uprisings/german-revolution-1918/'), ('The occupation of the factories, 1920', '/uprisings/turin-1920/'), ('The Hungarian Republic of Councils, 1919', '/uprisings/hungary-1919/'), ('The Shanghai uprising, 1927', '/uprisings/shanghai-1927/'), ('The May Days in Barcelona, 1937', '/uprisings/barcelona-1937/'), ('The Hungarian workers\' councils, 1956', '/uprisings/hungary-1956/'), ('The cybernetic plan: labour vouchers and a planned economy', '/plan/'), ('Build a drone: TIA-3 camera drone', '/experiments/drone/'), ('Cybersyn: a planning network for co-ops', '/experiments/cybersyn/'), ('Borders through time: the USSR, China, France and more', '/atlas/borders/'), ('The map of capital: the 500 biggest US companies', '/spectre/capital/'), ('Chokepoints: where a strike ripples furthest', '/spectre/chokepoints/'), ('The class struggle monitor: strikes, unions, wages', '/spectre/strikes/'), ('Recursion: the world planned by its parts', '/plan/#world'), ('Translators\' choices: how Marx and Engels were put into English', '/archive/translation/'), ('Can a plan scale to billions? Test it', '/plan/#scale'), ('The galaxy: every paragraph by meaning', '/archive/galaxy/'), ('Posters', '/#posters'), ('The world revolution, imagined', '/atlas/#revolution'), ('German originals of Marx and Engels', WK_URL)]:
+                 ('Council rooms: private group chat', '/rooms/'), ('How Council rooms work', '/rooms/how/'), ('About', '/about/'), ('The app', '/app/'), ('Word trends', '/archive/#trends'), ('How much of your day is unpaid? Calculator', '/calculators/#unpaid'), ('Labour-time pricer', '/calculators/#labour'), ('Strike fund calculator', '/calculators/#strike'), ('Protest safety', '/safety/'), ('Receive a text shared offline', '/share/'), ('Anatomy of an uprising', '/uprisings/'), ('The Paris Commune, day by day', '/uprisings/paris-commune-1871/'), ('October 1917, hour by hour', '/uprisings/october-1917/'), ('The German Revolution, 1918–19', '/uprisings/german-revolution-1918/'), ('The occupation of the factories, 1920', '/uprisings/turin-1920/'), ('The Hungarian Republic of Councils, 1919', '/uprisings/hungary-1919/'), ('The Shanghai uprising, 1927', '/uprisings/shanghai-1927/'), ('The May Days in Barcelona, 1937', '/uprisings/barcelona-1937/'), ('The Hungarian workers\' councils, 1956', '/uprisings/hungary-1956/'), ('The cybernetic plan: labour vouchers and a planned economy', '/plan/'), ('Build a drone: TIA-3 camera drone', '/experiments/drone/'), ('Cybersyn: a planning network for co-ops', '/experiments/cybersyn/'), ('Borders through time: the USSR, China, France and more', '/atlas/borders/'), ('Narrow places: Hormuz, Malacca, Suez, Panama and who controls them', '/atlas/narrows/'), ('The map of capital: the 500 biggest US companies', '/spectre/capital/'), ('Chokepoints: where a strike ripples furthest', '/spectre/chokepoints/'), ('The class struggle monitor: strikes, unions, wages', '/spectre/strikes/'), ('Recursion: the world planned by its parts', '/plan/#world'), ('Translators\' choices: how Marx and Engels were put into English', '/archive/translation/'), ('Can a plan scale to billions? Test it', '/plan/#scale'), ('The galaxy: every paragraph by meaning', '/archive/galaxy/'), ('Posters', '/#posters'), ('The world revolution, imagined', '/atlas/#revolution'), ('German originals of Marx and Engels', WK_URL)]:
         out.append({'t': t, 's': '', 'y': '', 'u': u, 'c': RED, 'g': 'Pages'})
     for t, s, u in [('Invariance theme', 'Setting', '#do-theme-one'),
                     ('High contrast theme', 'Setting', '#do-theme-contrast'), ('Display and language', 'Setting', '#do-settings')] + \
@@ -1908,7 +1908,7 @@ def build_search_index(authors, works, nm=None):
 
 
 def build_sitemap(authors, works, cols, ws=(), nm=None):
-    urls = ['/', '/archive/translation/', '/archive/', '/atlas/', '/dispatches/', '/analysis/', '/act/', '/about/', '/app/', '/calculators/', '/safety/', '/uprisings/', '/uprisings/paris-commune-1871/', '/uprisings/october-1917/', '/uprisings/german-revolution-1918/', '/uprisings/turin-1920/', '/uprisings/hungary-1919/', '/uprisings/shanghai-1927/', '/uprisings/barcelona-1937/', '/uprisings/hungary-1956/', '/plan/', '/archive/galaxy/', '/atlas/borders/', '/spectre/capital/', '/spectre/chokepoints/', '/spectre/strikes/']
+    urls = ['/', '/archive/translation/', '/archive/', '/atlas/', '/atlas/narrows/', '/dispatches/', '/analysis/', '/act/', '/about/', '/app/', '/calculators/', '/safety/', '/uprisings/', '/uprisings/paris-commune-1871/', '/uprisings/october-1917/', '/uprisings/german-revolution-1918/', '/uprisings/turin-1920/', '/uprisings/hungary-1919/', '/uprisings/shanghai-1927/', '/uprisings/barcelona-1937/', '/uprisings/hungary-1956/', '/plan/', '/archive/galaxy/', '/atlas/borders/', '/spectre/capital/', '/spectre/chokepoints/', '/spectre/strikes/']
     urls += [a['url'] for a in authors]
     urls += [a['url'] + 'works/' for a in authors if a.get('bib')]
     urls += [w['path'] for w in sorted(works.values(), key=lambda w: w['id']) if w['kind'] == 'hosted']
@@ -4901,6 +4901,11 @@ ARCADE_LONG = {
 }
 
 
+def build_narrows_page():
+    import narrows_page
+    narrows_page.build(page, dm, ABOUT_CSS, _v)
+
+
 def build_borders_page():
     import borders_page
     borders_page.build_borders(page, dm, ABOUT_CSS, _v)
@@ -5376,7 +5381,7 @@ def build_atlas(items):
     <p class="dk-kick" style="color: #F2C14E">{dm('#F2C14E')}II · Atlas{dm('#F2C14E')}</p>
     <h1 class="dk-h1">Atlas</h1>
     <p class="dk-lede">The movement on a globe, from the revolutions of 1776 and 1789 to the states that ruled in its name. There are {n['event']} events on it, {n['party']} parties, {n['person']} people, {n['war']} wars and {n['terr']} territories.</p>
-    <p><a class="dk-btn alt" href="/atlas/borders/">New: borders through time →</a></p>
+    <p><a class="dk-btn alt" href="/atlas/borders/">Borders through time →</a> <a class="dk-btn alt" href="/atlas/narrows/">Narrow places →</a></p>
   </section>
   <section class="dk-sec" data-atlas>
     <div class="at-tools">
@@ -5614,7 +5619,7 @@ def main():
     print(f'  calendar: {build_calendar()} days')
     build_embed()
     build_title_index(works, byslug)
-    build_calculators(); build_safety(); build_press_share(); build_galaxy_page(); build_drone_page(); build_cybersyn_page(); build_borders_page(); build_spectre_pages(); add_theory_boxes()
+    build_calculators(); build_safety(); build_press_share(); build_galaxy_page(); build_drone_page(); build_cybersyn_page(); build_borders_page(); build_narrows_page(); build_spectre_pages(); add_theory_boxes()
     print(f'  share list: {build_share_list(works, nm)} texts; uprisings: {build_uprisings()}')
     print(f'  search index: {build_search_index(authors, works, nm)} entries')
     n = build_sitemap(authors, works, cols, ws, nm)
