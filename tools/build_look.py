@@ -78,9 +78,11 @@ def picture(name, first=True):
 
 
 def word(t):
-    """a heading that knows how long its longest word is, so that it can be set as wide as the page"""
-    return f'style="--n:{max(len(w) for w in t.split())}"'
+    """a heading that knows how wide its longest word is in the headline font, so that it can be set as wide as the page. The unit is one Monogrid letter, .556 em"""
+    return f'style="--n:{max(sum(ORBIT.get(c, 600) for c in w) for w in t.split()) / 556:.2f}"'
 
+
+ORBIT = json.loads((ROOT / 'tools/fonts/orbit/widths.json').read_text(encoding='utf-8'))
 
 def own_words(face):
     """the name of the file with a writer's own words, if there is one (one_data), from the address of their portrait"""

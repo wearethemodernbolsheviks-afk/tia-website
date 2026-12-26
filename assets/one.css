@@ -1310,6 +1310,29 @@ html[data-one]:root .dk-pal-r a:is([aria-selected=true], .on, :hover) > * {
     animation: none !important;
   }
 }
+@font-face {
+  font-family: "Invariance Orbit";
+  src: url(/assets/fonts/InvarianceOrbit.woff2?v=1) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+html[data-one]:root:not([data-font=plain]) {
+  --head:
+    "Invariance Orbit",
+    Monogrid,
+    ui-monospace,
+    monospace;
+}
+html[data-one]:not([data-font=plain]) body :is(h1, h2, .dk-h1, .rd-h1, .hm-h1, .au-h1, .nt-h):not(article *, .text *, .nt-names *) {
+  font-family: var(--head) !important;
+  -webkit-text-stroke: 0 !important;
+}
+html[data-one]:not([data-font=plain]) body .nt-has h1 {
+  font-weight: 500 !important;
+}
+html[data-one]:not([data-font=plain]) body :is(h2, .nt-h):not(article *, .text *, .nt-names *, .nt-foot *) {
+  font-weight: 500 !important;
+}
 html[data-one]:root {
   --ground: #070102;
   --on: #FFE9E4;
@@ -1684,8 +1707,9 @@ html[data-one]:root .nt-first .nt-foot {
 }
 html[data-one]:root .nt-first .nt-foot h1 {
   white-space: normal;
-  font-size: min(calc((100vw - 2 * var(--pad)) / (.556 * 10)), 40vh) !important;
-  line-height: .86 !important;
+  font-size: min(calc((100vw - 2 * var(--pad)) / (.556 * var(--n, 13))), 40vh) !important;
+  line-height: .92 !important;
+  font-weight: 600 !important;
   padding: 0;
   margin: 0 0 0 -.03em !important;
 }
@@ -1836,7 +1860,7 @@ html[data-one]:root .nt-has {
 }
 html[data-one]:root .nt-has h1 {
   color: var(--word) !important;
-  font-size: clamp(38px, 7.4vw, 136px) !important;
+  font-size: clamp(34px, 6vw, 112px) !important;
   -webkit-text-stroke: 0;
   clip-path: inset(100% -5% -30% -5%);
 }
@@ -1854,7 +1878,7 @@ html[data-one]:root body:is([data-door=map], [data-door=analyse], [data-door=bui
   min-height: min(74vh, 660px);
 }
 html[data-one]:root body:is([data-door=map], [data-door=analyse], [data-door=build]) .nt-has h1 {
-  font-size: clamp(36px, 6.2vw, 116px) !important;
+  font-size: clamp(32px, 5.2vw, 98px) !important;
 }
 html[data-one]:root .nt-has :is(p, b, em, strong, span, li, small, h2, h3, h4, dt, dd, label, th, td, i, div, figcaption, q):not(.nt-pic *, button *, .dk-btn, .dk-btn *, .btn *, .chip *, .ar-tab *, .rd-act *, h1 *) {
   color: var(--on) !important;
@@ -1944,7 +1968,7 @@ html[data-one]:root .rd-top.nt-has > .nt-pic {
   grid-area: auto !important;
 }
 html[data-one]:root .rd-top.nt-has h1 {
-  font-size: clamp(34px, 6vw, 112px) !important;
+  font-size: clamp(30px, 4.9vw, 92px) !important;
   mix-blend-mode: multiply;
 }
 html[data-one]:root .rd-top.nt-has .rd-by,
@@ -2015,7 +2039,7 @@ html[data-one]:root[data-read=paper] body:has(.rd-top) .rd-side :is(.t, small, .
     margin-top: 24px;
   }
   html[data-one]:root .nt-first .nt-foot h1 {
-    font-size: calc((100vw - 2 * var(--pad)) / 5.56) !important;
+    font-size: calc((100vw - 2 * var(--pad)) / (.556 * var(--n, 13))) !important;
   }
   html[data-one]:root .nt-list b,
   html[data-one]:root .nt-home .nt-list b {
@@ -2072,11 +2096,11 @@ html[data-one]:root[data-read=paper] body:has(.rd-top) .rd-side :is(.t, small, .
   }
   html[data-one]:root .nt-has {
     min-height: 74svh;
-    padding-top: calc(var(--bar) + 44svh) !important;
+    padding-top: calc(var(--bar) + 47svh) !important;
     padding-bottom: 104px !important;
   }
   html[data-one]:root .nt-has h1 {
-    font-size: clamp(32px, 11vw, 60px) !important;
+    font-size: clamp(26px, 8.4vw, 50px) !important;
   }
 }
 @media (prefers-reduced-motion: reduce) {
