@@ -1,16 +1,15 @@
-"""Capital in motion, chapter 10: the working day (/capital/the-working-day/). Imported by build_archive.py, after the readers are built.
-The day is 4,320 dots that rearrange as the argument goes on (assets/capital-day.js). Every quotation is looked up in the archive's own text of the chapter
-when the page is built, and the build stops if a word is different. The whole chapter, German beside English, goes to assets/capital/10.json (tools/align.py pairs the paragraphs)."""
-import html
-import json
+"""Capital in motion, chapter 10: the working day (/capital/the-working-day/). Scenes: tools/capital/10.js. Shared parts: capital_motion.py."""
 import re
-from pathlib import Path
-import align
-ROOT = Path(__file__).resolve().parents[1]
-esc = html.escape
-EN_P, DE_P = '/archive/marx/capital-volume-one/', '/archive/werke/23-000/'
+from capital_motion import R, I, D, M, esc, find
+NUM, SLUG, TITLE = 10, 'the-working-day', 'The working day'
+ALT = 'Dots that make up a day and rearrange as you read. Each step describes what they show.'
+LEDE = 'This is the chapter where Marx puts down the arithmetic and lets a nine-year-old speak. Scroll, and one day of 1,440 minutes will follow the argument. The whole chapter is underneath, German beside English.'
+DESC = 'Chapter 10 of Marx’s Capital in moving pictures: the boyar’s land, the stolen minutes, the witnesses, the fight for the ten-hour day, and the same fight now. With the whole chapter in English and German.'
 SECT = [('The limits of the working day', 'Die Grenzen des Arbeitstags'), ('The greed for surplus labour', 'Der Heißhunger nach Mehrarbeit'), ('Industries without legal limits', 'Englische Industriezweige ohne legale Schranke'), ('Day and night work', 'Tag- und Nachtarbeit'),
         ('Laws to make the day longer', 'Zwangsgesetze zur Verlängerung'), ('The Factory Acts, 1833 to 1864', 'Die englische Fabrikgesetzgebung'), ('What it did to other countries', 'Rückwirkung auf andre Länder')]
+
+EN_HEADS = [r'SECTION %d:' % i for i in range(1, 8)]
+DE_HEADS = [r'1\. Die Grenz', r'2\. Der Heiß', r'3\. Englische I', r'4\. Tag- und', r'5\. Der Kampf', r'6\. Der Kampf', r'7\. Der Kampf']
 
 # ---------------------------------------------------------------- the witnesses: id, name, who, hours worked in one go, first hour on the clock (None: the text gives no hour, so the ring counts from zero), quote, what the text says
 PEOPLE = [
@@ -40,56 +39,25 @@ LOST = [
     ('daß in der Tat sein Sauger nicht losläßt', 'that in fact the vampire will not lose its hold on him', 'Here it’s the English that is stronger. Marx only wrote “his sucker”. The vampire is from the start of the chapter, and the translators bring it back for the end.'),
 ]
 
-CSS = """
-.wd { position: relative; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(320px, 430px); gap: 0 48px; align-items: start; }
-.wd-view { position: sticky; top: 64px; height: calc(100vh - 84px); min-height: 420px; } .wd-view canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.wd-key { position: absolute; left: 0; bottom: 4px; margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 20px; font: 400 15px/1.3 var(--mono); color: #B9B09E; } .wd-key i { display: inline-block; width: 11px; height: 11px; margin-right: 8px; background: var(--wk) !important; }
-.wd-step { min-height: 96vh; display: flex; flex-direction: column; justify-content: center; padding: 40px 0; box-sizing: border-box; } .wd-step:last-child { min-height: 110vh; }
-.wd-step h2 { margin: 0 0 16px !important; font-size: clamp(26px, 2.5vw, 40px) !important; line-height: 1.08 !important; color: #F1E7D2 !important; } .wd-step p { margin: 0 0 14px; font-size: 18px; line-height: 1.58; color: #F1E7D2; }
-.wd blockquote, .wd-lost blockquote { margin: 4px 0 18px; padding: 0 0 0 16px; border-left: 2px solid #FF3038; } .wd blockquote p { margin: 0 0 6px; color: #F1E7D2; } .wd blockquote a { font-size: 15px; color: #B9B09E; }
-.wd .n { font-size: 15.5px; color: #B9B09E; } .wd b.r { font-weight: 400; color: #FF5A55; } .wd b.i { font-weight: 400; color: #FFFFFF; }
-.wd-b { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 16px; } .wd button, .wd-read button, .wd-read select { font: 400 16px/1.25 var(--mono); color: #F1E7D2; background: #0D1012; border: 1px solid rgba(241,231,210,.42); min-height: 44px; padding: 8px 13px; cursor: pointer; } .wd button:hover, .wd-read button:hover, .wd [aria-pressed="true"], .wd-read [aria-pressed="true"] { background: #F1E7D2; color: #040607; }
-.wd label { display: block; margin: 0 0 12px; font-size: 16px; color: #F1E7D2; } .wd label output { color: #FF5A55; } .wd input[type="range"] { display: block; width: 100%; height: 44px; margin: 0; accent-color: #FF3038; cursor: pointer; }
-.wd-out { min-height: 3.2em; } .wd-w h3 { margin: 0; font: 400 21px/1.25 var(--mono); color: #FF5A55; } .wd-w > p:first-of-type { color: #B9B09E; font-size: 16px; margin-bottom: 12px; } .wd-ws { min-height: 21em; }
-.wd-now { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 40px; } .wd-now > div { border-top: 1px solid rgba(241,231,210,.3); padding-top: 14px; } .wd-now h3 { margin: 0 0 8px !important; font: 500 clamp(26px, 2.6vw, 40px)/1.05 var(--display, "Invariance Orbit", Monogrid, monospace) !important; color: #FF3038 !important; } .wd-now p { margin: 0 0 8px; font-size: 17px; line-height: 1.55; } .wd-now small { display: block; font-size: 14.5px; line-height: 1.5; color: #B9B09E; } .wd-now small a { color: inherit; }
-.wd-lost > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.25fr); gap: 10px 36px; border-top: 1px solid rgba(241,231,210,.3); padding: 18px 0; } .wd-lost p { margin: 0; font-size: 17px; line-height: 1.55; } .wd-lost p:first-child { color: #F1E7D2; font-size: 20px; } .wd-lost p:nth-child(2) { color: #FF5A55; font-size: 20px; }
-.wd-read { scroll-margin-top: 80px; } .wd-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 22px; } .wd-bar select { flex: 1; min-width: 220px; max-width: 420px; } .wd-rows h3 { margin: 34px 0 14px; font: 400 21px/1.3 var(--mono); color: #FF5A55; }
-.wd-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 44px; padding: 8px 0; } .wd-row p { margin: 0 0 12px; font-size: 17px; line-height: 1.62; } .wd-row > div:last-child p { color: #CFC4AF; } .wd-rows.en .wd-row, .wd-rows.de .wd-row { grid-template-columns: minmax(0, 78ch); } .wd-rows.en .wd-row > div:last-child, .wd-rows.de .wd-row > div:first-child { display: none; } .wd-rows.de .wd-row > div:last-child p { color: #F1E7D2; }
-.wd-txt p { max-width: 74ch; font-size: 17px; line-height: 1.6; }
-@media (max-width: 980px) { .wd { grid-template-columns: minmax(0, 1fr); } .wd-view { top: 0; height: 47vh; min-height: 0; z-index: 2; background: rgb(11, 8, 6) !important; margin: 0 calc(var(--pad, 20px) * -1); } .wd-key { left: var(--pad, 20px); right: var(--pad, 20px); font-size: 14px; gap: 2px 14px; } .wd-step { min-height: 92vh; justify-content: flex-start; padding: 26px 0 40px; } .wd-step p { font-size: 17px; } .wd-now { grid-template-columns: minmax(0, 1fr); } .wd-lost > div { grid-template-columns: minmax(0, 1fr); } }
-@media (min-width: 621px) and (max-width: 980px) { .wd-now { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 760px) { .wd-row { grid-template-columns: minmax(0, 1fr); border-top: 1px solid rgba(241,231,210,.18); padding-top: 14px; } }
-"""
 
 
-def build(page, dm, ABOUT_CSS, _v):
-    en = align.paragraphs(EN_P); a = next(i for i, (p, t) in enumerate(en) if t.startswith('CHAPTER TEN')); b = next(i for i, (p, t) in enumerate(en) if i > a and t.startswith('[1]')); en = en[a:b]
-    de = align.paragraphs(DE_P); a = next(i for i, (p, t) in enumerate(de) if t.startswith('ACHTES KAPITEL')) + 1; b = next(i for i, (p, t) in enumerate(de) if i > a and t.startswith('(35)')); de = de[a:b]
-    clean = lambda t: re.sub(r'\s?\(\d{2,3}a?\)', '', t); de = [(p, clean(t)) for p, t in de]
-    en = en[:max(i for i, (p, t) in enumerate(en) if 'Magna Charta' in t) + 1]                                  # what follows are tables and verses from the notes
+def english(L):
+    a = find(L, lambda t: t.startswith('CHAPTER TEN')); b = find(L, lambda t: 'Magna Charta' in t, a); last = b
+    while b < len(L) and not L[b][1].startswith('[1]'):                                                          # what follows the last mention are tables and verses from the notes
+        if 'Magna Charta' in L[b][1]: last = b
+        b += 1
+    return L[a:last + 1]
 
-    def quote(*parts):
-        hit = [p for p, t in en if all(x in t for x in parts)]
-        assert hit, ('not in chapter 10', parts)
-        inner = lambda x: x.strip('“”').replace('“', '‘').replace('”', '’')                                 # quotation marks inside ours become single
-        return '<blockquote><p>“' + ' … '.join(esc(inner(x)) for x in parts) + f'”</p><a href="{EN_P}#{hit[0]}">Read it in place</a></blockquote>'
 
-    # ---- the whole chapter, side by side
-    es = [i for i, (p, t) in enumerate(en) if re.search(r'SECTION \d:', t[:60])] + [len(en)]; ds = [i for i, (p, t) in enumerate(de) if re.match(r'[1-7]\. (Die Grenz|Der Heiß|Englische I|Tag- und|Der Kampf)', t)] + [len(de)]
-    assert len(es) == len(ds) == 8, (es, ds); rows = []; np = 0
-    for s in range(7):
-        e, d = en[es[s] + 1:es[s + 1]], de[ds[s] + 1:ds[s + 1]]; out = []
-        for I, J in align.align_work(e, d): out.append([[list(e[i]) for i in I], [list(d[j]) for j in J]]); np += 1
-        rows.append(dict(en=SECT[s][0], de=SECT[s][1], rows=out))
-    (ROOT / 'assets/capital').mkdir(exist_ok=True); (ROOT / 'assets/capital/10.json').write_text(json.dumps(rows, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
-    ent, det = ' '.join(t for p, t in en), ' '.join(t for p, t in de)
-    for g, e, _ in LOST: assert g in det and e in ent, (g, e)
-    words = sum(len(t.split()) for p, t in en)
+def german(L):
+    a = find(L, lambda t: t.startswith('ACHTES KAPITEL')) + 1; return L[a:find(L, lambda t: t.startswith('(35)'), a)]
 
-    key = lambda *k: f' data-key="{esc(json.dumps(k), quote=True)}"'; R, I, D = '#FF3038', '#F1E7D2', '#4A4740'
+
+def steps(x):
+    quote = x.quote
     people = '<div class="wd-b" role="group" aria-label="Choose a witness">' + ''.join(f'<button type="button" data-who="{i}">{esc(n)}</button>' for i, n, *_ in PEOPLE) + '</div><div class="wd-ws" aria-live="polite">' + ''.join(
         f'<div class="wd-w" data-w="{i}" data-h="{h}" data-from="{"" if f is None else f}"><h3>{esc(n)}</h3><p>{esc(w)}</p>{quote(*q)}<p>{esc(t)}</p></div>' for i, n, w, h, f, q, t in PEOPLE) + '</div>'
-    S = [
+    return [
         ('dial', [('At work', R), ('The rest of the day', D)], 'How long is a day’s work?', f"""<p>A day is easy. It’s one turn of the earth, and here it is as a dial, midnight at the top. Each line of dots across the ring is three minutes. The white hand is the time where you are.</p>
           <p>A day’s work is harder. It has to be long enough to make what the worker lives on, and it has to stop before the worker drops. In between there’s a lot of room, and this chapter is about who gets to fill it.</p>
           <p><b class="r">The red part</b> is the day English factory law allowed when Marx was writing: six in the morning to six at night, meals included.</p>"""),
@@ -126,24 +94,9 @@ def build(page, dm, ABOUT_CSS, _v):
           <label>Minutes a day nobody pays me for <output data-o="un">20</output><input type="range" id="wd-un" min="0" max="180" step="5" value="20"></label><label>Minutes there and back <output data-o="way">60</output><input type="range" id="wd-way" min="0" max="240" step="5" value="60"></label>
           <p class="wd-out" id="wd-you" aria-live="polite"></p><p class="n">This uses the inspectors’ sum: five days a week, fifty weeks a year. Nothing you put in leaves this page.</p>"""),
     ]
-    steps = ''.join(f'<section class="wd-step" id="s-{i}" data-s="{i}"{key(*k)}><h2>{t}</h2>{h}</section>' for i, k, t, h in S)
-    now = ''.join(f'<div><h3>{esc(n)}</h3><p>{esc(t)}</p><small>' + '; '.join(f'<a href="{u}">{esc(s)}</a>' for s, u in src) + '</small></div>' for n, t, src in NOW)
-    lost = ''.join(f'<div><p lang="de">{esc(g)}</p><p>{esc(e if not e.isupper() else e.capitalize())}</p><p>{esc(t)}</p></div>' for g, e, t in LOST)
-    opts = ''.join(f'<option value="{i}">{i + 1}. {esc(e)}</option>' for i, (e, d) in enumerate(SECT))
-    body = f"""<div class="dk-main">
-  <section class="dk-hero ab-wrap"><p class="dk-kick" style="color: #F2C14E">{dm('#F2C14E')}Capital in motion · Chapter 10{dm('#F2C14E')}</p><h1 class="dk-h1">The working day</h1>
-    <p class="dk-lede">This is the chapter where Marx puts down the arithmetic and lets a nine-year-old speak. Scroll, and one day of 1,440 minutes will follow the argument. The whole chapter is underneath, German beside English.</p>
-    <p><a class="dk-btn alt" href="#read">Go straight to the text →</a></p></section>
-  <section class="dk-sec ab-wrap"><div class="wd" id="wd"><div class="wd-view"><canvas id="wd-cv" role="img" aria-label="Dots that make up a day and rearrange as you read. Each step describes what they show."></canvas><ul class="wd-key" id="wd-key" aria-hidden="true"></ul></div><div class="wd-steps">{steps}</div></div></section>
-  <section class="dk-sec ab-wrap"><div class="dk-sh"><h2>The same fight now</h2></div><div class="wd-now">{now}</div></section>
-  <section class="dk-sec ab-wrap"><div class="dk-sh"><h2>What happened in translation</h2></div><div class="wd-lost">{lost}</div></section>
-  <section class="dk-sec ab-wrap wd-read" id="read" data-src="/assets/capital/10.json?v={_v('assets/capital/10.json')}"><div class="dk-sh"><h2>The whole chapter</h2></div>
-    <div class="wd-bar"><select id="wd-sec" aria-label="Section">{opts}</select><button type="button" data-lang="both" aria-pressed="true">Both</button><button type="button" data-lang="en" aria-pressed="false">English</button><button type="button" data-lang="de" aria-pressed="false">Deutsch</button></div>
-    <div class="wd-rows" id="wd-rows"><p>The text loads when you get here. You can also read it <a href="{EN_P}#{en[0][0]}">in English</a> or <a href="{DE_P}#{de[0][0]}">in German</a> in the archive.</p></div></section>
-  <section class="dk-sec ab-wrap"><div class="dk-sh"><h2>About this version</h2></div><div class="wd-txt">
-    <p>In German this is chapter 8. The English edition of 1887 numbers the chapters differently. The translation is that one, by Samuel Moore and Edward Aveling, and every quotation on this page is checked against it word for word when the page is made. Marx’s own notes, more than 160 of them, are in <a href="{EN_P}#{en[0][0]}">the archive’s copy</a>.</p>
+
+
+def about(link):
+    return f"""<p>In German this is chapter 8. The English edition of 1887 numbers the chapters differently. The translation is that one, by Samuel Moore and Edward Aveling, and every quotation on this page is checked against it word for word when the page is made. Marx’s own notes, more than 160 of them, are in <a href="{link}">the archive’s copy</a>.</p>
     <p>The hours come from the chapter. Where Marx doesn’t say when somebody started, the ring counts from zero and shows no clock. The figures for today come from the sources beside them and were looked up in December 2026.</p>
-    <p>To go on: <a href="/models/working-day/">the two ways to get more out of a day</a>, <a href="/calculators/">what your own day is worth</a>, and <a href="/spectre/strikes/">who’s on strike</a>.</p></div></section>
-</div>"""
-    out = page('The working day · Capital, chapter 10 · TIA', 'Chapter 10 of Marx’s Capital in moving pictures: the boyar’s land, the stolen minutes, the witnesses, the fight for the ten-hour day, and the same fight now. With the whole chapter in English and German.', '/capital/the-working-day/', body, css=ABOUT_CSS + CSS, script=False, active='Archive', scripts=f'<script src="/assets/capital-day.js?v={_v("assets/capital-day.js")}" defer></script>\n')
-    d = ROOT / 'capital/the-working-day'; d.mkdir(parents=True, exist_ok=True); (d / 'index.html').write_text(out, encoding='utf-8'); return len(S), np, words
+    <p>To go on: <a href="/models/working-day/">the two ways to get more out of a day</a>, <a href="/calculators/">what your own day is worth</a>, and <a href="/spectre/strikes/">who’s on strike</a>.</p>"""

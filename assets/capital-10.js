@@ -1,5 +1,5 @@
-/* Capital, chapter 10. One day is 4,320 dots, three for every minute. Each step of the page is an arrangement of the same dots; they travel from one to the next.
-   Words, sums and sources: tools/capital_day_page.py. The full text: assets/capital/10.json, loaded when the reader gets to it. */
+/* Capital in motion. The engine: 4,320 dots that travel from one arrangement to the next as the page is read. The build joins head.js, one chapter and tail.js (tools/capital/)
+   into assets/capital-NN.js. A chapter gives SC, a function for every step, and init(). Words, sums and sources are in tools/capital_NN.py. */
 (function () {
   'use strict';
   var root = document.getElementById('wd'), cv = document.getElementById('wd-cv'); if (!root || !cv) return;
@@ -10,6 +10,7 @@
   function hash(i) { var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
   for (var i = 0; i < N; i++) { K[i] = 2.6 + 4.2 * hash(i); P[i] = hash(i + 9999); }
   function put(i, x, y, c, s) { TX[i] = x; TY[i] = y; TC[i * 3] = c[0]; TC[i * 3 + 1] = c[1]; TC[i * 3 + 2] = c[2]; TS[i] = s; }
+  function jump(i) { X[i] = TX[i]; Y[i] = TY[i]; }                                                    // for dots that flow: no travelling back to the start
   function paint(i, c) { TC[i * 3] = c[0]; TC[i * 3 + 1] = c[1]; TC[i * 3 + 2] = c[2]; }
   function txt(s, x, y, a, c, f) { g.font = (f || (small ? 14 : 16)) + 'px Monogrid, monospace'; g.textAlign = a || 'center'; g.textBaseline = 'middle'; g.fillStyle = c || '#B9B09E'; g.fillText(s, x, y); }
   function hrs(h) { var f = h % 1, w = Math.floor(h); return (w ? w : f ? '' : '0') + (f === .5 ? '½' : f === .25 ? '¼' : f === .75 ? '¾' : ''); }
@@ -27,6 +28,7 @@
   function big(a, b) { var o = geo(); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#F1E7D2'; g.font = '500 ' + Math.round(o.R * .27) + 'px "Invariance Orbit", Monogrid, monospace'; g.fillText(a, o.x, o.y - o.R * .03); if (b) txt(b, o.x, o.y + o.R * .2, 'center', '#B9B09E'); }
   function within(h, a, b) { a = (a + 24) % 24; b = (b + 24) % 24; return a <= b ? h >= a && h < b : h >= a || h < b; }
 
+  /* ================ chapter 10, the working day. Three dots for every minute. */
   /* ---------- the line: 5 dots across for every hour, 36 deep */
   var day = 12;
   function line(h) { var u = W * (small ? .9 : .9) / 146, x0 = (W - u * 145) / 2, y0 = H * .46 - u * 18; for (var i = 0; i < N; i++) { var c = Math.floor(i / 36), r = i % 36, hr = (c + .5) / 5; put(i, x0 + (c + Math.floor(c / 5) * 1.05) * u, y0 + r * u, hr < 6 ? IV : hr < h ? RED : DIM, Math.max(1.4, u * .66)); }
@@ -71,19 +73,6 @@
   function week(mix) { var u = Math.min(W * .94 / 172, (H - 90) / 34), gap = 4, mid = mix ? 0 : 8, tot = 6 * 24 + 5 * gap + mid, x0 = (W - u * (tot - 1)) / 2, y0 = (H - 40 - u * 29) / 2, i; for (i = 0; i < N; i++) { var red = i >= 2160, d, c, r; if (mix) { var j = red ? i - 2160 : i, k = j * 2 % 720; d = Math.floor(j / 360); r = Math.floor(k / 24); c = k % 24 + ((r + (red ? 1 : 0)) % 2); } else { d = Math.floor(i / 720); c = i % 720 % 24; r = Math.floor(i % 720 / 24); } put(i, x0 + (d * (24 + gap) + (d > 2 ? mid : 0) + c) * u, y0 + r * u, red ? RED : IV, Math.max(1.3, u * .72)); }
     over = function () { var y = y0 + 30 * u + 14; if (mix) ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].forEach(function (n, d) { txt(n, x0 + (d * 28 + 12) * u, y); }); else { txt('three days on his own land', x0 + 40 * u, y, 'center', '#F1E7D2', small ? 12 : 16); txt('three on the lord’s', x0 + (132) * u, y, 'center', '#FF5A55', small ? 12 : 16); } }; }
 
-  function show(id) { if (!SC[id]) return; tick = null; over = null; var e = $('#s-' + id); if (id !== cur) { cur = id; key.innerHTML = JSON.parse(e.dataset.key).map(function (k) { return '<li><i style="--wk: ' + k[1] + '"></i>' + k[0] + '</li>'; }).join(''); } SC[id](); if (first || still) { X.set(TX); Y.set(TY); C.set(TC); S.set(TS); first = false; } moving = true; }
-  function size() { var q = cv.getBoundingClientRect(); if (!q.width) return; dpr = Math.min(2, devicePixelRatio || 1); W = q.width; H = q.height; small = W < 620; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); img = g.createImageData(cv.width, cv.height); buf = new Uint32Array(img.data.buffer); first = first || !X[0]; if (cur) { show(cur); X.set(TX); Y.set(TY); C.set(TC); S.set(TS); } }
-  function frame(t) {
-    requestAnimationFrame(frame); var dt = Math.min(.05, last ? (t - last) / 1000 : .016); last = t; if (!cur || !buf || !seen || document.hidden) return; var live = tick ? tick(t) : false; if (!moving && !live) return;
-    var far = 0, w = cv.width, h = cv.height; buf.fill(0);
-    for (var i = 0; i < N; i++) {
-      var k = 1 - Math.exp(-dt * K[i]), kc = 1 - Math.exp(-dt * (K[i] + 2)), dx = TX[i] - X[i], dy = TY[i] - Y[i], m = Math.abs(dx) + Math.abs(dy), b = i * 3; if (m > 26) { var z = Math.min(.55, m / 900); X[i] += (dx - dy * z * (P[i] - .3)) * k; Y[i] += (dy + dx * z * (P[i] - .3)) * k; } else { X[i] += dx * k; Y[i] += dy * k; }
-      C[b] += (TC[b] - C[b]) * kc; C[b + 1] += (TC[b + 1] - C[b + 1]) * kc; C[b + 2] += (TC[b + 2] - C[b + 2]) * kc; S[i] += (TS[i] - S[i]) * kc; far = Math.max(far, m, Math.abs(TC[b] - C[b]) * .1, Math.abs(TS[i] - S[i]));
-      var s = S[i] * dpr; if (s < .6) continue; var q = Math.max(1, Math.round(s)), px = Math.round(X[i] * dpr - q / 2), py = Math.round(Y[i] * dpr - q / 2), col = 0xff000000 | C[b + 2] << 16 | C[b + 1] << 8 | C[b]; if (px < 0 || py < 0 || px + q > w || py + q > h) continue; for (var y = 0; y < q; y++) { var o = (py + y) * w + px; for (var x = 0; x < q; x++) buf[o + x] = col; }
-    }
-    g.setTransform(1, 0, 0, 1, 0, 0); g.putImageData(img, 0, 0); g.setTransform(dpr, 0, 0, dpr, 0, 0); if (over) over(); moving = far > .12;
-  }
-
   /* ---------- hands */
   var rate = $('#wd-rate'), hs = $('#wd-hours');
   function setDay(h) { day = h; hs.value = h; $('[data-o="hours"]').textContent = hrs(h); var s = h - 6, p = Math.round(s / 6 * 100); rate.textContent = s ? '6 hours for you, ' + hrs(s) + ' for the owner. Marx calls that a rate of surplus value of ' + p + '%.' : '6 hours for you and none for the owner. He won’t open the mill for that.'; $$('[data-h]', $('#s-line')).forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.h === h); }); if (cur === 'line') show('line'); }
@@ -97,17 +86,33 @@
   function yours() { ['start', 'end', 'un', 'way'].forEach(function (k) { var v = +$('#wd-' + k).value; you[k] = v; $('[data-o="' + k + '"]').textContent = k === 'start' || k === 'end' ? hhmm(v) : v; }); var len = (you.end - you.start + 24) % 24, d = len ? you.un * 250 / 60 / len : 0; $('#wd-you').textContent = !len ? 'Start and stop are the same, so the ring is empty.' : (you.un ? 'The unpaid minutes add up to ' + (d < 10 ? Math.round(d * 10) / 10 : Math.round(d)) + ' of your working days a year. ' : '') + (you.way ? 'With the way there and back, work takes ' + hrs(Math.round((len + you.way / 60) * 4) / 4) + ' hours of each day.' : ''); if (cur === 'yours') show('yours'); }
   ['start', 'end', 'un', 'way'].forEach(function (k) { $('#wd-' + k).addEventListener('input', yours); });
 
+  function init() { setDay(12); pick('wood'); yours(); }
+  var API = { pick: pick, row: row, shred: shred, count: count };
+  /* ================ the engine again */
+  function show(id) { if (!SC[id]) return; tick = null; over = null; var e = $('#s-' + id); if (id !== cur) { cur = id; key.innerHTML = JSON.parse(e.dataset.key).map(function (k) { return '<li><i style="--wk: ' + k[1] + '"></i>' + k[0] + '</li>'; }).join(''); } SC[id](); if (first || still) { X.set(TX); Y.set(TY); C.set(TC); S.set(TS); first = false; } moving = true; }
+  function size() { var q = cv.getBoundingClientRect(); if (!q.width) return; dpr = Math.min(2, devicePixelRatio || 1); W = q.width; H = q.height; small = W < 620; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); img = g.createImageData(cv.width, cv.height); buf = new Uint32Array(img.data.buffer); first = first || !X[0]; if (cur) { show(cur); X.set(TX); Y.set(TY); C.set(TC); S.set(TS); } }
+  function frame(t) {
+    requestAnimationFrame(frame); var dt = Math.min(.05, last ? (t - last) / 1000 : .016); last = t; if (!cur || !buf || !seen || document.hidden) return; var live = tick ? tick(t) : false; if (!moving && !live) return;
+    var far = 0, w = cv.width, h = cv.height; buf.fill(0);
+    for (var i = 0; i < N; i++) {
+      var k = 1 - Math.exp(-dt * K[i]), kc = 1 - Math.exp(-dt * (K[i] + 2)), dx = TX[i] - X[i], dy = TY[i] - Y[i], m = Math.abs(dx) + Math.abs(dy), b = i * 3; if (m > 26) { var z = Math.min(.55, m / 900); X[i] += (dx - dy * z * (P[i] - .3)) * k; Y[i] += (dy + dx * z * (P[i] - .3)) * k; } else { X[i] += dx * k; Y[i] += dy * k; }
+      C[b] += (TC[b] - C[b]) * kc; C[b + 1] += (TC[b + 1] - C[b + 1]) * kc; C[b + 2] += (TC[b + 2] - C[b + 2]) * kc; S[i] += (TS[i] - S[i]) * kc; far = Math.max(far, m, Math.abs(TC[b] - C[b]) * .1, Math.abs(TS[i] - S[i]));
+      var s = S[i] * dpr; if (s < .6) continue; var q = Math.max(1, Math.round(s)), px = Math.round(X[i] * dpr - q / 2), py = Math.round(Y[i] * dpr - q / 2), col = 0xff000000 | C[b + 2] << 16 | C[b + 1] << 8 | C[b]; if (px < 0 || py < 0 || px + q > w || py + q > h) continue; for (var y = 0; y < q; y++) { var o = (py + y) * w + px; for (var x = 0; x < q; x++) buf[o + x] = col; }
+    }
+    g.setTransform(1, 0, 0, 1, 0, 0); g.putImageData(img, 0, 0); g.setTransform(dpr, 0, 0, dpr, 0, 0); if (over) over(); moving = far > .12;
+  }
+
   /* ---------- the text */
   var read = $('#read'), out = $('#wd-rows'), sel = $('#wd-sec'), T = null, asked = false;
   function para(l, u) { return l.map(function (p) { var e = document.createElement('p'); e.textContent = p[1]; return e; }); }
-  function chapter(n) { out.textContent = ''; var s = T[n], h = document.createElement('h3'); h.textContent = (n + 1) + '. ' + s.en; out.append(h); s.rows.forEach(function (r) { var d = document.createElement('div'), a = document.createElement('div'), b = document.createElement('div'); d.className = 'wd-row'; b.lang = 'de'; a.append.apply(a, para(r[0])); b.append.apply(b, para(r[1])); d.append(a, b); out.append(d); }); if (n < 6) { var nx = document.createElement('button'); nx.type = 'button'; nx.textContent = 'Next: ' + T[n + 1].en + ' →'; nx.addEventListener('click', function () { sel.value = n + 1; chapter(n + 1); read.scrollIntoView({ behavior: still ? 'auto' : 'smooth' }); }); out.append(nx); } }
+  function chapter(n) { out.textContent = ''; var s = T[n], h = document.createElement('h3'); h.textContent = (n + 1) + '. ' + s.en; out.append(h); s.rows.forEach(function (r) { var d = document.createElement('div'), a = document.createElement('div'), b = document.createElement('div'); d.className = 'wd-row'; b.lang = 'de'; a.append.apply(a, para(r[0])); b.append.apply(b, para(r[1])); d.append(a, b); out.append(d); }); if (n < T.length - 1) { var nx = document.createElement('button'); nx.type = 'button'; nx.textContent = 'Next: ' + T[n + 1].en + ' →'; nx.addEventListener('click', function () { sel.value = n + 1; chapter(n + 1); read.scrollIntoView({ behavior: still ? 'auto' : 'smooth' }); }); out.append(nx); } }
   function load() { if (asked) return; asked = true; fetch(read.dataset.src).then(function (r) { return r.json(); }).then(function (d) { T = d; chapter(+sel.value); }).catch(function () { asked = false; }); }
   sel.addEventListener('change', function () { if (T) chapter(+sel.value); else load(); }); $$('[data-lang]').forEach(function (b) { b.addEventListener('click', function () { out.className = 'wd-rows ' + (b.dataset.lang === 'both' ? '' : b.dataset.lang); $$('[data-lang]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); }); });
 
-  setDay(12); pick('wood'); yours(); size(); show('dial');
+  init(); size(); show($('.wd-step').dataset.s);
   var steps = $$('.wd-step'); function where() { var mid = innerHeight * (innerWidth <= 980 ? .66 : .5), id = steps[0].dataset.s; steps.forEach(function (s) { if (s.getBoundingClientRect().top < mid) id = s.dataset.s; }); if (id !== cur) show(id); }
   addEventListener('scroll', where, { passive: true }); where();
   if ('IntersectionObserver' in window) { new IntersectionObserver(function (e) { seen = e[0].isIntersecting; last = 0; moving = true; }).observe(cv); new IntersectionObserver(function (e) { if (e[0].isIntersecting) load(); }, { rootMargin: '900px' }).observe(read); } else load();
   if ('ResizeObserver' in window) new ResizeObserver(size).observe(cv); else addEventListener('resize', size); if (document.fonts) document.fonts.ready.then(function () { moving = true; });
-  requestAnimationFrame(frame); window.WD = { show: show, pick: pick, row: row, shred: shred, count: count, now: function () { return cur; } };
+  requestAnimationFrame(frame); window.WD = API; API.show = show; API.now = function () { return cur; };
 })();

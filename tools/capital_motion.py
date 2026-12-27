@@ -1,0 +1,116 @@
+"""Capital in motion (/capital/): what every chapter shares. A chapter is a module (capital_10.py, capital_15.py) with its words, figures and sources, and a file of scenes in tools/capital/.
+Every quotation is looked up in the archive's own text of the chapter when the page is built, and the build stops if a word is different.
+The whole chapter, German beside English, goes to assets/capital/NN.json (tools/align.py pairs the paragraphs)."""
+import html
+import json
+import re
+from pathlib import Path
+import align
+ROOT = Path(__file__).resolve().parents[1]
+esc = html.escape
+EN_P, DE_P = '/archive/marx/capital-volume-one/', '/archive/werke/23-000/'
+R, I, D, M = '#FF3038', '#F1E7D2', '#4A4740', '#8C8474'
+
+CSS = """
+.wd { position: relative; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(320px, 430px); gap: 0 48px; align-items: start; }
+.wd-view { position: sticky; top: 64px; height: calc(100vh - 84px); min-height: 420px; } .wd-view canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.wd-key { position: absolute; left: 0; bottom: 4px; margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 20px; font: 400 15px/1.3 var(--mono); color: #B9B09E; } .wd-key i { display: inline-block; width: 11px; height: 11px; margin-right: 8px; background: var(--wk) !important; }
+.wd-step { min-height: 96vh; display: flex; flex-direction: column; justify-content: center; padding: 40px 0; box-sizing: border-box; } .wd-step:last-child { min-height: 110vh; }
+.wd-step h2 { margin: 0 0 16px !important; font-size: clamp(26px, 2.5vw, 40px) !important; line-height: 1.08 !important; color: #F1E7D2 !important; } .wd-step p { margin: 0 0 14px; font-size: 18px; line-height: 1.58; color: #F1E7D2; }
+.wd blockquote, .wd-lost blockquote { margin: 4px 0 18px; padding: 0 0 0 16px; border-left: 2px solid #FF3038; } .wd blockquote p { margin: 0 0 6px; color: #F1E7D2; } .wd blockquote a { font-size: 15px; color: #B9B09E; }
+.wd .n { font-size: 15.5px; color: #B9B09E; } .wd b.r { font-weight: 400; color: #FF5A55; } .wd b.i { font-weight: 400; color: #FFFFFF; }
+.wd-b { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 16px; } .wd button, .wd-read button, .wd-read select { font: 400 16px/1.25 var(--mono); color: #F1E7D2; background: #0D1012; border: 1px solid rgba(241,231,210,.42); min-height: 44px; padding: 8px 13px; cursor: pointer; } .wd button:hover, .wd-read button:hover, .wd [aria-pressed="true"], .wd-read [aria-pressed="true"] { background: #F1E7D2; color: #040607; }
+.wd label { display: block; margin: 0 0 12px; font-size: 16px; color: #F1E7D2; } .wd label output { color: #FF5A55; } .wd input[type="range"] { display: block; width: 100%; height: 44px; margin: 0; accent-color: #FF3038; cursor: pointer; }
+.wd-out { min-height: 3.2em; } .wd-w h3 { margin: 0; font: 400 21px/1.25 var(--mono); color: #FF5A55; } .wd-w > p:first-of-type { color: #B9B09E; font-size: 16px; margin-bottom: 12px; } .wd-ws { min-height: 21em; }
+.wd-now { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 40px; } .wd-now > div { border-top: 1px solid rgba(241,231,210,.3); padding-top: 14px; } .wd-now h3 { margin: 0 0 8px !important; font: 500 clamp(26px, 2.6vw, 40px)/1.05 var(--display, "Invariance Orbit", Monogrid, monospace) !important; color: #FF3038 !important; } .wd-now p { margin: 0 0 8px; font-size: 17px; line-height: 1.55; } .wd-now small { display: block; font-size: 14.5px; line-height: 1.5; color: #B9B09E; } .wd-now small a { color: inherit; }
+.wd-lost > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.25fr); gap: 10px 36px; border-top: 1px solid rgba(241,231,210,.3); padding: 18px 0; } .wd-lost p { margin: 0; font-size: 17px; line-height: 1.55; } .wd-lost p:first-child { color: #F1E7D2; font-size: 20px; } .wd-lost p:nth-child(2) { color: #FF5A55; font-size: 20px; }
+.wd-read { scroll-margin-top: 80px; } .wd-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 22px; } .wd-bar select { flex: 1; min-width: 220px; max-width: 420px; } .wd-rows h3 { margin: 34px 0 14px; font: 400 21px/1.3 var(--mono); color: #FF5A55; }
+.wd-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 44px; padding: 8px 0; } .wd-row p { margin: 0 0 12px; font-size: 17px; line-height: 1.62; } .wd-row > div:last-child p { color: #CFC4AF; } .wd-rows.en .wd-row, .wd-rows.de .wd-row { grid-template-columns: minmax(0, 78ch); } .wd-rows.en .wd-row > div:last-child, .wd-rows.de .wd-row > div:first-child { display: none; } .wd-rows.de .wd-row > div:last-child p { color: #F1E7D2; }
+.wd-txt p { max-width: 74ch; font-size: 17px; line-height: 1.6; }
+@media (max-width: 980px) { .wd { grid-template-columns: minmax(0, 1fr); } .wd-view { top: 0; height: 47vh; min-height: 0; z-index: 2; background: rgb(11, 8, 6) !important; margin: 0 calc(var(--pad, 20px) * -1); } .wd-key { left: var(--pad, 20px); right: var(--pad, 20px); font-size: 14px; gap: 2px 14px; } .wd-step { min-height: 92vh; justify-content: flex-start; padding: 26px 0 40px; } .wd-step p { font-size: 17px; } .wd-now { grid-template-columns: minmax(0, 1fr); } .wd-lost > div { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 621px) and (max-width: 980px) { .wd-now { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .wd-row { grid-template-columns: minmax(0, 1fr); border-top: 1px solid rgba(241,231,210,.18); padding-top: 14px; } }
+"""
+
+
+
+def join(num):
+    """head + chapter + tail = one script"""
+    d = ROOT / 'tools/capital'; (ROOT / f'assets/capital-{num}.js').write_text(''.join((d / f'{n}.js').read_text(encoding='utf-8') for n in ('head', str(num), 'tail')), encoding='utf-8')
+
+
+def find(L, test, start=0): return next(i for i in range(start, len(L)) if test(L[i][1]))
+
+
+class Text:
+    """One chapter in both languages. c.english() and c.german() give [(paragraph id, text)] without notes and tables; heads are the patterns that open each section."""
+    def __init__(self, c):
+        self.c = c; self.en = c.english(align.paragraphs(EN_P)); self.de = [(p, re.sub(r'\s?\(\d{2,3}a?\)', '', t)) for p, t in c.german(align.paragraphs(DE_P))]
+        self.ent, self.det = ' '.join(t for p, t in self.en), ' '.join(t for p, t in self.de); self.words = sum(len(t.split()) for p, t in self.en)
+
+    def quote(self, *parts):
+        hit = [p for p, t in self.en if all(x in t for x in parts)]
+        assert hit, ('not in the chapter', self.c.NUM, parts)
+        inner = lambda x: x.strip('“”').replace('“', '‘').replace('”', '’')                                     # quotation marks inside ours become single
+        return '<blockquote><p>“' + ' … '.join(esc(inner(x)) for x in parts) + f'”</p><a href="{EN_P}#{hit[0]}">Read it in place</a></blockquote>'
+
+    def has(self, *words):
+        """figures and phrases a step leans on; the build stops if one isn't in the chapter"""
+        for w in words: assert w in self.ent, ('not in the chapter', self.c.NUM, w)
+        return ''
+
+    def write(self):
+        c = self.c; n = len(c.SECT); es = [find(self.en, lambda t, h=h: re.search(h, t[:90])) for h in c.EN_HEADS] + [len(self.en)]; ds = [find(self.de, lambda t, h=h: re.match(h, t)) for h in c.DE_HEADS] + [len(self.de)]
+        assert len(es) == len(ds) == n + 1 and es == sorted(es) and ds == sorted(ds), (es, ds); rows = []; pairs = 0
+        for s in range(n):
+            e, d = self.en[es[s] + 1:es[s + 1]], self.de[ds[s] + 1:ds[s + 1]]; out = []
+            for A, B in align.align_work(e, d): out.append([[list(e[i]) for i in A], [list(d[j]) for j in B]]); pairs += 1
+            rows.append(dict(en=c.SECT[s][0], de=c.SECT[s][1], rows=out))
+        (ROOT / 'assets/capital').mkdir(exist_ok=True); (ROOT / f'assets/capital/{c.NUM}.json').write_text(json.dumps(rows, ensure_ascii=False, separators=(',', ':')), encoding='utf-8'); return pairs
+
+
+def build(page, dm, ABOUT_CSS, _v, c):
+    x = Text(c); pairs = x.write(); join(c.NUM)
+    for g, e, _ in c.LOST: assert g in x.det and e in x.ent, (g, e)
+    S = c.steps(x); steps = ''.join(f'<section class="wd-step" id="s-{i}" data-s="{i}" data-key="{esc(json.dumps(k), quote=True)}"><h2>{t}</h2>{h}</section>' for i, k, t, h in S)
+    now = ''.join(f'<div><h3>{esc(n)}</h3><p>{esc(t)}</p><small>' + '; '.join(f'<a href="{u}">{esc(s)}</a>' for s, u in src) + '</small></div>' for n, t, src in c.NOW)
+    lost = ''.join(f'<div><p lang="de">{esc(g)}</p><p>{esc(e if not e.isupper() else e.capitalize())}</p><p>{esc(t)}</p></div>' for g, e, t in c.LOST)
+    opts = ''.join(f'<option value="{i}">{i + 1}. {esc(e)}</option>' for i, (e, d) in enumerate(c.SECT)); url = f'/capital/{c.SLUG}/'; js = f'assets/capital-{c.NUM}.js'
+    body = f"""<div class="dk-main">
+  <section class="dk-hero ab-wrap"><p class="dk-kick" style="color: #F2C14E">{dm('#F2C14E')}<a href="/capital/" style="color: inherit">Capital in motion</a> · Chapter {c.NUM}{dm('#F2C14E')}</p><h1 class="dk-h1">{c.TITLE}</h1>
+    <p class="dk-lede">{c.LEDE}</p>
+    <p><a class="dk-btn alt" href="#read">Go straight to the text →</a></p></section>
+  <section class="dk-sec ab-wrap"><div class="wd" id="wd"><div class="wd-view"><canvas id="wd-cv" role="img" aria-label="{c.ALT}"></canvas><ul class="wd-key" id="wd-key" aria-hidden="true"></ul></div><div class="wd-steps">{steps}</div></div></section>
+  <section class="dk-sec ab-wrap"><div class="dk-sh"><h2>The same fight now</h2></div><div class="wd-now">{now}</div></section>
+  <section class="dk-sec ab-wrap"><div class="dk-sh"><h2>What happened in translation</h2></div><div class="wd-lost">{lost}</div></section>
+  <section class="dk-sec ab-wrap wd-read" id="read" data-src="/assets/capital/{c.NUM}.json?v={_v(f'assets/capital/{c.NUM}.json')}"><div class="dk-sh"><h2>The whole chapter</h2></div>
+    <div class="wd-bar"><select id="wd-sec" aria-label="Section">{opts}</select><button type="button" data-lang="both" aria-pressed="true">Both</button><button type="button" data-lang="en" aria-pressed="false">English</button><button type="button" data-lang="de" aria-pressed="false">Deutsch</button></div>
+    <div class="wd-rows" id="wd-rows"><p>The text loads when you get here. You can also read it <a href="{EN_P}#{x.en[0][0]}">in English</a> or <a href="{DE_P}#{x.de[0][0]}">in German</a> in the archive.</p></div></section>
+  <section class="dk-sec ab-wrap"><div class="dk-sh"><h2>About this version</h2></div><div class="wd-txt">{c.about(f'{EN_P}#{x.en[0][0]}')}</div></section>
+</div>"""
+    out = page(f'{c.TITLE} · Capital, chapter {c.NUM} · TIA', c.DESC, url, body, css=ABOUT_CSS + CSS + getattr(c, 'CSS', ''), script=False, active='Archive', scripts=f'<script src="/{js}?v={_v(js)}" defer></script>\n')
+    d = ROOT / 'capital' / c.SLUG; d.mkdir(parents=True, exist_ok=True); (d / 'index.html').write_text(out, encoding='utf-8'); return len(S), pairs, x.words
+
+
+HUB_CSS = """
+.cm { display: grid; gap: 0; } .cm a { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 20px 48px; align-items: center; padding: 34px 0; border-top: 1px solid rgba(241,231,210,.3); text-decoration: none !important; color: inherit; } .cm a:last-child { border-bottom: 1px solid rgba(241,231,210,.3); }
+.cm svg { width: 100%; height: auto; display: block; } .cm h2 { margin: 0 0 10px !important; font-size: clamp(28px, 3.6vw, 56px) !important; line-height: 1.05 !important; } .cm a:hover h2 { color: #FF5A55 !important; } .cm p { margin: 0 0 8px; font-size: 18px; line-height: 1.55; max-width: 62ch; } .cm .n { color: #B9B09E; font-size: 16px; }
+@media (max-width: 760px) { .cm a { grid-template-columns: 96px minmax(0, 1fr); gap: 12px 20px; } }
+"""
+
+
+def hub(page, dm, ABOUT_CSS):
+    from math import cos, sin, tau
+    ring = ''.join(f'<circle cx="{110 + cos(k / 72 * tau - tau / 4) * r:.1f}" cy="{110 + sin(k / 72 * tau - tau / 4) * r:.1f}" r="2.1" style="fill: {R if 18 <= k < 54 else D}"/>' for k in range(72) for r in (60, 71, 82, 93))
+    warp = ''.join(f'<circle cx="{20 + k * 12}" cy="{18 + j * 9.2 + (k % 3) * 3:.1f}" r="1.7" style="fill: {I}"/>' for k in range(16) for j in range(18)) + ''.join(f'<rect x="{18 + k * 12}" y="188" width="4" height="16" style="fill: {R}"/>' for k in range(16))
+    rows = [('the-working-day', ring, 'The working day', 'Chapter 10', 'How long can somebody else have you for? The boyar’s land, the stolen minutes, the witnesses, and ten hours won in a fight that lasted decades.', '16 steps, and the 22,000 words of the chapter in English and German'),
+            ('machinery', warp, 'Machinery', 'Chapter 15', 'What happens when a machine learns your job. The mule, the broken looms, the 800,000 weavers, and who gets the time a machine saves.', '19 steps, and the 46,000 words of the chapter in English and German')]
+    li = ''.join(f'<a href="/capital/{s}/"><svg viewBox="0 0 220 220" aria-hidden="true">{g}</svg><div><p class="n">{c}</p><h2>{t}</h2><p>{d}</p><p class="n">{n}</p></div></a>' for s, g, t, c, d, n in rows)
+    body = f"""<div class="dk-main">
+  <section class="dk-hero ab-wrap"><p class="dk-kick" style="color: #F2C14E">{dm('#F2C14E')}The archive{dm('#F2C14E')}</p><h1 class="dk-h1">Capital in motion</h1>
+    <p class="dk-lede">Marx’s Capital, a chapter at a time, in pictures you can move. The numbers come from the book, every quotation is checked against it, and the full chapter is underneath in English and German.</p></section>
+  <section class="dk-sec ab-wrap"><div class="cm">{li}</div></section>
+  <section class="dk-sec ab-wrap"><div class="wd-txt"><p>The rest of the book is in the archive, <a href="{EN_P}">in English</a> and <a href="{DE_P}">in German</a>.</p></div></section>
+</div>"""
+    out = page('Capital in motion · TIA', 'Marx’s Capital a chapter at a time, in moving pictures: the working day and machinery so far, each with the whole chapter in English and German.', '/capital/', body, css=ABOUT_CSS + HUB_CSS + '.wd-txt p { font-size: 17px; line-height: 1.6; }', script=False, active='Archive')
+    (ROOT / 'capital').mkdir(exist_ok=True); (ROOT / 'capital/index.html').write_text(out, encoding='utf-8')
