@@ -40,7 +40,7 @@ NAV = [('I', 'Archive', '/archive/', RED), ('II', 'Atlas', '/atlas/', '#F2C14E')
 # Kept short on purpose: one link per kind of page. Single uprisings, futures and models are reached from their own index pages.
 SECTIONS = [
     ('Archive', '/archive/', 'Marx to the communist left, in full', [
-        ('Writers', '/archive/'), ('All texts', '/archive/all/'), ('Ask the archive', '/librarian/'), ('Study circles', '/circle/'),
+        ('Writers', '/archive/'), ('All texts', '/archive/all/'), ('Capital in motion', '/capital/the-working-day/'), ('Ask the archive', '/librarian/'), ('Study circles', '/circle/'),
         ('Galaxy of texts', '/archive/galaxy/'), ('Translators\' choices', '/archive/translation/'), ('Plates', '/plates/')]),
     ('Atlas', '/atlas/', 'Struggle on the map and in time', [
         ('The atlas', '/atlas/'), ('Revolutions', '/atlas/revolutions/'), ('Uprisings, day by day', '/uprisings/'), ('Borders through time', '/atlas/borders/'), ('Narrow places', '/atlas/narrows/'), ('Infrastructure in 3D', '/atlas/infrastructure/')]),

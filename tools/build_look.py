@@ -13,7 +13,7 @@ esc = html.escape
 # id, name, first page, what it is, [(page, address, what it is)]
 DOORS = [
     ('read', 'Read', '/archive/', 'Marx to the communist left, in full', [
-        ('Writers', '/archive/', 'Everyone in the archive'), ('All texts', '/archive/all/', 'Sort, filter, search inside'), ('Study circles', '/circle/', 'A plan for reading together'),
+        ('Writers', '/archive/', 'Everyone in the archive'), ('All texts', '/archive/all/', 'Sort, filter, search inside'), ('Capital in motion', '/capital/the-working-day/', 'Chapter 10, the working day'), ('Study circles', '/circle/', 'A plan for reading together'),
         ('Ask the archive', '/librarian/', 'A question in, passages out'), ('Galaxy of texts', '/archive/galaxy/', 'Every subject as a star map'),
         ('Translators’ choices', '/archive/translation/', 'One German sentence, many Englishes'), ('Plates', '/plates/', 'The pictures on this site')]),
     ('map', 'Map', '/atlas/', 'Where it happened, year by year', [
