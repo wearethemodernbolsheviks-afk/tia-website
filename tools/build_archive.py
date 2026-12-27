@@ -1911,7 +1911,7 @@ def build_search_index(authors, works, nm=None):
 
 
 def build_sitemap(authors, works, cols, ws=(), nm=None):
-    urls = ['/', '/archive/translation/', '/archive/', '/atlas/', '/atlas/narrows/', '/dispatches/', '/analysis/', '/act/', '/about/', '/app/', '/calculators/', '/safety/', '/uprisings/', '/uprisings/paris-commune-1871/', '/uprisings/october-1917/', '/uprisings/german-revolution-1918/', '/uprisings/turin-1920/', '/uprisings/hungary-1919/', '/uprisings/shanghai-1927/', '/uprisings/barcelona-1937/', '/uprisings/hungary-1956/', '/plan/', '/archive/galaxy/', '/atlas/borders/', '/spectre/capital/', '/spectre/chokepoints/', '/spectre/strikes/']
+    urls = ['/', '/archive/translation/', '/archive/', '/atlas/', '/atlas/narrows/', '/atlas/infrastructure/', '/dispatches/', '/analysis/', '/act/', '/about/', '/app/', '/calculators/', '/safety/', '/uprisings/', '/uprisings/paris-commune-1871/', '/uprisings/october-1917/', '/uprisings/german-revolution-1918/', '/uprisings/turin-1920/', '/uprisings/hungary-1919/', '/uprisings/shanghai-1927/', '/uprisings/barcelona-1937/', '/uprisings/hungary-1956/', '/plan/', '/archive/galaxy/', '/atlas/borders/', '/spectre/capital/', '/spectre/chokepoints/', '/spectre/strikes/']
     urls += [a['url'] for a in authors]
     urls += [a['url'] + 'works/' for a in authors if a.get('bib')]
     urls += [w['path'] for w in sorted(works.values(), key=lambda w: w['id']) if w['kind'] == 'hosted']
@@ -4909,6 +4909,11 @@ def build_narrows_page():
     narrows_page.build(page, dm, ABOUT_CSS, _v)
 
 
+def build_infra_page():
+    import infra_page
+    infra_page.build(page, dm, ABOUT_CSS, _v)
+
+
 def build_borders_page():
     import borders_page
     borders_page.build_borders(page, dm, ABOUT_CSS, _v)
@@ -5384,7 +5389,7 @@ def build_atlas(items):
     <p class="dk-kick" style="color: #F2C14E">{dm('#F2C14E')}II · Atlas{dm('#F2C14E')}</p>
     <h1 class="dk-h1">Atlas</h1>
     <p class="dk-lede">The movement on a globe, from the revolutions of 1776 and 1789 to the states that ruled in its name. There are {n['event']} events on it, {n['party']} parties, {n['person']} people, {n['war']} wars and {n['terr']} territories.</p>
-    <p><a class="dk-btn alt" href="/atlas/borders/">Borders through time →</a> <a class="dk-btn alt" href="/atlas/narrows/">Narrow places →</a></p>
+    <p><a class="dk-btn alt" href="/atlas/borders/">Borders through time →</a> <a class="dk-btn alt" href="/atlas/narrows/">Narrow places →</a> <a class="dk-btn alt" href="/atlas/infrastructure/">Infrastructure in 3D →</a></p>
   </section>
   <section class="dk-sec" data-atlas>
     <div class="at-tools">
@@ -5622,7 +5627,7 @@ def main():
     print(f'  calendar: {build_calendar()} days')
     build_embed()
     build_title_index(works, byslug)
-    build_calculators(); build_safety(); build_press_share(); build_galaxy_page(); build_drone_page(); build_cybersyn_page(); build_borders_page(); build_narrows_page(); build_spectre_pages(); add_theory_boxes()
+    build_calculators(); build_safety(); build_press_share(); build_galaxy_page(); build_drone_page(); build_cybersyn_page(); build_borders_page(); build_narrows_page(); build_infra_page(); build_spectre_pages(); add_theory_boxes()
     print(f'  share list: {build_share_list(works, nm)} texts; uprisings: {build_uprisings()}')
     print(f'  search index: {build_search_index(authors, works, nm)} entries')
     n = build_sitemap(authors, works, cols, ws, nm)

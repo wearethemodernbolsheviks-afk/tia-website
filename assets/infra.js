@@ -1,0 +1,86 @@
+/* Infrastructure in 3D: a globe of straits, ports, plants, mines and headquarters, and a model of the one you pick.
+   Data: the JSON in the page, written by tools/infra_page.py. The 3D code loads only when the model comes into view. Land: Natural Earth (public domain). */
+(function () {
+  'use strict';
+  var box = document.getElementById('if'), cv = document.getElementById('if-cv'), mod = document.getElementById('if-mod'), txt = document.getElementById('if-txt'), img = document.getElementById('if-img'); if (!box || !cv) return;
+  var D = JSON.parse(document.getElementById('if-data').textContent), g = cv.getContext('2d'), $ = function (i) { return document.getElementById(i); };
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches, RAD = Math.PI / 180, KIND = {}, BY = {}, show = {}, P = D.places;
+  D.kinds.forEach(function (k) { KIND[k[0]] = { n: k[1], c: k[2] }; show[k[0]] = true; });
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function vec(p) { var a = p[0] * RAD, b = p[1] * RAD; return [Math.cos(b) * Math.sin(a), Math.sin(b), Math.cos(b) * Math.cos(a)]; }
+  /* places in the same city fan out so each can be picked */
+  P.forEach(function (o, i) { BY[o.id] = o; var k = 0; for (var j = 0; j < i; j++) if (Math.hypot((P[j].c[0] - o.c[0]) * Math.cos(o.c[1] * RAD), P[j].c[1] - o.c[1]) < 1.1) k++; var a = k * 2.4, d = k ? 1.1 * Math.sqrt(k) + .5 : 0; o.at = vec([o.c[0] + d * Math.cos(a) / Math.cos(o.c[1] * RAD), o.c[1] + d * Math.sin(a)]); });
+  /* ---------- the globe */
+  var lon = 62, lat = 20, zoom = 1, to = null, W = 0, H = 0, R = 0, land = [], sel = null, hot = null, hits = [], seen = true, last = 0, drag = null, dirty = true, spin = false, used = [], sl, cl, sb, cb;
+  function put(p) { var x = p[0] * cl - p[2] * sl, z = p[0] * sl + p[2] * cl, y = p[1] * cb - z * sb; z = p[1] * sb + z * cb; return [W / 2 + x * R, H / 2 - y * R, z]; }
+  function size() { var b = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1); W = b.width; H = b.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); g.setTransform(dpr, 0, 0, dpr, 0, 0); dirty = true; }
+  function label(t, x, y, c, strong) { g.font = (strong ? 17 : 14) + 'px Monogrid, monospace'; var w = g.measureText(t).width, b = [x + 11, y - 9, w]; if (b[0] + w > W - 6) b[0] = x - 11 - w; if (b[0] < 2) return; for (var i = 0; i < used.length; i++) { var u = used[i]; if (b[0] < u[0] + u[2] + 8 && b[0] + w + 8 > u[0] && Math.abs(b[1] - u[1]) < 21 && !strong) return; } used.push(b); g.fillStyle = 'rgba(4,6,7,.82)'; g.fillRect(b[0] - 4, b[1] - 2, w + 8, 21); g.fillStyle = c; g.fillText(t, b[0], y + 5); }
+  function draw() {
+    R = Math.min(W, H) * .465 * zoom; sl = Math.sin(lon * RAD); cl = Math.cos(lon * RAD); sb = Math.sin(lat * RAD); cb = Math.cos(lat * RAD); g.clearRect(0, 0, W, H); hits = []; used = []; var i, p, d = Math.max(1.5, R / 190);
+    g.strokeStyle = 'rgba(241,231,210,.30)'; g.lineWidth = 1; g.beginPath(); g.arc(W / 2, H / 2, R, 0, 7); g.stroke();
+    g.fillStyle = '#F1E7D2'; for (i = 0; i < land.length; i++) { p = put(land[i]); if (p[2] < .02 || p[0] < 0 || p[0] > W || p[1] < 0 || p[1] > H) continue; g.globalAlpha = .22 + .38 * p[2]; g.fillRect(p[0] - d / 2, p[1] - d / 2, d, d); } g.globalAlpha = 1;
+    P.forEach(function (o) { if (!show[o.k]) return; var q = put(o.at); if (q[2] < .05) return; hits.push([o, q]); });
+    hits.sort(function (a, b) { return (a[0].k === 'h' ? 0 : 1) - (b[0].k === 'h' ? 0 : 1); }).forEach(function (h) { var o = h[0], q = h[1], s = (o.k === 'h' ? 3.2 : 5.2) + Math.min(3, R / 260); g.fillStyle = KIND[o.k].c; g.strokeStyle = '#040607'; g.lineWidth = 2; g.beginPath(); if (o.k === 's') { g.moveTo(q[0], q[1] - s * 1.3); g.lineTo(q[0] + s * 1.3, q[1]); g.lineTo(q[0], q[1] + s * 1.3); g.lineTo(q[0] - s * 1.3, q[1]); g.closePath(); } else if (o.k === 'h') g.rect(q[0] - s / 2, q[1] - s, s, s * 2); else g.arc(q[0], q[1], s, 0, 7); g.stroke(); g.fill(); });
+    [sel, hot].forEach(function (o, k) { if (!o || !show[o.k] || (k && o === sel)) return; var q = put(o.at); if (q[2] < .05) return; if (!k) { g.strokeStyle = '#FFF6E4'; g.lineWidth = 1.5; g.strokeRect(q[0] - 14, q[1] - 14, 28, 28); } label(o.n, q[0] + 7, q[1], '#FFF6E4', true); });
+    hits.slice().reverse().forEach(function (h) { var o = h[0]; if (o === sel || o === hot || h[1][2] < .3 || (o.k === 'h' && zoom < 2.2)) return; label(o.n, h[1][0], h[1][1], o.k === 's' ? '#FF8A84' : '#F1E7D2'); });
+  }
+  function near(e, r) { var b = cv.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top, m = null, d = r; hits.forEach(function (h) { var q = Math.hypot(h[1][0] - x, h[1][1] - y) + (h[0].k === 'h' ? 3 : 0); if (q < d) { d = q; m = h[0]; } }); return m; }
+  cv.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, y: e.clientY, lon: lon, lat: lat, far: 0 }; to = null; spin = false; cv.classList.add('on'); try { cv.setPointerCapture(e.pointerId); } catch (x) {} });
+  cv.addEventListener('pointermove', function (e) { if (drag) { var dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.far = Math.max(drag.far, Math.hypot(dx, dy)); lon = drag.lon - dx / R / RAD; if (e.pointerType === 'mouse' || Math.abs(dy) > 0) lat = Math.max(-75, Math.min(78, drag.lat + dy / R / RAD)); dirty = true; } else { var o = near(e, 16); if (o !== hot) { hot = o; cv.classList.toggle('hot', !!o); dirty = true; } } });
+  cv.addEventListener('pointerup', function (e) { var d = drag; drag = null; cv.classList.remove('on'); if (d && d.far < 6) { var o = near(e, e.pointerType === 'mouse' ? 16 : 26); if (o) go(o.id); } });
+  cv.addEventListener('pointercancel', function () { drag = null; cv.classList.remove('on'); }); cv.addEventListener('pointerleave', function () { if (hot) { hot = null; dirty = true; } });
+  box.querySelectorAll('[data-zoom]').forEach(function (b) { b.addEventListener('click', function () { zoom = Math.max(1, Math.min(9, zoom * (b.dataset.zoom > 0 ? 1.5 : 1 / 1.5))); dirty = true; }); });
+  box.querySelectorAll('[data-lay]').forEach(function (b) { b.addEventListener('click', function () { var k = b.dataset.lay; show[k] = !show[k]; b.setAttribute('aria-pressed', show[k]); dirty = true; }); });
+  /* ---------- the words */
+  function go(id) { if (location.hash.slice(1) === id) pick(id); else location.hash = id; }
+  function pick(id, first) {
+    var o = BY[id]; if (!o) return; sel = o; if (!show[o.k]) { show[o.k] = true; box.querySelector('[data-lay="' + o.k + '"]').setAttribute('aria-pressed', 'true'); }
+    var dl = o.c[0] - lon; dl -= 360 * Math.round(dl / 360); to = { lon: lon + dl, lat: Math.max(-60, Math.min(65, o.c[1])), t: 0, a: lon, b: lat }; if (first || still) { lon = to.lon; lat = to.lat; to = null; } dirty = true;
+    txt.innerHTML = '<h2>' + esc(o.n) + '</h2>' + (o.b || o.p ? '<p class="pl">' + esc([o.b, o.p].filter(Boolean).join(' · ')) + '</p>' : '') + '<p class="big">' + esc(o.big) + '</p><p class="un">' + esc(o.un) + '</p>' + o.t.map(function (t) { return (t[0] ? '<h3>' + esc(t[0]) + '</h3>' : '<br>') + '<p>' + esc(t[1]) + '</p>'; }).join('') + (o.d ? '<dl class="if-dl">' + o.d.map(function (d) { return '<div><dt>' + esc(d[0]) + '</dt><dd>' + esc(d[1]) + '</dd></div>'; }).join('') + '</dl>' : '') + (o.k === 's' ? '<p><a href="/atlas/narrows/">The oil year by year, on the narrow places</a></p>' : '') + (o.s.length ? '<ul class="nr-src">' + o.s.map(function (s) { return '<li><a href="' + esc(s[1]) + '">' + esc(s[0]) + '</a></li>'; }).join('') + '</ul>' : '');
+    document.querySelectorAll('.if-g a').forEach(function (a) { if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    mod.classList.remove('on'); img.src = '/assets/infra/thumbs/' + id + '.webp'; if (V) V.show(o); else if (near3d) load();
+  }
+  function step(k) { var L = P.filter(function (o) { return show[o.k]; }); go(L[(L.indexOf(sel) + k + L.length) % L.length].id); } $('if-prev').addEventListener('click', function () { step(-1); }); $('if-next').addEventListener('click', function () { step(1); });
+  addEventListener('hashchange', function () { var id = location.hash.slice(1); if (BY[id]) { pick(id); if (box.getBoundingClientRect().top < -40 || mod.getBoundingClientRect().top > innerHeight - 80) (innerWidth < 1001 ? mod : box).scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' }); } });
+  /* ---------- the model: scripts come in only when it is about to be seen */
+  var V = null, near3d = false, loading = false;
+  function load() { if (loading) return; loading = true; var i = 0; (function next() { if (i < D.libs.length) { var s = document.createElement('script'); s.src = D.libs[i++]; s.onload = next; s.onerror = function () { loading = false; }; document.head.appendChild(s); return; } fetch(D.straits).then(function (r) { return r.json(); }).then(function (S) { try { V = viewer(S); } catch (e) { V = null; return; } window.TIAInfra = V; V.show(sel); }).catch(function () { loading = false; }); })(); }
+  function viewer(S) {
+    var T = THREE, r = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: !!window.SHOT }), sc = new T.Scene(), cam = new T.PerspectiveCamera(28, 1, 1, 9000), night = false, root = null, need = true, vis = true, turn = !still, tags = [];
+    r.outputEncoding = T.sRGBEncoding; r.toneMapping = T.ACESFilmicToneMapping; r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap; r.shadowMap.autoUpdate = false; mod.appendChild(r.domElement); r.domElement.setAttribute('role', 'img'); r.domElement.tabIndex = 0;
+    var ctl = new T.OrbitControls(cam, r.domElement); ctl.enableDamping = !still; ctl.dampingFactor = .08; ctl.maxPolarAngle = 1.52; ctl.enableZoom = false; ctl.enablePan = false; r.domElement.style.touchAction = 'pan-y'; ctl.addEventListener('change', function () { need = true; }); ctl.addEventListener('start', function () { turn = false; });
+    function sky(up, mid, low) { var s = new T.Scene(); s.add(new T.Mesh(new T.SphereGeometry(50, 32, 16), new T.ShaderMaterial({ side: T.BackSide, vertexShader: 'varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec3 p;void main(){vec3 d=normalize(p);float y=d.y;vec3 c=y>0.?mix(vec3(' + mid + '),vec3(' + up + '),pow(y,.55)):vec3(' + low + ');c+=vec3(' + mid + ')*.5*pow(max(0.,1.-abs(y)*5.),2.)*smoothstep(-.2,1.,d.x);gl_FragColor=vec4(c,1.);}' }))); var m = new T.PMREMGenerator(r), t = m.fromScene(s).texture; m.dispose(); return t; }
+    var E = { day: sky('.16,.28,.46', '.62,.54,.48', '.16,.12,.11'), night: sky('.02,.03,.08', '.20,.08,.09', '.03,.02,.02') }, sun = new T.DirectionalLight('#fff0dc', 1.9); sun.castShadow = true; sc.add(sun, sun.target);
+    function light() { sc.environment = night ? E.night : E.day; sun.intensity = night ? .3 : 1.9; sun.color.set(night ? '#9fb0ff' : '#fff0dc'); Kit.facades().forEach(function (m) { m.emissiveIntensity = night ? 1.1 : 0; }); need = true; }
+    function size() { var w = mod.clientWidth, h = mod.clientHeight; if (!w || !h) return; r.setPixelRatio(Math.min(2, devicePixelRatio || 1)); r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); need = true; } size(); new ResizeObserver(function () { size(); if (root) fit(); }).observe(mod);
+    var DIR = { s: [.12, 1, .8], h: [.62, .34, .8], z: [.55, .5, .85] }, OWN = { fujitv: [-.5, .3, .85], channeltunnel: [1, .28, .42], nyse: [.22, .2, 1], threegorges: [.35, .42, 1], itaipu: [-.3, .4, 1], yangshan: [.3, .42, 1], porthedland: [.3, .5, 1], hzmb: [-.25, .3, 1], escondida: [.4, .85, .9], kolwezi: [.4, .8, .9] };
+    function fit() {
+      var o = V0.o, b = new T.Box3().setFromObject(root), c = b.getCenter(new T.Vector3()), dv = OWN[o.id] || DIR[o.k] || DIR.z, d = new T.Vector3(dv[0], o.k === 'h' && b.max.y < 60 ? .6 : dv[1], dv[2]).normalize(), x = new T.Vector3(0, 1, 0).cross(d).normalize(), y = d.clone().cross(x), t = Math.tan(cam.fov * RAD / 2), D3 = 0, i, k, q = [];
+      for (i = 0; i < 8; i++) q.push(new T.Vector3(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z));
+      for (k = 0; k < 6; k++) { D3 = 0; q.forEach(function (p) { var v = p.clone().sub(c); D3 = Math.max(D3, Math.abs(v.dot(y)) / t + v.dot(d), Math.abs(v.dot(x)) / (t * cam.aspect) + v.dot(d)); }); var lo = 9, hi = -9; q.forEach(function (p) { var v = p.clone().sub(c), u = v.dot(y) / ((D3 - v.dot(d)) * t); lo = Math.min(lo, u); hi = Math.max(hi, u); }); c.addScaledVector(y, (lo + hi) / 2 * D3 * t); }
+      ctl.target.copy(c); cam.position.copy(c).addScaledVector(d, D3 * 1.03); var rr = b.getSize(new T.Vector3()).length() / 2; cam.near = Math.max(.5, (D3 - rr) * .1); cam.far = D3 * 4 + rr * 4; cam.updateProjectionMatrix(); ctl.minDistance = D3 * .12; ctl.maxDistance = D3 * 2.2; ctl.update();
+      var m = b.getCenter(new T.Vector3()), s = sun.shadow.camera; sun.target.position.copy(m); sun.position.set(m.x + rr * 1.1, m.y + rr * 1.25, m.z + rr * .75); s.left = s.bottom = -rr * 1.1; s.right = s.top = rr * 1.1; s.near = 1; s.far = rr * 4.5; s.updateProjectionMatrix(); var z = innerWidth < 700 ? 1024 : 2048; if (sun.shadow.mapSize.x !== z) { sun.shadow.mapSize.set(z, z); } sun.shadow.normalBias = Math.max(.12, rr / 500); sun.shadow.bias = -.0004; r.shadowMap.needsUpdate = true; need = true;
+    }
+    var V0 = { o: null }, small = innerWidth < 700 && (navigator.hardwareConcurrency || 8) < 6;
+    function show3(o) {
+      V0.o = o; if (root) { sc.remove(root); root.traverse(function (m) { if (m.geometry) m.geometry.dispose(); }); } tags.forEach(function (t) { t[0].remove(); }); tags = [];
+      var B = new Kit.Builder(!small); if (o.k === 's') Models.strait(B, S[o.id], o.one); else Models[o.id](B); root = B.done(); sc.add(root); light(); fit(); turn = !still && !window.SHOT && o.k !== 's';
+      if (o.k === 's' && !window.SHOT) tags = S[o.id].names.map(function (n) { var e = document.createElement('span'); e.className = 'if-tag'; e.textContent = n[2]; mod.appendChild(e); return [e, new T.Vector3(n[0], 5, n[1])]; });
+      r.domElement.setAttribute('aria-label', '3D model: ' + o.n + '. Arrow keys turn it.'); mod.classList.add('on'); need = true;
+    }
+    function zoomBy(k) { turn = false; var v = cam.position.clone().sub(ctl.target), l = Math.min(ctl.maxDistance, Math.max(ctl.minDistance, v.length() * k)); cam.position.copy(ctl.target).add(v.setLength(l)); ctl.update(); need = true; }
+    function rot(a, b) { turn = false; var v = cam.position.clone().sub(ctl.target), s = new T.Spherical().setFromVector3(v); s.theta += a; s.phi = Math.min(1.52, Math.max(.05, s.phi + b)); cam.position.copy(ctl.target).add(v.setFromSpherical(s)); ctl.update(); need = true; }
+    r.domElement.addEventListener('keydown', function (e) { var k = { ArrowLeft: [-.14, 0], ArrowRight: [.14, 0], ArrowUp: [0, -.09], ArrowDown: [0, .09] }[e.key]; if (k) { e.preventDefault(); rot(k[0], k[1]); } });
+    $('if-in').addEventListener('click', function () { zoomBy(.72); }); $('if-out').addEventListener('click', function () { zoomBy(1.38); }); $('if-night').addEventListener('click', function () { night = !night; this.setAttribute('aria-pressed', night); this.textContent = night ? 'Day' : 'Night'; light(); });
+    new IntersectionObserver(function (e) { vis = e[0].isIntersecting; need = true; }).observe(mod);
+    var v3 = new T.Vector3(), ax = new T.Vector3(0, 1, 0);
+    function paint() { r.render(sc, cam); tags.forEach(function (t) { v3.copy(t[1]).project(cam); var x = (v3.x + 1) / 2 * mod.clientWidth, y = (1 - v3.y) / 2 * mod.clientHeight; t[0].style.transform = 'translate(' + x + 'px,' + y + 'px) translate(-50%,-50%)'; }); }
+    return { show: function (o) { setTimeout(function () { if (o === sel) show3(o); }, 20); }, now: function (o) { show3(o); paint(); return r.domElement; }, size: size, frame: function () { if (!vis || !root) return; if (turn) { cam.position.sub(ctl.target).applyAxisAngle(ax, .0022).add(ctl.target); need = true; } ctl.update(); if (need) { need = false; paint(); } } };
+  }
+  new IntersectionObserver(function (e, io) { if (e.some(function (x) { return x.isIntersecting; })) { io.disconnect(); near3d = true; if (!V) load(); } }, { rootMargin: '200px' }).observe(mod);
+  /* ---------- run */
+  new ResizeObserver(size).observe(cv); new IntersectionObserver(function (e) { seen = e[0].isIntersecting; }).observe(cv); if (document.fonts && document.fonts.load) document.fonts.load('16px Monogrid').then(function () { dirty = true; }, function () {});
+  function frame() { requestAnimationFrame(frame); if (document.hidden) return; if (to) { to.t = Math.min(1, to.t + .028); var k = to.t * to.t * (3 - 2 * to.t); lon = to.a + (to.lon - to.a) * k; lat = to.b + (to.lat - to.b) * k; dirty = true; if (to.t >= 1) to = null; } if (seen && dirty && W) { dirty = false; draw(); } if (V) V.frame(); }
+  size(); pick(BY[location.hash.slice(1)] ? location.hash.slice(1) : 'hormuz', true); requestAnimationFrame(frame);
+  fetch('/assets/atlas_land.json').then(function (r) { return r.json(); }).then(function (d) { land = d.map(vec); dirty = true; }).catch(function () {});
+})();
