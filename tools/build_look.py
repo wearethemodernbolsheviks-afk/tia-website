@@ -17,7 +17,7 @@ DOORS = [
         ('Ask the archive', '/librarian/', 'A question in, passages out'), ('Galaxy of texts', '/archive/galaxy/', 'Every subject as a star map'),
         ('Translators’ choices', '/archive/translation/', 'One German sentence, many Englishes'), ('Plates', '/plates/', 'The pictures on this site')]),
     ('map', 'Map', '/atlas/', 'Where it happened, year by year', [
-        ('The atlas', '/atlas/', 'Struggle on one globe since 1776'), ('Uprisings', '/uprisings/', 'Four revolutions, day by day'), ('Borders', '/atlas/borders/', 'How the states were drawn'), ('Narrow places', '/atlas/narrows/', 'Oil, the biggest companies and strikes'), ('Infrastructure', '/atlas/infrastructure/', 'Ports, dams, mines and headquarters in 3D')]),
+        ('The atlas', '/atlas/', 'Struggle on one globe since 1776'), ('Revolutions', '/atlas/revolutions/', 'Forty-eight of them, played out on the map'), ('Uprisings', '/uprisings/', 'Four revolutions, day by day'), ('Borders', '/atlas/borders/', 'How the states were drawn'), ('Narrow places', '/atlas/narrows/', 'Oil, the biggest companies and strikes'), ('Infrastructure', '/atlas/infrastructure/', 'Ports, dams, mines and headquarters in 3D')]),
     ('analyse', 'Analyse', '/analysis/', 'Capital today, in numbers', [
         ('Overview', '/analysis/', 'The latest readings'), ('Map of capital', '/spectre/capital/', 'Who made the profit'), ('Strikes', '/spectre/strikes/', 'Who stopped work'),
         ('Chokepoints', '/spectre/chokepoints/', 'What depends on what'), ('Calculators', '/calculators/', 'Your own hours and wages')]),

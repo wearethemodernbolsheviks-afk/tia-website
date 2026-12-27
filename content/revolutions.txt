@@ -1,0 +1,535 @@
+# id | title | years | where | kind | what it was about | what it won, and what became of it | read more
+# then one line for each event: date | place | lat, lon | r (the revolution), c (against it) or n | text | place it came from
+@ peasants-1525 | The German Peasants’ War | 1524–1525 | Germany | peasants | Peasants, miners and poor townspeople rose against serfdom, tithes and the lords’ grab of forests and streams. | The lords won. Somewhere near 100,000 people were killed, and serfdom hung on in much of Germany for close to three centuries. Engels wrote a book about it after 1848, because he saw the same cowardly middle class in both. | Friedrich Engels, The Peasant War in Germany (1850); Peter Blickle, The Revolution of 1525
+1524-06-24 | Stühlingen | 47.75, 8.45 | r | Peasants in the Black Forest refuse their lord’s services. The story goes that the countess had sent them to collect snail shells at harvest time.
+1525-03-20 | Memmingen | 47.98, 10.18 | r | The Twelve Articles are printed. They ask for an end to serfdom, free use of woods and water, and the right to choose a pastor.
+1525-04-04 | Leipheim | 48.45, 10.22 | c | The Swabian League’s army beats the first peasant band on the Danube. Many drown in the river.
+1525-04-16 | Weinsberg | 49.15, 9.29 | r | Peasants storm the castle and make the count run between their pikes. The killing is used ever after to paint them as savages.
+1525-05-15 | Frankenhausen | 51.36, 11.10 | c | Thomas Müntzer’s army is slaughtered on a hill by the princes’ guns. Around 5,000 die, and hardly any on the other side.
+1525-05-16 | Saverne | 48.74, 7.36 | c | The Duke of Lorraine’s soldiers massacre the Alsatian peasants after they surrender.
+1525-05-27 | Mühlhausen | 51.21, 10.46 | c | Müntzer is tortured and beheaded outside the town that had followed him.
+1525-06-02 | Königshofen | 49.54, 9.73 | cw | The last big peasant army in Franconia is ridden down.
+@ dutch-1566 | The Dutch Revolt | 1566–1609 | The Netherlands | bourgeois | Towns grown rich on trade broke with the Spanish king over taxes, religion and who should rule. | The north became a republic run by merchants, the first state of its kind to last. It was also soon a slave-trading and colonial power. The south stayed Spanish. | Karl Marx, Capital, volume I, part eight; Pepijn Brandon, War, Capital, and the Dutch State
+1566-08-10 | Steenvoorde | 50.81, 2.58 | r | A crowd smashes the images in a chapel after an open-air sermon. Within weeks churches are being stripped all over the Low Countries.
+1567-08-22 | Brussels | 50.85, 4.35 | c | The Duke of Alba arrives with a Spanish army. His court sentences about a thousand people to death.
+1572-04-01 | Brielle | 51.90, 4.16 | r | Exiles with a few ships, the Sea Beggars, take the town. Others in Holland and Zeeland come over to them.
+1573-10-08 | Alkmaar | 52.63, 4.75 | r | The town cuts the dykes, floods the fields and makes the Spanish give up the siege.
+1574-10-03 | Leiden | 52.16, 4.49 | r | After months of starvation, boats reach Leiden across flooded farmland.
+1576-11-04 | Antwerp | 51.22, 4.40 | c | Unpaid Spanish soldiers sack the richest city in northern Europe. Thousands are killed.
+1579-01-23 | Utrecht | 52.09, 5.12 | r | The northern provinces sign a union to fight together.
+1581-07-26 | The Hague | 52.08, 4.31 | r | They declare that a king who treats his subjects as slaves is no longer their king.
+1585-08-17 | Antwerp | 51.22, 4.40 | c | Antwerp surrenders after a year’s siege. About half its people move north, with their money and skills.
+1609-04-09 | Antwerp | 51.22, 4.40 | n | Spain signs a twelve-year truce and deals with the republic as if it were independent.
+@ england-1640 | The English Revolution | 1640–1660 | England | bourgeois | Parliament, London and the small farmers of the New Model Army fought a king who claimed to answer only to God. | The monarchy came back in 1660, but it never again ruled without Parliament for long. The Levellers’ call for votes and the Diggers’ for common land were beaten by their own side. | Christopher Hill, The World Turned Upside Down; Brian Manning, The English People and the English Revolution
+1640-11-03 | Westminster | 51.50, -0.12 | n | Charles I has run out of money for his war with the Scots and has to call a parliament. This one won’t go home when he tells it to.
+1642-01-04 | Westminster | 51.50, -0.12 | cx | The king walks into the Commons with armed men to arrest five members. They’ve already left by boat. A week later he leaves London himself.
+1642-08-22 | Nottingham | 52.95, -1.15 | c | Charles raises his flag, and the civil war begins.
+1642-10-23 | Edgehill | 52.14, -1.48 | n | The first big battle. Nobody really wins.
+1644-07-02 | Marston Moor | 53.97, -1.27 | r | Parliament and the Scots take the north of England from the king. | London
+1645-06-14 | Naseby | 52.42, -0.98 | r | The New Model Army, which promotes men on merit, destroys the king’s main force. | London
+1647-10-28 | Putney | 51.47, -0.21 | r | Soldiers and Levellers sit down with their generals in a church and argue about whether men without property should vote.
+1649-01-30 | Whitehall | 51.50, -0.13 | r | The king is tried for making war on his own people, and beheaded in front of his palace.
+1649-04-01 | St George’s Hill | 51.36, -0.45 | rx | A few dozen poor people led by Gerrard Winstanley begin digging the common land in Surrey and call it a common treasury for all.
+1649-05-17 | Burford | 51.81, -1.64 | cx | Cromwell crushes a mutiny of Leveller soldiers and has three of them shot against the church wall.
+1649-05-19 | Westminster | 51.50, -0.12 | rw | England is declared a Commonwealth, with no king and no House of Lords.
+1649-09-11 | Drogheda | 53.72, -6.35 | c | Cromwell’s army storms the Irish town and kills most of the garrison and many civilians. The republic turns conqueror. | London
+1660-05-29 | London | 51.51, -0.09 | cw | Charles II rides into London. The men who judged his father are hunted down.
+@ america-1775 | The American Revolution | 1773–1787 | The Thirteen Colonies | bourgeois | Colonists refused to be taxed and ruled from London, and wrote down that all men are created equal. | They won a republic without a king. Slavery grew inside it, and the frontier moved over Native land. It took another war, in 1861, to finish the slave system. | Gary B. Nash, The Unknown American Revolution; Gerald Horne, The Counter-Revolution of 1776
+1773-12-16 | Boston | 42.35, -71.05 | r | Men dressed as Mohawks tip 342 chests of the East India Company’s tea into the harbour.
+1775-04-19 | Lexington and Concord | 42.45, -71.23 | r | British troops march out to seize weapons. Farmers shoot at them all the way back to Boston.
+1775-06-17 | Bunker Hill | 42.38, -71.06 | c | The British take the hill and lose more than a thousand men, killed and wounded.
+1776-07-04 | Philadelphia | 39.95, -75.15 | r | Congress adopts the Declaration of Independence. The half a million people held in slavery are left out of it.
+1776-09-15 | New York | 40.71, -74.01 | c | The British land on Manhattan and hold New York until the end of the war.
+1776-12-26 | Trenton | 40.22, -74.76 | r | Washington crosses the frozen Delaware at night and surprises the garrison. | Philadelphia
+1777-10-17 | Saratoga | 43.00, -73.64 | r | A whole British army surrenders. France decides the rebels can win and joins them.
+1780-05-12 | Charleston | 32.78, -79.93 | c | About 5,000 American soldiers surrender in the south. | New York
+1781-10-19 | Yorktown | 37.24, -76.51 | r | Trapped between the French fleet and the American and French armies, Cornwallis gives up. | New York
+1783-11-25 | New York | 40.71, -74.01 | rw | The last British soldiers leave. Around 3,000 Black people who’d joined them to get free sail for Nova Scotia that year.
+1787-01-25 | Springfield | 42.11, -72.58 | cx | Farmers drowning in debt march on the arsenal with Daniel Shays. The militia fires cannon at them. Within months the wealthy are writing a stronger constitution.
+@ france-1789 | The French Revolution | 1789–1796 | France | bourgeois | Peasants, city poor and the middle class broke the nobility, the church’s power and the king. | Feudal dues never came back, and peasants kept land. The men of property got the state. Babeuf, who wanted equality in fact, was guillotined in 1797. | Albert Soboul, The Sans-Culottes; Daniel Guérin, Class Struggle in the First French Republic
+1789-06-20 | Versailles | 48.80, 2.12 | r | Locked out of their hall, the deputies of the commoners meet on a tennis court and swear not to leave until France has a constitution.
+1789-07-14 | Paris | 48.86, 2.35 | r | Craftsmen and labourers from the Faubourg Saint-Antoine storm the Bastille, looking for gunpowder. | Versailles
+1789-08-04 | Versailles | 48.80, 2.12 | r | With châteaux burning across the country, the Assembly votes in one night to end feudal privilege.
+1789-10-05 | Versailles | 48.80, 2.12 | r | Thousands of market women walk from Paris in the rain to demand bread. They bring the royal family back with them. | Paris
+1791-06-21 | Varennes | 49.23, 5.03 | n | The king flees for the border in disguise. He’s recognised and sent back. | Paris
+1792-08-10 | Paris | 48.86, 2.35 | r | The Paris sections and volunteers from Marseille storm the Tuileries palace. The monarchy is finished. | Marseille
+1792-09-20 | Valmy | 49.08, 4.77 | r | A ragged army stops the Prussians. The next day the monarchy is abolished. | Paris
+1793-01-21 | Paris | 48.86, 2.35 | r | Louis XVI is guillotined.
+1793-03-11 | Machecoul | 46.99, -1.82 | c | The Vendée rises against conscription and for its priests. The war there kills well over 100,000 people, many of them civilians killed by the republic.
+1793-08-29 | Toulon | 43.12, 5.93 | c | Royalists hand the navy’s main port to the British.
+1793-09-29 | Paris | 48.86, 2.35 | r | Pushed by the poor of Paris, the Convention puts a ceiling on the price of bread and other goods.
+1793-12-19 | Toulon | 43.12, 5.93 | r | Toulon is retaken. A young artillery officer called Bonaparte makes his name. | Paris
+1794-02-04 | Paris | 48.86, 2.35 | r | The Convention abolishes slavery in the colonies. The enslaved of Saint-Domingue had already freed themselves.
+1794-06-26 | Fleurus | 50.48, 4.55 | r | The Austrians are beaten and the danger of invasion passes. | Paris
+1794-07-27 | Paris | 48.86, 2.35 | c | Robespierre is overthrown on 9 Thermidor and executed the next day. Price controls go by the end of the year.
+1796-05-10 | Paris | 48.86, 2.35 | c | Gracchus Babeuf is arrested for plotting to bring back the constitution of 1793 and hold land and goods in common.
+@ haiti-1791 | The Haitian Revolution | 1791–1804 | Saint-Domingue | slaves | Half a million enslaved people in the richest colony on Earth rose, and beat France, Spain and Britain. | It’s the only slave rising that founded a state. France made Haiti pay for the slaveholders’ losses from 1825, a debt it was still paying off in the twentieth century. | C. L. R. James, The Black Jacobins; Laurent Dubois, Avengers of the New World
+1791-08-22 | Plaine du Nord | 19.68, -72.25 | r | Enslaved people on the northern sugar plain set the cane and the mills on fire. In a few weeks hundreds of plantations are ash.
+1793-08-29 | Cap-Français | 19.76, -72.20 | r | Short of soldiers, the French commissioner Sonthonax declares slavery over in the north.
+1793-09-20 | Jérémie | 18.65, -74.12 | c | British troops land, invited by planters who want slavery back.
+1794-05-06 | Gonaïves | 19.45, -72.69 | r | Toussaint Louverture leaves the Spanish and brings his army over to the French Republic, which has now abolished slavery everywhere.
+1798-10-01 | Môle Saint-Nicolas | 19.80, -73.38 | rw | The British leave. Fever and Toussaint’s army have cost them thousands of men. | Gonaïves
+1801-07-08 | Cap-Français | 19.76, -72.20 | r | Toussaint proclaims a constitution. It bans slavery for ever and makes him governor for life. Plantation workers are still tied to their estates.
+1802-02-04 | Cap-Français | 19.76, -72.20 | c | Napoleon’s brother-in-law Leclerc arrives with a huge fleet. Christophe burns the city rather than hand it over.
+1802-03-24 | Crête-à-Pierrot | 19.13, -72.48 | c | About 1,200 defenders hold a small fort for three weeks. The French take it and lose far more men than they do. | Cap-Français
+1802-06-07 | Gonaïves | 19.45, -72.69 | c | Toussaint is tricked into a meeting, arrested and shipped to France. He dies in a freezing cell the next April.
+1803-11-18 | Vertières | 19.73, -72.23 | r | Dessalines’s army beats the French for good outside Le Cap. | Gonaïves
+1804-01-01 | Gonaïves | 19.45, -72.69 | rw | Independence. The country takes back its Taíno name, Haiti.
+@ mexico-1810 | Mexican Independence | 1810–1821 | New Spain | national | A parish priest called on Indigenous and mixed-race villagers to rise, and tens of thousands came. | Independence was finally made by officers and landowners who had fought the rebels. The land question waited another hundred years. | Eric Van Young, The Other Rebellion
+1810-09-16 | Dolores | 21.16, -100.93 | r | Miguel Hidalgo rings his church bell before dawn and calls the village to arms.
+1810-09-28 | Guanajuato | 21.02, -101.26 | r | The crowd storms the granary where the Spanish have shut themselves in. Hardly anybody inside survives. | Dolores
+1810-12-06 | Guadalajara | 20.67, -103.35 | r | Hidalgo orders slavery abolished and an end to the tribute paid by Indigenous people. | Guanajuato
+1811-01-17 | Calderón Bridge | 20.70, -102.97 | c | A much smaller royal army breaks the rebels.
+1811-07-30 | Chihuahua | 28.63, -106.08 | c | Hidalgo is shot. His head hangs in a cage at Guanajuato for ten years.
+1813-11-06 | Chilpancingo | 17.55, -99.50 | r | A congress called by José María Morelos, a priest of African descent, declares independence.
+1814-10-22 | Apatzingán | 19.09, -102.35 | r | The rebels’ constitution makes every man equal before the law. It’s never put into force.
+1815-12-22 | Ecatepec | 19.60, -99.05 | c | Morelos is shot. The war goes on in the hills.
+1821-02-24 | Iguala | 18.34, -99.54 | n | The royal officer Iturbide makes a deal with the rebel Vicente Guerrero.
+1821-09-27 | Mexico City | 19.43, -99.13 | rw | Their joint army marches in. Three hundred years of Spanish rule are over. | Iguala
+@ south-america-1810 | The liberation of South America | 1810–1824 | South America | national | Creole elites, plainsmen, Black soldiers and Indigenous fighters broke Spain’s empire from both ends of the continent. | Spain was gone by 1826. The big estates stayed, and slavery lasted into the 1850s in several of the new republics. | John Lynch, The Spanish American Revolutions, 1808–1826
+1810-04-19 | Caracas | 10.50, -66.91 | r | The town council throws out the Spanish captain-general.
+1810-05-25 | Buenos Aires | -34.61, -58.37 | r | A local junta takes over from the viceroy.
+1813-08-06 | Caracas | 10.50, -66.91 | r | Simón Bolívar enters the city after a fast campaign through the Andes. It doesn’t last a year.
+1814-07-16 | Caracas | 10.50, -66.91 | c | Boves’s plainsmen, many of them poor and Black, retake it for the king. The republic had offered them nothing.
+1816-07-09 | Tucumán | -26.83, -65.20 | r | A congress declares the independence of the provinces of the Río de la Plata. | Buenos Aires
+1817-02-12 | Chacabuco | -33.00, -70.68 | r | José de San Martín takes about 4,000 men over the high Andes and wins in Chile. Around half his infantry are Black soldiers, most of them freed to fight. | Mendoza
+1818-04-05 | Maipú | -33.51, -70.76 | r | Chile is free. | Chacabuco
+1819-08-07 | Boyacá | 5.45, -73.43 | r | Bolívar crosses flooded plains and a freezing pass to surprise the Spanish near Bogotá. | Caracas
+1821-06-24 | Carabobo | 10.00, -68.17 | r | Venezuela is won.
+1821-07-28 | Lima | -12.05, -77.03 | r | San Martín proclaims Peru independent. The Spanish army is still in the mountains. | Maipú
+1822-05-24 | Quito | -0.18, -78.47 | r | Sucre wins a battle on the side of a volcano above the city. | Boyacá
+1824-12-09 | Ayacucho | -13.04, -74.13 | rw | The last Spanish viceroy on the mainland surrenders. | Quito
+@ greece-1821 | The Greek Revolution | 1821–1832 | Greece | national | Peasants, sailors, bandits and merchants rose against the Ottoman Empire. | Greece got independence, and the great powers gave it a Bavarian king. Both sides massacred civilians on the way. | Mark Mazower, The Greek Revolution
+1821-04-04 | Kalamata | 37.04, 22.11 | r | Fighters from the Mani take the first town.
+1821-10-05 | Tripolitsa | 37.51, 22.38 | r | The rebels storm the Ottoman capital of the Morea and massacre thousands of Muslims and Jews. | Kalamata
+1822-01-13 | Epidaurus | 37.63, 23.16 | r | A national assembly adopts a constitution.
+1822-04-11 | Chios | 38.37, 26.14 | c | Ottoman troops land on the island. Tens of thousands are killed or sold as slaves, and Europe is horrified.
+1822-08-07 | Dervenakia | 37.80, 22.73 | r | Kolokotronis traps an Ottoman army in a mountain pass. | Tripolitsa
+1826-04-22 | Missolonghi | 38.37, 21.43 | c | Starving after a year’s siege, the people of the town try to break out. Most are killed or enslaved.
+1827-10-20 | Navarino | 36.93, 21.69 | rx | British, French and Russian warships sink the Ottoman and Egyptian fleet.
+1830-02-03 | Nafplio | 37.57, 22.80 | r | In London the powers agree that Greece will be independent.
+1833-02-06 | Nafplio | 37.57, 22.80 | cx | The new king steps ashore. He’s seventeen, his name is Otto, and he comes with Bavarian soldiers.
+@ europe-1830 | The revolutions of 1830 | 1830–1831 | France, Belgium, Poland, Italy | bourgeois | Paris threw out its king in three days, and others tried to follow. | Bankers and industrialists took over in France. Belgium became a state. Poland and the Italian towns were crushed. The weavers of Lyon then rose for themselves. | Eric Hobsbawm, The Age of Revolution
+1830-07-27 | Paris | 48.86, 2.35 | r | Printers come out on the streets when the king shuts the newspapers and cuts the vote. In three days of barricades he’s gone. His cousin gets the throne.
+1830-08-25 | Brussels | 50.85, 4.35 | r | A riot breaks out after an opera about a rising in Naples. Workers break machines. | Paris
+1830-09-27 | Brussels | 50.85, 4.35 | r | After four days of fighting in the park, the Dutch army leaves in the night.
+1830-11-29 | Warsaw | 52.23, 21.01 | r | Cadets and workers of the city attack the palace of the tsar’s brother and seize the arsenal.
+1831-02-05 | Bologna | 44.49, 11.34 | r | Bologna throws out the Pope’s governor, and the other towns of the region follow.
+1831-03-21 | Bologna | 44.49, 11.34 | c | Austrian troops march in and put the old rulers back.
+1831-05-26 | Ostrołęka | 53.08, 21.58 | c | The Polish army is badly beaten. The nobles who lead it still won’t free the serfs. | Warsaw
+1831-09-08 | Warsaw | 52.23, 21.01 | c | The Russians take Warsaw. Thousands go into exile.
+1831-11-22 | Lyon | 45.76, 4.84 | r | Silk workers rise for a fixed price for their work and hold France’s second city for days. Their flag says “Live working or die fighting”.
+@ europe-1848 | The revolutions of 1848 | 1848–1849 | Europe | bourgeois | Workers, students and the middle class rose from Palermo to Berlin for bread, votes and nations of their own. | Almost all of it was beaten in eighteen months. The middle class had grown more afraid of the workers than of the kings. Serfdom in the Austrian lands stayed abolished. | Karl Marx, The Class Struggles in France; Friedrich Engels, Revolution and Counter-Revolution in Germany; Jonathan Sperber, The European Revolutions
+1848-01-12 | Palermo | 38.12, 13.36 | r | The first rising of the year, announced beforehand on posters.
+1848-02-24 | Paris | 48.86, 2.35 | r | The king runs. A republic is declared, with a socialist and a worker in the government.
+1848-03-13 | Vienna | 48.21, 16.37 | r | Students and workers bring down Metternich, who had run Europe’s old order for a generation. | Paris
+1848-03-15 | Pest | 47.50, 19.05 | r | Radicals print their demands without asking the censor. Serfdom goes within weeks. | Vienna
+1848-03-18 | Berlin | 52.52, 13.40 | r | After a night of barricades the King of Prussia has to take off his hat to the dead. | Vienna
+1848-03-22 | Milan | 45.46, 9.19 | r | Five days of street fighting drive out the Austrian garrison.
+1848-03-22 | Venice | 45.43, 12.33 | r | Venice declares itself a republic again.
+1848-05-18 | Frankfurt | 50.11, 8.68 | n | Germany’s first elected parliament opens in a church. It talks for a year.
+1848-06-23 | Paris | 48.86, 2.35 | c | The government closes the workshops for the unemployed. The workers rise, alone, and the army kills thousands of them in four days.
+1848-10-31 | Vienna | 48.21, 16.37 | c | The emperor’s guns retake Vienna.
+1849-02-09 | Rome | 41.90, 12.50 | r | The Pope has fled in disguise. Rome becomes a republic.
+1849-04-14 | Debrecen | 47.53, 21.63 | r | Hungary deposes the Habsburgs. | Pest
+1849-05-09 | Dresden | 51.05, 13.74 | c | Prussian troops clear the barricades after six days.
+1849-07-03 | Rome | 41.90, 12.50 | c | The French Republic’s own army puts the Pope back. | Paris
+1849-07-23 | Rastatt | 48.86, 8.20 | c | The last fortress of the German revolution surrenders to Prussia. Engels fought in this campaign. | Berlin
+1849-08-13 | Világos | 46.27, 21.64 | c | The Hungarian army lays down its arms to the tsar’s generals.
+1849-08-22 | Venice | 45.43, 12.33 | cw | Bombed, starving and full of cholera, Venice gives in.
+@ taiping-1851 | The Taiping Rebellion | 1851–1864 | China | peasants | Poor Hakka farmers and miners set out to pull down the Qing dynasty and share out the land. | It was one of the deadliest wars in history. Twenty million deaths is a common estimate. The dynasty survived, with help from British and French guns, and never recovered. | Jonathan Spence, God’s Chinese Son; Karl Marx’s articles on China in the New-York Daily Tribune
+1851-01-11 | Jintian | 23.47, 110.10 | r | Hong Xiuquan, a failed exam candidate who believes he’s Jesus’s younger brother, proclaims the Heavenly Kingdom of Great Peace.
+1851-09-25 | Yong’an | 24.20, 110.52 | r | They take their first walled town. | Jintian
+1853-01-12 | Wuchang | 30.55, 114.31 | r | By now they’re an army of hundreds of thousands, moving down the Yangtze by boat. | Yong’an
+1853-03-19 | Nanjing | 32.06, 118.79 | r | Nanjing becomes the Heavenly Capital. A new law says all land belongs to everybody, women included. It’s hardly ever carried out. | Wuchang
+1853-10-30 | Jinghai | 38.94, 116.92 | r | An expedition gets close to Tianjin, not far from Beijing, before winter stops it. | Nanjing
+1856-09-02 | Nanjing | 32.06, 118.79 | cx | The leaders turn on each other. Thousands are murdered inside the capital.
+1860-06-02 | Suzhou | 31.30, 120.59 | r | The Taiping sweep into the rich delta. | Nanjing
+1860-08-20 | Shanghai | 31.23, 121.47 | c | British and French troops open fire on them from the city walls. That same summer the same powers are at war with the Qing.
+1861-09-05 | Anqing | 30.54, 117.05 | c | Zeng Guofan’s Hunan army starves out the city that guards the river, and kills most of the people left in it. | Wuchang
+1863-12-04 | Suzhou | 31.30, 120.59 | c | Suzhou’s commanders surrender on a promise of mercy and are beheaded. | Shanghai
+1864-07-19 | Nanjing | 32.06, 118.79 | cw | The capital falls and is burned and looted for days. | Anqing
+@ usa-1861 | The war against slavery | 1859–1877 | The United States | slaves | A war to keep the Union together became a war to end slavery, because enslaved people walked off the plantations and joined it. | Four million people were freed, with hardly a penny to their owners. For a few years Black men voted and held office in the South. Then the troops left. | W. E. B. Du Bois, Black Reconstruction in America; Karl Marx and Friedrich Engels, The Civil War in the United States
+1859-10-16 | Harpers Ferry | 39.33, -77.73 | rx | John Brown and about twenty men, Black and white, seize the arsenal to start a slave rising. He’s hanged in December.
+1861-04-12 | Fort Sumter | 32.75, -79.87 | c | The slave states have left the Union. Now they open fire on it.
+1862-09-17 | Antietam | 39.47, -77.74 | r | The bloodiest single day in American history stops the Confederate army in Maryland.
+1863-01-01 | Washington | 38.90, -77.04 | r | Lincoln’s proclamation frees the enslaved in rebel territory and lets Black men join the army. Nearly 180,000 do.
+1863-07-03 | Gettysburg | 39.81, -77.23 | r | Lee’s invasion of the North is thrown back.
+1863-07-04 | Vicksburg | 32.35, -90.88 | r | The Union takes the Mississippi and cuts the Confederacy in two.
+1863-07-18 | Fort Wagner | 32.73, -79.88 | n | The Black soldiers of the 54th Massachusetts lead the attack. Nearly half of them are lost.
+1864-09-02 | Atlanta | 33.75, -84.39 | r | Sherman takes the city.
+1864-12-21 | Savannah | 32.08, -81.09 | r | He reaches the sea, with thousands of freed people walking behind the army. | Atlanta
+1865-01-16 | Savannah | 32.08, -81.09 | r | Field Order 15 sets aside coastal land for freed families, up to forty acres each. President Johnson gives it back to the planters by the end of the year.
+1865-04-09 | Appomattox | 37.38, -78.80 | r | Lee surrenders. | Washington
+1865-06-19 | Galveston | 29.30, -94.79 | rw | Union soldiers bring the news of freedom to Texas.
+1877-04-24 | New Orleans | 29.95, -90.07 | c | Federal troops are pulled back from the last statehouse they were guarding. White rule comes back by terror.
+@ philippines-1896 | The Philippine Revolution | 1896–1902 | The Philippines | national | A secret society of clerks and workers rose against Spain, and then had to fight the United States. | It was one of the first republics in Asia. The American war that ended it killed at least 200,000 civilians, mostly through hunger and disease. | Renato Constantino, The Philippines: A Past Revisited
+1896-08-23 | Caloocan | 14.65, 120.97 | r | Andrés Bonifacio, a warehouse clerk, and his comrades tear up their tax papers and begin the revolt.
+1896-08-30 | San Juan del Monte | 14.60, 121.03 | c | Their attack on the powder store fails. Eight provinces go under martial law.
+1896-12-30 | Manila | 14.58, 120.98 | c | The writer José Rizal is shot. He hadn’t backed the rising.
+1897-05-10 | Maragondon | 14.27, 120.73 | c | Bonifacio is executed by his own side after losing the leadership to Emilio Aguinaldo.
+1898-06-12 | Kawit | 14.44, 120.90 | r | Aguinaldo declares independence from the window of his house.
+1898-08-13 | Manila | 14.58, 120.98 | c | Spain and the United States stage a mock battle so the city can be handed to the Americans and not to the Filipinos.
+1899-01-23 | Malolos | 14.84, 120.81 | r | The Republic is inaugurated with an elected congress. | Kawit
+1899-02-04 | Manila | 14.58, 120.98 | c | American soldiers open fire, and a second war begins.
+1901-03-23 | Palanan | 17.06, 122.43 | cw | Aguinaldo is captured by a trick. Others fight on. | Manila
+@ russia-1905 | The Russian Revolution of 1905 | 1905–1907 | The Russian Empire | workers | Workers, sailors and peasants shook the tsar and invented the soviet. | The tsar granted a parliament and took most of it back. In 1917 people remembered how to build a soviet. | Leon Trotsky, 1905; Rosa Luxemburg, The Mass Strike
+1905-01-22 | St Petersburg | 59.94, 30.31 | c | Workers carry a petition to the tsar, with their families and with icons. Soldiers shoot into the crowd. It’s remembered as Bloody Sunday.
+1905-05-28 | Ivanovo-Voznesensk | 57.00, 40.97 | r | Striking textile workers elect a council to run their strike. It’s one of the first soviets.
+1905-06-23 | Łódź | 51.76, 19.46 | c | Barricades go up in the Polish mill city. The army kills more than 150 people.
+1905-06-27 | Odessa | 46.48, 30.74 | rx | The crew of the battleship Potemkin refuse rotten meat, take over the ship and sail into a city on strike.
+1905-10-20 | Moscow | 55.75, 37.62 | r | The railways stop, and within days the whole empire is on strike.
+1905-10-26 | St Petersburg | 59.94, 30.31 | r | The Petersburg Soviet meets for the first time. | Moscow
+1905-10-30 | St Petersburg | 59.94, 30.31 | n | The tsar promises civil liberties and an elected Duma. Pogroms break out in the days that follow.
+1905-12-16 | St Petersburg | 59.94, 30.31 | c | The Soviet is arrested in the middle of a meeting.
+1905-12-20 | Moscow | 55.75, 37.62 | r | Moscow goes from a general strike to fighting on the barricades.
+1905-12-31 | Moscow | 55.75, 37.62 | c | Artillery flattens the workers’ district of Presnya. | St Petersburg
+1907-06-16 | St Petersburg | 59.94, 30.31 | cw | The tsar dissolves the second Duma and changes the voting law to suit the landlords.
+@ persia-1905 | The Persian Constitutional Revolution | 1905–1912 | Iran | bourgeois | Merchants, craftsmen, clerics and radicals made the shah accept a parliament. | The constitution outlived the parliament that wrote it. Russia and Britain had divided the country between them in 1907, and Russian troops finished the job. | Janet Afary, The Iranian Constitutional Revolution
+1905-12-12 | Tehran | 35.69, 51.39 | r | The governor has sugar merchants beaten on the soles of their feet. The bazaar shuts.
+1906-07-19 | Tehran | 35.69, 51.39 | r | Thousands camp in the garden of the British legation. By August there are about 14,000, organised by guild.
+1906-08-05 | Tehran | 35.69, 51.39 | r | The shah signs a decree for an elected assembly.
+1908-06-23 | Tehran | 35.69, 51.39 | c | The new shah has the parliament shelled by the Cossack Brigade.
+1908-07-01 | Tabriz | 38.08, 46.29 | r | Tabriz won’t give in. Sattar Khan, once a horse dealer, holds the city through months of siege, with volunteers from the Caucasus.
+1909-07-13 | Tehran | 35.69, 51.39 | r | Two armies, from Rasht and Isfahan, take the capital. The shah goes. | Rasht
+1911-12-24 | Tehran | 35.69, 51.39 | c | Russia threatens to march in unless an American adviser is sacked. The parliament refuses and is shut down.
+1912-01-01 | Tabriz | 38.08, 46.29 | c | Russian troops begin hanging constitutionalists in public.
+@ ottoman-1908 | The Young Turk Revolution | 1908–1909 | The Ottoman Empire | bourgeois | Officers and exiles made the sultan bring back the constitution. | Strikes, newspapers and parties sprang up everywhere for a summer. The Committee that led it became a dictatorship in 1913, and organised the genocide of the Armenians from 1915. | Bedross Der Matossian, Shattered Dreams of Revolution
+1908-07-03 | Resen | 41.09, 21.01 | r | Major Niyazi takes his men and the garrison’s cash into the hills.
+1908-07-23 | Monastir | 41.03, 21.33 | r | The army in Macedonia proclaims the constitution without waiting for the sultan. | Resen
+1908-07-24 | Constantinople | 41.01, 28.97 | r | The sultan gives in. Turks, Armenians, Greeks and Jews celebrate in the streets together. | Monastir
+1908-08-31 | Salonica | 40.64, 22.94 | r | A wave of strikes runs through the empire’s railways, docks and tobacco works. The new government answers with a law against them.
+1909-04-13 | Constantinople | 41.01, 28.97 | c | Soldiers and religious students rise against the new government.
+1909-04-14 | Adana | 37.00, 35.32 | cx | Mobs and soldiers massacre Armenians in Adana. Around 20,000 are killed in the province that month.
+1909-04-27 | Constantinople | 41.01, 28.97 | r | An army from Salonica retakes the capital, and Abdul Hamid is deposed. | Salonica
+1913-01-23 | Constantinople | 41.01, 28.97 | c | The Committee of Union and Progress seizes power in a coup.
+1915-04-24 | Constantinople | 41.01, 28.97 | c | Hundreds of Armenian writers, teachers and politicians are arrested. The genocide has begun.
+@ mexico-1910 | The Mexican Revolution | 1910–1920 | Mexico | peasants | Villagers who had lost their land to the sugar estates fought a dictator, and then fought the men who replaced him. | The constitution of 1917 promised land and labour rights. Zapata was dead by the time it meant anything. Most of the land was handed out in the 1930s. | Adolfo Gilly, The Mexican Revolution; John Womack, Zapata and the Mexican Revolution
+1910-11-20 | Chihuahua | 28.63, -106.08 | r | Francisco Madero has called for a rising on this day. Only the north really answers.
+1911-05-10 | Ciudad Juárez | 31.74, -106.49 | r | Pascual Orozco and Pancho Villa take the border city against Madero’s orders. | Chihuahua
+1911-05-25 | Mexico City | 19.43, -99.13 | r | Porfirio Díaz resigns. He’d been in charge for most of thirty-five years.
+1911-11-28 | Ayala | 18.77, -98.98 | r | Madero won’t give the land back, so Emiliano Zapata breaks with him. The Plan of Ayala says the villages will take it themselves.
+1913-02-22 | Mexico City | 19.43, -99.13 | c | General Huerta has Madero murdered, after plotting with the American ambassador.
+1914-04-21 | Veracruz | 19.20, -96.13 | cx | United States marines occupy the port.
+1914-06-23 | Zacatecas | 22.77, -102.57 | r | Villa’s Division of the North wins the biggest battle of the war. Huerta is finished. | Chihuahua
+1914-12-06 | Mexico City | 19.43, -99.13 | r | Villa’s and Zapata’s peasant armies ride through the capital together. They don’t stay. | Ayala
+1915-04-15 | Celaya | 20.52, -100.81 | c | Obregón’s trenches and machine guns break Villa’s cavalry. | Mexico City
+1917-02-05 | Querétaro | 20.59, -100.39 | r | The new constitution gives the nation the right to the land and what’s under it, and workers an eight-hour day.
+1919-04-10 | Chinameca | 18.63, -98.99 | c | Zapata is invited to a meeting and shot dead.
+1920-05-21 | Tlaxcalantongo | 20.37, -97.90 | n | President Carranza is killed on the run. The generals from Sonora take over.
+@ china-1911 | The Xinhai Revolution | 1911–1913 | China | bourgeois | Soldiers, students and provincial assemblies ended two thousand years of emperors. | China became a republic, and a general took it over within weeks. The peasants had seen little change. | Joseph Esherick, Reform and Revolution in China
+1911-04-27 | Guangzhou | 23.13, 113.26 | cx | A rising led by Huang Xing fails. Seventy-two of the dead are buried on Yellow Flower Hill.
+1911-09-07 | Chengdu | 30.66, 104.06 | c | Troops fire on people protesting against the sale of the railways to foreign banks.
+1911-10-10 | Wuchang | 30.55, 114.31 | r | A bomb goes off by accident, and the plotters in the army have to rise before the police find them. By the next day they hold the city.
+1911-10-22 | Changsha | 28.23, 112.94 | r | Hunan joins. So does Xi’an, the same day. | Wuchang
+1911-10-22 | Xi’an | 34.27, 108.95 | r | Shaanxi’s soldiers rise. Thousands of Manchus in the walled quarter are massacred.
+1911-11-04 | Shanghai | 31.23, 121.47 | r | The arsenal and the city go over to the revolution. | Wuchang
+1911-12-02 | Nanjing | 32.06, 118.79 | r | Nanjing falls after weeks of fighting. | Shanghai
+1912-01-01 | Nanjing | 32.06, 118.79 | r | Sun Yat-sen is sworn in as president of the Republic of China.
+1912-02-12 | Beijing | 39.92, 116.39 | rw | The last emperor abdicates. He’s six. | Nanjing
+1912-03-10 | Beijing | 39.92, 116.39 | c | The old regime’s strongest general, Yuan Shikai, becomes president.
+1913-03-20 | Shanghai | 31.23, 121.47 | cx | Song Jiaoren, who has just won the elections, is shot at the railway station.
+@ russia-1917 | The Russian Revolution | 1917–1922 | Russia | workers | Women on strike for bread began it. Eight months later the soviets took power. | It was the first state in history run in the name of the working class. It won a civil war in which a dozen foreign powers sent troops, lost millions of people to war, hunger and disease, and was left alone when the German revolution failed. | Leon Trotsky, History of the Russian Revolution; Alexander Rabinowitch, The Bolsheviks Come to Power
+1917-03-08 | Petrograd | 59.94, 30.31 | r | Women textile workers walk out on International Women’s Day. By the end of the week the garrison has joined them.
+1917-03-15 | Pskov | 57.82, 28.33 | r | The tsar abdicates in his railway carriage. | Petrograd
+1917-07-17 | Petrograd | 59.94, 30.31 | cx | Half a million demonstrate for soviet power. The government shoots, and then hunts the Bolsheviks.
+1917-09-12 | Petrograd | 59.94, 30.31 | r | General Kornilov marches on the city. Railway workers send his trains the wrong way, and his army melts.
+1917-11-07 | Petrograd | 59.94, 30.31 | r | The Military Revolutionary Committee takes the stations, bridges and banks almost without a shot. That night the Soviet congress votes for peace and land.
+1917-11-15 | Moscow | 55.75, 37.62 | r | Moscow is won after a week of heavy fighting. | Petrograd
+1918-01-19 | Petrograd | 59.94, 30.31 | n | The Bolsheviks close the Constituent Assembly after one sitting.
+1918-03-03 | Brest-Litovsk | 52.10, 23.70 | c | Peace with Germany costs a third of the old empire’s people.
+1918-05-25 | Chelyabinsk | 55.16, 61.40 | c | The Czechoslovak Legion revolts along the Trans-Siberian railway, and the Whites get their chance.
+1918-09-10 | Kazan | 55.79, 49.11 | r | The new Red Army retakes Kazan on the Volga. | Moscow
+1919-10-20 | Orel | 52.97, 36.07 | r | Denikin’s Whites get within 400 kilometres of Moscow and are turned back. | Moscow
+1920-02-07 | Irkutsk | 52.29, 104.30 | r>r:Chelyabinsk | Admiral Kolchak, the Whites’ supreme ruler, is shot. | Kazan
+1920-11-15 | Sevastopol | 44.60, 33.53 | r | Wrangel’s army sails away from Crimea. Thousands of those who stay are shot. | Orel
+1921-03-18 | Kronstadt | 59.99, 29.77 | cx | Sailors demand free elections to the soviets. The Red Army crosses the ice and crushes them. | Petrograd
+1922-10-25 | Vladivostok | 43.12, 131.89 | r | The Japanese leave, and the Reds reach the Pacific. | Irkutsk
+@ ireland-1916 | The Irish Revolution | 1913–1923 | Ireland | national | Workers and republicans fought the British Empire from next door. | Twenty-six counties got a state. Partition and a civil war came with it, and the social programme of 1919 was shelved. | Conor Kostick, Revolution in Ireland; James Connolly, Labour in Irish History
+1913-08-26 | Dublin | 53.35, -6.26 | r | Tram drivers stop their trams in the middle of the street. The employers lock out 20,000 workers for the winter. James Connolly helps set up a Citizen Army to protect them.
+1916-04-24 | Dublin | 53.35, -6.26 | r | About 1,200 rebels seize the Post Office and other buildings and proclaim a republic.
+1916-05-12 | Dublin | 53.35, -6.26 | c | Connolly, too badly wounded to stand, is tied to a chair and shot. The executions turn the country round.
+1919-01-21 | Dublin | 53.35, -6.26 | r | The republicans who won the election set up their own parliament. The first shots of the war are fired in Tipperary that day.
+1919-04-15 | Limerick | 52.66, -8.63 | rx | The trades council runs the city for nearly two weeks against British army rule. It prints its own money, and people call it a soviet.
+1920-11-21 | Dublin | 53.35, -6.26 | cx | The IRA kills British agents in the morning. In the afternoon police fire on a football crowd in Croke Park and kill fourteen.
+1920-12-11 | Cork | 51.90, -8.47 | cx | British auxiliaries burn the centre of Cork.
+1921-07-11 | Dublin | 53.35, -6.26 | n | A truce. The treaty signed in December leaves six counties in the United Kingdom.
+1922-06-28 | Dublin | 53.35, -6.26 | c | The new government shells the republicans in the Four Courts, with guns borrowed from Britain. Civil war begins.
+@ finland-1918 | The Finnish Revolution | 1918 | Finland | workers | The workers’ party had won an election and lost its majority again. In January 1918 its Red Guards took Helsinki. | The Whites won in three and a half months with German help. More Reds died after the war than in it. | Risto Alapuro, State and Revolution in Finland; Victor Serge, Year One of the Russian Revolution
+1918-01-27 | Helsinki | 60.17, 24.94 | r | A red lantern is hung in the tower of the Workers’ House. By morning the Red Guards hold the capital.
+1918-01-28 | Vaasa | 63.10, 21.62 | c | Mannerheim’s White Guards disarm the Russian garrisons in the north-west. The front runs across the country.
+1918-04-03 | Hanko | 59.82, 22.97 | c | Nearly 10,000 German soldiers land behind the Red lines.
+1918-04-06 | Tampere | 61.50, 23.76 | c | The Whites take the Red industrial city street by street. | Vaasa
+1918-04-13 | Helsinki | 60.17, 24.94 | c | German troops take the capital. | Hanko
+1918-04-29 | Viipuri | 60.71, 28.73 | c | The last Red city falls. The victors shoot prisoners and hundreds of Russians who had nothing to do with it. | Tampere
+1918-07-01 | Tammisaari | 59.97, 23.43 | cw | About 80,000 Reds are held in camps. Around 12,000 die, most of them that summer, of hunger and disease.
+@ mongolia-1921 | The Mongolian Revolution | 1921–1924 | Mongolia | national | A handful of herders, clerks and lamas asked Soviet Russia for help against a Chinese army and a White Russian warlord. | Mongolia became a people’s republic that leaned on Moscow for seventy years. In the late 1930s its purges killed at least 20,000 people. | Baabar, History of Mongolia
+1921-02-04 | Urga | 47.92, 106.92 | c | Baron Ungern-Sternberg, a White general, takes the capital from the Chinese and starts a reign of terror.
+1921-03-01 | Kyakhta | 50.35, 106.45 | r | The Mongolian People’s Party meets just across the Russian border.
+1921-03-18 | Altanbulag | 50.32, 106.50 | r | Sükhbaatar’s 400 men drive the Chinese garrison out of the border town. | Kyakhta
+1921-07-06 | Urga | 47.92, 106.92 | r | Mongolian and Red Army troops enter Urga. | Altanbulag
+1921-07-11 | Urga | 47.92, 106.92 | r | A people’s government is formed. The head of the Buddhist church stays on as a king without power.
+1924-11-26 | Ulaanbaatar | 47.92, 106.92 | rw | The king has died. The country becomes a republic, and Urga is renamed Red Hero.
+@ china-1949 | The Chinese Revolution | 1927–1949 | China | peasants | Driven out of the cities, the Communists built an army among the peasants and came back twenty-two years later. | A quarter of humanity left the old order behind, and tens of millions of peasants got land. What came after is argued about to this day. | Harold Isaacs, The Tragedy of the Chinese Revolution; Lucien Bianco, Origins of the Chinese Revolution
+1927-04-12 | Shanghai | 31.23, 121.47 | c | Chiang Kai-shek turns on the workers who had just handed him the city. Thousands of trade unionists and Communists are killed.
+1927-08-01 | Nanchang | 28.68, 115.89 | rx | Communist officers rise with some 20,000 soldiers. They hold the city for a few days.
+1927-10-27 | Jinggangshan | 26.57, 114.17 | r | Mao brings what’s left of a failed harvest rising up into the mountains.
+1931-11-07 | Ruijin | 25.89, 116.03 | r | The Chinese Soviet Republic is proclaimed in Jiangxi. | Jinggangshan
+1934-10-16 | Yudu | 25.95, 115.42 | c>c:Ruijin;Jinggangshan | Surrounded, about 86,000 people cross the river and leave. It becomes the Long March. | Ruijin
+1935-01-15 | Zunyi | 27.72, 106.93 | n | In a banker’s house, a meeting puts Mao back among the leaders. | Yudu
+1935-05-29 | Luding | 29.91, 102.23 | rx | The Red Army forces an old chain bridge high over the Dadu river. | Zunyi
+1935-10-19 | Wuqi | 36.93, 108.18 | r | Mao’s column reaches the north-west with fewer than 8,000 people. | Luding
+1937-07-07 | Beiping | 39.85, 116.21 | c | Japan begins its full invasion. The war kills at least fourteen million Chinese people.
+1948-11-02 | Shenyang | 41.80, 123.43 | r | The Communists take the whole of Manchuria.
+1949-01-10 | Xuzhou | 34.26, 117.19 | r | Chiang loses half a million soldiers in the Huaihai campaign. Millions of peasants had pushed supplies to the front in wheelbarrows. | Shenyang
+1949-01-31 | Beiping | 39.92, 116.39 | r | The old capital is handed over without a fight. | Shenyang
+1949-04-23 | Nanjing | 32.06, 118.79 | r | The army crosses the Yangtze and takes Chiang’s capital. | Xuzhou
+1949-05-27 | Shanghai | 31.23, 121.47 | r | Shanghai falls. Soldiers sleep on the pavements so as not to disturb anyone. | Nanjing
+1949-10-01 | Beijing | 39.90, 116.39 | rw | Mao proclaims the People’s Republic from the Gate of Heavenly Peace.
+@ spain-1936 | The Spanish Revolution | 1934–1939 | Spain | workers | When the generals rose, workers beat them in half the country and took over the factories and the land. | Franco won with Hitler’s and Mussolini’s help. The revolution had already been rolled back on the Republic’s own side. His dictatorship lasted until 1975. | George Orwell, Homage to Catalonia; Pierre Broué and Émile Témime, The Revolution and the Civil War in Spain
+1934-10-05 | Oviedo | 43.36, -5.85 | rx | Asturian miners rise with dynamite and run their valleys for two weeks. Franco directs the troops sent against them.
+1936-07-17 | Melilla | 35.29, -2.94 | c | The army in Morocco begins the coup.
+1936-07-19 | Barcelona | 41.39, 2.17 | r | Workers with rifles from the armouries beat the garrison. Soon most of the city’s industry is run by its unions.
+1936-07-20 | Madrid | 40.42, -3.70 | r | A crowd storms the Montaña barracks. | Barcelona
+1936-08-14 | Badajoz | 38.88, -6.97 | c | Franco’s column takes the town and shoots thousands of people. | Melilla
+1936-10-06 | Caspe | 41.24, -0.04 | r | The villages of Aragon have pooled their land. Their delegates set up a council to run the region. | Barcelona
+1936-11-08 | Madrid | 40.42, -3.70 | r | Franco reaches the edge of the city and is stopped. The first International Brigade marches up the Gran Vía. | Barcelona
+1937-04-26 | Guernica | 43.31, -2.68 | c | German and Italian planes destroy the Basque town on market day.
+1937-05-03 | Barcelona | 41.39, 2.17 | c | Police try to take the telephone exchange from its workers. After five days of street fighting the Republic’s government has the upper hand, and the revolution is over.
+1938-07-25 | Ebro | 41.10, 0.45 | rx | The Republic’s last offensive crosses the river at night. | Barcelona
+1939-01-26 | Barcelona | 41.39, 2.17 | c | Barcelona falls. Close to half a million people walk to France. | Ebro
+1939-03-28 | Madrid | 40.42, -3.70 | cw | Madrid falls, and the war is over by 1 April.
+@ yugoslavia-1941 | The Yugoslav Revolution | 1941–1945 | Yugoslavia | national | A Communist-led partisan army fought Germany, Italy and their local allies, and took power with its own hands. | About a million people died in the war, many of them killed by other Yugoslavs. The new state broke with Stalin in 1948 and tried out workers’ self-management. | Milovan Djilas, Wartime
+1941-07-07 | Bela Crkva | 44.39, 19.47 | r | The first shots of the rising in Serbia, at a village fair.
+1941-09-24 | Užice | 43.86, 19.85 | r | The partisans take the town and run it as a republic for 67 days. It has its own rifle factory. | Bela Crkva
+1941-11-29 | Užice | 43.86, 19.85 | c | German tanks end it.
+1942-11-26 | Bihać | 44.82, 15.87 | r | Delegates from most of the country meet as the Anti-Fascist Council. | Užice
+1943-03-07 | Jablanica | 43.66, 17.76 | r | Surrounded on the Neretva with 4,000 wounded, the partisans blow up the bridge and then cross on its wreck. | Bihać
+1943-06-13 | Sutjeska | 43.35, 18.69 | rx | They break out of another ring. A third of them are dead. | Jablanica
+1943-11-29 | Jajce | 44.34, 17.27 | r | The Council declares a new federal Yugoslavia and bans the king from coming back. | Sutjeska
+1944-10-20 | Belgrade | 44.82, 20.46 | r | Belgrade is freed together with the Red Army. | Jajce
+1945-05-08 | Zagreb | 45.81, 15.98 | r | Zagreb is taken as the war ends. Tens of thousands of captured collaborators, and civilians with them, are killed in the weeks after. | Belgrade
+1945-11-29 | Belgrade | 44.82, 20.46 | rw | The monarchy is abolished.
+@ vietnam-1945 | The Vietnamese Revolution | 1930–1976 | Vietnam | national | A peasant country beat the French, and then the Americans. | It cost somewhere between one and three million Vietnamese lives in the American war alone. The country was reunited in 1976, poor, bombed and under an embargo. | Ngo Van, In the Crossfire; Christopher Goscha, Vietnam: A New History
+1930-09-12 | Hưng Nguyên | 18.67, 105.63 | c | French planes bomb a march of peasants, killing around two hundred. Villages in Nghệ An and Hà Tĩnh set up their own councils that autumn.
+1941-05-19 | Pác Bó | 22.98, 106.05 | r | In a cave near the border, Ho Chi Minh and his comrades found the Viet Minh.
+1945-08-19 | Hanoi | 21.03, 105.85 | r | Japan has surrendered, and a million or more people have starved. The Viet Minh take Hanoi in a day. | Pác Bó
+1945-09-02 | Hanoi | 21.03, 105.85 | r | Ho Chi Minh declares independence, and quotes the American Declaration.
+1946-12-19 | Hanoi | 21.03, 105.85 | c | The French come back, and the war begins.
+1954-05-07 | Điện Biên Phủ | 21.38, 103.02 | r | Porters have hauled guns over the mountains, often by bicycle and on foot. The French fortress surrenders after 56 days. | Hanoi
+1954-07-21 | Bến Hải river | 17.00, 107.05 | n>r:Hanoi;Hưng Nguyên | A conference in Geneva cuts the country in two until elections that are never held.
+1960-01-17 | Bến Tre | 10.24, 106.38 | r | Villages in the Mekong delta rise. Women lead many of the marches.
+1965-03-08 | Đà Nẵng | 16.07, 108.22 | c | American marines wade ashore. Three years later there are half a million US troops.
+1968-01-31 | Huế | 16.46, 107.59 | rx | At the Tet new year more than a hundred towns are attacked at once. The attackers lose terribly, and America stops believing it can win. | Hanoi
+1968-03-16 | Mỹ Lai | 15.18, 108.87 | cx | American soldiers murder up to 504 villagers. | Đà Nẵng
+1972-12-18 | Hanoi | 21.03, 105.85 | cx | B-52s bomb Hanoi and Haiphong for eleven days over Christmas.
+1975-03-11 | Buôn Ma Thuột | 12.67, 108.04 | r | The last offensive begins in the highlands, and the southern army falls apart. | Huế
+1975-04-30 | Saigon | 10.78, 106.70 | rw | Tanks drive through the palace gate. | Buôn Ma Thuột
+@ indonesia-1945 | The Indonesian Revolution | 1945–1949 | Indonesia | national | Young people with bamboo spears and captured rifles kept the Dutch from taking their colony back. | Independence, after three and a half centuries of the Dutch. In 1965 and 1966 the army and its allies murdered at least half a million people accused of being communists. | Benedict Anderson, Java in a Time of Revolution
+1945-08-17 | Jakarta | -6.20, 106.84 | r | Sukarno reads out two sentences of independence in front of his house.
+1945-11-10 | Surabaya | -7.26, 112.75 | rx | British troops, sent ahead of the Dutch, shell the city. It takes them three weeks to win it, and the country keeps the day as Heroes’ Day.
+1946-03-24 | Bandung | -6.92, 107.61 | n | Ordered to leave the south of the city, its people burn their houses first.
+1947-07-21 | Jakarta | -6.20, 106.84 | c | The Dutch launch what they call a police action and take most of Java’s ports and plantations.
+1948-09-18 | Madiun | -7.63, 111.52 | cx | Communists rise against the Republic’s own government and are crushed. Thousands are killed.
+1948-12-19 | Yogyakarta | -7.80, 110.37 | c | The Dutch capture the Republic’s capital and its leaders. | Jakarta
+1949-03-01 | Yogyakarta | -7.80, 110.37 | rx | Guerrillas take the city back for six hours, to show the world they still exist.
+1949-12-27 | Jakarta | -6.20, 106.84 | rw | The Netherlands hands over sovereignty, along with a huge bill for its own colonial debts. | Yogyakarta
+@ egypt-1952 | The Egyptian Revolution | 1952–1956 | Egypt | national | Young officers threw out a king the British had kept in place. | The British left, land was shared out and the canal was taken over. Strikes were banned, and the officers never gave the country back. | Joel Beinin and Zachary Lockman, Workers on the Nile
+1952-01-25 | Ismailia | 30.60, 32.27 | c | British troops attack a police barracks and kill about fifty Egyptian policemen.
+1952-01-26 | Cairo | 30.05, 31.25 | r | Cairo burns. Crowds set fire to foreign shops, clubs, cinemas and banks. | Ismailia
+1952-07-23 | Cairo | 30.05, 31.25 | r | The Free Officers take the army’s headquarters in the night.
+1952-07-26 | Alexandria | 31.20, 29.92 | r | King Farouk sails away on his yacht. | Cairo
+1952-08-13 | Kafr el-Dawwar | 31.13, 30.13 | cx | Textile workers strike in support of the revolution, as they see it. The army breaks the strike, and two workers are hanged. | Cairo
+1952-09-09 | Cairo | 30.05, 31.25 | r | A land reform breaks up the biggest estates.
+1956-07-26 | Alexandria | 31.20, 29.92 | r>r:Ismailia | Nasser announces, in the middle of a speech, that Egypt is taking the Suez Canal.
+1956-11-05 | Port Said | 31.26, 32.30 | cx | Israel, Britain and France invade. Washington and Moscow make them leave.
+@ bolivia-1952 | The Bolivian Revolution | 1952–1964 | Bolivia | workers | Tin miners with dynamite beat the army in three days. | Everybody got the vote, the big mines were nationalised and peasants took the land. The unions had the guns, and left the government to others. The army was rebuilt and took power in 1964. | James Dunkerley, Rebellion in the Veins
+1946-11-08 | Pulacayo | -20.38, -66.70 | r | The miners’ union adopts a programme for workers’ power.
+1952-04-09 | La Paz | -16.50, -68.13 | r | A coup by the nationalist MNR is about to fail when the factory workers join in.
+1952-04-11 | Oruro | -17.97, -67.11 | r | Miners cut the railway and beat the regiments coming to help. Around six hundred people die in the three days. | Catavi
+1952-04-17 | La Paz | -16.50, -68.13 | r | The unions found the Bolivian Workers’ Centre, with its own ministers and militias. | Oruro
+1952-07-21 | La Paz | -16.50, -68.13 | r | Women and people who can’t read get the vote. The electorate grows about fivefold.
+1952-10-31 | Catavi | -18.41, -66.58 | r | The three big tin companies are nationalised. | La Paz
+1953-08-02 | Ucureña | -17.58, -65.92 | r | The land reform is signed in front of a huge crowd of peasants. In many valleys they’d already taken the land. | La Paz
+1964-11-04 | La Paz | -16.50, -68.13 | cw | The generals take over.
+@ cuba-1953 | The Cuban Revolution | 1953–1961 | Cuba | national | A small guerrilla army in the mountains and a big underground in the cities brought down Batista. | Land reform, a year that taught hundreds of thousands to read, and free health care. Also one party, an American embargo that never ended and dependence on Moscow. | Samuel Farber, The Origins of the Cuban Revolution Reconsidered; Julia Sweig, Inside the Cuban Revolution
+1953-07-26 | Santiago de Cuba | 20.02, -75.82 | c | Fidel Castro’s attack on the Moncada barracks fails. Dozens of prisoners are tortured and killed.
+1956-12-02 | Las Coloradas | 19.92, -77.66 | rx | Eighty-two men run aground in an old yacht, the Granma. Within days only about twenty are left to fight.
+1957-07-30 | Santiago de Cuba | 20.02, -75.82 | c | Police shoot Frank País, who ran the underground. Santiago stops work for days.
+1958-04-09 | Havana | 23.13, -82.38 | c | A general strike called from above fails. The leadership moves to the mountains for good.
+1958-07-21 | El Jigüe | 19.99, -76.84 | r | A few hundred rebels beat Batista’s summer offensive of around 10,000 soldiers. | Las Coloradas
+1958-12-31 | Santa Clara | 22.41, -79.97 | r | Che Guevara’s column derails an armoured train and takes the city. | El Jigüe
+1959-01-01 | Santiago de Cuba | 20.02, -75.82 | r | Batista has flown out at night. Castro enters Santiago, and a general strike stops any deal behind his back. | El Jigüe
+1959-01-08 | Havana | 23.13, -82.38 | r | The rebels reach Havana. | Santa Clara
+1959-05-17 | La Plata | 20.02, -76.89 | r | The land reform is signed at the old headquarters in the Sierra.
+1961-04-19 | Playa Girón | 22.07, -81.04 | r | An invasion of exiles, organised by the CIA, is beaten in three days. | Havana
+@ algeria-1954 | The Algerian Revolution | 1954–1965 | Algeria | national | Nine million colonised people fought a million settlers and the French army. | Independence, after a war that killed hundreds of thousands. Workers took over the farms and factories the settlers left. The army took over the state. | Frantz Fanon, The Wretched of the Earth; Mohammed Harbi, Le FLN, mirage et réalité
+1945-05-08 | Sétif | 36.19, 5.41 | c | On the day Europe celebrates peace, police fire on Algerians carrying their flag. In the weeks after, French forces kill thousands.
+1954-11-01 | Batna | 35.56, 6.17 | rx | The FLN attacks about seventy places in one night, most of them in the Aurès mountains.
+1955-08-20 | Philippeville | 36.88, 6.90 | n | Rebels and peasants kill more than a hundred people, most of them Europeans. The reprisals kill well over a thousand Algerians.
+1956-08-20 | Soummam | 36.62, 4.55 | r | The FLN meets in secret in Kabylia and gives itself a structure and a programme.
+1957-01-07 | Algiers | 36.78, 3.06 | c | Paratroopers get police powers in Algiers. They break the FLN’s network with mass arrests and torture.
+1958-05-13 | Algiers | 36.78, 3.06 | c | Settlers and generals storm the government building. The French Republic falls, and de Gaulle comes back.
+1960-12-11 | Algiers | 36.78, 3.06 | r | Huge crowds come down from the poor districts under the FLN flag. Everyone can see who the country belongs to.
+1962-03-19 | Algiers | 36.78, 3.06 | r | A ceasefire. Settler terrorists go on killing Algerians for months.
+1962-07-05 | Algiers | 36.78, 3.06 | rw | Independence, 132 years to the day after the French took the city.
+1963-03-22 | Algiers | 36.78, 3.06 | r | Decrees recognise the workers’ management of abandoned farms and factories.
+1965-06-19 | Algiers | 36.78, 3.06 | c | Colonel Boumédiène overthrows Ben Bella.
+@ iraq-1958 | The Iraqi Revolution | 1958–1963 | Iraq | national | Officers killed the king, and the biggest communist party in the Arab world filled the streets. | A land reform and the best family law in the region at the time. In 1963 the Ba’ath took power and murdered thousands of communists. | Hanna Batatu, The Old Social Classes and the Revolutionary Movements of Iraq
+1948-01-27 | Baghdad | 33.31, 44.37 | rx | Police fire on crowds crossing the bridge to protest against a treaty with Britain. The treaty is dropped.
+1958-07-14 | Baghdad | 33.31, 44.37 | r | Brigades under Qasim and Arif take the capital. The royal family is shot, and huge crowds come out.
+1958-09-30 | Baghdad | 33.31, 44.37 | r | A law limits how much land one man can own.
+1959-03-08 | Mosul | 36.34, 43.13 | r | An officers’ revolt against the revolution is put down, with killing on both sides. | Baghdad
+1959-05-01 | Baghdad | 33.31, 44.37 | r | Hundreds of thousands march on May Day and ask for communists in the government. The party decides not to force it.
+1959-07-14 | Kirkuk | 35.47, 44.39 | cx | The anniversary ends in the killing of dozens of Turkmen. Qasim uses it to turn on the communists.
+1963-02-08 | Baghdad | 33.31, 44.37 | cw | The Ba’ath seizes power and hunts the left from house to house, with lists of names.
+@ guinea-bissau-1963 | The revolution in Guinea-Bissau | 1959–1974 | Guinea-Bissau | national | A movement led by an agronomist, Amílcar Cabral, freed the countryside village by village. | It won, and helped bring down fascism in Portugal as well. Cabral didn’t live to see either. | Amílcar Cabral, Return to the Source; Basil Davidson, No Fist Is Big Enough to Hide the Sky
+1959-08-03 | Bissau | 11.86, -15.58 | c | Police shoot striking dockers at the Pidjiguiti quay and kill about fifty.
+1963-01-23 | Tite | 11.78, -15.40 | r | The PAIGC attacks the barracks at Tite, and the armed struggle begins.
+1964-02-13 | Cassacá | 11.12, -15.08 | r | A congress in the liberated south sets up schools, clinics and people’s shops, and puts commanders who abused villagers on trial. | Tite
+1973-01-20 | Conakry | 9.51, -13.71 | cx | Cabral is murdered by men from his own movement. Portugal denied having a hand in it, and few historians believe that.
+1973-05-22 | Guileje | 11.30, -14.65 | r | With new missiles the PAIGC has taken the sky from the Portuguese air force. A main base has to be abandoned. | Conakry
+1973-09-24 | Madina do Boé | 11.75, -14.22 | r | An elected assembly declares independence in the bush. | Guileje
+1974-09-10 | Bissau | 11.86, -15.58 | rw | Portugal, after its own revolution, recognises it. | Madina do Boé
+@ zanzibar-1964 | The Zanzibar Revolution | 1964 | Zanzibar | national | Poor Africans overthrew a sultan and a landowning elite a month after independence. | Land was shared out in three-acre plots, and schools and clinics were made free. A great many Arabs and South Asians were killed or driven out in the first weeks. | Abdul Sheriff and Ed Ferguson, Zanzibar under Colonial Rule
+1963-12-10 | Zanzibar Town | -6.16, 39.20 | n | Britain leaves the islands to the sultan. The party with most of the votes has lost, because of how the seats were drawn.
+1964-01-12 | Zanzibar Town | -6.16, 39.20 | r | Six to eight hundred men led by John Okello take the police armouries before dawn. The sultan escapes by sea.
+1964-01-20 | Bububu | -6.03, 39.22 | cx | Gangs kill Arab families across the island. Nobody knows how many. Estimates run from several hundred to 20,000.
+1964-03-08 | Zanzibar Town | -6.16, 39.20 | r | All land is nationalised.
+1964-04-26 | Dar es Salaam | -6.81, 39.29 | n | Zanzibar and Tanganyika unite as Tanzania. | Zanzibar Town
+@ mozambique-1964 | The Mozambican Revolution | 1960–1975 | Mozambique | national | FRELIMO fought Portugal from the north down, and ran schools and fields where it won. | Free health care and a big literacy drive followed independence. Rhodesia and South Africa then armed a rebel force, and that war killed around a million people. | Eduardo Mondlane, The Struggle for Mozambique
+1960-06-16 | Mueda | -11.67, 39.55 | c | Villagers gather to talk to the governor about freedom. Troops fire on them. The number of dead is still disputed.
+1964-09-25 | Chai | -11.90, 39.93 | r | FRELIMO’s first attack.
+1969-02-03 | Dar es Salaam | -6.81, 39.29 | cx | Eduardo Mondlane, who leads the movement, is killed by a parcel bomb.
+1970-07-01 | Mueda | -11.67, 39.55 | c | Portugal throws 35,000 men at the north. The guerrillas slip away and open new fronts further south.
+1972-12-16 | Wiriyamu | -16.32, 33.62 | cx | Portuguese commandos massacre several hundred villagers. A priest gets the story to the London papers.
+1974-09-07 | Lourenço Marques | -25.97, 32.57 | n | Portugal agrees to go. Settlers seize the radio station and are put down. | Mueda
+1975-06-25 | Lourenço Marques | -25.97, 32.57 | rw | Independence. The capital is soon called Maputo.
+@ angola-1961 | The Angolan Revolution | 1961–1976 | Angola | national | Three rival movements fought Portugal, and then each other, with half the world behind them. | The MPLA held the capital with Cuban help against South Africa and the CIA. The civil war went on, with breaks, until 2002. | Basil Davidson, In the Eye of the Storm
+1961-01-04 | Baixa de Cassange | -9.10, 17.80 | c | Cotton pickers refuse forced planting. Portuguese planes bomb their villages. Thousands may have died.
+1961-02-04 | Luanda | -8.84, 13.23 | rx | Several hundred people with machetes attack the prison and the police.
+1961-03-15 | Uíge | -7.61, 15.06 | n | Coffee workers in the north kill hundreds of settlers and other Africans. The reprisals kill many thousands.
+1975-11-10 | Quifangondo | -8.76, 13.43 | r | On the last day of Portuguese rule, the MPLA and Cuban advisers stop an army just outside the capital. | Luanda
+1975-11-11 | Luanda | -8.84, 13.23 | rw | Agostinho Neto declares independence at midnight.
+1976-03-27 | Cunene | -17.07, 15.73 | r | South Africa’s army pulls back over the border. | Luanda
+@ portugal-1974 | The Carnation Revolution | 1974–1976 | Portugal | workers | Captains tired of colonial war brought down Europe’s oldest dictatorship, and workers took it further than they’d planned. | The colonies got free, and Portugal got a democracy and a health service. The occupied land mostly went back to its owners later. | Raquel Varela, A People’s History of the Portuguese Revolution; Phil Mailer, Portugal: The Impossible Revolution?
+1974-04-25 | Santarém | 39.24, -8.69 | r | After a banned song plays on the radio, a cavalry captain drives his armoured cars to Lisbon. | Lisbon
+1974-04-25 | Lisbon | 38.71, -9.14 | r | Told to stay at home, people flood the streets and put carnations in the soldiers’ rifles. The dictatorship falls in a day. | Santarém
+1974-05-01 | Lisbon | 38.71, -9.14 | r | Half a million march on May Day. A wave of strikes follows.
+1974-09-28 | Lisbon | 38.71, -9.14 | r | Barricades stop a march called by the right. General Spínola resigns.
+1975-03-11 | Lisbon | 38.71, -9.14 | r | Spínola tries a coup and fails. The banks and big industry are nationalised within weeks.
+1975-04-01 | Beja | 38.02, -7.86 | r | Farm labourers in the south occupy the great estates and farm them together. By the end of the year they hold about a million hectares. | Lisbon
+1975-07-13 | Rio Maior | 39.34, -8.94 | cx | Small farmers burn left-wing party offices in the centre and north.
+1975-11-25 | Lisbon | 38.71, -9.14 | c | Radical paratroopers seize air bases and are put down. The revolution stops here.
+1976-04-02 | Lisbon | 38.71, -9.14 | n | The new constitution still says the country is on its way to socialism. | 
+@ ethiopia-1974 | The Ethiopian Revolution | 1974–1978 | Ethiopia | bourgeois | Mutinies, strikes and students finished off an emperor who had hidden a famine. | Every peasant family got the use of land, one of the biggest land reforms in Africa. The officers who took power killed tens of thousands of young revolutionaries. | Elleni Centime Zeleke, Ethiopia in Theory; Andargachew Tiruneh, The Ethiopian Revolution
+1974-01-12 | Negele Borana | 5.33, 39.58 | r | Soldiers with nothing fit to eat or drink lock up their officers and make a visiting general eat their food.
+1974-02-18 | Addis Ababa | 9.03, 38.74 | r | Teachers and taxi drivers strike, and students fill the streets.
+1974-03-07 | Addis Ababa | 9.03, 38.74 | r | The first general strike in the country’s history.
+1974-09-12 | Addis Ababa | 9.03, 38.74 | r | Haile Selassie is driven from his palace in the back of a Volkswagen.
+1974-11-23 | Addis Ababa | 9.03, 38.74 | cx | The officers’ committee, the Derg, shoots about sixty people without trial, among them its own chairman.
+1975-03-04 | Addis Ababa | 9.03, 38.74 | r | All rural land is nationalised, and peasant associations share it out. Hundreds of thousands march to celebrate.
+1977-02-03 | Addis Ababa | 9.03, 38.74 | c | Mengistu has his rivals shot. The Red Terror follows, and bodies of students are left in the streets.
+1978-03-05 | Jijiga | 9.35, 42.80 | n | With Cuban soldiers and Soviet arms, Ethiopia drives out an invasion from Somalia. | Addis Ababa
+@ iran-1978 | The Iranian Revolution | 1978–1981 | Iran | workers | Millions marched, and oil workers struck, until the shah left. | The monarchy was gone. The clerics then crushed the workers’ councils, the women’s movement, the Kurds and the left, and executed thousands. | Asef Bayat, Workers and Revolution in Iran; Ervand Abrahamian, Iran between Two Revolutions
+1978-01-09 | Qom | 34.64, 50.88 | c | Police shoot at religious students. Every forty days there’s a new march for the dead.
+1978-02-18 | Tabriz | 38.08, 46.29 | r | Tabriz rises for a day. | Qom
+1978-08-19 | Abadan | 30.34, 48.30 | cx | Arsonists burn down a cinema and kill more than 370 people. Most blame the shah. It was almost certainly Islamists.
+1978-09-08 | Tehran | 35.69, 51.42 | c | The army fires on a crowd in Jaleh Square. There’s no going back after it.
+1978-10-31 | Abadan | 30.34, 48.30 | r | The oil workers’ strike spreads across the south and cuts off the shah’s money.
+1978-12-11 | Tehran | 35.69, 51.42 | r | Millions march through the country over two days. | Abadan
+1979-01-16 | Tehran | 35.69, 51.42 | r | The shah flies out, and people dance in the traffic.
+1979-02-11 | Tehran | 35.69, 51.42 | rw | Air force technicians and left-wing guerrillas beat the Imperial Guard. The army gives up. | Qom
+1979-03-08 | Tehran | 35.69, 51.42 | rx | Women march for days against the compulsory veil.
+1979-08-19 | Paveh | 35.04, 46.36 | c | Khomeini orders the army into Kurdistan. | Tehran
+1981-06-20 | Tehran | 35.69, 51.42 | cw | Guards fire on half a million protesters. Mass executions of the left begin.
+@ nicaragua-1979 | The Sandinista Revolution | 1978–1990 | Nicaragua | national | Barrios with home-made bombs and a guerrilla army ended a family dictatorship that had lasted 43 years. | Literacy, clinics and land. Then the United States paid for the Contra war, which killed around 30,000 people, and the Sandinistas lost the election of 1990. | Matilde Zimmermann, Sandinista
+1978-01-10 | Managua | 12.14, -86.25 | c | The newspaper editor Pedro Joaquín Chamorro is murdered. Tens of thousands follow his coffin.
+1978-02-26 | Masaya | 11.97, -86.10 | r | The Indigenous quarter of Monimbó rises on its own and holds out for days.
+1978-08-22 | Managua | 12.14, -86.25 | rx | Twenty-five Sandinistas dressed as soldiers seize the National Palace with the whole congress inside.
+1978-09-20 | Estelí | 13.09, -86.36 | c | Somoza bombs the rebel towns one after another. Thousands die. | Managua
+1979-06-04 | León | 12.43, -86.88 | r | A general strike begins, and León rises. | Estelí
+1979-06-27 | Masaya | 11.97, -86.10 | n | About 6,000 fighters and civilians walk out of the bombed capital at night. | Managua
+1979-07-17 | Managua | 12.14, -86.25 | n | Somoza flies to Miami.
+1979-07-19 | Managua | 12.14, -86.25 | rw | The Sandinistas enter the capital. | León
+1980-03-23 | Managua | 12.14, -86.25 | r | Around 60,000 young volunteers go out to the villages to teach people to read. Illiteracy drops from about half to somewhere near 13 per cent.
+@ grenada-1979 | The Grenada Revolution | 1979–1983 | Grenada | workers | A hundred thousand people on a small island ran free schools and clinics and held their budget meetings in public. | The leaders split, soldiers shot the prime minister, and the United States invaded six days later. | Merle Collins, Angel; Brian Meeks, Caribbean Revolutions and Revolutionary Theory
+1974-01-21 | St George’s | 12.05, -61.75 | c | Police shoot Rupert Bishop, father of Maurice, in a protest against the dictator Eric Gairy.
+1979-03-13 | True Blue | 12.00, -61.77 | r>r:St George’s | The New Jewel Movement takes the barracks at dawn and then the radio station. People go out to take the police stations themselves.
+1982-01-29 | St George’s | 12.05, -61.75 | r | The national budget is taken to a conference of delegates from unions, women’s groups and villages.
+1983-10-19 | St George’s | 12.05, -61.75 | c | A crowd frees Maurice Bishop from house arrest. Soldiers of his own army line him and seven others up against a wall and shoot them.
+1983-10-25 | Point Salines | 12.00, -61.79 | cw | About 7,000 American troops invade.
+@ burkina-1983 | The Burkina Faso Revolution | 1983–1987 | Burkina Faso | national | A captain of thirty-three, Thomas Sankara, tried to make one of the poorest countries on Earth feed itself. | Mass vaccination, millions of trees, women in the government. Strikers were sacked and unions broken too. His friend had him killed, and undid most of it. | Thomas Sankara Speaks; Ernest Harsch, Thomas Sankara: An African Revolutionary
+1983-05-17 | Ouagadougou | 12.37, -1.52 | c | Sankara, then prime minister, is arrested. Students and workers march for him.
+1983-08-04 | Pô | 11.17, -1.15 | r | Commandos drive up from the south in trucks borrowed from a building site.
+1983-08-04 | Ouagadougou | 12.37, -1.52 | r | They take the capital in the evening. Sankara goes on the radio and calls on everybody to form committees. | Pô
+1984-08-04 | Ouagadougou | 12.37, -1.52 | r | Upper Volta gets a new name, Burkina Faso, the land of upright people.
+1984-11-25 | Bobo-Dioulasso | 11.18, -4.29 | r | Around two and a half million children are vaccinated in two weeks. | Ouagadougou
+1985-12-25 | Ouahigouya | 13.58, -2.42 | n | A five-day war with Mali over a strip of desert kills more than a hundred people.
+1987-10-15 | Ouagadougou | 12.37, -1.52 | cw | Soldiers shoot Sankara and twelve others at a meeting. Blaise Compaoré rules for the next 27 years.
+@ nepal-1996 | The Nepali Revolution | 1990–2008 | Nepal | peasants | A guerrilla war in the poorest hills and a mass strike in the cities ended the monarchy. | Nepal became a republic without a king. Most of the land reform the Maoists had fought for never came. | Aditya Adhikari, The Bullet and the Ballot Box
+1990-04-06 | Kathmandu | 27.71, 85.32 | r | Police fire on a march to the palace. Three days later the king allows political parties.
+1996-02-13 | Rolpa | 28.37, 82.63 | r | Maoists attack police posts in the western hills and start a people’s war.
+2001-06-01 | Kathmandu | 27.71, 85.32 | n | The crown prince is said to have shot his family and himself. His uncle Gyanendra becomes king.
+2001-11-23 | Dang | 28.05, 82.48 | r | The rebels attack an army barracks for the first time. The army joins the war, and most of its 17,000 dead come after this. | Rolpa
+2005-02-01 | Kathmandu | 27.71, 85.32 | c | Gyanendra sacks the government and rules on his own.
+2006-04-24 | Kathmandu | 27.71, 85.32 | r | After nineteen days of general strike and crowds in their hundreds of thousands, he gives in.
+2006-11-21 | Kathmandu | 27.71, 85.32 | n | The war ends with a peace deal. | Rolpa
+2008-05-28 | Kathmandu | 27.71, 85.32 | r | An elected assembly abolishes the monarchy, 560 votes to 4.
+
+@ commune-1871 | The Paris Commune | 1871 | France | workers | For seventy-two days Paris was run by its workers. Half a dozen other cities tried the same. | The Commune kept the night bakers at home, handed abandoned workshops to the people who worked in them and paid its delegates like workmen. Marx took from it that you can’t just pick up the old state and use it. | Karl Marx, The Civil War in France; Prosper-Olivier Lissagaray, History of the Commune of 1871
+1870-09-04 | Paris | 48.86, 2.35 | r | The emperor has surrendered to the Prussians at Sedan. A crowd walks into the parliament and the Republic is declared.
+1871-03-18 | Paris | 48.86, 2.35 | r | Soldiers come at dawn to take the National Guard’s cannon from Montmartre. Women stand among them, the men won’t shoot, and the government runs to Versailles.
+1871-03-23 | Lyon | 45.76, 4.84 | r | Lyon declares a commune. It lasts about two days. | Paris
+1871-03-23 | Marseille | 43.30, 5.37 | r | A crowd takes the prefecture. Gaston Crémieux, a lawyer, leads the commune there. | Paris
+1871-03-24 | Narbonne | 43.18, 3.00 | r | Émile Digeon proclaims a commune from the town hall. It holds until the end of the month.
+1871-03-24 | Saint-Étienne | 45.44, 4.39 | r | Armourers and miners take the town hall. The prefect is killed the next day, and on 28 March the army moves in. | Lyon
+1871-03-26 | Le Creusot | 46.81, 4.42 | r | The mayor, Jean-Baptiste Dumay, once a turner in the Schneider works, declares for the Commune. Troops end it in two days.
+1871-03-28 | Paris | 48.86, 2.35 | rx | The Commune is proclaimed in front of the town hall, two days after the city voted.
+1871-04-04 | Marseille | 43.30, 5.37 | c>c:Lyon;Narbonne;Saint-Étienne;Le Creusot | The army shells the prefecture and kills more than 150 people. The other communes have already gone.
+1871-04-30 | Lyon | 45.76, 4.84 | cx | The working-class district of La Guillotière rises once more and is beaten overnight.
+1871-05-16 | Paris | 48.86, 2.35 | rx | The column with Napoleon on top is pulled down as a monument to conquest.
+1871-05-21 | Paris | 48.86, 2.35 | cx | Troops from Versailles walk in through an unguarded gate. The Bloody Week begins.
+1871-05-28 | Paris | 48.86, 2.35 | cw | The last barricade falls. Historians’ counts of the dead run from about 6,000 to more than 20,000, many of them shot as prisoners.
+
+@ germany-1918 | The German Revolution | 1918–1923 | Germany | workers | Sailors who refused to die for honour ended an empire. The councils they set up could have taken the whole country. | The Kaiser went and women got the vote. The generals, judges and factory owners stayed where they were, and the workers’ parties never forgave each other. | Pierre Broué, The German Revolution 1917–1923; Rosa Luxemburg, Order Prevails in Berlin
+1918-11-03 | Kiel | 54.32, 10.14 | r | Sailors who wouldn’t put to sea for a last battle have been arrested. A march to free them is shot at, and by the next evening the port is theirs.
+1918-11-06 | Hamburg | 53.55, 10.00 | r | A workers’ and soldiers’ council takes over the city. | Kiel
+1918-11-07 | Munich | 48.14, 11.58 | r | Kurt Eisner leads a march from a peace meeting to the barracks. The king of Bavaria leaves in the night.
+1918-11-09 | Berlin | 52.52, 13.40 | r | The factories empty into the streets and around noon the Kaiser’s abdication is announced. Two republics are declared that afternoon, a social democratic one and a socialist one. | Hamburg
+1918-12-16 | Berlin | 52.52, 13.40 | n | The councils hold their national congress, and most delegates vote to hand power to an elected parliament.
+1919-01-15 | Berlin | 52.52, 13.40 | c | A rising has been put down. Officers of the Freikorps, hired by the government, murder Rosa Luxemburg and Karl Liebknecht.
+1919-02-04 | Bremen | 53.08, 8.80 | c | Freikorps and government troops break the council republic in Bremen.
+1919-04-07 | Munich | 48.14, 11.58 | r | Bavaria is declared a council republic.
+1919-05-02 | Munich | 48.14, 11.58 | c | Troops and Freikorps take Munich. At least 600 people are killed.
+1920-03-13 | Berlin | 52.52, 13.40 | cx | Freikorps march in and declare a new government under Wolfgang Kapp. The biggest general strike Germany has seen finishes it in four days.
+1920-03-17 | Dortmund | 51.51, 7.47 | r | In the Ruhr the strikers have picked up guns. An army of some 50,000 workers takes Dortmund, and within days it holds the whole coalfield.
+1920-04-02 | Essen | 51.46, 7.01 | c>c:Dortmund | The republic they had just saved sends its army in. More than a thousand workers are killed, most of them after giving up.
+1921-03-29 | Leuna | 51.32, 12.00 | c | The occupied chemical works at Leuna is stormed, and the March Action collapses.
+1923-10-23 | Hamburg | 53.55, 10.00 | cw | A few hundred communists attack police stations for a national rising that had already been called off.
+
+@ hungary-1919 | The Hungarian Soviet Republic | 1918–1919 | Hungary | workers | A workers’ republic lasted 133 days with hostile armies on three sides. | It nationalised the land and never shared it out, and it lost the villages. Horthy’s White Terror killed more people than the Red one had, and he ruled until 1944. | Rudolf Tőkés, Béla Kun and the Hungarian Soviet Republic
+1918-10-31 | Budapest | 47.50, 19.04 | r | Soldiers tear the badges off their caps and put asters in their place. The old kingdom is finished in a day.
+1919-03-21 | Budapest | 47.50, 19.04 | r | The Allies order Hungary to give up more land and the government quits. Social democrats and communists, some of them just out of prison, declare a soviet republic.
+1919-05-01 | Szolnok | 47.17, 20.20 | c | The Romanian army reaches the river Tisza.
+1919-05-21 | Miskolc | 48.10, 20.78 | r | A new Red Army, full of volunteers from the Budapest factories, takes back Miskolc. | Budapest
+1919-06-06 | Košice | 48.72, 21.26 | r | It marches into Košice, or Kassa, and cuts the Czechoslovak and Romanian armies off from each other. | Miskolc
+1919-06-16 | Prešov | 49.00, 21.24 | r | A Slovak Soviet Republic is proclaimed.
+1919-06-30 | Košice | 48.72, 21.26 | c>c:Prešov | The Red Army pulls out after Clemenceau promises the Romanians will go home too. They don’t.
+1919-07-20 | Szolnok | 47.17, 20.20 | rx | An attack across the Tisza fails within ten days.
+1919-08-04 | Budapest | 47.50, 19.04 | cw | Béla Kun’s government has resigned and he’s left for Vienna. Romanian troops hold the capital. | Szolnok
+1919-11-16 | Budapest | 47.50, 19.04 | cx | Admiral Horthy rides in on a white horse. His officers have been murdering leftists and Jews since the summer.
+
+@ hungary-1956 | The Hungarian Revolution of 1956 | 1956–1958 | Hungary | workers | Workers’ councils ran the factories of a state that called itself a workers’ state. It sent tanks. | About 2,500 Hungarians and 700 Soviet soldiers died, and some 200,000 people fled the country. The councils carried on a strike for weeks after the fighting was over. | Andy Anderson, Hungary ’56; Bill Lomax, Hungary 1956
+1956-10-23 | Budapest | 47.50, 19.04 | r | A student march grows to some 200,000 people. They pull Stalin’s statue down to its boots, and the police shoot at the crowd outside the radio station.
+1956-10-25 | Budapest | 47.50, 19.04 | cx | A peaceful crowd outside the parliament is shot at. Dozens die, perhaps more than a hundred.
+1956-10-26 | Miskolc | 48.10, 20.78 | r | A workers’ council runs the city.
+1956-10-26 | Mosonmagyaróvár | 47.87, 17.27 | cx | Border guards fire into a march and kill around a hundred people.
+1956-10-30 | Győr | 47.69, 17.64 | r | Councils from all over western Hungary meet in Győr as the Transdanubian National Council.
+1956-10-30 | Budapest | 47.50, 19.04 | r | A crowd storms the party’s city headquarters and lynches some of its defenders. Imre Nagy ends the one-party state the same day.
+1956-11-01 | Budapest | 47.50, 19.04 | rx | Nagy announces that Hungary is leaving the Warsaw Pact.
+1956-11-04 | Budapest | 47.50, 19.04 | c>c:Győr;Miskolc | Soviet tanks attack at dawn.
+1956-11-11 | Csepel | 47.42, 19.07 | c | The steelworkers of Csepel island are the last in Budapest to stop shooting.
+1956-11-14 | Budapest | 47.50, 19.04 | rx | Factory delegates set up the Central Workers’ Council of Greater Budapest and keep the general strike going.
+1956-12-08 | Salgótarján | 48.10, 19.80 | c | Police and soldiers fire on a miners’ demonstration and kill at least 46.
+1958-06-16 | Budapest | 47.50, 19.04 | cx | Nagy is hanged after a secret trial.

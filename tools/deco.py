@@ -43,7 +43,7 @@ SECTIONS = [
         ('Writers', '/archive/'), ('All texts', '/archive/all/'), ('Ask the archive', '/librarian/'), ('Study circles', '/circle/'),
         ('Galaxy of texts', '/archive/galaxy/'), ('Translators\' choices', '/archive/translation/'), ('Plates', '/plates/')]),
     ('Atlas', '/atlas/', 'Struggle on the map and in time', [
-        ('The atlas', '/atlas/'), ('Uprisings, day by day', '/uprisings/'), ('Borders through time', '/atlas/borders/'), ('Narrow places', '/atlas/narrows/'), ('Infrastructure in 3D', '/atlas/infrastructure/')]),
+        ('The atlas', '/atlas/'), ('Revolutions', '/atlas/revolutions/'), ('Uprisings, day by day', '/uprisings/'), ('Borders through time', '/atlas/borders/'), ('Narrow places', '/atlas/narrows/'), ('Infrastructure in 3D', '/atlas/infrastructure/')]),
     ('Analysis', '/analysis/', 'Capital as it stands, and how to plan past it', [
         ('Overview', '/analysis/'), ('Map of capital', '/spectre/capital/'), ('Strike monitor', '/spectre/strikes/'), ('Chokepoints', '/spectre/chokepoints/'),
         ('Models: theory you can run', '/models/'), ('The cybernetic plan', '/plan/')]),
