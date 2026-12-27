@@ -23,6 +23,7 @@ def paragraphs(path, start=None, end=None):
     for pm in re.finditer(r'<(p|h[1-6])\b([^>]*)>(.*?)</\1>', m.group(1), re.S):
         idm = re.search(r'id="(p\d+)"', pm.group(2))
         txt = re.sub(r'<a class="pl"[^>]*>.*?</a>', '', pm.group(3), flags=re.S)
+        txt = re.sub(r'(\d?)<sup[^>]*>\s*([^<]{1,40}?)\s*</sup>\s*/', lambda m: (m[1] + ' ' if m[1] else '') + m[2] + '/', txt)   # 1<sup>1</sup>/2 is a fraction, the other raised figures are notes
         txt = re.sub(r'<sup[^>]*>.*?</sup>', '', txt, flags=re.S)
         txt = html.unescape(re.sub(r'<[^>]+>', '', txt))
         txt = re.sub(r'\s+', ' ', txt).strip()

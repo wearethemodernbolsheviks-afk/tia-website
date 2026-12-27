@@ -1,0 +1,58 @@
+  /* kit: helpers that the chapters written from chapter 11 on share. A chapter starts with a line that says kit, and join() puts this file before it. */
+  var GONE = [34, 32, 29], GOLD = [217, 169, 63], EARTH = [150, 118, 79], WOOL = [185, 169, 138], ALL = [];
+  function head(s, y, c) { g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = c || '#F1E7D2'; g.font = '500 ' + (small ? 26 : 42) + 'px "Invariance Orbit", Monogrid, monospace'; g.fillText(s, W / 2, y); }
+  function bot() { return H - (small ? 46 : 52); }
+  function hide(i) { put(i, clamp(X[i] || W / 2, 4, W - 4), clamp(Y[i] || H / 2, 4, H - 4), OFF, 0); }
+  function person(x, y, r, c) { g.fillStyle = c; g.beginPath(); g.arc(x, y - r * 1.5, r * .62, 0, 7); g.fill(); g.beginPath(); g.moveTo(x - r, y + r); g.lineTo(x - r, y); g.arc(x, y, r, Math.PI, 0); g.lineTo(x + r, y + r); g.fill(); }
+  function spiral(j, k) { var r = k * Math.sqrt(j + .5), a = j * 2.39996; return [Math.cos(a) * r, Math.sin(a) * r]; }
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+
+  /* things: a shape filled off screen on a sheet of 100, read back as at most n dots */
+  function poly(q, a) { q.moveTo(a[0], a[1]); for (var i = 2; i < a.length; i += 2) q.lineTo(a[i], a[i + 1]); q.closePath(); }
+  var DRAW = {
+    coat: function (q) { poly(q, [38, 6, 62, 6, 76, 14, 94, 62, 80, 68, 72, 40, 74, 96, 26, 96, 28, 40, 20, 68, 6, 62, 24, 14]); q.fill(); q.globalCompositeOperation = 'destination-out'; q.beginPath(); poly(q, [42, 4, 58, 4, 50, 34]); q.fill(); q.fillRect(49, 34, 2.4, 62); },
+    corn: function (q) { for (var k = -2; k < 3; k++) { q.save(); q.translate(50, 96); q.rotate(k * .24); q.fillRect(-1.8, -58, 3.6, 58); for (var j = 0; j < 5; j++) { q.beginPath(); q.ellipse(-4, -58 - j * 6.6, 3, 5.4, -.5, 0, 7); q.fill(); q.beginPath(); q.ellipse(4, -58 - j * 6.6, 3, 5.4, .5, 0, 7); q.fill(); } q.restore(); } q.fillRect(36, 62, 28, 7); },
+    house: function (q) { poly(q, [50, 6, 96, 44, 84, 44, 84, 94, 16, 94, 16, 44, 4, 44]); q.fill(); q.globalCompositeOperation = 'destination-out'; q.fillRect(42, 62, 16, 32); q.fillRect(24, 52, 12, 12); q.fillRect(64, 52, 12, 12); },
+    iron: function (q) { q.fillRect(14, 20, 72, 16); q.fillRect(42, 36, 16, 28); q.fillRect(14, 64, 72, 16); },
+    boot: function (q) { poly(q, [30, 6, 60, 6, 60, 54, 92, 72, 92, 92, 26, 92]); q.fill(); q.globalCompositeOperation = 'destination-out'; q.fillRect(24, 80, 70, 3); },
+    coin: function (q) { q.arc(50, 50, 46, 0, 7); q.fill(); q.globalCompositeOperation = 'destination-out'; q.lineWidth = 2.6; q.beginPath(); q.arc(50, 50, 38, 0, 7); q.stroke(); q.lineWidth = 6; q.beginPath(); q.moveTo(63, 36); q.bezierCurveTo(60, 22, 42, 24, 43, 40); q.bezierCurveTo(44, 54, 46, 62, 36, 73); q.lineTo(66, 73); q.moveTo(34, 52); q.lineTo(58, 52); q.stroke(); },
+    cotton: function (q) { [[34, 40, 20], [62, 34, 21], [70, 58, 18], [42, 62, 21]].forEach(function (c) { q.moveTo(c[0] + c[2], c[1]); q.arc(c[0], c[1], c[2], 0, 7); }); q.fill(); q.beginPath(); poly(q, [48, 78, 56, 78, 60, 98, 52, 98]); q.fill(); q.globalCompositeOperation = 'destination-out'; q.lineWidth = 2.4; q.beginPath(); q.arc(36, 42, 11, 3.6, 5.6); q.moveTo(76, 40); q.arc(64, 38, 12, .2, 1.8); q.stroke(); },
+    spool: function (q) { q.fillRect(20, 6, 60, 12); q.fillRect(20, 82, 60, 12); q.fillRect(28, 22, 44, 56); q.globalCompositeOperation = 'destination-out'; for (var k = 0; k < 6; k++) { q.save(); q.translate(50, 28 + k * 9.4); q.rotate(-.12); q.fillRect(-26, 0, 52, 2.2); q.restore(); } },
+    loaf: function (q) { q.moveTo(8, 84); q.lineTo(8, 50); q.quadraticCurveTo(10, 22, 34, 24); q.lineTo(74, 24); q.quadraticCurveTo(94, 26, 92, 52); q.lineTo(92, 84); q.closePath(); q.fill(); q.globalCompositeOperation = 'destination-out'; [28, 46, 64].forEach(function (x) { q.save(); q.translate(x, 40); q.rotate(.5); q.fillRect(-1.6, -13, 3.2, 26); q.restore(); }); },
+    fire: function (q) { q.moveTo(50, 4); q.bezierCurveTo(62, 30, 88, 42, 80, 70); q.bezierCurveTo(76, 92, 24, 92, 20, 70); q.bezierCurveTo(16, 54, 32, 48, 34, 30); q.bezierCurveTo(42, 36, 48, 22, 50, 4); q.fill(); q.globalCompositeOperation = 'destination-out'; q.beginPath(); q.moveTo(50, 50); q.bezierCurveTo(62, 64, 62, 80, 50, 82); q.bezierCurveTo(38, 80, 40, 66, 50, 50); q.fill(); },
+    man: function (q) { q.arc(50, 17, 14, 0, 7); q.fill(); q.beginPath(); q.moveTo(22, 98); q.lineTo(22, 58); q.quadraticCurveTo(24, 36, 50, 36); q.quadraticCurveTo(76, 36, 78, 58); q.lineTo(78, 98); q.closePath(); q.fill(); },
+    grub: function (q) { for (var k = 0; k < 7; k++) { var x = 14 + k * 11.6, y = 56 - Math.sin(k / 6 * Math.PI) * 14; q.moveTo(x + 9.5, y); q.arc(x, y, 9.5, 0, 7); } q.fill(); q.lineWidth = 2.4; q.beginPath(); for (k = 1; k < 6; k++) { x = 14 + k * 11.6; y = 56 - Math.sin(k / 6 * Math.PI) * 14; q.moveTo(x - 2, y + 9); q.lineTo(x - 3, y + 17); q.moveTo(x + 3, y + 9); q.lineTo(x + 3, y + 17); } q.moveTo(86, 48); q.lineTo(91, 34); q.moveTo(90, 50); q.lineTo(98, 39); q.stroke(); q.globalCompositeOperation = 'destination-out'; q.beginPath(); q.arc(87, 53, 2.2, 0, 7); q.fill(); },
+    fly: function (q) { [1, -1].forEach(function (s) { q.save(); q.translate(50, 50); q.scale(s, 1); q.beginPath(); q.moveTo(3, -6); q.bezierCurveTo(10, -44, 46, -50, 47, -28); q.bezierCurveTo(47, -8, 26, 0, 3, 0); q.closePath(); q.fill(); q.beginPath(); q.moveTo(3, 3); q.bezierCurveTo(26, 2, 42, 14, 34, 32); q.bezierCurveTo(26, 46, 8, 34, 3, 10); q.closePath(); q.fill(); q.restore(); }); q.fillRect(48, 34, 4, 46); q.lineWidth = 1.8; q.beginPath(); q.moveTo(49, 34); q.quadraticCurveTo(44, 20, 36, 18); q.moveTo(51, 34); q.quadraticCurveTo(56, 20, 64, 18); q.stroke(); q.globalCompositeOperation = 'destination-out'; [1, -1].forEach(function (s) { q.beginPath(); q.arc(50 + s * 31, 24, 6.4, 0, 7); q.fill(); q.beginPath(); q.arc(50 + s * 22, 70, 4.4, 0, 7); q.fill(); }); }
+  }, seenAs = {};
+  DRAW.coach = function (q) { q.moveTo(22, 20); q.lineTo(80, 20); q.quadraticCurveTo(84, 50, 68, 62); q.lineTo(34, 62); q.quadraticCurveTo(18, 50, 22, 20); q.fill(); q.fillRect(18, 15, 66, 5); q.fillRect(4, 40, 12, 4); q.fillRect(4, 40, 4, 20); q.fillRect(4, 58, 30, 4); q.lineWidth = 3.4; [[24, 74, 15], [76, 71, 19]].forEach(function (c) { q.beginPath(); q.arc(c[0], c[1], c[2], 0, 7); q.stroke(); for (var k = 0; k < 5; k++) { q.beginPath(); q.moveTo(c[0], c[1]); q.lineTo(c[0] + Math.cos(k * 1.2566 + .3) * c[2], c[1] + Math.sin(k * 1.2566 + .3) * c[2]); q.stroke(); } }); q.globalCompositeOperation = 'destination-out'; q.fillRect(30, 26, 16, 14); q.fillRect(56, 26, 16, 14); q.fillRect(50, 22, 1.6, 38); };
+  DRAW.works = function (q) { q.fillRect(6, 50, 88, 46); q.fillRect(14, 8, 9, 44); q.fillRect(30, 18, 9, 34); poly(q, [46, 50, 46, 38, 62, 50, 62, 38, 78, 50, 78, 38, 94, 50]); q.fill(); q.globalCompositeOperation = 'destination-out'; for (var k = 0; k < 5; k++) { q.fillRect(12 + k * 16.5, 60, 9, 10); q.fillRect(12 + k * 16.5, 78, 9, 10); } };
+  /* cells: n blocks in rows of per, each holding k dots, col(cell, dot) gives the colour */
+  function cells(a, n, per, k, wide, box, col, fill) { var gw = box[2] / per, rws = Math.ceil(n / per), gh = box[3] / rws, tall = Math.ceil(k / wide), ux = gw * (fill || .82) / wide, uy = gh * (fill || .82) / tall, s = Math.max(1.4, Math.min(ux, uy) * .78); for (var i = 0; i < n * k; i++) { var c = Math.floor(i / k), j = i % k, cl = col(c, j); if (!cl) { hide(a + i); continue; } put(a + i, box[0] + (c % per) * gw + (gw - ux * (wide - 1)) / 2 + (j % wide) * ux, box[1] + Math.floor(c / per) * gh + (gh - uy * (tall - 1)) / 2 + Math.floor(j / wide) * uy, cl, s); } return a + n * k; }
+  function thing(name, n) {
+    var id = name + n, c, q, d, st, p, i, j, S_ = 300; if (seenAs[id]) return seenAs[id]; c = document.createElement('canvas'); c.width = c.height = S_; q = c.getContext('2d'); q.scale(3, 3); q.fillStyle = q.strokeStyle = '#fff'; q.beginPath(); DRAW[name](q); d = q.getImageData(0, 0, S_, S_).data;
+    for (st = 2; st < 60; st += .2) { p = []; for (j = st / 2; j < S_; j += st) for (i = st / 2; i < S_; i += st) if (d[(Math.floor(j) * S_ + Math.floor(i)) * 4 + 3] > 120) p.push([i / S_ - .5, j / S_ - .5]); if (p.length <= n) break; } return seenAs[id] = { p: p, st: st / S_ };
+  }
+  /* lay n dots from a as a thing of size z at x, y; the ones left over hide */
+  function lay(a, n, name, x, y, z, c) { var t = thing(name, n), s = Math.max(1.5, t.st * z * .74); for (var k = 0; k < n; k++) { if (k < t.p.length) put(a + k, x + t.p[k][0] * z, y + t.p[k][1] * z, c, s); else hide(a + k); } }
+  function sh(x) { return x + (x === 1 ? ' shilling' : ' shillings'); }
+  function half(x) { var w = Math.floor(x), f = x - w; return (w || !f ? w : '') + (f === .5 ? '½' : ''); }
+  /* a column of dots n wide that grows upward from a floor, one colour after another */
+  function column(a, parts, x, floor, wide, u, s) { var n = 0; parts.forEach(function (p) { for (var j = 0; j < p[0]; j++, n++) put(a + n, x + (n % wide) * u, floor - Math.floor(n / wide) * u, p[1], s); }); return n; }
+  function disc(a, n, x, y, k, c, s) { for (var j = 0; j < n; j++) { var q = spiral(j, k); put(a + j, x + q[0], y + q[1], c, s || Math.max(1.4, k * 1.15)); } return a + n; }
+  function rest(a) { for (; a < N; a++) hide(a); }
+  function also(fn) { var old = tick; tick = old ? function (t) { old(t); fn(t); return true; } : function (t) { fn(t); return true; }; }
+  /* dots a to b travel a path: at(i, q) puts dot i at q from 0 to 1, sp(i) is how much of the path it does in a second */
+  function flow(a, b, sp, at) { var u = new Float32Array(N), i; for (i = a; i < b; i++) { u[i] = hash(i + 3); at(i, u[i]); } if (still) return; var t0 = performance.now(), lt = 0; also(function (t) { var d = lt ? Math.min(.05, (t - lt) / 1000) : .016; lt = t; for (var i = a; i < b; i++) { u[i] += d * sp(i); if (u[i] >= 1) { u[i] -= 1; at(i, u[i]); jump(i); } else { at(i, u[i]); if (t - t0 > 2200) jump(i); } } }); }
+  /* every dot from a to b sways: fn(i, seconds, ease) gives the offset from where it was put */
+  function sway(a, b, fn) { if (still) return; var bx = Float32Array.from(TX), by = Float32Array.from(TY), t0 = performance.now(); also(function (t) { var e = (t - t0) / 1000, k = Math.min(1, e / 1.8); for (var i = a; i < b; i++) { var o = fn(i, e, k, bx[i], by[i]); TX[i] = bx[i] + o[0]; TY[i] = by[i] + o[1]; if (e > 2.4) jump(i); } }); }
+  /* a small person of exactly 43 dots, for crowds */
+  var FORM = (function () { var L = []; [3, 3, 3, 5, 7, 7, 5, 5, 5].forEach(function (w, r) { for (var k = 0; k < w; k++) L.push([k - (w - 1) / 2, r - 4]); }); return L; })();
+  function mini(a, x, y, h, c) { var u = h / 9; for (var j = 0; j < 43; j++) put(a + j, x + FORM[j][0] * u, y + FORM[j][1] * u, c, Math.max(1.4, u * .8)); return a + 43; }
+  function lbl(s, x, y, c, f) { txt(s, x, y, 'center', c || '#B9B09E', f || (small ? 12 : 16)); }
+  function note(id, t) { $('#wd-t-' + id).textContent = t; }
+  function again(id) { if (cur === id) show(id); }
+  function pick(attr, fn) { var L = $$('button[data-' + attr + ']'); L.forEach(function (b) { b.addEventListener('click', function () { L.forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); fn(+b.getAttribute('data-' + attr)); }); }); ALL.push(function () { fn(+L[0].getAttribute('data-' + attr)); }); }
+  function slide(name, fn, say) { var e = $('#wd-' + name), o = $('[data-o="' + name + '"]'); function f() { o.textContent = say ? say(+e.value) : e.value; fn(+e.value); } e.addEventListener('input', f); ALL.push(f); }
+  function init() { ALL.forEach(function (f) { f(); }); }
+  var API = {};
+

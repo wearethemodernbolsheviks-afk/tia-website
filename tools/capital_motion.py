@@ -9,6 +9,9 @@ import align
 ROOT = Path(__file__).resolve().parents[1]
 esc = html.escape
 EN_P, DE_P = '/archive/marx/capital-volume-one/', '/archive/werke/23-000/'
+CHAPTERS = [1, 2, 4, 10, 11, 15, 16, 23, 25, 26]                                                                    # the first chapter of each page, as in capital_NN.py
+ORDER = [('the-commodity', 'Chapter 1', 'The commodity'), ('money', 'Chapters 2 and 3', 'Money'), ('the-trick', 'Chapters 4 to 9', 'The trick'), ('the-working-day', 'Chapter 10', 'The working day'), ('many-hands', 'Chapters 11 to 14', 'Many hands'), ('machinery', 'Chapter 15', 'Machinery'),
+         ('wages', 'Chapters 16 to 22', 'Wages'), ('accumulation', 'Chapters 23 and 24', 'Accumulate!'), ('the-reserve-army', 'Chapter 25', 'The reserve army'), ('blood-and-fire', 'Chapters 26 to 33', 'Blood and fire')]
 R, I, D, M = '#FF3038', '#F1E7D2', '#4A4740', '#8C8474'
 
 CSS = """
@@ -26,17 +29,33 @@ CSS = """
 .wd-lost > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.25fr); gap: 10px 36px; border-top: 1px solid rgba(241,231,210,.3); padding: 18px 0; } .wd-lost p { margin: 0; font-size: 17px; line-height: 1.55; } .wd-lost p:first-child { color: #F1E7D2; font-size: 20px; } .wd-lost p:nth-child(2) { color: #FF5A55; font-size: 20px; }
 .wd-read { scroll-margin-top: 80px; } .wd-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 22px; } .wd-bar select { flex: 1; min-width: 220px; max-width: 420px; } .wd-rows h3 { margin: 34px 0 14px; font: 400 21px/1.3 var(--mono); color: #FF5A55; }
 .wd-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 44px; padding: 8px 0; } .wd-row p { margin: 0 0 12px; font-size: 17px; line-height: 1.62; } .wd-row > div:last-child p { color: #CFC4AF; } .wd-rows.en .wd-row, .wd-rows.de .wd-row { grid-template-columns: minmax(0, 78ch); } .wd-rows.en .wd-row > div:last-child, .wd-rows.de .wd-row > div:first-child { display: none; } .wd-rows.de .wd-row > div:last-child p { color: #F1E7D2; }
+.wd-turn { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 40px; } .wd-turn a { border-top: 1px solid rgba(241,231,210,.3); padding: 16px 0; text-decoration: none !important; color: #F1E7D2; } .wd-turn small { display: block; font: 400 15px/1.4 var(--mono); color: #B9B09E; } .wd-turn b { display: block; margin-top: 4px; font: 500 clamp(24px, 2.8vw, 44px)/1.1 var(--display, "Invariance Orbit", Monogrid, monospace); } .wd-turn a:hover b { color: #FF5A55; } .wd-turn .nx { text-align: right; grid-column: 2; }
 .wd-txt p { max-width: 74ch; font-size: 17px; line-height: 1.6; }
 @media (max-width: 980px) { .wd { grid-template-columns: minmax(0, 1fr); } .wd-view { top: 0; height: 47vh; min-height: 0; z-index: 2; background: rgb(11, 8, 6) !important; margin: 0 calc(var(--pad, 20px) * -1); } .wd-key { left: var(--pad, 20px); right: var(--pad, 20px); font-size: 14px; gap: 2px 14px; } .wd-step { min-height: 92vh; justify-content: flex-start; padding: 26px 0 40px; } .wd-step p { font-size: 17px; } .wd-now { grid-template-columns: minmax(0, 1fr); } .wd-lost > div { grid-template-columns: minmax(0, 1fr); } }
 @media (min-width: 621px) and (max-width: 980px) { .wd-now { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 760px) { .wd-row { grid-template-columns: minmax(0, 1fr); border-top: 1px solid rgba(241,231,210,.18); padding-top: 14px; } }
+@media (max-width: 760px) { .wd-turn { grid-template-columns: minmax(0, 1fr); } .wd-turn .nx { text-align: left; grid-column: 1; } .wd-row { grid-template-columns: minmax(0, 1fr); border-top: 1px solid rgba(241,231,210,.18); padding-top: 14px; } }
 """
 
 
 
 def join(num):
-    """head + chapter + tail = one script"""
-    d = ROOT / 'tools/capital'; (ROOT / f'assets/capital-{num}.js').write_text(''.join((d / f'{n}.js').read_text(encoding='utf-8') for n in ('head', str(num), 'tail')), encoding='utf-8')
+    """head + kit, if the chapter asks for it + chapter + tail = one script"""
+    d = ROOT / 'tools/capital'; kit = ('kit',) if '/* kit' in (d / f'{num}.js').read_text(encoding='utf-8')[:80] else (); (ROOT / f'assets/capital-{num}.js').write_text(''.join((d / f'{n}.js').read_text(encoding='utf-8') for n in ('head', *kit, str(num), 'tail')), encoding='utf-8')
+
+
+def buttons(label, attr, *o): return f'<div class="wd-b" role="group" aria-label="{label}">' + ''.join(f'<button type="button" data-{attr}="{k}" aria-pressed="{"true" if k == 0 else "false"}">{t}</button>' for k, t in enumerate(o)) + '</div>'
+def slider(label, name, lo, hi, val, step=1): return f'<label>{label} <output data-o="{name}">{val}</output><input type="range" id="wd-{name}" min="{lo}" max="{hi}" step="{step}" value="{val}"></label>'
+def out(name, h=4.8): return f'<p class="wd-out" id="wd-t-{name}" aria-live="polite" style="min-height: {h}em"></p>'
+
+
+def cut(L, start, end, heads, lang):
+    """the paragraphs of a run of chapters without their notes: from the one that matches start up to the one that matches end; heads opens a new chapter"""
+    a = find(L, lambda t: re.search(start, t[:140])); b = find(L, lambda t: re.search(end, t[:140]), a + 1); got = []; on = True; en = lang == 'en'
+    for p, t in L[a:b]:
+        if re.match(heads, t): on = True
+        elif re.match(r'\[\d+\] ' if en else r'\(\d{1,3}[a-z]?\) ', t): on = False
+        if on and '| Inhalt |' not in t and not re.fullmatch(r'[_\s]+', t): got.append((p, re.sub(r'\s?\^', '', t) if en else re.sub(r'\s?\([1-9]\)', '', t)))
+    return got
 
 
 def find(L, test, start=0): return next(i for i in range(start, len(L)) if test(L[i][1]))
@@ -76,6 +95,7 @@ def build(page, dm, ABOUT_CSS, _v, c):
     now = ''.join(f'<div><h3>{esc(n)}</h3><p>{esc(t)}</p><small>' + '; '.join(f'<a href="{u}">{esc(s)}</a>' for s, u in src) + '</small></div>' for n, t, src in c.NOW)
     lost = ''.join(f'<div><p lang="de">{esc(g)}</p><p>{esc(e if not e.isupper() else e.capitalize())}</p><p>{esc(t)}</p></div>' for g, e, t in c.LOST)
     opts = ''.join(f'<option value="{i}">{i + 1}. {esc(e)}</option>' for i, (e, d) in enumerate(c.SECT)); url = f'/capital/{c.SLUG}/'; js = f'assets/capital-{c.NUM}.js'
+    k = next(i for i, o in enumerate(ORDER) if o[0] == c.SLUG); turn = ''.join(f'<a class="{n}" href="/capital/{o[0]}/"><small>{w}: {o[1]}</small><b>{o[2]}</b></a>' for n, w, o in (('pv', 'Before', ORDER[k - 1] if k else None), ('nx', 'Next', ORDER[k + 1] if k + 1 < len(ORDER) else None)) if o)
     body = f"""<div class="dk-main">
   <section class="dk-hero ab-wrap"><p class="dk-kick" style="color: #F2C14E">{dm('#F2C14E')}<a href="/capital/" style="color: inherit">Capital in motion</a> · {label}{dm('#F2C14E')}</p><h1 class="dk-h1">{c.TITLE}</h1>
     <p class="dk-lede">{c.LEDE}</p>
@@ -87,6 +107,7 @@ def build(page, dm, ABOUT_CSS, _v, c):
     <div class="wd-bar"><select id="wd-sec" aria-label="Section">{opts}</select><button type="button" data-lang="both" aria-pressed="true">Both</button><button type="button" data-lang="en" aria-pressed="false">English</button><button type="button" data-lang="de" aria-pressed="false">Deutsch</button></div>
     <div class="wd-rows" id="wd-rows"><p>The text loads when you get here. You can also read it <a href="{EN_P}#{x.en[0][0]}">in English</a> or <a href="{DE_P}#{x.de[0][0]}">in German</a> in the archive.</p></div></section>
   <section class="dk-sec ab-wrap"><div class="dk-sh"><h2>About this version</h2></div><div class="wd-txt">{c.about(f'{EN_P}#{x.en[0][0]}')}</div></section>
+  <section class="dk-sec ab-wrap"><nav class="wd-turn" aria-label="Chapters">{turn}</nav></section>
 </div>"""
     out = page(f'{c.TITLE} · Capital, {label.lower()} · TIA', c.DESC, url, body, css=ABOUT_CSS + CSS + getattr(c, 'CSS', ''), script=False, active='Archive', scripts=f'<script src="/{js}?v={_v(js)}" defer></script>\n')
     d = ROOT / 'capital' / c.SLUG; d.mkdir(parents=True, exist_ok=True); (d / 'index.html').write_text(out, encoding='utf-8'); return len(S), pairs, x.words
@@ -108,18 +129,27 @@ def hub(page, dm, ABOUT_CSS):
     TB = [(x, y) for x in range(20, 201, 12) for y in (150, 162)] + [(x, y) for x in (32, 44, 176, 188) for y in range(66, 145, 12)]
     head = ''.join(f'<circle cx="{x}" cy="{y}" r="3" style="fill: #C79A62"/>' for x, y in TB) + ''.join(f'<circle cx="{110 + cos(k * .42) * (4 + k * .75):.1f}" cy="{178 + k * .7 - abs(sin(k * .42)) * 3:.1f}" r="2" style="fill: {R}"/>' for k in range(46))
     stack = ''.join(f'<circle cx="{38 + k % 6 * 11}" cy="{196 - k // 6 * 11}" r="2.6" style="fill: {M if k < 72 else I}"/>' for k in range(90)) + ''.join(f'<circle cx="{128 + k % 6 * 11}" cy="{196 - k // 6 * 11}" r="2.6" style="fill: {M if k < 72 else I if k < 84 else R}"/>' for k in range(102))
+    dot = lambda x, y, r, c: f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" style="fill: {c}"/>'
+    coin = ''.join(dot(110 + cos(k * 2.4) * (k + .5) ** .5 * 6, 110 + sin(k * 2.4) * (k + .5) ** .5 * 6, 2.4, '#D9A93F' if k < 150 else D) for k in range(230))
+    hands = ''.join(dot(30 + s * 13.6, 186 - s * 11.6 - a, 2.6, '#D9A93F') for s in range(13) for a in (17,)) + ''.join(dot(30 + s * 13.6 + dx, 186 - s * 11.6 + dy, 2.2, I) for s in range(13) for dx, dy in ((0, -6), (-3, 0), (3, 0), (-3, 5), (3, 5), (0, 3))) + ''.join(dot(14 + k * 4.4, 210 - k * 3.75, 1.4, M) for k in range(44))
+    slip = ''.join(dot(26 + h % 4 * 46 + j % 5 * 7.4, 40 + h // 4 * 52 + j // 5 * 7.4, 2.4, I if h < 6 else R) for h in range(12) for j in range(25))
+    spiral = ''.join(dot(110 + cos(k * .17) * (6 + k * .245), 110 + sin(k * .17) * (6 + k * .245), 1.6 + k * .0036, I if k < 60 else R) for k in range(370))
     rows = [('the-commodity', head, 'The commodity', 'Chapter 1', 'A coat, a roll of linen, and what they’ve got in common. How things came to have a price, where money comes from, and the table that stands on its head.', '19 steps, and the 18,000 words of the chapter in English and German'),
+            ('money', coin, 'Money', 'Chapters 2 and 3', 'Why swapping doesn’t work, what a price is made of, how a coin wears down to a piece of paper, and the day everybody wants cash.', '17 steps, and the 20,000 words of both chapters in English and German'),
             ('the-trick', stack, 'The trick', 'Chapters 4 to 9', 'He pays a fair price for everything and sells at a fair price, and there’s more money at the end. The riddle, the man who’s for sale, and twenty pounds of yarn.', '16 steps, and the 30,000 words of the six chapters in English and German'),
             ('the-working-day', ring, 'The working day', 'Chapter 10', 'How long can somebody else have you for? The boyar’s land, the stolen minutes, the witnesses, and ten hours won in a fight that lasted decades.', '16 steps, and the 22,000 words of the chapter in English and German'),
+            ('many-hands', hands, 'Many hands', 'Chapters 11 to 14', 'What people can do together that none of them can do alone, and who gets it. The masons on the ladder, seventy-two people making a needle, and the 500 hammers of Birmingham.', '18 steps, and the 22,000 words of the four chapters in English and German'),
             ('machinery', warp, 'Machinery', 'Chapter 15', 'What happens when a machine learns your job. The mule, the broken looms, the 800,000 weavers, and who gets the time a machine saves.', '19 steps, and the 46,000 words of the chapter in English and German'),
+            ('wages', slip, 'Wages', 'Chapters 16 to 22', 'How a day that’s half unpaid gets to look like a day that’s paid. The serf, the slave and you, pay by the hour, pay by the piece, and the people in between.', '15 steps, and the 18,000 words of the seven chapters in English and German'),
+            ('accumulation', spiral, 'Accumulate!', 'Chapters 23 and 24', 'What he does with the profit, and why after five years none of it’s his. Abraham and Isaac, the invisible threads, and soup for sixty-four.', '15 steps, and the 15,000 words of both chapters in English and German'),
             ('the-reserve-army', crowd, 'The reserve army', 'Chapter 25', 'Why there are always people without work. The golden chain, the big capitals and the small ones, one room in Bradford, and Ireland after the famine.', '19 steps, and the 35,000 words of the chapter in English and German'),
             ('blood-and-fire', drip, 'Blood and fire', 'Chapters 26 to 33', 'Where people with nothing to sell but their work came from. The sheep, the branding irons, the slave ships, the national debt, and a rich man alone on a beach in Australia.', '21 steps, and the 19,000 words of the eight chapters in English and German')]
     li = ''.join(f'<a href="/capital/{s}/"><svg viewBox="0 0 220 220" aria-hidden="true">{g}</svg><div><p class="n">{c}</p><h2>{t}</h2><p>{d}</p><p class="n">{n}</p></div></a>' for s, g, t, c, d, n in rows)
     body = f"""<div class="dk-main">
   <section class="dk-hero ab-wrap"><p class="dk-kick" style="color: #F2C14E">{dm('#F2C14E')}The archive{dm('#F2C14E')}</p><h1 class="dk-h1">Capital in motion</h1>
-    <p class="dk-lede">Marx’s Capital, a chapter at a time, in pictures you can move. The numbers come from the book, every quotation is checked against it, and the full chapter is underneath in English and German.</p></section>
+    <p class="dk-lede">The whole first volume of Marx’s Capital, all 33 chapters, in pictures you can move. The numbers come from the book, every quotation is checked against it, and the full text is underneath in English and German.</p></section>
   <section class="dk-sec ab-wrap"><div class="cm">{li}</div></section>
-  <section class="dk-sec ab-wrap"><div class="wd-txt"><p>The rest of the book is in the archive, <a href="{EN_P}">in English</a> and <a href="{DE_P}">in German</a>.</p></div></section>
+  <section class="dk-sec ab-wrap"><div class="wd-txt"><p>If you’ve never read it, start with the working day. If you’d rather go in order, it’s ten pages and every one of them has a link to the next. The prefaces and Marx’s notes are in the archive, <a href="{EN_P}">in English</a> and <a href="{DE_P}">in German</a>.</p></div></section>
 </div>"""
-    out = page('Capital in motion · TIA', 'Marx’s Capital a chapter at a time, in moving pictures: the commodity, where profit comes from, the working day, machinery, the reserve army and how it all started so far, each with the whole chapter in English and German.', '/capital/', body, css=ABOUT_CSS + HUB_CSS + '.wd-txt p { font-size: 17px; line-height: 1.6; }', script=False, active='Archive')
+    out = page('Capital in motion · TIA', 'The whole first volume of Marx’s Capital in moving pictures, all 33 chapters on ten pages: money, profit, the working day, machinery, wages, unemployment and how it all started, with the full text in English and German.', '/capital/', body, css=ABOUT_CSS + HUB_CSS + '.wd-txt p { font-size: 17px; line-height: 1.6; }', script=False, active='Archive')
     (ROOT / 'capital').mkdir(exist_ok=True); (ROOT / 'capital/index.html').write_text(out, encoding='utf-8')
