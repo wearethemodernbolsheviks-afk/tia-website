@@ -1,4 +1,4 @@
-"""Capital in motion (/capital/): what every chapter shares. A chapter is a module (capital_10.py, capital_15.py) with its words, figures and sources, and a file of scenes in tools/capital/.
+"""Capital in motion (/capital/): what every chapter shares. A chapter is a module (capital_10.py, capital_15.py, capital_25.py) with its words, figures and sources, and a file of scenes in tools/capital/.
 Every quotation is looked up in the archive's own text of the chapter when the page is built, and the build stops if a word is different.
 The whole chapter, German beside English, goes to assets/capital/NN.json (tools/align.py pairs the paragraphs)."""
 import html
@@ -103,8 +103,10 @@ def hub(page, dm, ABOUT_CSS):
     from math import cos, sin, tau
     ring = ''.join(f'<circle cx="{110 + cos(k / 72 * tau - tau / 4) * r:.1f}" cy="{110 + sin(k / 72 * tau - tau / 4) * r:.1f}" r="2.1" style="fill: {R if 18 <= k < 54 else D}"/>' for k in range(72) for r in (60, 71, 82, 93))
     warp = ''.join(f'<circle cx="{20 + k * 12}" cy="{18 + j * 9.2 + (k % 3) * 3:.1f}" r="1.7" style="fill: {I}"/>' for k in range(16) for j in range(18)) + ''.join(f'<rect x="{18 + k * 12}" y="188" width="4" height="16" style="fill: {R}"/>' for k in range(16))
+    crowd = ''.join(f'<circle cx="{20 + k % 16 * 12}" cy="{18 + k // 16 * 11}" r="2.3" style="fill: {I}"/>' for k in range(144) if k % 16 * 7 % 5 or k // 16 % 3) + ''.join(f'<circle cx="{20 + (sin(k * 127.1 + 3) * 43758.5) % 1 * 180:.0f}" cy="{138 + (sin(k * 311.7 + 9) * 43758.5) % 1 * 66:.0f}" r="2.3" style="fill: {R}"/>' for k in range(70))
     rows = [('the-working-day', ring, 'The working day', 'Chapter 10', 'How long can somebody else have you for? The boyar’s land, the stolen minutes, the witnesses, and ten hours won in a fight that lasted decades.', '16 steps, and the 22,000 words of the chapter in English and German'),
-            ('machinery', warp, 'Machinery', 'Chapter 15', 'What happens when a machine learns your job. The mule, the broken looms, the 800,000 weavers, and who gets the time a machine saves.', '19 steps, and the 46,000 words of the chapter in English and German')]
+            ('machinery', warp, 'Machinery', 'Chapter 15', 'What happens when a machine learns your job. The mule, the broken looms, the 800,000 weavers, and who gets the time a machine saves.', '19 steps, and the 46,000 words of the chapter in English and German'),
+            ('the-reserve-army', crowd, 'The reserve army', 'Chapter 25', 'Why there are always people without work. The golden chain, the big capitals and the small ones, one room in Bradford, and Ireland after the famine.', '19 steps, and the 35,000 words of the chapter in English and German')]
     li = ''.join(f'<a href="/capital/{s}/"><svg viewBox="0 0 220 220" aria-hidden="true">{g}</svg><div><p class="n">{c}</p><h2>{t}</h2><p>{d}</p><p class="n">{n}</p></div></a>' for s, g, t, c, d, n in rows)
     body = f"""<div class="dk-main">
   <section class="dk-hero ab-wrap"><p class="dk-kick" style="color: #F2C14E">{dm('#F2C14E')}The archive{dm('#F2C14E')}</p><h1 class="dk-h1">Capital in motion</h1>
@@ -112,5 +114,5 @@ def hub(page, dm, ABOUT_CSS):
   <section class="dk-sec ab-wrap"><div class="cm">{li}</div></section>
   <section class="dk-sec ab-wrap"><div class="wd-txt"><p>The rest of the book is in the archive, <a href="{EN_P}">in English</a> and <a href="{DE_P}">in German</a>.</p></div></section>
 </div>"""
-    out = page('Capital in motion · TIA', 'Marx’s Capital a chapter at a time, in moving pictures: the working day and machinery so far, each with the whole chapter in English and German.', '/capital/', body, css=ABOUT_CSS + HUB_CSS + '.wd-txt p { font-size: 17px; line-height: 1.6; }', script=False, active='Archive')
+    out = page('Capital in motion · TIA', 'Marx’s Capital a chapter at a time, in moving pictures: the working day, machinery and the reserve army so far, each with the whole chapter in English and German.', '/capital/', body, css=ABOUT_CSS + HUB_CSS + '.wd-txt p { font-size: 17px; line-height: 1.6; }', script=False, active='Archive')
     (ROOT / 'capital').mkdir(exist_ok=True); (ROOT / 'capital/index.html').write_text(out, encoding='utf-8')
