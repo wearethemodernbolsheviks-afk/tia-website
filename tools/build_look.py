@@ -155,7 +155,7 @@ def home(f):
             'build': '71 industries, planned in hours of labour.', 'act': 'Free to use, copy and hand on.', 'about': 'An organization for world revolution.'}
     secs = ''.join(f'<section class="nt-scene" id="s-{k}" data-pic="{FRONT[k]}"><ol class="nt-list">' + ''.join(f'<li><a href="{h}"><b>{esc(a)}</b><span>{esc(d)}</span></a></li>' for a, h, d in s) + f'</ol><div class="nt-foot"><h2 {word(n)}><a href="{u}">{n}</a></h2><p>{esc(line[k])}</p></div><p class="nt-cap" aria-hidden="true">{MADE[k]}</p></section>' for k, n, u, _, s in DOORS)
     return f"""<div class="nt nt-home">{picture('red-corridor')}
-<section class="nt-scene nt-first" data-pic="red-corridor"><div class="nt-foot"><h1 {word('World revolution')}>World revolution</h1><p>Read the theory. Look at capital as it is. Organise.</p><a class="nt-go" href="/archive/marx/communist-manifesto/">Start with the Manifesto →</a></div></section>
+<section class="nt-scene nt-first" data-pic="red-corridor"><div class="nt-foot"><h1 {word('World revolution')}>World revolution</h1><p>Read the theory. Look at capital as it is. Organise.</p><p class="nt-row"><a class="nt-go" href="/archive/marx/communist-manifesto/">Start with the Manifesto →</a><a class="nt-go nt-film" href="/assets/film/what-they-took.mp4" data-film>Watch the film, 1:06</a><button type="button" class="nt-hold" data-hold hidden>Pause</button></p></div></section>
 {secs}</div>"""
 
 

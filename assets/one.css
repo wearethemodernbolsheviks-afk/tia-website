@@ -1734,6 +1734,50 @@ html[data-one]:root .nt-first .nt-go {
   text-underline-offset: 6px;
   margin-top: 4px;
 }
+html[data-one]:root .nt-first .nt-foot p.nt-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin: 4px 0 0;
+  padding: 0;
+  background: none;
+  max-width: none;
+  width: auto;
+}
+html[data-one]:root .nt-first .nt-foot p.nt-row .nt-go {
+  margin-top: 0;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+html[data-one]:root .nt-film::before {
+  content: "";
+  width: 0;
+  height: 0;
+  border: solid transparent;
+  border-width: 7px 0 7px 12px;
+  border-left-color: var(--red);
+  margin-right: 10px;
+}
+html[data-one]:root .nt-hold {
+  margin-left: auto;
+  min-height: 44px;
+  min-width: 84px;
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 233, 228, .45);
+  background: #070102;
+  color: #FFE9E4;
+  font: 400 16px/1.2 var(--text);
+  cursor: pointer;
+}
+html[data-one]:root .nt-hold[hidden] {
+  display: none;
+}
+html[data-one]:root .nt-hold:hover {
+  background: #FFE9E4;
+  color: #070102;
+}
 html[data-one]:root :is(#s-read, #s-about) .nt-foot h2,
 html[data-one]:root .nt-read h1 {
   mix-blend-mode: multiply;

@@ -339,6 +339,7 @@ def page(title, desc, path, body, css='', ticker=None, current_label=None, foot_
     style = f'<style>\n{remap(css)}</style>\n' if css.strip() else ''
     js = f'<script src="/assets/archive.js?v={ARCHIVE_JS_V}" defer></script>\n' if script else ''
     js += f'<script src="/assets/one.js?v={_v("assets/one.js")}" defer></script>\n'
+    if 'data-film' in body: js += f'<script src="/assets/film.js?v={_v("assets/film.js")}" defer></script>\n'
     js += f'<script src="/assets/deco.js?v={DECO_JS_V}" defer></script>\n<script src="/assets/app.js?v={APP_JS_V}" defer></script>\n' + scripts + f'<script src="/assets/study.js?v={STUDY_JS_V}" defer></script>\n<script src="/assets/extras.js?v={_v("assets/extras.js")}" defer></script>\n'
     main_cls = ' class="dk-main"' if wrap else ''
     m = re.match(r'/archive/([\w-]+)/[\w-]+/$', path); words = f' data-words="{m.group(1)}"' if m and build_look.own_words(f'/hexl/{m.group(1)}.webp') else ''
@@ -1752,7 +1753,7 @@ def build_home(authors, works, cols, nm=None):
       <div class="hm-t">
         <h1 class="hm-h1"><span>An Organization</span><span>for</span><span class="r">World Revolution</span></h1>
         <p class="dk-lede">Marx, Engels, Lenin and the communist left in full, in the order they were written. Next to them, maps and models of capitalism as it stands today, and our own writing and films on what to make of it.</p>
-        <div class="hm-act"><a class="dk-btn" href="#start">Start reading</a><a class="dk-btn alt" href="/analysis/">See capital now</a></div>
+        <div class="hm-act"><a class="dk-btn" href="#start">Start reading</a><a class="dk-btn alt" href="/analysis/">See capital now</a><a class="dk-btn alt" href="/assets/film/what-they-took.mp4" data-film>Watch the film</a></div>
         <form class="hm-q" role="search" action="/archive/" method="get"><label for="hm-q" class="sr">Search the archive</label><input id="hm-q" class="dk-input" name="q" type="search" autocomplete="off" placeholder="Search the archive"><button class="dk-btn alt" type="submit">Search</button></form>
         <div style="margin-top: 24px">{deco.thread()}</div>
         <p class="hm-links"><a href="/about/">What we stand for →</a><a href="/app/" data-app-link>Get the app: read offline →</a></p>
@@ -1829,7 +1830,9 @@ def watch_sections():
             ('thumb_remember.jpg', 'Edit', 'Remember, Remember', '#FF4FA3'), ('thumb_hearing.jpg', 'File', 'The Hearing', '#4DA3FF')]
     grid = ''.join(f'<a href="{yt}" style="--c: {c}"><span class="wt-frame"><img loading="lazy" decoding="async" src="/assets/hex/{img.replace('.jpg', '.webp')}" alt=""></span><span class="k">{k}</span><b>{t}</b></a>' for img, k, t, c in more)
     return f"""<section class="dk-sec" id="video">
-    {sec_head('II', 'Films', 'Edits, essays and a serial, published on YouTube.', '#4DA3FF', ('Subscribe on YouTube', yt))}
+    {sec_head('II', 'Films', 'Edits, essays and a serial. The first one plays here, the rest are on YouTube.', '#4DA3FF', ('Subscribe on YouTube', yt))}
+    <div class="wt-feat" style="--c: #FF2A2A"><a class="wt-frame" href="/assets/film/what-they-took.mp4" data-film><img loading="lazy" decoding="async" src="/assets/film/poster.jpg" width="1280" height="720" alt="An eye with an explosion in its pupil, drawn in violet points"></a>
+      <div><h3>What they took</h3><p>The water, the land, and in the end the people themselves. Cut to a speech from Cyberpunk 2077, with pictures from our plates. One minute six.</p><p><a class="dk-btn" href="/assets/film/what-they-took.mp4" data-film style="background: #FF2A2A">Watch now</a></p></div></div>
     <div class="wt-feat" style="--c: #FF4FA3"><a class="wt-frame" href="{yt}"><img loading="lazy" decoding="async" src="/assets/hex/thumb_fear_delight.webp" alt="Fear and Delight, video thumbnail"></a>
       <div><h3>Fear &amp; Delight</h3><p>The revolution told as a love story and cut to music, from the barricades to spaceflight. Three minutes sixteen.</p><p><a class="dk-btn" href="{yt}" style="background: #FF4FA3">Watch now</a></p></div></div>
   </section>
