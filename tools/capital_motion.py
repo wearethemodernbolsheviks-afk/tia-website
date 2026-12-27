@@ -70,25 +70,25 @@ class Text:
 
 
 def build(page, dm, ABOUT_CSS, _v, c):
-    x = Text(c); pairs = x.write(); join(c.NUM)
+    x = Text(c); pairs = x.write(); join(c.NUM); label = getattr(c, 'LABEL', f'Chapter {c.NUM}')
     for g, e, _ in c.LOST: assert g in x.det and e in x.ent, (g, e)
     S = c.steps(x); steps = ''.join(f'<section class="wd-step" id="s-{i}" data-s="{i}" data-key="{esc(json.dumps(k), quote=True)}"><h2>{t}</h2>{h}</section>' for i, k, t, h in S)
     now = ''.join(f'<div><h3>{esc(n)}</h3><p>{esc(t)}</p><small>' + '; '.join(f'<a href="{u}">{esc(s)}</a>' for s, u in src) + '</small></div>' for n, t, src in c.NOW)
     lost = ''.join(f'<div><p lang="de">{esc(g)}</p><p>{esc(e if not e.isupper() else e.capitalize())}</p><p>{esc(t)}</p></div>' for g, e, t in c.LOST)
     opts = ''.join(f'<option value="{i}">{i + 1}. {esc(e)}</option>' for i, (e, d) in enumerate(c.SECT)); url = f'/capital/{c.SLUG}/'; js = f'assets/capital-{c.NUM}.js'
     body = f"""<div class="dk-main">
-  <section class="dk-hero ab-wrap"><p class="dk-kick" style="color: #F2C14E">{dm('#F2C14E')}<a href="/capital/" style="color: inherit">Capital in motion</a> · Chapter {c.NUM}{dm('#F2C14E')}</p><h1 class="dk-h1">{c.TITLE}</h1>
+  <section class="dk-hero ab-wrap"><p class="dk-kick" style="color: #F2C14E">{dm('#F2C14E')}<a href="/capital/" style="color: inherit">Capital in motion</a> · {label}{dm('#F2C14E')}</p><h1 class="dk-h1">{c.TITLE}</h1>
     <p class="dk-lede">{c.LEDE}</p>
     <p><a class="dk-btn alt" href="#read">Go straight to the text →</a></p></section>
   <section class="dk-sec ab-wrap"><div class="wd" id="wd"><div class="wd-view"><canvas id="wd-cv" role="img" aria-label="{c.ALT}"></canvas><ul class="wd-key" id="wd-key" aria-hidden="true"></ul></div><div class="wd-steps">{steps}</div></div></section>
   <section class="dk-sec ab-wrap"><div class="dk-sh"><h2>The same fight now</h2></div><div class="wd-now">{now}</div></section>
   <section class="dk-sec ab-wrap"><div class="dk-sh"><h2>What happened in translation</h2></div><div class="wd-lost">{lost}</div></section>
-  <section class="dk-sec ab-wrap wd-read" id="read" data-src="/assets/capital/{c.NUM}.json?v={_v(f'assets/capital/{c.NUM}.json')}"><div class="dk-sh"><h2>The whole chapter</h2></div>
+  <section class="dk-sec ab-wrap wd-read" id="read" data-src="/assets/capital/{c.NUM}.json?v={_v(f'assets/capital/{c.NUM}.json')}"><div class="dk-sh"><h2>{'The whole text' if hasattr(c, 'LABEL') else 'The whole chapter'}</h2></div>
     <div class="wd-bar"><select id="wd-sec" aria-label="Section">{opts}</select><button type="button" data-lang="both" aria-pressed="true">Both</button><button type="button" data-lang="en" aria-pressed="false">English</button><button type="button" data-lang="de" aria-pressed="false">Deutsch</button></div>
     <div class="wd-rows" id="wd-rows"><p>The text loads when you get here. You can also read it <a href="{EN_P}#{x.en[0][0]}">in English</a> or <a href="{DE_P}#{x.de[0][0]}">in German</a> in the archive.</p></div></section>
   <section class="dk-sec ab-wrap"><div class="dk-sh"><h2>About this version</h2></div><div class="wd-txt">{c.about(f'{EN_P}#{x.en[0][0]}')}</div></section>
 </div>"""
-    out = page(f'{c.TITLE} · Capital, chapter {c.NUM} · TIA', c.DESC, url, body, css=ABOUT_CSS + CSS + getattr(c, 'CSS', ''), script=False, active='Archive', scripts=f'<script src="/{js}?v={_v(js)}" defer></script>\n')
+    out = page(f'{c.TITLE} · Capital, {label.lower()} · TIA', c.DESC, url, body, css=ABOUT_CSS + CSS + getattr(c, 'CSS', ''), script=False, active='Archive', scripts=f'<script src="/{js}?v={_v(js)}" defer></script>\n')
     d = ROOT / 'capital' / c.SLUG; d.mkdir(parents=True, exist_ok=True); (d / 'index.html').write_text(out, encoding='utf-8'); return len(S), pairs, x.words
 
 
@@ -104,9 +104,11 @@ def hub(page, dm, ABOUT_CSS):
     ring = ''.join(f'<circle cx="{110 + cos(k / 72 * tau - tau / 4) * r:.1f}" cy="{110 + sin(k / 72 * tau - tau / 4) * r:.1f}" r="2.1" style="fill: {R if 18 <= k < 54 else D}"/>' for k in range(72) for r in (60, 71, 82, 93))
     warp = ''.join(f'<circle cx="{20 + k * 12}" cy="{18 + j * 9.2 + (k % 3) * 3:.1f}" r="1.7" style="fill: {I}"/>' for k in range(16) for j in range(18)) + ''.join(f'<rect x="{18 + k * 12}" y="188" width="4" height="16" style="fill: {R}"/>' for k in range(16))
     crowd = ''.join(f'<circle cx="{20 + k % 16 * 12}" cy="{18 + k // 16 * 11}" r="2.3" style="fill: {I}"/>' for k in range(144) if k % 16 * 7 % 5 or k // 16 % 3) + ''.join(f'<circle cx="{20 + (sin(k * 127.1 + 3) * 43758.5) % 1 * 180:.0f}" cy="{138 + (sin(k * 311.7 + 9) * 43758.5) % 1 * 66:.0f}" r="2.3" style="fill: {R}"/>' for k in range(70))
+    drip = ''.join(f'<circle cx="{110 + cos(k * 2.4) * (k + .5) ** .5 * 4.6:.1f}" cy="{74 + sin(k * 2.4) * (k + .5) ** .5 * 4.6:.1f}" r="1.9" style="fill: {I}"/>' for k in range(160)) + ''.join(f'<circle cx="{58 + c * 9.5:.1f}" cy="{74 + (1 - (abs(c - 5.5) / 5.9) ** 2) ** .5 * 60 + j * 8:.1f}" r="2.1" style="fill: {R}"/>' for c in range(12) for j in range(2 + int((sin(c * 12.9 + 2) * 43758.5) % 1 * 7)))
     rows = [('the-working-day', ring, 'The working day', 'Chapter 10', 'How long can somebody else have you for? The boyar’s land, the stolen minutes, the witnesses, and ten hours won in a fight that lasted decades.', '16 steps, and the 22,000 words of the chapter in English and German'),
             ('machinery', warp, 'Machinery', 'Chapter 15', 'What happens when a machine learns your job. The mule, the broken looms, the 800,000 weavers, and who gets the time a machine saves.', '19 steps, and the 46,000 words of the chapter in English and German'),
-            ('the-reserve-army', crowd, 'The reserve army', 'Chapter 25', 'Why there are always people without work. The golden chain, the big capitals and the small ones, one room in Bradford, and Ireland after the famine.', '19 steps, and the 35,000 words of the chapter in English and German')]
+            ('the-reserve-army', crowd, 'The reserve army', 'Chapter 25', 'Why there are always people without work. The golden chain, the big capitals and the small ones, one room in Bradford, and Ireland after the famine.', '19 steps, and the 35,000 words of the chapter in English and German'),
+            ('blood-and-fire', drip, 'Blood and fire', 'Chapters 26 to 33', 'Where people with nothing to sell but their work came from. The sheep, the branding irons, the slave ships, the national debt, and a rich man alone on a beach in Australia.', '21 steps, and the 19,000 words of the eight chapters in English and German')]
     li = ''.join(f'<a href="/capital/{s}/"><svg viewBox="0 0 220 220" aria-hidden="true">{g}</svg><div><p class="n">{c}</p><h2>{t}</h2><p>{d}</p><p class="n">{n}</p></div></a>' for s, g, t, c, d, n in rows)
     body = f"""<div class="dk-main">
   <section class="dk-hero ab-wrap"><p class="dk-kick" style="color: #F2C14E">{dm('#F2C14E')}The archive{dm('#F2C14E')}</p><h1 class="dk-h1">Capital in motion</h1>
@@ -114,5 +116,5 @@ def hub(page, dm, ABOUT_CSS):
   <section class="dk-sec ab-wrap"><div class="cm">{li}</div></section>
   <section class="dk-sec ab-wrap"><div class="wd-txt"><p>The rest of the book is in the archive, <a href="{EN_P}">in English</a> and <a href="{DE_P}">in German</a>.</p></div></section>
 </div>"""
-    out = page('Capital in motion · TIA', 'Marx’s Capital a chapter at a time, in moving pictures: the working day, machinery and the reserve army so far, each with the whole chapter in English and German.', '/capital/', body, css=ABOUT_CSS + HUB_CSS + '.wd-txt p { font-size: 17px; line-height: 1.6; }', script=False, active='Archive')
+    out = page('Capital in motion · TIA', 'Marx’s Capital a chapter at a time, in moving pictures: the working day, machinery, the reserve army and how it all started so far, each with the whole chapter in English and German.', '/capital/', body, css=ABOUT_CSS + HUB_CSS + '.wd-txt p { font-size: 17px; line-height: 1.6; }', script=False, active='Archive')
     (ROOT / 'capital').mkdir(exist_ok=True); (ROOT / 'capital/index.html').write_text(out, encoding='utf-8')
