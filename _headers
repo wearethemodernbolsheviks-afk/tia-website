@@ -5,3 +5,5 @@
   Cross-Origin-Opener-Policy: same-origin
   X-Content-Type-Options: nosniff
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+/sovnet/version.json
+  Cache-Control: public, max-age=600

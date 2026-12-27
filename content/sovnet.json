@@ -1,0 +1,10 @@
+{
+  "version": "2.2", "date": "28 December 2026", "urgent": false,
+  "at": "https://github.com/wearethemodernbolsheviks-afk/tia-website/releases/download/sovnet-2.2/",
+  "files": [
+    {"id": "win", "name": "Windows", "need": "Windows 10 or 11, 64-bit", "file": "Sovnet-Windows.zip", "bytes": 179375340, "sha256": "938a5a6e5ea6f9cfaae5a9a04a32a25e4b6f839aa6a0ff34ea81df352741b781"},
+    {"id": "mac", "name": "Mac, Apple chip", "need": "M1 or later, macOS 14 or later", "file": "Sovnet-Mac.zip", "bytes": 174925903, "sha256": "5fcfc7e703bb5ba6f3e42bc6afe373753d1d5de69244d0a6a6eb59d6b046b8c9"},
+    {"id": "intel", "name": "Mac, Intel chip", "need": "macOS 14 or later", "file": "Sovnet-Mac-Intel.zip", "bytes": 199293488, "sha256": "e48f48fd8343ca74aed7ffde2c4c79ab3f3323786cdcf80508f555b02a2c1a1a"},
+    {"id": "lin", "name": "Linux", "need": "64-bit Intel or AMD, a system from about 2022 or later", "file": "Sovnet-Linux.tar.xz", "bytes": 146853716, "sha256": "b5d77c858f952e1679fa99190ac9eef03d1155de1ab2e28858d79ca87ff63738"}
+  ]
+}
