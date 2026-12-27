@@ -9,9 +9,12 @@ import align
 ROOT = Path(__file__).resolve().parents[1]
 esc = html.escape
 EN_P, DE_P = '/archive/marx/capital-volume-one/', '/archive/werke/23-000/'
-CHAPTERS = [1, 2, 4, 10, 11, 15, 16, 23, 25, 26]                                                                    # the first chapter of each page, as in capital_NN.py
+VOLS = {1: (EN_P, DE_P), 2: ('/archive/marx/capital-volume-two/', '/archive/werke/24-000/')}                              # a module says VOL = 2 if it isn't from the first volume
+CHAPTERS = [1, 2, 4, 10, 11, 15, 16, 23, 25, 26, 201, 207, 218]                                                                    # the first chapter of each page, as in capital_NN.py
 ORDER = [('the-commodity', 'Chapter 1', 'The commodity'), ('money', 'Chapters 2 and 3', 'Money'), ('the-trick', 'Chapters 4 to 9', 'The trick'), ('the-working-day', 'Chapter 10', 'The working day'), ('many-hands', 'Chapters 11 to 14', 'Many hands'), ('machinery', 'Chapter 15', 'Machinery'),
-         ('wages', 'Chapters 16 to 22', 'Wages'), ('accumulation', 'Chapters 23 and 24', 'Accumulate!'), ('the-reserve-army', 'Chapter 25', 'The reserve army'), ('blood-and-fire', 'Chapters 26 to 33', 'Blood and fire')]
+         ('wages', 'Chapters 16 to 22', 'Wages'), ('accumulation', 'Chapters 23 and 24', 'Accumulate!'), ('the-reserve-army', 'Chapter 25', 'The reserve army'), ('blood-and-fire', 'Chapters 26 to 33', 'Blood and fire'),
+         ('round-and-round', 'Volume two, chapters 1 to 6', 'Round and round'), ('fast-and-slow', 'Volume two, chapters 7 to 17', 'Fast and slow'), ('does-it-fit', 'Volume two, chapters 18 to 21', 'Does it fit?')]
+WORDS = {}                                                                                                            # chapter: how many words its text has, for the hub
 R, I, D, M = '#FF3038', '#F1E7D2', '#4A4740', '#8C8474'
 
 CSS = """
@@ -64,14 +67,14 @@ def find(L, test, start=0): return next(i for i in range(start, len(L)) if test(
 class Text:
     """One chapter in both languages. c.english() and c.german() give [(paragraph id, text)] without notes and tables; heads are the patterns that open each section."""
     def __init__(self, c):
-        self.c = c; self.en = c.english(align.paragraphs(EN_P)); self.de = [(p, re.sub(r'\s?\(\d{2,3}a?\)', '', t)) for p, t in c.german(align.paragraphs(DE_P))]
+        self.c = c; self.ep, self.dp = VOLS[getattr(c, 'VOL', 1)]; self.en = c.english(align.paragraphs(self.ep)); self.de = [(p, re.sub(r'\s?\(\d{2,3}a?\)', '', t)) for p, t in c.german(align.paragraphs(self.dp))]
         self.ent, self.det = ' '.join(t for p, t in self.en), ' '.join(t for p, t in self.de); self.words = sum(len(t.split()) for p, t in self.en)
 
     def quote(self, *parts):
         hit = [p for p, t in self.en if all(x in t for x in parts)]
         assert hit, ('not in the chapter', self.c.NUM, parts)
         inner = lambda x: x.strip('“”').replace('“', '‘').replace('”', '’')                                     # quotation marks inside ours become single
-        return '<blockquote><p>“' + ' … '.join(esc(inner(x)) for x in parts) + f'”</p><a href="{EN_P}#{hit[0]}">Read it in place</a></blockquote>'
+        return '<blockquote><p>“' + ' … '.join(esc(inner(x)) for x in parts) + f'”</p><a href="{self.ep}#{hit[0]}">Read it in place</a></blockquote>'
 
     def has(self, *words):
         """figures and phrases a step leans on; the build stops if one isn't in the chapter"""
@@ -105,12 +108,12 @@ def build(page, dm, ABOUT_CSS, _v, c):
   <section class="dk-sec ab-wrap"><div class="dk-sh"><h2>What happened in translation</h2></div><div class="wd-lost">{lost}</div></section>
   <section class="dk-sec ab-wrap wd-read" id="read" data-src="/assets/capital/{c.NUM}.json?v={_v(f'assets/capital/{c.NUM}.json')}"><div class="dk-sh"><h2>{'The whole text' if hasattr(c, 'LABEL') else 'The whole chapter'}</h2></div>
     <div class="wd-bar"><select id="wd-sec" aria-label="Section">{opts}</select><button type="button" data-lang="both" aria-pressed="true">Both</button><button type="button" data-lang="en" aria-pressed="false">English</button><button type="button" data-lang="de" aria-pressed="false">Deutsch</button></div>
-    <div class="wd-rows" id="wd-rows"><p>The text loads when you get here. You can also read it <a href="{EN_P}#{x.en[0][0]}">in English</a> or <a href="{DE_P}#{x.de[0][0]}">in German</a> in the archive.</p></div></section>
-  <section class="dk-sec ab-wrap"><div class="dk-sh"><h2>About this version</h2></div><div class="wd-txt">{c.about(f'{EN_P}#{x.en[0][0]}')}</div></section>
+    <div class="wd-rows" id="wd-rows"><p>The text loads when you get here. You can also read it <a href="{x.ep}#{x.en[0][0]}">in English</a> or <a href="{x.dp}#{x.de[0][0]}">in German</a> in the archive.</p></div></section>
+  <section class="dk-sec ab-wrap"><div class="dk-sh"><h2>About this version</h2></div><div class="wd-txt">{c.about(f'{x.ep}#{x.en[0][0]}')}</div></section>
   <section class="dk-sec ab-wrap"><nav class="wd-turn" aria-label="Chapters">{turn}</nav></section>
 </div>"""
     out = page(f'{c.TITLE} · Capital, {label.lower()} · TIA', c.DESC, url, body, css=ABOUT_CSS + CSS + getattr(c, 'CSS', ''), script=False, active='Archive', scripts=f'<script src="/{js}?v={_v(js)}" defer></script>\n')
-    d = ROOT / 'capital' / c.SLUG; d.mkdir(parents=True, exist_ok=True); (d / 'index.html').write_text(out, encoding='utf-8'); return len(S), pairs, x.words
+    d = ROOT / 'capital' / c.SLUG; d.mkdir(parents=True, exist_ok=True); (d / 'index.html').write_text(out, encoding='utf-8'); WORDS[c.NUM] = x.words; return len(S), pairs, x.words
 
 
 HUB_CSS = """
@@ -144,12 +147,20 @@ def hub(page, dm, ABOUT_CSS):
             ('accumulation', spiral, 'Accumulate!', 'Chapters 23 and 24', 'What he does with the profit, and why after five years none of it’s his. Abraham and Isaac, the invisible threads, and soup for sixty-four.', '15 steps, and the 15,000 words of both chapters in English and German'),
             ('the-reserve-army', crowd, 'The reserve army', 'Chapter 25', 'Why there are always people without work. The golden chain, the big capitals and the small ones, one room in Bradford, and Ireland after the famine.', '19 steps, and the 35,000 words of the chapter in English and German'),
             ('blood-and-fire', drip, 'Blood and fire', 'Chapters 26 to 33', 'Where people with nothing to sell but their work came from. The sheep, the branding irons, the slave ships, the national debt, and a rich man alone on a beach in Australia.', '21 steps, and the 19,000 words of the eight chapters in English and German')]
+    loop_ = ''.join(dot(110 + cos(k / 90 * tau - tau / 4) * (70 + j * 8), 110 + sin(k / 90 * tau - tau / 4) * (70 + j * 8), 2.1, '#D9A93F' if k < 22 else I if k < 42 else R if k < 62 else '#B9A98A') for k in range(90) for j in range(3))
+    fast = ''.join(dot(62 + cos(k * 1.31 + j) * (18 + j * 9), 110 + sin(k * 1.31 + j) * (18 + j * 9), 2.2, '#D9A93F') for k in range(24) for j in range(4)) + ''.join(dot(158, 40 + k * 7, 2.2, M) for k in range(21)) + ''.join(dot(136 + j * 11, 40 + k * 10, 2.2, M if k > 4 else D) for k in range(15) for j in range(5) if j != 2)
+    fits = ''.join(dot(24 + k % 8 * 10, 196 - k // 8 * 10, 2.6, M if k < 72 else '#D9A93F' if k < 90 else R) for k in range(108)) + ''.join(dot(126 + k % 8 * 10, 196 - k // 8 * 10, 2.6, M if k < 36 else '#D9A93F' if k < 45 else R) for k in range(54))
+    two = [('round-and-round', loop_, 'Round and round', 'Volume two, chapters 1 to 6', 'Money turns into cotton, the cotton turns into yarn, and the yarn had better turn back into money. The three places it can stick, the man at the counter, and who keeps the books after the revolution.', '8 steps, and the @201@ words of the six chapters in English and German'),
+           ('fast-and-slow', fast, 'Fast and slow', 'Volume two, chapters 7 to 17', 'Why money likes yarn better than locomotives, why nobody plants a forest for a profit, where the ten-year crash comes from, and how you’d build a railway without one.', '11 steps, and the @207@ words of the eleven chapters in English and German'),
+           ('does-it-fit', fits, 'Does it fit?', 'Volume two, chapters 18 to 21', 'Everything everybody makes in a year, in six numbers. Who has to buy what from whom, why it only works by accident, and whether higher wages would fix it.', '10 steps, and the @218@ words of the four chapters in English and German')]
+    li2 = ''.join(f'<a href="/capital/{s}/"><svg viewBox="0 0 220 220" aria-hidden="true">{g}</svg><div><p class="n">{c}</p><h2>{t}</h2><p>{d}</p><p class="n">{re.sub("@([0-9]+)@", lambda m: f"{round(WORDS[int(m[1])], -3):,}", n)}</p></div></a>' for s, g, t, c, d, n in two)
     li = ''.join(f'<a href="/capital/{s}/"><svg viewBox="0 0 220 220" aria-hidden="true">{g}</svg><div><p class="n">{c}</p><h2>{t}</h2><p>{d}</p><p class="n">{n}</p></div></a>' for s, g, t, c, d, n in rows)
     body = f"""<div class="dk-main">
   <section class="dk-hero ab-wrap"><p class="dk-kick" style="color: #F2C14E">{dm('#F2C14E')}The archive{dm('#F2C14E')}</p><h1 class="dk-h1">Capital in motion</h1>
-    <p class="dk-lede">The whole first volume of Marx’s Capital, all 33 chapters, in pictures you can move. The numbers come from the book, every quotation is checked against it, and the full text is underneath in English and German.</p></section>
-  <section class="dk-sec ab-wrap"><div class="cm">{li}</div></section>
-  <section class="dk-sec ab-wrap"><div class="wd-txt"><p>If you’ve never read it, start with the working day. If you’d rather go in order, it’s ten pages and every one of them has a link to the next. The prefaces and Marx’s notes are in the archive, <a href="{EN_P}">in English</a> and <a href="{DE_P}">in German</a>.</p></div></section>
+    <p class="dk-lede">The first two volumes of Marx’s Capital, 54 chapters, in pictures you can move. The numbers come from the book, every quotation is checked against it, and the full text is underneath in English and German.</p></section>
+  <section class="dk-sec ab-wrap"><div class="dk-sh"><h2>Volume one</h2></div><div class="cm">{li}</div></section>
+  <section class="dk-sec ab-wrap"><div class="dk-sh"><h2>Volume two</h2></div><div class="wd-txt"><p>Hardly anybody gets this far. It’s dry in places, and it’s where Marx explains how the whole thing hangs together and why it keeps coming apart.</p></div><div class="cm">{li2}</div></section>
+  <section class="dk-sec ab-wrap"><div class="wd-txt"><p>If you’ve never read it, start with the working day. If you’d rather go in order, it’s thirteen pages and every one of them has a link to the next. The prefaces and Marx’s notes are in the archive: volume one <a href="{EN_P}">in English</a> and <a href="{DE_P}">in German</a>, volume two <a href="{VOLS[2][0]}">in English</a> and <a href="{VOLS[2][1]}">in German</a>.</p></div></section>
 </div>"""
-    out = page('Capital in motion · TIA', 'The whole first volume of Marx’s Capital in moving pictures, all 33 chapters on ten pages: money, profit, the working day, machinery, wages, unemployment and how it all started, with the full text in English and German.', '/capital/', body, css=ABOUT_CSS + HUB_CSS + '.wd-txt p { font-size: 17px; line-height: 1.6; }', script=False, active='Archive')
+    out = page('Capital in motion · TIA', 'The first two volumes of Marx’s Capital in moving pictures, 54 chapters on thirteen pages: money, profit, the working day, machinery, wages, unemployment, how it all started and why it keeps crashing, with the full text in English and German.', '/capital/', body, css=ABOUT_CSS + HUB_CSS + '.wd-txt p { font-size: 17px; line-height: 1.6; }', script=False, active='Archive')
     (ROOT / 'capital').mkdir(exist_ok=True); (ROOT / 'capital/index.html').write_text(out, encoding='utf-8')
