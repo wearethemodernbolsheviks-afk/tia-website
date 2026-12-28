@@ -12,7 +12,7 @@
   var pulsar = new Image(), emblem = new Image(), ready = 0;
   pulsar.onload = emblem.onload = function () { ready++; draw(); };
   pulsar.src = '/assets/pulsar.svg'; emblem.src = '/assets/emblem_globe.webp';
-  var fontsOk = (document.fonts ? Promise.all([document.fonts.load('80px Monogrid'), document.fonts.load('40px "Source Serif 4"')]) : Promise.resolve());
+  var fontsOk = (document.fonts ? Promise.all([document.fonts.load('80px Invariance Text'), document.fonts.load('40px "Source Serif 4"')]) : Promise.resolve());
 
   function wrap(ctx, text, maxW) {
     var words = text.split(/\s+/).filter(Boolean), lines = [], line = '';
@@ -101,9 +101,9 @@
     ctx.beginPath(); ctx.moveTo(W, H); ctx.lineTo(W - c, H); ctx.lineTo(W, H - c); ctx.fill();
     // the words
     var mono = L !== 'paper', t = caps ? text.toUpperCase() : text;
-    var font = mono ? function (n) { return n + 'px Monogrid, ui-monospace, monospace'; } : function (n) { return '600 ' + n + 'px "Source Serif 4", Georgia, serif'; };
+    var font = mono ? function (n) { return n + 'px Invariance Text, ui-monospace, monospace'; } : function (n) { return '600 ' + n + 'px "Source Serif 4", Georgia, serif'; };
     var spS = Math.round(Math.min(W, H) * 0.034), spLines = 0;
-    if (small) { ctx.font = spS + 'px Monogrid, ui-monospace, monospace'; spLines = small.split('\n').reduce(function (n, l) { return n + Math.max(1, wrap(ctx, l, W - 2 * m).length); }, 0); }
+    if (small) { ctx.font = spS + 'px Invariance Text, ui-monospace, monospace'; spLines = small.split('\n').reduce(function (n, l) { return n + Math.max(1, wrap(ctx, l, W - 2 * m).length); }, 0); }
     var foot = (showMark ? Math.round(Math.min(W, H) * 0.12) : m * 0.2) + (spLines ? spLines * spS * 1.35 + spS : 0), maxH = area - foot - (by ? m * 0.6 : 0);
     var picRight = pic.img && pic.mode === 'top' && W > H, flagWide = (L === 'flag' && W > H) || picRight, maxW = flagWide ? W * 0.5 - m : W - 2 * m;
     var lh = mono ? 1.12 : 1.22, f = fit(ctx, t, font, maxW, maxH, lh, Math.round(Math.min(W, H) * 0.2));
@@ -127,7 +127,7 @@
     // small print: dates, places, a call to action
     if (small) {
       var markH = showMark ? Math.round(Math.min(W, H) * 0.12) : 0, sy = H - m - markH - spLines * spS * 1.35;
-      ctx.font = spS + 'px Monogrid, ui-monospace, monospace'; ctx.fillStyle = sub; ctx.textBaseline = 'top';
+      ctx.font = spS + 'px Invariance Text, ui-monospace, monospace'; ctx.fillStyle = sub; ctx.textBaseline = 'top';
       if (flagWide) ctx.textAlign = 'right';
       var li = 0; small.split('\n').forEach(function (para) { (wrap(ctx, caps ? para.toUpperCase() : para, flagWide ? maxW : W - 2 * m).concat(para.trim() ? [] : [''])).forEach(function (l) { ctx.fillText(l, flagWide ? W - m : m, sy + li * spS * 1.35); li++; }); });
       ctx.textAlign = 'left';
@@ -138,7 +138,7 @@
       var ew = es * emblem.naturalWidth / emblem.naturalHeight;
       if (L === 'banner' || L === 'flag' || L === 'paper') { ctx.save(); ctx.filter = 'grayscale(1) brightness(0)'; ctx.drawImage(emblem, m, fy, ew, es); ctx.restore(); }
       else ctx.drawImage(emblem, m, fy, ew, es);
-      ctx.font = Math.round(es * 0.42) + 'px Monogrid, ui-monospace, monospace'; ctx.fillStyle = sub; ctx.textBaseline = 'middle';
+      ctx.font = Math.round(es * 0.42) + 'px Invariance Text, ui-monospace, monospace'; ctx.fillStyle = sub; ctx.textBaseline = 'middle';
       ctx.fillText('TECHNICAL INVARIANCE AUTHORITY', m + ew + es * 0.4, fy + es / 2);
       ctx.textAlign = 'right'; ctx.fillText('INVARIANCETECH.INFO', W - m, fy + es / 2); ctx.textAlign = 'left';
       if (ctx.measureText('TECHNICAL INVARIANCE AUTHORITY').width + ctx.measureText('INVARIANCETECH.INFO').width + ew + es > W - 2 * m) {

@@ -1,12 +1,12 @@
 /* <stdin> */
 html[data-one]:root {
   --head:
-    Monogrid,
+    Invariance Text,
     ui-monospace,
     Menlo,
     monospace;
   --text:
-    Monogrid,
+    Invariance Text,
     ui-monospace,
     Menlo,
     monospace;
@@ -364,7 +364,6 @@ html[data-one]:root .nt-cols h2 a {
   text-transform: uppercase !important;
 }
 html[data-one]:root :is(.nt-foot, .nt-has, .nt-board) :is(h1, h2) {
-  -webkit-text-stroke: .016em currentColor;
   letter-spacing: .012em !important;
 }
 html[data-one]:root .nt-go {
@@ -1319,7 +1318,7 @@ html[data-one]:root .dk-pal-r a:is([aria-selected=true], .on, :hover) > * {
 html[data-one]:root:not([data-font=plain]) {
   --head:
     "Invariance Orbit",
-    Monogrid,
+    Invariance Text,
     ui-monospace,
     monospace;
 }

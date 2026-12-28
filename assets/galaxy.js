@@ -66,7 +66,7 @@
     if (found) found.forEach(function (i) { g.fillStyle = '#FFFFFF'; g.beginPath(); g.arc(sx[i], sy[i], 3, 0, 7); g.fill(); });
     // topic names at the centre of each cluster
     var ca = Math.cos(rot.a), sa = Math.sin(rot.a), cb = Math.cos(rot.b), sb = Math.sin(rot.b), R = Math.min(W, H) * 0.42 * zoom;
-    g.font = '11px Monogrid, ui-monospace, monospace'; g.textAlign = 'center';
+    g.font = '11px Invariance Text, ui-monospace, monospace'; g.textAlign = 'center';
     M.cpos.forEach(function (p, k) {
       var x = p[0] * ca - p[2] * sa, z = p[0] * sa + p[2] * ca, y = p[1] * cb - z * sb; z = p[1] * sb + z * cb;
       var f = 2.6 / (2.6 + z), px = W / 2 + x * R * f, py = H / 2 + y * R * f;

@@ -12,7 +12,7 @@
   function put(i, x, y, c, s) { TX[i] = x; TY[i] = y; TC[i * 3] = c[0]; TC[i * 3 + 1] = c[1]; TC[i * 3 + 2] = c[2]; TS[i] = s; }
   function jump(i) { X[i] = TX[i]; Y[i] = TY[i]; }                                                    // for dots that flow: no travelling back to the start
   function paint(i, c) { TC[i * 3] = c[0]; TC[i * 3 + 1] = c[1]; TC[i * 3 + 2] = c[2]; }
-  function txt(s, x, y, a, c, f) { g.font = (f || (small ? 14 : 16)) + 'px Monogrid, monospace'; g.textAlign = a || 'center'; g.textBaseline = 'middle'; g.fillStyle = c || '#B9B09E'; g.fillText(s, x, y); }
+  function txt(s, x, y, a, c, f) { g.font = (f || (small ? 14 : 16)) + 'px Invariance Text, monospace'; g.textAlign = a || 'center'; g.textBaseline = 'middle'; g.fillStyle = c || '#B9B09E'; g.fillText(s, x, y); }
   function hrs(h) { var f = h % 1, w = Math.floor(h); return (w ? w : f ? '' : '0') + (f === .5 ? '½' : f === .25 ? '¼' : f === .75 ? '¾' : ''); }
   function hhmm(h) { h = (h + 24) % 24; var m = Math.round(h * 60); return ('0' + Math.floor(m / 60) % 24).slice(-2) + ':' + ('0' + m % 60).slice(-2); }
 
@@ -25,12 +25,12 @@
   }
   function marks(names) { return function () { var o = geo(), d = small ? 15 : 20; txt(names[0], o.x, o.y - o.R - d); txt(names[1], o.x + o.R + 12, o.y, 'left'); txt(names[2], o.x, o.y + o.R + d); txt(names[3], o.x - o.R - 12, o.y, 'right'); }; }
   var CLOCK = ['midnight', '6 am', 'noon', '6 pm'], COUNT = ['0', '6 hours', '12', '18'];
-  function big(a, b) { var o = geo(); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#F1E7D2'; g.font = '500 ' + Math.round(o.R * .27) + 'px "Invariance Orbit", Monogrid, monospace'; g.fillText(a, o.x, o.y - o.R * .03); if (b) txt(b, o.x, o.y + o.R * .2, 'center', '#B9B09E'); }
+  function big(a, b) { var o = geo(); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#F1E7D2'; g.font = '500 ' + Math.round(o.R * .27) + 'px "Invariance Orbit", Invariance Text, monospace'; g.fillText(a, o.x, o.y - o.R * .03); if (b) txt(b, o.x, o.y + o.R * .2, 'center', '#B9B09E'); }
   function within(h, a, b) { a = (a + 24) % 24; b = (b + 24) % 24; return a <= b ? h >= a && h < b : h >= a || h < b; }
 
   /* kit: helpers that the chapters written from chapter 11 on share. A chapter starts with a line that says kit, and join() puts this file before it. */
   var GONE = [34, 32, 29], GOLD = [217, 169, 63], EARTH = [150, 118, 79], WOOL = [185, 169, 138], ALL = [];
-  function head(s, y, c) { g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = c || '#F1E7D2'; g.font = '500 ' + (small ? 26 : 42) + 'px "Invariance Orbit", Monogrid, monospace'; g.fillText(s, W / 2, y); }
+  function head(s, y, c) { g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = c || '#F1E7D2'; g.font = '500 ' + (small ? 26 : 42) + 'px "Invariance Orbit", Invariance Text, monospace'; g.fillText(s, W / 2, y); }
   function bot() { return H - (small ? 46 : 52); }
   function hide(i) { put(i, clamp(X[i] || W / 2, 4, W - 4), clamp(Y[i] || H / 2, 4, H - 4), OFF, 0); }
   function person(x, y, r, c) { g.fillStyle = c; g.beginPath(); g.arc(x, y - r * 1.5, r * .62, 0, 7); g.fill(); g.beginPath(); g.moveTo(x - r, y + r); g.lineTo(x - r, y); g.arc(x, y, r, Math.PI, 0); g.lineTo(x + r, y + r); g.fill(); }

@@ -1,4 +1,4 @@
-"""The site's default sharing card (1200x630): Monogrid type, the hex bust of Marx, the globe emblem."""
+"""The site's default sharing card (1200x630): Invariance Text type, the hex bust of Marx, the globe emblem."""
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parent.parent

@@ -1,7 +1,7 @@
   /* ================ chapter 15, machinery and modern industry */
   var GONE = [34, 32, 29], spun = 16, cost = 40, wage = 50, awake = 8, miles = 8, after = false, carpet = false, whole = false, yr = 1825, save = 30, way = 'time';
   function nf(x) { return String(x).replace(/\B(?=(\d{3})+$)/g, ','); }
-  function head(s, y, c) { g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = c || '#F1E7D2'; g.font = '500 ' + (small ? 28 : 46) + 'px "Invariance Orbit", Monogrid, monospace'; g.fillText(s, W / 2, y); }
+  function head(s, y, c) { g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = c || '#F1E7D2'; g.font = '500 ' + (small ? 28 : 46) + 'px "Invariance Orbit", Invariance Text, monospace'; g.fillText(s, W / 2, y); }
   function bot() { return H - (small ? 46 : 52); }
 
   /* cotton at the top, one thread to a spindle, the thread runs down */

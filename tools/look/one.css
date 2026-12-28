@@ -1,8 +1,8 @@
 /* Invariance, second half, after base.css: every section stands on its own ground, the words are as wide as the page,
    and the pictures are points (assets/one.js). */
 @font-face { font-family: "Invariance Orbit"; src: url("/assets/fonts/InvarianceOrbit.woff2?v=1") format("woff2"); font-weight: 100 900; font-display: swap; }
-/* headlines are in Invariance Orbit (tools/fonts/orbit); everything else stays in Monogrid */
-html[data-one]:root:not([data-font="plain"]) { --head: "Invariance Orbit", Monogrid, ui-monospace, monospace; }
+/* headlines are in Invariance Orbit (tools/fonts/orbit); everything else stays in Invariance Text */
+html[data-one]:root:not([data-font="plain"]) { --head: "Invariance Orbit", Invariance Text, ui-monospace, monospace; }
 html[data-one]:not([data-font="plain"]) body :is(h1, h2, .dk-h1, .rd-h1, .hm-h1, .au-h1, .nt-h):not(article *, .text *, .nt-names *) { font-family: var(--head) !important; -webkit-text-stroke: 0 !important; }
 html[data-one]:not([data-font="plain"]) body .nt-has h1 { font-weight: 500 !important; }
 html[data-one]:not([data-font="plain"]) body :is(h2, .nt-h):not(article *, .text *, .nt-names *, .nt-foot *) { font-weight: 500 !important; }

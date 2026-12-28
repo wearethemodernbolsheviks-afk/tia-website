@@ -7,7 +7,7 @@
 (function () {
   'use strict';
   var STILL = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var INK = '241,238,234', RED = '255,42,42', MONO = 'Monogrid, ui-monospace, monospace';
+  var INK = '241,238,234', RED = '255,42,42', MONO = 'Invariance Text, ui-monospace, monospace';
   function rgba(c, a) { return 'rgba(' + c + ',' + a + ')'; }
   function hm(h) { var m = Math.round(h * 60); return Math.floor(m / 60) + 'h ' + String(m % 60).padStart(2, '0') + 'm'; }
   function fmt(n) { return Math.round(n).toLocaleString('en-GB'); }

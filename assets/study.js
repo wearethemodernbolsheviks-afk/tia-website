@@ -232,14 +232,14 @@
     var W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H;
     var ctx = c.getContext('2d');
     var col = meta.c || '#FF2A2A';
-    var fonts = document.fonts ? Promise.all([document.fonts.load('400 48px "Source Serif 4"'), document.fonts.load('400 40px "Monogrid"'), document.fonts.load('italic 400 30px "Source Serif 4"')]) : Promise.resolve();
+    var fonts = document.fonts ? Promise.all([document.fonts.load('400 48px "Source Serif 4"'), document.fonts.load('400 40px "Invariance Text"'), document.fonts.load('italic 400 30px "Source Serif 4"')]) : Promise.resolve();
     Promise.all([fonts, loadImg('/assets/pulsar.svg')]).then(function (res) {
       var pulsar = res[1];
       ctx.fillStyle = '#000000'; ctx.fillRect(0, 0, W, H);
       if (pulsar) { ctx.globalAlpha = 0.22; ctx.drawImage(pulsar, W - 560, H - 600, 640, 640); ctx.globalAlpha = 1; }
       ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(80, 96); ctx.lineTo(260, 96); ctx.lineTo(246, 112); ctx.lineTo(80, 112); ctx.closePath(); ctx.fill();
       ctx.fillStyle = '#FFFFFF'; ctx.fillRect(260, 98, W - 340, 3);
-      ctx.fillStyle = col; ctx.font = '400 30px Monogrid, monospace'; ctx.fillText('TIA ARCHIVE', 80, 170);
+      ctx.fillStyle = col; ctx.font = '400 30px Invariance Text, monospace'; ctx.fillText('TIA ARCHIVE', 80, 170);
       var size = 64, ls;
       for (; size >= 34; size -= 2) {
         ctx.font = '400 ' + size + 'px "Source Serif 4", Georgia, serif';
@@ -250,11 +250,11 @@
       var y = 260 + size;
       ls.forEach(function (l) { ctx.fillText(l, 80, y); y += size * 1.32; });
       var by = (meta.by || '').toUpperCase();
-      ctx.fillStyle = '#FFFFFF'; ctx.font = '400 40px Monogrid, monospace'; ctx.fillText(by, 80, H - 210);
+      ctx.fillStyle = '#FFFFFF'; ctx.font = '400 40px Invariance Text, monospace'; ctx.fillText(by, 80, H - 210);
       ctx.fillStyle = '#ABA097'; ctx.font = 'italic 400 30px "Source Serif 4", Georgia, serif';
       var tt = (meta.title || '') + (meta.year ? ', ' + meta.year : '');
       lines(ctx, tt, W - 160).slice(0, 2).forEach(function (l, i) { ctx.fillText(l, 80, H - 160 + i * 38); });
-      ctx.fillStyle = col; ctx.font = '400 28px Monogrid, monospace'; ctx.fillText('INVARIANCETECH.INFO', 80, H - 64);
+      ctx.fillStyle = col; ctx.font = '400 28px Invariance Text, monospace'; ctx.fillText('INVARIANCETECH.INFO', 80, H - 64);
       c.toBlob(function (blob) { if (blob) showCard(blob); }, 'image/png');
     });
   }

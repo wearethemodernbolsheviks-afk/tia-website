@@ -9,8 +9,8 @@ import re
 BG, RED, DIM, LINE, FAINT, SLAB, PANEL = '#000000', '#FF2A2A', '#D9605A', '#5C0D0D', '#3A0808', '#1C0303', '#0B0101'
 IVORY = '#F3EDE5'          # written one step off #F2ECE4 so the old-palette remap below never touches it
 
-# Monogrid for everything, unless the reader has asked for plain letters
-FONTS = ('<link rel="stylesheet" href="/assets/fonts/fonts.css?v=5"><link rel="stylesheet" href="/assets/fonts/monogrid-all.css?v=3" id="mg-all"><link rel="stylesheet" href="/assets/fonts/plain.css?v=1" id="mg-plain" disabled>'
+# Invariance Text for everything, unless the reader has asked for plain letters
+FONTS = ('<link rel="stylesheet" href="/assets/fonts/fonts.css?v=6"><link rel="stylesheet" href="/assets/fonts/text-all.css?v=1" id="mg-all"><link rel="stylesheet" href="/assets/fonts/plain.css?v=1" id="mg-plain" disabled>'
          '<script>if(document.documentElement.getAttribute("data-font")==="plain"){document.getElementById("mg-all").disabled=true;document.getElementById("mg-plain").disabled=false}</script>')
 FONT = "Archivo, 'Helvetica Neue', Arial, sans-serif"
 
@@ -235,8 +235,14 @@ FRAME = (f'<div class="dk-frame" aria-hidden="true">{corner_svg("tl")}{corner_sv
 
 
 # ---------------------------------------------------------------- the stylesheet
-CSS = r"""@font-face { font-family: "Monogrid"; src: url("/assets/fonts/Monogrid.woff?v=3") format("woff"), url("/assets/fonts/Monogrid.ttf?v=3") format("truetype"); font-weight: 100 900; font-display: swap; }
-
+CSS = r"""@font-face { font-family: 'Invariance Text'; src: url('/assets/fonts/InvarianceText-latin.woff2?v=1') format('woff2'); font-style: normal; font-weight: 250 800; font-display: swap; unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DC,U+2000-200D,U+2010-2027,U+2032-2033,U+221A,U+202F-2039,U+203A,U+2044,U+2070-209F,U+20AC,U+2116,U+2122,U+2190-2199,U+2212,U+2248,U+2260-2265,U+215B-215E,U+25A0-25A1,U+25B2-25C6,U+25CF,U+2713,U+2715; }
+@font-face { font-family: 'Invariance Text'; src: url('/assets/fonts/InvarianceText-latin-ext.woff2?v=1') format('woff2'); font-style: normal; font-weight: 250 800; font-display: swap; unicode-range: U+0100-0130,U+0132-0151,U+0154-024F,U+1E00-1EFF,U+20BD; }
+@font-face { font-family: 'Invariance Text'; src: url('/assets/fonts/InvarianceText-cyrillic.woff2?v=1') format('woff2'); font-style: normal; font-weight: 250 800; font-display: swap; unicode-range: U+0400-045F,U+0490-0491; }
+@font-face { font-family: 'Invariance Text'; src: url('/assets/fonts/InvarianceText-greek.woff2?v=1') format('woff2'); font-style: normal; font-weight: 250 800; font-display: swap; unicode-range: U+0370-03FF; }
+@font-face { font-family: 'Invariance Text'; src: url('/assets/fonts/InvarianceText-Italic-latin.woff2?v=1') format('woff2'); font-style: italic; font-weight: 250 800; font-display: swap; unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DC,U+2000-200D,U+2010-2027,U+2032-2033,U+221A,U+202F-2039,U+203A,U+2044,U+2070-209F,U+20AC,U+2116,U+2122,U+2190-2199,U+2212,U+2248,U+2260-2265,U+215B-215E,U+25A0-25A1,U+25B2-25C6,U+25CF,U+2713,U+2715; }
+@font-face { font-family: 'Invariance Text'; src: url('/assets/fonts/InvarianceText-Italic-latin-ext.woff2?v=1') format('woff2'); font-style: italic; font-weight: 250 800; font-display: swap; unicode-range: U+0100-0130,U+0132-0151,U+0154-024F,U+1E00-1EFF,U+20BD; }
+@font-face { font-family: 'Invariance Text'; src: url('/assets/fonts/InvarianceText-Italic-cyrillic.woff2?v=1') format('woff2'); font-style: italic; font-weight: 250 800; font-display: swap; unicode-range: U+0400-045F,U+0490-0491; }
+@font-face { font-family: 'Invariance Text'; src: url('/assets/fonts/InvarianceText-Italic-greek.woff2?v=1') format('woff2'); font-style: italic; font-weight: 250 800; font-display: swap; unicode-range: U+0370-03FF; }
 :root { --bg: #000000; --red: #FF2A2A; --dim: #D9605A; --line: #5C0D0D; --faint: #3A0808; --slab: #1C0303; --panel: #0B0101; --ivory: #F2ECE4;
   --font: Rajdhani, 'Arial Narrow', 'Roboto Condensed', sans-serif; --step: polygon(0 8px, 8px 8px, 8px 0, calc(100% - 8px) 0, calc(100% - 8px) 8px, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 8px), 0 calc(100% - 8px)); }
 html { background: #000000; -webkit-text-size-adjust: 100%; }
@@ -468,7 +474,7 @@ a.row:hover .ti { color: #FFFFFF; }
 
 /* ================================================================ the seeing stone: a calmer, reader-first layer
    ivory for reading, red for signal, a faint survey grid behind everything, mono for readouts, a serif for prose */
-:root { --ink: #EDE6DC; --mute: #ABA097; --serif: 'Source Serif 4', Georgia, serif; --mono: 'Monogrid', ui-monospace, Menlo, monospace; --grid: rgba(255, 42, 42, 0.05); --line: #4A1210; }
+:root { --ink: #EDE6DC; --mute: #ABA097; --serif: 'Source Serif 4', Georgia, serif; --mono: 'Invariance Text', ui-monospace, Menlo, monospace; --grid: rgba(255, 42, 42, 0.05); --line: #4A1210; }
 html { background: #070404; }
 body { background: transparent; color: var(--ink); overflow-x: clip; }
 body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
@@ -748,10 +754,10 @@ html .rd-chip, html .rd-find input, html .dk-find { --cut-edge: var(--line); }
 html .rd-chip:hover, html .rd-chip[aria-expanded="true"], html .dk-btn.alt:hover { --cut-edge: var(--ink); }
 
 
-/* Monogrid, our own grid font, for headings and the interface; reading text stays in the serif */
-:root { --head: 'Monogrid', ui-monospace, monospace; --font: 'Monogrid', ui-monospace, monospace; }
+/* Invariance Text, our own grid font, for headings and the interface; reading text stays in the serif */
+:root { --head: 'Invariance Text', ui-monospace, monospace; --font: 'Invariance Text', ui-monospace, monospace; }
 h1, h2, h3, h4, .dk-h1, .rd-h1, .hm-h1, .au-h1, .dk-sh h2, .dk-sh h1, .dh { font-stretch: normal !important; font-weight: 400 !important; letter-spacing: 0 !important; }
-html .dk-logo span, html .dk-foot-n span { font-family: 'Monogrid', ui-monospace, monospace !important; text-transform: uppercase !important; letter-spacing: 0.02em !important; font-weight: 400 !important; }
+html .dk-logo span, html .dk-foot-n span { font-family: 'Invariance Text', ui-monospace, monospace !important; text-transform: uppercase !important; letter-spacing: 0.02em !important; font-weight: 400 !important; }
 .dk-btn, .btn, .dk-nav a, .chip, .dk-find { letter-spacing: 0 !important; }
 @media (max-width: 760px) { html body .hm-h1, html body .hm-t .hm-h1 { font-size: clamp(34px, 10.5vw, 52px) !important; line-height: 0.95 !important; } html .dk-logo span { font-size: 12px !important; } }
 

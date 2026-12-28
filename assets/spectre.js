@@ -101,7 +101,7 @@
       var a = scr(ws[e[0]]), b = scr(ws[e[1]]), hot = hover && (e[0] === hover || e[1] === hover) || sel && (e[0] === sel || e[1] === sel), p = onPath[e[0] + '|' + e[1]];
       g.strokeStyle = p ? '#FFFFFF' : EC[e[2]] || '#444'; g.globalAlpha = p ? 1 : hot ? 0.9 : 0.28; g.lineWidth = p ? 3 : hot ? 1.6 : 1;
       g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
-      if ((hot || p) && cam.k > 0.6) { g.globalAlpha = 0.85; g.fillStyle = '#A89C95'; g.font = '10px Monogrid, ui-monospace, monospace'; g.textAlign = 'center'; g.fillText((REL[e[2]] || e[2]).toUpperCase(), (a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - 3); }
+      if ((hot || p) && cam.k > 0.6) { g.globalAlpha = 0.85; g.fillStyle = '#A89C95'; g.font = '10px Invariance Text, ui-monospace, monospace'; g.textAlign = 'center'; g.fillText((REL[e[2]] || e[2]).toUpperCase(), (a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - 3); }
     });
     g.globalAlpha = 1;
     Object.keys(ws).forEach(function (id) {
@@ -223,7 +223,7 @@
     if (land) { m.fillStyle = '#1C2028'; m.strokeStyle = '#2A2F38'; m.lineWidth = 0.6; land.forEach(function (f) { f.p.forEach(function (poly) { m.beginPath(); poly.forEach(function (ring) { for (var i = 0; i < ring.length; i += 2) { var q = P(ring[i] / 100, ring[i + 1] / 100); if (i) m.lineTo(q[0], q[1]); else m.moveTo(q[0], q[1]); } m.closePath(); }); m.fill('evenodd'); m.stroke(); }); }); }
     links().forEach(function (e) { var a = N[e[0]], b = N[e[1]]; if (a.la == null || b.la == null) return; var p = P(a.lo, a.la), q2 = P(b.lo, b.la); m.strokeStyle = EC[e[2]] || '#555'; m.globalAlpha = 0.5; m.beginPath(); m.moveTo(p[0], p[1]); m.lineTo(q2[0], q2[1]); m.stroke(); m.globalAlpha = 1; });
     items.forEach(function (n) { var p = P(n.lo, n.la); m.fillStyle = T[n.t][1]; m.beginPath(); m.arc(p[0], p[1], n.i === sel ? 5 : 3, 0, 7); m.fill(); if (n.i === sel) { m.strokeStyle = '#fff'; m.stroke(); } });
-    if (!items.length) { m.fillStyle = '#6E6660'; m.font = '12px Monogrid, monospace'; m.fillText('Nothing in view has a place on the map.', 12, 20); }
+    if (!items.length) { m.fillStyle = '#6E6660'; m.font = '12px Invariance Text, monospace'; m.fillText('Nothing in view has a place on the map.', 12, 20); }
   }
 
   /* ------------------------------------------------------------ passages closest in meaning (the galaxy's vectors) */

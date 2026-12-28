@@ -14,7 +14,7 @@
   var lon = 62, lat = 20, zoom = 1, to = null, W = 0, H = 0, R = 0, land = [], sel = null, hot = null, hits = [], seen = true, last = 0, drag = null, dirty = true, spin = false, used = [], sl, cl, sb, cb;
   function put(p) { var x = p[0] * cl - p[2] * sl, z = p[0] * sl + p[2] * cl, y = p[1] * cb - z * sb; z = p[1] * sb + z * cb; return [W / 2 + x * R, H / 2 - y * R, z]; }
   function size() { var b = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1); W = b.width; H = b.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); g.setTransform(dpr, 0, 0, dpr, 0, 0); dirty = true; }
-  function label(t, x, y, c, strong) { g.font = (strong ? 17 : 14) + 'px Monogrid, monospace'; var w = g.measureText(t).width, b = [x + 11, y - 9, w]; if (b[0] + w > W - 6) b[0] = x - 11 - w; if (b[0] < 2) return; for (var i = 0; i < used.length; i++) { var u = used[i]; if (b[0] < u[0] + u[2] + 8 && b[0] + w + 8 > u[0] && Math.abs(b[1] - u[1]) < 21 && !strong) return; } used.push(b); g.fillStyle = 'rgba(4,6,7,.82)'; g.fillRect(b[0] - 4, b[1] - 2, w + 8, 21); g.fillStyle = c; g.fillText(t, b[0], y + 5); }
+  function label(t, x, y, c, strong) { g.font = (strong ? 17 : 14) + 'px Invariance Text, monospace'; var w = g.measureText(t).width, b = [x + 11, y - 9, w]; if (b[0] + w > W - 6) b[0] = x - 11 - w; if (b[0] < 2) return; for (var i = 0; i < used.length; i++) { var u = used[i]; if (b[0] < u[0] + u[2] + 8 && b[0] + w + 8 > u[0] && Math.abs(b[1] - u[1]) < 21 && !strong) return; } used.push(b); g.fillStyle = 'rgba(4,6,7,.82)'; g.fillRect(b[0] - 4, b[1] - 2, w + 8, 21); g.fillStyle = c; g.fillText(t, b[0], y + 5); }
   function draw() {
     R = Math.min(W, H) * .465 * zoom; sl = Math.sin(lon * RAD); cl = Math.cos(lon * RAD); sb = Math.sin(lat * RAD); cb = Math.cos(lat * RAD); g.clearRect(0, 0, W, H); hits = []; used = []; var i, p, d = Math.max(1.5, R / 190);
     g.strokeStyle = 'rgba(241,231,210,.30)'; g.lineWidth = 1; g.beginPath(); g.arc(W / 2, H / 2, R, 0, 7); g.stroke();
@@ -79,7 +79,7 @@
   }
   new IntersectionObserver(function (e, io) { if (e.some(function (x) { return x.isIntersecting; })) { io.disconnect(); near3d = true; if (!V) load(); } }, { rootMargin: '200px' }).observe(mod);
   /* ---------- run */
-  new ResizeObserver(size).observe(cv); new IntersectionObserver(function (e) { seen = e[0].isIntersecting; }).observe(cv); if (document.fonts && document.fonts.load) document.fonts.load('16px Monogrid').then(function () { dirty = true; }, function () {});
+  new ResizeObserver(size).observe(cv); new IntersectionObserver(function (e) { seen = e[0].isIntersecting; }).observe(cv); if (document.fonts && document.fonts.load) document.fonts.load('16px Invariance Text').then(function () { dirty = true; }, function () {});
   function frame() { requestAnimationFrame(frame); if (document.hidden) return; if (to) { to.t = Math.min(1, to.t + .028); var k = to.t * to.t * (3 - 2 * to.t); lon = to.a + (to.lon - to.a) * k; lat = to.b + (to.lat - to.b) * k; dirty = true; if (to.t >= 1) to = null; } if (seen && dirty && W) { dirty = false; draw(); } if (V) V.frame(); }
   size(); pick(BY[location.hash.slice(1)] ? location.hash.slice(1) : 'hormuz', true); requestAnimationFrame(frame);
   fetch('/assets/atlas_land.json').then(function (r) { return r.json(); }).then(function (d) { land = d.map(vec); dirty = true; }).catch(function () {});

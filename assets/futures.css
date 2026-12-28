@@ -28,7 +28,7 @@
 .fx-big::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.92) 0%, rgba(0,0,0,.4) 45%, transparent 75%); pointer-events: none; }
 .fx-n { position: absolute; z-index: 2; left: 18px; top: 16px; font: 400 12px/1 var(--mono, monospace); letter-spacing: .14em; color: var(--mid, rgba(241,238,234,.7)); }
 .fx-t { position: absolute; z-index: 2; left: 18px; right: 18px; bottom: 18px; }
-.fx-t b { display: block; font: 400 26px/1.1 var(--disp, Monogrid, var(--mono, monospace)); font-weight: 400; }
+.fx-t b { display: block; font: 400 26px/1.1 var(--disp, Invariance Text, var(--mono, monospace)); font-weight: 400; }
 .fx-t em { display: block; margin-top: 10px; font: 400 15px/1.5 var(--serif, Georgia, serif); font-style: normal; color: var(--pen, rgba(241,238,234,.85)); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .fx-big:hover b { color: var(--red, var(--red)); }
 .fx-note { margin: 18px 0 40px; font: 400 14px/1.5 var(--serif, Georgia, serif); color: var(--mid, rgba(241,238,234,.6)); max-width: 80ch; }

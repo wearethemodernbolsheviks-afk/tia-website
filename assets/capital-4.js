@@ -12,7 +12,7 @@
   function put(i, x, y, c, s) { TX[i] = x; TY[i] = y; TC[i * 3] = c[0]; TC[i * 3 + 1] = c[1]; TC[i * 3 + 2] = c[2]; TS[i] = s; }
   function jump(i) { X[i] = TX[i]; Y[i] = TY[i]; }                                                    // for dots that flow: no travelling back to the start
   function paint(i, c) { TC[i * 3] = c[0]; TC[i * 3 + 1] = c[1]; TC[i * 3 + 2] = c[2]; }
-  function txt(s, x, y, a, c, f) { g.font = (f || (small ? 14 : 16)) + 'px Monogrid, monospace'; g.textAlign = a || 'center'; g.textBaseline = 'middle'; g.fillStyle = c || '#B9B09E'; g.fillText(s, x, y); }
+  function txt(s, x, y, a, c, f) { g.font = (f || (small ? 14 : 16)) + 'px Invariance Text, monospace'; g.textAlign = a || 'center'; g.textBaseline = 'middle'; g.fillStyle = c || '#B9B09E'; g.fillText(s, x, y); }
   function hrs(h) { var f = h % 1, w = Math.floor(h); return (w ? w : f ? '' : '0') + (f === .5 ? '½' : f === .25 ? '¼' : f === .75 ? '¾' : ''); }
   function hhmm(h) { h = (h + 24) % 24; var m = Math.round(h * 60); return ('0' + Math.floor(m / 60) % 24).slice(-2) + ':' + ('0' + m % 60).slice(-2); }
 
@@ -25,12 +25,12 @@
   }
   function marks(names) { return function () { var o = geo(), d = small ? 15 : 20; txt(names[0], o.x, o.y - o.R - d); txt(names[1], o.x + o.R + 12, o.y, 'left'); txt(names[2], o.x, o.y + o.R + d); txt(names[3], o.x - o.R - 12, o.y, 'right'); }; }
   var CLOCK = ['midnight', '6 am', 'noon', '6 pm'], COUNT = ['0', '6 hours', '12', '18'];
-  function big(a, b) { var o = geo(); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#F1E7D2'; g.font = '500 ' + Math.round(o.R * .27) + 'px "Invariance Orbit", Monogrid, monospace'; g.fillText(a, o.x, o.y - o.R * .03); if (b) txt(b, o.x, o.y + o.R * .2, 'center', '#B9B09E'); }
+  function big(a, b) { var o = geo(); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#F1E7D2'; g.font = '500 ' + Math.round(o.R * .27) + 'px "Invariance Orbit", Invariance Text, monospace'; g.fillText(a, o.x, o.y - o.R * .03); if (b) txt(b, o.x, o.y + o.R * .2, 'center', '#B9B09E'); }
   function within(h, a, b) { a = (a + 24) % 24; b = (b + 24) % 24; return a <= b ? h >= a && h < b : h >= a || h < b; }
 
   /* ================ chapters 4 to 9, where profit comes from */
   var GONE = [34, 32, 29], GOLD = [217, 169, 63], EARTH = [150, 118, 79], WOOL = [185, 169, 138], trader = 0, times = 1, dear = false, swapped = false, fly = false, inside = false, planner = false, said = 0, day = 6, marx = false, explain = 0, cutday = false, pay = 20, add = 50;
-  function head(s, y, c) { g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = c || '#F1E7D2'; g.font = '500 ' + (small ? 26 : 42) + 'px "Invariance Orbit", Monogrid, monospace'; g.fillText(s, W / 2, y); }
+  function head(s, y, c) { g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = c || '#F1E7D2'; g.font = '500 ' + (small ? 26 : 42) + 'px "Invariance Orbit", Invariance Text, monospace'; g.fillText(s, W / 2, y); }
   function bot() { return H - (small ? 46 : 52); }
   function hide(i) { put(i, clamp(X[i] || W / 2, 4, W - 4), clamp(Y[i] || H / 2, 4, H - 4), OFF, 0); }
   function person(x, y, r, c) { g.fillStyle = c; g.beginPath(); g.arc(x, y - r * 1.5, r * .62, 0, 7); g.fill(); g.beginPath(); g.moveTo(x - r, y + r); g.lineTo(x - r, y); g.arc(x, y, r, Math.PI, 0); g.lineTo(x + r, y + r); g.fill(); }
@@ -77,7 +77,7 @@
     dearer: function () {
       var n = 10, cx = W / 2, cy = bot() / 2, rx = W * .40, ry = bot() * .39, i, u = new Float32Array(N), pr = small ? 7 : 13, kp = small ? 1.15 : 1.9; function pos(a, f) { return [cx + Math.cos(a) * rx * f, cy + Math.sin(a) * ry * f]; } for (i = 0; i < 2000; i++) { var a = Math.floor(i / 200) / n * 6.283 - Math.PI / 2, p = pos(a, .68), q = spiral(i % 200, kp); put(i, p[0] + q[0], p[1] + q[1], IV, kp * 1.15); }
       function at(i) { var p = pos(u[i] * 6.283, .97 + (hash(i + 2) - .5) * .05); TX[i] = p[0]; TY[i] = p[1]; } for (i = 2000; i < N; i++) { u[i] = hash(i + 11); put(i, 0, 0, MID, small ? 1.6 : 2.2); at(i); } if (!still) { var t0 = performance.now(), lt = 0; tick = function (t) { var d = lt ? Math.min(50, t - lt) : 16; lt = t; for (var i = 2000; i < N; i++) { u[i] = (u[i] + d * .00002) % 1; at(i); if (t - t0 > 2200) jump(i); } return true; }; }
-      over = function () { for (var i = 0; i < n; i++) { var a = i / n * 6.283 - Math.PI / 2, p = pos(a, .97); g.fillStyle = '#040607'; g.beginPath(); g.arc(p[0], p[1] - pr * .5, pr * 2.1, 0, 7); g.fill(); person(p[0], p[1], pr, '#F1E7D2'); } g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = dear ? '#FF5A55' : '#F1E7D2'; g.font = '500 ' + (small ? 28 : 52) + 'px "Invariance Orbit", Monogrid, monospace'; g.fillText(dear ? '£110' : '£100', cx, cy - (small ? 6 : 10)); txt('each', cx, cy + (small ? 18 : 30)); };
+      over = function () { for (var i = 0; i < n; i++) { var a = i / n * 6.283 - Math.PI / 2, p = pos(a, .97); g.fillStyle = '#040607'; g.beginPath(); g.arc(p[0], p[1] - pr * .5, pr * 2.1, 0, 7); g.fill(); person(p[0], p[1], pr, '#F1E7D2'); } g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = dear ? '#FF5A55' : '#F1E7D2'; g.font = '500 ' + (small ? 28 : 52) + 'px "Invariance Orbit", Invariance Text, monospace'; g.fillText(dear ? '£110' : '£100', cx, cy - (small ? 6 : 10)); txt('each', cx, cy + (small ? 18 : 30)); };
     },
     cheat: function () {
       var u = Math.min(W * .30 / 24, (bot() - (small ? 74 : 110)) / 101), y1 = bot() - 28, x1 = W * .14, x2 = W * .56, s = Math.max(1.4, u * .74), i, n; if (!swapped) { column(0, [[1920, IV]], x1, y1, 24, u, s); column(1920, [[2400, GOLD]], x2, y1, 24, u, s); } else { for (i = 0; i < 1920; i++) put(i, x2 + i % 24 * u, y1 - Math.floor(i / 24) * u, IV, s); for (i = 0; i < 2400; i++) put(1920 + i, x1 + i % 24 * u, y1 - Math.floor(i / 24) * u, i < 1920 ? GOLD : RED, s); }
@@ -96,7 +96,7 @@
       over = function () { P_.forEach(function (p, k) { txt(p[4] + ', ' + half(p[1] / 720) + (p[1] <= 720 ? ' hour' : ' hours'), W * p[2], bot() * p[3] + B_[k] * .5 + (small ? 11 : 20), 'center', '#B9B09E', small ? 12 : 16); }); };
     },
     door: function () {
-      var n = 1500, i, cy = bot() * .56, z = Math.min(W * .36, bot() * .56); if (!inside) { lay(0, n, 'man', W * .27, cy, z, GOLD); lay(n, n, 'man', W * .73, cy, z, IV); for (i = 2 * n; i < N; i++) { var k = i - 2 * n; put(i, W * .10 + (k % 330) / 330 * W * .80, cy + z * .52 + Math.floor(k / 330) * (small ? 2.4 : 3.6), DIM, small ? 1.7 : 2.4); } over = function () { g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#F1E7D2'; g.font = '400 ' + (small ? 34 : 64) + 'px Monogrid, monospace'; g.fillText('=', W / 2, cy); txt('buyer', W * .27, cy + z * .52 + (small ? 26 : 40), 'center', '#D9A93F'); txt('seller', W * .73, cy + z * .52 + (small ? 26 : 40), 'center', '#F1E7D2'); }; return; }
+      var n = 1500, i, cy = bot() * .56, z = Math.min(W * .36, bot() * .56); if (!inside) { lay(0, n, 'man', W * .27, cy, z, GOLD); lay(n, n, 'man', W * .73, cy, z, IV); for (i = 2 * n; i < N; i++) { var k = i - 2 * n; put(i, W * .10 + (k % 330) / 330 * W * .80, cy + z * .52 + Math.floor(k / 330) * (small ? 2.4 : 3.6), DIM, small ? 1.7 : 2.4); } over = function () { g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#F1E7D2'; g.font = '400 ' + (small ? 34 : 64) + 'px Invariance Text, monospace'; g.fillText('=', W / 2, cy); txt('buyer', W * .27, cy + z * .52 + (small ? 26 : 40), 'center', '#D9A93F'); txt('seller', W * .73, cy + z * .52 + (small ? 26 : 40), 'center', '#F1E7D2'); }; return; }
       var fl = cy + z * .52, z1 = z * 1.18, z2 = z * .62, dw = W * .92, dh = fl - (small ? 26 : 48); lay(0, n, 'man', W * .36, fl - z1 * .48, z1, GOLD); lay(n, n, 'man', W * .76, fl - z2 * .48, z2, [205, 194, 172]); for (i = 2 * n; i < N; i++) { var j = i - 2 * n, q = (j % 440) / 440 * (dw + 2 * dh), o = Math.floor(j / 440) * (small ? 3 : 4.5), x, y; if (q < dh) { x = W * .04 + o; y = fl - q; } else if (q < dh + dw) { x = W * .04 + (q - dh); y = fl - dh + o; } else { x = W * .96 - o; y = fl - dh + (q - dh - dw); } put(i, x, y, MID, small ? 1.8 : 2.6); }
       over = function () { txt('No admittance except on business', W / 2, fl - dh - (small ? 13 : 24), 'center', '#FF5A55', small ? 13 : 19); };
     },

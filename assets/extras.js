@@ -98,7 +98,7 @@
     dlg.className = 'ex-dlg'; dlg.hidden = true; dlg.setAttribute('role', 'dialog'); dlg.setAttribute('aria-modal', 'true'); dlg.setAttribute('aria-label', 'Display and language');
     dlg.innerHTML = '<div class="ex-box"><div class="ex-hd"><b>Display and language</b><button type="button" class="ex-x" aria-label="Close">×</button></div>' +
       '<p class="ex-l">Theme</p><div class="ex-row" data-g="theme">' + THEMES.map(function (t) { return '<button type="button" data-v="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>' +
-      '<p class="ex-l">Font</p><div class="ex-row" data-g="font"><button type="button" data-v="grid">Monogrid</button><button type="button" data-v="plain" class="ex-plain">Plain</button></div>' +
+      '<p class="ex-l">Font</p><div class="ex-row" data-g="font"><button type="button" data-v="grid">Invariance Text</button><button type="button" data-v="plain" class="ex-plain">Plain</button></div>' +
       '<p class="ex-l">Language</p><div class="ex-row" data-g="lang">' + Object.keys(LANGS).map(function (k) { return '<button type="button" data-v="' + k + '" lang="' + k + '" data-no-tr>' + LANGS[k] + '</button>'; }).join('') + '</div>' +
       '<p class="ex-note">Menus and buttons change language; the texts stay as they are.</p>' +
       '<p class="ex-l">Keyboard shortcuts</p><dl class="ex-keys">' + KEYS.map(function (k) { return '<dt><kbd>' + k[0].split(' ').join('</kbd> <kbd>') + '</kbd></dt><dd>' + esc(k[1]) + '</dd>'; }).join('') + '</dl></div>';

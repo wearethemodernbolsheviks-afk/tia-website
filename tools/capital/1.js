@@ -1,6 +1,6 @@
   /* ================ chapter 1, the commodity */
   var GONE = [34, 32, 29], GOLD = [217, 169, 63], EARTH = [150, 118, 79], WOOD = [199, 154, 98], worth = false, third = false, usual = 10, mine = 10, crop = 8, lab = false, odd = 0, ask = 0, hl = 10, hc = 10, seat = 0, shop = false, inside = false, tour = 0, need = false, who = false;
-  function head(s, y, c) { g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = c || '#F1E7D2'; g.font = '500 ' + (small ? 26 : 42) + 'px "Invariance Orbit", Monogrid, monospace'; g.fillText(s, W / 2, y); }
+  function head(s, y, c) { g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = c || '#F1E7D2'; g.font = '500 ' + (small ? 26 : 42) + 'px "Invariance Orbit", Invariance Text, monospace'; g.fillText(s, W / 2, y); }
   function bot() { return H - (small ? 46 : 52); }
   function hide(i) { put(i, clamp(X[i] || W / 2, 4, W - 4), clamp(Y[i] || H / 2, 4, H - 4), OFF, 0); }
   function person(x, y, r, c) { g.fillStyle = c; g.beginPath(); g.arc(x, y - r * 1.5, r * .62, 0, 7); g.fill(); g.beginPath(); g.moveTo(x - r, y + r); g.lineTo(x - r, y); g.arc(x, y, r, Math.PI, 0); g.lineTo(x + r, y + r); g.fill(); }
@@ -48,7 +48,7 @@
     },
     equal: function () {
       var z = Math.min(W * .40, bot() * .62), y = bot() * .48, x1 = W * .25, x2 = W * .75, i; if (!third) { lay(0, 2160, 'corn', x1, y, z * 1.1, GOLD); lay(2160, 2160, 'iron', x2, y, z, MID); } else { var u = Math.min(W * .36 / 48, bot() * .6 / 45); for (i = 0; i < N; i++) { var h = i % 2160; put(i, (i < 2160 ? x1 : x2) + (h % 48 - 23.5) * u, y + (Math.floor(h / 48) - 22) * u, IV, Math.max(1.5, u * .74)); } }
-      over = function () { g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#F1E7D2'; g.font = '400 ' + (small ? 30 : 54) + 'px Monogrid, monospace'; g.fillText('=', W / 2, y); txt(third ? 'work' : 'a quarter of corn', x1, y + z * .5 + (small ? 26 : 44)); txt(third ? 'work' : 'so much iron', x2, y + z * .5 + (small ? 26 : 44)); };
+      over = function () { g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#F1E7D2'; g.font = '400 ' + (small ? 30 : 54) + 'px Invariance Text, monospace'; g.fillText('=', W / 2, y); txt(third ? 'work' : 'a quarter of corn', x1, y + z * .5 + (small ? 26 : 44)); txt(third ? 'work' : 'so much iron', x2, y + z * .5 + (small ? 26 : 44)); };
     },
     jelly: function () {
       var cx = W / 2, cy = bot() / 2, r = Math.min(W * .24, bot() * .24), n = 2320, C4 = [[.10, .12, RED, 'tailoring'], [.90, .12, GOLD, 'ploughing'], [.10, .90, MID, 'mining'], [.90, .90, EARTH, 'weaving']], u = new Float32Array(N), i, s = small ? 1.9 : 2.7;
@@ -90,7 +90,7 @@
       var u = Math.min(W * .38 / 26, (bot() - (small ? 78 : 120)) / 20 / 4.9), x1 = W * .06, x2 = W * .56, y1 = bot() - 28, hh = 4.8 * u; for (var i = 0; i < N; i++) { var a = i < 2160 + 80, k = a ? i : i - 2240, h = Math.floor(k / 104), d = k % 104; if (h >= (a ? hl : hc)) { hide(i); continue; } put(i, (a ? x1 : x2) + d % 26 * u, y1 - h * hh - Math.floor(d / 26) * u * .95, a ? IV : RED, Math.max(1.3, u * .72)); }
       over = function () { var c = hl / hc, s = c === Math.round(c) ? String(c) : c.toFixed(2).replace(/0$/, ''); if (c === .5) s = '½'; else if (c === 1.5) s = '1½'; else if (c === 2.5) s = '2½'; else if (c === .25) s = '¼'; head('20 yards = ' + s + (c === 1 || c < 1 ? ' coat' : ' coats'), small ? 26 : 46); txt('20 yards of linen', Math.max(small ? 78 : 0, x1 + 12.5 * u), y1 + 17); txt('one coat', x2 + 12.5 * u, y1 + 17); };
     },
-    aristotle: function () { var z = Math.min(W * .22, bot() * .26), i, zh = Math.min(W * .42, bot() * .62), y = bot() * .47; for (i = 0; i < 5; i++) lay(i * 340, 340, 'bed', W * (i % 2 ? .345 : .13), bot() * (.17 + Math.floor(i / 2) * .29) + (i === 4 ? 0 : 0), z, IV); lay(1700, 2620, 'house', W * .76, y, zh, RED); over = function () { g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#F1E7D2'; g.font = '400 ' + (small ? 28 : 50) + 'px Monogrid, monospace'; g.fillText('=', W * .505, y); }; },
+    aristotle: function () { var z = Math.min(W * .22, bot() * .26), i, zh = Math.min(W * .42, bot() * .62), y = bot() * .47; for (i = 0; i < 5; i++) lay(i * 340, 340, 'bed', W * (i % 2 ? .345 : .13), bot() * (.17 + Math.floor(i / 2) * .29) + (i === 4 ? 0 : 0), z, IV); lay(1700, 2620, 'house', W * .76, y, zh, RED); over = function () { g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#F1E7D2'; g.font = '400 ' + (small ? 28 : 50) + 'px Invariance Text, monospace'; g.fillText('=', W * .505, y); }; },
     seat: function () {
       var cx = W / 2, cy = bot() / 2, rx = W * .40, ry = bot() * .39, z = Math.min(W * .19, bot() * .20), zc = z * 1.5, L = ROUND.slice(), mid = 'linen', i, u = new Float32Array(N), nf = 4320 - 720 - 8 * 330; if (seat === 2) { L[4] = 'linen'; mid = 'gold'; }
       lay(0, 720, mid, cx, cy, zc, seat === 0 ? IV : seat === 1 ? RED : GOLD); for (i = 0; i < 8; i++) { var a = i / 8 * 6.283 - Math.PI / 2; lay(720 + i * 330, 330, L[i], cx + Math.cos(a) * rx, cy + Math.sin(a) * ry, z, seat === 0 ? RED : IV); }

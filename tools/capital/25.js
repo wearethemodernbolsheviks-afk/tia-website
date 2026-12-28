@@ -1,6 +1,6 @@
   /* ================ chapter 25, the general law of accumulation */
   var GONE = [34, 32, 29], GOLD = [217, 169, 63], EARTH = [110, 91, 60], slack = 20, triple = false, trade = 50, auto = !still, shared = false, eight = false, union = false, form = 0, pile = 40, tenants = 16, pulled = false, eire = 1841, wide = true;
-  function head(s, y, c) { g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = c || '#F1E7D2'; g.font = '500 ' + (small ? 28 : 46) + 'px "Invariance Orbit", Monogrid, monospace'; g.fillText(s, W / 2, y); }
+  function head(s, y, c) { g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = c || '#F1E7D2'; g.font = '500 ' + (small ? 28 : 46) + 'px "Invariance Orbit", Invariance Text, monospace'; g.fillText(s, W / 2, y); }
   function bot() { return H - (small ? 46 : 52); }
   function hide(i) { put(i, Math.max(4, Math.min(W - 4, X[i] || W / 2)), Math.max(4, Math.min(H - 4, Y[i] || H / 2)), OFF, 0); }
   function person(x, y, r, c) { g.fillStyle = c; g.beginPath(); g.arc(x, y - r * 1.5, r * .62, 0, 7); g.fill(); g.beginPath(); g.moveTo(x - r, y + r); g.lineTo(x - r, y); g.arc(x, y, r, Math.PI, 0); g.lineTo(x + r, y + r); g.fill(); }

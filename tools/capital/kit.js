@@ -1,6 +1,6 @@
   /* kit: helpers that the chapters written from chapter 11 on share. A chapter starts with a line that says kit, and join() puts this file before it. */
   var GONE = [34, 32, 29], GOLD = [217, 169, 63], EARTH = [150, 118, 79], WOOL = [185, 169, 138], ALL = [];
-  function head(s, y, c) { g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = c || '#F1E7D2'; g.font = '500 ' + (small ? 26 : 42) + 'px "Invariance Orbit", Monogrid, monospace'; g.fillText(s, W / 2, y); }
+  function head(s, y, c) { g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = c || '#F1E7D2'; g.font = '500 ' + (small ? 26 : 42) + 'px "Invariance Orbit", Invariance Text, monospace'; g.fillText(s, W / 2, y); }
   function bot() { return H - (small ? 46 : 52); }
   function hide(i) { put(i, clamp(X[i] || W / 2, 4, W - 4), clamp(Y[i] || H / 2, 4, H - 4), OFF, 0); }
   function person(x, y, r, c) { g.fillStyle = c; g.beginPath(); g.arc(x, y - r * 1.5, r * .62, 0, 7); g.fill(); g.beginPath(); g.moveTo(x - r, y + r); g.lineTo(x - r, y); g.arc(x, y, r, Math.PI, 0); g.lineTo(x + r, y + r); g.fill(); }

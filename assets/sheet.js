@@ -93,7 +93,7 @@
       var e = pts[pts.length - 1];
       var drawEarth = function () {
         ctx.fillStyle = '#FF2A2A'; ctx.beginPath(); ctx.arc(e[0], e[1], e[2] > 0 ? 3.2 : 2.4, 0, 7); ctx.fill();
-        ctx.fillStyle = 'rgba(241,238,234,0.72)'; ctx.font = '11px Monogrid, monospace'; ctx.fillText('EARTH', e[0] + 7, e[1] - 6);
+        ctx.fillStyle = 'rgba(241,238,234,0.72)'; ctx.font = '11px Invariance Text, monospace'; ctx.fillText('EARTH', e[0] + 7, e[1] - 6);
       };
       if (e[2] <= 0) drawEarth();
       // the Sun, which goes straight on

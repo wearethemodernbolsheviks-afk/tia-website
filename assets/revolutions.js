@@ -56,7 +56,7 @@
     order.forEach(function (i, rank) {
       var e = R.e[i], p = xy(e[3], e[4]), cur = i === at, wait = cur && runs.length; px = p[0] * W; py = p[1] * H; var col = e[5] === 'r' ? '#FF3038' : e[5] === 'c' ? '#7FB0E6' : '#F1E7D2', rr = cur ? 6 : 3.4; g.fillStyle = '#040607'; g.beginPath(); g.arc(px, py, rr + 3, 0, 7); g.fill(); g.fillStyle = col; g.beginPath(); g.arc(px, py, rr, 0, 7); g.fill();
       if (cur && !wait) { g.strokeStyle = col; g.lineWidth = 2; g.beginPath(); g.arc(px, py, 12 + (still ? 0 : 2.5 * Math.sin(t / 260)), 0, 7); g.stroke(); }
-      g.font = (cur ? 19 : 14) + 'px Monogrid, monospace'; var w = g.measureText(e[2]).width, x = px + (cur ? 20 : 10), hgt = cur ? 26 : 19; if (x + w > W - 8) x = px - (cur ? 20 : 10) - w; var bx = [x - 5, py - hgt / 2, w + 10, hgt];
+      g.font = (cur ? 19 : 14) + 'px Invariance Text, monospace'; var w = g.measureText(e[2]).width, x = px + (cur ? 20 : 10), hgt = cur ? 26 : 19; if (x + w > W - 8) x = px - (cur ? 20 : 10) - w; var bx = [x - 5, py - hgt / 2, w + 10, hgt];
       if (!cur && (W < 520 && rank > 4 || used.some(function (b) { return bx[0] < b[0] + b[2] && bx[0] + bx[2] > b[0] && bx[1] < b[1] + b[3] && bx[1] + bx[3] > b[1]; }))) return; used.push(bx); g.fillStyle = 'rgba(4,6,7,.80)'; g.fillRect(bx[0], bx[1], bx[2], bx[3]); g.fillStyle = cur ? '#FFFFFF' : '#CFC4AF'; g.fillText(e[2], x, py + 1);
     });
     return busy || !still && !fin;
@@ -71,5 +71,5 @@
   bar.addEventListener('keydown', function (e) { var d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (d) { e.preventDefault(); step(d); } });
   if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; last = 0; dirty = true; }).observe(cv); if ('ResizeObserver' in window) new ResizeObserver(size).observe(cv); else addEventListener('resize', size);
   addEventListener('hashchange', function () { pick(location.hash.slice(1), true, true); });
-  fetch(box.dataset.src).then(function (r) { return r.json(); }).then(function (d) { D = d; size(); if (!pick(location.hash.slice(1), true, false)) pick('haiti-1791', false, false); if (document.fonts) document.fonts.load('19px Monogrid').then(function () { dirty = true; }, function () {}); requestAnimationFrame(frame); window.REVS = { pick: pick, to: to, end: end, data: d }; }).catch(function () { now.innerHTML = '<p>The maps didn’t load. Everything is written out further down the page.</p>'; });
+  fetch(box.dataset.src).then(function (r) { return r.json(); }).then(function (d) { D = d; size(); if (!pick(location.hash.slice(1), true, false)) pick('haiti-1791', false, false); if (document.fonts) document.fonts.load('19px Invariance Text').then(function () { dirty = true; }, function () {}); requestAnimationFrame(frame); window.REVS = { pick: pick, to: to, end: end, data: d }; }).catch(function () { now.innerHTML = '<p>The maps didn’t load. Everything is written out further down the page.</p>'; });
 })();

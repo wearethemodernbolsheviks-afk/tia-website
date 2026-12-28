@@ -225,7 +225,7 @@
       ctx.globalAlpha = 1;
       // journeys: the main places each writer lived, drawn up to the year shown
       if (!mini && show.trav && journeys.length) {
-        ctx.lineWidth = 1.6; ctx.font = '11px Monogrid, ui-monospace, monospace';
+        ctx.lineWidth = 1.6; ctx.font = '11px Invariance Text, ui-monospace, monospace';
         journeys.forEach(function (jn) {
           var st = jn.s, last = null;
           if (st[0][0] > until) return;

@@ -23,7 +23,7 @@
   var sl, cl, sb, cb;
   function put(p, lift) { lift = lift || 1; var x = p[0] * cl - p[2] * sl, z = p[0] * sl + p[2] * cl, y = p[1] * cb - z * sb; z = p[1] * sb + z * cb; return [W / 2 + x * R * lift, H / 2 - y * R * lift, z]; }
   function size() { var b = cv.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1); W = b.width; H = b.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); g.setTransform(dpr, 0, 0, dpr, 0, 0); R = Math.min(W, H) * .455 * zoom; }
-  function label(t, x, y, c, strong) { g.font = (strong ? 17 : 14) + 'px Monogrid, monospace'; var w = g.measureText(t).width, bx = [x + 10, y - 9, w, 18]; if (bx[0] + w > W - 6) bx[0] = x - 10 - w; for (var i = 0; i < used.length; i++) { var u = used[i]; if (bx[0] < u[0] + u[2] + 6 && bx[0] + w + 6 > u[0] && bx[1] < u[1] + u[3] + 2 && bx[1] + 20 > u[1]) { if (!strong) return; } } used.push(bx); g.fillStyle = 'rgba(4,6,7,.82)'; g.fillRect(bx[0] - 4, bx[1] - 2, w + 8, 21); g.fillStyle = c; g.fillText(t, bx[0], y + 5); }
+  function label(t, x, y, c, strong) { g.font = (strong ? 17 : 14) + 'px Invariance Text, monospace'; var w = g.measureText(t).width, bx = [x + 10, y - 9, w, 18]; if (bx[0] + w > W - 6) bx[0] = x - 10 - w; for (var i = 0; i < used.length; i++) { var u = used[i]; if (bx[0] < u[0] + u[2] + 6 && bx[0] + w + 6 > u[0] && bx[1] < u[1] + u[3] + 2 && bx[1] + 20 > u[1]) { if (!strong) return; } } used.push(bx); g.fillStyle = 'rgba(4,6,7,.82)'; g.fillRect(bx[0] - 4, bx[1] - 2, w + 8, 21); g.fillStyle = c; g.fillText(t, bx[0], y + 5); }
   var used = [];
   function draw(t) {
     var i, j, p, r; sl = Math.sin(lon * RAD); cl = Math.cos(lon * RAD); sb = Math.sin(lat * RAD); cb = Math.cos(lat * RAD); g.clearRect(0, 0, W, H); hits = []; used = [];

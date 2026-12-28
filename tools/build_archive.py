@@ -221,7 +221,7 @@ OVERLAYS = re.search(r'(<div aria-hidden="true">\n  <div class="ov-lines">.*?\n<
 HEADER = re.search(r'(<header class="tbar">.*?</header>)', ARCH_TPL, re.S).group(1)
 FOOTER = re.search(r'(<footer.*?</footer>)', ARCH_TPL, re.S).group(1)
 TIMELINE = re.search(r'(<figure class="it-rv".*?</figure>)', ARCH_TPL, re.S).group(1)
-FONTS = '<link rel="stylesheet" href="/assets/fonts/fonts.css?v=5">'
+FONTS = '<link rel="stylesheet" href="/assets/fonts/fonts.css?v=6">'
 
 EXTRA_CSS = """
 @media (max-width: 1500px) { .tbar .wrap > span.mn:last-child { display: none; } }
@@ -2264,7 +2264,7 @@ def build_about(byslug=None):
     <div class="ab-look">
       <figure><div class="sw sw-poster" aria-hidden="true"><i></i><i></i><i></i></div><figcaption><b>Soviet constructivism</b><span>Flat red, black and white, huge type, posters as agitation: the ROSTA windows, Lissitzky, Klutsis. It was made to be printed cheaply and read from the other side of the street.</span></figcaption></figure>
       <figure><div class="sw sw-pulsar" aria-hidden="true"><img src="/assets/pulsar.svg" alt=""></div><figcaption><b>The space age</b><span>The pulsar map comes from the plaques sent out on Pioneer 10 and 11 in 1972 and 1973, addressed to anyone out there who reads physics. The globe and the emblems borrow from 1960s internationalist broadcasting. We liked the idea of a message for the whole planet.</span></figcaption></figure>
-      <figure><div class="sw sw-cut" aria-hidden="true"><img src="/assets/emblem_globe.webp" alt=""></div><figcaption><b>Cut geometry</b><span>The T, I and A in the logo are flat shapes split by thin channels. You’ll see the same cuts on the corners, buttons and progress lines, and our font, Monogrid, is drawn one square at a time on a grid.</span></figcaption></figure>
+      <figure><div class="sw sw-cut" aria-hidden="true"><img src="/assets/emblem_globe.webp" alt=""></div><figcaption><b>Cut geometry</b><span>The T, I and A in the logo are flat shapes split by thin channels. You’ll see the same cuts on the corners, buttons and progress lines, and in our two fonts: Invariance Orbit for headlines and Invariance Text for everything else.</span></figcaption></figure>
     </div>
     <div class="ab-prose"><p>The background is as black as a screen will go, so the red jumps out.</p></div>
   </section>
@@ -2402,7 +2402,7 @@ def build_app():
     (ROOT / 'manifest.webmanifest').write_text(json.dumps(manifest, indent=1), encoding='utf-8')
     pre = ['/', '/archive/', '/about/', '/app/', '/offline/', '/manifest.webmanifest',
            f'/assets/deco.css?v={DECO_CSS_V}', f'/assets/deco.js?v={DECO_JS_V}', f'/assets/reader.css?v={READER_CSS_V}', f'/assets/tia-reader.js?v={READER_JS_V}',
-           f'/assets/app.js?v={APP_JS_V}', '/assets/fonts/Monogrid.woff?v=3', '/share/', '/assets/vendor/qrcodegen.js?v=1', '/assets/vendor/jsQR.js?v=1', '/assets/share.js?v=' + _v('assets/share.js'), '/assets/texts.json', '/assets/emblem_globe.webp', '/assets/app/icon-192.png', '/assets/favicon_32.png?v=3']
+           f'/assets/app.js?v={APP_JS_V}', '/assets/fonts/InvarianceText-latin.woff2?v=1', '/share/', '/assets/vendor/qrcodegen.js?v=1', '/assets/vendor/jsQR.js?v=1', '/assets/share.js?v=' + _v('assets/share.js'), '/assets/texts.json', '/assets/emblem_globe.webp', '/assets/app/icon-192.png', '/assets/favicon_32.png?v=3']
     version = hashlib.md5(('|'.join(pre)).encode()).hexdigest()[:10]
     (ROOT / 'sw.js').write_text(SW_JS.replace('__VERSION__', version).replace('__PRECACHE__', json.dumps(pre)), encoding='utf-8')
 
@@ -3201,13 +3201,20 @@ EMBED_HTML = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Today's reading · TIA</title><meta name="robots" content="noindex">
 <style>
-@font-face { font-family: 'Monogrid'; src: url('/assets/fonts/Monogrid.woff?v=3') format('woff'); font-display: swap; }
+@font-face { font-family: 'Invariance Text'; src: url('/assets/fonts/InvarianceText-latin.woff2?v=1') format('woff2'); font-style: normal; font-weight: 250 800; font-display: swap; unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DC,U+2000-200D,U+2010-2027,U+2032-2033,U+221A,U+202F-2039,U+203A,U+2044,U+2070-209F,U+20AC,U+2116,U+2122,U+2190-2199,U+2212,U+2248,U+2260-2265,U+215B-215E,U+25A0-25A1,U+25B2-25C6,U+25CF,U+2713,U+2715; }
+@font-face { font-family: 'Invariance Text'; src: url('/assets/fonts/InvarianceText-latin-ext.woff2?v=1') format('woff2'); font-style: normal; font-weight: 250 800; font-display: swap; unicode-range: U+0100-0130,U+0132-0151,U+0154-024F,U+1E00-1EFF,U+20BD; }
+@font-face { font-family: 'Invariance Text'; src: url('/assets/fonts/InvarianceText-cyrillic.woff2?v=1') format('woff2'); font-style: normal; font-weight: 250 800; font-display: swap; unicode-range: U+0400-045F,U+0490-0491; }
+@font-face { font-family: 'Invariance Text'; src: url('/assets/fonts/InvarianceText-greek.woff2?v=1') format('woff2'); font-style: normal; font-weight: 250 800; font-display: swap; unicode-range: U+0370-03FF; }
+@font-face { font-family: 'Invariance Text'; src: url('/assets/fonts/InvarianceText-Italic-latin.woff2?v=1') format('woff2'); font-style: italic; font-weight: 250 800; font-display: swap; unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DC,U+2000-200D,U+2010-2027,U+2032-2033,U+221A,U+202F-2039,U+203A,U+2044,U+2070-209F,U+20AC,U+2116,U+2122,U+2190-2199,U+2212,U+2248,U+2260-2265,U+215B-215E,U+25A0-25A1,U+25B2-25C6,U+25CF,U+2713,U+2715; }
+@font-face { font-family: 'Invariance Text'; src: url('/assets/fonts/InvarianceText-Italic-latin-ext.woff2?v=1') format('woff2'); font-style: italic; font-weight: 250 800; font-display: swap; unicode-range: U+0100-0130,U+0132-0151,U+0154-024F,U+1E00-1EFF,U+20BD; }
+@font-face { font-family: 'Invariance Text'; src: url('/assets/fonts/InvarianceText-Italic-cyrillic.woff2?v=1') format('woff2'); font-style: italic; font-weight: 250 800; font-display: swap; unicode-range: U+0400-045F,U+0490-0491; }
+@font-face { font-family: 'Invariance Text'; src: url('/assets/fonts/InvarianceText-Italic-greek.woff2?v=1') format('woff2'); font-style: italic; font-weight: 250 800; font-display: swap; unicode-range: U+0370-03FF; }
 html, body { margin: 0; background: #000000; color: #EDE6DC; }
 body.light { background: #FFFFFF; color: #111111; }
 a { color: inherit; }
 .e { box-sizing: border-box; min-height: 100vh; padding: 18px 20px; border: 1px solid #262626; background-image: linear-gradient(135deg, var(--c, #FF2A2A) 0 12px, transparent 12px); background-repeat: no-repeat; display: flex; flex-direction: column; gap: 10px; }
 .light .e { border-color: #DDDDDD; }
-.l { font-family: 'Monogrid', ui-monospace, monospace; font-size: 11px; color: var(--c, #FF2A2A); display: flex; justify-content: space-between; }
+.l { font-family: 'Invariance Text', ui-monospace, monospace; font-size: 11px; color: var(--c, #FF2A2A); display: flex; justify-content: space-between; }
 .l a { text-decoration: none; }
 q { quotes: none; font-family: 'Source Serif 4', Georgia, serif; font-size: 17px; line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical; overflow: hidden; }
 .s { margin: 0; font-family: Georgia, serif; font-size: 14px; opacity: 0.7; }
@@ -3651,18 +3658,18 @@ def build_press_share():
 .ps-pg { position: relative; width: 148mm; height: 210mm; padding: 15mm 13mm 16mm; box-sizing: border-box; overflow: hidden; color: #111111; font-family: 'Source Serif 4', Georgia, serif; font-size: var(--fs, 10.5pt); line-height: 1.42; hyphens: auto; text-align: justify; }
 .ps-pg + .ps-pg { border-left: 1px dashed #DDDDDD; }
 .ps-pg p { margin: 0 0 0.55em; text-indent: 1.2em; } .ps-pg p.first, .ps-pg h2 + p, .ps-pg h3 + p { text-indent: 0; }
-.ps-pg h2 { margin: 0.6em 0 0.5em; font-family: 'Monogrid', Archivo, sans-serif; font-weight: 400; font-size: 1.35em; line-height: 1.15; text-align: left; color: #B00000; }
+.ps-pg h2 { margin: 0.6em 0 0.5em; font-family: 'Invariance Text', Archivo, sans-serif; font-weight: 400; font-size: 1.35em; line-height: 1.15; text-align: left; color: #B00000; }
 .ps-pg h3 { margin: 0.6em 0 0.4em; font-size: 1.05em; text-align: left; }
 .ps-pg blockquote { margin: 0 0 0.6em 1em; font-size: 0.95em; }
-.ps-pg .num { position: absolute; bottom: 8mm; left: 0; right: 0; text-align: center; font-family: 'Monogrid', monospace; font-size: 8pt; color: #666666; }
+.ps-pg .num { position: absolute; bottom: 8mm; left: 0; right: 0; text-align: center; font-family: 'Invariance Text', monospace; font-size: 8pt; color: #666666; }
 .ps-cover { display: flex; flex-direction: column; justify-content: space-between; background: #0A0A0A; color: #FFFFFF; text-align: left; }
-.ps-cover .k { font-family: 'Monogrid', monospace; font-size: 8pt; color: #FF2A2A; letter-spacing: 0.04em; }
-.ps-cover h1 { margin: 10mm 0 4mm; font-family: 'Monogrid', Archivo, sans-serif; font-weight: 400; font-size: 24pt; line-height: 1.08; color: #FFFFFF; }
+.ps-cover .k { font-family: 'Invariance Text', monospace; font-size: 8pt; color: #FF2A2A; letter-spacing: 0.04em; }
+.ps-cover h1 { margin: 10mm 0 4mm; font-family: 'Invariance Text', Archivo, sans-serif; font-weight: 400; font-size: 24pt; line-height: 1.08; color: #FFFFFF; }
 .ps-cover .by { font-size: 12pt; color: #EDE6DC; }
-.ps-cover .foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 8mm; font-family: 'Monogrid', monospace; font-size: 7pt; color: #ABA097; }
+.ps-cover .foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 8mm; font-family: 'Invariance Text', monospace; font-size: 7pt; color: #ABA097; }
 .ps-cover svg { width: 26mm; height: 26mm; background: #FFFFFF; padding: 2mm; }
 .ps-cover .bar { height: 3mm; background: #FF2A2A; margin-top: 4mm; }
-.ps-back { display: flex; flex-direction: column; justify-content: flex-end; font-family: 'Monogrid', monospace; font-size: 7.5pt; color: #444444; text-align: left; }
+.ps-back { display: flex; flex-direction: column; justify-content: flex-end; font-family: 'Invariance Text', monospace; font-size: 7.5pt; color: #444444; text-align: left; }
 @media print {
   @page { size: A4 landscape; margin: 0; }
   html.ps-plain-print { }

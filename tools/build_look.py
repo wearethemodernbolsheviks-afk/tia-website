@@ -81,7 +81,7 @@ def picture(name, first=True):
 
 
 def word(t):
-    """a heading that knows how wide its longest word is in the headline font, so that it can be set as wide as the page. The unit is one Monogrid letter, .556 em"""
+    """a heading that knows how wide its longest word is in the headline font, so that it can be set as wide as the page. The unit is one Invariance Text letter, .556 em"""
     return f'style="--n:{max(sum(ORBIT.get(c, 600) for c in w) for w in t.split()) / 556:.2f}"'
 
 

@@ -1,6 +1,6 @@
 /* TIA, sheet style: every page is a drafting sheet. A framed border with zone letters and numbers, an index rail,
    a title block, figures with leader-line callouts, and schedules (ruled tables) in place of cards.
-   Red is the one accent; tendency colours mark people; Monogrid for all lettering, Source Serif for reading. */
+   Red is the one accent; tendency colours mark people; Invariance Text for all lettering, Source Serif for reading. */
 
 :root { --pen: rgba(241, 238, 234, 0.82); --mid: rgba(241, 238, 234, 0.66); --hair: rgba(241, 238, 234, 0.2); --shf: rgba(241, 238, 234, 0.08); }
 .sh-wrap { max-width: 1400px; margin: 0 auto; font: 400 18px/1.6 var(--serif); color: var(--ink); }
