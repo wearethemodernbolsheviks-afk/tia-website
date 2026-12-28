@@ -13,8 +13,10 @@
   // the private visitor counter (worker/index.js, class Stats): one SQLite-backed Durable Object
   // and Cybersyn (worker/cybersyn.js): one SQLite-backed Durable Object per planning network
   // and the relay for Council rooms (worker/rooms.js): one per lane, holding sealed blobs only
+  // and Mass (worker/mass.js), the public board: one for the posts and votes, one for each picture or video. It opens when
+  // whoever runs the site signs in with the STATS_KEY secret (or MASS_KEY, if that is set)
   "durable_objects": {
-    "bindings": [{ "name": "STATS", "class_name": "Stats" }, { "name": "CYB", "class_name": "Cybersyn" }, { "name": "ROOMS", "class_name": "RoomLane" }]
+    "bindings": [{ "name": "STATS", "class_name": "Stats" }, { "name": "CYB", "class_name": "Cybersyn" }, { "name": "ROOMS", "class_name": "RoomLane" }, { "name": "MASS", "class_name": "Mass" }, { "name": "MASSM", "class_name": "MassMedia" }]
   },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Stats"] }, { "tag": "v2", "new_sqlite_classes": ["Cybersyn"] }, { "tag": "v3", "new_sqlite_classes": ["RoomLane"] }]
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Stats"] }, { "tag": "v2", "new_sqlite_classes": ["Cybersyn"] }, { "tag": "v3", "new_sqlite_classes": ["RoomLane"] }, { "tag": "v4", "new_sqlite_classes": ["Mass", "MassMedia"] }]
 }

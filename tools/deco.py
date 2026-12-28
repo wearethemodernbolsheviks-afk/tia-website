@@ -49,8 +49,10 @@ SECTIONS = [
         ('Models: theory you can run', '/models/'), ('The cybernetic plan', '/plan/')]),
     ('Lab', '/lab/', 'Futures, games and things to build', [
         ('All of the lab', '/lab/'), ('Futures', '/futures/'), ('Cybersyn', '/experiments/cybersyn/'), ('Build a drone', '/experiments/drone/')]),
+    ('Talk', '/talk/', 'Out loud, or behind a closed door', [
+        ('Mass: the public board', '/mass/'), ('Council rooms', '/rooms/'), ('How the rooms work', '/rooms/how/'), ('Study circles', '/circle/')]),
     ('Act', '/safety/', 'Tools for organising', [
-        ('Going to a protest', '/safety/'), ('Digital security', '/safety/digital/'), ('Sovnet', '/sovnet/'), ('Council rooms', '/rooms/'), ('Photo cleaner', '/safety/photos/'), ('Calculators', '/calculators/'),
+        ('Going to a protest', '/safety/'), ('Digital security', '/safety/digital/'), ('Sovnet', '/sovnet/'), ('Photo cleaner', '/safety/photos/'), ('Calculators', '/calculators/'),
         ('Samizdat press', '/press/'), ('Read offline', '/app/')]),
     ('About', '/about/', 'Who we are, our writing and films', [
         ('About', '/about/'), ('Writing', '/dispatches/'), ('Films', '/dispatches/#video')]),

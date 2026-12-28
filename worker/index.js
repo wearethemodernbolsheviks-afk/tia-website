@@ -1,6 +1,6 @@
 // Cloudflare Worker for invariancetech.info.
 // Static files are served straight from the repository. This script only runs for
-// paths with no matching file: it answers /api/substack, /api/build (when and from which commit the site was built), runs the Cybersyn planning networks (/api/cyb/, see cybersyn.js), counts visits (/api/hit), serves the
+// paths with no matching file: it answers /api/substack, /api/build (when and from which commit the site was built), runs the Cybersyn planning networks (/api/cyb/, see cybersyn.js) and the public board Mass (/api/mass/, see mass.js), counts visits (/api/hit), serves the
 // private visitor statistics (/stats, read with the STATS_KEY secret) and the 404 page otherwise.
 //
 // Visits are counted without cookies and without keeping anyone's IP address: each page view adds one to
@@ -9,10 +9,11 @@
 
 import { cybRoute, Cybersyn } from './cybersyn.js';
 import { roomRoute, RoomLane } from './rooms.js';
+import { massRoute, Mass, MassMedia } from './mass.js';
 // written by tools/build_archive.py; if a deploy ever runs without the built archive, this import fails,
 // the deploy is refused and the site stays as it was
 import { BUILT } from '../archive/_build.js';
-export { Cybersyn, RoomLane };
+export { Cybersyn, RoomLane, Mass, MassMedia };
 
 const PUB = 'https://technicalinvariance.substack.com';
 
@@ -22,6 +23,7 @@ export default {
     if (url.pathname === '/api/substack') return substack(request, ctx);
     if (url.pathname.startsWith('/api/cyb/')) return cybRoute(request, env, url);
     if (url.pathname.startsWith('/api/room/')) return roomRoute(request, env, url);
+    if (url.pathname.startsWith('/api/mass/')) return massRoute(request, env, url);
     if (url.pathname === '/api/hit') return hit(request, env, ctx);
     if (url.pathname === '/api/stats') return statsApi(request, env);
     if (url.pathname === '/api/build') return new Response(JSON.stringify(BUILT), { headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });

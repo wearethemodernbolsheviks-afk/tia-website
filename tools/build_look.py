@@ -12,8 +12,11 @@ esc = html.escape
 
 # id, name, first page, what it is, [(page, address, what it is)]
 DOORS = [
+    ('talk', 'Talk', '/talk/', 'With everybody, or behind a closed door', [
+        ('Mass', '/mass/', 'Post something. Votes push it up or down, and nothing else does'), ('Council rooms', '/rooms/', 'Private and encrypted. The members vote on everything'),
+        ('How the rooms work', '/rooms/how/', 'What the server sees, and what it can’t'), ('Study circles', '/circle/', 'A plan for reading together')]),
     ('read', 'Read', '/archive/', 'Marx to the communist left, in full', [
-        ('Writers', '/archive/', 'Everyone in the archive'), ('All texts', '/archive/all/', 'Sort, filter, search inside'), ('Capital in motion', '/capital/', 'Volumes one and two in pictures you can move, with the text in English and German'), ('Study circles', '/circle/', 'A plan for reading together'),
+        ('Writers', '/archive/', 'Everyone in the archive'), ('All texts', '/archive/all/', 'Sort, filter, search inside'), ('Capital in motion', '/capital/', 'Volumes one and two in pictures you can move, with the text in English and German'),
         ('Ask the archive', '/librarian/', 'A question in, passages out'), ('Galaxy of texts', '/archive/galaxy/', 'Every subject as a star map'),
         ('Translators’ choices', '/archive/translation/', 'One German sentence, many Englishes'), ('Plates', '/plates/', 'The pictures on this site')]),
     ('map', 'Map', '/atlas/', 'Where it happened, year by year', [
@@ -25,12 +28,12 @@ DOORS = [
         ('All of the lab', '/lab/', 'Everything in one place'), ('The cybernetic plan', '/plan/', 'An economy run on hours'), ('Models', '/models/', 'Marx’s theory, running'),
         ('Futures', '/futures/', 'What planning could build'), ('Cybersyn', '/experiments/cybersyn/', 'A control room for co-ops'), ('Build a drone', '/experiments/drone/', 'A camera drone, part by part')]),
     ('act', 'Act', '/act/', 'Tools for organising', [
-        ('All the tools', '/act/', 'Everything in one place'), ('Going to a protest', '/safety/', 'Before, during and after'), ('Digital security', '/safety/digital/', 'Phones, chats, accounts'), ('Sovnet', '/sovnet/', 'Our browser, for your computer'), ('Council rooms', '/rooms/', 'Encrypted group chat'),
+        ('All the tools', '/act/', 'Everything in one place'), ('Going to a protest', '/safety/', 'Before, during and after'), ('Digital security', '/safety/digital/', 'Phones, chats, accounts'), ('Sovnet', '/sovnet/', 'Our browser, for your computer'),
         ('Photo cleaner', '/safety/photos/', 'Strip a picture before posting'), ('Samizdat press', '/press/', 'Print a text as a booklet'), ('Read offline', '/app/', 'Take the archive with you')]),
     ('about', 'About', '/about/', 'Who we are', [
         ('About', '/about/', 'Who we are and what we want'), ('Writing', '/dispatches/', 'Essays on the crisis and the war'), ('Films', '/dispatches/#video', 'Our videos')]),
 ]
-MORE = {'/spectre/': 'analyse', '/experiments/': 'build', '/models/': 'build', '/safety/': 'act', '/rooms/': 'act', '/sovnet/': 'act', '/archive/': 'read', '/share/': 'act', '/tendencies/': 'read'}
+MORE = {'/spectre/': 'analyse', '/experiments/': 'build', '/models/': 'build', '/safety/': 'act', '/rooms/': 'talk', '/talk/': 'talk', '/mass/': 'talk', '/circle/': 'talk', '/sovnet/': 'act', '/archive/': 'read', '/share/': 'act', '/tendencies/': 'read'}
 
 
 def door_of(path):
@@ -49,7 +52,7 @@ def door_of(path):
 
 
 # the picture behind each section: a plate
-FRONT = {'read': 'marx-silhouette', 'map': 'lenin-moon', 'analyse': 'night-towers', 'build': 'megastructure', 'act': 'self-made', 'about': 'dusk-train'}
+FRONT = {'talk': 'orbit-sphere', 'read': 'marx-silhouette', 'map': 'lenin-moon', 'analyse': 'night-towers', 'build': 'megastructure', 'act': 'self-made', 'about': 'dusk-train'}
 
 
 def board():
@@ -91,7 +94,7 @@ def own_words(face):
 
 
 # what each picture on the home page is made of, in the Invariance look
-MADE = {'open': 'Scroll, and the photograph comes apart into points', 'read': 'Karl Marx, typed in the words of the Manifesto', 'map': 'Every red needle is an event in the atlas', 'analyse': 'A year of profit at the 500 biggest US companies. Every point is the same amount of money. The ten in white took more than a third',
+MADE = {'open': 'Scroll, and the photograph comes apart into points', 'talk': 'An old chart of the sky. Everybody goes round everybody', 'read': 'Karl Marx, typed in the words of the Manifesto', 'map': 'Every red needle is an event in the atlas', 'analyse': 'A year of profit at the 500 biggest US companies. Every point is the same amount of money. The ten in white took more than a third',
         'build': 'The same points, as strokes of an engraving', 'act': 'The same points, now a man with a hammer', 'about': 'Hammer, sickle and sword, out of the same points'}
 
 
@@ -151,17 +154,22 @@ def one_data(root=ROOT):
 
 def home(f):
     """f: counts. One picture at a time, cut to the next as you scroll: the title, then each section with its pages, then every page."""
-    line = {'read': f'{f["texts"]} complete texts by {f["writers"]} writers.', 'map': f'{f["events"]} uprisings, wars and turning points since 1776.', 'analyse': 'Who made the profit, who stopped work, where production is weak.',
+    line = {'talk': 'Out loud, or behind a closed door.', 'read': f'{f["texts"]} complete texts by {f["writers"]} writers.', 'map': f'{f["events"]} uprisings, wars and turning points since 1776.', 'analyse': 'Who made the profit, who stopped work, where production is weak.',
             'build': '71 industries, planned in hours of labour.', 'act': 'Free to use, copy and hand on.', 'about': 'An organization for world revolution.'}
     secs = ''.join(f'<section class="nt-scene" id="s-{k}" data-pic="{FRONT[k]}"><ol class="nt-list">' + ''.join(f'<li><a href="{h}"><b>{esc(a)}</b><span>{esc(d)}</span></a></li>' for a, h, d in s) + f'</ol><div class="nt-foot"><h2 {word(n)}><a href="{u}">{n}</a></h2><p>{esc(line[k])}</p></div><p class="nt-cap" aria-hidden="true">{MADE[k]}</p></section>' for k, n, u, _, s in DOORS)
     return f"""<div class="nt nt-home">{picture('red-corridor')}
-<section class="nt-scene nt-first" data-pic="red-corridor"><div class="nt-foot"><h1 {word('World revolution')}>World revolution</h1><p>Read the theory. Look at capital as it is. Organise.</p><p class="nt-row"><a class="nt-go" href="/archive/marx/communist-manifesto/">Start with the Manifesto →</a><a class="nt-go nt-film" href="/assets/film/what-they-took.mp4" data-film>Watch the film, 1:06</a><button type="button" class="nt-hold" data-hold hidden>Pause</button></p></div></section>
+<section class="nt-scene nt-first" data-pic="red-corridor"><div class="nt-foot"><h1 {word('World revolution')}>World revolution</h1><p>Read the theory. Look at capital as it is. Organise.</p><p class="nt-row"><a class="nt-go" href="/archive/marx/communist-manifesto/">Start with the Manifesto →</a><a class="nt-go" href="/rooms/">Open a private room →</a><a class="nt-go" href="/mass/">Post something in public →</a><a class="nt-go nt-film" href="/assets/film/what-they-took.mp4" data-film>Watch the film, 1:06</a><button type="button" class="nt-hold" data-hold hidden>Pause</button></p></div></section>
 {secs}</div>"""
 
 
 # ---------------------------------------------------------------- the pages the doors open on
 # a list, one word, and the picture of whatever is under the hand
 HUBS = {
+    'talk': ('Talk', 'Two places to do it. One is a noticeboard on a busy street, the other’s a room with the door shut. Pick the right one.', [
+        ('Mass', '/mass/', 'A public board. Votes move a post up or down, both numbers are there to see, and everything a moderator does is on record.', 'Anybody can read it', 'black-hole'),
+        ('Council rooms', '/rooms/', 'Encrypted group chat that nobody owns. The members vote on who comes in and who goes.', 'Only the members can read it', 'orbit-sphere'),
+        ('How the rooms work', '/rooms/how/', 'What our server can see, what it can’t, and when you should use Signal instead.', 'Read this first', 'orbit-sketch'),
+        ('Study circles', '/circle/', 'A reading plan for a group, week by week, with questions.', 'For two or more', 'imagined-meeting')]),
     'analyse': ('Analyse', 'Who owns what, who has stopped work, and where production is weak. All of it from company filings and official statistics.', [
         ('The map of capital', '/spectre/capital/', 'The 500 biggest US companies and what they earned. Ten of them took more than a third of the profit.', '500 companies', 'night-towers'),
         ('Strikes', '/spectre/strikes/', 'Strikes in 127 countries since 1969, on a map you can play year by year.', '127 countries', 'dusk-train'),
@@ -183,7 +191,7 @@ HUBS = {
         ('Study circles', '/circle/', 'A reading plan for a group, week by week, with questions.', 'For two or more', 'imagined-meeting'),
         ('Read offline', '/app/', 'Put the archive on a phone that has no signal.', 'Free app', 'window-earth')]),
 }
-HUB_PATH = {'/analysis/': 'analyse', '/lab/': 'build', '/act/': 'act'}
+HUB_PATH = {'/talk/': 'talk', '/analysis/': 'analyse', '/lab/': 'build', '/act/': 'act'}
 
 
 def hub(k):

@@ -1353,6 +1353,17 @@ html[data-one]:root {
   --t3: #8A847A;
   --hair: rgba(243,238,228,.24);
 }
+html[data-one]:root body[data-door=talk] {
+  --night: #05090C;
+  --k0: #0A1115;
+  --k1: #101A20;
+  --k2: #1A272F;
+  --k3: #2B3E49;
+  --k4: #58727F;
+  --t0: #EAF1F3;
+  --t1: #CBDADF;
+  --t2: #9CB2BB;
+}
 html[data-one]:root body[data-door=read] {
   --night: #0B0806;
   --k0: #14100C;
@@ -1400,6 +1411,14 @@ html[data-one]:root body[data-door=act] {
 html[data-one]:root body[data-door=about] {
   --night: #0A0A0A;
   --t0: #F5F3EE;
+}
+html[data-one]:root [data-door=talk],
+html[data-one]:root [data-on=talk] {
+  --ground: #A9C4CF;
+  --on: #08151C;
+  --on2: #20353F;
+  --word: #08151C;
+  --hr: rgba(8,21,28,.36);
 }
 html[data-one]:root [data-door=read],
 html[data-one]:root [data-on=read] {
@@ -1535,6 +1554,7 @@ html[data-one]:root .nt-rule i {
   background: currentColor;
 }
 html[data-one]:root[data-on=read] .nt-rule,
+html[data-one]:root[data-on=talk] .nt-rule,
 html[data-one]:root[data-on=about] .nt-rule {
   color: #17110C;
 }

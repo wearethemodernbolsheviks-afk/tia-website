@@ -1,0 +1,1 @@
+{"name":"tia-mass","private":true,"type":"module","scripts":{"build":"node build.mjs","test":"node test/run.mjs"},"devDependencies":{"esbuild":"0.25.12","miniflare":"4.20250906.0"}}

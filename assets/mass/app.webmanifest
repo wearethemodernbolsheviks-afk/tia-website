@@ -1,0 +1,43 @@
+{
+ "name": "Mass",
+ "short_name": "Mass",
+ "id": "/mass/",
+ "start_url": "/mass/",
+ "scope": "/mass/",
+ "display": "standalone",
+ "background_color": "#050607",
+ "theme_color": "#050607",
+ "description": "A public board where votes move posts up and down, and nothing else does. No e-mail, no phone number, and everything the moderators do is on record.",
+ "categories": [
+  "social",
+  "news"
+ ],
+ "icons": [
+  {
+   "src": "/assets/mass/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/assets/mass/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/assets/mass/icon-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Post something",
+   "url": "/mass/?v=write"
+  },
+  {
+   "name": "New",
+   "url": "/mass/?sort=new"
+  }
+ ]
+}

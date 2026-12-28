@@ -9,6 +9,7 @@ html[data-one]:not([data-font="plain"]) body :is(h2, .nt-h):not(article *, .text
 html[data-one]:root {
   --ground: #070102; --on: #FFE9E4; --on2: #E9BFB8; --word: #FFE9E4; --hr: rgba(255,233,228,.3);
   --red: #FF2D33; --hot: #FF4A4A; --night: #040607; --k0: #0D0F10; --k1: #14171A; --k2: #1E2327; --k3: #30373D; --k4: #58626B; --t0: #F3EEE4; --t1: #D8D2C6; --t2: #ABA59A; --t3: #8A847A; --hair: rgba(243,238,228,.24);
+  body[data-door="talk"] { --night: #05090C; --k0: #0A1115; --k1: #101A20; --k2: #1A272F; --k3: #2B3E49; --k4: #58727F; --t0: #EAF1F3; --t1: #CBDADF; --t2: #9CB2BB; }
   body[data-door="read"] { --night: #0B0806; --k0: #14100C; --k1: #1B1611; --k2: #28211A; --k3: #3D3328; --k4: #6B5C4A; --t0: #F1E7D2; --t1: #D9CDB5; --t2: #AFA28A; }
   body[data-door="map"] { --t0: #F1E7D2; }
   body[data-door="analyse"] { --red: #A78BFF; --hot: #C4B1FF; --night: #0B0524; --k0: #120A33; --k1: #1A1042; --k2: #251857; --k3: #3A2A7C; --k4: #6A56B8; --t0: #F2EEFF; --t1: #D3C9F5; --t2: #A99BDB; --t3: #8A7CC0; }
@@ -17,6 +18,7 @@ html[data-one]:root {
   body[data-door="about"] { --night: #0A0A0A; --t0: #F5F3EE; }
 
   /* the grounds, wherever they are used */
+  [data-door="talk"], [data-on="talk"] { --ground: #A9C4CF; --on: #08151C; --on2: #20353F; --word: #08151C; --hr: rgba(8,21,28,.36); }
   [data-door="read"], [data-on="read"] { --ground: #E6DCC6; --on: #17110C; --on2: #4A3F31; --word: #D3141C; --hr: rgba(23,17,12,.34); }
   [data-door="map"], [data-on="map"] { --ground: #040607; --on: #F1E7D2; --on2: #B9B09E; --word: #F1E7D2; --hr: rgba(241,231,210,.3); }
   [data-door="analyse"], [data-on="analyse"] { --ground: #0B0524; --on: #F2EEFF; --on2: #BCAFEA; --word: #FF4FB0; --hr: rgba(196,177,255,.36); }
@@ -35,7 +37,7 @@ html[data-one]:root {
 
   /* the ruler on the right: where you are on the page */
   .nt-rule { position: fixed; z-index: 70; right: 0; top: 0; bottom: 0; width: 13px; pointer-events: none; color: var(--on); background: repeating-linear-gradient(currentColor 0 1px, transparent 1px 2.5vh) 100% 0 / 6px 100% no-repeat, repeating-linear-gradient(currentColor 0 1px, transparent 1px 12.5vh) 100% 0 / 13px 100% no-repeat; opacity: .75; i { position: absolute; right: 0; top: 0; width: 26px; height: 3px; background: currentColor; } }
-  &[data-on="read"] .nt-rule, &[data-on="about"] .nt-rule { color: #17110C; } &:not(:has(.nt-home)) .nt-rule { color: var(--t0); mix-blend-mode: difference; }
+  &[data-on="read"] .nt-rule, &[data-on="talk"] .nt-rule, &[data-on="about"] .nt-rule { color: #17110C; } &:not(:has(.nt-home)) .nt-rule { color: var(--t0); mix-blend-mode: difference; }
 
   /* the picture */
   .nt-pic { background: var(--ground); i, &.side i { background: none; } &::after { content: none; } img { opacity: 0; } canvas { transition: opacity .35s; } }

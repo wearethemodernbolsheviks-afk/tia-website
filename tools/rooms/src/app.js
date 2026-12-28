@@ -1,4 +1,4 @@
-import { Room, un64u } from './engine.js'; import { Net } from './net.js'; import { count } from './council.js'; import * as DB from './store.js'; import { words, unhex } from './words.js'; import qrcodegen from './qr.js';
+import { Room, un64u } from './engine.js'; import { Net } from './net.js'; import { count } from './council.js'; import * as DB from './store.js'; import { words, unhex } from './words.js'; import { icon } from '../../mass/src/shapes.js'; import qrcodegen from './qr.js';
 const HOME = document.documentElement.getAttribute('data-relay') || location.origin, SITE = document.documentElement.getAttribute('data-relay') || location.origin;
 const net = new Net(HOME), $ = (s, r) => (r || document).querySelector(s), rooms = new Map(), live = new Map();
 let cur = null, tab = 'talk', reply = null, draft = {}, flashT = 0;
@@ -41,13 +41,16 @@ function draw(first) { side(); title(); const m = $('#main'); if (!cur) return h
 function home(m) {
   m.dataset.id = ''; const inv = Room.readLink(location.hash) ? location.hash : ''; if (inv) { history.replaceState(null, '', location.pathname + location.search); invite = inv; }
   m.replaceChildren(h('div.home', 0, invite ? joinForm(invite) : [
-    h('h1', 0, 'Council rooms'),
+    h('div.hero', 0, h('h1', 0, 'Council rooms'), ball()),
     h('p.lede', 0, 'Encrypted group chat that nobody owns. You don’t need an account or a phone number, and anything that changes the room goes to a vote.'),
     h('div.two', 0, openForm(), pasteForm()),
     h('ul.facts', 0, h('li', 0, h('b', 0, 'You keep the messages. '), 'The messages live on your phones and laptops. Our server passes them along, but it can’t read them and it doesn’t know anybody’s name.'), h('li', 0, h('b', 0, 'No admin. '), 'More than half of the members have to agree before anyone is let in or thrown out. You can appoint a delegate to handle new people, and sack them if they’re bad at it.'), h('li', 0, h('b', 0, 'A new name for each room. '), 'Pick whatever you like. People who meet you in one room can’t look you up in the others.')),
-    h('p.warn', 0, 'Before you rely on it: our server and your internet provider can see that you’re using this, even though they can’t read what you write. It’s also new, and nobody has audited it. If getting caught would be serious, talk face to face. ', h('a', { href: SITE + '/rooms/how/' }, 'How it works and what it can’t do')) ],
+    h('p.warn', 0, 'Before you rely on it: our server and your internet provider can see that you’re using this, even though they can’t read what you write. It’s also new, and nobody has audited it. If getting caught would be serious, talk face to face. ', h('a', { href: SITE + '/rooms/how/' }, 'How it works and what it can’t do')),
+    h('p.warn', 0, 'If you want everybody to read it, that’s what ', h('a', { href: SITE + '/mass/' }, 'Mass'), ' is for.') ],
     device()));
 }
+/* a ball of hoops, turning. It stands still if the device asks for less movement */
+function ball() { const c = h('canvas.ball', { 'aria-hidden': 'true' }); let t = .6, last = 0; const f = (n) => { if (last && !c.isConnected) return; if (n - last > 45) { last = n; icon(c, 'hoops', t); t += .008; } if (!matchMedia('(prefers-reduced-motion: reduce)').matches || !c.width || t < .62) requestAnimationFrame(f); }; requestAnimationFrame(f); return c; }
 let invite = '';
 const field = (label, at, hint) => h('label.f', 0, h('span', 0, label), h('input', { autocomplete: 'off', spellcheck: 'false', ...at }), hint ? h('small', 0, hint) : null);
 const formData = (e) => { e.preventDefault(); return Object.fromEntries(new FormData(e.target)); };
