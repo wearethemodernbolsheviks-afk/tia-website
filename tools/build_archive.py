@@ -340,7 +340,7 @@ def page(title, desc, path, body, css='', ticker=None, current_label=None, foot_
     js = f'<script src="/assets/archive.js?v={ARCHIVE_JS_V}" defer></script>\n' if script else ''
     js += f'<script src="/assets/one.js?v={_v("assets/one.js")}" defer></script>\n'
     if 'data-film' in body: js += f'<script src="/assets/film.js?v={_v("assets/film.js")}" defer></script>\n'
-    js += f'<script src="/assets/deco.js?v={DECO_JS_V}" defer></script>\n<script src="/assets/app.js?v={APP_JS_V}" defer></script>\n' + scripts + f'<script src="/assets/study.js?v={STUDY_JS_V}" defer></script>\n<script src="/assets/extras.js?v={_v("assets/extras.js")}" defer></script>\n'
+    js += f'<script src="/assets/deco.js?v={DECO_JS_V}" defer></script>\n<script src="/assets/app.js?v={APP_JS_V}" defer></script>\n' + scripts + f'<script src="/assets/study.js?v={STUDY_JS_V}" defer></script>\n<script src="/assets/extras.js?v={_v("assets/extras.js")}" defer></script>\n<script src="/assets/music.js?v={_v("assets/music.js")}" defer></script>\n'
     main_cls = ' class="dk-main"' if wrap else ''
     m = re.match(r'/archive/([\w-]+)/[\w-]+/$', path); words = f' data-words="{m.group(1)}"' if m and build_look.own_words(f'/hexl/{m.group(1)}.webp') else ''
     return f"""<!doctype html>

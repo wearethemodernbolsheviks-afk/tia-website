@@ -70,7 +70,7 @@ def header(path, plate=''):
     row = ''.join(f'<a href="{u}"{" aria-current=page" if u == best else ""}>{esc(n)}</a>' for n, u, _ in subs)
     row = f'<nav class="nt-row" aria-label="Pages in this section">{row}</nav>' if row else ''
     return f"""<header class="nt nt-shell" data-pic="{plate}"><div class="nt-bar"><a class="nt-logo" href="/">Technical Invariance Authority</a><nav class="nt-nav" aria-label="Main">{nav}</nav>
-<button type="button" data-find aria-haspopup="dialog">Search</button><button type="button" class="nt-menu" aria-expanded="false" aria-controls="nt-board">All pages</button></div>{row}</header>
+<button type="button" class="nt-snd" data-snd aria-pressed="false" aria-label="Music" hidden><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Music</span></button><button type="button" data-find aria-haspopup="dialog">Search</button><button type="button" class="nt-menu" aria-expanded="false" aria-controls="nt-board">All pages</button></div>{row}</header>
 <div class="nt nt-board" id="nt-board" role="dialog" aria-modal="true" aria-label="Every page" hidden><button type="button" class="nt-close">Close</button><div class="nt-cols">{board()}</div>
 <p class="nt-util"><a href="#do-settings" data-settings>Display and language</a><a href="https://technicalinvariance.substack.com" rel="noopener">Newsletter ↗</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a></p></div>"""
 

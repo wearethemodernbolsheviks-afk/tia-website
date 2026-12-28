@@ -18,6 +18,8 @@ html[data-one]:root {
   .nt-shell { position: absolute; z-index: 80; left: 0; right: 0; top: 0; color: var(--t0); font: 400 17px/1 var(--text); a, button { color: var(--t0); text-decoration: none; } button { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; } a:hover, button:hover { color: var(--hot); } }
   &.nt-moved .nt-shell { position: fixed; background: var(--night); animation: nt-in .18s; } &.nt-moved.nt-down .nt-row { display: none; }
   .nt-bar { display: flex; align-items: center; gap: clamp(16px, 2.3vw, 34px); height: var(--bar); padding: 0 var(--pad); } .nt-logo { margin-right: auto; font-size: 17px; } .nt-nav { display: contents; a[aria-current] { color: var(--hot); } }
+  /* the music switch (assets/music.js): four bars that move while it plays */
+  .nt-snd { display: inline-flex; align-items: center; gap: 9px; &[hidden] { display: none; } i { display: inline-flex; align-items: flex-end; gap: 2px; width: 14px; height: 13px; } b { width: 2px; height: 3px; background: currentColor; } &[aria-pressed="false"] { color: var(--t2); } &[aria-pressed="true"] { color: var(--hot); b { height: 100%; transform-origin: bottom; animation: nt-eq .9s steps(5) infinite alternate; } b:nth-child(2) { animation-duration: .7s; animation-delay: -.35s; } b:nth-child(3) { animation-duration: 1.1s; animation-delay: -.6s; } b:nth-child(4) { animation-duration: .8s; animation-delay: -.15s; } } }
   .nt-row { display: flex; gap: 26px; padding: 0 var(--pad) 14px; overflow-x: auto; scrollbar-width: none; font-size: 15px; a { flex: none; color: var(--t1); padding: 4px 0 6px; } a[aria-current] { color: var(--hot); box-shadow: inset 0 -2px 0 var(--red); } &::-webkit-scrollbar { display: none; } }
 
   /* every page, on red */
@@ -104,7 +106,7 @@ html[data-one]:root {
 
   @media (max-width: 1080px) { .nt-nav { display: none; } .nt-two { columns: 1; } .nt-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 760px) {
-    --bar: 62px; .nt-shell { font-size: 15px; } .nt-logo { font-size: 14px; max-width: 12em; line-height: 1.2; } .nt-bar { gap: 18px; button { padding: 14px 0; } } .nt-row { gap: 20px; }
+    --bar: 62px; .nt-shell { font-size: 15px; } .nt-logo { font-size: 14px; max-width: 12em; line-height: 1.2; } .nt-bar { gap: 18px; button { padding: 14px 0; } } .nt-snd i { display: none; } .nt-row { gap: 20px; }
     .nt-cols { align-content: start; gap: 28px 18px; h2 { font-size: 24px !important; margin-bottom: 8px; } li { font-size: 14.5px; line-height: 1.35; a { display: block; padding: 7px 0; } } }
     .nt-scene { padding: calc(var(--bar) + 44px) var(--pad) 26px; } .nt-foot { padding-top: 30px; :is(h1, h2) { font-size: min(15vw, calc(88vw / (.58 * var(--n, 8)))) !important; } p { margin-top: 16px; font-size: 16px; } } .nt-first .nt-foot { display: block; h1 { font-size: 14.6vw !important; } }
     .nt-list { b { font-size: 18px; } em { font-size: 15px; } a { padding: 11px 0 12px; } } .nt-home .nt-list b { font-size: 18px; } .nt-pic i { background: linear-gradient(rgba(7,1,2,.72), rgba(7,1,2,.4) 30%, rgba(7,1,2,.45) 50%, rgba(7,1,2,.92) 92%, var(--night)); } .nt-pic.side i { background: linear-gradient(rgba(7,1,2,.78), rgba(7,1,2,.6) 30%, rgba(7,1,2,.6) 55%, rgba(7,1,2,.94) 92%, var(--night)); } .nt-pic img.face { width: 100%; }
@@ -116,5 +118,6 @@ html[data-one]:root {
   }
   @media print { .nt-shell, .nt-pic { display: none !important; } body { background: #FFF !important; } .nt-has { min-height: 0; } }
 }
+@keyframes nt-eq { from { transform: scaleY(.2); } }
 @keyframes nt-in { from { transform: translateY(-100%); } }
-@media (prefers-reduced-motion: reduce) { html[data-one]:root .nt-shell { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { html[data-one]:root .nt-shell, html[data-one]:root .nt-snd b { animation: none !important; } }
