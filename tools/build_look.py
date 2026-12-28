@@ -28,7 +28,7 @@ DOORS = [
         ('All of the lab', '/lab/', 'Everything in one place'), ('The cybernetic plan', '/plan/', 'An economy run on hours'), ('Models', '/models/', 'Marx’s theory, running'),
         ('Futures', '/futures/', 'What planning could build'), ('Cybersyn', '/experiments/cybersyn/', 'A control room for co-ops'), ('Build a drone', '/experiments/drone/', 'A camera drone, part by part')]),
     ('act', 'Act', '/act/', 'Tools for organising', [
-        ('All the tools', '/act/', 'Everything in one place'), ('Going to a protest', '/safety/', 'Before, during and after'), ('Digital security', '/safety/digital/', 'Phones, chats, accounts'), ('Sovnet', '/sovnet/', 'Our browser, for your computer'),
+        ('All the tools', '/act/', 'Everything in one place'), ('Going to a protest', '/safety/', 'Before, during and after'), ('Digital security', '/safety/digital/', 'Phones, chats, accounts'), ('Sovnet', '/sovnet/', 'Our browser, for computers and Android'),
         ('Photo cleaner', '/safety/photos/', 'Strip a picture before posting'), ('Samizdat press', '/press/', 'Print a text as a booklet'), ('Read offline', '/app/', 'Take the archive with you')]),
     ('about', 'About', '/about/', 'Who we are', [
         ('About', '/about/', 'Who we are and what we want'), ('Writing', '/dispatches/', 'Essays on the crisis and the war'), ('Films', '/dispatches/#video', 'Our videos')]),
@@ -184,7 +184,7 @@ HUBS = {
     'act': ('Act', 'Things a group needs. They’re free to use, copy and hand on.', [
         ('Going to a protest', '/safety/', 'What to bring, what to leave at home, and what to do if somebody is arrested.', 'One sheet', 'red-rider'),
         ('Digital security', '/safety/digital/', 'Phones, chats and accounts, for people who organise.', 'Guide', 'eye-bomb'),
-        ('Sovnet', '/sovnet/', 'A browser that blocks trackers, uses your own VPN and can wipe itself.', 'Windows, Mac, Linux', 'sylvestre-eclipse'),
+        ('Sovnet', '/sovnet/', 'A browser that blocks trackers, uses your own VPN and can wipe itself.', 'Windows, Mac, Linux, Android', 'sylvestre-eclipse'),
         ('Council rooms', '/rooms/', 'Encrypted group chat that nobody owns. The members vote on everything.', 'In your browser', 'window-neon'),
         ('Photo cleaner', '/safety/photos/', 'Take the place, time and phone out of a picture before you post it.', 'In your browser', 'two-heads'),
         ('Samizdat press', '/press/', 'Turn any text in the archive into a booklet you can print and fold.', 'Print at home', 'marx-silhouette'),
