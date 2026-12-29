@@ -21,19 +21,19 @@ DOORS = [
         ('Pluribus', '/librarian/', 'Ask the archive, and check what it quotes'), ('Galaxy of texts', '/archive/galaxy/', 'Every subject as a star map'),
         ('Translators’ choices', '/archive/translation/', 'One German sentence, many Englishes')]),
     ('map', 'Map', '/atlas/', 'Where it happened, year by year', [
-        ('The atlas', '/atlas/', 'Struggle on one globe since 1776'), ('Revolutions', '/atlas/revolutions/', 'Forty-eight of them on the map, eight of them day by day'), ('Borders', '/atlas/borders/', 'How the states were drawn')]),
+        ('The atlas', '/atlas/', 'Struggle on one globe since 1776'), ('Revolutions', '/atlas/revolutions/', 'Forty-eight of them on the map, eight of them day by day'), ('Night shift', '/night-shift/', 'Missiles on the screen, and you have eight minutes'), ('Who’s watching', '/watching/', 'The satellites that can photograph your street'), ('Borders', '/atlas/borders/', 'How the states were drawn')]),
     ('analyse', 'Capital', '/analysis/', 'The book, the theory and the world as it is', [
         ('Capital in motion', '/capital/', 'Volumes one and two in pictures you can move'), ('Models', '/models/', 'The theory, running on real numbers'), ('Calculators', '/calculators/', 'Your own hours, prices and strike fund'),
         ('Map of capital', '/spectre/capital/', 'Who made the profit'), ('What it runs on', '/atlas/infrastructure/', 'Ports, straits, oil and the industries everything waits for'), ('Strikes', '/spectre/strikes/', 'Who stopped work')]),
     ('build', 'Build', '/lab/', 'Planning, machines and futures', [
         ('The cybernetic plan', '/plan/', 'An economy run on hours, the science behind it, and a version for your own co-op'),
-        ('Futures', '/futures/', 'What planning could build'), ('Build a drone', '/experiments/drone/', 'A camera drone, part by part')]),
+        ('Futures', '/futures/', 'What planning could build'), ('Swarm', '/swarm/', 'Ring the sun with mirrors, if the council lets you'), ('Build a drone', '/experiments/drone/', 'A camera drone, part by part')]),
     ('act', 'Act', '/act/', 'How to do it and stay safe', [
         ('Going to a protest', '/safety/', 'Before, during and after'), ('Digital security', '/safety/digital/', 'Phones, chats, accounts'), ('Study circles', '/circle/', 'A plan for reading together')]),
     ('about', 'About', '/about/', 'Who we are', [
         ('About', '/about/', 'Who we are and what we want'), ('Writing', '/dispatches/', 'Essays on the crisis and the war'), ('Films', '/dispatches/#video', 'Our videos'), ('Plates', '/plates/', 'The pictures on this site')]),
 ]
-MORE = {'/spectre/': 'analyse', '/experiments/': 'build', '/models/': 'analyse', '/safety/': 'act', '/safety/photos/': 'talk', '/rooms/': 'talk', '/apps/': 'talk', '/mass/': 'talk', '/ballot/': 'talk', '/circle/': 'act', '/sovnet/': 'talk', '/archive/': 'read', '/share/': 'talk', '/tendencies/': 'read', '/uprisings/': 'map', '/atlas/narrows/': 'analyse', '/capital/': 'analyse'}
+MORE = {'/night-shift/': 'map', '/watching/': 'map', '/swarm/': 'build', '/spectre/': 'analyse', '/experiments/': 'build', '/models/': 'analyse', '/safety/': 'act', '/safety/photos/': 'talk', '/rooms/': 'talk', '/apps/': 'talk', '/mass/': 'talk', '/ballot/': 'talk', '/circle/': 'act', '/sovnet/': 'talk', '/archive/': 'read', '/share/': 'talk', '/tendencies/': 'read', '/uprisings/': 'map', '/atlas/narrows/': 'analyse', '/capital/': 'analyse'}
 
 # Pages that are about one thing. The menu has the first; the rest hang from a line under it. (what they share, its line in the menu, [(name, address)])
 FAMILIES = [
@@ -213,6 +213,7 @@ HUBS = {
         ('The cybernetic plan', '/plan/', 'An economy planned in hours of labour, paid in vouchers and steered by feedback.', '71 industries', 'control-room'),
         ('Cybersyn', '/experiments/cybersyn/', 'The same idea at your size: Chile’s control room of 1973, rebuilt for co-ops and union branches.', 'Free to use', 'megastructure'),
         ('Futures', '/futures/', 'Mars, Europa, fusion, a rail line round the world: what a planned humanity could attempt.', 'Worked out in full', 'ship-sun'),
+        ('Swarm', '/swarm/', 'Take Mercury apart and ring the sun with mirrors. It takes 300 years, and the people who build it can sack you.', 'A game, about 15 minutes', 'ship-sun'),
         ('Build a drone', '/experiments/drone/', 'A camera drone you can print and solder, part by part.', 'Plans and parts', 'drone-sickle')]),
     'act': ('Act', 'What to do before you go out, how to keep a group safe, and how to start one.', [
         ('Going to a protest', '/safety/', 'What to bring, what to leave at home, and what to do if somebody is arrested.', 'One sheet', 'red-rider'),

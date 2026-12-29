@@ -24,6 +24,7 @@ export default {
     if (url.pathname.startsWith('/api/cyb/')) return cybRoute(request, env, url);
     if (url.pathname.startsWith('/api/room/')) return roomRoute(request, env, url);
     if (url.pathname.startsWith('/api/mass/')) return massRoute(request, env, url);
+    if (url.pathname === '/api/orbits') return orbits();
     if (url.pathname === '/api/hit') return hit(request, env, ctx);
     if (url.pathname === '/api/stats') return statsApi(request, env);
     if (url.pathname === '/api/build') return new Response(JSON.stringify(BUILT), { headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
@@ -35,6 +36,19 @@ export default {
     return new Response(notFound.body, { status: 404, headers });
   },
 };
+
+// Today's satellite orbits for /watching/: the public CelesTrak list, from copies that are renewed several times a day. Passed straight
+// through and kept at the edge for six hours; the page picks out what it needs, and has older orbits of its own if nothing answers.
+const ORBITS = ['https://raw.githubusercontent.com/PeanutButte7/satellite-globe-proxy/main/snapshots/active.tle', 'https://raw.githubusercontent.com/ztimson/satellites/master/satellites.tle'];
+async function orbits() {
+  for (const u of ORBITS) {
+    try {
+      const r = await fetch(u, { headers: { 'User-Agent': 'invariancetech.info' }, cf: { cacheTtl: 21600, cacheEverything: true } });
+      if (r.ok && Number(r.headers.get('content-length') || 1e6) > 1e5) return new Response(r.body, { headers: { 'content-type': 'text/plain; charset=utf-8', 'x-content-type-options': 'nosniff', 'cache-control': 'public, max-age=21600' } });
+    } catch (e) {}
+  }
+  return json({ error: 'none' }, 502);
+}
 
 async function substack(request, ctx) {
   const cache = caches.default;
