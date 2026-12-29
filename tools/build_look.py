@@ -18,7 +18,7 @@ DOORS = [
         ('Photo cleaner', '/safety/photos/', 'Strip a picture before posting'), ('Samizdat press', '/press/', 'Print a text as a booklet'), ('Read offline', '/app/', 'Take the archive with you')]),
     ('read', 'Read', '/archive/', 'Marx to the communist left, in full', [
         ('Writers', '/archive/', 'Everyone in the archive'), ('All texts', '/archive/all/', 'Sort, filter, search inside'),
-        ('Ask the archive', '/librarian/', 'A question in, passages out'), ('Galaxy of texts', '/archive/galaxy/', 'Every subject as a star map'),
+        ('Pluribus', '/librarian/', 'Ask the archive, and check what it quotes'), ('Galaxy of texts', '/archive/galaxy/', 'Every subject as a star map'),
         ('Translators’ choices', '/archive/translation/', 'One German sentence, many Englishes')]),
     ('map', 'Map', '/atlas/', 'Where it happened, year by year', [
         ('The atlas', '/atlas/', 'Struggle on one globe since 1776'), ('Revolutions', '/atlas/revolutions/', 'Forty-eight of them on the map, eight of them day by day'), ('Borders', '/atlas/borders/', 'How the states were drawn')]),

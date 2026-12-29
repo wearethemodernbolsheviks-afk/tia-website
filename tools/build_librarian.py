@@ -24,6 +24,13 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'librarian' / 'data'
 sys.path.insert(0, str(ROOT / 'tools'))
 
+# roughly when each writer was born, only to set them out in order on Pluribus's skyline
+BORN = {'heraclitus': -535, 'plato': -427, 'aristotle': -384, 'epicurus': -341, 'lucretius': -99, 'spinoza': 1632, 'locke': 1632, 'voltaire': 1694,
+        'smith': 1723, 'kant': 1724, 'paine': 1737, 'jefferson': 1743, 'madison': 1751, 'malthus': 1766, 'hegel': 1770, 'ricardo': 1772,
+        'feuerbach': 1804, 'stirner': 1806, 'proudhon': 1809, 'bakunin': 1814, 'marx': 1818, 'engels': 1820, 'lassalle': 1825, 'kropotkin': 1842,
+        'lafargue': 1842, 'bernstein': 1850, 'kautsky': 1854, 'plekhanov': 1856, 'zetkin': 1857, 'gorter': 1864, 'goldman': 1869, 'lenin': 1870,
+        'luxemburg': 1871, 'liebknecht': 1871, 'kollontai': 1872, 'hilferding': 1877, 'trotsky': 1879, 'bukharin': 1888, 'bordiga': 1889,
+        'gramsci': 1891, 'damen': 1893, 'party': 1943}
 TARGET, MAXW = 200, 320          # words per passage: aim, and the most before a long paragraph is split
 GROUP, SHARDS, CAP = 128, 1024, 600
 
@@ -75,7 +82,7 @@ def main():
     authors, byslug, works, cols = B.load()
     names = {a['slug']: a.get('name') or a['slug'] for a in authors}
     wlist, chunks = [], []
-    seen = set()
+    seen, skip = set(), set()
     for wid, path, ptitle, body in pages():
         if wid in seen:
             continue
@@ -84,7 +91,14 @@ def main():
         auth = w.get('author') or path.strip('/').split('/')[1]
         title = w.get('title') or ptitle.split(' · ')[0]
         wi = len(wlist)
-        wlist.append({'id': wid, 'title': title, 'author': names.get(auth, auth.replace('-', ' ').title()), 'year': str(w.get('year', '')), 'path': path})
+        an = names.get(auth, auth.replace('-', ' ').title())
+        if an.isupper():                       # 'KARL MARX' -> 'Karl Marx', keeping 'G. W. F.' and the like
+            an = re.sub(r"[A-Za-z]+(?:'[A-Za-z]+)?", lambda m: m.group(0).capitalize() if len(m.group(0)) > 1 else m.group(0), an.lower()).replace(' Of ', ' of ')
+            an = re.sub(r'\b([a-z])\.', lambda m: m.group(1).upper() + '.', an)
+        cw = '/collected-works-' in path      # the MECW volumes hold both men
+        if cw:
+            an = 'Marx and Engels'
+        wlist.append({'id': wid, 'title': title, 'author': an, 'b': 1819 if cw else BORN.get(an.split()[-1].lower(), 1900), 'year': str(w.get('year', '')), 'path': path, 's': len(chunks)})
         head, buf, bufw, anchor = '', [], 0, None
 
         def flush():
@@ -119,14 +133,21 @@ def main():
             if bufw >= TARGET:
                 flush()
         flush()
-    print(f'{len(wlist)} works, {len(chunks)} passages')
+        if cw:                                 # and open with the editors' preface, which is neither of them: kept to read, not to be found
+            k = wlist[wi]['s']
+            while k < len(chunks) and chunks[k][2].strip().lower() in ('', 'preface'):
+                k += 1
+            skip.update(j for j in range(wlist[wi]['s'], len(chunks)) if re.match(r'\[\d+\]\s', chunks[j][3]))   # their numbered notes
+            if k - wlist[wi]['s'] < 80:
+                skip.update(range(wlist[wi]['s'], k))
+    print(f'{len(wlist)} works, {len(chunks)} passages, {len(skip)} of them editors’ prefaces and notes')
 
     # the index: BM25 statistics, postings pruned to the passages where each word counts most
     lens, post = [], defaultdict(list)
     for ci, (wi, a, h, t) in enumerate(chunks):
         ws = [x for x in words(h + ' ' + wlist[wi]['title'] + ' ' + t) if x not in STOP and len(x) > 1]
         lens.append(len(ws))
-        if len(t.split()) < 25:
+        if ci in skip or len(t.split()) < 25:
             continue                           # signatures, datelines and stray lines: kept to read, not to be found
         for word, tf in Counter(ws).items():
             post[word].append((tf, ci))
@@ -165,71 +186,73 @@ def main():
     print(f'{tot / 1e6:.1f} MB written')
 
 
+def sun(n, width, size=600, r=112):
+    """Pluribus's sign: a thread for each writer, all of them running up into one red sun. width(i) is how thick each is."""
+    c, out = size / 2, []
+    for i in range(n):
+        x = 14 + (size - 28) * i / (n - 1); q = (x - c) / c
+        out.append(f'<path d="M{x:.1f} {size}C{x:.1f} {size * .7:.0f} {c + q * r * 1.5:.1f} {size * .72:.0f} {c + q * r * .86:.1f} {size * .317 + r * .3:.0f}" stroke-width="{width(i):.1f}"/>')
+    return ''.join(out) + f'<circle cx="{c:.0f}" cy="190" r="{r}"/>'
+
+
 def build_page():
-    """librarian/index.html: the question box, the choice of model, and where the answer and its passages appear."""
+    """librarian/index.html: Pluribus. The question box, the skyline, the answers, and the choice of model."""
     import build_archive as B
     v = lambda f: B._v(f)
-    tries = ['What did Marx mean by surplus value?', 'Why did Lenin call for smashing the state?', 'What did Bordiga think of democracy?',
-             'How did Engels describe the family?', 'What lessons did Marx draw from the Paris Commune?']
-    body = f"""<div class="dk-main lb" data-librarian data-mode="qwen">
-  <section class="dk-hero" style="padding-bottom: 30px">
-    <p class="dk-kick">{B.dm()}Ask the archive{B.dm()}</p>
-    <h1 class="dk-h1">The librarian</h1>
-    <p class="dk-lede">Ask a question and get an answer drawn only from the texts in this archive, every claim linked to the paragraph it came from. The model runs on your own device: nothing you ask is sent to us or to anyone else.</p>
-    <p class="lb-count" data-count>{'{n}'} passages</p>
-  </section>
-
-  <form class="lb-ask" data-form>
-    <label for="lb-q" class="lb-l">Your question</label>
-    <div class="lb-row"><input id="lb-q" data-q type="search" autocomplete="off" placeholder="What did Lenin say about the state?" required><button type="submit" data-go>Ask</button></div>
-    <div class="lb-tries"><span>Try</span>{''.join(f'<button type="button" data-try>{B.esc(t)}</button>' for t in tries)}</div>
-    <p class="lb-status" data-status aria-live="polite"></p>
-    <div class="lb-bar"><i data-bar></i></div>
-  </form>
-
-  <section class="lb-out" data-out hidden>
-    <div class="lb-answer" data-answer aria-live="polite"></div>
-    <h2 class="lb-h" data-srch>The passages the answer may use</h2>
-    <ol class="lb-sources" data-sources></ol>
-  </section>
-
-  <section class="lb-engine">
-    <h2 class="lb-h">Which model answers</h2>
-    <div class="lb-modes">
-      <label class="lb-mode"><input type="radio" name="lb-mode" value="qwen" checked><span><b>Qwen3, in this browser</b><small>An open model from Alibaba (Apache 2.0), downloaded once from the model host and kept by your browser. Runs on your graphics chip. Needs Chrome or Edge on a computer, or a recent phone.</small></span></label>
-      <label class="lb-mode"><input type="radio" name="lb-mode" value="local"><span><b>A model on this computer</b><small>Bigger and better models through Ollama, LM Studio or llamafile, if you have one running.</small></span></label>
-      <label class="lb-mode"><input type="radio" name="lb-mode" value="search"><span><b>No model: just find the passages</b><small>Instant, works everywhere, and nothing to download.</small></span></label>
+    meta = json.loads((OUT / 'meta.json').read_text()); wl = json.loads((OUT / 'works.json').read_text(encoding='utf-8'))
+    # the same sign with fewer threads, for a browser tab
+    icon = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600"><rect width="600" height="600" fill="#E6DCC6"/><g transform="translate(300 300) scale(.88) translate(-300 -306)"><g fill="none" stroke="#17110C" stroke-linecap="round">'
+            + sun(9, lambda i: 20, r=165).replace('<circle', '</g><circle fill="#D3141C"') + '</g></svg>')
+    (ROOT / 'assets' / 'pluribus.svg').write_text(icon, encoding='utf-8')
+    tries = [('answer', 'What did Marx learn from the Paris Commune?'), ('answer', 'Why does the rate of profit fall?'), ('compare', 'What is the state for?'), ('compare', 'Can parliament be used by workers?')]
+    body = f"""<div class="dk-main pl" data-pluribus data-mode="qwen">
+  <section class="dk-hero" id="pl-top">
+    <canvas class="pl-art" data-art aria-hidden="true"></canvas>
+    <h1 class="dk-h1"><span class="pl-word">Pluribus</span> <span class="pl-ver">1.1</span></h1>
+    <div class="pl-in">
+    <p class="dk-lede">Ask the archive something. Pluribus searches {meta['n']:,} passages from {len(wl)} works, reads the best of them, and answers with a link to every paragraph it used. It runs on your own device, so we never see the question.</p>
+    <form class="pl-ask" data-form>
+      <div class="pl-box"><input data-q type="text" enterkeyhint="search" autocomplete="off" maxlength="400" aria-label="Your question" placeholder="What is surplus value?" required><button type="submit" data-go>Ask</button></div>
+      <div class="pl-opts"><label><input type="radio" name="pl-way" value="answer" checked>Answer me</label><label><input type="radio" name="pl-way" value="compare">Compare the writers</label><select data-writer aria-label="Which writer"><option value="">All the writers</option></select><button type="button" class="pl-lk" data-again hidden>Start again</button></div>
+      <div class="pl-try">{''.join(f'<button type="button" data-try="{k}">{B.esc(t)}</button>' for k, t in tries)}</div>
+      <p data-status role="status"></p><div class="pl-bar"><i data-bar></i></div>
+    </form>
     </div>
-    <p class="lb-warn" data-nogpu hidden>This browser can’t run a model itself (no WebGPU). Use Chrome or Edge on a computer, choose a model on this computer, or search the passages without one.</p>
-    <div class="lb-qwen"><div class="lb-mdls" data-qwen></div><button type="button" class="lb-small" data-forget>Remove the chosen model from this browser</button></div>
-    <div class="lb-local">
-      <div class="lb-two"><label>Address<input data-base value="http://localhost:11434" spellcheck="false"></label><label>Model<input data-model value="qwen3:8b" spellcheck="false"></label></div>
-      <details class="lb-how"><summary>Using a model on this computer</summary>
-        <p><b>Ollama.</b> Install it from ollama.com, then run <code>ollama pull qwen3:8b</code>. Let this site talk to it by starting it with <code>OLLAMA_ORIGINS=<span data-origin>https://this-site</span> ollama serve</code> (or set OLLAMA_ORIGINS in its settings). Address <code>http://localhost:11434</code>, model <code>qwen3:8b</code>.</p>
-        <p><b>LM Studio.</b> Download a Qwen model, open the Developer tab, start the server and switch on CORS. Address <code>http://localhost:1234</code>, model as LM Studio names it.</p>
-        <p><b>llamafile.</b> One file that runs anywhere with nothing to install. Start it and use address <code>http://localhost:8080</code>.</p>
-        <p>Larger models answer better: Qwen3 14B or 32B if your machine has the memory.</p>
-      </details>
-    </div>
+  <div class="pl-sky"><canvas data-sky role="img" aria-label="Every passage in the archive as a small square, stacked into a tower for each writer"></canvas><div class="pl-tip" data-tip hidden></div></div>
   </section>
-
-  <section class="lb-notes">
-    <h2 class="lb-h">Read this once</h2>
-    <ul>
-      <li><b>It answers from the archive, not from the world.</b> The librarian finds the passages that best match your question, and the model is told to use only those and to cite them. If the passages don’t answer the question, it should say so.</li>
-      <li><b>It can still be wrong.</b> Small models misread, and every model can put words in a writer’s mouth. The numbers link to the exact paragraph: check anything that matters there.</li>
-      <li><b>Qwen comes from China and carries the Chinese state’s line</b> on some history, from Tiananmen to the Cultural Revolution. Held to the archive’s passages that matters less here, but it does not go away. If you run a model on your own computer you can choose another, such as Mistral or OLMo.</li>
-      <li><b>Private by design.</b> The search runs in your browser. The model runs on your device. Your questions are not stored or sent anywhere.</li>
-      <li><b>English texts only, for now:</b> the German Werke are not in this index yet.</li>
-    </ul>
+  <p class="pl-cap">Every square is a passage and every tower a writer, oldest on the left. The biggest is the Collected Works of Marx and Engels. Ask something and you’ll see where the answer comes from, or click a square to read it.</p>
+  <section data-thread hidden></section>
+  <section class="pl-sec">
+    <h2>Which model answers</h2>
+    <div class="pl-set">
+      <label><input type="radio" name="pl-mode" value="qwen" checked><span><b>One in this browser</b><small>Qwen3, an open model. It’s downloaded once and runs on your graphics chip. You need a fairly recent computer or phone.</small></span></label>
+      <label><input type="radio" name="pl-mode" value="local"><span><b>One on this computer</b><small>If you already run Ollama, LM Studio or llamafile, Pluribus can use a bigger and better model.</small></span></label>
+      <label><input type="radio" name="pl-mode" value="search"><span><b>None</b><small>You get the passages and no answer. It’s instant and works anywhere.</small></span></label>
+    </div>
+    <p class="pl-no" data-nogpu hidden>This browser can’t run a model by itself, so you’ll get the passages. Chrome or Edge on a newer computer can, and so can a model already running on this one.</p>
+    <div class="pl-more q"><div class="pl-set" data-qwen></div><button type="button" class="pl-lk" data-forget>Take the chosen size off this device</button></div>
+    <div class="pl-more l"><div class="pl-set"><label class="t">Address<input data-base value="http://localhost:11434" spellcheck="false"></label><label class="t">Model<input data-model value="qwen3:8b" spellcheck="false"></label></div>
+      <details><summary>How to set it up</summary><div class="pl-notes">
+        <p>Ollama: install it from ollama.com and run <code>ollama pull qwen3:8b</code>. Then start it with <code>OLLAMA_ORIGINS=<span data-origin>https://invariancetech.info</span> ollama serve</code>, which lets this site talk to it. The address above is already right.</p>
+        <p>LM Studio: download a model, open the Developer tab, start the server and switch on CORS. The address is <code>http://localhost:1234</code>, and the model is whatever LM Studio calls it.</p>
+        <p>llamafile: start it and use <code>http://localhost:8080</code>.</p></div></details></div>
+  </section>
+  <section class="pl-sec pl-notes">
+    <h2>Before you trust it</h2>
+    <p>Pluribus is an ordinary open model, Qwen3, with our search in front of it and a check behind it. We haven’t trained it on the archive. A trained model would write more like Marx and remember him badly, and then you’d get sentences he never wrote. This one has to look things up.</p>
+    <p>When it quotes somebody, the page looks for those words in what it read. If they’re there, they’re underlined in red. If they aren’t, they’re struck out. The check can’t tell whether a real quotation is being used to say something the writer didn’t mean, so follow the number and read the paragraph.</p>
+    <p>Small models misread things. A bigger size makes fewer mistakes.</p>
+    <p>The Collected Works volumes hold Marx, Engels and their editors’ footnotes, and the search can’t always tell a footnote from the text. If a line sounds like a history book, it probably is one, so look at the page.</p>
+    <p>Qwen is made by Alibaba and repeats the Chinese government’s line on some history. Holding it to the passages helps. If that bothers you, run a different model on your own computer.</p>
+    <p>The search covers the English texts. The German Werke aren’t in it yet.</p>
   </section>
 </div>
-<script src="/assets/librarian.js?v={v('assets/librarian.js')}" defer></script>"""
-    meta = json.loads((OUT / 'meta.json').read_text())
-    body = body.replace("{'{n}'}", f"{meta['n']:,}")
-    out = B.page('The librarian · Technical Invariance Authority', 'Ask the archive a question and get an answer from its texts, with every claim linked to its source.',
-                 '/librarian/', body, script=False, active='Archive', head=f'<link rel="stylesheet" href="/assets/librarian.css?v={v("assets/librarian.css")}">')
+<script src="/assets/pluribus.js?v={v('assets/pluribus.js')}" defer></script>"""
+    out = B.page('Pluribus 1.1 · Technical Invariance Authority', 'Ask the archive a question. Pluribus reads the passages that fit, links to every paragraph it used, and strikes out any quotation that isn’t in the text.',
+                 '/librarian/', body, script=False, active='Archive', head=f'<link rel="icon" type="image/svg+xml" href="/assets/pluribus.svg?v={v("assets/pluribus.svg")}"><link rel="stylesheet" href="/assets/pluribus.css?v={v("assets/pluribus.css")}">')
+    out = re.sub(r'<link rel="icon"(?![^>]*pluribus)[^>]*>', '', out)
     (ROOT / 'librarian' / 'index.html').write_text(out, encoding='utf-8')
+    B.redirect_stub('/pluribus/', '/librarian/', 'Pluribus', True)
 
 
 if __name__ == '__main__':
