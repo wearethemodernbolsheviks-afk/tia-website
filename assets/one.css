@@ -194,6 +194,26 @@ html[data-one]:root .nt-row a[aria-current] {
 html[data-one]:root .nt-row::-webkit-scrollbar {
   display: none;
 }
+html[data-one]:root .nt-fam {
+  gap: 0 !important;
+  padding-top: 0;
+}
+html[data-one]:root .nt-fam span {
+  display: none;
+}
+html[data-one]:root .nt-fam a {
+  padding: 7px 14px 8px;
+  border: 1px solid;
+  margin-left: -1px;
+}
+html[data-one]:root .nt-fam a:first-of-type {
+  margin-left: 0;
+}
+html[data-one]:root .nt-fam a[aria-current] {
+  box-shadow: none;
+  background: var(--t0);
+  color: var(--night);
+}
 html[data-one]:root .nt-board:not([hidden]) {
   position: fixed;
   z-index: 95;
@@ -871,6 +891,11 @@ html[data-one]:root main .ab-wrap :is(.lede, .note) {
 html[data-one]:root .sh-wrap {
   overflow: visible !important;
 }
+@media (min-width: 761px) {
+  html[data-one]:root body:has(.nt-fam) .nt-has {
+    padding-top: calc(var(--bar) + 122px) !important;
+  }
+}
 html[data-one]:root .nt-has + .dk-sec,
 html[data-one]:root .nt-has + section {
   padding-top: 30px !important;
@@ -1542,6 +1567,12 @@ html[data-one]:root .nt-shell button:hover {
   text-decoration-thickness: 2px;
   text-underline-offset: 6px;
 }
+html[data-one]:root .nt-shell .nt-snd[aria-pressed=false] {
+  color: var(--on2);
+}
+html[data-one]:root .nt-shell .nt-snd[aria-pressed=true] {
+  color: var(--on);
+}
 html[data-one]:root .nt-nav a[aria-current] {
   color: var(--on) !important;
   text-decoration: underline;
@@ -1554,6 +1585,15 @@ html[data-one]:root .nt-row a {
 html[data-one]:root .nt-row a[aria-current] {
   color: var(--on);
   box-shadow: inset 0 -2px 0 var(--on);
+}
+html[data-one]:root .nt-fam a {
+  border-color: var(--on2);
+  background: var(--ground, var(--night));
+}
+html[data-one]:root .nt-fam a[aria-current] {
+  background: var(--on);
+  color: var(--ground, var(--night));
+  box-shadow: none;
 }
 html[data-one]:root body:has(.nt-home) .nt-shell {
   position: fixed;

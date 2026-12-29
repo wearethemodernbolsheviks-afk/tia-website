@@ -42,6 +42,11 @@ def build(B):
     <p>Voting on every single newcomer gets old fast. So a room can pick a delegate, who is allowed to let people in and has no other powers. If they start letting in the wrong people, a majority can sack them on the spot. We took that from the Paris Commune, whose delegates could be recalled at any time. Marx singled that out for praise.</p>
     <p>Could someone hack their copy and kick people out anyway? They can try. Every other phone and laptop in the room does its own count, sees there was no vote, and ignores them.</p>
 
+    <h2>Votes, jobs and polls</h2>
+    <p>Votes settle things. A poll only finds something out, usually which evening most people can come, and everybody ticks whatever suits them. The jobs list is what it sounds like: anyone can add one, and you put your own name to it. You can’t put somebody else’s.</p>
+    <p>“Agree” under a message shows your name to the whole room, the same as saying it. For a vote where nobody can see who voted for what, use the <a href="/ballot/">Secret ballot</a>.</p>
+    <p>You can send voice notes of up to two minutes. They’re encrypted like everything else, but a voice is easier to recognise than typing, so think about who might one day hold somebody’s phone.</p>
+
     <h2>What the server sees</h2>
     <p>You won’t all be online at the same moment, so a server has to hold messages until people pick them up. We call it the relay. What it holds is scrambled and filed under a random address, and it’s padded out so that a short message and a vote look alike. After 30 days it’s deleted.</p>
     <p>The relay does see your IP address and the time you connect, and there’s no way round that. Your internet provider sees it too, and so does Cloudflare, because our relay runs on their network. Somebody who watched it for long enough could work out which addresses share a room. If you can use Tor safely where you live, Tor Browser hides your address.</p>

@@ -189,10 +189,12 @@ export class Room {
     const S = this.r.S; if (S.closed) return false;
     if (p.t === 'msg' && typeof p.x === 'string' && p.x.trim() && p.x.length <= 8000) this.note('msg', { by: who, name: this.nameOf(who), x: p.x, re: typeof p.re === 'string' ? p.re.slice(0, 20) : undefined }, ts, this.fresh(p.i));
     else if (p.t === 'img' && typeof p.x === 'string' && /^data:image\/(webp|jpeg);base64,[A-Za-z0-9+/=]+$/.test(p.x)) this.note('img', { by: who, name: this.nameOf(who), x: p.x, c: cut(p.c, 300) }, ts, this.fresh(p.i));
+    else if (p.t === 'aud' && typeof p.x === 'string' && /^data:audio\/(webm|mp4|ogg)(;codecs=[a-z0-9.]+)?;base64,[A-Za-z0-9+/=]+$/.test(p.x)) this.note('aud', { by: who, name: this.nameOf(who), x: p.x, d: Math.min(600, Math.max(0, +p.d || 0)) }, ts, this.fresh(p.i));
+    else if (p.t === 'ok') { const m = this.msgs.find((y) => y.id === p.i && ['msg', 'img', 'aud'].includes(y.kind)); if (m && m.by !== who) { m.ok = (m.ok || []).filter((x) => x !== who); if (p.v === 1) m.ok.push(who); this.dirty.push(m); } }
     else if (p.t === 'del') { const m = this.msgs.find((y) => y.id === p.i && y.by === who); if (m) { this.drop(m); this.note('sys', { x: 'del', by: who }, ts); } }
     else {
       const mem = this.members, ev = apply(S, mem, who, p, ts);
-      if (ev) for (const v of ev) if (v.e === 'motion') this.note('motion', { by: who, name: this.nameOf(who), m: v.id, k: v.k, a: v.a, said: this.say(v.k, v.a) }, ts); else if (v.e === 'leaving') this.note('sys', { x: 'leaving', by: who }, ts);
+      if (ev) for (const v of ev) if (v.e === 'motion') this.note('motion', { by: who, name: this.nameOf(who), m: v.id, k: v.k, a: v.a, said: this.say(v.k, v.a) }, ts); else if (v.e === 'job' || v.e === 'did' || v.e === 'poll') this.note('sys', { x: v.e, by: who, a: v.a, m: v.id }, ts); else if (v.e === 'leaving') this.note('sys', { x: 'leaving', by: who }, ts);
     }
     const mv = this.after(settle(S, this.members, ts), ts);
     if (mv && this.g) { await this.move(await M.mlsExporter(this.g.keySchedule.exporterSecret, 'tia-lane', te.encode(mv), 32, (await mls()).cipherSuite), S.relay); return true; }
@@ -239,6 +241,15 @@ export class Room {
   say_(p) { return this.lock(async () => { if (this.r.phase !== 'in') return; this.r.out.push({ k: 'app', p, id: p.i || newId('o') }); await this.save(); await this.flush(); }).then(() => this.sync().catch(() => {})); }
   text(x, re) { return this.say_({ t: 'msg', i: newId('n'), x: String(x).slice(0, 8000), re }); }
   image(x, c) { return this.say_({ t: 'img', i: newId('n'), x, c }); }
+  sound(x, d) { return this.say_({ t: 'aud', i: newId('n'), x, d }); }
+  agree(i, v) { return this.say_({ t: 'ok', i, v }); }
+  job(x) { return this.say_({ t: 'job', id: newId('j'), x }); }
+  take(j, v) { return this.say_({ t: 'take', j, v }); }
+  did(j, v) { return this.say_({ t: 'did', j, v }); }
+  nojob(j) { return this.say_({ t: 'nojob', j }); }
+  poll(q, o) { return this.say_({ t: 'poll', id: newId('p'), q, o }); }
+  suit(p, v) { return this.say_({ t: 'suit', p, v }); }
+  nopoll(p) { return this.say_({ t: 'nopoll', p }); }
   erase(i) { return this.say_({ t: 'del', i }); }
   propose(k, a) { return this.say_({ t: 'motion', id: newId('m'), k, a }); }
   vote(m, v) { return this.say_({ t: 'vote', m, v }); }

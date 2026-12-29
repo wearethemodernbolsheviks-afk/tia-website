@@ -31,7 +31,8 @@ html[data-one]:root {
 
   /* the bar: the colour of what it is over */
   .nt-shell { color: var(--on); a, button { color: var(--on); } a:hover, button:hover { color: var(--on); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; } }
-  .nt-nav a[aria-current] { color: var(--on) !important; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 7px; } .nt-row a { color: var(--on2); } .nt-row a[aria-current] { color: var(--on); box-shadow: inset 0 -2px 0 var(--on); }
+  .nt-shell .nt-snd[aria-pressed="false"] { color: var(--on2); } .nt-shell .nt-snd[aria-pressed="true"] { color: var(--on); }
+  .nt-nav a[aria-current] { color: var(--on) !important; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 7px; } .nt-row a { color: var(--on2); } .nt-row a[aria-current] { color: var(--on); box-shadow: inset 0 -2px 0 var(--on); } .nt-fam a { border-color: var(--on2); background: var(--ground, var(--night)); } .nt-fam a[aria-current] { background: var(--on); color: var(--ground, var(--night)); box-shadow: none; }
   body:has(.nt-home) .nt-shell { position: fixed; } &.nt-moved .nt-shell, &.nt-away body:has(.nt-home) .nt-shell { background: none; &::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--ground); opacity: .985; } }   /* not quite solid: under a solid bar Chrome leaves out a strip of the canvas */
   .nt-board:not([hidden]) { background: #E6DCC6; } .nt-cols a:hover, .nt-close:hover, .nt-util a:hover { color: #D3141C; } .nt-cols h2 a { color: #D3141C; } .nt-cols h2 a:hover { color: #17110C; }
 

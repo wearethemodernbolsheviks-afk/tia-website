@@ -4,6 +4,7 @@ stepped corners, triple rules, and one colour for each Marxist tendency, group, 
 Imported by build_archive.py. Standard library only.
 """
 import math
+import build_look
 import re
 
 BG, RED, DIM, LINE, FAINT, SLAB, PANEL = '#000000', '#FF2A2A', '#D9605A', '#5C0D0D', '#3A0808', '#1C0303', '#0B0101'
@@ -38,25 +39,8 @@ NAV = [('I', 'Archive', '/archive/', RED), ('II', 'Atlas', '/atlas/', '#F2C14E')
        ('IV', 'Lab', '/lab/', '#B48CFF'), ('V', 'Act', '/safety/', '#FF4FA3'), ('VI', 'About', '/about/', '#EDE6DC')]
 # every sheet on the site, by section: the index down the left under Communist Palantir, and the index on its home page.
 # Kept short on purpose: one link per kind of page. Single uprisings, futures and models are reached from their own index pages.
-SECTIONS = [
-    ('Archive', '/archive/', 'Marx to the communist left, in full', [
-        ('Writers', '/archive/'), ('All texts', '/archive/all/'), ('Capital in motion', '/capital/'), ('Ask the archive', '/librarian/'), ('Study circles', '/circle/'),
-        ('Galaxy of texts', '/archive/galaxy/'), ('Translators\' choices', '/archive/translation/'), ('Plates', '/plates/')]),
-    ('Atlas', '/atlas/', 'Struggle on the map and in time', [
-        ('The atlas', '/atlas/'), ('Revolutions', '/atlas/revolutions/'), ('Uprisings, day by day', '/uprisings/'), ('Borders through time', '/atlas/borders/'), ('Narrow places', '/atlas/narrows/'), ('Infrastructure in 3D', '/atlas/infrastructure/')]),
-    ('Analysis', '/analysis/', 'Capital as it stands, and how to plan past it', [
-        ('Overview', '/analysis/'), ('Map of capital', '/spectre/capital/'), ('Strike monitor', '/spectre/strikes/'), ('Chokepoints', '/spectre/chokepoints/'),
-        ('Models: theory you can run', '/models/'), ('The cybernetic plan', '/plan/')]),
-    ('Lab', '/lab/', 'Futures, games and things to build', [
-        ('All of the lab', '/lab/'), ('Futures', '/futures/'), ('Cybersyn', '/experiments/cybersyn/'), ('Build a drone', '/experiments/drone/')]),
-    ('Talk', '/talk/', 'Out loud, or behind a closed door', [
-        ('Mass: the public board', '/mass/'), ('Council rooms', '/rooms/'), ('How the rooms work', '/rooms/how/'), ('Study circles', '/circle/')]),
-    ('Act', '/safety/', 'Tools for organising', [
-        ('Going to a protest', '/safety/'), ('Digital security', '/safety/digital/'), ('Sovnet', '/sovnet/'), ('Photo cleaner', '/safety/photos/'), ('Calculators', '/calculators/'),
-        ('Samizdat press', '/press/'), ('Read offline', '/app/')]),
-    ('About', '/about/', 'Who we are, our writing and films', [
-        ('About', '/about/'), ('Writing', '/dispatches/'), ('Films', '/dispatches/#video')]),
-]
+# the same menu as the main look: build_look.DOORS is the only place it is written
+SECTIONS = [(n, u, d, [(a, h) for a, h, _ in s]) for _, n, u, d, s in build_look.DOORS]
 
 
 def sheet_index():
@@ -217,6 +201,14 @@ def header(active=None):
 </div></div>"""
 
 
+def foot_cols():
+    """the foot of every page: the menu again, from the same list (build_look.DOORS)"""
+    D = {k: (n, subs) for k, n, _, _, subs in build_look.DOORS}
+    col = lambda t, items, c, more='': f'<div><b style="--hc: {c}">{t}</b>' + ''.join(f'<a href="{u}">{n}</a>' for n, u, _ in items) + more + '</div>'
+    return (col('Apps', D['talk'][1], '#A9C4CF') + col('Read and look', D['read'][1] + D['map'][1], '#FF2A2A') + col('Capital and the plan', D['analyse'][1] + D['build'][1][:2], '#FF6B3D')
+            + col('Act and about', D['act'][1] + D['about'][1], '#34CFB0', '<a href="#do-settings" data-settings>Display and language</a><a href="https://technicalinvariance.substack.com" rel="noopener">Newsletter ↗</a>'))
+
+
 def footer():
     return """<aside class="tia-follow" aria-label="Follow TIA"><div class="tia-follow-in"><p class="tia-follow-k">Follow TIA</p>
   <p class="tia-follow-t">New texts, models, maps and films, every week.</p>
@@ -225,7 +217,7 @@ def footer():
   <div class="dk-foot-in">
     <p class="dk-foot-n"><img src="/assets/emblem_globe.webp" alt="" width="54" height="28"><span>Technical Invariance Authority</span></p>
     <p class="dk-foot-s">An archive of world Marxism, numbers on capitalism today, and our own writing and films.</p>
-    <nav aria-label="Site" class="dk-foot-nav dk-foot-cols"><div><b data-n="I" style="--hc: #FF2A2A">Read the theory</b><a href="/archive/">Archive</a><a href="/archive/galaxy/">The galaxy</a><a href="/atlas/">Atlas</a><a href="/uprisings/">Uprisings</a><a href="/app/">The app</a></div><div><b data-n="II" style="--hc: #FF6B3D">See capital now</b><a href="/analysis/">Analysis</a><a href="/spectre/capital/">The map of capital</a><a href="/spectre/chokepoints/">Chokepoints</a><a href="/spectre/strikes/">Class struggle monitor</a><a href="/plan/">The cybernetic plan</a><a href="/calculators/">Calculators</a></div><div><b data-n="III" style="--hc: #34CFB0">Act on it</b><a href="/dispatches/">Dispatches and films</a><a href="/safety/">Protest safety</a></div><div><b>TIA</b><a href="/about/">About</a><a href="#do-settings" data-settings>Display and language</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a><a href="https://technicalinvariance.substack.com" rel="noopener">Substack ↗</a><a href="/lab/" style="opacity: 0.7">Lab</a></div></nav>
+    <nav aria-label="Site" class="dk-foot-nav dk-foot-cols">""" + foot_cols() + """</nav>
   </div>
 </footer>"""
 

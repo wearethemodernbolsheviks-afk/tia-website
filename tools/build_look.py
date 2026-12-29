@@ -12,36 +12,56 @@ esc = html.escape
 
 # id, name, first page, what it is, [(page, address, what it is)]
 DOORS = [
-    ('talk', 'Talk', '/talk/', 'With everybody, or behind a closed door', [
-        ('Mass', '/mass/', 'Post something. Votes push it up or down, and nothing else does'), ('Council rooms', '/rooms/', 'Private and encrypted. The members vote on everything'),
-        ('How the rooms work', '/rooms/how/', 'What the server sees, and what it can’t'), ('Study circles', '/circle/', 'A plan for reading together')]),
-    ('read', 'Read', '/archive/', 'Marx to the communist left, in full', [
-        ('Writers', '/archive/', 'Everyone in the archive'), ('All texts', '/archive/all/', 'Sort, filter, search inside'), ('Capital in motion', '/capital/', 'Volumes one and two in pictures you can move, with the text in English and German'),
-        ('Ask the archive', '/librarian/', 'A question in, passages out'), ('Galaxy of texts', '/archive/galaxy/', 'Every subject as a star map'),
-        ('Translators’ choices', '/archive/translation/', 'One German sentence, many Englishes'), ('Plates', '/plates/', 'The pictures on this site')]),
-    ('map', 'Map', '/atlas/', 'Where it happened, year by year', [
-        ('The atlas', '/atlas/', 'Struggle on one globe since 1776'), ('Revolutions', '/atlas/revolutions/', 'Forty-eight of them, played out on the map'), ('Uprisings', '/uprisings/', 'Four revolutions, day by day'), ('Borders', '/atlas/borders/', 'How the states were drawn'), ('Narrow places', '/atlas/narrows/', 'Oil, the biggest companies and strikes'), ('Infrastructure', '/atlas/infrastructure/', 'Ports, dams, mines and headquarters in 3D')]),
-    ('analyse', 'Analyse', '/analysis/', 'Capital today, in numbers', [
-        ('Overview', '/analysis/', 'The latest readings'), ('Map of capital', '/spectre/capital/', 'Who made the profit'), ('Strikes', '/spectre/strikes/', 'Who stopped work'),
-        ('Chokepoints', '/spectre/chokepoints/', 'What depends on what'), ('Calculators', '/calculators/', 'Your own hours and wages')]),
-    ('build', 'Build', '/lab/', 'Planning, machines and futures', [
-        ('All of the lab', '/lab/', 'Everything in one place'), ('The cybernetic plan', '/plan/', 'An economy run on hours'), ('Models', '/models/', 'Marx’s theory, running'),
-        ('Futures', '/futures/', 'What planning could build'), ('Cybersyn', '/experiments/cybersyn/', 'A control room for co-ops'), ('Build a drone', '/experiments/drone/', 'A camera drone, part by part')]),
-    ('act', 'Act', '/act/', 'Tools for organising', [
-        ('All the tools', '/act/', 'Everything in one place'), ('Going to a protest', '/safety/', 'Before, during and after'), ('Digital security', '/safety/digital/', 'Phones, chats, accounts'), ('Sovnet', '/sovnet/', 'Our browser, for computers and Android'),
+    ('talk', 'Apps', '/apps/', 'Things you can use today', [
+        ('Mass', '/mass/', 'A public board. Votes push a post up or down, and nothing else does'), ('Council rooms', '/rooms/', 'Private and encrypted. The members vote on everything'),
+        ('Secret ballot', '/ballot/', 'A vote where nobody can see who voted for what, and anybody can check the count'), ('Sovnet', '/sovnet/', 'Our browser, for computers and Android'),
         ('Photo cleaner', '/safety/photos/', 'Strip a picture before posting'), ('Samizdat press', '/press/', 'Print a text as a booklet'), ('Read offline', '/app/', 'Take the archive with you')]),
+    ('read', 'Read', '/archive/', 'Marx to the communist left, in full', [
+        ('Writers', '/archive/', 'Everyone in the archive'), ('All texts', '/archive/all/', 'Sort, filter, search inside'),
+        ('Ask the archive', '/librarian/', 'A question in, passages out'), ('Galaxy of texts', '/archive/galaxy/', 'Every subject as a star map'),
+        ('Translators’ choices', '/archive/translation/', 'One German sentence, many Englishes')]),
+    ('map', 'Map', '/atlas/', 'Where it happened, year by year', [
+        ('The atlas', '/atlas/', 'Struggle on one globe since 1776'), ('Revolutions', '/atlas/revolutions/', 'Forty-eight of them on the map, eight of them day by day'), ('Borders', '/atlas/borders/', 'How the states were drawn')]),
+    ('analyse', 'Capital', '/analysis/', 'The book, the theory and the world as it is', [
+        ('Capital in motion', '/capital/', 'Volumes one and two in pictures you can move'), ('Models', '/models/', 'The theory, running on real numbers'), ('Calculators', '/calculators/', 'Your own hours, prices and strike fund'),
+        ('Map of capital', '/spectre/capital/', 'Who made the profit'), ('What it runs on', '/atlas/infrastructure/', 'Ports, straits, oil and the industries everything waits for'), ('Strikes', '/spectre/strikes/', 'Who stopped work')]),
+    ('build', 'Build', '/lab/', 'Planning, machines and futures', [
+        ('The cybernetic plan', '/plan/', 'An economy run on hours, the science behind it, and a version for your own co-op'),
+        ('Futures', '/futures/', 'What planning could build'), ('Build a drone', '/experiments/drone/', 'A camera drone, part by part')]),
+    ('act', 'Act', '/act/', 'How to do it and stay safe', [
+        ('Going to a protest', '/safety/', 'Before, during and after'), ('Digital security', '/safety/digital/', 'Phones, chats, accounts'), ('Study circles', '/circle/', 'A plan for reading together')]),
     ('about', 'About', '/about/', 'Who we are', [
-        ('About', '/about/', 'Who we are and what we want'), ('Writing', '/dispatches/', 'Essays on the crisis and the war'), ('Films', '/dispatches/#video', 'Our videos')]),
+        ('About', '/about/', 'Who we are and what we want'), ('Writing', '/dispatches/', 'Essays on the crisis and the war'), ('Films', '/dispatches/#video', 'Our videos'), ('Plates', '/plates/', 'The pictures on this site')]),
 ]
-MORE = {'/spectre/': 'analyse', '/experiments/': 'build', '/models/': 'build', '/safety/': 'act', '/rooms/': 'talk', '/talk/': 'talk', '/mass/': 'talk', '/circle/': 'talk', '/sovnet/': 'act', '/archive/': 'read', '/share/': 'act', '/tendencies/': 'read'}
+MORE = {'/spectre/': 'analyse', '/experiments/': 'build', '/models/': 'analyse', '/safety/': 'act', '/safety/photos/': 'talk', '/rooms/': 'talk', '/apps/': 'talk', '/mass/': 'talk', '/ballot/': 'talk', '/circle/': 'act', '/sovnet/': 'talk', '/archive/': 'read', '/share/': 'talk', '/tendencies/': 'read', '/uprisings/': 'map', '/atlas/narrows/': 'analyse', '/capital/': 'analyse'}
+
+# Pages that are about one thing. The menu has the first; the rest hang from a line under it. (what they share, its line in the menu, [(name, address)])
+FAMILIES = [
+    ('What it runs on', '/atlas/infrastructure/', [('Places', '/atlas/infrastructure/'), ('Straits and oil', '/atlas/narrows/'), ('Industries', '/spectre/chokepoints/')]),
+    ('Revolutions', '/atlas/revolutions/', [('All forty-eight', '/atlas/revolutions/'), ('Eight of them, day by day', '/uprisings/')]),
+    ('The plan', '/plan/', [('Run it', '/plan/'), ('The science behind it', '/plan/theory/'), ('Cybersyn, for your own group', '/experiments/cybersyn/')]),
+    ('Council rooms', '/rooms/', [('Open a room', '/rooms/'), ('How the rooms work', '/rooms/how/'), ('Secret ballot', '/ballot/')]),
+    ('The working day', '', [('In the book', '/capital/the-working-day/'), ('As a model', '/models/working-day/'), ('With your own hours', '/calculators/#unpaid')]),
+    ('Departments I and II', '', [('In the book', '/capital/does-it-fit/'), ('As a model', '/models/reproduction/')]),
+    ('Reading without a signal', '/app/', [('Put it on your phone', '/app/'), ('Pass a text to another phone', '/share/')]),
+]
+
+
+def family(path):
+    """the family a page belongs to: (what they share, its line in the menu, its pages, the address of this one)"""
+    for t, top, pages in FAMILIES:
+        for _, u in pages:
+            if path == u or (path.startswith(u) and u == '/uprisings/'):
+                return t, top, pages, u
+    return None
 
 
 def door_of(path):
     if path == '/':
         return None
     best = ('', None)
-    for k, _, _, _, subs in DOORS:
-        for _, u, _ in subs:
+    for k, _, top, _, subs in DOORS:
+        for u in [top] + [x[1] for x in subs]:
             u = u.split('#')[0]
             if path.startswith(u) and len(u) > len(best[0]):
                 best = (u, k)
@@ -49,6 +69,11 @@ def door_of(path):
         if path.startswith(u) and len(u) > len(best[0]):
             best = (u, k)
     return best[1]
+
+
+def look_of(path):
+    """the section whose colours a page wears. Capital in motion is in the Capital section and keeps the paper of the books"""
+    return 'read' if path.startswith('/capital/') else door_of(path)
 
 
 # the picture behind each section: a plate
@@ -65,10 +90,13 @@ def header(path, plate=''):
     own = max(((u, im) for _, _, its in HUBS.values() for _, u, _, _, im in its if path.startswith(u)), key=lambda x: len(x[0]), default=('', ''))[1]   # the picture its line on the section page has
     plate = own or plate or FRONT.get(cur, 'red-corridor')
     subs = next((s for k, _, _, _, s in DOORS if k == cur), [])
-    best = max((u for _, u, _ in subs if path.startswith(u)), key=len, default='')
+    fam = family(path)
+    best = fam[1] if fam and fam[1] else max((u for _, u, _ in subs if path.startswith(u)), key=len, default='')
     nav = ''.join(f'<a href="{u}"{" aria-current=true" if k == cur else ""}>{n}</a>' for k, n, u, _, _ in DOORS)
     row = ''.join(f'<a href="{u}"{" aria-current=page" if u == best else ""}>{esc(n)}</a>' for n, u, _ in subs)
     row = f'<nav class="nt-row" aria-label="Pages in this section">{row}</nav>' if row else ''
+    if fam:
+        row += f'<nav class="nt-row nt-fam" aria-label="{esc(fam[0])}"><span>{esc(fam[0])}</span>' + ''.join(f'<a href="{u}"{" aria-current=page" if u == fam[3] else ""}>{esc(n)}</a>' for n, u in fam[2]) + '</nav>'
     return f"""<header class="nt nt-shell" data-pic="{plate}"><div class="nt-bar"><a class="nt-logo" href="/">Technical Invariance Authority</a><nav class="nt-nav" aria-label="Main">{nav}</nav>
 <button type="button" class="nt-snd" data-snd aria-pressed="false" aria-label="Music" hidden><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Music</span></button><button type="button" data-find aria-haspopup="dialog">Search</button><button type="button" class="nt-menu" aria-expanded="false" aria-controls="nt-board">All pages</button></div>{row}</header>
 <div class="nt nt-board" id="nt-board" role="dialog" aria-modal="true" aria-label="Every page" hidden><button type="button" class="nt-close">Close</button><div class="nt-cols">{board()}</div>
@@ -154,7 +182,7 @@ def one_data(root=ROOT):
 
 def home(f):
     """f: counts. One picture at a time, cut to the next as you scroll: the title, then each section with its pages, then every page."""
-    line = {'talk': 'Out loud, or behind a closed door.', 'read': f'{f["texts"]} complete texts by {f["writers"]} writers.', 'map': f'{f["events"]} uprisings, wars and turning points since 1776.', 'analyse': 'Who made the profit, who stopped work, where production is weak.',
+    line = {'talk': 'Free, no account with anybody, nothing to buy.', 'read': f'{f["texts"]} complete texts by {f["writers"]} writers.', 'map': f'{f["events"]} uprisings, wars and turning points since 1776.', 'analyse': 'The book in moving pictures, and the figures for this year.',
             'build': '71 industries, planned in hours of labour.', 'act': 'Free to use, copy and hand on.', 'about': 'An organization for world revolution.'}
     secs = ''.join(f'<section class="nt-scene" id="s-{k}" data-pic="{FRONT[k]}"><ol class="nt-list">' + ''.join(f'<li><a href="{h}"><b>{esc(a)}</b><span>{esc(d)}</span></a></li>' for a, h, d in s) + f'</ol><div class="nt-foot"><h2 {word(n)}><a href="{u}">{n}</a></h2><p>{esc(line[k])}</p></div><p class="nt-cap" aria-hidden="true">{MADE[k]}</p></section>' for k, n, u, _, s in DOORS)
     return f"""<div class="nt nt-home">{picture('red-corridor')}
@@ -165,33 +193,33 @@ def home(f):
 # ---------------------------------------------------------------- the pages the doors open on
 # a list, one word, and the picture of whatever is under the hand
 HUBS = {
-    'talk': ('Talk', 'Two places to do it. One is a noticeboard on a busy street, the other’s a room with the door shut. Pick the right one.', [
+    'talk': ('Apps', 'Mass is a noticeboard on a busy street and Council rooms is a room with the door shut, so pick the right one. The rest you can use on your own.', [
         ('Mass', '/mass/', 'A public board. Votes move a post up or down, both numbers are there to see, and everything a moderator does is on record.', 'Anybody can read it', 'black-hole'),
         ('Council rooms', '/rooms/', 'Encrypted group chat that nobody owns. The members vote on who comes in and who goes.', 'Only the members can read it', 'orbit-sphere'),
-        ('How the rooms work', '/rooms/how/', 'What our server can see, what it can’t, and when you should use Signal instead.', 'Read this first', 'orbit-sketch'),
-        ('Study circles', '/circle/', 'A reading plan for a group, week by week, with questions.', 'For two or more', 'imagined-meeting')]),
-    'analyse': ('Analyse', 'Who owns what, who has stopped work, and where production is weak. All of it from company filings and official statistics.', [
-        ('The map of capital', '/spectre/capital/', 'The 500 biggest US companies and what they earned. Ten of them took more than a third of the profit.', '500 companies', 'night-towers'),
-        ('Strikes', '/spectre/strikes/', 'Strikes in 127 countries since 1969, on a map you can play year by year.', '127 countries', 'dusk-train'),
-        ('Chokepoints', '/spectre/chokepoints/', 'If one industry in one country stopped for a week, what would be lost down the line?', '44 economies', 'dam'),
-        ('Calculators', '/calculators/', 'How much of your day goes unpaid, what a price is made of, how long a strike can hold out.', 'Your own numbers', 'control-room')]),
-    'build': ('Build', 'What production for use would take, tried on real numbers. Run it, break it, or build it yourself.', [
-        ('The cybernetic plan', '/plan/', 'An economy planned in hours of labour, paid in vouchers, steered by feedback.', '71 industries', 'control-room'),
-        ('Models', '/models/', 'Marx’s schemes of value and reproduction, with the numbers in your hands.', 'Theory, running', 'orbit-sphere'),
-        ('Futures', '/futures/', 'Mars, Europa, fusion, a rail line round the world: what a planned humanity could attempt.', 'Worked out in full', 'ship-sun'),
-        ('Cybersyn', '/experiments/cybersyn/', 'Chile’s control room of 1973, rebuilt for co-ops and union branches.', 'Free to use', 'megastructure'),
-        ('Build a drone', '/experiments/drone/', 'A camera drone you can print and solder, part by part.', 'Plans and parts', 'drone-sickle')]),
-    'act': ('Act', 'Things a group needs. They’re free to use, copy and hand on.', [
-        ('Going to a protest', '/safety/', 'What to bring, what to leave at home, and what to do if somebody is arrested.', 'One sheet', 'red-rider'),
-        ('Digital security', '/safety/digital/', 'Phones, chats and accounts, for people who organise.', 'Guide', 'eye-bomb'),
+        ('Secret ballot', '/ballot/', 'Hold a vote where nobody can tell who voted for what, not even you, and where anybody can check the count.', 'For a branch, a house or a co-op', 'spiral-lines'),
         ('Sovnet', '/sovnet/', 'A browser that blocks trackers, uses your own VPN and can wipe itself.', 'Windows, Mac, Linux, Android', 'sylvestre-eclipse'),
-        ('Council rooms', '/rooms/', 'Encrypted group chat that nobody owns. The members vote on everything.', 'In your browser', 'window-neon'),
         ('Photo cleaner', '/safety/photos/', 'Take the place, time and phone out of a picture before you post it.', 'In your browser', 'two-heads'),
         ('Samizdat press', '/press/', 'Turn any text in the archive into a booklet you can print and fold.', 'Print at home', 'marx-silhouette'),
+        ('Read offline', '/app/', 'Put the archive on a phone that has no signal, and pass texts to another one.', 'Free app', 'window-earth')]),
+    'analyse': ('Capital', 'The book first, then the same ideas with numbers you can change, then the world they describe, from company filings and official statistics.', [
+        ('Capital in motion', '/capital/', 'Volumes one and two, 54 chapters, in pictures you can move, with the text underneath.', '54 chapters', 'marx-monument'),
+        ('Models', '/models/', 'The working day, value and price, reproduction, the falling rate of profit, booms and slumps.', 'Theory, running', 'orbit-sphere'),
+        ('Calculators', '/calculators/', 'How much of your day goes unpaid, what a price is made of, how long a strike can hold out.', 'Your own numbers', 'control-room'),
+        ('The map of capital', '/spectre/capital/', 'The 500 biggest US companies and what they earned. Ten of them took more than a third of the profit.', '500 companies', 'night-towers'),
+        ('What it runs on', '/atlas/infrastructure/', 'The ports, straits, mines and industries, and what’s lost down the line when one of them stops.', 'Three maps', 'dam'),
+        ('Strikes', '/spectre/strikes/', 'Strikes in 127 countries since 1969, on a map you can play year by year.', '127 countries', 'dusk-train')]),
+    'build': ('Build', 'What production for use would take, tried on real numbers. Run it, break it, or build it yourself.', [
+        ('The cybernetic plan', '/plan/', 'An economy planned in hours of labour, paid in vouchers and steered by feedback.', '71 industries', 'control-room'),
+        ('Cybersyn', '/experiments/cybersyn/', 'The same idea at your size: Chile’s control room of 1973, rebuilt for co-ops and union branches.', 'Free to use', 'megastructure'),
+        ('Futures', '/futures/', 'Mars, Europa, fusion, a rail line round the world: what a planned humanity could attempt.', 'Worked out in full', 'ship-sun'),
+        ('Build a drone', '/experiments/drone/', 'A camera drone you can print and solder, part by part.', 'Plans and parts', 'drone-sickle')]),
+    'act': ('Act', 'What to do before you go out, how to keep a group safe, and how to start one.', [
+        ('Going to a protest', '/safety/', 'What to bring, what to leave at home, and what to do if somebody is arrested.', 'One sheet', 'red-rider'),
+        ('Digital security', '/safety/digital/', 'Phones, chats and accounts, for people who organise.', 'Guide', 'eye-bomb'),
         ('Study circles', '/circle/', 'A reading plan for a group, week by week, with questions.', 'For two or more', 'imagined-meeting'),
-        ('Read offline', '/app/', 'Put the archive on a phone that has no signal.', 'Free app', 'window-earth')]),
+        ('The apps', '/apps/', 'A board, private rooms, a secret ballot and a browser, all free to use, copy and hand on.', 'Seven of them', 'window-neon')]),
 }
-HUB_PATH = {'/talk/': 'talk', '/analysis/': 'analyse', '/lab/': 'build', '/act/': 'act'}
+HUB_PATH = {'/apps/': 'talk', '/analysis/': 'analyse', '/lab/': 'build', '/act/': 'act'}
 
 
 def hub(k):

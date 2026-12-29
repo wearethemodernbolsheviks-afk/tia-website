@@ -21,6 +21,8 @@ html[data-one]:root {
   /* the music switch (assets/music.js): four bars that move while it plays */
   .nt-snd { display: inline-flex; align-items: center; gap: 9px; &[hidden] { display: none; } i { display: inline-flex; align-items: flex-end; gap: 2px; width: 14px; height: 13px; } b { width: 2px; height: 3px; background: currentColor; } &[aria-pressed="false"] { color: var(--t2); } &[aria-pressed="true"] { color: var(--hot); b { height: 100%; transform-origin: bottom; animation: nt-eq .9s steps(5) infinite alternate; } b:nth-child(2) { animation-duration: .7s; animation-delay: -.35s; } b:nth-child(3) { animation-duration: 1.1s; animation-delay: -.6s; } b:nth-child(4) { animation-duration: .8s; animation-delay: -.15s; } } }
   .nt-row { display: flex; gap: 26px; padding: 0 var(--pad) 14px; overflow-x: auto; scrollbar-width: none; font-size: 15px; a { flex: none; color: var(--t1); padding: 4px 0 6px; } a[aria-current] { color: var(--hot); box-shadow: inset 0 -2px 0 var(--red); } &::-webkit-scrollbar { display: none; } }
+  /* pages that are about one thing (FAMILIES in build_look.py) */
+  .nt-fam { gap: 0 !important; padding-top: 0; span { display: none; } a { padding: 7px 14px 8px; border: 1px solid; margin-left: -1px; } a:first-of-type { margin-left: 0; } a[aria-current] { box-shadow: none; background: var(--t0); color: var(--night); } }
 
   /* every page, on red */
   .nt-board:not([hidden]) { position: fixed; z-index: 95; inset: 0; box-sizing: border-box; display: flex; flex-direction: column; padding: 26px var(--pad) 30px; overflow: auto; background: #D9161E; color: #120203; ::selection { background: #000; color: #FFF; } :focus-visible { outline-color: #000 !important; } }
@@ -72,6 +74,7 @@ html[data-one]:root {
   .s-tb.nt-has { flex-flow: row wrap; align-content: flex-end; justify-content: flex-start; gap: 0 !important; > div:not(.nt-pic) { flex: 1 1 0; min-width: 104px; min-height: 0 !important; margin: 0 !important; padding: 12px 14px 0 0 !important; border: 0 !important; border-top: 1px solid var(--hair) !important; background: none !important; } > div:has(h1) { flex: 1 0 100% !important; order: -1; width: 100%; max-width: none !important; display: block !important; border: 0 !important; padding: 0 0 26px !important; } }
   main .dk-main, main.dk-main { max-width: none !important; margin: 0 !important; padding: 0 var(--pad) 90px !important; box-sizing: border-box; } main .dk-main .dk-main { padding: 0 !important; }
   main :is(.ab-wrap, .sp-wrap, .sh-wrap):not(.nt-has) { max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; padding-left: 0 !important; padding-right: 0 !important; } main .ab-wrap > p, main .ab-wrap :is(.lede, .note) { max-width: 44em; } .sh-wrap { overflow: visible !important; }
+  @media (min-width: 761px) { body:has(.nt-fam) .nt-has { padding-top: calc(var(--bar) + 122px) !important; } }
   .nt-has + .dk-sec, .nt-has + section { padding-top: 30px !important; } figure.s-figx, .s-fig:has(> figure.s-figx) { display: none !important; }
 
   body:not([data-door="map"], [data-door="analyse"], [data-door="build"]) .dk-main [style*="--c"] { --c: var(--red) !important; }   /* colours that only decorate */

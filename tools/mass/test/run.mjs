@@ -27,6 +27,7 @@ ok('votes move it', (await call('feed')).items.map((x) => x.id).join() === [P.on
 r = await call('vote', { id: P.one, v: 1 }, b); ok('twice counts once', r.up === 2, r); r = await call('vote', { id: P.one, v: -1 }, b); ok('changed mind', r.up === 1 && r.down === 1, r); r = await call('vote', { id: P.one, v: 0 }, b); ok('taken back', r.up === 1 && r.down === 0, r);
 ok('remembers my vote', (await call('feed', null, c)).items.find((x) => x.id === P.one).v === 1); ok('never says who voted', !JSON.stringify(await call('post?id=' + P.one)).includes('"v"'));
 for (let i = 0; i < 6; i++) { const t = await join_('down' + i, null, '2.2.2.2'); await call('vote', { id: P.three, v: -1 }, t); }
+{ const x = (await call('feed?sort=split')).items; ok('argued over needs votes both ways', x.every((o) => Math.min(o.up, o.down) > 1)); }
 ok('sinks at five', !(await call('feed')).items.some((x) => x.id === P.three)); ok('and is under Sunk', (await call('feed?sort=sunk')).items[0].id === P.three);
 const q1 = (await call('reply', { par: P.one, body: 'Answer' }, b)).item, q2 = (await call('reply', { par: q1.id, body: 'Answer to it' }, c)).item; r = await call('post?id=' + P.one, null, a); ok('two answers, one inside the other', r.items.length === 2 && r.items[1].par === q1.id && r.post.n === 2, r);
 ok('told', (await call('hello', null, a)).me.unread === 2); ok('inbox', (await call('inbox', null, a)).inbox.length === 2); ok('read', (await call('hello', null, a)).me.unread === 0); ok('empty answer', (await call('reply', { par: P.one }, b)).error === 'empty');

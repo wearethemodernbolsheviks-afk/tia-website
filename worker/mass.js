@@ -92,15 +92,15 @@ export class Mass {
     });
   }
   feed(p, me) {
-    const sort = ['top', 'new', 'sunk'].includes(p.get('sort')) ? p.get('sort') : 'top', span = { day: DAY, week: 7 * DAY, month: 31 * DAY, ever: 0 }[p.get('span')] ?? 7 * DAY, topic = TOPICS.includes(p.get('topic')) ? p.get('topic') : '', page = Math.min(40, Math.max(0, p.get('page') | 0)), find = clean(p.get('q'), 40).replace(/[%_\\]/g, ' ').trim();
+    const sort = ['top', 'new', 'sunk', 'split'].includes(p.get('sort')) ? p.get('sort') : 'top', span = { day: DAY, week: 7 * DAY, month: 31 * DAY, ever: 0 }[p.get('span')] ?? 7 * DAY, topic = TOPICS.includes(p.get('topic')) ? p.get('topic') : '', page = Math.min(40, Math.max(0, p.get('page') | 0)), find = clean(p.get('q'), 40).replace(/[%_\\]/g, ' ').trim();
     const by = clean(p.get('by'), 30), key = [sort, span, topic, page, find, by].join('|'); let hit = this.memo.get(key);
     if (!hit || Date.now() - hit.at > 20000) {
       const w = ["i.st IN ('ok', 'off', 'flag')"], a = []; if (!by) w.push('i.par = 0'); else { const t = this.one('SELECT id FROM who WHERE name = ?', by); w.push('i.who = ?'); a.push(t ? t.id : -1); }
       if (topic) { w.push('i.topic = ?'); a.push(topic); }
       if (sort !== 'new' && !find && !by && span) { w.push('i.ts > ?'); a.push(Date.now() - span); }
       if (find) { w.push("i.st = 'ok' AND (i.title LIKE ? OR i.body LIKE ?)"); a.push(`%${find}%`, `%${find}%`); }
-      if (!find && !by) w.push(sort === 'sunk' ? 'i.up - i.down <= ' + SINK : sort === 'top' ? "i.up - i.down > " + SINK + " AND i.st = 'ok'" : "i.st = 'ok'");
-      const rows = this.q(`SELECT i.*, w.name, w.role FROM items i JOIN who w ON w.id = i.who WHERE ${w.join(' AND ')} ORDER BY ${sort === 'sunk' ? 'i.up - i.down ASC,' : sort === 'top' ? 'i.pin DESC, i.up - i.down DESC,' : ''} i.ts DESC LIMIT ${CAP.page + 1} OFFSET ${page * CAP.page}`, ...a);
+      if (!find && !by) w.push(sort === 'sunk' ? 'i.up - i.down <= ' + SINK : sort === 'top' || sort === 'split' ? "i.up - i.down > " + SINK + " AND i.st = 'ok'" + (sort === 'split' ? ' AND MIN(i.up, i.down) > 1' : '') : "i.st = 'ok'");
+      const rows = this.q(`SELECT i.*, w.name, w.role FROM items i JOIN who w ON w.id = i.who WHERE ${w.join(' AND ')} ORDER BY ${sort === 'sunk' ? 'i.up - i.down ASC,' : sort === 'top' ? 'i.pin DESC, i.up - i.down DESC,' : sort === 'split' ? 'MIN(i.up, i.down) DESC, i.up + i.down DESC,' : ''} i.ts DESC LIMIT ${CAP.page + 1} OFFSET ${page * CAP.page}`, ...a);
       hit = { at: Date.now(), rows }; if (this.memo.size > 200) this.memo.clear(); this.memo.set(key, hit);
     }
     return { items: this.shape(hit.rows.slice(0, CAP.page), me), more: hit.rows.length > CAP.page };

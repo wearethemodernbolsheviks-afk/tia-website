@@ -382,7 +382,7 @@
       var cv = $(id), c = cv.getContext('2d'), w = cv.clientWidth, hgt = cv.clientHeight;
       cv.width = w * dpr; cv.height = hgt * dpr; c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, hgt);
       var lo = opts.lo, hi = opts.hi;
-      if (lo == null || hi == null) { var mn = Infinity, mx = -Infinity; series.forEach(function (s) { s.d.forEach(function (y) { if (y < mn) mn = y; if (y > mx) mx = y; }); }); if (lo == null) lo = mn - (mx - mn) * 0.1; if (hi == null) hi = mx + (mx - mn) * 0.1 + 1e-9; }
+      if (lo == null || hi == null) { var mn = Infinity, mx = -Infinity; series.forEach(function (s) { s.d.forEach(function (y) { if (y < mn) mn = y; if (y > mx) mx = y; }); }); if (mn > mx) { mn = 0; mx = 1; } if (lo == null) lo = mn - (mx - mn) * 0.1; if (hi == null) hi = mx + (mx - mn) * 0.1 + 1e-9; }
       c.strokeStyle = '#1E1E1E'; c.lineWidth = 1; for (var g = 0; g <= 2; g++) { var yy = hgt * g / 2; c.beginPath(); c.moveTo(0, yy); c.lineTo(w, yy); c.stroke(); }
       if (opts.ref != null) { var yr = hgt - (opts.ref - lo) / (hi - lo) * hgt; c.strokeStyle = '#3A3A3A'; c.setLineDash([3, 3]); c.beginPath(); c.moveTo(0, yr); c.lineTo(w, yr); c.stroke(); c.setLineDash([]); }
       series.forEach(function (s) {
@@ -398,7 +398,7 @@
       var last = Hh[Hh.length - 1] || { sat: 1, cons: 1, wk: 100, L: 0, used: 0, p10: 1, p50: 1, p90: 1 };
       $('cy-c1t').innerHTML = '<span style="color:#7FD88A">wants met ' + (last.sat * 100).toFixed(1) + '%</span> · <span style="color:#FFF">goods ' + (last.cons * 100).toFixed(0) + '% of 2019</span> · <span style="color:#4DA3FF">week ' + last.wk.toFixed(0) + '%</span>';
       chart('cy-c2', [{ d: Hh.map(function (q) { return q.L / 1e9; }), c: '#6E6660' }, { d: Hh.map(function (q) { return q.used / 1e9; }), c: RED }], { fmt: function (y) { return y.toFixed(1) + 'bn'; } });
-      $('cy-c2t').textContent = 'Worked ' + bn(last.used) + ' of ' + bn(last.L) + ' available';
+      $('cy-c2t').textContent = !Hh.length ? 'Press Run and the weeks start to go by' : 'Worked ' + bn(last.used) + ' of ' + bn(last.L) + ' available';
       chart('cy-c3', [{ d: Hh.map(function (q) { return q.p90; }), c: '#5A3A3A', w: 1 }, { d: Hh.map(function (q) { return q.p10; }), c: '#5A3A3A', w: 1 }, { d: Hh.map(function (q) { return q.p50; }), c: '#FF9F43' }], { lo: 0.4, hi: 2.2, ref: 1, fmt: function (y) { return y.toFixed(1) + '×'; } });
       $('cy-c3t').textContent = 'Middle good ' + last.p50.toFixed(2) + '×; 80% between ' + last.p10.toFixed(2) + ' and ' + last.p90.toFixed(2);
       var G = S.goods[S.sel], gh = G.hist;
@@ -428,11 +428,11 @@
       var top = (ag.basket || []).slice().sort(function (a, b) { return b[1] - a[1]; }).slice(0, 6);
       var ded = ag.work ? ag.hrs * (P.week / 100) * S.hoursScale * S.labourShock * (1 - S.rhoV) : 0;
       $('cy-hh').innerHTML = '<h3>Person ' + (S.hhSel + 1) + ' of 3,000 · ' + (ag.work ? 'works' : 'does not work for pay') + '</h3><div class="cy-kv">' +
-        (ag.work ? '<span>Hours worked this week</span><b>' + (ag.hrs * (P.week / 100) * S.hoursScale * S.labourShock).toFixed(1) + '</b><span>Kept back for common funds</span><b>' + ded.toFixed(1) + ' h</b><span>Credited in vouchers</span><b>' + ag.inc.toFixed(1) + ' h</b>'
+        (ag.work ? '<span>Hours worked this week</span><b>' + (ag.hrs * (P.week / 100) * S.hoursScale * S.labourShock).toFixed(1) + '</b><span>Kept back for common funds</span><b>' + (ded || 0).toFixed(1) + ' h</b><span>Credited in vouchers</span><b>' + ag.inc.toFixed(1) + ' h</b>'
           : '<span>Allowance from the common fund</span><b>' + ag.inc.toFixed(1) + ' h</b>') +
         '<span>Spent this week</span><b>' + ag.spent.toFixed(1) + ' h</b><span>Unspent, kept (earns nothing)</span><b>' + Math.max(0, ag.bal).toFixed(1) + ' h</b></div>' +
         '<h3>What they got</h3><div class="cy-kv">' + top.map(function (b) { return '<span>' + esc(D.names[b[0]]) + '</span><b>' + b[1].toFixed(1) + ' h</b>'; }).join('') + '</div>' +
-        '<p style="font-size:13px;color:#9A9089">Every hour worked is credited at ' + (S.rhoV * 100).toFixed(0) + ' minutes of goods per hour, the same for everyone. The rest builds and runs what everyone shares: what Marx called the deductions.</p>' +
+        (!(S.rhoV >= 0) ? '<p style="font-size:13px;color:#9A9089">Nobody has worked yet. Press Run.</p>' : '<p style="font-size:13px;color:#9A9089">Every hour worked is credited at ' + (S.rhoV * 100).toFixed(0) + ' minutes of goods per hour, the same for everyone. The rest builds and runs what everyone shares: what Marx called the deductions.</p>') +
         '<button type="button" class="cy-btn" id="cy-hhn">Another person</button>';
       var nb = $('cy-hhn'); if (nb) nb.onclick = function () { S.hhSel = Math.floor(Math.random() * NA); drawSide(); };
       // systems

@@ -54,6 +54,14 @@ export function apply(S, members, who, p, ts) {
     return [{ e: 'motion', id: p.id, k: p.k, a: p.a }];
   }
   if (p.t === 'vote') { const m = S.motions[p.m]; if (!m || m.st !== 'open' || (p.v !== 0 && p.v !== 1) || (m.k === 'remove' && m.a === who)) return null; m.votes[who] = p.v; return []; }
+  /* jobs and polls bind nobody, so they need no majority: anyone may add one, and only its writer may take it away */
+  if (p.t === 'job') { const J = S.jobs || (S.jobs = {}), x = typeof p.x === 'string' ? p.x.trim() : ''; if (!/^j[0-9a-f]{12}$/.test(p.id) || J[p.id] || !x || x.length > 200 || Object.keys(J).length >= 60) return null; J[p.id] = { x, by: who, ts, who: [], ok: '' }; return [{ e: 'job', id: p.id, a: x }]; }
+  if (p.t === 'take') { const j = (S.jobs || {})[p.j]; if (!j || j.ok) return null; j.who = j.who.filter((x) => x !== who); if (p.v === 1) j.who.push(who); return []; }
+  if (p.t === 'did') { const j = (S.jobs || {})[p.j]; if (!j || (p.v === 1) === !!j.ok) return null; j.ok = p.v === 1 ? who : ''; return p.v === 1 ? [{ e: 'did', id: p.j, a: j.x }] : []; }
+  if (p.t === 'nojob') { const j = (S.jobs || {})[p.j]; if (!j || (j.by !== who && !j.ok)) return null; delete S.jobs[p.j]; return []; }
+  if (p.t === 'poll') { const L = S.polls || (S.polls = {}), q = typeof p.q === 'string' ? p.q.trim() : '', o = Array.isArray(p.o) ? p.o.map((x) => (typeof x === 'string' ? x.trim().slice(0, 80) : '')).filter(Boolean) : []; if (!/^p[0-9a-f]{12}$/.test(p.id) || L[p.id] || !q || q.length > 200 || o.length < 2 || o.length > 12) return null; const old = Object.keys(L); if (old.length >= 20) delete L[old[0]]; L[p.id] = { q, o, by: who, ts, v: {} }; return [{ e: 'poll', id: p.id, a: q }]; }
+  if (p.t === 'suit') { const l = (S.polls || {})[p.p]; if (!l || !Array.isArray(p.v)) return null; l.v[who] = [...new Set(p.v)].filter((k) => Number.isInteger(k) && k >= 0 && k < l.o.length); return []; }
+  if (p.t === 'nopoll') { const l = (S.polls || {})[p.p]; if (!l || l.by !== who) return null; delete S.polls[p.p]; return []; }
   if (p.t === 'leave') { S.leaving[who] = 1; return [{ e: 'leaving' }]; }
   if (p.t === 'snap') { delete S.snap[p.f]; return []; }
   return null;

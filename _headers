@@ -4,6 +4,13 @@
   Referrer-Policy: no-referrer
   Cross-Origin-Opener-Policy: same-origin
   X-Content-Type-Options: nosniff
+  Permissions-Policy: camera=(), microphone=(self), geolocation=()
+/ballot/
+  Content-Security-Policy: frame-ancestors 'none'
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  Cross-Origin-Opener-Policy: same-origin
+  X-Content-Type-Options: nosniff
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 /mass/
   Content-Security-Policy: frame-ancestors 'none'

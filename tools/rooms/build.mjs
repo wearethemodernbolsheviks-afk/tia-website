@@ -9,7 +9,7 @@ const lic = '/* Council rooms, Technical Invariance Authority. MIT. Source: tool
 const h = (s, a) => createHash(a || 'sha256').update(s).digest('base64'), v = (s) => createHash('sha256').update(s).digest('hex').slice(0, 10);
 const theme = "try{var u=JSON.parse(localStorage.getItem('tia-ui')||'{}').theme;if(/^contrast$/.test(u))document.documentElement.setAttribute('data-theme',u)}catch(e){}";
 const page = (head, csp, relay, tail) => `<!doctype html>
-<html lang="en"${relay ? ` data-relay="${relay}"` : ''}><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; ${csp}; img-src data: blob: 'self'; connect-src 'self' https: wss: http://localhost:* ws://localhost:* http://127.0.0.1:* ws://127.0.0.1:*; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<html lang="en"${relay ? ` data-relay="${relay}"` : ''}><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; ${csp}; img-src data: blob: 'self'; media-src data: blob:; connect-src 'self' https: wss: http://localhost:* ws://localhost:* http://127.0.0.1:* ws://127.0.0.1:*; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="referrer" content="no-referrer"><title>Council rooms</title>
 <meta name="description" content="Encrypted group chat that nobody owns. No account needed, and the members vote on everything.">
 ${head}</head><body>

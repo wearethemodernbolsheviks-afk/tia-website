@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://invariancetech.info/</loc></url>
-  <url><loc>https://invariancetech.info/talk/</loc></url>
+  <url><loc>https://invariancetech.info/apps/</loc></url>
   <url><loc>https://invariancetech.info/mass/</loc></url>
   <url><loc>https://invariancetech.info/rooms/</loc></url>
+  <url><loc>https://invariancetech.info/ballot/</loc></url>
   <url><loc>https://invariancetech.info/archive/translation/</loc></url>
   <url><loc>https://invariancetech.info/archive/</loc></url>
   <url><loc>https://invariancetech.info/capital/</loc></url>
