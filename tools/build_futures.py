@@ -211,6 +211,8 @@ def index_page(B):
     cards = ''.join(f'<a class="fx-big" href="/futures/{p["slug"]}/"><img src="/assets/futures/{p["slug"]}.webp" alt="" loading="lazy">'
                     f'<span class="fx-n">{i:02d}</span><span class="fx-t"><small>{B.esc(p["kick"])}</small><b>{B.esc(p["title"])}</b><em>{B.esc(p["lede"])}</em></span></a>'
                     for i, p in enumerate(PROJECTS, 1))
+    cards = ('<a class="fx-big" href="/lights-out/"><img src="/assets/play/lights-card.png" alt="" loading="lazy"><span class="fx-n">00</span><span class="fx-t"><small>A game in nine chapters</small><b>Lights out</b>'
+             '<em>In 1986 a night assistant notices that a star has gone missing. It takes twelve hundred years and nine people to find out where it went.</em></span></a>') + cards
     html = f"""<div class="dk-main fx-page">
   <section class="dk-hero" style="padding-bottom: 28px">
     <p class="dk-kick">{B.dm()}Futures{B.dm()}</p>
