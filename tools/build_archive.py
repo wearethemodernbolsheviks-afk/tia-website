@@ -641,7 +641,7 @@ def parse(text, lang):
             run.append(items[i][1])
             i += 1
         nxt = items[i] if i < len(items) else None
-        prose_next = nxt is not None and (nxt[0] in ('p', 'q') and len(nxt[1]) >= 60 or isinstance(nxt[1], str) and nxt[1].startswith('_Dated '))
+        prose_next = nxt is not None and (nxt[0] in ('p', 'q') and len(nxt[1]) >= 60 or isinstance(nxt[1], str) and nxt[1].startswith('_Dated'))
         if not seen_prose and not prose_next:
             title_page.update(norm_cap(x) for x in run)
         if CONTENTS_RE.match(run[0].replace('_', '')):
@@ -4544,7 +4544,7 @@ def build_nm_redirects(d):
 def build_nm_person(p, prev_p, next_p, byslug):
     hosted = [w for w in p['works'] if w['kind'] == 'hosted']
     rows = '\n      '.join(work_row(w, byslug, me=p['slug']) for w in p['works'])
-    note = f'<p class="note"><b>COPYRIGHT</b>{esc(p["note"])}</p>' if p.get('note') else ''
+    note = f'<p class="note"><b>{"COPYRIGHT" if "opyright" in p["note"] else "NOTE"}</b>{esc(p["note"])}</p>' if p.get('note') else ''
     mia = (f'<p class="au-mia"><a href="{attr(p["mia"])}" target="_blank" rel="noopener">{esc(p["name"])} on marxists.org ↗</a></p>' if p.get('mia') else '')
     years = [year0(w['year']) for w in p['works']]
     links = [w for w in p['works'] if w['kind'] == 'link']

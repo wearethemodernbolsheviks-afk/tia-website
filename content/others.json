@@ -718,15 +718,8 @@
    "group": "NM-08",
    "role": "General Secretary of the Soviet Communist Party from 1922 and ruler of the USSR until his death in 1953; author of the doctrine of socialism in one country.",
    "mia": "https://www.marxists.org/reference/archive/stalin/index.htm",
-   "note": "The works marked as hosted are here in full, in the official English translations. The rest open on the Marxists Internet Archive.",
+   "note": "Everything here is hosted in full, in the official English translations where there is one.",
    "works": [
-    {
-     "id": "stalin-1938-short-course",
-     "title": "History of the Communist Party of the Soviet Union (Bolsheviks): Short Course",
-     "year": "1938",
-     "kind": "link",
-     "url": "https://www.marxists.org/reference/archive/stalin/works/1939/x01/index.htm"
-    },
     {
      "id": "stalin-1906-anarchism-socialism",
      "slug": "anarchism-or-socialism",
@@ -1076,8 +1069,310 @@
      "lang": "en",
      "whole": true,
      "edition": "Foreign Languages Publishing House, Moscow, 1952. Hosted with permission."
+    },
+    {
+     "id": "stalin-works-vol-01",
+     "slug": "works-volume-1",
+     "title": "Works, Volume 1",
+     "year": "1901–1906",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "J. V. Stalin, Works, volume 1. Foreign Languages Publishing House, Moscow, 1952–1955. Hosted with permission.",
+     "subtitle": "35 pieces, 1901–1906"
+    },
+    {
+     "id": "stalin-works-vol-02",
+     "slug": "works-volume-2",
+     "title": "Works, Volume 2",
+     "year": "1907–1913",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "J. V. Stalin, Works, volume 2. Foreign Languages Publishing House, Moscow, 1952–1955. Hosted with permission.",
+     "subtitle": "53 pieces, 1907–1913"
+    },
+    {
+     "id": "stalin-works-vol-03",
+     "slug": "works-volume-3",
+     "title": "Works, Volume 3",
+     "year": "1917",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "J. V. Stalin, Works, volume 3. Foreign Languages Publishing House, Moscow, 1952–1955. Hosted with permission.",
+     "subtitle": "80 pieces, 1917"
+    },
+    {
+     "id": "stalin-works-vol-04",
+     "slug": "works-volume-4",
+     "title": "Works, Volume 4",
+     "year": "1917–1920",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "J. V. Stalin, Works, volume 4. Foreign Languages Publishing House, Moscow, 1952–1955. Hosted with permission.",
+     "subtitle": "91 pieces, 1917–1920"
+    },
+    {
+     "id": "stalin-works-vol-05",
+     "slug": "works-volume-5",
+     "title": "Works, Volume 5",
+     "year": "1921–1923",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "J. V. Stalin, Works, volume 5. Foreign Languages Publishing House, Moscow, 1952–1955. Hosted with permission.",
+     "subtitle": "35 pieces, 1921–1923"
+    },
+    {
+     "id": "stalin-works-vol-06",
+     "slug": "works-volume-6",
+     "title": "Works, Volume 6",
+     "year": "1924",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "J. V. Stalin, Works, volume 6. Foreign Languages Publishing House, Moscow, 1952–1955. Hosted with permission.",
+     "subtitle": "31 pieces, 1924"
+    },
+    {
+     "id": "stalin-works-vol-07",
+     "slug": "works-volume-7",
+     "title": "Works, Volume 7",
+     "year": "1925",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "J. V. Stalin, Works, volume 7. Foreign Languages Publishing House, Moscow, 1952–1955. Hosted with permission.",
+     "subtitle": "33 pieces, 1925"
+    },
+    {
+     "id": "stalin-works-vol-08",
+     "slug": "works-volume-8",
+     "title": "Works, Volume 8",
+     "year": "1926",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "J. V. Stalin, Works, volume 8. Foreign Languages Publishing House, Moscow, 1952–1955. Hosted with permission.",
+     "subtitle": "25 pieces, 1926"
+    },
+    {
+     "id": "stalin-works-vol-09",
+     "slug": "works-volume-9",
+     "title": "Works, Volume 9",
+     "year": "1926–1927",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "J. V. Stalin, Works, volume 9. Foreign Languages Publishing House, Moscow, 1952–1955. Hosted with permission.",
+     "subtitle": "24 pieces, 1926–1927"
+    },
+    {
+     "id": "stalin-works-vol-10",
+     "slug": "works-volume-10",
+     "title": "Works, Volume 10",
+     "year": "1927",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "J. V. Stalin, Works, volume 10. Foreign Languages Publishing House, Moscow, 1952–1955. Hosted with permission.",
+     "subtitle": "14 pieces, 1927"
+    },
+    {
+     "id": "stalin-works-vol-11",
+     "slug": "works-volume-11",
+     "title": "Works, Volume 11",
+     "year": "1928–1929",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "J. V. Stalin, Works, volume 11. Foreign Languages Publishing House, Moscow, 1952–1955. Hosted with permission.",
+     "subtitle": "38 pieces, 1928–1929"
+    },
+    {
+     "id": "stalin-works-vol-12",
+     "slug": "works-volume-12",
+     "title": "Works, Volume 12",
+     "year": "1929–1930",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "J. V. Stalin, Works, volume 12. Foreign Languages Publishing House, Moscow, 1952–1955. Hosted with permission.",
+     "subtitle": "22 pieces, 1929–1930"
+    },
+    {
+     "id": "stalin-works-vol-13",
+     "slug": "works-volume-13",
+     "title": "Works, Volume 13",
+     "year": "1930–1934",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "J. V. Stalin, Works, volume 13. Foreign Languages Publishing House, Moscow, 1952–1955. Hosted with permission.",
+     "subtitle": "50 pieces, 1930–1934"
+    },
+    {
+     "id": "stalin-works-vol-14",
+     "slug": "works-volume-14",
+     "title": "Works, Volume 14",
+     "year": "1934–1939",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "J. V. Stalin, Works, volume 14. Red Star Press, London. The Moscow edition stopped at volume 13, after Stalin’s death. Hosted with permission.",
+     "subtitle": "36 pieces, 1934–1939"
+    },
+    {
+     "id": "stalin-works-vol-15",
+     "slug": "works-volume-15",
+     "title": "Works, Volume 15",
+     "year": "1941–1944",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "J. V. Stalin, Works, volume 15. Red Star Press, London. The Moscow edition stopped at volume 13, after Stalin’s death. Hosted with permission.",
+     "subtitle": "212 pieces, 1941–1944"
+    },
+    {
+     "id": "stalin-works-vol-16",
+     "slug": "works-volume-16",
+     "title": "Works, Volume 16",
+     "year": "1944–1952",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "J. V. Stalin, Works, volume 16. Red Star Press, London. The Moscow edition stopped at volume 13, after Stalin’s death. Hosted with permission.",
+     "subtitle": "143 pieces, 1944–1952"
+    },
+    {
+     "id": "stalin-1938-short-course",
+     "slug": "history-of-the-cpsu-b-short-course",
+     "title": "History of the Communist Party of the Soviet Union (Bolsheviks): Short Course",
+     "year": "1938",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "Edited by a commission of the Central Committee and authorised by it, 1938. English edition: International Publishers, New York, 1939. Hosted with permission."
     }
    ]
+  },
+  {
+   "slug": "ussr",
+   "works": [
+    {
+     "id": "ussr-1954-political-economy",
+     "slug": "political-economy-a-textbook",
+     "title": "Political Economy: A Textbook",
+     "year": "1954",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "Issued by the Institute of Economics of the Academy of Sciences of the USSR, Moscow, 1954. This is the second edition of 1955, in the English of Lawrence & Wishart, London, 1957. Hosted with permission.",
+     "subtitle": "The official textbook, ordered by Stalin and published after he died"
+    },
+    {
+     "id": "ussr-1903-programme",
+     "slug": "programme-of-the-rsdlp",
+     "title": "Programme of the Russian Social-Democratic Labour Party",
+     "year": "1903",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "Adopted at the Second Congress, 1903. Hosted with permission."
+    },
+    {
+     "id": "ussr-1919-programme",
+     "slug": "programme-of-the-russian-communist-party",
+     "title": "Programme of the Russian Communist Party (Bolsheviks)",
+     "year": "1919",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "Adopted at the Eighth Congress, 22 March 1919. Hosted with permission."
+    },
+    {
+     "id": "ussr-1918-constitution",
+     "slug": "constitution-of-1918",
+     "title": "Constitution of the Russian Soviet Federative Socialist Republic",
+     "year": "1918",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "Adopted on 10 July 1918. Hosted with permission."
+    },
+    {
+     "id": "ussr-1986-programme",
+     "slug": "programme-of-the-cpsu-1986",
+     "title": "Programme of the Communist Party of the Soviet Union, 1986",
+     "year": "1986",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "The new edition of the third programme, adopted at the 27th Congress, 1986. Hosted with permission."
+    },
+    {
+     "id": "ussr-1983-spirkin-dialectical-materialism",
+     "slug": "dialectical-materialism-spirkin",
+     "title": "Dialectical Materialism",
+     "year": "1983",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "By A. Spirkin. Progress Publishers, Moscow, 1983. Translated by Robert Daglish. Hosted with permission.",
+     "subtitle": "A university textbook by A. Spirkin"
+    },
+    {
+     "id": "ussr-1961-programme",
+     "slug": "programme-of-the-cpsu-1961",
+     "title": "Programme of the Communist Party of the Soviet Union, 1961",
+     "year": "1961",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "Adopted at the 22nd Congress, 31 October 1961. American edition of the official English text. Read from a scan by machine, so look at a printed copy before you quote it. Hosted with permission.",
+     "subtitle": "The one that promised communism by 1980"
+    },
+    {
+     "id": "ussr-1936-constitution",
+     "slug": "constitution-of-1936",
+     "title": "Constitution of the USSR, 1936",
+     "year": "1936",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "Adopted on 5 December 1936. English text printed in London, fifth impression, June 1942. Read from a scan by machine, so look at a printed copy before you quote it. Hosted with permission."
+    },
+    {
+     "id": "ussr-1977-constitution",
+     "slug": "constitution-of-1977",
+     "title": "Constitution of the USSR, 1977",
+     "year": "1977",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "Adopted on 7 October 1977. Novosti Press Agency, Moscow. Read from a scan by machine, so look at a printed copy before you quote it. Hosted with permission."
+    },
+    {
+     "id": "ussr-1962-history-cpsu",
+     "slug": "history-of-the-cpsu-1962",
+     "title": "History of the Communist Party of the Soviet Union",
+     "year": "1962",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "By B. N. Ponomaryov and others. Second, revised edition, translated from the Russian and edited by Andrew Rothstein and Clemens Dutt. Foreign Languages Publishing House, Moscow. Read from a scan by machine, so look at a printed copy before you quote it. Hosted with permission.",
+     "subtitle": "The book that replaced the Short Course after 1956"
+    }
+   ],
+   "name": "The Soviet Union",
+   "years": "1922 — 1991",
+   "place": "Moscow",
+   "group": "NM-08",
+   "role": "Party programmes, constitutions, the official histories and the textbooks: what the Soviet state and its party said Marxism was.",
+   "mia": "https://www.marxists.org/history/ussr/index.htm",
+   "note": "Hosted in full. The 1903 programme is from before the split between Bolsheviks and Mensheviks, and it’s here because the later ones replaced it."
   },
   {
    "slug": "hoxha",
@@ -1160,22 +1455,8 @@
    "group": "NM-09",
    "role": "Chairman of the Chinese Communist Party, who led it to power in 1949 and ruled the People's Republic of China until his death in 1976.",
    "mia": "https://www.marxists.org/reference/archive/mao/index.htm",
-   "note": "The works marked as hosted are here in full, in the Foreign Languages Press translations. The rest open on the Marxists Internet Archive.",
+   "note": "Everything here is hosted in full. The poems open on the Marxists Internet Archive.",
    "works": [
-    {
-     "id": "mao-1964-quotations",
-     "title": "Quotations from Chairman Mao Tse-tung",
-     "year": "1964",
-     "kind": "link",
-     "url": "https://www.marxists.org/reference/archive/mao/works/red-book/index.htm"
-    },
-    {
-     "id": "mao-selected-works",
-     "title": "Selected Works",
-     "year": "1926–1957",
-     "kind": "link",
-     "url": "https://www.marxists.org/reference/archive/mao/selected-works/index.htm"
-    },
     {
      "id": "mao-1926-analysis-of-the-classes-in-chinese-s",
      "slug": "analysis-of-the-classes-in-chinese-society",
@@ -1345,6 +1626,116 @@
      "lang": "en",
      "whole": true,
      "edition": "27 February 1957. Selected Works, Foreign Languages Press, Peking. Hosted with permission."
+    },
+    {
+     "id": "mao-selected-works-vol-01",
+     "slug": "selected-works-volume-1",
+     "title": "Selected Works, Volume 1",
+     "year": "1926–1937",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "Selected Works of Mao Tse-tung, volume 1. Foreign Languages Press, Peking, 1961–1965. Hosted with permission.",
+     "subtitle": "17 pieces, 1926–1937"
+    },
+    {
+     "id": "mao-selected-works-vol-02",
+     "slug": "selected-works-volume-2",
+     "title": "Selected Works, Volume 2",
+     "year": "1937–1941",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "Selected Works of Mao Tse-tung, volume 2. Foreign Languages Press, Peking, 1961–1965. Hosted with permission.",
+     "subtitle": "40 pieces, 1937–1941"
+    },
+    {
+     "id": "mao-selected-works-vol-03",
+     "slug": "selected-works-volume-3",
+     "title": "Selected Works, Volume 3",
+     "year": "1941–1945",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "Selected Works of Mao Tse-tung, volume 3. Foreign Languages Press, Peking, 1961–1965. Hosted with permission.",
+     "subtitle": "31 pieces, 1941–1945"
+    },
+    {
+     "id": "mao-selected-works-vol-04",
+     "slug": "selected-works-volume-4",
+     "title": "Selected Works, Volume 4",
+     "year": "1945–1949",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "Selected Works of Mao Tse-tung, volume 4. Foreign Languages Press, Peking, 1961–1965. Hosted with permission.",
+     "subtitle": "70 pieces, 1945–1949"
+    },
+    {
+     "id": "mao-selected-works-vol-05",
+     "slug": "selected-works-volume-5",
+     "title": "Selected Works, Volume 5",
+     "year": "1949–1957",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "Selected Works of Mao Tse-tung, volume 5. Foreign Languages Press, Peking, 1977. Hosted with permission.",
+     "subtitle": "70 pieces, 1949–1957"
+    },
+    {
+     "id": "mao-selected-works-vol-06",
+     "slug": "selected-works-volume-6",
+     "title": "Selected Works, Volume 6",
+     "year": "1917–1946",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "Selected Works of Mao Tse-tung, volume 6. Kranti Publications, Secunderabad, India. This volume isn’t part of the official Peking edition. Hosted with permission.",
+     "subtitle": "47 pieces, 1917–1946"
+    },
+    {
+     "id": "mao-selected-works-vol-07",
+     "slug": "selected-works-volume-7",
+     "title": "Selected Works, Volume 7",
+     "year": "1949–1957",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "Selected Works of Mao Tse-tung, volume 7. Kranti Publications, Secunderabad, India. This volume isn’t part of the official Peking edition. Hosted with permission.",
+     "subtitle": "44 pieces, 1949–1957"
+    },
+    {
+     "id": "mao-selected-works-vol-08",
+     "slug": "selected-works-volume-8",
+     "title": "Selected Works, Volume 8",
+     "year": "1958–1962",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "Selected Works of Mao Tse-tung, volume 8. Kranti Publications, Secunderabad, India. This volume isn’t part of the official Peking edition. Hosted with permission.",
+     "subtitle": "66 pieces, 1958–1962"
+    },
+    {
+     "id": "mao-selected-works-vol-09",
+     "slug": "selected-works-volume-9",
+     "title": "Selected Works, Volume 9",
+     "year": "1963–1971",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "Selected Works of Mao Tse-tung, volume 9. Kranti Publications, Secunderabad, India. This volume isn’t part of the official Peking edition. Hosted with permission.",
+     "subtitle": "87 pieces, 1963–1971"
+    },
+    {
+     "id": "mao-1964-quotations",
+     "slug": "quotations-from-chairman-mao-tse-tung",
+     "title": "Quotations from Chairman Mao Tse-tung",
+     "year": "1964",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "The Little Red Book. Foreign Languages Press, Peking, 1966. Hosted with permission.",
+     "subtitle": "The Little Red Book"
     }
    ]
   },
