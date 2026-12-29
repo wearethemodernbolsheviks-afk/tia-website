@@ -727,6 +727,9 @@ html[data-one]:root .nt-two em {
 html[data-one]:root .nt-small b {
   font-size: 16px;
 }
+html[data-one]:root .nt-years {
+  grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)) !important;
+}
 html[data-one]:root .nt-vols {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(58px, 1fr));

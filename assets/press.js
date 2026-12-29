@@ -14,6 +14,7 @@
   fetch(path).then(function (r) { return r.text(); }).then(function (h) {
     var doc = new DOMParser().parseFromString(h, 'text/html');
     try { meta = JSON.parse(doc.getElementById('rd-meta').textContent); } catch (e) { meta = { title: doc.title, by: '', url: path }; }
+    meta.held = /Hosted with permission/.test(doc.body.textContent);
     var art = doc.querySelector('article.text');
     blocks = Array.prototype.filter.call(art ? art.children : [], function (b) { return /^(P|H2|H3|BLOCKQUOTE|PRE)$/.test(b.tagName) && b.textContent.trim(); })
       .map(function (b) { b.querySelectorAll('a.pl, sup, .fn-ref').forEach(function (x) { x.remove(); }); return { tag: b.tagName.toLowerCase(), html: b.innerHTML, text: b.textContent }; });
@@ -64,10 +65,10 @@
   function cover(fs, sub) {
     var p = newPage(fs); p.classList.add('ps-cover'); p.innerHTML = '<div><div class="k">TECHNICAL INVARIANCE AUTHORITY · ' + esc(String(meta.year || '')) + '</div><h1>' + esc(meta.title) + '</h1>' +
       (sub ? '<div class="by" style="color:#FF2A2A;margin-bottom:3mm">' + esc(sub) + '</div>' : '') + '<div class="by">' + esc(meta.by || '') + '</div><div class="bar"></div></div>' +
-      '<div class="foot"><span>The full text, free:<br>invariancetech.info' + esc(meta.url || path) + '<br><br>Public domain. Copy it, print it, pass it on.</span>' + qrSvg('https://invariancetech.info' + (meta.url || path)) + '</div>';
+      '<div class="foot"><span>The full text, free:<br>invariancetech.info' + esc(meta.url || path) + (meta.held ? '' : '<br><br>Public domain. Copy it, print it, pass it on.') + '</span>' + qrSvg('https://invariancetech.info' + (meta.url || path)) + '</div>';
     return p;
   }
-  function back(fs) { var p = newPage(fs); p.classList.add('ps-back'); p.innerHTML = '<div>Printed from the open archive of world Marxism at invariancetech.info. The texts there are in the public domain or under free licences: read them, listen to them, download them, and make more of these.</div>'; return p; }
+  function back(fs) { var p = newPage(fs); p.classList.add('ps-back'); p.innerHTML = '<div>Printed from the open archive of world Marxism at invariancetech.info. The texts there are free to read. Most are in the public domain, and the rest are hosted with permission.</div>'; return p; }
   function blank(fs) { return newPage(fs); }
 
   $('ps-go').addEventListener('click', function () {

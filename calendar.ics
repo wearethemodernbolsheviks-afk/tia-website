@@ -14,9 +14,9 @@ DTEND;VALUE=DATE:20000102
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1903: Moscow Zubatovists in St. Petersburg (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1903/jan/01.htm
-DESCRIPTION:Moscow Zubatovists in St. Petersburg\, V. I. Lenin\, 1903. https://www
- .marxists.org/archive/lenin/works/1903/jan/01.htm
+URL:/archive/lenin/writings-1903/#p104
+DESCRIPTION:Moscow Zubatovists in St. Petersburg\, V. I. Lenin\, 1903. /archive/le
+ nin/writings-1903/#p104
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0102@invariancetech.info
@@ -26,9 +26,9 @@ DTEND;VALUE=DATE:20000103
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1911: Judas Trotsky's Blush of Shame (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1911/jan/02.htm
-DESCRIPTION:Judas Trotsky's Blush of Shame\, V. I. Lenin\, 1911. https://www.marxi
- sts.org/archive/lenin/works/1911/jan/02.htm
+URL:/archive/lenin/writings-1911/#p2
+DESCRIPTION:Judas Trotsky's Blush of Shame\, V. I. Lenin\, 1911. /archive/lenin/wr
+ itings-1911/#p2
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0103@invariancetech.info
@@ -38,9 +38,9 @@ DTEND;VALUE=DATE:20000104
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1913: The Development of Workers' Choirs in Germany (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1913/jan/03.htm
-DESCRIPTION:The Development of Workers' Choirs in Germany\, V. I. Lenin\, 1913. ht
- tps://www.marxists.org/archive/lenin/works/1913/jan/03.htm
+URL:/archive/lenin/writings-1913-1/#p100
+DESCRIPTION:The Development of Workers' Choirs in Germany\, V. I. Lenin\, 1913. /a
+ rchive/lenin/writings-1913-1/#p100
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0104@invariancetech.info
@@ -50,9 +50,9 @@ DTEND;VALUE=DATE:20000105
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1905: The Autocracy and the Proletariat (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1905/jan/04.htm
-DESCRIPTION:The Autocracy and the Proletariat\, V. I. Lenin\, 1905. https://www.ma
- rxists.org/archive/lenin/works/1905/jan/04.htm
+URL:/archive/lenin/writings-1905-1/#p17
+DESCRIPTION:The Autocracy and the Proletariat\, V. I. Lenin\, 1905. /archive/lenin
+ /writings-1905-1/#p17
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0105@invariancetech.info
@@ -63,10 +63,10 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1918: Declaration of the R.S.D.L.P. (Bolsheviks) Group at the Constitu
  ent Assembly Meeting (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1918/jan/05.htm
+URL:/archive/lenin/writings-1918-1/#p64
 DESCRIPTION:Declaration of the R.S.D.L.P. (Bolsheviks) Group at the Constituent As
- sembly Meeting\, V. I. Lenin\, 1918. https://www.marxists.org/archive/
- lenin/works/1918/jan/05.htm
+ sembly Meeting\, V. I. Lenin\, 1918. /archive/lenin/writings-1918-1/#p
+ 64
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0106@invariancetech.info
@@ -77,10 +77,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1907: Report on Electoral Agreements in Elections for the Second Duma 
  (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1907/jan/06.htm
+URL:/archive/lenin/writings-1907-1/#p2
 DESCRIPTION:Report on Electoral Agreements in Elections for the Second Duma\, V. I
- . Lenin\, 1907. https://www.marxists.org/archive/lenin/works/1907/jan/
- 06.htm
+ . Lenin\, 1907. /archive/lenin/writings-1907-1/#p2
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0107@invariancetech.info
@@ -90,9 +89,9 @@ DTEND;VALUE=DATE:20000108
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1907: Plekhanov and Vasilyev (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1907/jan/07.htm
-DESCRIPTION:Plekhanov and Vasilyev\, V. I. Lenin\, 1907. https://www.marxists.org/
- archive/lenin/works/1907/jan/07.htm
+URL:/archive/lenin/writings-1907-1/#p5
+DESCRIPTION:Plekhanov and Vasilyev\, V. I. Lenin\, 1907. /archive/lenin/writings-1
+ 907-1/#p5
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0108@invariancetech.info
@@ -103,10 +102,10 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1918: Afterword to the Theses on the Question of the Immediate Conclus
  ion of a Separate and Annexationist Peace (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1918/jan/08.htm
+URL:/archive/lenin/writings-1918-1/#p185
 DESCRIPTION:Afterword to the Theses on the Question of the Immediate Conclusion of
-  a Separate and Annexationist Peace\, V. I. Lenin\, 1918. https://www.
- marxists.org/archive/lenin/works/1918/jan/08.htm
+  a Separate and Annexationist Peace\, V. I. Lenin\, 1918. /archive/len
+ in/writings-1918-1/#p185
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0109@invariancetech.info
@@ -117,9 +116,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1905: Plan for an Article "1895 and 1905 (Short Parallel)" (V. I. Leni
  n)
-URL:https://www.marxists.org/archive/lenin/works/1905/jan/09.htm
+URL:/archive/lenin/writings-1905-1/#p95
 DESCRIPTION:Plan for an Article "1895 and 1905 (Short Parallel)"\, V. I. Lenin\, 1
- 905. https://www.marxists.org/archive/lenin/works/1905/jan/09.htm
+ 905. /archive/lenin/writings-1905-1/#p95
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0110@invariancetech.info
@@ -154,10 +153,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1913: The Development of Revolutionary Strikes and Street Demonstratio
  ns (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1913/jan/12.htm
+URL:/archive/lenin/writings-1913-1/#p189
 DESCRIPTION:The Development of Revolutionary Strikes and Street Demonstrations\, V
- . I. Lenin\, 1913. https://www.marxists.org/archive/lenin/works/1913/j
- an/12.htm
+ . I. Lenin\, 1913. /archive/lenin/writings-1913-1/#p189
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0113@invariancetech.info
@@ -167,9 +165,9 @@ DTEND;VALUE=DATE:20000114
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1911: The Career of a Russian Terrorist (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1911/jan/13.htm
-DESCRIPTION:The Career of a Russian Terrorist\, V. I. Lenin\, 1911. https://www.ma
- rxists.org/archive/lenin/works/1911/jan/13.htm
+URL:/archive/lenin/writings-1911/#p44
+DESCRIPTION:The Career of a Russian Terrorist\, V. I. Lenin\, 1911. /archive/lenin
+ /writings-1911/#p44
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0114@invariancetech.info
@@ -179,9 +177,9 @@ DTEND;VALUE=DATE:20000115
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1905: The Fall of Port Arthur (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1905/jan/14.htm
-DESCRIPTION:The Fall of Port Arthur\, V. I. Lenin\, 1905. https://www.marxists.org
- /archive/lenin/works/1905/jan/14.htm
+URL:/archive/lenin/writings-1905-1/#p131
+DESCRIPTION:The Fall of Port Arthur\, V. I. Lenin\, 1905. /archive/lenin/writings-
+ 1905-1/#p131
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0115@invariancetech.info
@@ -218,9 +216,9 @@ DTEND;VALUE=DATE:20000118
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1901: For the Draft Agreement with Struve (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1901/jan/17.htm
-DESCRIPTION:For the Draft Agreement with Struve\, V. I. Lenin\, 1901. https://www.
- marxists.org/archive/lenin/works/1901/jan/17.htm
+URL:/archive/lenin/writings-1901/#p38
+DESCRIPTION:For the Draft Agreement with Struve\, V. I. Lenin\, 1901. /archive/len
+ in/writings-1901/#p38
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0118@invariancetech.info
@@ -230,9 +228,9 @@ DTEND;VALUE=DATE:20000119
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1905: A Letter to the Zurich Group of Bolsheviks (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1905/jan/18.htm
-DESCRIPTION:A Letter to the Zurich Group of Bolsheviks\, V. I. Lenin\, 1905. https
- ://www.marxists.org/archive/lenin/works/1905/jan/18.htm
+URL:/archive/lenin/writings-1905-1/#p166
+DESCRIPTION:A Letter to the Zurich Group of Bolsheviks\, V. I. Lenin\, 1905. /arch
+ ive/lenin/writings-1905-1/#p166
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0119@invariancetech.info
@@ -243,10 +241,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1905: A Letter to Y. D. Stasova and to the Other Comrades in Prison in
   Moscow (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1905/jan/19.htm
+URL:/archive/lenin/writings-1905-1/#p183
 DESCRIPTION:A Letter to Y. D. Stasova and to the Other Comrades in Prison in Mosco
- w\, V. I. Lenin\, 1905. https://www.marxists.org/archive/lenin/works/1
- 905/jan/19.htm
+ w\, V. I. Lenin\, 1905. /archive/lenin/writings-1905-1/#p183
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0120@invariancetech.info
@@ -257,10 +254,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1907: The St. Petersburg Elections and the Hypocrisy of the Thirty-One
   Mensheviks (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1907/jan/20.htm
+URL:/archive/lenin/writings-1907-1/#p34
 DESCRIPTION:The St. Petersburg Elections and the Hypocrisy of the Thirty-One Mensh
- eviks\, V. I. Lenin\, 1907. https://www.marxists.org/archive/lenin/wor
- ks/1907/jan/20.htm
+ eviks\, V. I. Lenin\, 1907. /archive/lenin/writings-1907-1/#p34
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0121@invariancetech.info
@@ -271,9 +267,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1907: The Social-Democratic Election Campaign in St. Petersburg (V. I.
   Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1907/jan/21.htm
+URL:/archive/lenin/writings-1907-1/#p105
 DESCRIPTION:The Social-Democratic Election Campaign in St. Petersburg\, V. I. Leni
- n\, 1907. https://www.marxists.org/archive/lenin/works/1907/jan/21.htm
+ n\, 1907. /archive/lenin/writings-1907-1/#p105
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0122@invariancetech.info
@@ -297,9 +293,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1918: Speech to Propagandists on Their Way to the Provinces (V. I. Len
  in)
-URL:https://www.marxists.org/archive/lenin/works/1918/jan/23.htm
+URL:/archive/lenin/writings-1918-1/#p452
 DESCRIPTION:Speech to Propagandists on Their Way to the Provinces\, V. I. Lenin\, 
- 1918. https://www.marxists.org/archive/lenin/works/1918/jan/23.htm
+ 1918. /archive/lenin/writings-1918-1/#p452
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0124@invariancetech.info
@@ -308,10 +304,10 @@ DTSTART;VALUE=DATE:20000124
 DTEND;VALUE=DATE:20000125
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
-SUMMARY:1905: Working-Class and Bourgeois Democracy (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1905/jan/24.htm
-DESCRIPTION:Working-Class and Bourgeois Democracy\, V. I. Lenin\, 1905. https://ww
- w.marxists.org/archive/lenin/works/1905/jan/24.htm
+SUMMARY:1905: From Narodism to Marxism (V. I. Lenin)
+URL:/archive/lenin/writings-1905-1/#p199
+DESCRIPTION:From Narodism to Marxism\, V. I. Lenin\, 1905. /archive/lenin/writings
+ -1905-1/#p199
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0125@invariancetech.info
@@ -321,9 +317,9 @@ DTEND;VALUE=DATE:20000126
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1905: The Beginning of the Revolution in Russia (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1905/jan/25.htm
-DESCRIPTION:The Beginning of the Revolution in Russia\, V. I. Lenin\, 1905. https:
- //www.marxists.org/archive/lenin/works/1905/jan/25.htm
+URL:/archive/lenin/writings-1905-1/#p234
+DESCRIPTION:The Beginning of the Revolution in Russia\, V. I. Lenin\, 1905. /archi
+ ve/lenin/writings-1905-1/#p234
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0126@invariancetech.info
@@ -334,10 +330,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1914: The Fourth Social-Democratic Congress of the Latvian Territory (
  V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1914/jan/26.htm
+URL:/archive/lenin/writings-1914-1/#p191
 DESCRIPTION:The Fourth Social-Democratic Congress of the Latvian Territory\, V. I.
-  Lenin\, 1914. https://www.marxists.org/archive/lenin/works/1914/jan/2
- 6.htm
+  Lenin\, 1914. /archive/lenin/writings-1914-1/#p191
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0127@invariancetech.info
@@ -348,10 +343,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1911: Plan for a Lecture in a Course on "Fundamentals of Political Eco
  nomy" (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1911/jan/27.htm
+URL:/archive/lenin/writings-1911/#p98
 DESCRIPTION:Plan for a Lecture in a Course on "Fundamentals of Political Economy"\
- , V. I. Lenin\, 1911. https://www.marxists.org/archive/lenin/works/191
- 1/jan/27.htm
+ , V. I. Lenin\, 1911. /archive/lenin/writings-1911/#p98
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0128@invariancetech.info
@@ -361,9 +355,8 @@ DTEND;VALUE=DATE:20000129
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1909: On the Road (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1909/jan/28.htm
-DESCRIPTION:On the Road\, V. I. Lenin\, 1909. https://www.marxists.org/archive/len
- in/works/1909/jan/28.htm
+URL:/archive/lenin/writings-1909/#p46
+DESCRIPTION:On the Road\, V. I. Lenin\, 1909. /archive/lenin/writings-1909/#p46
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0129@invariancetech.info
@@ -387,9 +380,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1907: The Elections in the Worker Curia in St. Petersburg (V. I. Lenin
  )
-URL:https://www.marxists.org/archive/lenin/works/1907/jan/30.htm
+URL:/archive/lenin/writings-1907-1/#p298
 DESCRIPTION:The Elections in the Worker Curia in St. Petersburg\, V. I. Lenin\, 19
- 07. https://www.marxists.org/archive/lenin/works/1907/jan/30.htm
+ 07. /archive/lenin/writings-1907-1/#p298
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0131@invariancetech.info
@@ -413,9 +406,9 @@ DTEND;VALUE=DATE:20000202
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1902: Political Agitation and "The Class Point of View" (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1902/feb/01.htm
+URL:/archive/lenin/writings-1902/#p27
 DESCRIPTION:Political Agitation and "The Class Point of View"\, V. I. Lenin\, 1902
- . https://www.marxists.org/archive/lenin/works/1902/feb/01.htm
+ . /archive/lenin/writings-1902/#p27
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0202@invariancetech.info
@@ -424,10 +417,12 @@ DTSTART;VALUE=DATE:20000202
 DTEND;VALUE=DATE:20000203
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
-SUMMARY:1913: A Word About Strikes (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1913/feb/02.htm
-DESCRIPTION:A Word About Strikes\, V. I. Lenin\, 1913. https://www.marxists.org/ar
- chive/lenin/works/1913/feb/02.htm
+SUMMARY:1919: Measures Governing the Transition from Bourgeois-Co-Operative to
+  Proletarian-Communist Supply and Distribution (V. I. Lenin)
+URL:/archive/lenin/writings-1919-1/#p416
+DESCRIPTION:Measures Governing the Transition from Bourgeois-Co-Operative to Prole
+ tarian-Communist Supply and Distribution\, V. I. Lenin\, 1919. /archiv
+ e/lenin/writings-1919-1/#p416
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0203@invariancetech.info
@@ -437,9 +432,9 @@ DTEND;VALUE=DATE:20000204
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1904: To the Russian Proletariat (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1904/feb/03.htm
-DESCRIPTION:To the Russian Proletariat\, V. I. Lenin\, 1904. https://www.marxists.
- org/archive/lenin/works/1904/feb/03.htm
+URL:/archive/lenin/writings-1904/#p187
+DESCRIPTION:To the Russian Proletariat\, V. I. Lenin\, 1904. /archive/lenin/writin
+ gs-1904/#p187
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0204@invariancetech.info
@@ -450,9 +445,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1907: How to Vote in the St. Petersburg Elections (February 4) (V. I. 
  Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1907/feb/04.htm
+URL:/archive/lenin/writings-1907-1/#p365
 DESCRIPTION:How to Vote in the St. Petersburg Elections (February 4)\, V. I. Lenin
- \, 1907. https://www.marxists.org/archive/lenin/works/1907/feb/04.htm
+ \, 1907. /archive/lenin/writings-1907-1/#p365
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0205@invariancetech.info
@@ -463,10 +458,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1907: Preface to the Russian Translation of Karl Marx's Letters to Dr.
   Kugelmann (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1907/feb/05.htm
+URL:/archive/lenin/writings-1907-1/#p437
 DESCRIPTION:Preface to the Russian Translation of Karl Marx's Letters to Dr. Kugel
- mann\, V. I. Lenin\, 1907. https://www.marxists.org/archive/lenin/work
- s/1907/feb/05.htm
+ mann\, V. I. Lenin\, 1907. /archive/lenin/writings-1907-1/#p437
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0206@invariancetech.info
@@ -476,9 +470,9 @@ DTEND;VALUE=DATE:20000207
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1913: The British Labour Party Conference (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1913/feb/06.htm
-DESCRIPTION:The British Labour Party Conference\, V. I. Lenin\, 1913. https://www.
- marxists.org/archive/lenin/works/1913/feb/06.htm
+URL:/archive/lenin/writings-1913-1/#p639
+DESCRIPTION:The British Labour Party Conference\, V. I. Lenin\, 1913. /archive/len
+ in/writings-1913-1/#p639
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0207@invariancetech.info
@@ -488,9 +482,9 @@ DTEND;VALUE=DATE:20000208
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1905: Trepov in the Saddle (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1905/feb/07.htm
-DESCRIPTION:Trepov in the Saddle\, V. I. Lenin\, 1905. https://www.marxists.org/ar
- chive/lenin/works/1905/feb/07.htm
+URL:/archive/lenin/writings-1905-1/#p380
+DESCRIPTION:Trepov in the Saddle\, V. I. Lenin\, 1905. /archive/lenin/writings-190
+ 5-1/#p380
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0208@invariancetech.info
@@ -500,9 +494,9 @@ DTEND;VALUE=DATE:20000209
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1911: The Fiftieth Anniversary of the Fall of Serfdom (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1911/feb/08.htm
+URL:/archive/lenin/writings-1911/#p215
 DESCRIPTION:The Fiftieth Anniversary of the Fall of Serfdom\, V. I. Lenin\, 1911. 
- https://www.marxists.org/archive/lenin/works/1911/feb/08.htm
+ /archive/lenin/writings-1911/#p215
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0209@invariancetech.info
@@ -512,9 +506,9 @@ DTEND;VALUE=DATE:20000210
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1913: An Increasing Discrepancy (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1913/feb/09.htm
-DESCRIPTION:An Increasing Discrepancy\, V. I. Lenin\, 1913. https://www.marxists.o
- rg/archive/lenin/works/1913/feb/09.htm
+URL:/archive/lenin/writings-1913-1/#p651
+DESCRIPTION:An Increasing Discrepancy\, V. I. Lenin\, 1913. /archive/lenin/writing
+ s-1913-1/#p651
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0210@invariancetech.info
@@ -524,9 +518,9 @@ DTEND;VALUE=DATE:20000211
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1916: The Tasks of the Opposition in France (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1916/feb/10.htm
-DESCRIPTION:The Tasks of the Opposition in France\, V. I. Lenin\, 1916. https://ww
- w.marxists.org/archive/lenin/works/1916/feb/10.htm
+URL:/archive/lenin/writings-1916-1/#p219
+DESCRIPTION:The Tasks of the Opposition in France\, V. I. Lenin\, 1916. /archive/l
+ enin/writings-1916-1/#p219
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0211@invariancetech.info
@@ -562,9 +556,8 @@ DTEND;VALUE=DATE:20000214
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1910: Towards Unity (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1910/feb/13.htm
-DESCRIPTION:Towards Unity\, V. I. Lenin\, 1910. https://www.marxists.org/archive/l
- enin/works/1910/feb/13.htm
+URL:/archive/lenin/writings-1910/#p67
+DESCRIPTION:Towards Unity\, V. I. Lenin\, 1910. /archive/lenin/writings-1910/#p67
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0214@invariancetech.info
@@ -574,9 +567,8 @@ DTEND;VALUE=DATE:20000215
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1905: Two Tactics (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1905/feb/14.htm
-DESCRIPTION:Two Tactics\, V. I. Lenin\, 1905. https://www.marxists.org/archive/len
- in/works/1905/feb/14.htm
+URL:/archive/lenin/writings-1905-1/#p422
+DESCRIPTION:Two Tactics\, V. I. Lenin\, 1905. /archive/lenin/writings-1905-1/#p422
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0215@invariancetech.info
@@ -586,9 +578,9 @@ DTEND;VALUE=DATE:20000216
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1902: Signs of Bankruptcy (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1902/feb/15.htm
-DESCRIPTION:Signs of Bankruptcy\, V. I. Lenin\, 1902. https://www.marxists.org/arc
- hive/lenin/works/1902/feb/15.htm
+URL:/archive/lenin/writings-1902/#p62
+DESCRIPTION:Signs of Bankruptcy\, V. I. Lenin\, 1902. /archive/lenin/writings-1902
+ /#p62
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0216@invariancetech.info
@@ -598,9 +590,9 @@ DTEND;VALUE=DATE:20000217
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1913: The Question of Unity (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1913/feb/16.htm
-DESCRIPTION:The Question of Unity\, V. I. Lenin\, 1913. https://www.marxists.org/a
- rchive/lenin/works/1913/feb/16.htm
+URL:/archive/lenin/writings-1913-1/#p820
+DESCRIPTION:The Question of Unity\, V. I. Lenin\, 1913. /archive/lenin/writings-19
+ 13-1/#p820
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0217@invariancetech.info
@@ -634,9 +626,9 @@ DTEND;VALUE=DATE:20000220
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1908: The New Agrarian Policy (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1908/feb/19.htm
-DESCRIPTION:The New Agrarian Policy\, V. I. Lenin\, 1908. https://www.marxists.org
- /archive/lenin/works/1908/feb/19.htm
+URL:/archive/lenin/writings-1908/#p252
+DESCRIPTION:The New Agrarian Policy\, V. I. Lenin\, 1908. /archive/lenin/writings-
+ 1908/#p252
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0220@invariancetech.info
@@ -683,11 +675,10 @@ DTSTART;VALUE=DATE:20000223
 DTEND;VALUE=DATE:20000224
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
-SUMMARY:1907: What the Splitters Have to Say About the Coming Split (V. I. Len
- in)
-URL:https://www.marxists.org/archive/lenin/works/1907/feb/23.htm
-DESCRIPTION:What the Splitters Have to Say About the Coming Split\, V. I. Lenin\, 
- 1907. https://www.marxists.org/archive/lenin/works/1907/feb/23.htm
+SUMMARY:1907: On the Tactics of Opportunism (V. I. Lenin)
+URL:/archive/lenin/writings-1907-1/#p757
+DESCRIPTION:On the Tactics of Opportunism\, V. I. Lenin\, 1907. /archive/lenin/wri
+ tings-1907-1/#p757
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0224@invariancetech.info
@@ -727,9 +718,9 @@ DTEND;VALUE=DATE:20000227
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1908: Political Notes (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1908/feb/26.htm
-DESCRIPTION:Political Notes\, V. I. Lenin\, 1908. https://www.marxists.org/archive
- /lenin/works/1908/feb/26.htm
+URL:/archive/lenin/writings-1908/#p341
+DESCRIPTION:Political Notes\, V. I. Lenin\, 1908. /archive/lenin/writings-1908/#p3
+ 41
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0227@invariancetech.info
@@ -751,9 +742,9 @@ DTEND;VALUE=DATE:20000229
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1905: The Convening of the Third Party Congress (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1905/feb/28.htm
-DESCRIPTION:The Convening of the Third Party Congress\, V. I. Lenin\, 1905. https:
- //www.marxists.org/archive/lenin/works/1905/feb/28.htm
+URL:/archive/lenin/writings-1905-1/#p507
+DESCRIPTION:The Convening of the Third Party Congress\, V. I. Lenin\, 1905. /archi
+ ve/lenin/writings-1905-1/#p507
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0301@invariancetech.info
@@ -763,9 +754,9 @@ DTEND;VALUE=DATE:20000302
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1903: The Autocracy is Wavering (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1903/mar/01.htm
-DESCRIPTION:The Autocracy is Wavering\, V. I. Lenin\, 1903. https://www.marxists.o
- rg/archive/lenin/works/1903/mar/01.htm
+URL:/archive/lenin/writings-1903/#p378
+DESCRIPTION:The Autocracy is Wavering\, V. I. Lenin\, 1903. /archive/lenin/writing
+ s-1903/#p378
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0302@invariancetech.info
@@ -776,9 +767,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1913: Big Landlord and Small Peasant Landownership in Russia (V. I. Le
  nin)
-URL:https://www.marxists.org/archive/lenin/works/1913/mar/02.htm
+URL:/archive/lenin/writings-1913-1/#p986
 DESCRIPTION:Big Landlord and Small Peasant Landownership in Russia\, V. I. Lenin\,
-  1913. https://www.marxists.org/archive/lenin/works/1913/mar/02.htm
+  1913. /archive/lenin/writings-1913-1/#p986
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0303@invariancetech.info
@@ -916,9 +907,9 @@ DTEND;VALUE=DATE:20000314
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1912: To the Editorial Board of Zvezda (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1912/mar/13.htm
-DESCRIPTION:To the Editorial Board of Zvezda\, V. I. Lenin\, 1912. https://www.mar
- xists.org/archive/lenin/works/1912/mar/13.htm
+URL:/archive/lenin/writings-1912/#p301
+DESCRIPTION:To the Editorial Board of Zvezda\, V. I. Lenin\, 1912. /archive/lenin/
+ writings-1912/#p301
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0314@invariancetech.info
@@ -1074,10 +1065,10 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1908: Postscript to the Article "The Debate on the Extension of the Du
  ma's Budgetary Powers" (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1908/mar/26.htm
+URL:/archive/lenin/writings-1908/#p526
 DESCRIPTION:Postscript to the Article "The Debate on the Extension of the Duma's B
- udgetary Powers"\, V. I. Lenin\, 1908. https://www.marxists.org/archiv
- e/lenin/works/1908/mar/26.htm
+ udgetary Powers"\, V. I. Lenin\, 1908. /archive/lenin/writings-1908/#p
+ 526
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0327@invariancetech.info
@@ -1100,9 +1091,9 @@ DTEND;VALUE=DATE:20000329
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1907: The Cuckoo Praises the Rooster (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1907/mar/28.htm
-DESCRIPTION:The Cuckoo Praises the Rooster\, V. I. Lenin\, 1907. https://www.marxi
- sts.org/archive/lenin/works/1907/mar/28.htm
+URL:/archive/lenin/writings-1907-1/#p1209
+DESCRIPTION:The Cuckoo Praises the Rooster\, V. I. Lenin\, 1907. /archive/lenin/wr
+ itings-1907-1/#p1209
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0329@invariancetech.info
@@ -1160,9 +1151,9 @@ DTEND;VALUE=DATE:20000403
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1907: An Anaemic Duma or an Anaemic Petty Bourgeoisie (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1907/apr/02.htm
+URL:/archive/lenin/writings-1907-1/#p1447
 DESCRIPTION:An Anaemic Duma or an Anaemic Petty Bourgeoisie\, V. I. Lenin\, 1907. 
- https://www.marxists.org/archive/lenin/works/1907/apr/02.htm
+ /archive/lenin/writings-1907-1/#p1447
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0403@invariancetech.info
@@ -1209,10 +1200,10 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1907: Preface to the Russian Translation of Letters by Becker\, Dietzg
  en\, Engels\, Marx and Others to Friedrich Sorge (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1907/apr/06.htm
+URL:/archive/lenin/writings-1907-1/#p1507
 DESCRIPTION:Preface to the Russian Translation of Letters by Becker\, Dietzgen\, E
- ngels\, Marx and Others to Friedrich Sorge\, V. I. Lenin\, 1907. https
- ://www.marxists.org/archive/lenin/works/1907/apr/06.htm
+ ngels\, Marx and Others to Friedrich Sorge\, V. I. Lenin\, 1907. /arch
+ ive/lenin/writings-1907-1/#p1507
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0407@invariancetech.info
@@ -1258,9 +1249,9 @@ DTEND;VALUE=DATE:20000411
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1907: The Duma and the Russian Liberals (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1907/apr/10.htm
-DESCRIPTION:The Duma and the Russian Liberals\, V. I. Lenin\, 1907. https://www.ma
- rxists.org/archive/lenin/works/1907/apr/10.htm
+URL:/archive/lenin/writings-1907-1/#p1622
+DESCRIPTION:The Duma and the Russian Liberals\, V. I. Lenin\, 1907. /archive/lenin
+ /writings-1907-1/#p1622
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0411@invariancetech.info
@@ -1504,9 +1495,8 @@ DTEND;VALUE=DATE:20000501
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1904: May Day (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1904/apr/30a.htm
-DESCRIPTION:May Day\, V. I. Lenin\, 1904. https://www.marxists.org/archive/lenin/w
- orks/1904/apr/30a.htm
+URL:/archive/lenin/writings-1904/#p281
+DESCRIPTION:May Day\, V. I. Lenin\, 1904. /archive/lenin/writings-1904/#p281
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0501@invariancetech.info
@@ -1625,10 +1615,10 @@ DTSTART;VALUE=DATE:20000510
 DTEND;VALUE=DATE:20000511
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
-SUMMARY:1906: The Workers' Group in the State Duma (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1906/may/10.htm
-DESCRIPTION:The Workers' Group in the State Duma\, V. I. Lenin\, 1906. https://www
- .marxists.org/archive/lenin/works/1906/may/10.htm
+SUMMARY:1906: The Question of Organisation (V. I. Lenin)
+URL:/archive/lenin/writings-1906-1/#p239
+DESCRIPTION:The Question of Organisation\, V. I. Lenin\, 1906. /archive/lenin/writ
+ ings-1906-1/#p239
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0511@invariancetech.info
@@ -1652,9 +1642,9 @@ DTEND;VALUE=DATE:20000513
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1906: The Land Question in the Duma (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1906/may/12.htm
-DESCRIPTION:The Land Question in the Duma\, V. I. Lenin\, 1906. https://www.marxis
- ts.org/archive/lenin/works/1906/may/12.htm
+URL:/archive/lenin/writings-1906-1/#p270
+DESCRIPTION:The Land Question in the Duma\, V. I. Lenin\, 1906. /archive/lenin/wri
+ tings-1906-1/#p270
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0513@invariancetech.info
@@ -1664,9 +1654,9 @@ DTEND;VALUE=DATE:20000514
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1906: Resolution and Revolution (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1906/may/13.htm
-DESCRIPTION:Resolution and Revolution\, V. I. Lenin\, 1906. https://www.marxists.o
- rg/archive/lenin/works/1906/may/13.htm
+URL:/archive/lenin/writings-1906-1/#p281
+DESCRIPTION:Resolution and Revolution\, V. I. Lenin\, 1906. /archive/lenin/writing
+ s-1906-1/#p281
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0514@invariancetech.info
@@ -1676,9 +1666,9 @@ DTEND;VALUE=DATE:20000515
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1906: Neither Land Nor Freedom (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1906/may/14.htm
-DESCRIPTION:Neither Land Nor Freedom\, V. I. Lenin\, 1906. https://www.marxists.or
- g/archive/lenin/works/1906/may/14.htm
+URL:/archive/lenin/writings-1906-1/#p290
+DESCRIPTION:Neither Land Nor Freedom\, V. I. Lenin\, 1906. /archive/lenin/writings
+ -1906-1/#p290
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0515@invariancetech.info
@@ -1688,9 +1678,9 @@ DTEND;VALUE=DATE:20000516
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1904: To the Party (May 1904) (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1904/may/15a.htm
-DESCRIPTION:To the Party (May 1904)\, V. I. Lenin\, 1904. https://www.marxists.org
- /archive/lenin/works/1904/may/15a.htm
+URL:/archive/lenin/writings-1904/#p304
+DESCRIPTION:To the Party (May 1904)\, V. I. Lenin\, 1904. /archive/lenin/writings-
+ 1904/#p304
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0516@invariancetech.info
@@ -1737,10 +1727,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1906: The Cadets are Preventing the Duma from Appealing to the People 
  (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1906/may/19.htm
+URL:/archive/lenin/writings-1906-1/#p324
 DESCRIPTION:The Cadets are Preventing the Duma from Appealing to the People\, V. I
- . Lenin\, 1906. https://www.marxists.org/archive/lenin/works/1906/may/
- 19.htm
+ . Lenin\, 1906. /archive/lenin/writings-1906-1/#p324
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0520@invariancetech.info
@@ -1750,9 +1739,9 @@ DTEND;VALUE=DATE:20000521
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1906: The Land Question and the Fight for Freedom (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1906/may/20.htm
-DESCRIPTION:The Land Question and the Fight for Freedom\, V. I. Lenin\, 1906. http
- s://www.marxists.org/archive/lenin/works/1906/may/20.htm
+URL:/archive/lenin/writings-1906-1/#p355
+DESCRIPTION:The Land Question and the Fight for Freedom\, V. I. Lenin\, 1906. /arc
+ hive/lenin/writings-1906-1/#p355
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0521@invariancetech.info
@@ -1763,10 +1752,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1905: Remarks on the Article "On a Provisional Revolutionary Governmen
  t" (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1905/may/21.htm
+URL:/archive/lenin/writings-1905-1/#p1045
 DESCRIPTION:Remarks on the Article "On a Provisional Revolutionary Government"\, V
- . I. Lenin\, 1905. https://www.marxists.org/archive/lenin/works/1905/m
- ay/21.htm
+ . I. Lenin\, 1905. /archive/lenin/writings-1905-1/#p1045
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0522@invariancetech.info
@@ -1776,9 +1764,9 @@ DTEND;VALUE=DATE:20000523
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1912: The Essence of "The Agrarian Problem in Russia" (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1912/may/22.htm
+URL:/archive/lenin/writings-1912/#p717
 DESCRIPTION:The Essence of "The Agrarian Problem in Russia"\, V. I. Lenin\, 1912. 
- https://www.marxists.org/archive/lenin/works/1912/may/22.htm
+ /archive/lenin/writings-1912/#p717
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0523@invariancetech.info
@@ -1815,10 +1803,10 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1907: On the Tasks of the Proletariat at the Current Stage of the Bour
  geois-Democratic Revolution (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1907/may/25.htm
+URL:/archive/lenin/writings-1907-1/#p1812
 DESCRIPTION:On the Tasks of the Proletariat at the Current Stage of the Bourgeois-
- Democratic Revolution\, V. I. Lenin\, 1907. https://www.marxists.org/a
- rchive/lenin/works/1907/may/25.htm
+ Democratic Revolution\, V. I. Lenin\, 1907. /archive/lenin/writings-19
+ 07-1/#p1812
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0526@invariancetech.info
@@ -1829,9 +1817,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1904: Statement by Three Members of the Central Committee (V. I. Lenin
  )
-URL:https://www.marxists.org/archive/lenin/works/1904/may/26a.htm
+URL:/archive/lenin/writings-1904/#p317
 DESCRIPTION:Statement by Three Members of the Central Committee\, V. I. Lenin\, 19
- 04. https://www.marxists.org/archive/lenin/works/1904/may/26a.htm
+ 04. /archive/lenin/writings-1904/#p317
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0527@invariancetech.info
@@ -1842,10 +1830,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1905: Report on the Third Congress of the Russian Social-Democratic La
  bour Party (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1905/may/27.htm
+URL:/archive/lenin/writings-1905-1/#p1052
 DESCRIPTION:Report on the Third Congress of the Russian Social-Democratic Labour P
- arty\, V. I. Lenin\, 1905. https://www.marxists.org/archive/lenin/work
- s/1905/may/27.htm
+ arty\, V. I. Lenin\, 1905. /archive/lenin/writings-1905-1/#p1052
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0528@invariancetech.info
@@ -1855,9 +1842,9 @@ DTEND;VALUE=DATE:20000529
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1906: The Present Political Situation (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1906/may/28.htm
-DESCRIPTION:The Present Political Situation\, V. I. Lenin\, 1906. https://www.marx
- ists.org/archive/lenin/works/1906/may/28.htm
+URL:/archive/lenin/writings-1906-1/#p550
+DESCRIPTION:The Present Political Situation\, V. I. Lenin\, 1906. /archive/lenin/w
+ ritings-1906-1/#p550
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0529@invariancetech.info
@@ -1880,10 +1867,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1906: The Tactics of the Proletariat and the Tasks of the Moment (V. I
  . Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1906/may/30.htm
+URL:/archive/lenin/writings-1906-1/#p570
 DESCRIPTION:The Tactics of the Proletariat and the Tasks of the Moment\, V. I. Len
- in\, 1906. https://www.marxists.org/archive/lenin/works/1906/may/30.ht
- m
+ in\, 1906. /archive/lenin/writings-1906-1/#p570
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0531@invariancetech.info
@@ -1893,9 +1879,9 @@ DTEND;VALUE=DATE:20000601
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1905: To the Jewish Workers (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1905/may/31.htm
-DESCRIPTION:To the Jewish Workers\, V. I. Lenin\, 1905. https://www.marxists.org/a
- rchive/lenin/works/1905/may/31.htm
+URL:/archive/lenin/writings-1905-1/#p1080
+DESCRIPTION:To the Jewish Workers\, V. I. Lenin\, 1905. /archive/lenin/writings-19
+ 05-1/#p1080
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0601@invariancetech.info
@@ -1905,9 +1891,9 @@ DTEND;VALUE=DATE:20000602
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1906: Let the Workers Decide (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1906/jun/01.htm
-DESCRIPTION:Let the Workers Decide\, V. I. Lenin\, 1906. https://www.marxists.org/
- archive/lenin/works/1906/jun/01.htm
+URL:/archive/lenin/writings-1906-1/#p614
+DESCRIPTION:Let the Workers Decide\, V. I. Lenin\, 1906. /archive/lenin/writings-1
+ 906-1/#p614
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0602@invariancetech.info
@@ -1917,9 +1903,9 @@ DTEND;VALUE=DATE:20000603
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1897: The New Factory Law (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1897/jun/02.htm
-DESCRIPTION:The New Factory Law\, V. I. Lenin\, 1897. https://www.marxists.org/arc
- hive/lenin/works/1897/jun/02.htm
+URL:/archive/lenin/writings-1897/#p113
+DESCRIPTION:The New Factory Law\, V. I. Lenin\, 1897. /archive/lenin/writings-1897
+ /#p113
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0603@invariancetech.info
@@ -1929,9 +1915,9 @@ DTEND;VALUE=DATE:20000604
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1905: The Advice of the Conservative Bourgeoisie (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1905/jun/03.htm
-DESCRIPTION:The Advice of the Conservative Bourgeoisie\, V. I. Lenin\, 1905. https
- ://www.marxists.org/archive/lenin/works/1905/jun/03.htm
+URL:/archive/lenin/writings-1905-1/#p1143
+DESCRIPTION:The Advice of the Conservative Bourgeoisie\, V. I. Lenin\, 1905. /arch
+ ive/lenin/writings-1905-1/#p1143
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0604@invariancetech.info
@@ -1941,9 +1927,9 @@ DTEND;VALUE=DATE:20000605
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1906: The Reaction is Taking to Arms (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1906/jun/04.htm
-DESCRIPTION:The Reaction is Taking to Arms\, V. I. Lenin\, 1906. https://www.marxi
- sts.org/archive/lenin/works/1906/jun/04.htm
+URL:/archive/lenin/writings-1906-1/#p637
+DESCRIPTION:The Reaction is Taking to Arms\, V. I. Lenin\, 1906. /archive/lenin/wr
+ itings-1906-1/#p637
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0605@invariancetech.info
@@ -1954,10 +1940,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1904: R.S.D.L.P. Council\, May 31 and June 5 (June 13 and 18)\, 1904 (
  V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1904/jun/05.htm
+URL:/archive/lenin/writings-1904/#p359
 DESCRIPTION:R.S.D.L.P. Council\, May 31 and June 5 (June 13 and 18)\, 1904\, V. I.
-  Lenin\, 1904. https://www.marxists.org/archive/lenin/works/1904/jun/0
- 5.htm
+  Lenin\, 1904. /archive/lenin/writings-1904/#p359
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0606@invariancetech.info
@@ -1980,10 +1965,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1913: The Question of the (General) Agrarian Policy of the Present Gov
  ernment (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1913/jun/07.htm
+URL:/archive/lenin/writings-1913-1/#p2236
 DESCRIPTION:The Question of the (General) Agrarian Policy of the Present Governmen
- t\, V. I. Lenin\, 1913. https://www.marxists.org/archive/lenin/works/1
- 913/jun/07.htm
+ t\, V. I. Lenin\, 1913. /archive/lenin/writings-1913-1/#p2236
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0608@invariancetech.info
@@ -1993,9 +1977,9 @@ DTEND;VALUE=DATE:20000609
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1901: The Serf-Owners at Work (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1901/jun/08.htm
-DESCRIPTION:The Serf-Owners at Work\, V. I. Lenin\, 1901. https://www.marxists.org
- /archive/lenin/works/1901/jun/08.htm
+URL:/archive/lenin/writings-1901/#p527
+DESCRIPTION:The Serf-Owners at Work\, V. I. Lenin\, 1901. /archive/lenin/writings-
+ 1901/#p527
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0609@invariancetech.info
@@ -2005,9 +1989,8 @@ DTEND;VALUE=DATE:20000610
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1905: Debacle (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1905/jun/09b.htm
-DESCRIPTION:Debacle\, V. I. Lenin\, 1905. https://www.marxists.org/archive/lenin/w
- orks/1905/jun/09b.htm
+URL:/archive/lenin/writings-1905-1/#p1152
+DESCRIPTION:Debacle\, V. I. Lenin\, 1905. /archive/lenin/writings-1905-1/#p1152
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0610@invariancetech.info
@@ -2017,9 +2000,8 @@ DTEND;VALUE=DATE:20000611
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1906: Unity! (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1906/jun/10.htm
-DESCRIPTION:Unity!\, V. I. Lenin\, 1906. https://www.marxists.org/archive/lenin/wo
- rks/1906/jun/10.htm
+URL:/archive/lenin/writings-1906-1/#p681
+DESCRIPTION:Unity!\, V. I. Lenin\, 1906. /archive/lenin/writings-1906-1/#p681
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0611@invariancetech.info
@@ -2029,9 +2011,9 @@ DTEND;VALUE=DATE:20000612
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1906: The Duma and the People (June 1906) (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1906/jun/11.htm
-DESCRIPTION:The Duma and the People (June 1906)\, V. I. Lenin\, 1906. https://www.
- marxists.org/archive/lenin/works/1906/jun/11.htm
+URL:/archive/lenin/writings-1906-1/#p692
+DESCRIPTION:The Duma and the People (June 1906)\, V. I. Lenin\, 1906. /archive/len
+ in/writings-1906-1/#p692
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0612@invariancetech.info
@@ -2054,10 +2036,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1912: Plan for a Lecture "Revolutionary Upsurge of the Russian Proleta
  riat" (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1912/jun/13.htm
+URL:/archive/lenin/writings-1912/#p1007
 DESCRIPTION:Plan for a Lecture "Revolutionary Upsurge of the Russian Proletariat"\
- , V. I. Lenin\, 1912. https://www.marxists.org/archive/lenin/works/191
- 2/jun/13.htm
+ , V. I. Lenin\, 1912. /archive/lenin/writings-1912/#p1007
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0614@invariancetech.info
@@ -2094,9 +2075,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1921: Speech Delivered to the Third All-Russia Food Conference (V. I. 
  Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1921/jun/16.htm
+URL:/archive/lenin/writings-1921-1/#p3536
 DESCRIPTION:Speech Delivered to the Third All-Russia Food Conference\, V. I. Lenin
- \, 1921. https://www.marxists.org/archive/lenin/works/1921/jun/16.htm
+ \, 1921. /archive/lenin/writings-1921-1/#p3536
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0617@invariancetech.info
@@ -2106,9 +2087,9 @@ DTEND;VALUE=DATE:20000618
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1905: A New Revolutionary Workers' Association (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1905/jun/17.htm
-DESCRIPTION:A New Revolutionary Workers' Association\, V. I. Lenin\, 1905. https:/
- /www.marxists.org/archive/lenin/works/1905/jun/17.htm
+URL:/archive/lenin/writings-1905-1/#p1196
+DESCRIPTION:A New Revolutionary Workers' Association\, V. I. Lenin\, 1905. /archiv
+ e/lenin/writings-1905-1/#p1196
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0618@invariancetech.info
@@ -2119,10 +2100,10 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1911: Resolution Adopted by the Second Paris Group of the R.S.D.L.P. o
  n the State of Affairs in the Party (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1911/jun/18.htm
+URL:/archive/lenin/writings-1911/#p750
 DESCRIPTION:Resolution Adopted by the Second Paris Group of the R.S.D.L.P. on the 
- State of Affairs in the Party\, V. I. Lenin\, 1911. https://www.marxis
- ts.org/archive/lenin/works/1911/jun/18.htm
+ State of Affairs in the Party\, V. I. Lenin\, 1911. /archive/lenin/wri
+ tings-1911/#p750
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0619@invariancetech.info
@@ -2132,9 +2113,9 @@ DTEND;VALUE=DATE:20000620
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1914: Left-Wing Narodism and Marxism (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1914/jun/19.htm
-DESCRIPTION:Left-Wing Narodism and Marxism\, V. I. Lenin\, 1914. https://www.marxi
- sts.org/archive/lenin/works/1914/jun/19.htm
+URL:/archive/lenin/writings-1914-1/#p2532
+DESCRIPTION:Left-Wing Narodism and Marxism\, V. I. Lenin\, 1914. /archive/lenin/wr
+ itings-1914-1/#p2532
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0620@invariancetech.info
@@ -2144,9 +2125,9 @@ DTEND;VALUE=DATE:20000621
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1911: Introduction to the Pamphlet Two Parties (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1911/jun/20.htm
-DESCRIPTION:Introduction to the Pamphlet Two Parties\, V. I. Lenin\, 1911. https:/
- /www.marxists.org/archive/lenin/works/1911/jun/20.htm
+URL:/archive/lenin/writings-1911/#p777
+DESCRIPTION:Introduction to the Pamphlet Two Parties\, V. I. Lenin\, 1911. /archiv
+ e/lenin/writings-1911/#p777
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0621@invariancetech.info
@@ -2169,9 +2150,9 @@ DTEND;VALUE=DATE:20000623
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1906: The Declaration of Our Group in the Duma (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1906/jun/22.htm
-DESCRIPTION:The Declaration of Our Group in the Duma\, V. I. Lenin\, 1906. https:/
- /www.marxists.org/archive/lenin/works/1906/jun/22.htm
+URL:/archive/lenin/writings-1906-1/#p718
+DESCRIPTION:The Declaration of Our Group in the Duma\, V. I. Lenin\, 1906. /archiv
+ e/lenin/writings-1906-1/#p718
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0623@invariancetech.info
@@ -2181,9 +2162,9 @@ DTEND;VALUE=DATE:20000624
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1905: "Revolutionaries" in Kid Gloves (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1905/jun/23.htm
-DESCRIPTION:"Revolutionaries" in Kid Gloves\, V. I. Lenin\, 1905. https://www.marx
- ists.org/archive/lenin/works/1905/jun/23.htm
+URL:/archive/lenin/writings-1905-1/#p1260
+DESCRIPTION:"Revolutionaries" in Kid Gloves\, V. I. Lenin\, 1905. /archive/lenin/w
+ ritings-1905-1/#p1260
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0624@invariancetech.info
@@ -2192,10 +2173,11 @@ DTSTART;VALUE=DATE:20000624
 DTEND;VALUE=DATE:20000625
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
-SUMMARY:1906: Who Is for Alliances With the Cadets? (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1906/jun/24.htm
-DESCRIPTION:Who Is for Alliances With the Cadets?\, V. I. Lenin\, 1906. https://ww
- w.marxists.org/archive/lenin/works/1906/jun/24.htm
+SUMMARY:1906: The Cadet Duma Grants Money to the Pogrom-Mongers' Government (V
+ . I. Lenin)
+URL:/archive/lenin/writings-1906-1/#p802
+DESCRIPTION:The Cadet Duma Grants Money to the Pogrom-Mongers' Government\, V. I. 
+ Lenin\, 1906. /archive/lenin/writings-1906-1/#p802
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0625@invariancetech.info
@@ -2218,10 +2200,10 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1914: Objective Data on the Strength of the Various Trends in the Work
  ing-Class Movement (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1914/jun/26.htm
+URL:/archive/lenin/writings-1914-1/#p2596
 DESCRIPTION:Objective Data on the Strength of the Various Trends in the Working-Cl
- ass Movement\, V. I. Lenin\, 1914. https://www.marxists.org/archive/le
- nin/works/1914/jun/26.htm
+ ass Movement\, V. I. Lenin\, 1914. /archive/lenin/writings-1914-1/#p25
+ 96
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0627@invariancetech.info
@@ -2230,10 +2212,11 @@ DTSTART;VALUE=DATE:20000627
 DTEND;VALUE=DATE:20000628
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
-SUMMARY:1906: Yes-Men of the Cadets (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1906/jun/27.htm
-DESCRIPTION:Yes-Men of the Cadets\, V. I. Lenin\, 1906. https://www.marxists.org/a
- rchive/lenin/works/1906/jun/27.htm
+SUMMARY:1906: Among the Newspapers and Magazines (June 27\, 1906) (V. I. Lenin
+ )
+URL:/archive/lenin/writings-1906-1/#p824
+DESCRIPTION:Among the Newspapers and Magazines (June 27\, 1906)\, V. I. Lenin\, 19
+ 06. /archive/lenin/writings-1906-1/#p824
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0628@invariancetech.info
@@ -2243,9 +2226,9 @@ DTEND;VALUE=DATE:20000629
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1906: Once Again About the Duma Cabinet (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1906/jun/28.htm
-DESCRIPTION:Once Again About the Duma Cabinet\, V. I. Lenin\, 1906. https://www.ma
- rxists.org/archive/lenin/works/1906/jun/28.htm
+URL:/archive/lenin/writings-1906-1/#p827
+DESCRIPTION:Once Again About the Duma Cabinet\, V. I. Lenin\, 1906. /archive/lenin
+ /writings-1906-1/#p827
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0629@invariancetech.info
@@ -2282,9 +2265,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1906: The Unsound Arguments of the "Non-Party" Boycotters (V. I. Lenin
  )
-URL:https://www.marxists.org/archive/lenin/works/1906/jul/01.htm
+URL:/archive/lenin/writings-1906-1/#p870
 DESCRIPTION:The Unsound Arguments of the "Non-Party" Boycotters\, V. I. Lenin\, 19
- 06. https://www.marxists.org/archive/lenin/works/1906/jul/01.htm
+ 06. /archive/lenin/writings-1906-1/#p870
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0702@invariancetech.info
@@ -2307,10 +2290,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1905: The Struggle of the Proletariat and the Servility of the Bourgeo
  isie (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1905/jul/03.htm
+URL:/archive/lenin/writings-1905-1/#p1369
 DESCRIPTION:The Struggle of the Proletariat and the Servility of the Bourgeoisie\,
-  V. I. Lenin\, 1905. https://www.marxists.org/archive/lenin/works/1905
- /jul/03.htm
+  V. I. Lenin\, 1905. /archive/lenin/writings-1905-1/#p1369
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0704@invariancetech.info
@@ -2344,9 +2326,9 @@ DTEND;VALUE=DATE:20000707
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1906: The Parties in the Duma and the People (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1906/jul/06.htm
-DESCRIPTION:The Parties in the Duma and the People\, V. I. Lenin\, 1906. https://w
- ww.marxists.org/archive/lenin/works/1906/jul/06.htm
+URL:/archive/lenin/writings-1906-1/#p954
+DESCRIPTION:The Parties in the Duma and the People\, V. I. Lenin\, 1906. /archive/
+ lenin/writings-1906-1/#p954
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0707@invariancetech.info
@@ -2357,10 +2339,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1906: Conspiracies of Reaction and Threats of the Pogrom-Mongers (V. I
  . Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1906/jul/07.htm
+URL:/archive/lenin/writings-1906-1/#p970
 DESCRIPTION:Conspiracies of Reaction and Threats of the Pogrom-Mongers\, V. I. Len
- in\, 1906. https://www.marxists.org/archive/lenin/works/1906/jul/07.ht
- m
+ in\, 1906. /archive/lenin/writings-1906-1/#p970
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0708@invariancetech.info
@@ -2383,10 +2364,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1921: Notes on Measures for Combating Famine and Stepping Up Economic 
  Work (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1921/jul/09.htm
+URL:/archive/lenin/writings-1921-1/#p3972
 DESCRIPTION:Notes on Measures for Combating Famine and Stepping Up Economic Work\,
-  V. I. Lenin\, 1921. https://www.marxists.org/archive/lenin/works/1921
- /jul/09.htm
+  V. I. Lenin\, 1921. /archive/lenin/writings-1921-1/#p3972
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0710@invariancetech.info
@@ -2408,9 +2388,9 @@ DTEND;VALUE=DATE:20000712
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1909: The Liquidation of Liquidationism (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1909/jul/11.htm
-DESCRIPTION:The Liquidation of Liquidationism\, V. I. Lenin\, 1909. https://www.ma
- rxists.org/archive/lenin/works/1909/jul/11.htm
+URL:/archive/lenin/writings-1909/#p502
+DESCRIPTION:The Liquidation of Liquidationism\, V. I. Lenin\, 1909. /archive/lenin
+ /writings-1909/#p502
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0712@invariancetech.info
@@ -2420,9 +2400,9 @@ DTEND;VALUE=DATE:20000713
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1912: In Switzerland (July 1912) (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1912/jul/12.htm
-DESCRIPTION:In Switzerland (July 1912)\, V. I. Lenin\, 1912. https://www.marxists.
- org/archive/lenin/works/1912/jul/12.htm
+URL:/archive/lenin/writings-1912/#p1239
+DESCRIPTION:In Switzerland (July 1912)\, V. I. Lenin\, 1912. /archive/lenin/writin
+ gs-1912/#p1239
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0713@invariancetech.info
@@ -2432,9 +2412,9 @@ DTEND;VALUE=DATE:20000714
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1917: Crisis Is Approaching\, Dislocation Is Increasing (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1917/jul/13.htm
+URL:/archive/lenin/writings-1917-2/#p880
 DESCRIPTION:Crisis Is Approaching\, Dislocation Is Increasing\, V. I. Lenin\, 1917
- . https://www.marxists.org/archive/lenin/works/1917/jul/13.htm
+ . /archive/lenin/writings-1917-2/#p880
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0714@invariancetech.info
@@ -2456,9 +2436,9 @@ DTEND;VALUE=DATE:20000716
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1903: The National Question in Our Programme (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1903/jul/15.htm
-DESCRIPTION:The National Question in Our Programme\, V. I. Lenin\, 1903. https://w
- ww.marxists.org/archive/lenin/works/1903/jul/15.htm
+URL:/archive/lenin/writings-1903/#p578
+DESCRIPTION:The National Question in Our Programme\, V. I. Lenin\, 1903. /archive/
+ lenin/writings-1903/#p578
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0716@invariancetech.info
@@ -2468,9 +2448,9 @@ DTEND;VALUE=DATE:20000717
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1906: Dispatch of a Delegation to Sveaborg (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1906/jul/16.htm
-DESCRIPTION:Dispatch of a Delegation to Sveaborg\, V. I. Lenin\, 1906. https://www
- .marxists.org/archive/lenin/works/1906/jul/16.htm
+URL:/archive/lenin/writings-1906-1/#p987
+DESCRIPTION:Dispatch of a Delegation to Sveaborg\, V. I. Lenin\, 1906. /archive/le
+ nin/writings-1906-1/#p987
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0717@invariancetech.info
@@ -2481,10 +2461,10 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1905: Concluding Paragraph to the Article "The Paris Commune and the T
  asks of the Democratic Dictatorship" (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1905/jul/17.htm
+URL:/archive/lenin/writings-1905-1/#p1507
 DESCRIPTION:Concluding Paragraph to the Article "The Paris Commune and the Tasks o
- f the Democratic Dictatorship"\, V. I. Lenin\, 1905. https://www.marxi
- sts.org/archive/lenin/works/1905/jul/17.htm
+ f the Democratic Dictatorship"\, V. I. Lenin\, 1905. /archive/lenin/wr
+ itings-1905-1/#p1507
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0718@invariancetech.info
@@ -2506,9 +2486,9 @@ DTEND;VALUE=DATE:20000720
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1917: Three Crises (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1917/jul/19.htm
-DESCRIPTION:Three Crises\, V. I. Lenin\, 1917. https://www.marxists.org/archive/le
- nin/works/1917/jul/19.htm
+URL:/archive/lenin/writings-1917-2/#p967
+DESCRIPTION:Three Crises\, V. I. Lenin\, 1917. /archive/lenin/writings-1917-2/#p96
+ 7
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0720@invariancetech.info
@@ -2531,9 +2511,9 @@ DTEND;VALUE=DATE:20000722
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1913: A "Fashionable" Branch of Industry (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1913/jul/21.htm
-DESCRIPTION:A "Fashionable" Branch of Industry\, V. I. Lenin\, 1913. https://www.m
- arxists.org/archive/lenin/works/1913/jul/21.htm
+URL:/archive/lenin/writings-1913-1/#p2933
+DESCRIPTION:A "Fashionable" Branch of Industry\, V. I. Lenin\, 1913. /archive/leni
+ n/writings-1913-1/#p2933
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0722@invariancetech.info
@@ -2555,9 +2535,9 @@ DTEND;VALUE=DATE:20000724
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1908: Inflammable Material in World Politics (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1908/jul/23.htm
-DESCRIPTION:Inflammable Material in World Politics\, V. I. Lenin\, 1908. https://w
- ww.marxists.org/archive/lenin/works/1908/jul/23.htm
+URL:/archive/lenin/writings-1908/#p858
+DESCRIPTION:Inflammable Material in World Politics\, V. I. Lenin\, 1908. /archive/
+ lenin/writings-1908/#p858
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0724@invariancetech.info
@@ -2568,10 +2548,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1905: To the Secretariat of the International Socialist Bureau\, Bruss
  els (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1905/jul/24.htm
+URL:/archive/lenin/writings-1905-1/#p1510
 DESCRIPTION:To the Secretariat of the International Socialist Bureau\, Brussels\, 
- V. I. Lenin\, 1905. https://www.marxists.org/archive/lenin/works/1905/
- jul/24.htm
+ V. I. Lenin\, 1905. /archive/lenin/writings-1905-1/#p1510
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0725@invariancetech.info
@@ -2581,9 +2560,9 @@ DTEND;VALUE=DATE:20000726
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1912: Liberals and Clericals (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1912/jul/25.htm
-DESCRIPTION:Liberals and Clericals\, V. I. Lenin\, 1912. https://www.marxists.org/
- archive/lenin/works/1912/jul/25.htm
+URL:/archive/lenin/writings-1912/#p1480
+DESCRIPTION:Liberals and Clericals\, V. I. Lenin\, 1912. /archive/lenin/writings-1
+ 912/#p1480
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0726@invariancetech.info
@@ -2606,9 +2585,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1918: TO ZINOVIEV\, THE SMOLNY\, PETROGRAD (By Direct Line) (V. I. Len
  in)
-URL:https://www.marxists.org/archive/lenin/works/1918/jul/27.htm
+URL:/archive/lenin/writings-1918-2/#p317
 DESCRIPTION:TO ZINOVIEV\, THE SMOLNY\, PETROGRAD (By Direct Line)\, V. I. Lenin\, 
- 1918. https://www.marxists.org/archive/lenin/works/1918/jul/27.htm
+ 1918. /archive/lenin/writings-1918-2/#p317
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0728@invariancetech.info
@@ -2619,10 +2598,10 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1904: Statement on the Transfer of the Powers of the R.S.D.L.P. C.C. R
  epresentatives Abroad (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1904/jul/28.htm
+URL:/archive/lenin/writings-1904/#p440
 DESCRIPTION:Statement on the Transfer of the Powers of the R.S.D.L.P. C.C. Represe
- ntatives Abroad\, V. I. Lenin\, 1904. https://www.marxists.org/archive
- /lenin/works/1904/jul/28.htm
+ ntatives Abroad\, V. I. Lenin\, 1904. /archive/lenin/writings-1904/#p4
+ 40
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0729@invariancetech.info
@@ -2644,9 +2623,8 @@ DTEND;VALUE=DATE:20000731
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1911: Statement (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1911/jul/30.htm
-DESCRIPTION:Statement\, V. I. Lenin\, 1911. https://www.marxists.org/archive/lenin
- /works/1911/jul/30.htm
+URL:/archive/lenin/writings-1911/#p826
+DESCRIPTION:Statement\, V. I. Lenin\, 1911. /archive/lenin/writings-1911/#p826
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0731@invariancetech.info
@@ -2656,9 +2634,9 @@ DTEND;VALUE=DATE:20000801
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1904: What We Are Working For (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1904/jul/31a.htm
-DESCRIPTION:What We Are Working For\, V. I. Lenin\, 1904. https://www.marxists.org
- /archive/lenin/works/1904/jul/31a.htm
+URL:/archive/lenin/writings-1904/#p445
+DESCRIPTION:What We Are Working For\, V. I. Lenin\, 1904. /archive/lenin/writings-
+ 1904/#p445
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0801@invariancetech.info
@@ -2668,9 +2646,9 @@ DTEND;VALUE=DATE:20000802
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1917: Our Thanks to Prince G. Y. Lvov (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1917/aug/01.htm
-DESCRIPTION:Our Thanks to Prince G. Y. Lvov\, V. I. Lenin\, 1917. https://www.marx
- ists.org/archive/lenin/works/1917/aug/01.htm
+URL:/archive/lenin/writings-1917-2/#p1165
+DESCRIPTION:Our Thanks to Prince G. Y. Lvov\, V. I. Lenin\, 1917. /archive/lenin/w
+ ritings-1917-2/#p1165
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0802@invariancetech.info
@@ -2693,9 +2671,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1913: How Can per Capita Consumption in Russia be Increased? (V. I. Le
  nin)
-URL:https://www.marxists.org/archive/lenin/works/1913/aug/03.htm
+URL:/archive/lenin/writings-1913-2/#p18
 DESCRIPTION:How Can per Capita Consumption in Russia be Increased?\, V. I. Lenin\,
-  1913. https://www.marxists.org/archive/lenin/works/1913/aug/03.htm
+  1913. /archive/lenin/writings-1913-2/#p18
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0804@invariancetech.info
@@ -2720,9 +2698,9 @@ DTEND;VALUE=DATE:20000806
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1912: The Last Valve (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1912/aug/05.htm
-DESCRIPTION:The Last Valve\, V. I. Lenin\, 1912. https://www.marxists.org/archive/
- lenin/works/1912/aug/05.htm
+URL:/archive/lenin/writings-1912/#p1755
+DESCRIPTION:The Last Valve\, V. I. Lenin\, 1912. /archive/lenin/writings-1912/#p17
+ 55
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0806@invariancetech.info
@@ -2733,10 +2711,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1919: Speech at a Non-Party Conference of Workers and Men of the Red A
  rmy (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1919/aug/06.htm
+URL:/archive/lenin/writings-1919-2/#p103
 DESCRIPTION:Speech at a Non-Party Conference of Workers and Men of the Red Army\, 
- V. I. Lenin\, 1919. https://www.marxists.org/archive/lenin/works/1919/
- aug/06.htm
+ V. I. Lenin\, 1919. /archive/lenin/writings-1919-2/#p103
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0807@invariancetech.info
@@ -2758,9 +2735,9 @@ DTEND;VALUE=DATE:20000809
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1912: A Little Explanation (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1912/aug/08.htm
-DESCRIPTION:A Little Explanation\, V. I. Lenin\, 1912. https://www.marxists.org/ar
- chive/lenin/works/1912/aug/08.htm
+URL:/archive/lenin/writings-1912/#p1784
+DESCRIPTION:A Little Explanation\, V. I. Lenin\, 1912. /archive/lenin/writings-191
+ 2/#p1784
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0809@invariancetech.info
@@ -2770,9 +2747,9 @@ DTEND;VALUE=DATE:20000810
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1912: The Strike Movement and Wages (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1912/aug/09.htm
-DESCRIPTION:The Strike Movement and Wages\, V. I. Lenin\, 1912. https://www.marxis
- ts.org/archive/lenin/works/1912/aug/09.htm
+URL:/archive/lenin/writings-1912/#p1795
+DESCRIPTION:The Strike Movement and Wages\, V. I. Lenin\, 1912. /archive/lenin/wri
+ tings-1912/#p1795
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0810@invariancetech.info
@@ -2807,11 +2784,10 @@ DTSTART;VALUE=DATE:20000812
 DTEND;VALUE=DATE:20000813
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
-SUMMARY:1912: The Working Day and Working Year in Moscow Gubernia (V. I. Lenin
- )
-URL:https://www.marxists.org/archive/lenin/works/1912/aug/12.htm
-DESCRIPTION:The Working Day and Working Year in Moscow Gubernia\, V. I. Lenin\, 19
- 12. https://www.marxists.org/archive/lenin/works/1912/aug/12.htm
+SUMMARY:1912: In Britain (August 1912) (V. I. Lenin)
+URL:/archive/lenin/writings-1912/#p1807
+DESCRIPTION:In Britain (August 1912)\, V. I. Lenin\, 1912. /archive/lenin/writings
+ -1912/#p1807
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0813@invariancetech.info
@@ -2849,9 +2825,9 @@ DTEND;VALUE=DATE:20000816
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1901: The Lessons of the Crisis (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1901/aug/15.htm
-DESCRIPTION:The Lessons of the Crisis\, V. I. Lenin\, 1901. https://www.marxists.o
- rg/archive/lenin/works/1901/aug/15.htm
+URL:/archive/lenin/writings-1901/#p814
+DESCRIPTION:The Lessons of the Crisis\, V. I. Lenin\, 1901. /archive/lenin/writing
+ s-1901/#p814
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0816@invariancetech.info
@@ -2873,9 +2849,9 @@ DTEND;VALUE=DATE:20000818
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1901: Fighting the Famine-Stricken (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1901/aug/17.htm
-DESCRIPTION:Fighting the Famine-Stricken\, V. I. Lenin\, 1901. https://www.marxist
- s.org/archive/lenin/works/1901/aug/17.htm
+URL:/archive/lenin/writings-1901/#p822
+DESCRIPTION:Fighting the Famine-Stricken\, V. I. Lenin\, 1901. /archive/lenin/writ
+ ings-1901/#p822
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0818@invariancetech.info
@@ -2885,9 +2861,9 @@ DTEND;VALUE=DATE:20000819
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1904: To Five Members of the Central Committee (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1904/aug/18a.htm
-DESCRIPTION:To Five Members of the Central Committee\, V. I. Lenin\, 1904. https:/
- /www.marxists.org/archive/lenin/works/1904/aug/18a.htm
+URL:/archive/lenin/writings-1904/#p515
+DESCRIPTION:To Five Members of the Central Committee\, V. I. Lenin\, 1904. /archiv
+ e/lenin/writings-1904/#p515
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0819@invariancetech.info
@@ -2896,11 +2872,10 @@ DTSTART;VALUE=DATE:20000819
 DTEND;VALUE=DATE:20000820
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
-SUMMARY:1905: Remarks on the Question of Elections to the Bulygin Duma (V. I. 
- Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1905/aug/19.htm
-DESCRIPTION:Remarks on the Question of Elections to the Bulygin Duma\, V. I. Lenin
- \, 1905. https://www.marxists.org/archive/lenin/works/1905/aug/19.htm
+SUMMARY:1912: The Cadets and the Agrarian Question (V. I. Lenin)
+URL:/archive/lenin/writings-1912/#p1840
+DESCRIPTION:The Cadets and the Agrarian Question\, V. I. Lenin\, 1912. /archive/le
+ nin/writings-1912/#p1840
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0820@invariancetech.info
@@ -2922,9 +2897,9 @@ DTEND;VALUE=DATE:20000822
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1906: The Boycott (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1906/aug/21b.htm
-DESCRIPTION:The Boycott\, V. I. Lenin\, 1906. https://www.marxists.org/archive/len
- in/works/1906/aug/21b.htm
+URL:/archive/lenin/writings-1906-1/#p1014
+DESCRIPTION:The Boycott\, V. I. Lenin\, 1906. /archive/lenin/writings-1906-1/#p101
+ 4
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0822@invariancetech.info
@@ -2948,9 +2923,9 @@ DTEND;VALUE=DATE:20000824
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1915: On the Slogan for a United States of Europe (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1915/aug/23.htm
-DESCRIPTION:On the Slogan for a United States of Europe\, V. I. Lenin\, 1915. http
- s://www.marxists.org/archive/lenin/works/1915/aug/23.htm
+URL:/archive/lenin/writings-1915/#p1465
+DESCRIPTION:On the Slogan for a United States of Europe\, V. I. Lenin\, 1915. /arc
+ hive/lenin/writings-1915/#p1465
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0824@invariancetech.info
@@ -2961,10 +2936,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1912: Original Postscript to the Pamphlet The Present Situation in the
   R.S.D.L.P. (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1912/aug/24.htm
+URL:/archive/lenin/writings-1912/#p2026
 DESCRIPTION:Original Postscript to the Pamphlet The Present Situation in the R.S.D
- .L.P.\, V. I. Lenin\, 1912. https://www.marxists.org/archive/lenin/wor
- ks/1912/aug/24.htm
+ .L.P.\, V. I. Lenin\, 1912. /archive/lenin/writings-1912/#p2026
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0825@invariancetech.info
@@ -2974,9 +2948,9 @@ DTEND;VALUE=DATE:20000826
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1904: Draft Resolution of the Majority's Geneva Group (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1904/aug/25.htm
+URL:/archive/lenin/writings-1904/#p538
 DESCRIPTION:Draft Resolution of the Majority's Geneva Group\, V. I. Lenin\, 1904. 
- https://www.marxists.org/archive/lenin/works/1904/aug/25.htm
+ /archive/lenin/writings-1904/#p538
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0826@invariancetech.info
@@ -2986,9 +2960,9 @@ DTEND;VALUE=DATE:20000827
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1912: A Talk on "Cadet-Eating" (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1912/aug/26.htm
-DESCRIPTION:A Talk on "Cadet-Eating"\, V. I. Lenin\, 1912. https://www.marxists.or
- g/archive/lenin/works/1912/aug/26.htm
+URL:/archive/lenin/writings-1912/#p2057
+DESCRIPTION:A Talk on "Cadet-Eating"\, V. I. Lenin\, 1912. /archive/lenin/writings
+ -1912/#p2057
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0827@invariancetech.info
@@ -3025,10 +2999,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1905: "The Oneness of the Tsar and the People\, and of the People and 
  the Tsar" (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1905/aug/29.htm
+URL:/archive/lenin/writings-1905-1/#p1663
 DESCRIPTION:"The Oneness of the Tsar and the People\, and of the People and the Ts
- ar"\, V. I. Lenin\, 1905. https://www.marxists.org/archive/lenin/works
- /1905/aug/29.htm
+ ar"\, V. I. Lenin\, 1905. /archive/lenin/writings-1905-1/#p1663
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0830@invariancetech.info
@@ -3053,9 +3026,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1912: To the Secretariat of the International Socialist Bureau (V. I. 
  Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1912/aug/31.htm
+URL:/archive/lenin/writings-1912/#p2135
 DESCRIPTION:To the Secretariat of the International Socialist Bureau\, V. I. Lenin
- \, 1912. https://www.marxists.org/archive/lenin/works/1912/aug/31.htm
+ \, 1912. /archive/lenin/writings-1912/#p2135
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0901@invariancetech.info
@@ -3065,9 +3038,9 @@ DTEND;VALUE=DATE:20000902
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1902: Revolutionary Adventurism (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1902/sep/01.htm
-DESCRIPTION:Revolutionary Adventurism\, V. I. Lenin\, 1902. https://www.marxists.o
- rg/archive/lenin/works/1902/sep/01.htm
+URL:/archive/lenin/writings-1902/#p917
+DESCRIPTION:Revolutionary Adventurism\, V. I. Lenin\, 1902. /archive/lenin/writing
+ s-1902/#p917
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0902@invariancetech.info
@@ -3093,9 +3066,9 @@ DTEND;VALUE=DATE:20000904
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1902: A Letter to the Editors of Yuzhny Rabochy (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1902/sep/03.htm
-DESCRIPTION:A Letter to the Editors of Yuzhny Rabochy\, V. I. Lenin\, 1902. https:
- //www.marxists.org/archive/lenin/works/1902/sep/03.htm
+URL:/archive/lenin/writings-1902/#p974
+DESCRIPTION:A Letter to the Editors of Yuzhny Rabochy\, V. I. Lenin\, 1902. /archi
+ ve/lenin/writings-1902/#p974
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0904@invariancetech.info
@@ -3106,10 +3079,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1912: Rosa Luxemburg and the Polish "Partei" Vorstand in Martov's Wake
   (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1912/sep/04.htm
+URL:/archive/lenin/writings-1912/#p2197
 DESCRIPTION:Rosa Luxemburg and the Polish "Partei" Vorstand in Martov's Wake\, V. 
- I. Lenin\, 1912. https://www.marxists.org/archive/lenin/works/1912/sep
- /04.htm
+ I. Lenin\, 1912. /archive/lenin/writings-1912/#p2197
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0905@invariancetech.info
@@ -3120,10 +3092,10 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1905: In the Wake of the Monarchist Bourgeoisie\, or In the Van of the
   Revolutionary Proletariat and Peasantry? (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1905/sep/05.htm
+URL:/archive/lenin/writings-1905-2/#p63
 DESCRIPTION:In the Wake of the Monarchist Bourgeoisie\, or In the Van of the Revol
- utionary Proletariat and Peasantry?\, V. I. Lenin\, 1905. https://www.
- marxists.org/archive/lenin/works/1905/sep/05.htm
+ utionary Proletariat and Peasantry?\, V. I. Lenin\, 1905. /archive/len
+ in/writings-1905-2/#p63
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0906@invariancetech.info
@@ -3133,9 +3105,9 @@ DTEND;VALUE=DATE:20000907
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1917: Lessons of the Revolution (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1917/sep/06.htm
-DESCRIPTION:Lessons of the Revolution\, V. I. Lenin\, 1917. https://www.marxists.o
- rg/archive/lenin/works/1917/sep/06.htm
+URL:/archive/lenin/lessons-of-the-revolution/
+DESCRIPTION:Lessons of the Revolution\, V. I. Lenin\, 1917. /archive/lenin/lessons
+ -of-the-revolution/
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0907@invariancetech.info
@@ -3211,9 +3183,9 @@ DTEND;VALUE=DATE:20000913
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1913: Harry Quelch (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1913/sep/12.htm
-DESCRIPTION:Harry Quelch\, V. I. Lenin\, 1913. https://www.marxists.org/archive/le
- nin/works/1913/sep/12.htm
+URL:/archive/lenin/writings-1913-2/#p376
+DESCRIPTION:Harry Quelch\, V. I. Lenin\, 1913. /archive/lenin/writings-1913-2/#p37
+ 6
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0913@invariancetech.info
@@ -3222,12 +3194,10 @@ DTSTART;VALUE=DATE:20000913
 DTEND;VALUE=DATE:20000914
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
-SUMMARY:1910: Plan for a Lecture "The International Socialist Congress in Cope
- nhagen and Its Importance" (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1910/sep/13.htm
-DESCRIPTION:Plan for a Lecture "The International Socialist Congress in Copenhagen
-  and Its Importance"\, V. I. Lenin\, 1910. https://www.marxists.org/ar
- chive/lenin/works/1910/sep/13.htm
+SUMMARY:1913: The Land Question and the Rural Poor (V. I. Lenin)
+URL:/archive/lenin/writings-1913-2/#p414
+DESCRIPTION:The Land Question and the Rural Poor\, V. I. Lenin\, 1913. /archive/le
+ nin/writings-1913-2/#p414
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0914@invariancetech.info
@@ -3238,9 +3208,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1905: What Our Liberal Bourgeois Want\, and What They Fear (V. I. Leni
  n)
-URL:https://www.marxists.org/archive/lenin/works/1905/sep/14.htm
+URL:/archive/lenin/writings-1905-2/#p146
 DESCRIPTION:What Our Liberal Bourgeois Want\, and What They Fear\, V. I. Lenin\, 1
- 905. https://www.marxists.org/archive/lenin/works/1905/sep/14.htm
+ 905. /archive/lenin/writings-1905-2/#p146
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0915@invariancetech.info
@@ -3263,9 +3233,9 @@ DTEND;VALUE=DATE:20000917
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1912: The Political Line (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1912/sep/16.htm
-DESCRIPTION:The Political Line\, V. I. Lenin\, 1912. https://www.marxists.org/arch
- ive/lenin/works/1912/sep/16.htm
+URL:/archive/lenin/writings-1912/#p2281
+DESCRIPTION:The Political Line\, V. I. Lenin\, 1912. /archive/lenin/writings-1912/
+ #p2281
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0917@invariancetech.info
@@ -3275,9 +3245,9 @@ DTEND;VALUE=DATE:20000918
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1901: The Protest of the Finnish People (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1901/sep/17.htm
-DESCRIPTION:The Protest of the Finnish People\, V. I. Lenin\, 1901. https://www.ma
- rxists.org/archive/lenin/works/1901/sep/17.htm
+URL:/archive/lenin/writings-1901/#p885
+DESCRIPTION:The Protest of the Finnish People\, V. I. Lenin\, 1901. /archive/lenin
+ /writings-1901/#p885
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0918@invariancetech.info
@@ -3303,9 +3273,9 @@ DTEND;VALUE=DATE:20000920
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1906: Socialist-Revolutionary Mensheviks (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1906/sep/19.htm
-DESCRIPTION:Socialist-Revolutionary Mensheviks\, V. I. Lenin\, 1906. https://www.m
- arxists.org/archive/lenin/works/1906/sep/19.htm
+URL:/archive/lenin/writings-1906-1/#p1147
+DESCRIPTION:Socialist-Revolutionary Mensheviks\, V. I. Lenin\, 1906. /archive/leni
+ n/writings-1906-1/#p1147
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0920@invariancetech.info
@@ -3315,9 +3285,9 @@ DTEND;VALUE=DATE:20000921
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1918: The Character of Our Newspapers (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1918/sep/20.htm
-DESCRIPTION:The Character of Our Newspapers\, V. I. Lenin\, 1918. https://www.marx
- ists.org/archive/lenin/works/1918/sep/20.htm
+URL:/archive/lenin/writings-1918-2/#p1182
+DESCRIPTION:The Character of Our Newspapers\, V. I. Lenin\, 1918. /archive/lenin/w
+ ritings-1918-2/#p1182
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0921@invariancetech.info
@@ -3356,10 +3326,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1919: The Tasks of the Working Women's Movement in the Soviet Republic
   (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1919/sep/23a.htm
+URL:/archive/lenin/writings-1919-2/#p508
 DESCRIPTION:The Tasks of the Working Women's Movement in the Soviet Republic\, V. 
- I. Lenin\, 1919. https://www.marxists.org/archive/lenin/works/1919/sep
- /23a.htm
+ I. Lenin\, 1919. /archive/lenin/writings-1919-2/#p508
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0924@invariancetech.info
@@ -3382,10 +3351,10 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1910: The Question of Co-Operative Societies at the International Soci
  alist Congress in Copenhagen (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1910/sep/25.htm
+URL:/archive/lenin/writings-1910/#p635
 DESCRIPTION:The Question of Co-Operative Societies at the International Socialist 
- Congress in Copenhagen\, V. I. Lenin\, 1910. https://www.marxists.org/
- archive/lenin/works/1910/sep/25.htm
+ Congress in Copenhagen\, V. I. Lenin\, 1910. /archive/lenin/writings-1
+ 910/#p635
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0926@invariancetech.info
@@ -3395,9 +3364,9 @@ DTEND;VALUE=DATE:20000927
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1905: Friends Meet (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1905/sep/26.htm
-DESCRIPTION:Friends Meet\, V. I. Lenin\, 1905. https://www.marxists.org/archive/le
- nin/works/1905/sep/26.htm
+URL:/archive/lenin/writings-1905-2/#p226
+DESCRIPTION:Friends Meet\, V. I. Lenin\, 1905. /archive/lenin/writings-1905-2/#p22
+ 6
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0927@invariancetech.info
@@ -3407,9 +3376,9 @@ DTEND;VALUE=DATE:20000928
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1917: One of the Fundamental Questions of the Revolution (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1917/sep/27.htm
+URL:/archive/lenin/writings-1917-2/#p1806
 DESCRIPTION:One of the Fundamental Questions of the Revolution\, V. I. Lenin\, 191
- 7. https://www.marxists.org/archive/lenin/works/1917/sep/27.htm
+ 7. /archive/lenin/writings-1917-2/#p1806
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0928@invariancetech.info
@@ -3419,9 +3388,9 @@ DTEND;VALUE=DATE:20000929
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1912: The End of the Italo-Turkish War (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1912/sep/28.htm
-DESCRIPTION:The End of the Italo-Turkish War\, V. I. Lenin\, 1912. https://www.mar
- xists.org/archive/lenin/works/1912/sep/28.htm
+URL:/archive/lenin/writings-1912/#p2376
+DESCRIPTION:The End of the Italo-Turkish War\, V. I. Lenin\, 1912. /archive/lenin/
+ writings-1912/#p2376
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0929@invariancetech.info
@@ -3431,9 +3400,9 @@ DTEND;VALUE=DATE:20000930
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1917: The Russian Revolution and Civil War (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1917/sep/29.htm
-DESCRIPTION:The Russian Revolution and Civil War\, V. I. Lenin\, 1917. https://www
- .marxists.org/archive/lenin/works/1917/sep/29.htm
+URL:/archive/lenin/writings-1917-2/#p1881
+DESCRIPTION:The Russian Revolution and Civil War\, V. I. Lenin\, 1917. /archive/le
+ nin/writings-1917-2/#p1881
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-0930@invariancetech.info
@@ -3444,9 +3413,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1903: Plan of Letters on Tasks of the Revolutionary Youth (V. I. Lenin
  )
-URL:https://www.marxists.org/archive/lenin/works/1903/sep/30a.htm
+URL:/archive/lenin/writings-1903/#p764
 DESCRIPTION:Plan of Letters on Tasks of the Revolutionary Youth\, V. I. Lenin\, 19
- 03. https://www.marxists.org/archive/lenin/works/1903/sep/30a.htm
+ 03. /archive/lenin/writings-1903/#p764
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1001@invariancetech.info
@@ -3456,9 +3425,9 @@ DTEND;VALUE=DATE:20001002
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1903: Maximum Brazenness and Minimum Logic (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1903/oct/01a.htm
-DESCRIPTION:Maximum Brazenness and Minimum Logic\, V. I. Lenin\, 1903. https://www
- .marxists.org/archive/lenin/works/1903/oct/01a.htm
+URL:/archive/lenin/writings-1903/#p831
+DESCRIPTION:Maximum Brazenness and Minimum Logic\, V. I. Lenin\, 1903. /archive/le
+ nin/writings-1903/#p831
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1002@invariancetech.info
@@ -3468,9 +3437,9 @@ DTEND;VALUE=DATE:20001003
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1920: Tasks of the Youth Leagues (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1920/oct/02.htm
-DESCRIPTION:Tasks of the Youth Leagues\, V. I. Lenin\, 1920. https://www.marxists.
- org/archive/lenin/works/1920/oct/02.htm
+URL:/archive/lenin/writings-1920-2/#p630
+DESCRIPTION:Tasks of the Youth Leagues\, V. I. Lenin\, 1920. /archive/lenin/writin
+ gs-1920-2/#p630
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1003@invariancetech.info
@@ -3479,10 +3448,10 @@ DTSTART;VALUE=DATE:20001003
 DTEND;VALUE=DATE:20001004
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
-SUMMARY:1905: The Zemstvo Congress (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1905/oct/03.htm
-DESCRIPTION:The Zemstvo Congress\, V. I. Lenin\, 1905. https://www.marxists.org/ar
- chive/lenin/works/1905/oct/03.htm
+SUMMARY:1908: British and German Workers Demonstrate for Peace (V. I. Lenin)
+URL:/archive/lenin/writings-1908/#p1000
+DESCRIPTION:British and German Workers Demonstrate for Peace\, V. I. Lenin\, 1908.
+  /archive/lenin/writings-1908/#p1000
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1004@invariancetech.info
@@ -3493,10 +3462,10 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1903: To the Minutes Committee of the Second Congress of the R.S.D.L.P
  . (October 4\, 1903) (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1903/oct/04.htm
+URL:/archive/lenin/writings-1903/#p862
 DESCRIPTION:To the Minutes Committee of the Second Congress of the R.S.D.L.P. (Oct
- ober 4\, 1903)\, V. I. Lenin\, 1903. https://www.marxists.org/archive/
- lenin/works/1903/oct/04.htm
+ ober 4\, 1903)\, V. I. Lenin\, 1903. /archive/lenin/writings-1903/#p86
+ 2
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1005@invariancetech.info
@@ -3507,10 +3476,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1912: The Priesthood in the Elections\, and Elections with the Priesth
  ood (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1912/oct/05.htm
+URL:/archive/lenin/writings-1912/#p2519
 DESCRIPTION:The Priesthood in the Elections\, and Elections with the Priesthood\, 
- V. I. Lenin\, 1912. https://www.marxists.org/archive/lenin/works/1912/
- oct/05.htm
+ V. I. Lenin\, 1912. /archive/lenin/writings-1912/#p2519
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1006@invariancetech.info
@@ -3521,10 +3489,10 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1903: To the Minutes Committee of the Second Congress of the R.S.D.L.P
  . (October 6\, 1903) (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1903/sep/23.htm
+URL:/archive/lenin/writings-1903/#p761
 DESCRIPTION:To the Minutes Committee of the Second Congress of the R.S.D.L.P. (Oct
- ober 6\, 1903)\, V. I. Lenin\, 1903. https://www.marxists.org/archive/
- lenin/works/1903/sep/23.htm
+ ober 6\, 1903)\, V. I. Lenin\, 1903. /archive/lenin/writings-1903/#p76
+ 1
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1007@invariancetech.info
@@ -3535,10 +3503,10 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1921: Draft Decision for the Politbureau of the C.C.\, R.C.P.(B.) on t
  he Question of the Far-Eastern Republic (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1921/oct/07.htm
+URL:/archive/lenin/writings-1921-2/#p1843
 DESCRIPTION:Draft Decision for the Politbureau of the C.C.\, R.C.P.(B.) on the Que
- stion of the Far-Eastern Republic\, V. I. Lenin\, 1921. https://www.ma
- rxists.org/archive/lenin/works/1921/oct/07.htm
+ stion of the Far-Eastern Republic\, V. I. Lenin\, 1921. /archive/lenin
+ /writings-1921-2/#p1843
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1008@invariancetech.info
@@ -3549,10 +3517,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1907: Anti-Militarist Propaganda and Young Socialist Workers' Leagues 
  (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1907/oct/08.htm
+URL:/archive/lenin/writings-1907-1/#p2033
 DESCRIPTION:Anti-Militarist Propaganda and Young Socialist Workers' Leagues\, V. I
- . Lenin\, 1907. https://www.marxists.org/archive/lenin/works/1907/oct/
- 08.htm
+ . Lenin\, 1907. /archive/lenin/writings-1907-1/#p2033
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1009@invariancetech.info
@@ -3562,9 +3529,9 @@ DTEND;VALUE=DATE:20001010
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1917: The Tasks of the Revolution (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1917/oct/09.htm
-DESCRIPTION:The Tasks of the Revolution\, V. I. Lenin\, 1917. https://www.marxists
- .org/archive/lenin/works/1917/oct/09.htm
+URL:/archive/lenin/writings-1917-2/#p2455
+DESCRIPTION:The Tasks of the Revolution\, V. I. Lenin\, 1917. /archive/lenin/writi
+ ngs-1917-2/#p2455
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1010@invariancetech.info
@@ -3574,9 +3541,9 @@ DTEND;VALUE=DATE:20001011
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1905: Socialism and the Peasantry (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1905/oct/10.htm
-DESCRIPTION:Socialism and the Peasantry\, V. I. Lenin\, 1905. https://www.marxists
- .org/archive/lenin/works/1905/oct/10.htm
+URL:/archive/lenin/writings-1905-2/#p421
+DESCRIPTION:Socialism and the Peasantry\, V. I. Lenin\, 1905. /archive/lenin/writi
+ ngs-1905-2/#p421
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1011@invariancetech.info
@@ -3586,9 +3553,9 @@ DTEND;VALUE=DATE:20001012
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1915: The First Step (1915) (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1915/oct/11.htm
-DESCRIPTION:The First Step (1915)\, V. I. Lenin\, 1915. https://www.marxists.org/a
- rchive/lenin/works/1915/oct/11.htm
+URL:/archive/lenin/writings-1915/#p1848
+DESCRIPTION:The First Step (1915)\, V. I. Lenin\, 1915. /archive/lenin/writings-19
+ 15/#p1848
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1012@invariancetech.info
@@ -3598,9 +3565,9 @@ DTEND;VALUE=DATE:20001013
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1913: The Liberals and the Land Problem in Britain (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1913/oct/12.htm
-DESCRIPTION:The Liberals and the Land Problem in Britain\, V. I. Lenin\, 1913. htt
- ps://www.marxists.org/archive/lenin/works/1913/oct/12.htm
+URL:/archive/lenin/writings-1913-2/#p809
+DESCRIPTION:The Liberals and the Land Problem in Britain\, V. I. Lenin\, 1913. /ar
+ chive/lenin/writings-1913-2/#p809
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1013@invariancetech.info
@@ -3610,9 +3577,9 @@ DTEND;VALUE=DATE:20001014
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1915: Several Theses (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1915/oct/13.htm
-DESCRIPTION:Several Theses\, V. I. Lenin\, 1915. https://www.marxists.org/archive/
- lenin/works/1915/oct/13.htm
+URL:/archive/lenin/writings-1915/#p1874
+DESCRIPTION:Several Theses\, V. I. Lenin\, 1915. /archive/lenin/writings-1915/#p18
+ 74
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1014@invariancetech.info
@@ -3634,9 +3601,9 @@ DTEND;VALUE=DATE:20001016
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1901: A Reply to the St. Petersburg Committee (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1901/oct/15.htm
-DESCRIPTION:A Reply to the St. Petersburg Committee\, V. I. Lenin\, 1901. https://
- www.marxists.org/archive/lenin/works/1901/oct/15.htm
+URL:/archive/lenin/writings-1901/#p1000
+DESCRIPTION:A Reply to the St. Petersburg Committee\, V. I. Lenin\, 1901. /archive
+ /lenin/writings-1901/#p1000
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1016@invariancetech.info
@@ -3663,9 +3630,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1905: The Political Strike and the Street Fighting in Moscow (V. I. Le
  nin)
-URL:https://www.marxists.org/archive/lenin/works/1905/oct/17.htm
+URL:/archive/lenin/writings-1905-2/#p588
 DESCRIPTION:The Political Strike and the Street Fighting in Moscow\, V. I. Lenin\,
-  1905. https://www.marxists.org/archive/lenin/works/1905/oct/17.htm
+  1905. /archive/lenin/writings-1905-2/#p588
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1018@invariancetech.info
@@ -3676,10 +3643,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1903: The Second Congress of the League of Russian Revolutionary Socia
  l-Democracy Abroad (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1903/oct/18.htm
+URL:/archive/lenin/writings-1903/#p915
 DESCRIPTION:The Second Congress of the League of Russian Revolutionary Social-Demo
- cracy Abroad\, V. I. Lenin\, 1903. https://www.marxists.org/archive/le
- nin/works/1903/oct/18.htm
+ cracy Abroad\, V. I. Lenin\, 1903. /archive/lenin/writings-1903/#p915
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1019@invariancetech.info
@@ -3702,10 +3668,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1904: Announcement of the Formation of a Bureau of Majority Committees
   (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1904/oct/20a.htm
+URL:/archive/lenin/writings-1904/#p728
 DESCRIPTION:Announcement of the Formation of a Bureau of Majority Committees\, V. 
- I. Lenin\, 1904. https://www.marxists.org/archive/lenin/works/1904/oct
- /20a.htm
+ I. Lenin\, 1904. /archive/lenin/writings-1904/#p728
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1021@invariancetech.info
@@ -3716,10 +3681,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1909: Draft Resolution on the Consolidation of the Party and of Its Un
  ity (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1909/oct/21.htm
+URL:/archive/lenin/writings-1909/#p882
 DESCRIPTION:Draft Resolution on the Consolidation of the Party and of Its Unity\, 
- V. I. Lenin\, 1909. https://www.marxists.org/archive/lenin/works/1909/
- oct/21.htm
+ V. I. Lenin\, 1909. /archive/lenin/writings-1909/#p882
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1022@invariancetech.info
@@ -3743,9 +3707,9 @@ DTEND;VALUE=DATE:20001024
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1911: The Grand Total (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1911/oct/23.htm
-DESCRIPTION:The Grand Total\, V. I. Lenin\, 1911. https://www.marxists.org/archive
- /lenin/works/1911/oct/23.htm
+URL:/archive/lenin/writings-1911/#p1102
+DESCRIPTION:The Grand Total\, V. I. Lenin\, 1911. /archive/lenin/writings-1911/#p1
+ 102
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1024@invariancetech.info
@@ -3755,9 +3719,9 @@ DTEND;VALUE=DATE:20001025
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1905: The Lessons of the Moscow Events (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1905/oct/24.htm
-DESCRIPTION:The Lessons of the Moscow Events\, V. I. Lenin\, 1905. https://www.mar
- xists.org/archive/lenin/works/1905/oct/24.htm
+URL:/archive/lenin/writings-1905-2/#p710
+DESCRIPTION:The Lessons of the Moscow Events\, V. I. Lenin\, 1905. /archive/lenin/
+ writings-1905-2/#p710
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1025@invariancetech.info
@@ -3767,9 +3731,9 @@ DTEND;VALUE=DATE:20001026
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1905: Petty-Bourgeois and Proletarian Socialism (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1905/oct/25.htm
-DESCRIPTION:Petty-Bourgeois and Proletarian Socialism\, V. I. Lenin\, 1905. https:
- //www.marxists.org/archive/lenin/works/1905/oct/25.htm
+URL:/archive/lenin/writings-1905-2/#p730
+DESCRIPTION:Petty-Bourgeois and Proletarian Socialism\, V. I. Lenin\, 1905. /archi
+ ve/lenin/writings-1905-2/#p730
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1026@invariancetech.info
@@ -3779,9 +3743,9 @@ DTEND;VALUE=DATE:20001027
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1905: The All-Russia Political Strike (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1905/oct/26.htm
-DESCRIPTION:The All-Russia Political Strike\, V. I. Lenin\, 1905. https://www.marx
- ists.org/archive/lenin/works/1905/oct/26.htm
+URL:/archive/lenin/writings-1905-2/#p757
+DESCRIPTION:The All-Russia Political Strike\, V. I. Lenin\, 1905. /archive/lenin/w
+ ritings-1905-2/#p757
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1027@invariancetech.info
@@ -3791,9 +3755,9 @@ DTEND;VALUE=DATE:20001028
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1905: A Letter to the International Socialist Bureau (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1905/oct/27.htm
-DESCRIPTION:A Letter to the International Socialist Bureau\, V. I. Lenin\, 1905. h
- ttps://www.marxists.org/archive/lenin/works/1905/oct/27.htm
+URL:/archive/lenin/writings-1905-2/#p781
+DESCRIPTION:A Letter to the International Socialist Bureau\, V. I. Lenin\, 1905. /
+ archive/lenin/writings-1905-2/#p781
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1028@invariancetech.info
@@ -3803,9 +3767,9 @@ DTEND;VALUE=DATE:20001029
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1912: The Horrors of War (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1912/oct/28.htm
-DESCRIPTION:The Horrors of War\, V. I. Lenin\, 1912. https://www.marxists.org/arch
- ive/lenin/works/1912/oct/28.htm
+URL:/archive/lenin/writings-1912/#p2715
+DESCRIPTION:The Horrors of War\, V. I. Lenin\, 1912. /archive/lenin/writings-1912/
+ #p2715
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1029@invariancetech.info
@@ -3815,9 +3779,9 @@ DTEND;VALUE=DATE:20001030
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1903: An Unsubmitted Statement (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1903/oct/29a.htm
-DESCRIPTION:An Unsubmitted Statement\, V. I. Lenin\, 1903. https://www.marxists.or
- g/archive/lenin/works/1903/oct/29a.htm
+URL:/archive/lenin/writings-1903/#p958
+DESCRIPTION:An Unsubmitted Statement\, V. I. Lenin\, 1903. /archive/lenin/writings
+ -1903/#p958
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1030@invariancetech.info
@@ -3827,9 +3791,9 @@ DTEND;VALUE=DATE:20001031
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1904: An Obliging Liberal (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1904/oct/30a.htm
-DESCRIPTION:An Obliging Liberal\, V. I. Lenin\, 1904. https://www.marxists.org/arc
- hive/lenin/works/1904/oct/30a.htm
+URL:/archive/lenin/writings-1904/#p751
+DESCRIPTION:An Obliging Liberal\, V. I. Lenin\, 1904. /archive/lenin/writings-1904
+ /#p751
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1031@invariancetech.info
@@ -3839,9 +3803,9 @@ DTEND;VALUE=DATE:20001101
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1905: The First Results of the Political Alignment (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1905/oct/31.htm
-DESCRIPTION:The First Results of the Political Alignment\, V. I. Lenin\, 1905. htt
- ps://www.marxists.org/archive/lenin/works/1905/oct/31.htm
+URL:/archive/lenin/writings-1905-2/#p794
+DESCRIPTION:The First Results of the Political Alignment\, V. I. Lenin\, 1905. /ar
+ chive/lenin/writings-1905-2/#p794
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1101@invariancetech.info
@@ -3852,10 +3816,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1902: Vulgar Socialism and Narodism as Resurrected by the Socialist-Re
  volutionaries (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1902/nov/01.htm
+URL:/archive/lenin/writings-1902/#p1063
 DESCRIPTION:Vulgar Socialism and Narodism as Resurrected by the Socialist-Revoluti
- onaries\, V. I. Lenin\, 1902. https://www.marxists.org/archive/lenin/w
- orks/1902/nov/01.htm
+ onaries\, V. I. Lenin\, 1902. /archive/lenin/writings-1902/#p1063
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1102@invariancetech.info
@@ -3866,10 +3829,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1917: Resolution of the C.C. on the Opposition within the C.C.\, Novem
  ber 2 (15)\, 1917 (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1917/nov/02.htm
+URL:/archive/lenin/writings-1917-3/#p36
 DESCRIPTION:Resolution of the C.C. on the Opposition within the C.C.\, November 2 
- (15)\, 1917\, V. I. Lenin\, 1917. https://www.marxists.org/archive/len
- in/works/1917/nov/02.htm
+ (15)\, 1917\, V. I. Lenin\, 1917. /archive/lenin/writings-1917-3/#p36
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1103@invariancetech.info
@@ -3880,10 +3842,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1917: Ultimatum from the C.C. Majority of the R.S.D.L.P.(B.) to the Mi
  nority (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1917/nov/03.htm
+URL:/archive/lenin/writings-1917-3/#p53
 DESCRIPTION:Ultimatum from the C.C. Majority of the R.S.D.L.P.(B.) to the Minority
- \, V. I. Lenin\, 1917. https://www.marxists.org/archive/lenin/works/19
- 17/nov/03.htm
+ \, V. I. Lenin\, 1917. /archive/lenin/writings-1917-3/#p53
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1104@invariancetech.info
@@ -3893,9 +3854,9 @@ DTEND;VALUE=DATE:20001105
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1905: The Latest News (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1905/nov/04.htm
-DESCRIPTION:The Latest News\, V. I. Lenin\, 1905. https://www.marxists.org/archive
- /lenin/works/1905/nov/04.htm
+URL:/archive/lenin/writings-1905-2/#p956
+DESCRIPTION:The Latest News\, V. I. Lenin\, 1905. /archive/lenin/writings-1905-2/#
+ p956
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1105@invariancetech.info
@@ -3906,9 +3867,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1903: The Narodnik-Like Bourgeoisie and Distraught Narodism (V. I. Len
  in)
-URL:https://www.marxists.org/archive/lenin/works/1903/nov/05a.htm
+URL:/archive/lenin/writings-1903/#p1005
 DESCRIPTION:The Narodnik-Like Bourgeoisie and Distraught Narodism\, V. I. Lenin\, 
- 1903. https://www.marxists.org/archive/lenin/works/1903/nov/05a.htm
+ 1903. /archive/lenin/writings-1903/#p1005
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1106@invariancetech.info
@@ -3934,9 +3895,9 @@ DTEND;VALUE=DATE:20001108
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1905: Nikolai Ernestovich Bauman (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1905/nov/07.htm
-DESCRIPTION:Nikolai Ernestovich Bauman\, V. I. Lenin\, 1905. https://www.marxists.
- org/archive/lenin/works/1905/nov/07.htm
+URL:/archive/lenin/writings-1905-2/#p984
+DESCRIPTION:Nikolai Ernestovich Bauman\, V. I. Lenin\, 1905. /archive/lenin/writin
+ gs-1905-2/#p984
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1108@invariancetech.info
@@ -3971,9 +3932,9 @@ DTEND;VALUE=DATE:20001111
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1906: On Convening an Extraordinary Party Congress (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1906/nov/10.htm
-DESCRIPTION:On Convening an Extraordinary Party Congress\, V. I. Lenin\, 1906. htt
- ps://www.marxists.org/archive/lenin/works/1906/nov/10.htm
+URL:/archive/lenin/writings-1906-1/#p1302
+DESCRIPTION:On Convening an Extraordinary Party Congress\, V. I. Lenin\, 1906. /ar
+ chive/lenin/writings-1906-1/#p1302
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1111@invariancetech.info
@@ -3984,10 +3945,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1912: Report to the International Socialist Bureau: Elections to the F
  ourth Duma (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1912/nov/11.htm
+URL:/archive/lenin/writings-1912/#p3100
 DESCRIPTION:Report to the International Socialist Bureau: Elections to the Fourth 
- Duma\, V. I. Lenin\, 1912. https://www.marxists.org/archive/lenin/work
- s/1912/nov/11.htm
+ Duma\, V. I. Lenin\, 1912. /archive/lenin/writings-1912/#p3100
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1112@invariancetech.info
@@ -4009,9 +3969,9 @@ DTEND;VALUE=DATE:20001114
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1905: Party Organisation and Party Literature (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1905/nov/13.htm
-DESCRIPTION:Party Organisation and Party Literature\, V. I. Lenin\, 1905. https://
- www.marxists.org/archive/lenin/works/1905/nov/13.htm
+URL:/archive/lenin/writings-1905-2/#p1003
+DESCRIPTION:Party Organisation and Party Literature\, V. I. Lenin\, 1905. /archive
+ /lenin/writings-1905-2/#p1003
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1114@invariancetech.info
@@ -4021,9 +3981,9 @@ DTEND;VALUE=DATE:20001115
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1903: An Unissued Statement (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1903/nov/14a.htm
-DESCRIPTION:An Unissued Statement\, V. I. Lenin\, 1903. https://www.marxists.org/a
- rchive/lenin/works/1903/nov/14a.htm
+URL:/archive/lenin/writings-1903/#p1076
+DESCRIPTION:An Unissued Statement\, V. I. Lenin\, 1903. /archive/lenin/writings-19
+ 03/#p1076
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1115@invariancetech.info
@@ -4034,10 +3994,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1901: Preface to the Pamphlet Documents of the "Unity" Conference (V. 
  I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1901/nov/15.htm
+URL:/archive/lenin/writings-1901/#p1082
 DESCRIPTION:Preface to the Pamphlet Documents of the "Unity" Conference\, V. I. Le
- nin\, 1901. https://www.marxists.org/archive/lenin/works/1901/nov/15.h
- tm
+ nin\, 1901. /archive/lenin/writings-1901/#p1082
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1116@invariancetech.info
@@ -4086,9 +4045,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1904: Outline of a Talk on the Situation Within the Party (V. I. Lenin
  )
-URL:https://www.marxists.org/archive/lenin/works/1904/nov/19a.htm
+URL:/archive/lenin/writings-1904/#p828
 DESCRIPTION:Outline of a Talk on the Situation Within the Party\, V. I. Lenin\, 19
- 04. https://www.marxists.org/archive/lenin/works/1904/nov/19a.htm
+ 04. /archive/lenin/writings-1904/#p828
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1120@invariancetech.info
@@ -4099,9 +4058,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1905: Revolutionary Office Routine and Revolutionary Action (V. I. Len
  in)
-URL:https://www.marxists.org/archive/lenin/works/1905/nov/20.htm
+URL:/archive/lenin/writings-1905-2/#p1133
 DESCRIPTION:Revolutionary Office Routine and Revolutionary Action\, V. I. Lenin\, 
- 1905. https://www.marxists.org/archive/lenin/works/1905/nov/20.htm
+ 1905. /archive/lenin/writings-1905-2/#p1133
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1121@invariancetech.info
@@ -4125,9 +4084,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1917: Speech at the First All-Russia Congress of the Navy (V. I. Lenin
  )
-URL:https://www.marxists.org/archive/lenin/works/1917/nov/22.htm
+URL:/archive/lenin/writings-1917-3/#p360
 DESCRIPTION:Speech at the First All-Russia Congress of the Navy\, V. I. Lenin\, 19
- 17. https://www.marxists.org/archive/lenin/works/1917/nov/22.htm
+ 17. /archive/lenin/writings-1917-3/#p360
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1123@invariancetech.info
@@ -4161,9 +4120,9 @@ DTEND;VALUE=DATE:20001126
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1895: Gymnasium Farms and Corrective Gymnasia (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1895/nov/25.htm
-DESCRIPTION:Gymnasium Farms and Corrective Gymnasia\, V. I. Lenin\, 1895. https://
- www.marxists.org/archive/lenin/works/1895/nov/25.htm
+URL:/archive/lenin/writings-1895/#p92
+DESCRIPTION:Gymnasium Farms and Corrective Gymnasia\, V. I. Lenin\, 1895. /archive
+ /lenin/writings-1895/#p92
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1126@invariancetech.info
@@ -4173,9 +4132,9 @@ DTEND;VALUE=DATE:20001127
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1911: Hyndman on Marx (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1911/nov/26.htm
-DESCRIPTION:Hyndman on Marx\, V. I. Lenin\, 1911. https://www.marxists.org/archive
- /lenin/works/1911/nov/26.htm
+URL:/archive/lenin/writings-1911/#p1211
+DESCRIPTION:Hyndman on Marx\, V. I. Lenin\, 1911. /archive/lenin/writings-1911/#p1
+ 211
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1127@invariancetech.info
@@ -4185,9 +4144,9 @@ DTEND;VALUE=DATE:20001128
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1917: Outline Programme for Peace Negotiations (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1917/nov/27.htm
-DESCRIPTION:Outline Programme for Peace Negotiations\, V. I. Lenin\, 1917. https:/
- /www.marxists.org/archive/lenin/works/1917/nov/27.htm
+URL:/archive/lenin/writings-1917-3/#p398
+DESCRIPTION:Outline Programme for Peace Negotiations\, V. I. Lenin\, 1917. /archiv
+ e/lenin/writings-1917-3/#p398
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1128@invariancetech.info
@@ -4197,9 +4156,9 @@ DTEND;VALUE=DATE:20001129
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1909: A Shameful Fiasco (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1909/nov/28.htm
-DESCRIPTION:A Shameful Fiasco\, V. I. Lenin\, 1909. https://www.marxists.org/archi
- ve/lenin/works/1909/nov/28.htm
+URL:/archive/lenin/writings-1909/#p949
+DESCRIPTION:A Shameful Fiasco\, V. I. Lenin\, 1909. /archive/lenin/writings-1909/#
+ p949
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1129@invariancetech.info
@@ -4238,9 +4197,9 @@ DTEND;VALUE=DATE:20001202
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1902: New Events and Old Questions (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1902/dec/01.htm
-DESCRIPTION:New Events and Old Questions\, V. I. Lenin\, 1902. https://www.marxist
- s.org/archive/lenin/works/1902/dec/01.htm
+URL:/archive/lenin/writings-1902/#p1124
+DESCRIPTION:New Events and Old Questions\, V. I. Lenin\, 1902. /archive/lenin/writ
+ ings-1902/#p1124
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1202@invariancetech.info
@@ -4250,9 +4209,9 @@ DTEND;VALUE=DATE:20001203
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1905: The Socialist Party and Non-Party Revolutionism (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1905/dec/02.htm
+URL:/archive/lenin/writings-1905-2/#p1166
 DESCRIPTION:The Socialist Party and Non-Party Revolutionism\, V. I. Lenin\, 1905. 
- https://www.marxists.org/archive/lenin/works/1905/dec/02.htm
+ /archive/lenin/writings-1905-2/#p1166
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1203@invariancetech.info
@@ -4286,9 +4245,9 @@ DTEND;VALUE=DATE:20001206
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1914: A German Voice on the War (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1914/dec/05.htm
-DESCRIPTION:A German Voice on the War\, V. I. Lenin\, 1914. https://www.marxists.o
- rg/archive/lenin/works/1914/dec/05.htm
+URL:/archive/lenin/writings-1914-2/#p923
+DESCRIPTION:A German Voice on the War\, V. I. Lenin\, 1914. /archive/lenin/writing
+ s-1914-2/#p923
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1206@invariancetech.info
@@ -4298,9 +4257,9 @@ DTEND;VALUE=DATE:20001207
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1901: A Talk With Defenders of Economism (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1901/dec/06.htm
-DESCRIPTION:A Talk With Defenders of Economism\, V. I. Lenin\, 1901. https://www.m
- arxists.org/archive/lenin/works/1901/dec/06.htm
+URL:/archive/lenin/writings-1901/#p1125
+DESCRIPTION:A Talk With Defenders of Economism\, V. I. Lenin\, 1901. /archive/leni
+ n/writings-1901/#p1125
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1207@invariancetech.info
@@ -4325,10 +4284,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1911: The Slogans and Organisation of Social-Democratic Work Inside an
  d Outside the Duma (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1911/dec/08.htm
+URL:/archive/lenin/writings-1911/#p1334
 DESCRIPTION:The Slogans and Organisation of Social-Democratic Work Inside and Outs
- ide the Duma\, V. I. Lenin\, 1911. https://www.marxists.org/archive/le
- nin/works/1911/dec/08.htm
+ ide the Duma\, V. I. Lenin\, 1911. /archive/lenin/writings-1911/#p1334
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1209@invariancetech.info
@@ -4339,10 +4297,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1904: Statement and Documents on the Break of the Central Institutions
   with the Party (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1904/dec/09a.htm
+URL:/archive/lenin/writings-1904/#p942
 DESCRIPTION:Statement and Documents on the Break of the Central Institutions with 
- the Party\, V. I. Lenin\, 1904. https://www.marxists.org/archive/lenin
- /works/1904/dec/09a.htm
+ the Party\, V. I. Lenin\, 1904. /archive/lenin/writings-1904/#p942
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1210@invariancetech.info
@@ -4367,10 +4324,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1913: The Cadets and "The Right of Nations to Self-Determination" (V. 
  I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1913/dec/11.htm
+URL:/archive/lenin/writings-1913-2/#p1657
 DESCRIPTION:The Cadets and "The Right of Nations to Self-Determination"\, V. I. Le
- nin\, 1913. https://www.marxists.org/archive/lenin/works/1913/dec/11.h
- tm
+ nin\, 1913. /archive/lenin/writings-1913-2/#p1657
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1212@invariancetech.info
@@ -4379,11 +4335,10 @@ DTSTART;VALUE=DATE:20001212
 DTEND;VALUE=DATE:20001213
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
-SUMMARY:1912: The Working Class and its "Parliamentary" Representatives (V. I.
-  Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1912/dec/12.htm
-DESCRIPTION:The Working Class and its "Parliamentary" Representatives\, V. I. Leni
- n\, 1912. https://www.marxists.org/archive/lenin/works/1912/dec/12.htm
+SUMMARY:1914: Dead Chauvinism and Living Socialism (V. I. Lenin)
+URL:/archive/lenin/writings-1914-2/#p966
+DESCRIPTION:Dead Chauvinism and Living Socialism\, V. I. Lenin\, 1914. /archive/le
+ nin/writings-1914-2/#p966
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1213@invariancetech.info
@@ -4393,9 +4348,9 @@ DTEND;VALUE=DATE:20001214
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1909: Concerning Vekhi (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1909/dec/13.htm
-DESCRIPTION:Concerning Vekhi\, V. I. Lenin\, 1909. https://www.marxists.org/archiv
- e/lenin/works/1909/dec/13.htm
+URL:/archive/lenin/writings-1909/#p1056
+DESCRIPTION:Concerning Vekhi\, V. I. Lenin\, 1909. /archive/lenin/writings-1909/#p
+ 1056
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1214@invariancetech.info
@@ -4405,9 +4360,9 @@ DTEND;VALUE=DATE:20001215
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1913: The Nationality of Pupils in Russian Schools (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1913/dec/14.htm
-DESCRIPTION:The Nationality of Pupils in Russian Schools\, V. I. Lenin\, 1913. htt
- ps://www.marxists.org/archive/lenin/works/1913/dec/14.htm
+URL:/archive/lenin/writings-1913-2/#p1691
+DESCRIPTION:The Nationality of Pupils in Russian Schools\, V. I. Lenin\, 1913. /ar
+ chive/lenin/writings-1913-2/#p1691
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1215@invariancetech.info
@@ -4418,10 +4373,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1901: On the Twenty-Fifth Anniversary of the Revolutionary Activity of
   G. V. Plekhanov (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1901/dec/15.htm
+URL:/archive/lenin/writings-1901/#p1149
 DESCRIPTION:On the Twenty-Fifth Anniversary of the Revolutionary Activity of G. V.
-  Plekhanov\, V. I. Lenin\, 1901. https://www.marxists.org/archive/leni
- n/works/1901/dec/15.htm
+  Plekhanov\, V. I. Lenin\, 1901. /archive/lenin/writings-1901/#p1149
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1216@invariancetech.info
@@ -4431,9 +4385,9 @@ DTEND;VALUE=DATE:20001217
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1904: The New Russian Loan (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1904/dec/16.htm
-DESCRIPTION:The New Russian Loan\, V. I. Lenin\, 1904. https://www.marxists.org/ar
- chive/lenin/works/1904/dec/16.htm
+URL:/archive/lenin/writings-1904/#p1025
+DESCRIPTION:The New Russian Loan\, V. I. Lenin\, 1904. /archive/lenin/writings-190
+ 4/#p1025
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1217@invariancetech.info
@@ -4444,10 +4398,10 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1905: Resolution on the Agrarian Question Adopted by the "Majority" Co
  nference at Tammerfors (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1905/dec/17.htm
+URL:/archive/lenin/writings-1905-2/#p1205
 DESCRIPTION:Resolution on the Agrarian Question Adopted by the "Majority" Conferen
- ce at Tammerfors\, V. I. Lenin\, 1905. https://www.marxists.org/archiv
- e/lenin/works/1905/dec/17.htm
+ ce at Tammerfors\, V. I. Lenin\, 1905. /archive/lenin/writings-1905-2/
+ #p1205
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1218@invariancetech.info
@@ -4457,9 +4411,9 @@ DTEND;VALUE=DATE:20001219
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1910: Tolstoy and the Proletarian Struggle (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1910/dec/18.htm
-DESCRIPTION:Tolstoy and the Proletarian Struggle\, V. I. Lenin\, 1910. https://www
- .marxists.org/archive/lenin/works/1910/dec/18.htm
+URL:/archive/lenin/writings-1910/#p1109
+DESCRIPTION:Tolstoy and the Proletarian Struggle\, V. I. Lenin\, 1910. /archive/le
+ nin/writings-1910/#p1109
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1219@invariancetech.info
@@ -4470,10 +4424,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1913: Once More About the International Socialist Bureau and the Liqui
  dators (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1913/dec/19.htm
+URL:/archive/lenin/writings-1913-2/#p1820
 DESCRIPTION:Once More About the International Socialist Bureau and the Liquidators
- \, V. I. Lenin\, 1913. https://www.marxists.org/archive/lenin/works/19
- 13/dec/19.htm
+ \, V. I. Lenin\, 1913. /archive/lenin/writings-1913-2/#p1820
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1220@invariancetech.info
@@ -4483,9 +4436,9 @@ DTEND;VALUE=DATE:20001221
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1901: Demonstrations Have Begun (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1901/dec/20.htm
-DESCRIPTION:Demonstrations Have Begun\, V. I. Lenin\, 1901. https://www.marxists.o
- rg/archive/lenin/works/1901/dec/20.htm
+URL:/archive/lenin/writings-1901/#p1193
+DESCRIPTION:Demonstrations Have Begun\, V. I. Lenin\, 1901. /archive/lenin/writing
+ s-1901/#p1193
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1221@invariancetech.info
@@ -4496,10 +4449,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1915: Social-Chauvinist Policy Behind a Cover of Internationalist Phra
  ses (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1915/dec/21.htm
+URL:/archive/lenin/writings-1915/#p2107
 DESCRIPTION:Social-Chauvinist Policy Behind a Cover of Internationalist Phrases\, 
- V. I. Lenin\, 1915. https://www.marxists.org/archive/lenin/works/1915/
- dec/21.htm
+ V. I. Lenin\, 1915. /archive/lenin/writings-1915/#p2107
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1222@invariancetech.info
@@ -4510,10 +4462,10 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1904: Note by the Vperyod Editorial Board to the Letter of Their St. P
  etersburg Correspondent (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1904/dec/22.htm
+URL:/archive/lenin/writings-1904/#p1042
 DESCRIPTION:Note by the Vperyod Editorial Board to the Letter of Their St. Petersb
- urg Correspondent\, V. I. Lenin\, 1904. https://www.marxists.org/archi
- ve/lenin/works/1904/dec/22.htm
+ urg Correspondent\, V. I. Lenin\, 1904. /archive/lenin/writings-1904/#
+ p1042
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1223@invariancetech.info
@@ -4537,10 +4489,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1906: The Political Situation and the Tasks of the Working Class (V. I
  . Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1906/dec/24.htm
+URL:/archive/lenin/writings-1906-1/#p1638
 DESCRIPTION:The Political Situation and the Tasks of the Working Class\, V. I. Len
- in\, 1906. https://www.marxists.org/archive/lenin/works/1906/dec/24.ht
- m
+ in\, 1906. /archive/lenin/writings-1906-1/#p1638
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1225@invariancetech.info
@@ -4551,10 +4502,9 @@ RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1913: Novoye Vremya and Rech on the Right of Nations to Self-Determina
  tion (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1913/dec/25.htm
+URL:/archive/lenin/writings-1913-2/#p1911
 DESCRIPTION:Novoye Vremya and Rech on the Right of Nations to Self-Determination\,
-  V. I. Lenin\, 1913. https://www.marxists.org/archive/lenin/works/1913
- /dec/25.htm
+  V. I. Lenin\, 1913. /archive/lenin/writings-1913-2/#p1911
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1226@invariancetech.info
@@ -4564,9 +4514,9 @@ DTEND;VALUE=DATE:20001227
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1916: A Letter to V. A. Karpinsky (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1916/dec/26.htm
-DESCRIPTION:A Letter to V. A. Karpinsky\, V. I. Lenin\, 1916. https://www.marxists
- .org/archive/lenin/works/1916/dec/26.htm
+URL:/archive/lenin/writings-1916-1/#p2797
+DESCRIPTION:A Letter to V. A. Karpinsky\, V. I. Lenin\, 1916. /archive/lenin/writi
+ ngs-1916-1/#p2797
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1227@invariancetech.info
@@ -4601,9 +4551,9 @@ DTEND;VALUE=DATE:20001230
 RRULE:FREQ=YEARLY
 TRANSP:TRANSPARENT
 SUMMARY:1900: Note of December 29\, 1900 (V. I. Lenin)
-URL:https://www.marxists.org/archive/lenin/works/1900/dec/note29th.htm
-DESCRIPTION:Note of December 29\, 1900\, V. I. Lenin\, 1900. https://www.marxists.
- org/archive/lenin/works/1900/dec/note29th.htm
+URL:/archive/lenin/writings-1900/#p511
+DESCRIPTION:Note of December 29\, 1900\, V. I. Lenin\, 1900. /archive/lenin/writin
+ gs-1900/#p511
 END:VEVENT
 BEGIN:VEVENT
 UID:otd-1230@invariancetech.info

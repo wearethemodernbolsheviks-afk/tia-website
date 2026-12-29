@@ -63,7 +63,7 @@ html[data-one]:root {
   /* one writer */
   .nt-one .nt-scene { min-height: max(100svh, 700px); } .nt-under { position: relative; z-index: 2; padding: 50px var(--pad) 100px; background: var(--night); .note { max-width: 70ch; } } .nt-role { max-width: 60ch; margin: 0; color: var(--t0); font: 400 clamp(19px, 1.6vw, 25px)/1.45 var(--text); }
   .nt-h { margin: 64px 0 16px; font: 400 clamp(22px, 2.6vw, 40px)/1 var(--head) !important; text-transform: uppercase !important; color: var(--t0); } .nt-two { width: 100%; columns: 2; column-gap: 50px; li { break-inside: avoid; } b { font-size: 19px; } em { font-size: 16px; } } .nt-small b { font-size: 16px; }
-  .nt-vols { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 1px; margin: 0; a { padding: 15px 0; text-align: center; background: var(--k1); color: var(--t0); font: 400 18px/1 var(--text); text-decoration: none; &:hover, &:focus-visible { background: var(--red); color: #000; } } }
+  .nt-years { grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)) !important; } .nt-vols { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 1px; margin: 0; a { padding: 15px 0; text-align: center; background: var(--k1); color: var(--t0); font: 400 18px/1 var(--text); text-decoration: none; &:hover, &:focus-visible { background: var(--red); color: #000; } } }
   .nt-pn { display: flex; justify-content: space-between; gap: 20px; margin: 64px 0 0; a { color: var(--t0); font: 400 17px/1.3 var(--text); text-decoration: none; &:hover { color: var(--hot); } } }
 
   /* ------------------------------------------------ every other page: the picture, the title at its foot, then the page */

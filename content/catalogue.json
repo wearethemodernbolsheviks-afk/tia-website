@@ -1634,6 +1634,812 @@
           ],
           "kind": "hosted",
           "lang": "en"
+        },
+        {
+          "id": "lenin-1897-the-heritage-we-renounce",
+          "slug": "the-heritage-we-renounce",
+          "title": "The Heritage We Renounce",
+          "year": "1897",
+          "kind": "hosted",
+          "lang": "en",
+          "whole": true,
+          "edition": "From the Collected Works, Progress Publishers. Hosted with permission.",
+          "cols": [
+            "lenin-and-october"
+          ]
+        },
+        {
+          "id": "lenin-1904-one-step-forward-two-steps-back",
+          "slug": "one-step-forward-two-steps-back",
+          "title": "One Step Forward, Two Steps Back",
+          "year": "1904",
+          "kind": "hosted",
+          "lang": "en",
+          "whole": true,
+          "edition": "From the Collected Works, Progress Publishers. Hosted with permission.",
+          "cols": [
+            "lenin-and-october"
+          ]
+        },
+        {
+          "id": "lenin-1905-two-tactics-of-social-democracy-in-t",
+          "slug": "two-tactics-of-social-democracy-in-the-democratic-revolution",
+          "title": "Two Tactics of Social-Democracy in the Democratic Revolution",
+          "year": "1905",
+          "kind": "hosted",
+          "lang": "en",
+          "whole": true,
+          "edition": "From the Collected Works, Progress Publishers. Hosted with permission.",
+          "cols": [
+            "lenin-and-october"
+          ]
+        },
+        {
+          "id": "lenin-1913-the-three-sources-and-three-componen",
+          "slug": "the-three-sources-and-three-component-parts-of-marxism",
+          "title": "The Three Sources and Three Component Parts of Marxism",
+          "year": "1913",
+          "kind": "hosted",
+          "lang": "en",
+          "whole": true,
+          "edition": "From the Collected Works, Progress Publishers. Hosted with permission.",
+          "cols": [
+            "lenin-and-october"
+          ]
+        },
+        {
+          "id": "lenin-1914-karl-marx",
+          "slug": "karl-marx",
+          "title": "Karl Marx",
+          "year": "1914",
+          "kind": "hosted",
+          "lang": "en",
+          "whole": true,
+          "edition": "From the Collected Works, Progress Publishers. Hosted with permission.",
+          "cols": [
+            "lenin-and-october"
+          ]
+        },
+        {
+          "id": "lenin-1914-the-right-of-nations-to-self-determi",
+          "slug": "the-right-of-nations-to-self-determination",
+          "title": "The Right of Nations to Self-Determination",
+          "year": "1914",
+          "kind": "hosted",
+          "lang": "en",
+          "whole": true,
+          "edition": "From the Collected Works, Progress Publishers. Hosted with permission.",
+          "cols": [
+            "lenin-and-october"
+          ]
+        },
+        {
+          "id": "lenin-1916-the-military-programme-of-the-prolet",
+          "slug": "the-military-programme-of-the-proletarian-revolution",
+          "title": "The Military Programme of the Proletarian Revolution",
+          "year": "1916",
+          "kind": "hosted",
+          "lang": "en",
+          "whole": true,
+          "edition": "From the Collected Works, Progress Publishers. Hosted with permission.",
+          "cols": [
+            "lenin-and-october"
+          ]
+        },
+        {
+          "id": "lenin-1917-the-april-theses",
+          "slug": "the-april-theses",
+          "title": "The April Theses",
+          "year": "1917",
+          "kind": "hosted",
+          "lang": "en",
+          "whole": true,
+          "edition": "From the Collected Works, Progress Publishers. Hosted with permission.",
+          "cols": [
+            "lenin-and-october"
+          ]
+        },
+        {
+          "id": "lenin-1917-the-tasks-of-the-proletariat-in-our",
+          "slug": "the-tasks-of-the-proletariat-in-our-revolution",
+          "title": "The Tasks of the Proletariat in Our Revolution",
+          "year": "1917",
+          "kind": "hosted",
+          "lang": "en",
+          "whole": true,
+          "edition": "From the Collected Works, Progress Publishers. Hosted with permission.",
+          "cols": [
+            "lenin-and-october"
+          ]
+        },
+        {
+          "id": "lenin-1917-lessons-of-the-revolution",
+          "slug": "lessons-of-the-revolution",
+          "title": "Lessons of the Revolution",
+          "year": "1917",
+          "kind": "hosted",
+          "lang": "en",
+          "whole": true,
+          "edition": "From the Collected Works, Progress Publishers. Hosted with permission.",
+          "cols": [
+            "lenin-and-october"
+          ]
+        },
+        {
+          "id": "lenin-1917-the-impending-catastrophe-and-how-to",
+          "slug": "the-impending-catastrophe-and-how-to-combat-it",
+          "title": "The Impending Catastrophe and How to Combat It",
+          "year": "1917",
+          "kind": "hosted",
+          "lang": "en",
+          "whole": true,
+          "edition": "From the Collected Works, Progress Publishers. Hosted with permission.",
+          "cols": [
+            "lenin-and-october"
+          ]
+        },
+        {
+          "id": "lenin-1917-the-crisis-has-matured",
+          "slug": "the-crisis-has-matured",
+          "title": "The Crisis Has Matured",
+          "year": "1917",
+          "kind": "hosted",
+          "lang": "en",
+          "whole": true,
+          "edition": "From the Collected Works, Progress Publishers. Hosted with permission.",
+          "cols": [
+            "lenin-and-october"
+          ]
+        },
+        {
+          "id": "lenin-1918-the-immediate-tasks-of-the-soviet-go",
+          "slug": "the-immediate-tasks-of-the-soviet-government",
+          "title": "The Immediate Tasks of the Soviet Government",
+          "year": "1918",
+          "kind": "hosted",
+          "lang": "en",
+          "whole": true,
+          "edition": "From the Collected Works, Progress Publishers. Hosted with permission.",
+          "cols": [
+            "lenin-and-october"
+          ]
+        },
+        {
+          "id": "lenin-1918-left-wing-childishness-and-the-petty",
+          "slug": "left-wing-childishness-and-the-petty-bourgeois-mentality",
+          "title": "“Left-Wing” Childishness and the Petty-Bourgeois Mentality",
+          "year": "1918",
+          "kind": "hosted",
+          "lang": "en",
+          "whole": true,
+          "edition": "From the Collected Works, Progress Publishers. Hosted with permission.",
+          "cols": [
+            "lenin-and-october"
+          ]
+        },
+        {
+          "id": "lenin-1918-the-proletarian-revolution-and-the-r",
+          "slug": "the-proletarian-revolution-and-the-renegade-kautsky",
+          "title": "The Proletarian Revolution and the Renegade Kautsky",
+          "year": "1918",
+          "kind": "hosted",
+          "lang": "en",
+          "whole": true,
+          "edition": "From the Collected Works, Progress Publishers. Hosted with permission.",
+          "cols": [
+            "lenin-and-october"
+          ]
+        },
+        {
+          "id": "lenin-1919-economics-and-politics-in-the-era-of",
+          "slug": "economics-and-politics-in-the-era-of-the-dictatorship-of-the",
+          "title": "Economics and Politics in the Era of the Dictatorship of the Proletariat",
+          "year": "1919",
+          "kind": "hosted",
+          "lang": "en",
+          "whole": true,
+          "edition": "From the Collected Works, Progress Publishers. Hosted with permission.",
+          "cols": [
+            "lenin-and-october"
+          ]
+        },
+        {
+          "id": "lenin-1921-once-again-on-the-trade-unions",
+          "slug": "once-again-on-the-trade-unions",
+          "title": "Once Again on the Trade Unions",
+          "year": "1921",
+          "kind": "hosted",
+          "lang": "en",
+          "whole": true,
+          "edition": "From the Collected Works, Progress Publishers. Hosted with permission.",
+          "cols": [
+            "lenin-and-october"
+          ]
+        },
+        {
+          "id": "lenin-1921-the-tax-in-kind",
+          "slug": "the-tax-in-kind",
+          "title": "The Tax in Kind",
+          "year": "1921",
+          "kind": "hosted",
+          "lang": "en",
+          "whole": true,
+          "edition": "From the Collected Works, Progress Publishers. Hosted with permission.",
+          "cols": [
+            "lenin-and-october"
+          ]
+        },
+        {
+          "id": "lenin-1922-role-and-functions-of-the-trade-unio",
+          "slug": "role-and-functions-of-the-trade-unions-under-the-new-economi",
+          "title": "Role and Functions of the Trade Unions under the New Economic Policy",
+          "year": "1922",
+          "kind": "hosted",
+          "lang": "en",
+          "whole": true,
+          "edition": "From the Collected Works, Progress Publishers. Hosted with permission.",
+          "cols": [
+            "lenin-and-october"
+          ]
+        },
+        {
+          "id": "lenin-writings-1893",
+          "slug": "writings-1893",
+          "title": "Writings, 1893",
+          "subtitle": "16 pieces in date order, the undated ones last",
+          "year": "1893",
+          "kind": "hosted",
+          "lang": "en",
+          "cols": [
+            "collected-works"
+          ],
+          "edition": "Everything by Lenin from 1893 in the Lenin Internet Archive’s English text, which follows the Collected Works, Progress Publishers, Moscow, 1960–1970. Sub-headings, tables and note numbers inside the pieces were lost in transcription, so check the printed volume before you quote a table. Letters by Nadezhda Krupskaya that the edition prints with his are kept in their places. Hosted with permission."
+        },
+        {
+          "id": "lenin-writings-1894",
+          "slug": "writings-1894",
+          "title": "Writings, 1894",
+          "subtitle": "25 pieces in date order, the undated ones last",
+          "year": "1894",
+          "kind": "hosted",
+          "lang": "en",
+          "cols": [
+            "collected-works"
+          ],
+          "edition": "Everything by Lenin from 1894 in the Lenin Internet Archive’s English text, which follows the Collected Works, Progress Publishers, Moscow, 1960–1970. Sub-headings, tables and note numbers inside the pieces were lost in transcription, so check the printed volume before you quote a table. Letters by Nadezhda Krupskaya that the edition prints with his are kept in their places. Hosted with permission."
+        },
+        {
+          "id": "lenin-writings-1895",
+          "slug": "writings-1895",
+          "title": "Writings, 1895",
+          "subtitle": "17 pieces in date order, the undated ones last",
+          "year": "1895",
+          "kind": "hosted",
+          "lang": "en",
+          "cols": [
+            "collected-works"
+          ],
+          "edition": "Everything by Lenin from 1895 in the Lenin Internet Archive’s English text, which follows the Collected Works, Progress Publishers, Moscow, 1960–1970. Sub-headings, tables and note numbers inside the pieces were lost in transcription, so check the printed volume before you quote a table. Letters by Nadezhda Krupskaya that the edition prints with his are kept in their places. Hosted with permission."
+        },
+        {
+          "id": "lenin-writings-1896",
+          "slug": "writings-1896",
+          "title": "Writings, 1896",
+          "subtitle": "7 pieces in date order",
+          "year": "1896",
+          "kind": "hosted",
+          "lang": "en",
+          "cols": [
+            "collected-works"
+          ],
+          "edition": "Everything by Lenin from 1896 in the Lenin Internet Archive’s English text, which follows the Collected Works, Progress Publishers, Moscow, 1960–1970. Sub-headings, tables and note numbers inside the pieces were lost in transcription, so check the printed volume before you quote a table. Letters by Nadezhda Krupskaya that the edition prints with his are kept in their places. Hosted with permission."
+        },
+        {
+          "id": "lenin-writings-1897",
+          "slug": "writings-1897",
+          "title": "Writings, 1897",
+          "subtitle": "52 pieces in date order, the undated ones last",
+          "year": "1897",
+          "kind": "hosted",
+          "lang": "en",
+          "cols": [
+            "collected-works"
+          ],
+          "edition": "Everything by Lenin from 1897 in the Lenin Internet Archive’s English text, which follows the Collected Works, Progress Publishers, Moscow, 1960–1970. Sub-headings, tables and note numbers inside the pieces were lost in transcription, so check the printed volume before you quote a table. Letters by Nadezhda Krupskaya that the edition prints with his are kept in their places. Hosted with permission."
+        },
+        {
+          "id": "lenin-writings-1898",
+          "slug": "writings-1898",
+          "title": "Writings, 1898",
+          "subtitle": "39 pieces in date order",
+          "year": "1898",
+          "kind": "hosted",
+          "lang": "en",
+          "cols": [
+            "collected-works"
+          ],
+          "edition": "Everything by Lenin from 1898 in the Lenin Internet Archive’s English text, which follows the Collected Works, Progress Publishers, Moscow, 1960–1970. Sub-headings, tables and note numbers inside the pieces were lost in transcription, so check the printed volume before you quote a table. Letters by Nadezhda Krupskaya that the edition prints with his are kept in their places. Hosted with permission."
+        },
+        {
+          "id": "lenin-writings-1899",
+          "slug": "writings-1899",
+          "title": "Writings, 1899",
+          "subtitle": "104 pieces in date order, the undated ones last",
+          "year": "1899",
+          "kind": "hosted",
+          "lang": "en",
+          "cols": [
+            "collected-works"
+          ],
+          "edition": "Everything by Lenin from 1899 in the Lenin Internet Archive’s English text, which follows the Collected Works, Progress Publishers, Moscow, 1960–1970. Sub-headings, tables and note numbers inside the pieces were lost in transcription, so check the printed volume before you quote a table. Letters by Nadezhda Krupskaya that the edition prints with his are kept in their places. Hosted with permission."
+        },
+        {
+          "id": "lenin-writings-1900",
+          "slug": "writings-1900",
+          "title": "Writings, 1900",
+          "subtitle": "55 pieces in date order",
+          "year": "1900",
+          "kind": "hosted",
+          "lang": "en",
+          "cols": [
+            "collected-works"
+          ],
+          "edition": "Everything by Lenin from 1900 in the Lenin Internet Archive’s English text, which follows the Collected Works, Progress Publishers, Moscow, 1960–1970. Sub-headings, tables and note numbers inside the pieces were lost in transcription, so check the printed volume before you quote a table. Letters by Nadezhda Krupskaya that the edition prints with his are kept in their places. Hosted with permission."
+        },
+        {
+          "id": "lenin-writings-1901",
+          "slug": "writings-1901",
+          "title": "Writings, 1901",
+          "subtitle": "130 pieces in date order, the undated ones last",
+          "year": "1901",
+          "kind": "hosted",
+          "lang": "en",
+          "cols": [
+            "collected-works"
+          ],
+          "edition": "Everything by Lenin from 1901 in the Lenin Internet Archive’s English text, which follows the Collected Works, Progress Publishers, Moscow, 1960–1970. Sub-headings, tables and note numbers inside the pieces were lost in transcription, so check the printed volume before you quote a table. Letters by Nadezhda Krupskaya that the edition prints with his are kept in their places. Hosted with permission."
+        },
+        {
+          "id": "lenin-writings-1902",
+          "slug": "writings-1902",
+          "title": "Writings, 1902",
+          "subtitle": "113 pieces in date order, the undated ones last",
+          "year": "1902",
+          "kind": "hosted",
+          "lang": "en",
+          "cols": [
+            "collected-works"
+          ],
+          "edition": "Everything by Lenin from 1902 in the Lenin Internet Archive’s English text, which follows the Collected Works, Progress Publishers, Moscow, 1960–1970. Sub-headings, tables and note numbers inside the pieces were lost in transcription, so check the printed volume before you quote a table. Letters by Nadezhda Krupskaya that the edition prints with his are kept in their places. Hosted with permission."
+        },
+        {
+          "id": "lenin-writings-1903",
+          "slug": "writings-1903",
+          "title": "Writings, 1903",
+          "subtitle": "157 pieces in date order, the undated ones last",
+          "year": "1903",
+          "kind": "hosted",
+          "lang": "en",
+          "cols": [
+            "collected-works"
+          ],
+          "edition": "Everything by Lenin from 1903 in the Lenin Internet Archive’s English text, which follows the Collected Works, Progress Publishers, Moscow, 1960–1970. Sub-headings, tables and note numbers inside the pieces were lost in transcription, so check the printed volume before you quote a table. Letters by Nadezhda Krupskaya that the edition prints with his are kept in their places. Hosted with permission."
+        },
+        {
+          "id": "lenin-writings-1904",
+          "slug": "writings-1904",
+          "title": "Writings, 1904",
+          "subtitle": "136 pieces in date order, the undated ones last",
+          "year": "1904",
+          "kind": "hosted",
+          "lang": "en",
+          "cols": [
+            "collected-works"
+          ],
+          "edition": "Everything by Lenin from 1904 in the Lenin Internet Archive’s English text, which follows the Collected Works, Progress Publishers, Moscow, 1960–1970. Sub-headings, tables and note numbers inside the pieces were lost in transcription, so check the printed volume before you quote a table. Letters by Nadezhda Krupskaya that the edition prints with his are kept in their places. Hosted with permission."
+        },
+        {
+          "id": "lenin-writings-1905-1",
+          "slug": "writings-1905-1",
+          "title": "Writings, January to August 1905",
+          "subtitle": "151 pieces in date order",
+          "year": "1905",
+          "kind": "hosted",
+          "lang": "en",
+          "cols": [
+            "collected-works"
+          ],
+          "edition": "What Lenin wrote from January to August 1905 in the Lenin Internet Archive’s English text, which follows the Collected Works, Progress Publishers, Moscow, 1960–1970. Sub-headings, tables and note numbers inside the pieces were lost in transcription, so check the printed volume before you quote a table. Letters by Nadezhda Krupskaya that the edition prints with his are kept in their places. Hosted with permission."
+        },
+        {
+          "id": "lenin-writings-1905-2",
+          "slug": "writings-1905-2",
+          "title": "Writings, September to December 1905",
+          "subtitle": "177 pieces in date order, the undated ones last",
+          "year": "1905",
+          "kind": "hosted",
+          "lang": "en",
+          "cols": [
+            "collected-works"
+          ],
+          "edition": "What Lenin wrote from September to December 1905 in the Lenin Internet Archive’s English text, which follows the Collected Works, Progress Publishers, Moscow, 1960–1970. Sub-headings, tables and note numbers inside the pieces were lost in transcription, so check the printed volume before you quote a table. Letters by Nadezhda Krupskaya that the edition prints with his are kept in their places. Hosted with permission."
+        },
+        {
+          "id": "lenin-writings-1906-1",
+          "slug": "writings-1906-1",
+          "title": "Writings, January to December 1906",
+          "subtitle": "112 pieces in date order",
+          "year": "1906",
+          "kind": "hosted",
+          "lang": "en",
+          "cols": [
+            "collected-works"
+          ],
+          "edition": "What Lenin wrote from January to December 1906 in the Lenin Internet Archive’s English text, which follows the Collected Works, Progress Publishers, Moscow, 1960–1970. Sub-headings, tables and note numbers inside the pieces were lost in transcription, so check the printed volume before you quote a table. Letters by Nadezhda Krupskaya that the edition prints with his are kept in their places. Hosted with permission."
+        },
+        {
+          "id": "lenin-writings-1906-2",
+          "slug": "writings-1906-2",
+          "title": "Writings, 1906, without a date",
+          "subtitle": "75 pieces in date order",
+          "year": "1906",
+          "kind": "hosted",
+          "lang": "en",
+          "cols": [
+            "collected-works"
+          ],
+          "edition": "What Lenin wrote from 1906 without a date in the Lenin Internet Archive’s English text, which follows the Collected Works, Progress Publishers, Moscow, 1960–1970. Sub-headings, tables and note numbers inside the pieces were lost in transcription, so check the printed volume before you quote a table. Letters by Nadezhda Krupskaya that the edition prints with his are kept in their places. Hosted with permission."
+        },
+        {
+          "id": "lenin-writings-1907-1",
+          "slug": "writings-1907-1",
+          "title": "Writings, January to October 1907",
+          "subtitle": "78 pieces in date order",
+          "year": "1907",
+          "kind": "hosted",
+          "lang": "en",
+          "cols": [
+            "collected-works"
+          ],
+          "edition": "What Lenin wrote from January to October 1907 in the Lenin Internet Archive’s English text, which follows the Collected Works, Progress Publishers, Moscow, 1960–1970. Sub-headings, tables and note numbers inside the pieces were lost in transcription, so check the printed volume before you quote a table. Letters by Nadezhda Krupskaya that the edition prints with his are kept in their places. Hosted with permission."
+        },
+        {
+          "id": "lenin-writings-1907-2",
+          "slug": "writings-1907-2",
+          "title": "Writings, November to December 1907",
+          "subtitle": "87 pieces in date order, the undated ones last",
+          "year": "1907",
+          "kind": "hosted",
+          "lang": "en",
+          "cols": [
+            "collected-works"
+          ],
+          "edition": "What Lenin wrote from November to December 1907 in the Lenin Internet Archive’s English text, which follows the Collected Works, Progress Publishers, Moscow, 1960–1970. Sub-headings, tables and note numbers inside the pieces were lost in transcription, so check the printed volume before you quote a table. Letters by Nadezhda Krupskaya that the edition prints with his are kept in their places. Hosted with permission."
+        },
+        {
+          "id": "lenin-writings-1908",
+          "slug": "writings-1908",
+          "title": "Writings, 1908",
+          "subtitle": "161 pieces in date order, the undated ones last",
+          "year": "1908",
+          "kind": "hosted",
+          "lang": "en",
+          "cols": [
+            "collected-works"
+          ],
+          "edition": "Everything by Lenin from 1908 in the Lenin Internet Archive’s English text, which follows the Collected Works, Progress Publishers, Moscow, 1960–1970. Sub-headings, tables and note numbers inside the pieces were lost in transcription, so check the printed volume before you quote a table. Letters by Nadezhda Krupskaya that the edition prints with his are kept in their places. Hosted with permission."
+        },
+        {
+          "id": "lenin-writings-1909",
+          "slug": "writings-1909",
+          "title": "Writings, 1909",
+          "subtitle": "116 pieces in date order, the undated ones last",
+          "year": "1909",
+          "kind": "hosted",
+          "lang": "en",
+          "cols": [
+            "collected-works"
+          ],
+          "edition": "Everything by Lenin from 1909 in the Lenin Internet Archive’s English text, which follows the Collected Works, Progress Publishers, Moscow, 1960–1970. Sub-headings, tables and note numbers inside the pieces were lost in transcription, so check the printed volume before you quote a table. Letters by Nadezhda Krupskaya that the edition prints with his are kept in their places. Hosted with permission."
+        },
+        {
+          "id": "lenin-writings-1910",
+          "slug": "writings-1910",
+          "title": "Writings, 1910",
+          "subtitle": "115 pieces in date order, the undated ones last",
+          "year": "1910",
+          "kind": "hosted",
+          "lang": "en",
+          "cols": [
+            "collected-works"
+          ],
+          "edition": "Everything by Lenin from 1910 in the Lenin Internet Archive’s English text, which follows the Collected Works, Progress Publishers, Moscow, 1960–1970. Sub-headings, tables and note numbers inside the pieces were lost in transcription, so check the printed volume before you quote a table. Letters by Nadezhda Krupskaya that the edition prints with his are kept in their places. Hosted with permission."
+        },
+        {
+          "id": "lenin-writings-1911",
+          "slug": "writings-1911",
+          "title": "Writings, 1911",
+          "subtitle": "110 pieces in date order, the undated ones last",
+          "year": "1911",
+          "kind": "hosted",
+          "lang": "en",
+          "cols": [
+            "collected-works"
+          ],
+          "edition": "Everything by Lenin from 1911 in the Lenin Internet Archive’s English text, which follows the Collected Works, Progress Publishers, Moscow, 1960–1970. Sub-headings, tables and note numbers inside the pieces were lost in transcription, so check the printed volume before you quote a table. Letters by Nadezhda Krupskaya that the edition prints with his are kept in their places. Hosted with permission."
+        },
+        {
+          "id": "lenin-writings-1912",
+          "slug": "writings-1912",
+          "title": "Writings, 1912",
+          "subtitle": "229 pieces in date order, the undated ones last",
+          "year": "1912",
+          "kind": "hosted",
+          "lang": "en",
+          "cols": [
+            "collected-works"
+          ],
+          "edition": "Everything by Lenin from 1912 in the Lenin Internet Archive’s English text, which follows the Collected Works, Progress Publishers, Moscow, 1960–1970. Sub-headings, tables and note numbers inside the pieces were lost in transcription, so check the printed volume before you quote a table. Letters by Nadezhda Krupskaya that the edition prints with his are kept in their places. Hosted with permission."
+        },
+        {
+          "id": "lenin-writings-1913-1",
+          "slug": "writings-1913-1",
+          "title": "Writings, January to July 1913",
+          "subtitle": "195 pieces in date order",
+          "year": "1913",
+          "kind": "hosted",
+          "lang": "en",
+          "cols": [
+            "collected-works"
+          ],
+          "edition": "What Lenin wrote from January to July 1913 in the Lenin Internet Archive’s English text, which follows the Collected Works, Progress Publishers, Moscow, 1960–1970. Sub-headings, tables and note numbers inside the pieces were lost in transcription, so check the printed volume before you quote a table. Letters by Nadezhda Krupskaya that the edition prints with his are kept in their places. Hosted with permission."
+        },
+        {
+          "id": "lenin-writings-1913-2",
+          "slug": "writings-1913-2",
+          "title": "Writings, August to December 1913",
+          "subtitle": "133 pieces in date order, the undated ones last",
+          "year": "1913",
+          "kind": "hosted",
+          "lang": "en",
+          "cols": [
+            "collected-works"
+          ],
+          "edition": "What Lenin wrote from August to December 1913 in the Lenin Internet Archive’s English text, which follows the Collected Works, Progress Publishers, Moscow, 1960–1970. Sub-headings, tables and note numbers inside the pieces were lost in transcription, so check the printed volume before you quote a table. Letters by Nadezhda Krupskaya that the edition prints with his are kept in their places. Hosted with permission."
+        },
+        {
+          "id": "lenin-writings-1914-1",
+          "slug": "writings-1914-1",
+          "title": "Writings, January to June 1914",
+          "subtitle": "148 pieces in date order",
+          "year": "1914",
+          "kind": "hosted",
+          "lang": "en",
+          "cols": [
+            "collected-works"
+          ],
+          "edition": "What Lenin wrote from January to June 1914 in the Lenin Internet Archive’s English text, which follows the Collected Works, Progress Publishers, Moscow, 1960–1970. Sub-headings, tables and note numbers inside the pieces were lost in transcription, so check the printed volume before you quote a table. Letters by Nadezhda Krupskaya that the edition prints with his are kept in their places. Hosted with permission."
+        },
+        {
+          "id": "lenin-writings-1914-2",
+          "slug": "writings-1914-2",
+          "title": "Writings, July to December 1914",
+          "subtitle": "100 pieces in date order, the undated ones last",
+          "year": "1914",
+          "kind": "hosted",
+          "lang": "en",
+          "cols": [
+            "collected-works"
+          ],
+          "edition": "What Lenin wrote from July to December 1914 in the Lenin Internet Archive’s English text, which follows the Collected Works, Progress Publishers, Moscow, 1960–1970. Sub-headings, tables and note numbers inside the pieces were lost in transcription, so check the printed volume before you quote a table. Letters by Nadezhda Krupskaya that the edition prints with his are kept in their places. Hosted with permission."
+        },
+        {
+          "id": "lenin-writings-1915",
+          "slug": "writings-1915",
+          "title": "Writings, 1915",
+          "subtitle": "201 pieces in date order, the undated ones last",
+          "year": "1915",
+          "kind": "hosted",
+          "lang": "en",
+          "cols": [
+            "collected-works"
+          ],
+          "edition": "Everything by Lenin from 1915 in the Lenin Internet Archive’s English text, which follows the Collected Works, Progress Publishers, Moscow, 1960–1970. Sub-headings, tables and note numbers inside the pieces were lost in transcription, so check the printed volume before you quote a table. Letters by Nadezhda Krupskaya that the edition prints with his are kept in their places. Hosted with permission."
+        },
+        {
+          "id": "lenin-writings-1916-1",
+          "slug": "writings-1916-1",
+          "title": "Writings, January to December 1916",
+          "subtitle": "179 pieces in date order",
+          "year": "1916",
+          "kind": "hosted",
+          "lang": "en",
+          "cols": [
+            "collected-works"
+          ],
+          "edition": "What Lenin wrote from January to December 1916 in the Lenin Internet Archive’s English text, which follows the Collected Works, Progress Publishers, Moscow, 1960–1970. Sub-headings, tables and note numbers inside the pieces were lost in transcription, so check the printed volume before you quote a table. Letters by Nadezhda Krupskaya that the edition prints with his are kept in their places. Hosted with permission."
+        },
+        {
+          "id": "lenin-writings-1916-2",
+          "slug": "writings-1916-2",
+          "title": "Writings, 1916, without a date",
+          "subtitle": "153 pieces in date order",
+          "year": "1916",
+          "kind": "hosted",
+          "lang": "en",
+          "cols": [
+            "collected-works"
+          ],
+          "edition": "What Lenin wrote from 1916 without a date in the Lenin Internet Archive’s English text, which follows the Collected Works, Progress Publishers, Moscow, 1960–1970. Sub-headings, tables and note numbers inside the pieces were lost in transcription, so check the printed volume before you quote a table. Letters by Nadezhda Krupskaya that the edition prints with his are kept in their places. Hosted with permission."
+        },
+        {
+          "id": "lenin-writings-1917-1",
+          "slug": "writings-1917-1",
+          "title": "Writings, January to May 1917",
+          "subtitle": "239 pieces in date order",
+          "year": "1917",
+          "kind": "hosted",
+          "lang": "en",
+          "cols": [
+            "collected-works"
+          ],
+          "edition": "What Lenin wrote from January to May 1917 in the Lenin Internet Archive’s English text, which follows the Collected Works, Progress Publishers, Moscow, 1960–1970. Sub-headings, tables and note numbers inside the pieces were lost in transcription, so check the printed volume before you quote a table. Letters by Nadezhda Krupskaya that the edition prints with his are kept in their places. Hosted with permission."
+        },
+        {
+          "id": "lenin-writings-1917-2",
+          "slug": "writings-1917-2",
+          "title": "Writings, June to October 1917",
+          "subtitle": "144 pieces in date order",
+          "year": "1917",
+          "kind": "hosted",
+          "lang": "en",
+          "cols": [
+            "collected-works"
+          ],
+          "edition": "What Lenin wrote from June to October 1917 in the Lenin Internet Archive’s English text, which follows the Collected Works, Progress Publishers, Moscow, 1960–1970. Sub-headings, tables and note numbers inside the pieces were lost in transcription, so check the printed volume before you quote a table. Letters by Nadezhda Krupskaya that the edition prints with his are kept in their places. Hosted with permission."
+        },
+        {
+          "id": "lenin-writings-1917-3",
+          "slug": "writings-1917-3",
+          "title": "Writings, November to December 1917",
+          "subtitle": "159 pieces in date order, the undated ones last",
+          "year": "1917",
+          "kind": "hosted",
+          "lang": "en",
+          "cols": [
+            "collected-works"
+          ],
+          "edition": "What Lenin wrote from November to December 1917 in the Lenin Internet Archive’s English text, which follows the Collected Works, Progress Publishers, Moscow, 1960–1970. Sub-headings, tables and note numbers inside the pieces were lost in transcription, so check the printed volume before you quote a table. Letters by Nadezhda Krupskaya that the edition prints with his are kept in their places. Hosted with permission."
+        },
+        {
+          "id": "lenin-writings-1918-1",
+          "slug": "writings-1918-1",
+          "title": "Writings, January to June 1918",
+          "subtitle": "265 pieces in date order",
+          "year": "1918",
+          "kind": "hosted",
+          "lang": "en",
+          "cols": [
+            "collected-works"
+          ],
+          "edition": "What Lenin wrote from January to June 1918 in the Lenin Internet Archive’s English text, which follows the Collected Works, Progress Publishers, Moscow, 1960–1970. Sub-headings, tables and note numbers inside the pieces were lost in transcription, so check the printed volume before you quote a table. Letters by Nadezhda Krupskaya that the edition prints with his are kept in their places. Hosted with permission."
+        },
+        {
+          "id": "lenin-writings-1918-2",
+          "slug": "writings-1918-2",
+          "title": "Writings, July to December 1918",
+          "subtitle": "262 pieces in date order, the undated ones last",
+          "year": "1918",
+          "kind": "hosted",
+          "lang": "en",
+          "cols": [
+            "collected-works"
+          ],
+          "edition": "What Lenin wrote from July to December 1918 in the Lenin Internet Archive’s English text, which follows the Collected Works, Progress Publishers, Moscow, 1960–1970. Sub-headings, tables and note numbers inside the pieces were lost in transcription, so check the printed volume before you quote a table. Letters by Nadezhda Krupskaya that the edition prints with his are kept in their places. Hosted with permission."
+        },
+        {
+          "id": "lenin-writings-1919-1",
+          "slug": "writings-1919-1",
+          "title": "Writings, January to July 1919",
+          "subtitle": "317 pieces in date order",
+          "year": "1919",
+          "kind": "hosted",
+          "lang": "en",
+          "cols": [
+            "collected-works"
+          ],
+          "edition": "What Lenin wrote from January to July 1919 in the Lenin Internet Archive’s English text, which follows the Collected Works, Progress Publishers, Moscow, 1960–1970. Sub-headings, tables and note numbers inside the pieces were lost in transcription, so check the printed volume before you quote a table. Letters by Nadezhda Krupskaya that the edition prints with his are kept in their places. Hosted with permission."
+        },
+        {
+          "id": "lenin-writings-1919-2",
+          "slug": "writings-1919-2",
+          "title": "Writings, August to December 1919",
+          "subtitle": "186 pieces in date order, the undated ones last",
+          "year": "1919",
+          "kind": "hosted",
+          "lang": "en",
+          "cols": [
+            "collected-works"
+          ],
+          "edition": "What Lenin wrote from August to December 1919 in the Lenin Internet Archive’s English text, which follows the Collected Works, Progress Publishers, Moscow, 1960–1970. Sub-headings, tables and note numbers inside the pieces were lost in transcription, so check the printed volume before you quote a table. Letters by Nadezhda Krupskaya that the edition prints with his are kept in their places. Hosted with permission."
+        },
+        {
+          "id": "lenin-writings-1920-1",
+          "slug": "writings-1920-1",
+          "title": "Writings, January to July 1920",
+          "subtitle": "270 pieces in date order",
+          "year": "1920",
+          "kind": "hosted",
+          "lang": "en",
+          "cols": [
+            "collected-works"
+          ],
+          "edition": "What Lenin wrote from January to July 1920 in the Lenin Internet Archive’s English text, which follows the Collected Works, Progress Publishers, Moscow, 1960–1970. Sub-headings, tables and note numbers inside the pieces were lost in transcription, so check the printed volume before you quote a table. Letters by Nadezhda Krupskaya that the edition prints with his are kept in their places. Hosted with permission."
+        },
+        {
+          "id": "lenin-writings-1920-2",
+          "slug": "writings-1920-2",
+          "title": "Writings, August to December 1920",
+          "subtitle": "228 pieces in date order, the undated ones last",
+          "year": "1920",
+          "kind": "hosted",
+          "lang": "en",
+          "cols": [
+            "collected-works"
+          ],
+          "edition": "What Lenin wrote from August to December 1920 in the Lenin Internet Archive’s English text, which follows the Collected Works, Progress Publishers, Moscow, 1960–1970. Sub-headings, tables and note numbers inside the pieces were lost in transcription, so check the printed volume before you quote a table. Letters by Nadezhda Krupskaya that the edition prints with his are kept in their places. Hosted with permission."
+        },
+        {
+          "id": "lenin-writings-1921-1",
+          "slug": "writings-1921-1",
+          "title": "Writings, January to July 1921",
+          "subtitle": "371 pieces in date order",
+          "year": "1921",
+          "kind": "hosted",
+          "lang": "en",
+          "cols": [
+            "collected-works"
+          ],
+          "edition": "What Lenin wrote from January to July 1921 in the Lenin Internet Archive’s English text, which follows the Collected Works, Progress Publishers, Moscow, 1960–1970. Sub-headings, tables and note numbers inside the pieces were lost in transcription, so check the printed volume before you quote a table. Letters by Nadezhda Krupskaya that the edition prints with his are kept in their places. Hosted with permission."
+        },
+        {
+          "id": "lenin-writings-1921-2",
+          "slug": "writings-1921-2",
+          "title": "Writings, August to December 1921",
+          "subtitle": "388 pieces in date order, the undated ones last",
+          "year": "1921",
+          "kind": "hosted",
+          "lang": "en",
+          "cols": [
+            "collected-works"
+          ],
+          "edition": "What Lenin wrote from August to December 1921 in the Lenin Internet Archive’s English text, which follows the Collected Works, Progress Publishers, Moscow, 1960–1970. Sub-headings, tables and note numbers inside the pieces were lost in transcription, so check the printed volume before you quote a table. Letters by Nadezhda Krupskaya that the edition prints with his are kept in their places. Hosted with permission."
+        },
+        {
+          "id": "lenin-writings-1922",
+          "slug": "writings-1922",
+          "title": "Writings, 1922",
+          "subtitle": "366 pieces in date order",
+          "year": "1922",
+          "kind": "hosted",
+          "lang": "en",
+          "cols": [
+            "collected-works"
+          ],
+          "edition": "Everything by Lenin from 1922 in the Lenin Internet Archive’s English text, which follows the Collected Works, Progress Publishers, Moscow, 1960–1970. Sub-headings, tables and note numbers inside the pieces were lost in transcription, so check the printed volume before you quote a table. Letters by Nadezhda Krupskaya that the edition prints with his are kept in their places. Hosted with permission."
+        },
+        {
+          "id": "lenin-writings-1923",
+          "slug": "writings-1923",
+          "title": "Writings, 1923",
+          "subtitle": "10 pieces in date order",
+          "year": "1923",
+          "kind": "hosted",
+          "lang": "en",
+          "cols": [
+            "collected-works"
+          ],
+          "edition": "Everything by Lenin from 1923 in the Lenin Internet Archive’s English text, which follows the Collected Works, Progress Publishers, Moscow, 1960–1970. Sub-headings, tables and note numbers inside the pieces were lost in transcription, so check the printed volume before you quote a table. Letters by Nadezhda Krupskaya that the edition prints with his are kept in their places. Hosted with permission."
         }
       ]
     },
@@ -2047,16 +2853,6 @@
       "note": "Hosted with permission. Bordiga's writings after 1943, written for the party and published unsigned, are filed under the Internationalist Communist Party.",
       "works": [
         {
-          "id": "bordiga-1926-left-in-third-international",
-          "title": "The Communist Left in the Third International",
-          "year": "1926",
-          "kind": "link",
-          "url": "https://www.marxists.org/archive/bordiga/works/1926/comintern.htm",
-          "cols": [
-            "the-communist-left"
-          ]
-        },
-        {
           "id": "bordiga-1921-party-and-class",
           "title": "Party and Class",
           "year": "1921",
@@ -2327,6 +3123,84 @@
           "slug": "the-rome-theses",
           "edition": "Theses on tactics and on the agrarian question, presented by the Left and adopted at the Second Congress of the Communist Party of Italy, Rome, March 1922. Hosted with permission.",
           "lang": "en"
+        },
+        {
+          "id": "bordiga-1970-fragments-of-an-interview-with-amade",
+          "slug": "fragments-of-an-interview-with-amadeo-bordiga",
+          "title": "Fragments of an Interview with Amadeo Bordiga",
+          "year": "1970",
+          "kind": "hosted",
+          "lang": "en",
+          "whole": true,
+          "edition": "From a filmed interview, date uncertain. Translated by Domenico Sambataro. Hosted with permission.",
+          "cols": [
+            "the-communist-left"
+          ]
+        },
+        {
+          "id": "bordiga-1919-in-the-red-light-of-sacrifice-karl-l",
+          "slug": "in-the-red-light-of-sacrifice-karl-liebknecht-rosa-luxemburg",
+          "title": "In the Red Light of Sacrifice: Karl Liebknecht, Rosa Luxemburg",
+          "year": "1919",
+          "kind": "hosted",
+          "lang": "en",
+          "whole": true,
+          "edition": "Il Soviet, 26 January 1919, unsigned. Hosted with permission.",
+          "cols": [
+            "the-communist-left"
+          ]
+        },
+        {
+          "id": "bordiga-1922-the-1st-of-may-in-italy",
+          "slug": "the-1st-of-may-in-italy",
+          "title": "The 1st of May in Italy",
+          "year": "1922",
+          "kind": "hosted",
+          "lang": "en",
+          "whole": true,
+          "edition": "International Press Correspondence, 30 May 1922. Hosted with permission.",
+          "cols": [
+            "the-communist-left"
+          ]
+        },
+        {
+          "id": "bordiga-1926-the-communist-left-in-the-third-inte",
+          "slug": "the-communist-left-in-the-third-international",
+          "title": "The Communist Left in the Third International",
+          "year": "1926",
+          "kind": "hosted",
+          "lang": "en",
+          "whole": true,
+          "edition": "Speech at the enlarged executive of the Communist International, 1926. Hosted with permission.",
+          "cols": [
+            "the-communist-left"
+          ]
+        },
+        {
+          "id": "bordiga-1921-the-meeting-of-the-national-council",
+          "slug": "the-meeting-of-the-national-council-of-the-italian-c-g-l-at",
+          "title": "The Meeting of the National Council of the Italian C.G.L. at Verona",
+          "year": "1921",
+          "kind": "hosted",
+          "lang": "en",
+          "whole": true,
+          "edition": "International Press Correspondence, 2 December 1921. Hosted with permission.",
+          "cols": [
+            "the-communist-left"
+          ]
+        },
+        {
+          "id": "bordiga-1922-the-significance-of-the-socialist-sp",
+          "slug": "the-significance-of-the-socialist-split-in-italy",
+          "title": "The Significance of the Socialist Split in Italy",
+          "year": "1922",
+          "kind": "hosted",
+          "lang": "en",
+          "whole": true,
+          "edition": "International Press Correspondence, 17 October 1922. Hosted with permission.",
+          "cols": [
+            "the-communist-left"
+          ]
         }
       ]
     },
@@ -3005,6 +3879,102 @@
           "slug": "the-naples-theses",
           "edition": "Theses presented at the general meeting in Naples, 17-18 July 1965. Il Programma Comunista no. 14, 1965. Hosted with permission.",
           "lang": "en"
+        },
+        {
+          "id": "bordiga-1959-commentary-on-the-manuscripts-of-184",
+          "slug": "commentary-on-the-manuscripts-of-1844",
+          "title": "Commentary on the Manuscripts of 1844",
+          "year": "1959",
+          "kind": "hosted",
+          "lang": "en",
+          "whole": true,
+          "edition": "Il Programma Comunista, nos. 15–18, 1959. Hosted with permission.",
+          "cols": [
+            "the-communist-left"
+          ],
+          "with": [
+            "bordiga"
+          ]
+        },
+        {
+          "id": "bordiga-1960-immutable-tablets-of-the-communist-t",
+          "slug": "immutable-tablets-of-the-communist-theory-of-the-party",
+          "title": "Immutable Tablets of the Communist Theory of the Party",
+          "year": "1960",
+          "kind": "hosted",
+          "lang": "en",
+          "whole": true,
+          "edition": "Il Programma Comunista, no. 5, March 1960. Translated by AnythingForProximity. Hosted with permission.",
+          "cols": [
+            "the-communist-left"
+          ],
+          "with": [
+            "bordiga"
+          ]
+        },
+        {
+          "id": "bordiga-1961-in-janitzio-death-is-not-scary",
+          "slug": "in-janitzio-death-is-not-scary",
+          "title": "In Janitzio Death Is Not Scary",
+          "year": "1961",
+          "kind": "hosted",
+          "lang": "en",
+          "whole": true,
+          "edition": "Il Programma Comunista, no. 23, December 1961. Translated by Conor Murray. Hosted with permission.",
+          "cols": [
+            "the-communist-left"
+          ],
+          "with": [
+            "bordiga"
+          ]
+        },
+        {
+          "id": "bordiga-1956-the-solution-of-bukharin",
+          "slug": "the-solution-of-bukharin",
+          "title": "The Solution of Bukharin",
+          "year": "1956",
+          "kind": "hosted",
+          "lang": "en",
+          "whole": true,
+          "edition": "Chapters 111–113 of Economic and Social Structure of the Russia of Today. Translated by Leon Thalheimer, 2019. Hosted with permission.",
+          "cols": [
+            "the-communist-left"
+          ],
+          "with": [
+            "bordiga"
+          ]
+        },
+        {
+          "id": "bordiga-1960-vae-victis-germany",
+          "slug": "vae-victis-germany",
+          "title": "“Vae Victis,” Germany!",
+          "year": "1960",
+          "kind": "hosted",
+          "lang": "en",
+          "whole": true,
+          "edition": "Il Programma Comunista, no. 11, June 1960. Translated by AnythingForProximity. Hosted with permission.",
+          "cols": [
+            "the-communist-left"
+          ],
+          "with": [
+            "bordiga"
+          ]
+        },
+        {
+          "id": "bordiga-1952-activism",
+          "slug": "activism",
+          "title": "Activism",
+          "year": "1952",
+          "kind": "hosted",
+          "lang": "en",
+          "whole": true,
+          "edition": "Battaglia Comunista, 1952. Hosted with permission.",
+          "cols": [
+            "the-communist-left"
+          ],
+          "with": [
+            "bordiga"
+          ]
         }
       ]
     },

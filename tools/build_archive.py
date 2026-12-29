@@ -464,7 +464,7 @@ def load():
         a['short'] = 'ICP' if a['slug'] == 'icp' else DISPLAY.get(a['slug'], a['slug']).split()[-1].upper()
         a['nm'] = bool(a.get('filed'))     # a dossier filed among the non-Marxists (others.json group code)
         a['url'] = f"/archive/{a['slug']}/"
-        a['works'].sort(key=lambda w: (year0(w['year']), w['title']))
+        a['works'].sort(key=lambda w: (w['id'].startswith('lenin-writings-'), year0(w['year']), w['id'] if w['id'].startswith('lenin-writings-') else w['title']))
         for w in a['works']:
             w['author'] = a['slug']
             w['authors'] = [a['slug']] + w.get('with', [])
@@ -641,7 +641,7 @@ def parse(text, lang):
             run.append(items[i][1])
             i += 1
         nxt = items[i] if i < len(items) else None
-        prose_next = nxt is not None and nxt[0] in ('p', 'q') and len(nxt[1]) >= 60
+        prose_next = nxt is not None and (nxt[0] in ('p', 'q') and len(nxt[1]) >= 60 or isinstance(nxt[1], str) and nxt[1].startswith('_Dated '))
         if not seen_prose and not prose_next:
             title_page.update(norm_cap(x) for x in run)
         if CONTENTS_RE.match(run[0].replace('_', '')):
@@ -996,6 +996,8 @@ def rights_html(w):
                 'which publishes its volunteers\' work under a Creative Commons Attribution-ShareAlike licence. '
                 f'This edition (reformatted, a few slips corrected) is shared under <a href="{CC_BY_SA}" rel="license noopener">CC BY-SA 4.0</a>. '
                 f'Source: <a href="{attr(w["source"])}" rel="noopener">marxists.org</a>.')
+    if 'ermission' in (w.get('edition') or ''):
+        return ''                         # the edition line says whose permission it is, and it isn't public domain
     return 'Public domain.'
 
 
@@ -1004,7 +1006,7 @@ def rights_txt(w):
         return ('Original in the public domain. Translation made for the Marxists Internet Archive (marxists.org), '
                 'CC BY-SA. This edition (reformatted, a few slips corrected): CC BY-SA 4.0, ' + CC_BY_SA + '\n'
                 'Source: ' + w['source'] + '\nPrepared for the TIA archive: ' + SITE + w['path'])
-    return 'Public domain. Prepared for the TIA archive: ' + SITE + w['path']
+    return ('' if 'ermission' in (w.get('edition') or '') else 'Public domain. ') + 'Prepared for the TIA archive: ' + SITE + w['path']
 
 
 IMPRINT_RE = re.compile(r'TAUSEND|THOUSAND|\bCENTS\b|\bPRICE\b|VERLAG|PRINTED|COPYRIGHT|LIBRARY,? VOL', re.I)
@@ -1066,7 +1068,12 @@ def build_reader(a, w, byslug, others):
     lang = w.get('lang', 'en')
     raw = (CONTENT / 'texts' / f'{w["id"]}.txt').read_text(encoding='utf-8')
     text = prep(raw, lang)
-    items = trim_front(parse(text, lang), w['id'])
+    items = parse(text, lang)
+    if w.get('whole'):                    # already clean: only the title, the writer and the source line go, since the page has them above
+        cut = next((i for i, (k, v) in enumerate(items[:8]) if isinstance(v, str) and v.startswith('_') and v.endswith('_')), -1)
+        items = items[cut + 1:]
+    else:
+        items = trim_front(items, w['id'])
     body_html, toc, index, parts = render_text(items, lang)
     nwords = len(re.findall(r'\w+', text))
     folder = ROOT / w['path'].strip('/')
@@ -1900,7 +1907,7 @@ def build_search_index(authors, works, nm=None):
     for r in json.loads((ROOT / 'assets' / 'atlas_regions.json').read_text(encoding='utf-8')):
         out.append({'t': r['n'], 's': f"{r['y0']}–{'today' if r['y1'] >= 2026 else r['y1']}", 'y': str(r['y0']), 'u': '/atlas/#t-' + r['id'], 'c': r['c'], 'g': 'Territories'})
     for t, u in [('Archive · Index of Marxists', '/archive/'), ('Atlas', '/atlas/'), ('Dispatches and films', '/dispatches/'), ('Films', '/dispatches/#video'), ('Analysis: capital now', '/analysis/'), ('The map of capital', '/spectre/capital/'), ('Chokepoints', '/spectre/chokepoints/'), ('Class struggle monitor: strikes worldwide', '/spectre/strikes/'), ('The cybernetic plan', '/plan/'), ('Cybernetics, as one science', '/plan/theory/'), ('The galaxy', '/archive/galaxy/'),
-                 ('Apps', '/apps/'), ('Secret ballot: a vote anybody can check', '/ballot/'), ('Mass: the public board', '/mass/'), ('Council rooms: private group chat', '/rooms/'), ('How Council rooms work', '/rooms/how/'), ('Sovnet: our browser', '/sovnet/'), ('About', '/about/'), ('The app', '/app/'), ('Word trends', '/archive/#trends'), ('How much of your day is unpaid? Calculator', '/calculators/#unpaid'), ('Labour-time pricer', '/calculators/#labour'), ('Strike fund calculator', '/calculators/#strike'), ('Protest safety', '/safety/'), ('Receive a text shared offline', '/share/'), ('Anatomy of an uprising', '/uprisings/'), ('The Paris Commune, day by day', '/uprisings/paris-commune-1871/'), ('October 1917, hour by hour', '/uprisings/october-1917/'), ('The German Revolution, 1918–19', '/uprisings/german-revolution-1918/'), ('The occupation of the factories, 1920', '/uprisings/turin-1920/'), ('The Hungarian Republic of Councils, 1919', '/uprisings/hungary-1919/'), ('The Shanghai uprising, 1927', '/uprisings/shanghai-1927/'), ('The May Days in Barcelona, 1937', '/uprisings/barcelona-1937/'), ('The Hungarian workers\' councils, 1956', '/uprisings/hungary-1956/'), ('The cybernetic plan: labour vouchers and a planned economy', '/plan/'), ('Build a drone: TIA-3 camera drone', '/experiments/drone/'), ('Cybersyn: a planning network for co-ops', '/experiments/cybersyn/'), ('Borders through time: the USSR, China, France and more', '/atlas/borders/'), ('Narrow places: Hormuz, Malacca, Suez, Panama and who controls them', '/atlas/narrows/'), ('Revolutions: 48 of them played out on the map, 1524 to 2008', '/atlas/revolutions/'), ('Capital in motion: chapter 10, the working day', '/capital/the-working-day/'), ('Capital in motion: chapter 1, the commodity', '/capital/the-commodity/'), ('Capital in motion: chapters 4 to 9, where profit comes from', '/capital/the-trick/'), ('Capital in motion: chapters 2 and 3, money', '/capital/money/'), ('Capital in motion: chapters 11 to 14, many hands', '/capital/many-hands/'), ('Capital in motion: chapters 16 to 22, wages', '/capital/wages/'), ('Capital in motion: chapters 23 and 24, accumulation', '/capital/accumulation/'), ('Capital in motion: chapter 15, machinery', '/capital/machinery/'), ('Capital in motion: chapter 25, the reserve army', '/capital/the-reserve-army/'), ('Capital in motion: chapters 26 to 33, blood and fire', '/capital/blood-and-fire/'), ('The map of capital: the 500 biggest US companies', '/spectre/capital/'), ('Chokepoints: where a strike ripples furthest', '/spectre/chokepoints/'), ('The class struggle monitor: strikes, unions, wages', '/spectre/strikes/'), ('Recursion: the world planned by its parts', '/plan/#world'), ('Translators\' choices: how Marx and Engels were put into English', '/archive/translation/'), ('Can a plan scale to billions? Test it', '/plan/#scale'), ('The galaxy: every paragraph by meaning', '/archive/galaxy/'), ('Posters', '/#posters'), ('The world revolution, imagined', '/atlas/#revolution'), ('German originals of Marx and Engels', WK_URL)]:
+                 ('Apps', '/apps/'), ('Secret ballot: a vote anybody can check', '/ballot/'), ('Mass: the public board', '/mass/'), ('Lenin, day by day', '/archive/lenin/day-by-day/'), ('Council rooms: private group chat', '/rooms/'), ('How Council rooms work', '/rooms/how/'), ('Sovnet: our browser', '/sovnet/'), ('About', '/about/'), ('The app', '/app/'), ('Word trends', '/archive/#trends'), ('How much of your day is unpaid? Calculator', '/calculators/#unpaid'), ('Labour-time pricer', '/calculators/#labour'), ('Strike fund calculator', '/calculators/#strike'), ('Protest safety', '/safety/'), ('Receive a text shared offline', '/share/'), ('Anatomy of an uprising', '/uprisings/'), ('The Paris Commune, day by day', '/uprisings/paris-commune-1871/'), ('October 1917, hour by hour', '/uprisings/october-1917/'), ('The German Revolution, 1918–19', '/uprisings/german-revolution-1918/'), ('The occupation of the factories, 1920', '/uprisings/turin-1920/'), ('The Hungarian Republic of Councils, 1919', '/uprisings/hungary-1919/'), ('The Shanghai uprising, 1927', '/uprisings/shanghai-1927/'), ('The May Days in Barcelona, 1937', '/uprisings/barcelona-1937/'), ('The Hungarian workers\' councils, 1956', '/uprisings/hungary-1956/'), ('The cybernetic plan: labour vouchers and a planned economy', '/plan/'), ('Build a drone: TIA-3 camera drone', '/experiments/drone/'), ('Cybersyn: a planning network for co-ops', '/experiments/cybersyn/'), ('Borders through time: the USSR, China, France and more', '/atlas/borders/'), ('Narrow places: Hormuz, Malacca, Suez, Panama and who controls them', '/atlas/narrows/'), ('Revolutions: 48 of them played out on the map, 1524 to 2008', '/atlas/revolutions/'), ('Capital in motion: chapter 10, the working day', '/capital/the-working-day/'), ('Capital in motion: chapter 1, the commodity', '/capital/the-commodity/'), ('Capital in motion: chapters 4 to 9, where profit comes from', '/capital/the-trick/'), ('Capital in motion: chapters 2 and 3, money', '/capital/money/'), ('Capital in motion: chapters 11 to 14, many hands', '/capital/many-hands/'), ('Capital in motion: chapters 16 to 22, wages', '/capital/wages/'), ('Capital in motion: chapters 23 and 24, accumulation', '/capital/accumulation/'), ('Capital in motion: chapter 15, machinery', '/capital/machinery/'), ('Capital in motion: chapter 25, the reserve army', '/capital/the-reserve-army/'), ('Capital in motion: chapters 26 to 33, blood and fire', '/capital/blood-and-fire/'), ('The map of capital: the 500 biggest US companies', '/spectre/capital/'), ('Chokepoints: where a strike ripples furthest', '/spectre/chokepoints/'), ('The class struggle monitor: strikes, unions, wages', '/spectre/strikes/'), ('Recursion: the world planned by its parts', '/plan/#world'), ('Translators\' choices: how Marx and Engels were put into English', '/archive/translation/'), ('Can a plan scale to billions? Test it', '/plan/#scale'), ('The galaxy: every paragraph by meaning', '/archive/galaxy/'), ('Posters', '/#posters'), ('The world revolution, imagined', '/atlas/#revolution'), ('German originals of Marx and Engels', WK_URL)]:
         out.append({'t': t, 's': '', 'y': '', 'u': u, 'c': RED, 'g': 'Pages'})
     for t, s, u in [('Invariance theme', 'Setting', '#do-theme-one'),
                     ('High contrast theme', 'Setting', '#do-theme-contrast'), ('Display and language', 'Setting', '#do-settings')] + \
@@ -1911,7 +1918,7 @@ def build_search_index(authors, works, nm=None):
 
 
 def build_sitemap(authors, works, cols, ws=(), nm=None):
-    urls = ['/', '/apps/', '/mass/', '/rooms/', '/ballot/', '/archive/translation/', '/archive/', '/capital/', '/capital/the-commodity/', '/capital/money/', '/capital/the-trick/', '/capital/the-working-day/', '/capital/many-hands/', '/capital/machinery/', '/capital/wages/', '/capital/accumulation/', '/capital/the-reserve-army/', '/capital/blood-and-fire/', '/capital/round-and-round/', '/capital/fast-and-slow/', '/capital/does-it-fit/', '/atlas/', '/atlas/revolutions/', '/atlas/narrows/', '/atlas/infrastructure/', '/dispatches/', '/analysis/', '/act/', '/about/', '/app/', '/calculators/', '/safety/', '/uprisings/', '/uprisings/paris-commune-1871/', '/uprisings/october-1917/', '/uprisings/german-revolution-1918/', '/uprisings/turin-1920/', '/uprisings/hungary-1919/', '/uprisings/shanghai-1927/', '/uprisings/barcelona-1937/', '/uprisings/hungary-1956/', '/plan/', '/archive/galaxy/', '/atlas/borders/', '/spectre/capital/', '/spectre/chokepoints/', '/spectre/strikes/']
+    urls = ['/', '/archive/lenin/day-by-day/', '/apps/', '/mass/', '/rooms/', '/ballot/', '/archive/translation/', '/archive/', '/capital/', '/capital/the-commodity/', '/capital/money/', '/capital/the-trick/', '/capital/the-working-day/', '/capital/many-hands/', '/capital/machinery/', '/capital/wages/', '/capital/accumulation/', '/capital/the-reserve-army/', '/capital/blood-and-fire/', '/capital/round-and-round/', '/capital/fast-and-slow/', '/capital/does-it-fit/', '/atlas/', '/atlas/revolutions/', '/atlas/narrows/', '/atlas/infrastructure/', '/dispatches/', '/analysis/', '/act/', '/about/', '/app/', '/calculators/', '/safety/', '/uprisings/', '/uprisings/paris-commune-1871/', '/uprisings/october-1917/', '/uprisings/german-revolution-1918/', '/uprisings/turin-1920/', '/uprisings/hungary-1919/', '/uprisings/shanghai-1927/', '/uprisings/barcelona-1937/', '/uprisings/hungary-1956/', '/plan/', '/archive/galaxy/', '/atlas/borders/', '/spectre/capital/', '/spectre/chokepoints/', '/spectre/strikes/']
     urls += [a['url'] for a in authors]
     urls += [a['url'] + 'works/' for a in authors if a.get('bib')]
     urls += [w['path'] for w in sorted(works.values(), key=lambda w: w['id']) if w['kind'] == 'hosted']
@@ -2005,6 +2012,18 @@ def load_bibliography(a, byslug):
                 item['u'] = w['path']
                 break
         items.append(item)
+    f = CONTENT / f'{a["slug"]}_index.json'         # collected writings by year: each line goes to its own place in them
+    if f.exists():
+        at = json.loads(f.read_text(encoding='utf-8'))
+        byid = {w['id']: w for w in hosted}
+        folder = {}
+        for u, x in at.items():
+            folder.setdefault(u.rsplit('/', 1)[0], x)
+        for i in items:
+            k = i['u'][len(base):] if i['u'].startswith(base) else ''
+            x = at.get(k) or (folder.get(k.rsplit('/', 1)[0]) if k.endswith(('index.htm', 'index.html')) else None)
+            if not i['h'] and x and x[0] in byid:
+                i['h'], i['u'] = byid[x[0]], f'{byid[x[0]]["path"]}#{x[1]}'
     items.sort(key=lambda i: i['y'])
     return items
 
@@ -5657,6 +5676,7 @@ def main():
     print(f'  calendar: {build_calendar()} days')
     build_embed()
     build_title_index(works, byslug)
+    import build_lenin; build_lenin.build()
     build_calculators(); build_safety(); build_press_share(); build_galaxy_page(); build_drone_page(); build_cybersyn_page(); build_borders_page(); build_narrows_page(); build_revolutions_page(); build_infra_page(); build_capital(); build_spectre_pages(); add_theory_boxes()
     print(f'  share list: {build_share_list(works, nm)} texts; uprisings: {build_uprisings()}')
     print(f'  search index: {build_search_index(authors, works, nm)} entries')

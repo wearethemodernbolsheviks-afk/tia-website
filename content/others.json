@@ -718,43 +718,8 @@
    "group": "NM-08",
    "role": "General Secretary of the Soviet Communist Party from 1922 and ruler of the USSR until his death in 1953; author of the doctrine of socialism in one country.",
    "mia": "https://www.marxists.org/reference/archive/stalin/index.htm",
-   "note": "Linked, not hosted: the English translations here are not clearly in the public domain everywhere.",
+   "note": "The works marked as hosted are here in full, in the official English translations. The rest open on the Marxists Internet Archive.",
    "works": [
-    {
-     "id": "stalin-1906-anarchism-socialism",
-     "title": "Anarchism or Socialism?",
-     "year": "1906",
-     "kind": "link",
-     "url": "https://www.marxists.org/reference/archive/stalin/works/1906/12/x01.htm"
-    },
-    {
-     "id": "stalin-1913-national-question",
-     "title": "Marxism and the National Question",
-     "year": "1913",
-     "kind": "link",
-     "url": "https://www.marxists.org/reference/archive/stalin/works/1913/03a.htm"
-    },
-    {
-     "id": "stalin-1924-foundations",
-     "title": "The Foundations of Leninism",
-     "year": "1924",
-     "kind": "link",
-     "url": "https://www.marxists.org/reference/archive/stalin/works/1924/foundations-leninism/index.htm"
-    },
-    {
-     "id": "stalin-1926-questions",
-     "title": "Concerning Questions of Leninism",
-     "year": "1926",
-     "kind": "link",
-     "url": "https://www.marxists.org/reference/archive/stalin/works/1926/01/25.htm"
-    },
-    {
-     "id": "stalin-1938-dialectical",
-     "title": "Dialectical and Historical Materialism",
-     "year": "1938",
-     "kind": "link",
-     "url": "https://www.marxists.org/reference/archive/stalin/works/1938/09.htm"
-    },
     {
      "id": "stalin-1938-short-course",
      "title": "History of the Communist Party of the Soviet Union (Bolsheviks): Short Course",
@@ -763,11 +728,354 @@
      "url": "https://www.marxists.org/reference/archive/stalin/works/1939/x01/index.htm"
     },
     {
+     "id": "stalin-1906-anarchism-socialism",
+     "slug": "anarchism-or-socialism",
+     "title": "Anarchism or Socialism?",
+     "year": "1906",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "Works, volume 1, Foreign Languages Publishing House, Moscow, 1953–1955. Hosted with permission."
+    },
+    {
+     "id": "stalin-1905-briefly-about-disagreements-in-the-p",
+     "slug": "briefly-about-disagreements-in-the-party",
+     "title": "Briefly About Disagreements in the Party",
+     "year": "1905",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "Works, volume 1, Foreign Languages Publishing House, Moscow, 1953–1955. Hosted with permission."
+    },
+    {
+     "id": "stalin-1906-the-agrarian-question",
+     "slug": "the-agrarian-question",
+     "title": "The Agrarian Question",
+     "year": "1906",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "Works, volume 1, Foreign Languages Publishing House, Moscow, 1953–1955. Hosted with permission."
+    },
+    {
+     "id": "stalin-1913-national-question",
+     "slug": "marxism-and-the-national-question",
+     "title": "Marxism and the National Question",
+     "year": "1913",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "Prosveshcheniye, nos. 3–5, March–May 1913. Hosted with permission."
+    },
+    {
+     "id": "stalin-1919-report-to-comrade-lenin",
+     "slug": "report-to-comrade-lenin",
+     "title": "Report to Comrade Lenin",
+     "year": "1919",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "Works, volume 4, Foreign Languages Publishing House, Moscow, 1953–1955. Hosted with permission."
+    },
+    {
+     "id": "stalin-1921-our-disagreements",
+     "slug": "our-disagreements",
+     "title": "Our Disagreements",
+     "year": "1921",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "Works, volume 5, Foreign Languages Publishing House, Moscow, 1953–1955. Hosted with permission."
+    },
+    {
+     "id": "stalin-1924-speeches-at-the-thirteenth-conferenc",
+     "slug": "speeches-at-the-thirteenth-conference-of-the-r-c-p-b",
+     "title": "Speeches at the Thirteenth Conference of the R.C.P.(B.)",
+     "year": "1924",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "Works, volume 6, Foreign Languages Publishing House, Moscow, 1953–1955. Hosted with permission."
+    },
+    {
+     "id": "stalin-1924-on-the-death-of-lenin",
+     "slug": "on-the-death-of-lenin",
+     "title": "On the Death of Lenin",
+     "year": "1924",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "Pravda, 30 January 1924. Hosted with permission."
+    },
+    {
+     "id": "stalin-1924-foundations",
+     "slug": "the-foundations-of-leninism",
+     "title": "The Foundations of Leninism",
+     "year": "1924",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "Lectures at the Sverdlov University, April–May 1924. Hosted with permission."
+    },
+    {
+     "id": "stalin-1924-trotskyism-or-leninism",
+     "slug": "trotskyism-or-leninism",
+     "title": "Trotskyism or Leninism?",
+     "year": "1924",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "Speech, 19 November 1924. Pravda, 26 November 1924. Hosted with permission."
+    },
+    {
+     "id": "stalin-1924-the-october-revolution-and-the-tacti",
+     "slug": "the-october-revolution-and-the-tactics-of-the-russian-commun",
+     "title": "The October Revolution and the Tactics of the Russian Communists",
+     "year": "1924",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "Preface to On the Road to October, December 1924. Hosted with permission."
+    },
+    {
+     "id": "stalin-1925-political-report-to-the-fourteenth-c",
+     "slug": "political-report-to-the-fourteenth-congress",
+     "title": "Political Report to the Fourteenth Congress",
+     "year": "1925",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "Works, volume 7, Foreign Languages Publishing House, Moscow, 1953–1955. Hosted with permission."
+    },
+    {
+     "id": "stalin-1926-questions",
+     "slug": "concerning-questions-of-leninism",
+     "title": "Concerning Questions of Leninism",
+     "year": "1926",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "Works, volume 8, Foreign Languages Publishing House, Moscow, 1953–1955. Hosted with permission."
+    },
+    {
+     "id": "stalin-1926-the-social-democratic-deviation-in-o",
+     "slug": "the-social-democratic-deviation-in-our-party",
+     "title": "The Social-Democratic Deviation in Our Party",
+     "year": "1926",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "Works, volume 8, Foreign Languages Publishing House, Moscow, 1953–1955. Hosted with permission."
+    },
+    {
+     "id": "stalin-1926-reply-to-the-discussion-on-the-socia",
+     "slug": "reply-to-the-discussion-on-the-social-democratic-deviation",
+     "title": "Reply to the Discussion on the Social-Democratic Deviation",
+     "year": "1926",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "Works, volume 8, Foreign Languages Publishing House, Moscow, 1953–1955. Hosted with permission."
+    },
+    {
+     "id": "stalin-1926-once-more-on-the-social-democratic-d",
+     "slug": "once-more-on-the-social-democratic-deviation-in-our-party",
+     "title": "Once More on the Social-Democratic Deviation in Our Party",
+     "year": "1926",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "Works, volume 9, Foreign Languages Publishing House, Moscow, 1953–1955. Hosted with permission."
+    },
+    {
+     "id": "stalin-1927-the-revolution-in-china-and-the-task",
+     "slug": "the-revolution-in-china-and-the-tasks-of-the-comintern",
+     "title": "The Revolution in China and the Tasks of the Comintern",
+     "year": "1927",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "Works, volume 9, Foreign Languages Publishing House, Moscow, 1953–1955. Hosted with permission."
+    },
+    {
+     "id": "stalin-1927-the-trotskyist-opposition-before-and",
+     "slug": "the-trotskyist-opposition-before-and-now",
+     "title": "The Trotskyist Opposition Before and Now",
+     "year": "1927",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "Works, volume 10, Foreign Languages Publishing House, Moscow, 1953–1955. Hosted with permission."
+    },
+    {
+     "id": "stalin-1927-political-report-to-the-fifteenth-co",
+     "slug": "political-report-to-the-fifteenth-congress",
+     "title": "Political Report to the Fifteenth Congress",
+     "year": "1927",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "Works, volume 10, Foreign Languages Publishing House, Moscow, 1953–1955. Hosted with permission."
+    },
+    {
+     "id": "stalin-1928-the-work-of-the-april-joint-plenum",
+     "slug": "the-work-of-the-april-joint-plenum",
+     "title": "The Work of the April Joint Plenum",
+     "year": "1928",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "Works, volume 11, Foreign Languages Publishing House, Moscow, 1953–1955. Hosted with permission."
+    },
+    {
+     "id": "stalin-1928-results-of-the-july-plenum",
+     "slug": "results-of-the-july-plenum",
+     "title": "Results of the July Plenum",
+     "year": "1928",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "Works, volume 11, Foreign Languages Publishing House, Moscow, 1953–1955. Hosted with permission."
+    },
+    {
+     "id": "stalin-1928-the-right-danger-in-the-c-p-s-u-b",
+     "slug": "the-right-danger-in-the-c-p-s-u-b",
+     "title": "The Right Danger in the C.P.S.U.(B.)",
+     "year": "1928",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "Works, volume 11, Foreign Languages Publishing House, Moscow, 1953–1955. Hosted with permission."
+    },
+    {
+     "id": "stalin-1928-industrialisation-of-the-country-and",
+     "slug": "industrialisation-of-the-country-and-the-right-deviation",
+     "title": "Industrialisation of the Country and the Right Deviation",
+     "year": "1928",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "Works, volume 11, Foreign Languages Publishing House, Moscow, 1953–1955. Hosted with permission."
+    },
+    {
+     "id": "stalin-1928-the-right-danger-in-the-german-commu",
+     "slug": "the-right-danger-in-the-german-communist-party",
+     "title": "The Right Danger in the German Communist Party",
+     "year": "1928",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "Works, volume 11, Foreign Languages Publishing House, Moscow, 1953–1955. Hosted with permission."
+    },
+    {
+     "id": "stalin-1929-the-national-question-and-leninism",
+     "slug": "the-national-question-and-leninism",
+     "title": "The National Question and Leninism",
+     "year": "1929",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "Works, volume 11, Foreign Languages Publishing House, Moscow, 1953–1955. Hosted with permission."
+    },
+    {
+     "id": "stalin-1929-the-right-deviation-in-the-c-p-s-u-b",
+     "slug": "the-right-deviation-in-the-c-p-s-u-b",
+     "title": "The Right Deviation in the C.P.S.U.(B.)",
+     "year": "1929",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "Works, volume 12, Foreign Languages Publishing House, Moscow, 1953–1955. Hosted with permission."
+    },
+    {
+     "id": "stalin-1929-concerning-questions-of-agrarian-pol",
+     "slug": "concerning-questions-of-agrarian-policy-in-the-ussr",
+     "title": "Concerning Questions of Agrarian Policy in the USSR",
+     "year": "1929",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "Works, volume 12, Foreign Languages Publishing House, Moscow, 1953–1955. Hosted with permission."
+    },
+    {
+     "id": "stalin-1931-the-tasks-of-business-executives",
+     "slug": "the-tasks-of-business-executives",
+     "title": "The Tasks of Business Executives",
+     "year": "1931",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "Works, volume 13, Foreign Languages Publishing House, Moscow, 1953–1955. Hosted with permission."
+    },
+    {
+     "id": "stalin-1933-the-results-of-the-first-five-year-p",
+     "slug": "the-results-of-the-first-five-year-plan",
+     "title": "The Results of the First Five-Year Plan",
+     "year": "1933",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "Works, volume 13, Foreign Languages Publishing House, Moscow, 1953–1955. Hosted with permission."
+    },
+    {
+     "id": "stalin-1936-on-the-draft-constitution-of-the-uss",
+     "slug": "on-the-draft-constitution-of-the-ussr",
+     "title": "On the Draft Constitution of the USSR",
+     "year": "1936",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "Report of 25 November 1936. Hosted with permission."
+    },
+    {
+     "id": "stalin-1937-mastering-bolshevism",
+     "slug": "mastering-bolshevism",
+     "title": "Mastering Bolshevism",
+     "year": "1937",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "Moscow, 1937. Hosted with permission."
+    },
+    {
+     "id": "stalin-1938-dialectical",
+     "slug": "dialectical-and-historical-materialism",
+     "title": "Dialectical and Historical Materialism",
+     "year": "1938",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "Written for the Short Course, September 1938. Hosted with permission."
+    },
+    {
+     "id": "stalin-1939-report-to-the-eighteenth-congress",
+     "slug": "report-to-the-eighteenth-congress",
+     "title": "Report to the Eighteenth Congress",
+     "year": "1939",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "Delivered 10 March 1939. Hosted with permission."
+    },
+    {
+     "id": "stalin-1950-marxism-and-problems-of-linguistics",
+     "slug": "marxism-and-problems-of-linguistics",
+     "title": "Marxism and Problems of Linguistics",
+     "year": "1950",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "Pravda, June–August 1950. Foreign Languages Publishing House, Moscow. Hosted with permission."
+    },
+    {
      "id": "stalin-1952-economic-problems",
+     "slug": "economic-problems-of-socialism-in-the-ussr",
      "title": "Economic Problems of Socialism in the USSR",
      "year": "1952",
-     "kind": "link",
-     "url": "https://www.marxists.org/reference/archive/stalin/works/1951/economic-problems/index.htm"
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "Foreign Languages Publishing House, Moscow, 1952. Hosted with permission."
     }
    ]
   },
@@ -852,29 +1160,8 @@
    "group": "NM-09",
    "role": "Chairman of the Chinese Communist Party, who led it to power in 1949 and ruled the People's Republic of China until his death in 1976.",
    "mia": "https://www.marxists.org/reference/archive/mao/index.htm",
-   "note": "In copyright: these links open the Marxists Internet Archive.",
+   "note": "The works marked as hosted are here in full, in the Foreign Languages Press translations. The rest open on the Marxists Internet Archive.",
    "works": [
-    {
-     "id": "mao-1937-practice",
-     "title": "On Practice",
-     "year": "1937",
-     "kind": "link",
-     "url": "https://www.marxists.org/reference/archive/mao/selected-works/volume-1/mswv1_16.htm"
-    },
-    {
-     "id": "mao-1937-contradiction",
-     "title": "On Contradiction",
-     "year": "1937",
-     "kind": "link",
-     "url": "https://www.marxists.org/reference/archive/mao/selected-works/volume-1/mswv1_17.htm"
-    },
-    {
-     "id": "mao-1940-new-democracy",
-     "title": "On New Democracy",
-     "year": "1940",
-     "kind": "link",
-     "url": "https://www.marxists.org/reference/archive/mao/selected-works/volume-2/mswv2_26.htm"
-    },
     {
      "id": "mao-1964-quotations",
      "title": "Quotations from Chairman Mao Tse-tung",
@@ -888,6 +1175,176 @@
      "year": "1926–1957",
      "kind": "link",
      "url": "https://www.marxists.org/reference/archive/mao/selected-works/index.htm"
+    },
+    {
+     "id": "mao-1926-analysis-of-the-classes-in-chinese-s",
+     "slug": "analysis-of-the-classes-in-chinese-society",
+     "title": "Analysis of the Classes in Chinese Society",
+     "year": "1926",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "March 1926. Selected Works, Foreign Languages Press, Peking. Hosted with permission."
+    },
+    {
+     "id": "mao-1927-report-on-an-investigation-of-the-pe",
+     "slug": "report-on-an-investigation-of-the-peasant-movement-in-hunan",
+     "title": "Report on an Investigation of the Peasant Movement in Hunan",
+     "year": "1927",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "March 1927. Selected Works, Foreign Languages Press, Peking. Hosted with permission."
+    },
+    {
+     "id": "mao-1929-on-correcting-mistaken-ideas-in-the",
+     "slug": "on-correcting-mistaken-ideas-in-the-party",
+     "title": "On Correcting Mistaken Ideas in the Party",
+     "year": "1929",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "December 1929. Selected Works, Foreign Languages Press, Peking. Hosted with permission."
+    },
+    {
+     "id": "mao-1930-a-single-spark-can-start-a-prairie-f",
+     "slug": "a-single-spark-can-start-a-prairie-fire",
+     "title": "A Single Spark Can Start a Prairie Fire",
+     "year": "1930",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "5 January 1930. Selected Works, Foreign Languages Press, Peking. Hosted with permission."
+    },
+    {
+     "id": "mao-1930-oppose-book-worship",
+     "slug": "oppose-book-worship",
+     "title": "Oppose Book Worship",
+     "year": "1930",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "May 1930. Selected Works, Foreign Languages Press, Peking. Hosted with permission."
+    },
+    {
+     "id": "mao-1934-be-concerned-with-the-well-being-of",
+     "slug": "be-concerned-with-the-well-being-of-the-masses-pay-attention",
+     "title": "Be Concerned With the Well-Being of the Masses, Pay Attention to Methods of Work",
+     "year": "1934",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "27 January 1934. Selected Works, Foreign Languages Press, Peking. Hosted with permission."
+    },
+    {
+     "id": "mao-1937-practice",
+     "slug": "on-practice",
+     "title": "On Practice",
+     "year": "1937",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "July 1937. Selected Works, Foreign Languages Press, Peking. Hosted with permission."
+    },
+    {
+     "id": "mao-1937-contradiction",
+     "slug": "on-contradiction",
+     "title": "On Contradiction",
+     "year": "1937",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "August 1937. Selected Works, Foreign Languages Press, Peking. Hosted with permission."
+    },
+    {
+     "id": "mao-1937-combat-liberalism",
+     "slug": "combat-liberalism",
+     "title": "Combat Liberalism",
+     "year": "1937",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "7 September 1937. Selected Works, Foreign Languages Press, Peking. Hosted with permission."
+    },
+    {
+     "id": "mao-1938-on-protracted-war",
+     "slug": "on-protracted-war",
+     "title": "On Protracted War",
+     "year": "1938",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "May 1938. Selected Works, Foreign Languages Press, Peking. Hosted with permission."
+    },
+    {
+     "id": "mao-1939-in-memory-of-norman-bethune",
+     "slug": "in-memory-of-norman-bethune",
+     "title": "In Memory of Norman Bethune",
+     "year": "1939",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "21 December 1939. Selected Works, Foreign Languages Press, Peking. Hosted with permission."
+    },
+    {
+     "id": "mao-1940-new-democracy",
+     "slug": "on-new-democracy",
+     "title": "On New Democracy",
+     "year": "1940",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "January 1940. Selected Works, Foreign Languages Press, Peking. Hosted with permission."
+    },
+    {
+     "id": "mao-1942-talks-at-the-yenan-forum-on-literatu",
+     "slug": "talks-at-the-yenan-forum-on-literature-and-art",
+     "title": "Talks at the Yenan Forum on Literature and Art",
+     "year": "1942",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "May 1942. Selected Works, Foreign Languages Press, Peking. Hosted with permission."
+    },
+    {
+     "id": "mao-1944-serve-the-people",
+     "slug": "serve-the-people",
+     "title": "Serve the People",
+     "year": "1944",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "8 September 1944. Selected Works, Foreign Languages Press, Peking. Hosted with permission."
+    },
+    {
+     "id": "mao-1945-the-foolish-old-man-who-removed-the",
+     "slug": "the-foolish-old-man-who-removed-the-mountains",
+     "title": "The Foolish Old Man Who Removed the Mountains",
+     "year": "1945",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "11 June 1945. Selected Works, Foreign Languages Press, Peking. Hosted with permission."
+    },
+    {
+     "id": "mao-1949-on-the-peoples-democratic-dictatorsh",
+     "slug": "on-the-peoples-democratic-dictatorship",
+     "title": "On the People’s Democratic Dictatorship",
+     "year": "1949",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "30 June 1949. Selected Works, Foreign Languages Press, Peking. Hosted with permission."
+    },
+    {
+     "id": "mao-1957-on-the-correct-handling-of-contradic",
+     "slug": "on-the-correct-handling-of-contradictions-among-the-people",
+     "title": "On the Correct Handling of Contradictions Among the People",
+     "year": "1957",
+     "kind": "hosted",
+     "lang": "en",
+     "whole": true,
+     "edition": "27 February 1957. Selected Works, Foreign Languages Press, Peking. Hosted with permission."
     }
    ]
   },

@@ -30,7 +30,7 @@ BORN = {'heraclitus': -535, 'plato': -427, 'aristotle': -384, 'epicurus': -341, 
         'feuerbach': 1804, 'stirner': 1806, 'proudhon': 1809, 'bakunin': 1814, 'marx': 1818, 'engels': 1820, 'lassalle': 1825, 'kropotkin': 1842,
         'lafargue': 1842, 'bernstein': 1850, 'kautsky': 1854, 'plekhanov': 1856, 'zetkin': 1857, 'gorter': 1864, 'goldman': 1869, 'lenin': 1870,
         'luxemburg': 1871, 'liebknecht': 1871, 'kollontai': 1872, 'hilferding': 1877, 'trotsky': 1879, 'bukharin': 1888, 'bordiga': 1889,
-        'gramsci': 1891, 'damen': 1893, 'party': 1943}
+        'gramsci': 1891, 'damen': 1893, 'party': 1943, 'stalin': 1878, 'mao': 1893, 'zedong': 1893, 'sorel': 1847}
 TARGET, MAXW = 200, 320          # words per passage: aim, and the most before a long paragraph is split
 GROUP, SHARDS, CAP = 128, 1024, 600
 

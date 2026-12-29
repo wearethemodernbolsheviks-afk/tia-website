@@ -40,6 +40,7 @@ FAMILIES = [
     ('What it runs on', '/atlas/infrastructure/', [('Places', '/atlas/infrastructure/'), ('Straits and oil', '/atlas/narrows/'), ('Industries', '/spectre/chokepoints/')]),
     ('Revolutions', '/atlas/revolutions/', [('All forty-eight', '/atlas/revolutions/'), ('Eight of them, day by day', '/uprisings/')]),
     ('The plan', '/plan/', [('Run it', '/plan/'), ('The science behind it', '/plan/theory/'), ('Cybersyn, for your own group', '/experiments/cybersyn/')]),
+    ('Lenin', '/archive/', [('His page', '/archive/lenin/'), ('Day by day', '/archive/lenin/day-by-day/')]),
     ('Council rooms', '/rooms/', [('Open a room', '/rooms/'), ('How the rooms work', '/rooms/how/'), ('Secret ballot', '/ballot/')]),
     ('The working day', '', [('In the book', '/capital/the-working-day/'), ('As a model', '/models/working-day/'), ('With your own hours', '/calculators/#unpaid')]),
     ('Departments I and II', '', [('In the book', '/capital/does-it-fit/'), ('As a model', '/models/reproduction/')]),
@@ -239,13 +240,17 @@ def read(groups, facts):
 
 # the writers who have a picture of their own among the plates
 OWN = {'Karl Marx': 'marx-silhouette', 'V. I. Lenin': 'lenin-moon'}
-START = {'Manifesto of the Communist Party', 'Capital, Volume I', 'Capital, Volume One', 'The Eighteenth Brumaire of Louis Bonaparte', 'The Civil War in France', 'Critique of the Gotha Programme', 'Wage Labour and Capital'}
+START = {'Manifesto of the Communist Party', 'Capital, Volume I', 'Capital, Volume One', 'The Eighteenth Brumaire of Louis Bonaparte', 'The Civil War in France', 'Critique of the Gotha Programme', 'Wage Labour and Capital',
+         'Imperialism, the Highest Stage of Capitalism', 'The State and Revolution', 'What Is to Be Done?', '"Left-Wing" Communism, an Infantile Disorder', 'Two Tactics of Social-Democracy in the Democratic Revolution', 'The April Theses', 'Marxism and the National Question', 'The Foundations of Leninism', 'Dialectical and Historical Materialism', 'On the Draft Constitution of the USSR', 'Marxism and Problems of Linguistics', 'Economic Problems of Socialism in the USSR', 'Report on an Investigation of the Peasant Movement in Hunan', 'On Practice', 'On Contradiction', 'On Protracted War', 'On New Democracy', 'On the Correct Handling of Contradictions Among the People'}
 
 
 def author(name, role, when, plate, face, here, away, links, prev, nxt, note=''):
     """One writer: a few texts to start with, the name, the face; under them every text, then what is elsewhere."""
     vol = sorted(((int(m.group(1)), y, u) for t, y, u, im, s in here if (m := re.match(r'Collected Works, Volume (\d+)$', t))))
     here = [x for x in here if not re.match(r'Collected Works, Volume \d+$', x[0])]
+    years = [(re.sub(r'^(\w{3})\w* to (\w{3})\w*', r'\1–\2', t[10:]).replace('without a date', 'undated'), t, u) for t, y, u, im, s in here if t.startswith('Writings, ')]
+    years.sort(key=lambda x: [w for w in x[2].split('/') if w.startswith('writings-')])
+    here = [x for x in here if not x[0].startswith('Writings, ')]
     when = when.replace(' — ', '–')
     if ' · ' in when and when.split(' · ', 1)[1].isupper():
         a, b = when.split(' · ', 1); when = f'{a} · {b.title()}'
@@ -254,6 +259,8 @@ def author(name, role, when, plate, face, here, away, links, prev, nxt, note='')
     top = '<ol class="nt-list nt-works">' + ''.join(row(t, y, u) for t, y, u, im, s in first) + '</ol>' if first else ''
     rest = f'<h2 class="nt-h">All {len(here)} texts</h2><ol class="nt-list nt-works nt-two">' + ''.join(row(t, y, u, s) for t, y, u, im, s in here) + '</ol>' if len(here) > 7 else ''
     vols = '<h2 class="nt-h">Collected Works, by volume</h2><p class="nt-vols">' + ''.join(f'<a href="{u}" title="{esc(y)}" aria-label="Volume {n}, {esc(y)}">{n}</a>' for n, y, u in vol) + '</p>' if vol else ''
+    if years:
+        vols += '<h2 class="nt-h">Everything, year by year</h2><p class="nt-vols nt-years">' + ''.join(f'<a href="{u}" title="{esc(t)}">{esc(n)}</a>' for n, t, u in years) + '</p>'
     small = '<h2 class="nt-h">On other sites</h2><ol class="nt-list nt-works nt-two nt-small">' + ''.join(f'<li><a href="{esc(u)}" target="_blank" rel="noopener"><b>{esc(t)}</b><em>{esc(y)}</em></a></li>' for t, y, u in away) + '</ol>' if away else ''
     more = ''.join(f'<a href="{esc(u)}"{" download" if u.startswith("/assets") else ""}>{esc(t)}</a>' for t, u in links)
     pic = picture(OWN[name]) if name in OWN else f'<div class="nt-pic side nt-still" aria-hidden="true"><img class="face" src="{face}" alt="" fetchpriority="high"><i></i></div>'
