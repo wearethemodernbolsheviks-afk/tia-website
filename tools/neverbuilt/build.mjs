@@ -1,0 +1,8 @@
+// Never Built (/never-built/). node build.mjs (esbuild from tools/carry). The riverbanks use assets/petrograd/city.json.
+import { createRequire } from 'node:module'; import { createHash } from 'node:crypto'; import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+const { transform } = createRequire(new URL('../carry/', import.meta.url))('esbuild'), R = '../../', v = (s) => createHash('sha256').update(s).digest('hex').slice(0, 10), rd = (f) => readFileSync('src/' + f, 'utf8');
+const js = '/* Never Built, Technical Invariance Authority. MIT. Source: tools/neverbuilt */\n' + (await transform('(()=>{' + ['gl.js', 'shapes.js', 'text.js', 'main.js'].map(rd).join('\n') + '\n})()', { minify: true, target: 'es2022' })).code, css = (await transform(rd('page.css'), { minify: true, loader: 'css' })).code;
+for (const d of ['assets/never-built', 'never-built']) mkdirSync(R + d, { recursive: true }); writeFileSync(R + 'assets/never-built/never-built.js', js); writeFileSync(R + 'assets/never-built/never-built.css', css);
+const { PLACES, STOPS } = new Function(rd('text.js') + ';return {PLACES,STOPS}')(), esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;'), D = 'In the 1920s, Soviet architects drew a city that nobody ever put up. Fly through it at full size: Tatlin’s tower, the cloud irons, the flying city and the ring round the world.';
+const text = PLACES.map(([k, n, w]) => `<section><h3>${esc(n)}<span>${esc(w)}</span></h3>${STOPS.filter((s) => s.in === k).map((s) => `<p>${esc(s.n)}</p>`).join('')}</section>`).join('\n');
+writeFileSync(R + 'never-built/index.html', rd('page.html').replaceAll('__D__', D).replace('__TEXT__', () => text).replace('__CSS__', v(css)).replace('__JS__', v(js))); console.log('never-built', js.length, css.length);
