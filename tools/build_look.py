@@ -233,7 +233,7 @@ def hub(k):
 
 def read(groups, facts):
     """The writers by name. groups: [(name, [(name, address, years, texts, portrait, plate, words to search)])]"""
-    out = ''.join(f'<section data-g><h2>{esc(g)}</h2><ul>' + ''.join(f'<li data-s="{esc(s)}"><a href="{u}" data-face="{im}" data-words="{own_words(im)}"><b>{esc(n)}</b><span>{esc(y.replace(' — ', '–').replace('TODAY', 'today'))}</span><em>{t or ""}</em></a></li>' for n, u, y, t, im, pl, s in ws) + '</ul></section>' for g, ws in groups)
+    out = ''.join(f'<section data-g><h2>{esc(g)}</h2><ul>' + ''.join(f'<li data-s="{esc(s)}"><a href="{u}" data-face="{im}" data-words="{own_words(im)}"><b>{badge(n, 26)}{esc(n)}</b><span>{esc(y.replace(' — ', '–').replace('TODAY', 'today'))}</span><em>{t or ""}</em></a></li>' for n, u, y, t, im, pl, s in ws) + '</ul></section>' for g, ws in groups)
     return f"""<div class="nt nt-hub nt-read">{picture(FRONT['read'])}<section class="nt-scene nt-short"><div class="nt-foot"><h1 {word('Read')}>Read</h1><p>{facts["texts"]} complete texts by {facts["writers"]} writers, {facts["words"]} words. Read them, listen to them or download them.</p></div>
 <form class="nt-q" role="search" action="/archive/all/"><label class="sr" for="ntq">Find a writer, or press Enter to search inside every text</label><input id="ntq" name="q" type="search" placeholder="A writer, or any phrase" autocomplete="off"><button>Search the texts</button></form>
 <p class="nt-quick"><a href="/archive/marx/communist-manifesto/">Start with the Manifesto</a><a href="/archive/marx/capital-volume-one/">Capital, volume I</a><a href="/archive/all/">Every text by date</a></p></section>
@@ -241,9 +241,13 @@ def read(groups, facts):
 
 
 # the writers who have a picture of their own among the plates
-OWN = {'Karl Marx': 'marx-silhouette', 'V. I. Lenin': 'lenin-moon', 'The Soviet Union': 'dam'}
+OWN = {'Karl Marx': 'marx-silhouette', 'V. I. Lenin': 'lenin-moon'}
+EMBLEM = {'The Soviet Union': '/assets/archive/comintern.webp'}          # a badge in colour next to the name
 START = {'Manifesto of the Communist Party', 'Capital, Volume I', 'Capital, Volume One', 'The Eighteenth Brumaire of Louis Bonaparte', 'The Civil War in France', 'Critique of the Gotha Programme', 'Wage Labour and Capital',
          'Imperialism, the Highest Stage of Capitalism', 'The State and Revolution', 'What Is to Be Done?', '"Left-Wing" Communism, an Infantile Disorder', 'Two Tactics of Social-Democracy in the Democratic Revolution', 'The April Theses', 'Marxism and the National Question', 'The Foundations of Leninism', 'Dialectical and Historical Materialism', 'On the Draft Constitution of the USSR', 'Marxism and Problems of Linguistics', 'Economic Problems of Socialism in the USSR', 'Report on an Investigation of the Peasant Movement in Hunan', 'On Practice', 'On Contradiction', 'On Protracted War', 'On New Democracy', 'On the Correct Handling of Contradictions Among the People'}
+
+
+def badge(name, n): return f'<img class="nt-badge" src="{EMBLEM[name]}" alt="" width="{n}" height="{n}">' if name in EMBLEM else ''
 
 
 def author(name, role, when, plate, face, here, away, links, prev, nxt, note=''):
@@ -269,5 +273,5 @@ def author(name, role, when, plate, face, here, away, links, prev, nxt, note='')
     more = ''.join(f'<a href="{esc(u)}"{" download" if u.startswith("/assets") else ""}>{esc(t)}</a>' for t, u in links)
     pic = picture(OWN[name]) if name in OWN else f'<div class="nt-pic side nt-still" aria-hidden="true"><img class="face" src="{face}" alt="" fetchpriority="high"><i></i></div>'
     none = '' if here or vols else '<p class="nt-none">We don’t have a full text by this writer yet. The links below go to other sites.</p>'
-    return f"""<div class="nt nt-hub nt-one" data-face="{face}" data-words="{own_words(face)}">{pic}<section class="nt-scene">{top}{none}<div class="nt-foot"><h1 {word(name)}>{esc(name)}</h1><p>{esc(when)}</p></div></section>
+    return f"""<div class="nt nt-hub nt-one" data-face="{face}" data-words="{own_words(face)}">{pic}<section class="nt-scene">{top}{none}<div class="nt-foot">{badge(name, 96)}<h1 {word(name)}>{esc(name)}</h1><p>{esc(when)}</p></div></section>
 <div class="nt-under"><p class="nt-role">{role}</p><p class="nt-quick">{more}</p>{note}{rest}{vols}{small}<p class="nt-pn"><a href="{prev[1]}">← {esc(prev[0])}</a><a href="{nxt[1]}">{esc(nxt[0])} →</a></p></div></div>"""

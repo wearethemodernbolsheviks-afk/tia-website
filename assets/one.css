@@ -2276,3 +2276,4 @@ html[data-one]:root[data-read=paper] body:has(.rd-top) .rd-side :is(.t, small, .
     clip-path: inset(-20% -5% -30% -5%);
   }
 }
+.nt-badge { display: block; margin: 0 0 14px; } .nt-names .nt-badge { display: inline-block; margin: 0 9px 0 0; vertical-align: -5px; }
