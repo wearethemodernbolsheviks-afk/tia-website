@@ -17,7 +17,7 @@ DOORS = [
         ('Secret ballot', '/ballot/', 'A vote where nobody can see who voted for what, and anybody can check the count'), ('Sovnet', '/sovnet/', 'Our browser, for computers and Android'), ('Sovnet OS', '/sovnet/os/', 'A whole computer on a USB stick that forgets everything'),
         ('Photo cleaner', '/safety/photos/', 'Strip a picture before posting'), ('Samizdat press', '/press/', 'Print a text as a booklet'), ('Read offline', '/app/', 'Take the archive with you')]),
     ('read', 'Read', '/archive/', 'Marx to the communist left, in full', [
-        ('Writers', '/archive/', 'Everyone in the archive'), ('All texts', '/archive/all/', 'Sort, filter, search inside'),
+        ('All texts', '/archive/all/', 'Sort, filter, search inside'),
         ('Carry it', '/carry/', 'Keep the books on your own device and pass them on'), ('Pluribus', '/librarian/', 'Ask the archive, and check what it quotes'), ('Galaxy of texts', '/archive/galaxy/', 'Every subject as a star map'),
         ('Translators’ choices', '/archive/translation/', 'One German sentence, many Englishes')]),
     ('map', 'Map', '/atlas/', 'Where it happened, year by year', [
