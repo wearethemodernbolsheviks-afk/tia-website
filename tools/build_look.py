@@ -14,7 +14,7 @@ esc = html.escape
 DOORS = [
     ('talk', 'Apps', '/apps/', 'Things you can use today', [
         ('Mass', '/mass/', 'A public board. Votes push a post up or down, and nothing else does'), ('Council rooms', '/rooms/', 'Private and encrypted. The members vote on everything'),
-        ('Secret ballot', '/ballot/', 'A vote where nobody can see who voted for what, and anybody can check the count'), ('Sovnet', '/sovnet/', 'Our browser, for computers and Android'),
+        ('Secret ballot', '/ballot/', 'A vote where nobody can see who voted for what, and anybody can check the count'), ('Sovnet', '/sovnet/', 'Our browser, for computers and Android'), ('Sovnet OS', '/sovnet/os/', 'A whole computer on a USB stick that forgets everything'),
         ('Photo cleaner', '/safety/photos/', 'Strip a picture before posting'), ('Samizdat press', '/press/', 'Print a text as a booklet'), ('Read offline', '/app/', 'Take the archive with you')]),
     ('read', 'Read', '/archive/', 'Marx to the communist left, in full', [
         ('Writers', '/archive/', 'Everyone in the archive'), ('All texts', '/archive/all/', 'Sort, filter, search inside'),
@@ -33,7 +33,7 @@ DOORS = [
     ('about', 'About', '/about/', 'Who we are', [
         ('About', '/about/', 'Who we are and what we want'), ('Writing', '/dispatches/', 'Essays on the crisis and the war'), ('Films', '/dispatches/#video', 'Our videos'), ('Plates', '/plates/', 'The pictures on this site')]),
 ]
-MORE = {'/plan/world/': 'build', '/carry/': 'read', '/lights-out/': 'build', '/night-shift/': 'map', '/watching/': 'map', '/swarm/': 'build', '/spectre/': 'analyse', '/experiments/': 'build', '/models/': 'analyse', '/safety/': 'act', '/safety/photos/': 'talk', '/rooms/': 'talk', '/apps/': 'talk', '/mass/': 'talk', '/ballot/': 'talk', '/circle/': 'act', '/sovnet/': 'talk', '/archive/': 'read', '/share/': 'talk', '/tendencies/': 'read', '/uprisings/': 'map', '/atlas/narrows/': 'analyse', '/capital/': 'analyse'}
+MORE = {'/sovnet/os/': 'talk', '/plan/world/': 'build', '/carry/': 'read', '/lights-out/': 'build', '/night-shift/': 'map', '/watching/': 'map', '/swarm/': 'build', '/spectre/': 'analyse', '/experiments/': 'build', '/models/': 'analyse', '/safety/': 'act', '/safety/photos/': 'talk', '/rooms/': 'talk', '/apps/': 'talk', '/mass/': 'talk', '/ballot/': 'talk', '/circle/': 'act', '/sovnet/': 'talk', '/archive/': 'read', '/share/': 'talk', '/tendencies/': 'read', '/uprisings/': 'map', '/atlas/narrows/': 'analyse', '/capital/': 'analyse'}
 
 # Pages that are about one thing. The menu has the first; the rest hang from a line under it. (what they share, its line in the menu, [(name, address)])
 FAMILIES = [
@@ -199,6 +199,7 @@ HUBS = {
         ('Council rooms', '/rooms/', 'Encrypted group chat that nobody owns. The members vote on who comes in and who goes.', 'Only the members can read it', 'orbit-sphere'),
         ('Secret ballot', '/ballot/', 'Hold a vote where nobody can tell who voted for what, not even you, and where anybody can check the count.', 'For a branch, a house or a co-op', 'spiral-lines'),
         ('Sovnet', '/sovnet/', 'A browser that blocks trackers, uses your own VPN and can wipe itself.', 'Windows, Mac, Linux, Android', 'sylvestre-eclipse'),
+        ('Sovnet OS', '/sovnet/os/', 'A whole computer on a USB stick. Pull it out and everything you did is gone.', 'Any ordinary 64-bit computer', 'sylvestre-eclipse'),
         ('Photo cleaner', '/safety/photos/', 'Take the place, time and phone out of a picture before you post it.', 'In your browser', 'two-heads'),
         ('Samizdat press', '/press/', 'Turn any text in the archive into a booklet you can print and fold.', 'Print at home', 'marx-silhouette'),
         ('Carry the archive', '/carry/', 'Keep every free text on your own device and pass them to whoever comes next, so they’re still there if the site isn’t.', 'Works without us', 'orbit-sphere'),

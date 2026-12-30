@@ -1,0 +1,8 @@
+[Unit]
+Description=Wipes everything and stops the machine, at the end or when the stick is pulled out
+DefaultDependencies=no
+[Service]
+ExecStart=/usr/lib/sovnet-os/sweep
+OOMScoreAdjust=-1000
+[Install]
+WantedBy=sysinit.target

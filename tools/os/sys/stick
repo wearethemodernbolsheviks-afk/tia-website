@@ -1,0 +1,11 @@
+#!/bin/sh
+# Another USB stick, for keeping things. stick list | stick open NAME | stick close NAME. It only ever touches USB devices, and never the one we started from.
+mine=$(cat /run/sovnet/device 2>/dev/null)
+case "$2" in *[!a-z0-9]*) exit 2;; esac
+ok() { p=$(readlink -f /sys/class/block/$1) || return 1; case "$p" in */usb*) ;; *) return 1;; esac; [ -z "$mine" ] || case "/sys$mine" in "") ;; *) case "$p" in "/sys$mine"/*) return 1;; esac;; esac; }
+case "$1" in
+list) for b in /sys/class/block/sd*; do b=${b##*/}; ok $b || continue; [ "$b" = "sd*" ] && continue; t=$(blkid -p -o value -s TYPE /dev/$b 2>/dev/null); case "$t" in vfat|exfat|ext4|ntfs) ;; *) continue;; esac
+  printf '%s\t%s\t%s\t%s\n' "$b" "$(blkid -p -o value -s LABEL /dev/$b 2>/dev/null)" "$(( $(cat /sys/class/block/$b/size) / 2048 ))" "$(findmnt -n -o TARGET /dev/$b)"; done;;
+open) ok $2 || exit 1; mkdir -p /stick/$2; t=$(blkid -p -o value -s TYPE /dev/$2); o=nosuid,nodev,noexec; case $t in vfat|exfat) o=$o,uid=1000,gid=1000,umask=077;; ntfs) t=ntfs3; o=$o,uid=1000,gid=1000,umask=077;; esac; mount -t $t -o $o /dev/$2 /stick/$2 && echo /stick/$2;;
+close) ok $2 || exit 1; sync; umount /stick/$2 && rmdir /stick/$2;;
+esac

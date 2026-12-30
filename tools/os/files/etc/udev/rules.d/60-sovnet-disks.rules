@@ -1,0 +1,2 @@
+# the computer's own disks can be looked at by the system and written by nobody
+ACTION=="add|change", SUBSYSTEM=="block", KERNEL=="sd*|nvme*|mmcblk*|vd*|hd*", RUN+="/usr/lib/sovnet-os/disks %k %p"

@@ -39,6 +39,7 @@ def build(B):
   <section class="dk-sec ab-wrap" id="get">
     <div class="sv-get">{get}</div>
     <p style="margin-top:14px">Version {D['version']}, {D['date']}. The files are kept on GitHub, which belongs to Microsoft and sees the address you download from, as any site does.</p>
+    <p>There’s also <a href="/sovnet/os/">Sovnet OS</a>, a whole computer on a USB stick with this browser on it. Pull it out and everything you did is gone.</p>
     <figure class="sv-film"><video controls playsinline preload="none" poster="/assets/film/the-network.jpg" src="/assets/film/the-network.mp4" aria-label="The network we were refused, a film"></video><figcaption>The network we were refused. One minute thirty-three, with sound.</figcaption></figure>
   </section>
   <section class="dk-sec ab-wrap"><div class="ab-prose">

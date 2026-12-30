@@ -1,0 +1,21 @@
+[Unit]
+Description=The desk
+After=systemd-user-sessions.service systemd-logind.service site.service
+Conflicts=getty@tty1.service
+StartLimitIntervalSec=0
+[Service]
+User=person
+PAMName=login
+WorkingDirectory=/home/person
+TTYPath=/dev/tty1
+StandardInput=tty
+StandardOutput=journal
+StandardError=journal
+UtmpIdentifier=tty1
+UtmpMode=user
+ExecStartPre=+-/usr/bin/pkill -TERM -x dawn
+ExecStart=/usr/bin/xinit /usr/lib/sovnet-os/session -- /usr/lib/xorg/Xorg :0 vt1 -keeptty -nolisten tcp -background none -novtswitch
+Restart=always
+RestartSec=1
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,36 @@
+#!/bin/sh
+# The first program that runs. It finds the stick, puts a layer of memory over it, and starts the system on top. Nothing is ever written back.
+export PATH=/bin
+mount -t proc p /proc; mount -t sysfs s /sys; mount -t devtmpfs d /dev; mount -t tmpfs -o mode=755 r /run; mkdir -p /run/sovnet /dev/pts
+echo 0 > /proc/sys/kernel/printk
+art=; id=; copy=; talk=
+for x in $(cat /proc/cmdline); do case $x in art=*) art=${x#art=};; id=*) id=${x#id=};; copy) copy=1;; talk) talk=1;; esac; done
+[ -n "$art" ] || { set -- head face moon two; shift $(( $(od -An -N1 -tu1 /dev/urandom) % 4 )); art=$1; }
+echo $art > /run/sovnet/art
+say() { [ -n "$talk" ] && echo "$*"; }
+try() { modprobe -q $1 2>/dev/null; }
+for m in simpledrm $(cat /etc/early); do try $m; done
+[ -n "$talk" ] || { /bin/dawn $art /art 0 & }
+for m in $(cat /etc/modules); do try $m; done
+n=0; dev=
+while [ -z "$dev" ] && [ $n -lt 240 ]; do
+  for b in /sys/class/block/*; do b=${b##*/}; case $b in loop*|ram*|zram*) continue;; esac
+    t=; [ "$(dd if=/dev/$b bs=1 skip=32769 count=5 2>/dev/null)" = CD001 ] && t=iso9660
+    # some programs copy the files onto the stick in place of the image; that's fine too, but we only look for it on USB
+    [ -n "$t" ] || case "$(readlink -f /sys/class/block/$b)" in */usb*) [ "$(dd if=/dev/$b bs=1 skip=82 count=5 2>/dev/null)" = FAT32 ] && t=vfat;; esac
+    [ -n "$t" ] || continue
+    mkdir -p /stick; mount -t $t -o ro /dev/$b /stick 2>/dev/null || continue
+    if [ "$(cat /stick/sovnet/id 2>/dev/null)" = "$id" ]; then dev=$b; break; fi; umount /stick
+  done; [ -n "$dev" ] || { n=$((n+1)); sleep 0.25; }
+done
+if [ -z "$dev" ]; then killall dawn 2>/dev/null; echo 7 > /proc/sys/kernel/printk; printf '\033c\nSovnet OS started, but it can no longer find the stick it started from.\nTry another USB socket, one on the computer itself and not on a hub.\n\nHold the power button to switch off.\n'; [ -n "$talk" ] && exec sh; while :; do sleep 60; done; fi
+say "found $dev"
+# where the device sits in the machine, so that we can notice when it's pulled out
+d=$(readlink -f /sys/class/block/$dev); while [ ! -e "$d/device" ] && [ "$d" != / ]; do d=${d%/*}; done; readlink -f "$d/device" | sed 's|^/sys||' > /run/sovnet/device
+mkdir -p /low /rw /new
+if [ -n "$copy" ]; then mkdir -p /all; mount -t tmpfs -o size=90% a /all; cp /stick/sovnet/root.sfs /all/; umount /stick; mount -t squashfs -o ro,loop /all/root.sfs /low; : > /run/sovnet/device; else mount -t squashfs -o ro,loop /stick/sovnet/root.sfs /low; fi
+mount -t tmpfs -o mode=755,size=70% w /rw; mkdir -p /rw/up /rw/work; mount -t overlay -o lowerdir=/low,upperdir=/rw/up,workdir=/rw/work o /new || { echo "The files on the stick can't be read."; exec sh; }
+mkdir -p /run/sovnet/written; mount --move /rw /run/sovnet/written; [ -n "$copy" ] || { mkdir -p /run/sovnet/stick; mount --move /stick /run/sovnet/stick; }
+# the picture goes on being cut while the rest comes up
+for x in dev proc sys run; do mount --move /$x /new/$x; done
+exec switch_root /new /usr/lib/systemd/systemd

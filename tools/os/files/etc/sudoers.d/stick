@@ -1,0 +1,1 @@
+person ALL=(root) NOPASSWD: /usr/lib/sovnet-os/stick

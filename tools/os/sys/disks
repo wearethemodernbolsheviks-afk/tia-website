@@ -1,0 +1,4 @@
+#!/bin/sh
+# Locks the computer's own disks against writing. Called by udev for each one as it appears. Anything plugged in by USB is left alone.
+case "$2" in */usb*) exit 0;; esac
+/usr/sbin/blockdev --setro "/dev/$1"

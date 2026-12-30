@@ -1,0 +1,9 @@
+[Unit]
+Description=The pages on the stick
+[Service]
+User=nobody
+ExecStart=/usr/bin/python3 -I /usr/lib/sovnet-os/serve.py /usr/share/sovnet-os/site
+ProtectSystem=strict
+NoNewPrivileges=yes
+[Install]
+WantedBy=multi-user.target
