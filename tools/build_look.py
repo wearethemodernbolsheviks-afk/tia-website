@@ -27,13 +27,13 @@ DOORS = [
         ('Map of capital', '/spectre/capital/', 'Who made the profit'), ('What it runs on', '/atlas/infrastructure/', 'Ports, straits, oil and the industries everything waits for'), ('Strikes', '/spectre/strikes/', 'Who stopped work')]),
     ('build', 'Build', '/lab/', 'Planning, machines and futures', [
         ('The cybernetic plan', '/plan/', 'An economy run on hours, the science behind it, and a version for your own co-op'),
-        ('Futures', '/futures/', 'What planning could build'), ('Lights out', '/lights-out/', 'The stars are going out, one at a time'), ('Swarm', '/swarm/', 'Ring the sun with mirrors, if the council lets you'), ('Build a drone', '/experiments/drone/', 'A camera drone, part by part')]),
+        ('The world plan', '/plan/world/', 'Every country’s work in 7,500 dots, and what happens if you share it out'), ('Futures', '/futures/', 'What planning could build'), ('Lights out', '/lights-out/', 'The stars are going out, one at a time'), ('Swarm', '/swarm/', 'Ring the sun with mirrors, if the council lets you'), ('Build a drone', '/experiments/drone/', 'A camera drone, part by part')]),
     ('act', 'Act', '/act/', 'How to do it and stay safe', [
         ('Going to a protest', '/safety/', 'Before, during and after'), ('Digital security', '/safety/digital/', 'Phones, chats, accounts'), ('Study circles', '/circle/', 'A plan for reading together')]),
     ('about', 'About', '/about/', 'Who we are', [
         ('About', '/about/', 'Who we are and what we want'), ('Writing', '/dispatches/', 'Essays on the crisis and the war'), ('Films', '/dispatches/#video', 'Our videos'), ('Plates', '/plates/', 'The pictures on this site')]),
 ]
-MORE = {'/carry/': 'read', '/lights-out/': 'build', '/night-shift/': 'map', '/watching/': 'map', '/swarm/': 'build', '/spectre/': 'analyse', '/experiments/': 'build', '/models/': 'analyse', '/safety/': 'act', '/safety/photos/': 'talk', '/rooms/': 'talk', '/apps/': 'talk', '/mass/': 'talk', '/ballot/': 'talk', '/circle/': 'act', '/sovnet/': 'talk', '/archive/': 'read', '/share/': 'talk', '/tendencies/': 'read', '/uprisings/': 'map', '/atlas/narrows/': 'analyse', '/capital/': 'analyse'}
+MORE = {'/plan/world/': 'build', '/carry/': 'read', '/lights-out/': 'build', '/night-shift/': 'map', '/watching/': 'map', '/swarm/': 'build', '/spectre/': 'analyse', '/experiments/': 'build', '/models/': 'analyse', '/safety/': 'act', '/safety/photos/': 'talk', '/rooms/': 'talk', '/apps/': 'talk', '/mass/': 'talk', '/ballot/': 'talk', '/circle/': 'act', '/sovnet/': 'talk', '/archive/': 'read', '/share/': 'talk', '/tendencies/': 'read', '/uprisings/': 'map', '/atlas/narrows/': 'analyse', '/capital/': 'analyse'}
 
 # Pages that are about one thing. The menu has the first; the rest hang from a line under it. (what they share, its line in the menu, [(name, address)])
 FAMILIES = [
@@ -212,6 +212,7 @@ HUBS = {
         ('Strikes', '/spectre/strikes/', 'Strikes in 127 countries since 1969, on a map you can play year by year.', '127 countries', 'dusk-train')]),
     'build': ('Build', 'What production for use would take, tried on real numbers. Run it, break it, or build it yourself.', [
         ('The cybernetic plan', '/plan/', 'An economy planned in hours of labour, paid in vouchers and steered by feedback.', '71 industries', 'control-room'),
+        ('A plan for everybody', '/plan/world/', 'The whole world’s work, from the 2024 trade tables. Share it out, change the tools, end coal and oil, and see how long a week we’d all work.', '83 countries, 50 kinds of work', 'orbit-sphere'),
         ('Cybersyn', '/experiments/cybersyn/', 'The same idea at your size: Chile’s control room of 1973, rebuilt for co-ops and union branches.', 'Free to use', 'megastructure'),
         ('Futures', '/futures/', 'Mars, Europa, fusion, a rail line round the world: what a planned humanity could attempt.', 'Worked out in full', 'ship-sun'),
         ('Lights out', '/lights-out/', 'The stars are going out one by one, in a line that points at us. Nine people take twelve hundred years to find out why.', 'A game in nine chapters', 'sylvestre-eclipse'),
