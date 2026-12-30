@@ -576,18 +576,18 @@ Take, for instance, the collective farms and the state farms. They market 47.2 p
 
 Here are a few figures illustrating the structure of grain production in the past, in the pre-war period, and at present, in the post-October period. These figures were supplied by Comrade Nemchinov, a member of the Collegium of the Central Statistical Board. It is not claimed that these figures are exact, as Comrade Nemchinov explains in his memorandum; they permit of only approximate calculations. But they are quite adequate to enable us to understand the difference between the pre-war period and the post-October period as regards the structure of grain production in general, and the production of marketable grain in particular.
 
-| Gross Grain Production   Marketable Grain (i. e., not consumed in the countryside)
-| Millions of poods   Per cent   Millions of poods   Per cent   Percentage of market- able grain
-| Pre-war
-| Landlords   600   12.0   281.6   21.6   47.0
-| Kulaks   1,900   38.0   650.0   50.0   34.0
-| Middle and poor peasants   2,500   50.0   369.0   28.4   14.7
-| Total   5,000   100.0   1,300.6   100.0   26.0
-| Post-war (1926-27)
-| State farms and collective farms   80.0   1.7   37.8   6.0   47.2
-| Kulaks   617.0   13.0   126.0   20.0   20.0
-| Middle and poor peasants   4,052.0   85.3   466.2   74.0   11.
-| Total   4,749.0   100.0   630.0   100.0   13.3
+|  | Gross Grain Production |  | Marketable Grain (i. e., not consumed in the countryside) |  | 
+|  | Millions of poods | Per cent | Millions of poods | Per cent | Percentage of market- able grain
+| Pre-war |  |  |  |  | 
+| Landlords | 600 | 12.0 | 281.6 | 21.6 | 47.0
+| Kulaks | 1,900 | 38.0 | 650.0 | 50.0 | 34.0
+| Middle and poor peasants | 2,500 | 50.0 | 369.0 | 28.4 | 14.7
+| Total | 5,000 | 100.0 | 1,300.6 | 100.0 | 26.0
+| Post-war (1926-27) |  |  |  |  | 
+| State farms and collective farms | 80.0 | 1.7 | 37.8 | 6.0 | 47.2
+| Kulaks | 617.0 | 13.0 | 126.0 | 20.0 | 20.0
+| Middle and poor peasants | 4,052.0 | 85.3 | 466.2 | 74.0 | 11.
+| Total | 4,749.0 | 100.0 | 630.0 | 100.0 | 13.3
 
 What does this table show?
 

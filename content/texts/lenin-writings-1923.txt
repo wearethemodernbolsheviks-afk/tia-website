@@ -8,9 +8,14 @@ PAGES FROM A DIARY
 
 _Dated 2 January 1923._
 
-The recent publication of the report on literacy among the population of Russia, based on the census of 1920 (Literacy in Russia, issued by the Central Statistical Board, Public Education Section, Moscow, 1922), is a very important event.
+The recent publication of the report on literacy among the population of Russia, based on the census of 1920 (_Literacy in Russia_, issued by the Central Statistical Board, Public Education Section, Moscow, 1922), is a very important event.
 
 Below I quote a table from this report on the state of literacy among the population of Russia in 1897 and 1920.
+
+|  ¦ Literates per thousand males ¦ < ¦ Literates per thousand females ¦ < ¦ Literates per thousand population ¦ <
+| ^ ¦ 1897 ¦ 1920 ¦ 1897 ¦ 1920 ¦ 1897 ¦ 1920
+| 1. European Russia 2. North Caucasus 3. Siberia (Western) ¦ 326 241 170 ¦ 422 357 307 ¦ 136 56 46 ¦ 255 215 134 ¦ 229 150 108 ¦ 330 281 218
+| _Overall average_ ¦ 318 ¦ 409 ¦ 131 ¦ 244 ¦ 223 ¦ 319
 
 At a time when we hold forth on proletarian culture and the relation in which it stands to bourgeois culture, facts and figures reveal that we are in a very bad way even as far as bourgeois culture is concerned. As might have been expected, it appears that we are still a very long way from attaining universal literacy, and that even compared with tsarist times (1897) our progress has been far too slow. This should serve as a stern warning and reproach to those who have been soaring in the empyreal heights of "proletarian culture". It shows what a vast amount of urgent spade-work we still have to do to reach the standard of an ordinary West-European civilised country. It also shows what a vast amount of work we have to do today to achieve, on the basis of our proletarian gains, anything like a real cultural standard.
 
@@ -56,9 +61,9 @@ It seems to me that not enough attention is being paid to the cooperative moveme
 
 Indeed, since political power is in the hands of the working-class, since this political power owns all the means of production, the only task, indeed, that remains for us is to organize the population in cooperative societies. With most of the population organizing cooperatives, the socialism which in the past was legitimately treated with ridicule, scorn and contempt by those who were rightly convinced that it was necessary to wage the class struggle, the struggle for political power, etc., will achieve its aim automatically. But not all comrades realize how vastly, how infinitely important it is now to organize the population of Russia in cooperative societies. By adopting NEP we made a concession to the peasant as a trader, to the principal of private trade; it is precisely for this reason (contrary to what some people think) that the cooperative movement is of such immense importance. All we actually need under NEP is to organize the population of Russia in cooperative societies on a sufficiently large-scale, for we have now found the degree of combination of private interest, of private commercial interest, with state supervision and control of this interest, that degree of its subordination to the common interests which was formerly the stumbling block for very many socialists. Indeed, the power of the state over all large-scale means of production, political power in the hands of the proletariat, the alliance of this proletariat with the many millions of small and very small peasants, the assured proletarian leadership of the peasantry, etc. — is this not all that is necessary to build a complete socialist society out of cooperatives, out of cooperatives alone, which we formerly ridiculed as huckstering and which from a certain aspect we have the right to treat as such now, under NEP? Is this not all that is necessary to build a complete socialist society? It is still not the building of socialist society, but it is all that is necessary and sufficient for it.
 
-It is this very circumstance that is underestimated by many of our practical workers. They look down upon cooperative societies, failing to appreciate their exceptional importance, first, from the standpoint of principal (the means of production are owned by the state), and, second, from the standpoint of transition to the new system by means that are the simplest, easiest and most acceptable to the peasant.
+It is this very circumstance that is underestimated by many of our practical workers. They look down upon cooperative societies, failing to appreciate their exceptional importance, first, from the standpoint of principal (the means of production are owned by the state), and, second, from the standpoint of transition to the new system by means that are the _simplest, easiest and most acceptable to the peasant._
 
-But this again is a fundamental importance. It is one thing to draw out fantastic plans for building socialism through all sorts of workers associations, and quite another to learn to build socialism in practice in such a way that every small peasant could take part in it. That is the very stage we have now reached. And there is no doubt that, having reached it, we are taking too little advantage of it.
+But this again is a fundamental importance. It is one thing to draw out fantastic plans for building socialism through all sorts of workers associations, and quite another to learn to build socialism in practice in such a way that _every_ small peasant could take part in it. That is the very stage we have now reached. And there is no doubt that, having reached it, we are taking too little advantage of it.
 
 We went too far when we reintroduced NEP, but not because we attached too much importance to the principal of free enterprise and trade — we want too far because we lost sight of the cooperatives, because we now underrate cooperatives, because we are already beginning to forget the vast importance of the cooperatives from the above two points of view.
 
@@ -66,17 +71,19 @@ I now propose to discuss with the reader what can and must at once be done pract
 
 Cooperation must be politically so organized that it will not only generally and always enjoy certain privileges, but that these privileges should be of a purely material nature (a favorable bank rate, etc.). The cooperatives must be granted state loans that are greater, if only by a little, than the loans we grant to private enterprises, even to heavy industry, etc.
 
-A social system emerges only if it has the financial backing of a definite class. There is no need to mention the hundreds of millions of rubles that the birth of “free” capitalism cost. At present we have to realize that the cooperatives system is a social system we must now give more than ordinary assistance, and we must actually give that assistance. But it must be it assistance in the real sense of the word, i.e., it will not be enough to interpret it to mean assistance for any kind of cooperative trade; by assistance we must mean aid to cooperative trade in which really large masses of the population actually take part. It is certainly a correct form of assistance to give a bonus to peasants who take part in cooperative trade; but the whole point is to verify the nature of this participation, to verify the awareness behind it, and to verify its quality. Strictly speaking, when a cooperator goes to a village and opens cooperative store, the people take no part in this whenever; but at the same time guided by their own interests they will hasten to try to take part in it.
+A social system emerges only if it has the financial backing of a definite class. There is no need to mention the hundreds of millions of rubles that the birth of “free” capitalism cost. At present we have to realize that the cooperatives system is a social system we must now give more than ordinary assistance, and we must actually give that assistance. But it must be it assistance in the real sense of the word, i.e., it will not be enough to interpret it to mean assistance for any kind of cooperative trade; by assistance we must mean aid to cooperative trade in which _really large masses of the population actually take part._ It is certainly a correct form of assistance to give a bonus to peasants who take part in cooperative trade; but the whole point is to verify the nature of this participation, to verify the awareness behind it, and to verify its quality. Strictly speaking, when a cooperator goes to a village and opens cooperative store, the people take no part in this whenever; but at the same time guided by their own interests they will hasten to try to take part in it.
 
-There is another aspect this question. From the point of view of the “enlightened” European there is not much left for us to do to induce absolutely everyone to take not a passive, but inactive part in cooperative operations. Strictly speaking, there is “only” one thing we have left to do and that is to make our people so “enlightened” that they understand all the advantages of everybody participating in the work of the cooperatives, and organizes participation. “only” the fact. There are now no other devices needed to advance to socialism. But to achieve this “only", there must be a veritable revolution—the entire people must go through a period of cultural development. Therefore, our rule must be: as little philosophizing and as few acrobatics as possible. In this respect NEP is an advance, because it is adjustable to the level of the most ordinary peasant and does not demand anything higher of him. But it will take a whole historical epoch to get the entire population into the work of the cooperatives through NEP. At best we can achieve this in one or two decades. Nevertheless, it will be a distinct historical epoch, and without this historical epoch, without universal literacy, without a proper degree of efficiency, without training the population sufficiently to acquire the habit of book reading, and without the material basis for this, without a certain sufficiency to safeguard against, say, bad harvests, famine, etc.—without this we shall not achieve our object. The thing now is to learn to combine the wide revolutionary range of action, the revolutionary enthusiasm which we have displayed, and displayed abundantly, and crowned with complete success—to learn to combine this with (I'm almost inclined to say) the ability to be an efficient and capable trader, which is quite enough to be a good cooperator. By ability to be a trader I mean the ability to be a cultured trader. Let those Russians, or peasants, who imagine that since they trade they are good traders, get that well into their heads. This does not follow that all. They do trade, but that is far from being cultured traders. They now trade in an Asiatic manner, but to be a good trader one must trade in the European manner. They are a whole epoch behind in that.
+There is another aspect this question. From the point of view of the “enlightened” European there is not much left for us to do to induce absolutely everyone to take not a passive, but inactive part in cooperative operations. Strictly speaking, there is _“only”_ one thing we have left to do and that is to make our people so “enlightened” that they understand all the advantages of everybody participating in the work of the cooperatives, and organizes participation. _“only”_ the fact. There are now no other devices needed to advance to socialism. But to achieve this “only", there must be a veritable revolution—the entire people must go through a period of cultural development. Therefore, our rule must be: as little philosophizing and as few acrobatics as possible. In this respect NEP is an advance, because it is adjustable to the level of the most ordinary peasant and does not demand anything higher of him. But it will take a whole historical epoch to get the entire population into the work of the cooperatives through NEP. At best we can achieve this in one or two decades. Nevertheless, it will be a distinct historical epoch, and without this historical epoch, without universal literacy, without a proper degree of efficiency, without training the population sufficiently to acquire the habit of book reading, and without the material basis for this, without a certain sufficiency to safeguard against, say, bad harvests, famine, etc.—without this we shall not achieve our object. The thing now is to learn to combine the wide revolutionary range of action, the revolutionary enthusiasm which we have displayed, and displayed abundantly, and crowned with complete success—to learn to combine this with (I'm almost inclined to say) the ability to be an efficient and capable trader, which is quite enough to be a good cooperator. By ability to be a trader I mean the ability to be a cultured trader. Let those Russians, or peasants, who imagine that since they trade they are good traders, get that well into their heads. This does not follow that all. They do trade, but that is far from being cultured traders. They now trade in an Asiatic manner, but to be a good trader one must trade in the European manner. They are a whole epoch behind in that.
 
 In conclusion: a number of economic, financial and banking privileges must be granted to the cooperatives—this is the way our socialist state must promote the new principle on which the population must be organized. But this is only the general outline of the task; it does not define and depict in detail the entire content of the practical task, i.e., we must find what form of “bonus” to give for joining the cooperatives (and the terms on which we should give it), the form of bonus by which we shall assist the cooperative sufficiently, the form of bonus that will produce the civilized cooperator. And given social ownership of the means of production, given the class victory of the proletariat over the bourgeoisie, the system of civilized cooperators is the system of socialism.
 
 January 4, 1923
 
-Whenever I wrote about the New Economic Policy I always quoted the article on state capitalism which I wrote in 1918 ["Left-Wing” Childishness and the Petty-Bourgeois Mentality; part III]. This has more than once aroused doubts in the minds of certain young comrades but their doubts were mainly on abstract political points.
+_Section II_
 
-It seemed to them that the term “state capitalism” could not be applied to a system under which the means of production were owned by the working-class, a working-class that held political power. They did not notice, however, that I use the term “state capitalism", firstly, to connect historically our present position with the position adopted in my controversy with the so-called Left Communists; also, I argued at the time that state capitalism would be superior to our existing economy. It was important for me to show the continuity between ordinary state capitalism and the unusual, even very unusual, state capitalism to which I referred in introducing the reader to the New Economic Policy. Secondly, the practical purpose was always important to me. And the practical purpose of our New Economic Policy was to lease out concessions. In the prevailing circumstances, concessions in our country would unquestionably have been a pure type of state capitalism. That is how I argued about state capitalism.
+Whenever I wrote about the New Economic Policy I always quoted the article on state capitalism which I wrote in 1918["Left-Wing” Childishness and the Petty-Bourgeois Mentality; part III]. This has more than once aroused doubts in the minds of certain young comrades but their doubts were mainly on abstract political points.
+
+It seemed to them that the term “state capitalism” could not be applied to a system under which the means of production were owned by the working-class, a working-class that held political power. They did not notice, however, that I use the term “state capitalism", _firstly,_ to connect historically our present position with the position adopted in my controversy with the so-called Left Communists; also, I argued at the time that state capitalism would be superior to our existing economy. It was important for me to show the continuity between ordinary state capitalism and the unusual, even very unusual, state capitalism to which I referred in introducing the reader to the New Economic Policy. _Secondly,_ the practical purpose was always important to me. And the practical purpose of our New Economic Policy was to lease out concessions. In the prevailing circumstances, concessions in our country would unquestionably have been a pure type of state capitalism. That is how I argued about state capitalism.
 
 But there is another aspect of the matter for which we may need state capitalism, or at least a comparison with it. It is a question of cooperatives.
 
@@ -90,7 +97,7 @@ Undoubtedly we were right from the point of view of the fundamental task of the 
 
 But see how things have changed now that the political power is in the hands of the working-class, now that the political power of the exploiters is overthrown and all the means of production (except those which the workers' state voluntarily abandons on specified terms and for a certain time to the exploiters in the form of concessions) are owned by the working-class.
 
-Now we are entitled to say that for us the mere growth of cooperation (with the “slight” exception mentioned above) is identical with the growth of socialism, and at the same time we have to admit that there has been a radical modification in our whole outlook on socialism. The radical modification is this; formerly we placed, and had to place, the main emphasis on the political struggle, on revolution, on winning political power, etc. Now the emphasis is changing and shifting to peaceful, organizational, “cultural” work. I should say that emphasis is shifting to educational work, were it not for our international relations, were it not for the fact that we have to fight for our position on a worldscale. If we leave that aside, however, and confine ourselves to internal economic relations, the emphasis in our work is certainly shifting to education.
+Now we are entitled to say that for us the mere growth of cooperation (with the “slight” exception mentioned above) is identical with the growthof socialism, and at the same time we have to admit that there has been a radical modification in our whole outlook on socialism. The radical modification is this; formerly we placed, and had to place, the main emphasis on the political struggle, on revolution, on winning political power, etc. Now the emphasis is changing and shifting to peaceful, organizational, “cultural” work. I should say that emphasis is shifting to educational work, were it not for our international relations, were it not for the fact that we have to fight for our position on a worldscale. If we leave that aside, however, and confine ourselves to internal economic relations, the emphasis in our work is certainly shifting to education.
 
 Two main tasks confront us, which constitute the epoch—to reorganize our machinery of state, which is utterly useless, in which we took over in its entirety from the preceding epoch; during the past five years of struggle we did not, and could not, drastically reorganize it. Our second task is educational work among the peasants. And the economic object of this educational work among the peasants is to organize the latter in cooperative societies. If the whole of the peasantry had been organized in cooperatives, we would by now have been standing with both feet on the soil of socialism. But the organization of the entire peasantry in cooperative societies presupposes a standard of culture, and the peasants (precisely among the peasants as the overwhelming mass) that cannot, in fact, be achieved without a cultural revolution.
 
@@ -105,6 +112,8 @@ MATERIALS FOR THE ARTICLE "HOW WE SHOULD REORGANISE THE WORKERS'
 AND PEASANTS' INSPECTION"
 
 _Dated 13 January 1923._
+
+_Plan of an Article “What Should We Do with the W.P.I.?”_
 
 1. — Our state apparatus as a whole is most closely tied, most imbued with the old spirit.
 
@@ -138,6 +147,10 @@ In this way we may better renovate it.
 
 15. — Important gain from increasing the number of C.C. members—lessening of the personal and casual element in its decisions, etc.
 
+_Section 2_
+
+_What Should We Do With the W.P.I.?_
+
 Without a doubt, the W.P.I. is an enormous difficulty for us. So far nothing has come of it, and the question of its organisation and even its expediency remains a question.
 
 I think that those who doubt whether there is any need for it are wrong. At the same time, however, I do not deny that the problem presented by our state machinery and the task of improving it is very difficult and far from being solved.
@@ -160,11 +173,15 @@ The new members of the Central Committee would be assigned the task of making a 
 
 This job cannot be done quickly. No definite time limit, therefore, would be set for them. On the other hand, they could reckon on several years work by alternating members of the C.C. working on the same assignment, i.e., by a decision of a Party congress we would guarantee to members of the C.C. the possibility of working at this job for several years and then returning to their former jobs.
 
-Lenin
+_Lenin_
 
 January 9, 1923
 
 Taken down by M. V.
+
+_What Should We Do With the W.P.I.?_
+
+_(continuation)_
 
 I foresee that this plan will evoke no end of objections, most of which will be prompted by the vicious howl of the worst of the old elements in our state apparatus, who have remained really old, that is, pre-revolutionary. They will say that this will lead to nothing but complete chaos in the work, that the C.C. members, not knowing what to do, will loiter about the commissariats and government offices, interfering everywhere with the work, demanding explanations, etc., etc.
 
@@ -178,69 +195,87 @@ My reply to this is that one of the essential conditions of my proposal is that 
 
 And here I feel justified in presuming that both our Party workers and the people now in charge of the W.P.I. have accumulated sufficient experience, sufficient knowledge, sufficient ability and other qualities to properly organise the training of the new C.C. members, and a practical training at that, i.e., by combining their familiarisation with all the details of our state apparatus with a study of what modern science has achieved in the bourgeois states as regards efficient organisation of every kind of staff work.
 
-Lenin
+_Lenin_
 
 January 13, 1923
 
 Taken down by L. F.
 
+_What Should We Do With the W.P.I.?_
+
+_(continuation 2)_
+
 I assume that it goes without saying that the W.P.I. will start at once, on the basis of five years experience, organising the work on new lines; that it will divide the new workers into a number of groups and assign the work among these groups systematically; that it will divide these groups into: periodically employed people making a practical study of foreign experience; into people engaged in theoretical work and studying the results of modern science in the field of organisation of labour generally and managerial work in particular. It will arrange for all the W.P.I. workers to go through the jobs assigned to them, systematically working from the bottom upwards, performing varied functions in varied fields of administration, in varied localities, in varied conditions of work as regards nationalities, and so on.
 
-In short, I assume that the comrades in the W.P.I. have learned something during these five years and will be able to apply the knowledge they have gained to the new organisation of the commissariat. Moreover, it should not be forgotten that we have, I believe, three scientific institutions carrying out research into problems of work organisation (the Central Institute of Labour, a special group under the W.P.I. and a group under the Military Commissariat). A meeting of these three groups was held recently, and it is to be hoped that their work will now proceed in a more efficient manner and in a better team spirit than heretofore.
+In short, I assume that the comrades in the W.P.I. have learned something during these five years and will be able to apply the knowledge they have gained to the new organisation of the commissariat. Moreover, it should not be forgotten that we have, I believe, three scientific institutions carrying out research into problems of work organisation (the Central Institute of Labour, a special group under the W.P.I. and a group under the Military Commissariat). A meeting of these three groups was held recently,[2] and it is to be hoped that their work will now proceed in a more efficient manner and in a better team spirit than heretofore.
 
 What is the new work organisation that I propose on the part of the Secretariat of our C.C.? Naturally, the increased number of C.C. members will require a new organisation of the work. I must point out, however, that actually we have already passed to a form of organisation of our C.C. plenums after the type of highest conferences. The thing now is to organise the training of these new C.C. members in all Central Committee work and familiarise them with the work of the leading state institutions. If we are late with this, we shall not be fulfilling one of our main duties,, namely, that of taking advantage of our being in power in order to teach the best elements of the working people all the details of administration. Such measures as making better arrangements for the meetings of our Politbureau, holding them twice a week and reducing the length of sittings, better preparation of all the documents for these meetings and arranging for these documents to be at the disposal of all the members of the C.C. in good time. These measures now follow from the entire course of the work and are essential, so much so that any kind of objection to this is hardly conceivable. Naturally, this will call for an increase in expenditure on secretarial type personnel, but to grudge the money for these expenses would be most unwise.
 
 Besides, frankly speaking, an important advantage in increasing the number of C.C. members I consider to be the diminished chances of a personal, incidental element being introduced in its decisions; these decisions will be better prepared, the endorsements made at such meetings will be more thoroughly verified, and as a result there will be greater stability in our C.C., both as regards the continuity of its work and its power to resist splits that might arise from insufficient contact of this body with the masses.
 
-Lenin
+_Lenin_
 
 January 13, 1923
+
+_Notes_
+
+[1] See Vol. 33 of this edition, pp. 481-86.—_Ed_.
+
+[2] This apparently refers to the conference on management normalisation held in September 1922 in Moscow.
 
 OUR REVOLUTION (ON N. SUKHANOV'S NOTES)
 
 _Dated 16 January 1923._
 
-Editors’ note: Note that corrections were later appended to this document, written in the margins of the stenographer's notes.
+_(Apropos of N. Sukhanov's Notes)_
 
-I have lately been glancing through Sukhanov's notes on the revolution. What strikes one most is the pedantry of all our petty-bourgeois Democrats and of all heroes of the Second International. Apart from the fact that they are all extremely fainthearted, that when it comes to the minutest deviation from the German model [of Socialism] even the best of them fortified themselves with reservations — apart from this characteristic, which is common to all petty-bourgeois Democrats and has been abundantly manifested by them throughout the revolution, what strikes one is their slavish imitation of the past.
+Note that corrections were later appended to this document, written in the margins of the stenographer's notes.
 
-They all call themselves Marxists, but their conception of Marxism is impossibly pedantic. They have completely failed to understand what is decisive in Marxism, namely, its revolutionary dialectics. They have even absolutely failed to understand Marx's plain statements that in times of revolution the utmost flexibility is demanded,[A] and have even failed to notice, for instance, the statements Marx made in his letters — I think it was in 1856 — expressing the hope of combining the peasant war in Germany, which might create a revolutionary situation, with the working-class movement[B] — they avoid even this plain statement and walk around and about it like a cat around a bowl of hot porridge.
+I have lately been glancing through Sukhanov's notes on the revolution.What strikes one most is the pedantry of all our petty-bourgeois Democrats and of all heroes of the Second International.Apart from the fact that they are all extremely fainthearted, that when it comes to the minutest deviation from the German model[of Socialism] even the best of them fortified themselves with reservations — apart from this characteristic, which is common to all petty-bourgeois Democrats and has been abundantly manifested by them throughout the revolution, what strikes one is their slavish imitation of the past.
 
-Their conduct betrays them as cowardly reformists who are afraid to deviate from the bourgeoisie, let alone break with it, at the same time they disguised their cowardice with the wildest rhetoric and braggartry. But what strikes one in all of them even from the purely theoretical point of view is their utter inability to grasp the following Marxist considerations: up to now they have seen capitalism and bourgeois democracy in Western Europe follow a definite path of development, and cannot conceive that this path can be taken as a model only mutatis mutandis, only with certain amendments (quite insignificant from the standpoint of the general development of world history).
+They all call themselves Marxists, but their conception of Marxism is impossibly pedantic.They have completely failed to understand what is decisive in Marxism, namely, its revolutionary dialectics.They have even absolutely failed to understand Marx's plain statements that in times of revolution the utmost flexibility is demanded,[A] and have even failed to notice, for instance, the statements Marx made in his letters — I think it was in 1856 — expressing the hope of combining the peasant war in Germany, which might create a revolutionary situation, with the working-class movement[B] — they avoid even this plain statement and walk around and about it like a cat around a bowl of hot porridge.
 
-First — the revolution connected with the first imperialist world war. Such revolution was bound to reveal new features, or variations, resulting from the war itself, the world has never seen such a war in such a situation. We find that since the war the bourgeoisie of the wealthiest countries have to this day been unable to restore "normal" bourgeois relations. Yet our reformists — petty-bourgeois who make a show of being revolutionaries — believed, and still believe, that normal bourgeois relations are the limit (thus far shalt thou go and no farther). And even their conception of "normal" is extremely stereotyped and narrow.
+Their conduct betrays them as cowardly reformists who are afraid to deviate from the bourgeoisie, let alone break with it, at the same time they disguised their cowardice with the wildest rhetoric and braggartry.But what strikes one in all of them even from the purely theoretical point of view is their utter inability to grasp the following Marxist considerations: up to now they have seen capitalism and bourgeois democracy in Western Europe follow a definite path of development, and cannot conceive that this path can be taken as a model only _mutatis mutandis_, only with certain amendments (quite insignificant from the standpoint of the general development of world history).
 
-Secondly, they are complete strangers to the idea that while the development of world history as a whole follows general laws it is by no means precluded, but, on the contrary, presumed, that certain periods of development may display peculiarities in either the form or the sequence of this development. For instance, it has not even occurred to them that because Russia stands on the borderline between civilized countries and the countries which this war has for the first time definitely brought into the orbit of civilization — all the Oriental, non-European countries — she could and was, indeed, bound to reveal certain distinguishing features; although these, of course, are in keeping with the general line of world development, they distinguish her revolution from those which took place in the West European countries and introduce certain partial innovations as the revolution moves on to the countries of the East.
+_First_ — the revolution connected with the first imperialist world war.Such revolution was bound to reveal new features, or variations, resulting from the war itself, the world has never seen such a war in such a situation.We find that since the war the bourgeoisie of the wealthiest countries have to this day been unable to restore "normal" bourgeois relations.Yet our reformists — petty-bourgeois who make a show of being revolutionaries — believed, and still believe, that normal bourgeois relations are the limit (thus far shalt thou go and no farther).And even their conception of "normal" is extremely stereotyped and narrow.
 
-Infinitely stereotyped, for instance, is the argument they learned by rote during the development of West-European Social-Democracy, namely, that we are not yet ripe for socialism, but as certain "learned" gentleman among them put it, the objective economic premises for socialism do not exist in our country. Does it not occur to any of them to ask: what about the people that found itself in a revolutionary situation such as that created during the first imperialist war? Might it not, influenced by the hopelessness of its situation, fling itself into a struggle that would offer it at least some chance of securing conditions for the further development of civilization that were somewhat unusual?
+_Secondly,_ they are complete strangers to the idea that while the development of world history as a whole follows general laws it is by no means precluded, but, on the contrary, presumed, that certain periods of development may display peculiarities in either the form or the sequence of this development.For instance, it has not even occurred to them that because Russia stands on the borderline between civilized countries and the countries which this war has for the first time definitely brought into the orbit of civilization — all the Oriental, non-European countries — she could and was, indeed, bound to reveal certain distinguishing features; although these, of course, are in keeping with the general line of world development, they distinguish her revolution from those which took place in the West European countries and introduce certain partial innovations as the revolution moves on to the countries of the East.
 
-"The development of the productive forces of Russia has not yet attained the level that makes socialism possible." All the heroes of the Second International, including, of course, Sukhanov, beat the drums about this proposition. They keep harping on this incontrovertible proposition in a thousand different keys, and think that it is decisive criterion of our revolution.
+Infinitely stereotyped, for instance, is the argument they learned by rote during the development of West-European Social-Democracy, namely, that we are not yet ripe for socialism, but as certain "learned" gentleman among them put it, the objective economic premises for socialism do not exist in our country.Does it not occur to any of them to ask: what about the people that found itself in a revolutionary situation such as that created during the first imperialist war?Might it not, influenced by the hopelessness of its situation, fling itself into a struggle that would offer it at least some chance of securing conditions for the further development of civilization that were somewhat unusual?
+
+"The development of the productive forces of Russia has not yet attained the level that makes socialism possible."All the heroes of the Second International, including, of course, Sukhanov, beat the drums about this proposition.They keep harping on this incontrovertible proposition in a thousand different keys, and think that it is decisive criterion of our revolution.
 
 But what if the situation, which drew Russia into the imperialist world war that involved every more or less influential West European country and made her a witness of the eve of the revolutions maturing or partly already begun in the East, gave rise to circumstances that put Russia and her development in a position which enabled us to achieve precisely that combination of a "peasant war" with the working-class movement suggested in 1856 by no less a Marxist than Marx himself as a possible prospect for Prussia?
 
-What if the complete hopelessness of the situation, by stimulating the efforts of the workers and peasants tenfold, offered us the opportunity to create the fundamental requisites of civilization in a different way from that of the West European countries? Has that altered the general line of development of world history? Has that altered the basic relations between the basic classes of all the countries that are being, or have been, drawn into the general course of world history?
+What if the complete hopelessness of the situation, by stimulating the efforts of the workers and peasants tenfold, offered us the opportunity to create the fundamental requisites of civilization in a different way from that of the West European countries?Has that altered the general line of development of world history?Has that altered the basic relations between the basic classes of all the countries that are being, or have been, drawn into the general course of world history?
 
-If a definite level of culture is required for the building of socialism (although nobody can say just what that definite "level of culture" is, for it differs in every Western European country), why cannot we began by first achieving the prerequisites for that definite level of culture in a revolutionary way, and then, with the aid of the workers' and peasants' government and Soviet system, proceed to overtake the other nations?
+If a definite level of culture is required for the building of socialism (although nobody can say just what that definite "level of culture" is, for it differs in every Western European country), why cannot we began by first achieving the prerequisites for that definite level of culture in a revolutionary way, and _then_, with the aid of the workers' and peasants' government and Soviet system, proceed to overtake the other nations?
 
 January 16, 1923
 
-You say that civilization is necessary for the building of socialism. Very good. But why could we not first create such prerequisites of civilization in our country by the expulsion of the landowners and the Russian capitalists, and then start moving toward socialism? Where, in what books, have you read that such variations of the customary historical sequence of events are impermissible or impossible?
+_Section II_
 
-Napoleon, I think, wrote: "On s'engage et puis ... on voit." rendered freely this means: "First engage in a serious battle and then see what happens." Well, we did first engage in a serious battle in October 1917, and then saw such details of development (from the standpoint of world history they were certainly details) as the Brest peace, the New Economic Policy, and so forth. And now there can be no doubt that in the main we have been victorious.
+You say that civilization is necessary for the building of socialism.Very good.But why could we not first create such prerequisites of civilization in our country by the expulsion of the landowners and the Russian capitalists, and then start moving toward socialism?Where, in what books, have you read that such variations of the customary historical sequence of events are impermissible or impossible?
 
-Our Sukhanovs, not to mention Social-Democrats still farther to the right, never even dream that revolutions cannot be made any other way. Our European philistines never even dream that the subsequent revolutions in Oriental countries, which possess much vaster populations in a much vaster diversity of social conditions, will undoubtedly display even greater distinctions than the Russian Revolution.
+Napoleon, I think, wrote: _"On s'engage et puis ... on voit."_ rendered freely this means: "First engage in a serious battle and then see what happens."Well, we did first engage in a serious battle in October 1917, and then saw such details of development (from the standpoint of world history they were certainly details) as the Brest peace, the New Economic Policy, and so forth.And now there can be no doubt that in the main we have been victorious.
 
-It need hardly be said that a textbook written on Kautskian lines was a very useful thing in its day. But it is time, given that, to abandon the idea that it foresaw all the forms of development of subsequent world history. It would be timely to say that those who think so are simply fools.
+Our Sukhanovs, not to mention Social-Democrats still farther to the right, never even dream that revolutions cannot be made any other way.Our European philistines never even dream that the subsequent revolutions in Oriental countries, which possess much vaster populations in a much vaster diversity of social conditions, will undoubtedly display even greater distinctions than the Russian Revolution.
+
+It need hardly be said that a textbook written on Kautskian lines was a very useful thing in its day.But it is time, given that, to abandon the idea that it foresaw all the forms of development of subsequent world history.It would be timely to say that those who think so are simply fools.
 
 January 17, 1923
 
+_Notes_
+
 [A] A reference to Marx's work The Civil War in France and his letter to Kugelmann dated April 12, 1871.
 
-[B] See the letter of Marx and Engels of April 16, 1856.
+[B]See the letter of Marx and Engels of April 16, 1856.
 
 HOW WE SHOULD REORGANISE THE WORKERS' AND PEASANTS' INSPECTION
 
 _Dated 23 January 1923._
+
+_Recommendation to the Twelfth Party Congress_
 
 It is beyond question that the Workers' and Peasants' Inspection is an enormous difficulty for us, and that so far this difficulty has not been overcome. I think that the comrades who try to overcome the difficulty by denying that the Workers' and Peasants' Inspection is useful and necessary are wrong. But I do not deny that the problem presented by our state apparatus and the task of improving it is very difficult, that it is far from being solved, and is an extremely urgent one.
 
@@ -260,9 +295,9 @@ I propose that the Congress should elect 75 to 100 new members to the Central Co
 
 On the other hand, the staff of the Workers' and Peasants' Inspection should be reduced to three or four hundred persons, specially screened for conscientiousness and knowledge of our state apparatus. They must also undergo a special test as regards their knowledge of the principles of scientific organisation of labour in general, and of administrative work, office work, and so forth, in particular.
 
-In my opinion, such a union of the Workers' and Peasants' Inspection with the Central Control Commission will be beneficial to both these institutions. On the one hand, the Workers' and Peasants' Inspection will thus obtain such high authority that it will certainly not be inferior to the People's Commissariat of Foreign Affairs. On the other hand, our Central Committee, together with the Central Control Commission, will definitely take the road of becoming a supreme Party conference, which in fact it has already taken, and along which it should proceed to the end so as to be able to fulfil its functions properly in two respects: in respect to its own methodical, expedient and systematic organisation of work, and in respect to maintaining contacts with the broad masses through the medium of the best of our workers and peasants.
+In my opinion, such a union of the Workers' and Peasants' Inspection with the Central Control Commission will be beneficial to both these institutions. On the one hand, the Workers' and Peasants' Inspection will thus obtain such high authority that it will certainly not be inferior to the People's Commissariat of Foreign Affairs. On the other hand, our Central Committee, together with the Central Control Commission, will definitely take the road of becoming a supreme Party conference, which in fact it has already taken, and along which it should proceed to the end so as to be able to fulfil its functions properly in two respects: in respect to _its own_ methodical, expedient and systematic organisation of work, and in respect to maintaining contacts with the broad masses through the medium of the best of our workers and peasants.
 
-I foresee an objection that, directly or indirectly, may come from those spheres which make our state apparatus antiquated, i.e., from those who urge that its present, utterly impossible, indecently pre-revolutionary form be preserved (incidentally, we now have an opportunity which rarely occurs in history of ascertaining the period necessary for bringing about radical social changes; we now see clearly what can be done in five years, and what requires much more time). The objection I foresee is that the change I propose will lead to nothing but chaos. The members of the Central Control Commission will wander around all the institutions, not knowing where, why or to whom to apply, causing disorganisation everywhere and distracting employees from their routine work, etc., etc.
+I foresee an objection that, directly or indirectly, may come from those spheres which make our state apparatus antiquated, i.e., from those who urge that its present, utterly impossible, indecently pre-revolutionary form be preserved (incidentally, we now have an opportunity which rarely occurs in history of ascertaining the period necessary for bringing about radical social changes; we now see clearly _what_ can be done in five years, and what requires much more time). The objection I foresee is that the change I propose will lead to nothing but chaos. The members of the Central Control Commission will wander around all the institutions, not knowing where, why or to whom to apply, causing disorganisation everywhere and distracting employees from their routine work, etc., etc.
 
 I think that the malicious source of this objection is so obvious that it does not warrant a reply. It goes without saying that the Presidium of the Central Control Commission, the People's Commissar of the Workers' and Peasants' Inspection and his collegium (and also, in the proper cases, the Secretariat of our Central Committee) will have to put in years of persistent effort to get the Commissariat properly organised, and to get it to function smoothly in conjunction with the Central Control Commission. In my opinion, the People's Commissar of the Workers' and Peasants' Inspection, as well as the whole collegium, can (and should) remain and guide the work of the entire Workers' and Peasants' Inspection, including the work of all the members of the Central Control Commission who will be "placed under his command". The three or four hundred employees of the Workers' and Peasants' Inspection that are to remain, according to my plan, should, on the one hand, perform purely secretarial functions for the other members of the Workers' and Peasants' Inspection and for the supplementary members of the Central Control Commission; and, on the other hand, they should be highly skilled, specially screened, particularly reliable, and highly paid, so that they may be relieved of their present truly unhappy (to say the least) position of Workers' and Peasants' Inspection officials.
 
@@ -276,7 +311,7 @@ In distributing work to the members of the Central Control Commission, the Peopl
 
 I also think that in addition to the political advantages ocurring from the fact that the members of the Central Committee and the Central Control Commission will, as a consequence of this reform, be much better informed and better prepared for the meetings of the Political Bureau (all the documents relevant to the business to be discussed at these meetings should be sent to all the members of the Central Committee and the Central Control Commission not latter than the day before the meeting of the Political Bureau, except in absolutely urgent cases, for which special methods of informing the members of the Central Committee and the Central Control Commission and of settling these matters must be devise), their will also be the advantage that the influence of purely personal and incidental factors in our Central Committee will diminish, and this will reduce the danger of a split.
 
-Our Central Committee has grown into a strictly centralised and highly authoritative group, but the conditions under which this group is working are not concurrent with its authority. The reform I recommend should help to remove this defect, and the members of the Central Control Commission, whose duty it will be to attend all meetings of the Political Bureau in a definite number, will have to form a compact group which should not allow anybody's authority without exception, neither that of the General Secretary [Stalin] nor of any other member of the Central Committee, to prevent them from putting questions, verifying documents, and, in general, from keeping themselves fully informed of all things and from exercising the strictest control over the proper conduct of affairs.
+Our Central Committee has grown into a strictly centralised and highly authoritative group, but the conditions under which this group is working are not concurrent with its authority. The reform I recommend should help to remove this defect, and the members of the Central Control Commission, whose duty it will be to attend all meetings of the Political Bureau in a definite number, will have to form a compact group which should not allow anybody's authority without exception, neither that of the General Secretary[Stalin] nor of any other member of the Central Committee, to prevent them from putting questions, verifying documents, and, in general, from keeping themselves fully informed of all things and from exercising the strictest control over the proper conduct of affairs.
 
 Of course, in our Soviet Republic, the social order is based on the collaboration of two classes: the workers and peasants, in which the "Nepmen", i.e., the bourgeoisie, are now permitted to participate on certain terms. If serious class disagreements arise between these classes, a split will be inevitable. But the grounds for such a split are not inevitable in our social system, and it is the principal tasks of our Central Committee and Central Control Commission, as well as of our party as a whole, to watch very closely over such circumstances as may cause a split, and to forestall them, for in the final analysis the fate of our Republic will depend on whether the peasant masses will stand by the working class, loyal to their alliance, or whether they will permit the "Nepmen", i.e., the new bourgeoisie, to drive a wedge between them and the working class, to split them off from the working class. The more clearly we see this alternative, the more clearly all our workers and peasants understand it, the greater are the chances that we shall avoid a split which would be fatal for the Soviet Republic.
 
@@ -286,7 +321,7 @@ BETTER FEWER, BUT BETTER
 
 _Dated 2 March 1923._
 
-Editors’ note: This document is the second part of Lenin’s letter to the 12th Congress How we Should Reorganise the Workers’ and Peasants’ Inspection. This is the last document written by Vladimir Lenin.
+This document is the second part of Lenin’s letter to the 12th Congress How we Should Reorganise the Workers’ and Peasants’ Inspection. This is the last document written by Vladimir Lenin.
 
 In the matter of improving our state apparatus, the Workers’ and Peasants’ Inspection should not, in my opinion, either strive after quantity or hurry. We have so far been able to devote so little thought and attention to the efficiency of our state apparatus that it would now be quite legitimate if we took special care to secure its thorough organisation, and concentrated in the Workers’ and Peasants’ Inspection a staff of workers really abreast of the times, i.e., not inferior to the best West-European standards. For a socialist republic this condition is, of course, too modest. But our experience of the first five years has fairly crammed our heads with mistrust and scepticism. These qualities assert themselves involuntarily when, for example, we hear people dilating at too great length and too flippantly on "proletarian" culture. For a start, we should be satisfied with real bourgeois culture; for a start we should be glad to dispense with the crude types of pre-bourgeois culture, i.e., bureaucratic culture or serf culture, etc. In matters of culture, haste and sweeping measures are most harmful. Many of our young writers and Communists should get this well into their heads.
 
@@ -368,7 +403,7 @@ I do not think, however, that they will be able to confine themselves to this so
 
 If such proposals were made in West-European government institutions they would rouse frightful resentment, a feeling of moral indignation, etc.; but I trust that we have not become so bureaucratic as to be capable of that. NEP has not yet succeeded in gaining such respect as to cause any of us to be shocked at the idea somebody may be caught. Our Soviet Republic is of such recent construction, and there are such heaps of the old lumber still lying around that it would hardly occur to anyone to be shocked at the idea that we should delve into them by means of ruses, by means of investigations sometimes directed to rather remote sources or in a roundabout way. And even if it did occur to anyone to be shocked by this, we may be sure that such a person would make himself a laughing-stock.
 
-Let us hope that our new Workers’ and Peasants’ Inspection will abandon what the French call pruderie, which we may call ridiculous primness, or ridiculous swank, and which plays entirely into the hands of our Soviet and Party bureaucracy. Let it be said in parentheses that we have bureaucrats in our Party offices as well as in Soviet offices.
+Let us hope that our new Workers’ and Peasants’ Inspection will abandon what the French call _pruderie_, which we may call ridiculous primness, or ridiculous swank, and which plays entirely into the hands of our Soviet and Party bureaucracy. Let it be said in parentheses that we have bureaucrats in our Party offices as well as in Soviet offices.
 
 When I said above that we must study and study hard in institutes for the higher organisation of labour, etc., I did not by any means imply "studying" in the schoolroom way, nor did I confine myself to the idea of studying only in the schoolroom way. I hope that not a single genuine revolutionary will suspect me of refusing, in this case, to understand "studies" to include resorting to some semi-humourous trick, cunning device, piece of trickery or something of that sort. I know that in the staid and earnest states of Western European such an idea would horrify people and that not a single decent official would even entertain it. I hope, however, that we have not yet become as bureaucratic as all that and that in our midst the discussion of this idea will give rise to nothing more than amusement.
 
@@ -434,105 +469,133 @@ These are the lofty tasks that I dream of for our Workers’ and Peasants’ Ins
 
 March 2, 1923
 
+_Notes_
+
 [A] The Volkhov Power Project was the first of the big hydroelectric power stations the Soviet Union built on the River Volkhov. Its’ construction began in 1918, but made little progress until after the Civil War ended in 1920. It was commissioned in 1926.
 
 LETTER TO COMRADE STALIN, 5 MARCH
 
 _Dated 5 March 1923._
 
-Top secret Personal
+_Top secret_ Personal
 
 Copy to Comrades Kamenev and Zinoviev
 
 Dear Comrade Stalin:
 
-You have been so rude as to summon my wife to the telephone and use bad language. Although she had told you that she was prepared to forget this, the fact nevertheless became known through her to Zinoviev and Kamenev. I have no intention of forgetting so easily what has been done against me, and it goes without saying that what has been done against my wife I consider having been done against me as well. I ask you, therefore, to think it over whether you are prepared to withdraw what you have said and to make your apologies, or whether you prefer that relations between us should be broken off.
+You have been so rude as to summon my wife to the telephone and use bad language. Although she had told you that she was prepared to forget this, the fact nevertheless became known through her to Zinoviev and Kamenev. I have no intention of forgetting so easily what has been done against me, and it goes without saying that what has been done against my wife I consider having been done against me as well. I ask you, therefore, to think it over whether you are prepared to withdraw what you have said and to make your apologies, or whether you prefer that relations between us should be broken off.[1]
 
-Respectfully yours, Lenin
+Respectfully yours, _Lenin_
 
 March 5, 1923
+
+_Notes_
+
+[1] A reference to the following fact. After Lenin, with the permission of his doctors, had, on December 21, 1922, dictated a letter to Trotsky on the foreign trade monopoly (see this volume, Document 811), J. V. Stalin, whom a C.C. Plenum decision of December 18 had made personally responsible for the observance of the medical regimen ordered for Lenin, used offensive language against Nadezhda Krupskaya and threatened to take the case to the Control Commission for having taken down the said letter. On December 23, 1922, Krupskaya sent Kamenev a letter asking for protection from “the gross interference in my personal life, offensive language and threats”.
+
+Nadezhda Krupskaya apparently told Lenin of this fact in early March 1923. Having learned about this Lenin dictated the document here published.
+
+Maria Ulyanova later wrote in a letter to the presidium of the July (1926) Joint Plenum of the Central Committee and the Central Control Commission of the R.C.P.(B.), at which the question had been raised by G. Y. Zinoviev, one of the leaders of the “new opposition”, that Stalin had offered his apologies.
 
 LETTER TO L. D. TROTSKY, 5 MARCH
 
 _Dated 5 March 1923._
 
-Top secret Personal
+_Top secret_ Personal
 
 Dear Comrade Trotsky:
 
-It is my earnest request that you should undertake the defence of the Georgian case in the Party C.C. This case is now under “persecution” by Stalin and Dzerzhinsky, and I cannot rely on their impartiality. Quite to the contrary. I would feel at ease if you agreed to undertake its defence. If you should refuse to do so for any reason, return the whole case to me. I shall consider it a sign that you do not accept.
+It is my earnest request that you should undertake the defence of the Georgian case in the Party C.C. This case is now under “persecution” by Stalin and Dzerzhinsky, and I cannot rely on their impartiality. Quite to the contrary. I would feel at ease if you agreed to undertake its defence. If you should refuse to do so for any reason, return the whole case to me. I shall consider it a sign that you do not accept.[3]
 
-With best comradely greetings Lenin
+With best comradely greetings _Lenin_[1]
+
+_Notes_
+
+[1] A separate sheet, appended to the present letter, contains this note by a secretary: “Comrade Trotsky: To the letter communicated to you by phone, Vladimir Ilyich asked to add for your information that Comrade Kamenev is going to Georgia on Wednesday, and wants to know whether you wish to send anything there yourself. March 5, 23.”—_Ed._
+
+[2] The letter is connected with the “Georgian question”.
+
+After the October (1922) Plenum of the R.C.P.(B.) Central Committee, there was a sharpening of the conflict between the Transcaucasian Territorial Committee of the R.C.P.(B.) and the Mdivani group (see Note 723). Having met with resistance from the Georgian Communists, the Central Committee of the Communist Party (Bolsheviks) of Georgia, on which the Mdivani group had a majority, resigned on October 22 on the plea of its differences with the Transcaucasian Territorial Committee. Mdivani’s supporters lodged a complaint with the R.C.P.(B.) Central Committee. On November 25, 1922, the Politbureau adopted a decision to send a commission to Georgia, with F. E. Dzerzhinsky at its head, to examine urgently the statements by members of the Central Committee of the Georgian Communist Party who had resigned, and to work out measures to establish tranquility in the Georgian Communist Party.
+
+Lenin was highly anxious over the “Georgian question”. On December 12, Dzerzhinsky reported to Lenin the results of his trip. Lenin was dissatisfied with the work of the commission, believing that it had taken a biased approach to the conflict, and had failed to note the grave errors made by G. K. Orjonikidze. Lenin connected the “Georgian question” with the general question of establishing the U.S.S.R., expressing alarm over whether the principles of proletarian internationalism would be consistently implemented in the unification of the Republics. In his letter, “The Question of Nationalities, or ‘Autonomisation’”, he censured Orjonikidze’s action and the connivance at it on the part of the Dzerzhinsky Commission, and of Stalin. Lenin placed the political responsibility for the whole affair chiefly on Stalin, who was the C.C. Secretary General, with reference to his grave mistakes in unifying the Republics (see present edition, Vol. 36, pp. 605–11).
+
+Lenin, far from supporting, in fact criticised the fundamentally erroneous stand of Mdivani and his supporters on various aspects of the Transcaucasian Federation and the formation of the U.S.S.R. (see this volume, Document 777); but considering that at the time the main danger lay in dominant-nation chauvinism, and that the task of fighting the latter was to be shouldered mainly by the Communists of the formerly dominant nation, Lenin concentrated attention on the mistakes made by Stalin, Dzerzhinsky and Orjonikidze on the “Georgian question”. He pointed out that in this matter, especially when, in connection with the unification of the Republics, there was need for “particular circumspection, tact and tractability”, and that “in this case it is better to overdo the tractability and mildness in treating the national minorities than to underdo them”. That is the context in which to view Lenin’s words about his being “on the side of the ‘offended’ in the ‘Georgian conflict’” (see this volume, Document 814, and also _Collected Works_, Fifth (Russian) Edition, Vol. 45, p. 486).
+
+Lenin’s letter to Trotsky was written in connection with the forthcoming discussion of the “Georgian question” at a Plenum of the R.C.P.(B.) Central Committee.
+
+[3] This letter was read to Trotsky the same day on the phone by Maria Volodicheva, assistant secretary of the C.L.D. and the C.P.C. On the plea of ill health, Trotsky said he could not undertake such an obligation.
 
 JOURNAL OF LENIN'S DUTY SECRETARIES
 
 _Dated 6 March 1923._
 
+_November 21, 1922-March 6, 1923_
+
 This.page.left.intentionally.blank.
 
-November 21, morning (entry by N. S. Alliluyeva).
+_November 21, morning_ (entry by N. S. Alliluyeva).
 
-In the morning Vladimir Ilyich received Gorbunov. After 11.30 Kamenev; meeting at 6 o’clock. There have been no orders. Lydia Alexandrovna [Fotieva] has a paper for voting which Vladimir Ilyich asked to be reminded of from 5-6 p.m. in order to have a talk with Stalin. But Lydia Alexandrovna kept it and said that the explanations he wished to receive from Stalin she would give him herself, so there was no need to remind him, but Lydia Alexandrovna would remind him. Kamenev 10.15-10.45.
+In the morning Vladimir Ilyich received Gorbunov.[23] After 11.30 Kamenev; meeting at 6 o’clock.[24] There have been no orders. Lydia Alexandrovna [Fotieva] has a paper[25] for voting[1] which Vladimir Ilyich asked to be reminded of from 5-6 p.m. in order to have a talk with Stalin. But Lydia Alexandrovna kept it and said that the explanations he wished to receive from Stalin she would give him herself, so there was no need to remind him, but Lydia Alexandrovna would remind him. Kamenev 10.15-10.45.
 
-November 21, evening.
+_November 21, evening._
 
-Haskell—11.30 } Stalin—12.30 } appointment for November 22
+Haskell—11.30} Stalin—12.30} appointment forNovember 22[2]
 
 Re Haskell and Lers (interpreter), orders given to the commandant’s office.
 
-November 22, morning (entry by N. S. Alliluyeva).
+_November 22, morning_ (entry by N. S. Alliluyeva).
 
 I. Morning no orders. Appointments kept.
 
-[For] the evening—Kivdilo and Brodovsky at 6 o’clock (workers of the porcelain works), will be received in the following order: at 6 they will arrive at Gorbunov’s office and he will interview them and inform us, and then Vladimir Ilyich will drop in for a minute.
+[For] the evening—Kivdilo and Brodovsky at 6 o’clock (workers of the porcelain works),[3] will be received in the following order: at 6 they will arrive at Gorbunov’s office and he will interview them and inform us, and then Vladimir Ilyich will drop in for a minute.
 
 An order has to be given concerning the pass (through the Troitsky Gate).
 
-II. Vladimir Ilyich has given a letter, strictly confidential, concerning Haskell’s proposal, to be sent round to all the members of the Politbureau and Chicherin. Eight copies have been sent to Nazaretyan to be circulated for voting. Check with Burakova—received.
+II. Vladimir Ilyich has given a letter, strictly confidential, concerning Haskell’s proposal, to be sent round to all the members of the Politbureau and Chicherin. Eight copies have been sent to Nazaretyan[26] to be circulated for voting.[4] Check with Burakova[27]—received.
 
-III. Gorbunov’s papers addressed to the presiding committee of the Fifth All-Russia Congress of the Soviet Employees Trade Union to be given to Vladimir Ilyich to sign (to be returned to Gorbunov after signing).
+III. Gorbunov’s papers addressed to the presiding committee of the Fifth All-Russia Congress of the Soviet Employees Trade Union[28] to be given to Vladimir Ilyich to sign (to be returned to Gorbunov after signing).
 
-November 23, morning (entry by N. S. Alliluyeva).
+_November 23, morning_ (entry by N. S. Alliluyeva).
 
-At 11 in the morning Vladimir Ilyich has a meeting of the Politbureau up to 2.30. So far no orders have been given.
+At 11 in the morning Vladimir Ilyich has a meeting of the Politbureau up to 2.30.[29] So far no orders have been given.
 
 If Vladimir Ilyich asks about the letter to Hoover he is to be told that Chicherin is seeing to that himself. Haskell is leaving today at 7.20. The letter will be handed to him through Lander (as Vladimir Ilyich asked). No reception for the evening so far.
 
-November 23, evening (entry by S. M. Manucharyants).
+_November 23, evening_ (entry by S. M. Manucharyants).
 
-At 5.40 Vladimir Ilyich was in his office. Asked for the packet from Sklyansky and when the Politbureau minutes would be ready and how this was being handled technically. I got in touch with Sklyansky, who promised to deliver the packet in the morning of November 24.
+At 5.40 Vladimir Ilyich was in his office. Asked for the packet from Sklyansky[30] and when the Politbureau minutes would be ready and how this was being handled technically. I got in touch with Sklyansky, who promised to deliver the packet in the morning of November 24.
 
-6.45 packet to Sokolnikov.
+6.45 packet to Sokolnikov.[31]
 
 8.05 Vladimir Ilyich wanted to talk with Stalin, who proved to be engaged at a meeting of the Central Committee Secretariat. Vladimir Ilyich said: “either in the evening or the morning, there’s no need to bother him now.” At 8.30 he left.
 
-Vladimir Ilyich looked through all the new books. I gave Vladimir Ilyich the packet from Zinoviev and the material from Zax. Vladimir Ilyich asked for the agenda of the meeting of the Large Council of People’s Commissars and gave a letter to be translated from Russian into English. At 10.05 Vladimir Ilyich left.
+Vladimir Ilyich looked through all the new books. I gave Vladimir Ilyich the packet from Zinoviev[32] and the material from Zax. Vladimir Ilyich asked for the agenda of the meeting of the Large Council of People’s Commissars and gave a letter to be translated from Russian into English. At 10.05 Vladimir Ilyich left.
 
-November 24, morning (entry by N. S. Alliluyeva).
+_November 24, morning_ (entry by N. S. Alliluyeva).
 
 Vladimir Ilyich wanted to receive Meisner (of the Fishing Industry Board), he may possibly receive him today—so far it is unknown.
 
-Possibly this evening or tomorrow in the daytime Vladimir Ilyich will receive Sklyansky and Pantsendjansky on the question of the ship-repair programme.
+Possibly this evening or tomorrow in the daytime Vladimir Ilyich will receive Sklyansky and Pantsendjansky on the question of the ship-repair programme.[5] [33]
 
-Vladimir Ilyich asked that Earsman and Garden—delegates of the Australian Party, should be kept on phone call this evening from 5 to 9, they will be waiting in the “Luxe” 294, can be called through the commandant’s office.
+Vladimir Ilyich asked that Earsman and Garden[34]—delegates of the Australian Party, should be kept on phone call this evening from 5 to 9, they will be waiting in the “Luxe” 294, can be called through the commandant’s office.
 
-Burakova phoned, asked that Chicherin’s proposal concerning Vorovsky’s wire about the Straits be given to Vladimir Ilyich for voting.
+Burakova phoned, asked that Chicherin’s proposal concerning Vorovsky’s wire about the Straits be given to Vladimir Ilyich for voting.[6] [35]
 
-November 24, evening (entry by S. M. Manucharyants).
+_November 24, evening_ (entry by S. M. Manucharyants).
 
-Before the meeting Vladimir Ilyich received Kamenev. From 6 to 7.30 Vladimir Ilyich was at the meeting of the Council of Labour and Defence. The question of the composition of the commission in connection with the statement by the C.C. of Georgia was handed to Vladimir Ilyich from the Politbureau for voting. Vladimir Ilyich did not vote.
+Before the meeting Vladimir Ilyich received Kamenev. From 6 to 7.30 Vladimir Ilyich was at the meeting of the Council of Labour and Defence.[36] The question of the composition of the commission in connection with the statement by the C.C. of Georgia was handed to Vladimir Ilyich from the Politbureau for voting.[37] Vladimir Ilyich did not vote.
 
 Passed on the voting on the Straits to be forwarded to the Politbureau. 7.30-8.30 Sklyansky, and then Krzhizhanovsky—at the flat.
 
-November 25, morning (entry by N. S. Alliluyeva).
+_November 25, morning_ (entry by N. S. Alliluyeva).
 
-Vladimir Ilyich is unwell, he stayed only five minutes in his office, dictated three letters over the phone, to which he wanted inquiries made later for answers.
+Vladimir Ilyich is unwell,[38] he stayed only five minutes in his office, dictated three letters over the phone,[39] to which he wanted inquiries made later for answers.
 
-Maria Ilyinichna [Ulyanova] said that he should not be bothered in any way—if he asked about the answers himself, then inquiries should be made in the proper quarters. No reception, no orders so far. There are two packets from Stalin and Zinoviev—but this to be kept under the hat until special instructions and permission are given.
+Maria Ilyinichna [Ulyanova] said that he should not be bothered in any way—if he asked about the answers himself, then inquiries should be made in the proper quarters. No reception, no orders so far. There are two packets from Stalin and Zinoviev[40]—but this to be kept under the hat until special instructions and permission are given.
 
-November 25, evening.
+_November 25, evening_.
 
-Came at 6 o’clock. Spoke on the telephone for several minutes. A. D. Tsyurupa was with him from 6.30 to 7.30. Afterwards, left immediately, asking that all Kamenev ’s papers on his desk in two folders should be sent to Tsyurupa, and the articles on the Urquhart concession to Chicherin. This has been done. (But part of the materials is with Nikolai Petrovich [Gorbunov] or in the files.)
+Came at 6 o’clock. Spoke on the telephone for several minutes. A. D. Tsyurupa was with him from 6.30 to 7.30. Afterwards, left immediately, asking that all Kamenev ’s papers on his desk in two folders should be sent to Tsyurupa,[41] and the articles on the Urquhart concession to Chicherin.[42] This has been done. (But part of the materials is with Nikolai Petrovich [Gorbunov] or in the files.)
 
 Chicherin asked Vladimir Ilyich to be told that he would like to receive personal instructions concerning the Urquhart concession. He (Chicherin) is leaving tomorrow evening. This has to be reported first thing in the morning on Sunday. (Not yet reported.)
 
@@ -540,71 +603,71 @@ Chicherin asked Vladimir Ilyich to be told that he would like to receive persona
 
 I have not shown the packets. But they are all apparently very important. Lydia Alexandrovna ought to be consulted about this.
 
-November 26, Sunday, morning (entry by S. M. Manucharyants).
+_November 26, Sunday, morning_ (entry by S. M. Manucharyants).
 
-Vladimir Ilyich arrived at 12, spoke on the telephone, sorted out the books, took several with him. Left at 1.30, taking V. Milyutin’s report and other papers.
+Vladimir Ilyich arrived at 12, spoke on the telephone, sorted out the books, took several with him. Left at 1.30, taking V. Milyutin’s report[43] and other papers.
 
-November 26, Sunday, evening (entry by S. M. Manucharyants).
+_November 26, Sunday, evening_ (entry by S. M. Manucharyants).
 
 Vladimir Ilyich came at 6.50, spoke on the telephone. At 7.30 Tsyurupa arrived. At 8.30 Tsyurupa left, and so did Vladimir Ilyich.
 
-November 27, morning (entry by N. S. Alliluyeva).
+_November 27, morning_ (entry by N. S. Alliluyeva).
 
 Vladimir Ilyich was in his office round about 12, asked for no one and shortly went away. Through Nadezhda Konstantinovna asked for all the materials on foreign trade. All sent to his flat. No orders so far, no reception. No packets either.
 
-November 27, evening (entry by M. A. Volodicheva).
+_November 27, evening_ (entry by M. A. Volodicheva).
 
-Gorbunov asked, if possible, that the paper from Zinoviev in connection with Münzenberg be given to Vladimir Ilyich to sign (if received) and the materials on foreign trade to be passed on to him (Gorbunov), since Vladimir Ilyich had asked him to show them to Tsyurupa. But today Vladimir Ilyich has not given them. They are at his flat. No orders from Vladimir Ilyich. A little after 6 I gave orders to the commandant’s office to admit Kramer to the flat.
+Gorbunov asked, if possible, that the paper from Zinoviev in connection with Münzenberg[44] be given to Vladimir Ilyich to sign (if received) and the materials on foreign trade to be passed on to him (Gorbunov), since Vladimir Ilyich had asked him to show them to Tsyurupa. But today Vladimir Ilyich has not given them. They are at his flat. No orders from Vladimir Ilyich. A little after 6 I gave orders to the commandant’s office to admit Kramer[45] to the flat.
 
 Quite a few packets. Among them the mail from Berlin.
 
-November 28, morning (entry by N. S. Alliluyeva).
+_November 28, morning_ (entry by N. S. Alliluyeva).
 
-Vladimir Ilyich did not come to his office, spoke twice on the phone with Lydia Alexandrovna. Asked for Sorokin’s article in Ekonomicheskaya Zhizn for November 26 concerning 159 directives –then gave orders to Lydia Alexandrovna; no orders for the evening so far. I am not leaving the packets either.
+Vladimir Ilyich did not come to his office, spoke twice on the phone with Lydia Alexandrovna.[7] Asked for Sorokin’s article in _Ekonomicheskaya Zhizn_ for November 26[46] concerning 159 directives[8] -then gave orders to Lydia Alexandrovna; no orders for the evening so far. I am not leaving the packets either.
 
-November 28, evening (entry by S. M. Manucharyants).
+_November 28, evening_ (entry by S. M. Manucharyants).
 
-At 7.45 Vladimir Ilyich asked to get hold of Avanesov and ask him whether he could phone him. Phoned a second time and gave his number. I told Vladimir Ilyich that Avanesov was at a board conference of the Workers’ and Peasants’ Inspection. “Then don’t trouble, I’ll ring you in the morning.” There was a paper for Vladimir Ilyich to sign from Gorbunov to the Presidium of the All-Russia Central Executive Committee, copies to Bogdanov and Fomin on the question of the All-Russia C.E.C. revising the decision to transfer the creosoting works from the Supreme Economic Council to the People’s Commissariat for Railways. Vladimir Ilyich signed it (at his flat and passed it on to the Secretariat).
+At 7.45 Vladimir Ilyich asked to get hold of Avanesov[47] and ask him whether he could phone him. Phoned a second time and gave his number. I told Vladimir Ilyich that Avanesov was at a board conference of the Workers’ and Peasants’ Inspection. “Then don’t trouble, I’ll ring you in the morning.” There was a paper for Vladimir Ilyich to sign from Gorbunov to the Presidium of the All-Russia Central Executive Committee, copies to Bogdanov[48] and Fomin[49] on the question of the All-Russia C.E.C. revising the decision to transfer the creosoting works from the Supreme Economic Council to the People’s Commissariat for Railways.[50] Vladimir Ilyich signed it (at his flat and passed it on to the Secretariat).
 
-November 29, morning (entry by N. S. Alliluyeva).
+_November 29, morning_ (entry by N. S. Alliluyeva).
 
 Vladimir Ilyich was in his office at 12.20, sent for Stalin, who sat till 13.40. No orders for the evening. No packets either so far.
 
-November 29, evening (entry by M. A. Volodicheva).
+_November 29, evening_ (entry by M. A. Volodicheva).
 
-Notice from the Politbureau (8812) that the question of the Union Republics will be discussed at the Politbureau tomorrow (sent not for information, but for consideration).
+Notice from the Politbureau (8812) that the question of the Union Republics will be discussed at the Politbureau tomorrow (sent not for information, but for consideration).[51]
 
-Vladimir Ilyich phoned from 5.30 till 6. Asked whether the paper on the ship-repair programme had been received from Stalin. Talked for several minutes on the phone with Kamenev. Dictated over the phone his views on the ship-repair programme which he asked to be sent to Stalin and Kamenev (this has been done).
+Vladimir Ilyich phoned from 5.30 till 6. Asked whether the paper on the ship-repair programme had been received from Stalin. Talked for several minutes on the phone with Kamenev. Dictated over the phone his views on the ship-repair programme which he asked to be sent to Stalin and Kamenev (this has been done).[52]
 
-Asked whether a telegram had been sent to Haskell in London. The duty secretary in Chicherin’s office answered in the affirmative. He will send confirmation in writing tomorrow morning. Vladimir Ilyich has been informed.
+Asked whether a telegram had been sent to Haskell in London. The duty secretary in Chicherin’s office answered in the affirmative.[9] He will send confirmation in writing tomorrow morning. Vladimir Ilyich has been informed.
 
-Avanesov was from 7.50 to 8.55. They talked in Vladimir Ilyich’s office. Left at 9. During the talk with Avanesov inquired what date the plenum of the Central Committee was fixed for. Tomorrow this question is on the order of the day of the Politbureau (together with the agenda), and at the last plenum of the C.C. it was decided to time the plenum to the Congress of Soviets. This has been reported to Vladimir Ilyich.
+Avanesov was from 7.50 to 8.55. They talked in Vladimir Ilyich’s office. Left at 9. During the talk with Avanesov inquired what date the plenum of the Central Committee was fixed for. Tomorrow this question is on the order of the day of the Politbureau (together with the agenda), and at the last plenum of the C.C. it was decided to time the plenum to the Congress of Soviets. This has been reported to Vladimir Ilyich.[53]
 
-November 30, morning (entry by N. S. Alliluyeva).
+_November 30, morning_ (entry by N. S. Alliluyeva).
 
-Vladimir Ilyich came to his office at 1.10, phoned and asked for No. 763 of Posledniye Novosti [Latest News] for October 13. He was interested in Peshekhonov’s article there. I found it and took it to his flat. Vladimir Ilyich was in his office exactly five minutes and went home at once. No orders. No packets either. Lydia Alexandrovna asked to make a note—just for information—that Haskell’s and Chicherin’s packets addressed to Vladimir Ilyich had been handed to Kamenev.
+Vladimir Ilyich came to his office at 1.10, phoned and asked for No. 763 of _Posledniye Novosti_ [Latest News] for October 13. He was interested in Peshekhonov’s article there.[54] I found it and took it to his flat. Vladimir Ilyich was in his office exactly five minutes and went home at once. No orders. No packets either. Lydia Alexandrovna asked to make a note—just for information—that Haskell’s and Chicherin’s packets addressed to Vladimir Ilyich had been handed to Kamenev.
 
-November 30, evening (entry by S. M. Manucharyants).
+_November 30, evening_ (entry by S. M. Manucharyants).
 
-Vladimir Ilyich came to his office at 6.45, asked what news there was and when the Politbureau meeting ended. I told Vladimir Ilyich that there were some new books. He asked to bring them to him. Returned the newspaper Posledniye Novosti for October 13.
+Vladimir Ilyich came to his office at 6.45, asked what news there was and when the Politbureau meeting ended.I told Vladimir Ilyich that there were some new books.He asked to bring them to him. Returned the newspaper _Posledniye Novosti_ for October 13.
 
-At 7.55 Adoratsky came to see Vladimir Ilyich, sat till 8.40. Vladimir Ilyich spoke on the telephone. Asked for the minutes of the Politbureau. I gave them to him. Vladimir Ilyich asked that the Politbureau minutes be put away. He asked that special care be taken of Engels’s book “Political Testament”. Handed over the new books he had looked through. Vladimir Ilyich left at 9.
+At 7.55 Adoratsky[55] came to see Vladimir Ilyich, sat till 8.40. Vladimir Ilyich spoke on the telephone. Asked for the minutes of the Politbureau. I gave them to him. Vladimir Ilyich asked that the Politbureau minutes be put away. He asked that special care be taken of Engels’s book “Political Testament”.[56] Handed over the new books he had looked through. Vladimir Ilyich left at 9.
 
 December 1, morning (entry by N. S. Alliluyeva).
 
-Vladimir Ilyich phoned Lydia Alexandrovna at 11.20, asked to see Molotov at 12.
+Vladimir Ilyich phoned Lydia Alexandrovna at 11.20, asked to see Molotov at 12.[10]
 
-Molotov and Syrtsov called, were together from 12 till 1.30. No orders for the evening so far. No packets either.
+Molotov and Syrtsov[57] called, were together from 12 till 1.30. No orders for the evening so far. No packets either.
 
-December 1, evening (entry by S. M. Manucharyants).
+_December 1, evening_ (entry by S. M. Manucharyants).
 
 Vladimir Ilyich arrived at 5.30, and at 5.45 Tsyurupa came.
 
 Earsman, Garden and interpreter Voitinsky came at 7 o’clock and left at 8.40. Vladimir Ilyich left at 8.45.
 
-December 2, morning (entry by N. S. Alliluyeva).
+_December 2, morning_ (entry by N. S. Alliluyeva).
 
-Vladimir Ilyich arrived at 12.30, stayed only 10 minutes, sent for Lydia Alexandrovna. Asked her to collect the materials on the Fishing Board for his interview with Knipovich, which he asked to arrange for 7 p.m. The materials are with Gorbunov, see to it that they should all be here by 6 o’clock. Orders have to be given at all posts for Knipovich to be let through, as he has no pass.
+Vladimir Ilyich arrived at 12.30, stayed only 10 minutes, sent for Lydia Alexandrovna. Asked her to collect the materials on the Fishing Board for his interview with Knipovich,[58] which he asked to arrange for 7 p.m. The materials are with Gorbunov, see to it that they should all be here by 6 o’clock. Orders have to be given at all posts for Knipovich to be let through, as he has no pass.
 
 The doctor was with Vladimir Ilyich in the morning and told him that once or even twice in two months Vladimir Ilyich had to go away for several days for a rest. On Tuesday he did not permit him to preside, but would permit him on Thursday, but not for long—and after Thursday he was to go away positively for several days.
 
@@ -612,229 +675,229 @@ Gorbunov phoned and asked that Vladimir Ilyich be told at the first opportunity 
 
 Vladimir Ilyich asked for Kamenev to see him at 8 p.m. (he phoned at 14.05).
 
-Lydia Alexandrovna has to be reminded to find out from Vladimir Ilyich exactly what article of Kin’s he spoke to Tsyurupa about, as the latter can’t find it.
+Lydia Alexandrovna has to be reminded to find out from Vladimir Ilyich exactly what article of Kin’s[59] he spoke to Tsyurupa about, as the latter can’t find it.
 
-December 2, evening.
+_December 2, evening_.
 
 From 6.30 in his office; from 7 to 8—Knipovich; from 8 to 9.15—Kamenev.
 
-Gave English letter and asked to find out when Earsman was leaving. Inquiries made of “Luxe” commandant Kaizer, who said that Earsman would probably not be leaving today and that tomorrow he would report the exact day of his departure. This, should then be reported to Vladimir Ilyich and the letter given to him.
+Gave English letter and asked to find out when Earsman was leaving. Inquiries made of “Luxe” commandant Kaizer, who said that Earsman would probably not be leaving today and that tomorrow he would report the exact day of his departure.[11] This, should then be reported to Vladimir Ilyich and the letter given to him.
 
-Signed the letter to Münzenberg with the reservation that he does not agree to the beginning of the letter which is incorrectly worded in German. Asked for a copy to be left with him (No. 8579) in the Secretariat.
+Signed the letter to Münzenberg[12] [60] with the reservation that he does not agree to the beginning of the letter which is incorrectly worded in German. Asked for a copy to be left with him (No. 8579) in the Secretariat.
 
-He has a letter to Svidersky to be signed, we have a copy. If he signs it, it is to be forwarded to destination.
+He has a letter to Svidersky to be signed, we have a copy. If he signs it, it is to be forwarded to destination.[61]
 
-Gorbunov has handed in press cuttings ; one folder with fresh material, the other older. These are materials for Vladimir Ilyich’s speech at the Congress of Soviets, which he asked to be collected. I think Lydia Alexandrovna should be asked whether it can be handed to him on Sunday.
+Gorbunov has handed in press cuttings[13] ; one folder with fresh material, the other older. These are materials for Vladimir Ilyich’s speech at the Congress of Soviets, which he asked to be collected. I think Lydia Alexandrovna should be asked whether it can be handed to him on Sunday.
 
-Vladimir Ilyich asked that inquiries should be made of Belenky as to when (exactly) Rykov and Dzerzhinsky are arriving. He is very interested in this. I have not made inquiries of Belenky.
+Vladimir Ilyich asked that inquiries should be made of Belenky[62] as to when (exactly) Rykov and Dzerzhinsky are arriving.[14] He is very interested in this. I have not made inquiries of Belenky.
 
-Vladimir Ilyich has been told that Frumkin is preparing the material and will send it in on Monday morning or Sunday evening.
+Vladimir Ilyich has been told that Frumkin is preparing the material and will send it in on Monday morning or Sunday evening.[63]
 
-Vladimir Ilyich asked Gorbunov several times for Mikhai lovsky’s memo on the financial question. Nadya IAlliluyeva] must have it. He asked that both memos, Mikhailovsky’s and Krasnoshchokov’s, should be returned to him when finished with. Left at 9.30.
+Vladimir Ilyich asked Gorbunov several times for Mikhai lovsky’s memo on the financial question. Nadya IAlliluyeva] must have it. He asked that both memos, Mikhailovsky’s and Krasnoshchokov’s[64], should be returned to him when finished with. Left at 9.30.
 
-December 3, morning (entry by S. A. Flakserman).
+_December 3, morning_ (entry by S. A. Flakserman).
 
 Vladimir Ilyich came to his office at 2 p.m. Asked for the stenographer. Volodicheva was not at home, and Vladimir Ilyich said we shouldn’t trouble to look for her as he did not have much writing to do and would do it by hand. Reported to Vladimir Ilyich: Belenky’s information about the arrival of Rykov and Dzerzhinsky, also Kaizer’s report on when Earsman is leaving. Vladimir Ilyich asked to find out through Voitinsky of the Comintern, who knows English, when Earsman wants the memo.
 
 Vladimir Ilyich stayed in his office 20 m. and left.
 
-December 3, Sunday evening (entry by S. A. Flakserman).
+_December 3, Sunday evening_ (entry by S. A. Flakserman).
 
 Vladimir Ilyich came to his office at 6 p.m.
 
 Belenky reported that according to the information received from the People’s Commissariat for Railways Rykov left Baku on December 3 and was expected at Rostov on December 5. A wire has been sent to Dzerzhinsky for checking. I did not tell Vladimir Ilyich.
 
-6.45. Vladimir Ilyich asked to tell Avanesov that he received his letter, read it and would like to talk with him first over the phone. Pass message on tomorrow morning.
+6.45. Vladimir Ilyich asked to tell Avanesov that he received his letter, read it and would like to talk with him first over the phone.[65] Pass message on tomorrow morning.
 
 At 7 p.m. Vladimir Ilyich left his office.
 
-December 4, morning (entry by N. S. Alliluyeva).
+_December 4, morning_ (entry by N. S. Alliluyeva).
 
-Vladimir Ilyich came to his office at 11 .05. Asked to get exact information on Rykov’s arrival. At 10.40 Vladimir Ilyich phoned to ask that Avanesov be invited at 11 a.m. Avanesov arrived at 11.15, left at 12.10. Talk was on the question of foreign trade. At 12.30 Vladimir Ilyich went to Gorbunov’s office, then came back and began to dictate to Volodicheva over the, telephone, went home at 2. At 6 p.m. Vladimir Ilyich will be seeing Kolegayev (telephone 174—14 or through Trotsky’s switchboard).
+Vladimir Ilyich came to his office at 11 .05. Asked to get exact information on Rykov’s arrival.[15] At 10.40 Vladimir Ilyich phoned to ask that Avanesov be invited at 11 a.m. Avanesov arrived at 11.15, left at 12.10. Talk was on the question of foreign trade. At 12.30 Vladimir Ilyich went to Gorbunov’s office,[66] then came back and began to dictate to Volodicheva over the, telephone, went home at 2. At 6 p.m. Vladimir Ilyich will be seeing Kolegayev[67] (telephone 174—14 or through Trotsky’s switchboard).
 
-When Rykov arrives (if Vladimir Ilyich is in the country by that time, he is leaving on Thursday) he is to be put through to Vladimir Ilyich. At 5.50 Zhukov is to be with Lenin for 10 minutes. From 7 to 8 Frumkin, from 8.15 to 9 Tsyurupa (tentatively, if this time is inconvenient to Vladimir Ilyich, then tomorrow at 11 or 12.30 a.m.).
+When Rykov arrives (if Vladimir Ilyich is in the country by that time, he is leaving on Thursday) he is to be put through to Vladimir Ilyich.[16] At 5.50 Zhukov[68] is to be with Lenin for 10 minutes. From 7 to 8 Frumkin, from 8.15 to 9 Tsyurupa (tentatively, if this time is inconvenient to Vladimir Ilyich, then tomorrow at 11 or 12.30 a.m.).
 
-December 4, evening (entry by S. M. Manucharyants).
+_December 4, evening_ (entry by S. M. Manucharyants).
 
-At 5.30 Vladimir Ilyich dictated to Volodicheva a letter to Litvinov and greetings to the Third Congress of the Young Communist International. Dialled and asked me what I have for the day, told him the schedule of reception. At 5.50 Kolegayev went in, on the closing of the theatres, up to 6.10. Soon after Zhukov went in With Holtzmann and Lavrentyev, up to 6.50, talked about electrical industry. After them Frumkin went in at 6.50 till 7.25 on the question of foreign trade. At 7.30 Vladimir Ilyich left his office, at 8 o’clock he came into his office. Vladimir Ilyich asked about Litvinov’s answer. Asked for Haskell’s wire. Handed over the book by the Spaniard Cesar Reyes, asked that the inscription and contents of the book be translated. The commission made up of Zinoviev, Trotsky and Bukharin met on December 4 (today) in the evening, to whom was sent a copy of Vladimir Ilyich’s notes (addressed to Bukharin) on the question of the tasks of our delegation at the Hague.
+At 5.30 Vladimir Ilyich dictated to Volodicheva a letter to Litvinov and greetings to the Third Congress of the Young Communist International.[69] Dialled and asked me what I have for the day, told him the schedule of reception. At 5.50 Kolegayev went in, on the closing of the theatres, up to 6.10. Soon after Zhukov went in With Holtzmann[70] and Lavrentyev, up to 6.50, talked about electrical industry. After them Frumkin went in at 6.50 till 7.25 on the question of foreign trade. At 7.30 Vladimir Ilyich left his office, at 8 o’clock he came into his office. Vladimir Ilyich asked about Litvinov’s answer. Asked for Haskell’s wire. Handed over the book by the Spaniard Cesar Reyes, asked that the inscription and contents of the book be translated.[71] The commission made up of Zinoviev, Trotsky and Bukharin met on December 4 (today) in the evening, to whom was sent a copy of Vladimir Ilyich’s notes (addressed to Bukharin) on the question of the tasks of our delegation at the Hague.[72]
 
 At 9 o’clock Vladimir Ilyich left his office.
 
-December 5, morning (entry by N. S. Alliluyeva).
+_December 5, morning_ (entry by N. S. Alliluyeva).
 
 Litvinov reported that there was confirmation of receipt of the telegram by Haskell through our mission. Tell Vladimir Ilyich.
 
 Vladimir Ilyich came to his office at 10.45, asked whether the Bukharin-Zinoviev-Trotsky commission had met. I told him it had that night; he left at 1.40.
 
-At 6 o’clock Vladimir Ilyich is to receive the Czechoslovak workers (see list). Orders have to be given to all posts to let them through; they have passes to the Kremlin (for 15 m.). They have been notified.
+At 6 o’clock Vladimir Ilyich is to receive the Czechoslovak workers (see list).[73] Orders have to be given to all posts to let them through; they have passes to the Kremlin (for 15 m.). They have been notified.
 
-Popov is coming at 7 for half an hour (notified). There should be a written report from Litvinov concerning receipt of the telegram by Haskell.
+Popov[74] is coming at 7 for half an hour (notified). There should be a written report from Litvinov concerning receipt of the telegram by Haskell.
 
-December 5, evening (entry by M. A. Volodicheva).
+_December 5, evening_ (entry by M. A. Volodicheva).
 
-From 6 to 6.45 the Czechoslovaks: Josef Hans, Hamosta, Fránek, Richtér, Chapêra, with Antselovich.
+From 6 to 6.45 the Czechoslovaks: Josef Hans, Hamosta, Fránek, Richtér, Chapêra, with Antselovich.[75]
 
 From 7 to 8 Popov (on the census). Several minutes break (went home). At 8.20 Tsyurupa in his office. Left at 9.25.
 
-December 6, morning (entry by N. S. Alliluyeva).
+_December 6, morning_ (entry by N. S. Alliluyeva).
 
-Vladimir Ilyich came to his office a little after 11. He asked Lydia Alexandrovna to write several letters on his behalf (to Yakovleva, Kamenev, Tsyurupa). Asked to be put through to Stalin, made arrangements to see him. At 12.40 Stalin came, sat with him till 2.20. Asked to invite Eiduk at 7.30, Dovgalevsky at 6, Bogdanov at 7. After Stalin he wanted to talk with Meshcheryakov.
+Vladimir Ilyich came to his office a little after 11. He asked Lydia Alexandrovna to write several letters on his behalf (to Yakovleva, Kamenev, Tsyurupa[76]). Asked to be put through to Stalin, made arrangements to see him. At 12.40 Stalin came, sat with him till 2.20. Asked to invite Eiduk at 7.30, Dovgalevsky[77] at 6, Bogdanov at 7. After Stalin he wanted to talk with Meshcheryakov.[17] [78]
 
-At 2.25 Vladimir Ilyich went home, Kamenev phoned, said he was sending a packet addressed to Comrade Lenin, has to be handed to him directly.
+At 2.25 Vladimir Ilyich went home, Kamenev phoned, said he was sending a packet addressed to Comrade Lenin, has to be handed to him directly.[18]
 
-December 6, evening (entry by M. A. Volodicheva).
+_December 6, evening_ (entry by M. A. Volodicheva).
 
 Kamenev’s letter read by Vladimir Ilyich at 6 o’clock.
 
 From 6.05 to 6.30 Bogdanov; from 6.55 to 7.20 Eiduk; from 7.25 to—Dovgalevsky.
 
-For 15-20 minutes dictated his reminiscences of N. Y. Fedoseyev. Left a little after 9. Reminiscences at his request forwarded to Anna Ilyinicha [Yelizarova] (see copy of forwarding note).
+For 15-20 minutes dictated his reminiscences of N. Y. Fedoseyev.[79] Left a little after 9. Reminiscences at his request forwarded to Anna Ilyinicha [Yelizarova] (see copy of forwarding note).
 
-December 7, morning (entry by N. S. Alliluyeva).
+_December 7, morning_ (entry by N. S. Alliluyeva).
 
-Vladimir Ilyich came to his office at 10.55; at 11 the Politbureau meeting started with Kamenev in the chair. Vladimir Ilyich attended. Vladimir Ilyich left the meeting to go home at 2.20.
+Vladimir Ilyich came to his office at 10.55; at 11 the Politbureau meeting started with Kamenev in the chair. Vladimir Ilyich attended.[80] Vladimir Ilyich left the meeting to go home at 2.20.
 
-December 7, evening (entry by S. M. Manucharyants).
+_December 7, evening_ (entry by S. M. Manucharyants).
 
-Vladimir Ilyich came to the office at 5.30, talked with Stalin and others over the phone, gave various orders for the Politbureau and Yakovleva. Left for Gorki at 6.15, taking with him current papers.
+Vladimir Ilyich came to the office at 5.30, talked with Stalin and others over the phone, gave various orders for the Politbureau[81] and Yakovleva.[82] Left for Gorki at 6.15, taking with him current papers.[83]
 
-December 8, morning (entry by N. S. Alliluyeva).
+_December 8, morning_ (entry by N. S. Alliluyeva).
 
 At 12.10 Vladimir Ilyich phoned Lydia Alexandrovna, talked with her about yesterday’s decisions of the Politbureau.
 
-At 12.15 the following were sent to Vladimir Ilyich with Belenky: 1) minutes of the Politbureau No. 39 and 2) list of key-post executives of all-Russia and district level (from Syrtsov). Vladimir Ilyich wanted to phone a little later and dictate something.
+At 12.15 the following were sent to Vladimir Ilyich with Belenky: 1) minutes of the Politbureau No. 39[84] and 2) list of key-post executives of all-Russia and district level (from Syrtsov). Vladimir Ilyich wanted to phone a little later and dictate something.
 
-December 8, evening (entry by S. M. Manucharyants).
+_December 8, evening_ (entry by S. M. Manucharyants).
 
-Vladimir Ilyich phoned at 5.35, dictated to Volodicheva at 5.50 Lydia Alexandrovna spoke with Vladimir Ilyich, who voted on three Politbureau questions: the wire from Vorovsky, Mdivani, Chicherin dated December 7, 1922, the composition of the commission to examine the resolutions for the Tenth Congress of Soviets, and greetings to the All-Ukraine Congress. Dictated standing order for the Politbureau. Agrees to putting off the plenum. Finished speaking at 6.20. Medicine from Berlin sent.
+Vladimir Ilyich phoned at 5.35, dictated to Volodicheva[85] at 5.50 Lydia Alexandrovna spoke with Vladimir Ilyich, who voted on three Politbureau questions: the wire from Vorovsky, Mdivani, Chicherin dated December 7, 1922,[86] the composition of the commission to examine the resolutions for the Tenth Congress of Soviets, and greetings to the All-Ukraine Congress.[87] Dictated standing order for the Politbureau.[88] Agrees to putting off the plenum.[89] Finished speaking at 6.20. Medicine from Berlin sent.
 
-December 9, morning (entry by N. S. Alliluyeva).
+_December 9, morning_ (entry by N. S. Alliluyeva).
 
 No orders left in the evening. Maria Ilyinichna phoned, saying that Vladimir Ilyich was going to dictate something at 5.45, and at 6 he was to talk with Rykov—the latter has arrived and is sitting at home. No orders. Some packets have come in.
 
-December 9, evening (entry by M. A. Volodicheva).
+_December 9, evening_ (entry by M. A. Volodicheva).
 
-Vladimir Ilyich phoned at 6.05, gave instructions. His letters concerning the work of the deputies sent off to Rykov, Stalin, Tsyurupa and Kamenev.
+Vladimir Ilyich phoned at 6.05, gave instructions. His letters concerning the work of the deputies[90] sent off to Rykov, Stalin, Tsyurupa and Kamenev.
 
 Belenky is to bring a packet for Vladimir Ilyich from Kamenev.
 
-Vladimir Ilyich’s letter in French will be returned by Souvarine this evening.
+Vladimir Ilyich’s letter in French will be returned by Souvarine this evening.[91]
 
-Vladimir Ilyich is being sent: 1) his letter on the work of the deputies (original, copy and copy of the old decree), letter from Zetkin and medicine.
+Vladimir Ilyich is being sent: 1) his letter on the work of the deputies (original, copy and copy of the old decree[92]), letter from Zetkin and medicine.
 
-December 10, morning.
+_December 10, morning_.
 
 Nothing from Vladimir Ilyich.
 
-December 10, evening.
+_December 10, evening_.
 
-Phoned a little after 6, asked to be put through to Stalin. Voted on the telegram from Kirov, Vasilyev and Poluyan concerning the S.R.s.
+Phoned a little after 6, asked to be put through to Stalin. Voted on the telegram from Kirov, Vasilyev and Poluyan concerning the S.R.s.[93]
 
-Send by hand, at first opportunity, Vladimir Ilyich’s letter to Lazzari in French, corrected by Souvarine; it has been left at the gate; at 8.45 Vladimir Ilyich asked to send Frumkin his letter asking for his comments on Avanesov’s theses. Sent. Find out tomorrow morning from Frumkin when he is sending his comments.
+Send by hand, at first opportunity, Vladimir Ilyich’s letter to Lazzari in French, corrected by Souvarine; it has been left at the gate; at 8.45 Vladimir Ilyich asked to send Frumkin his letter asking for his comments on Avanesov’s theses. Sent. Find out tomorrow morning from Frumkin when he is sending his comments.[94]
 
-Also make inquiries of Gorbunov first thing in the morning (see copies Nos. 8605 and 8606)
+Also make inquiries of Gorbunov first thing in the morning (see copies Nos. 8605 and 8606)[95]
 
 The letter to Lazzari should not be sent specially. To be sent only by hand. Vladimir Ilyich said so.
 
-December 11, morning (entry by N. S. Alliluyeva).
+_December 11, morning_ (entry by N. S. Alliluyeva).
 
 No orders given. Vladimir Ilyich did not phone once. Check the temperature in his office, to be no less than 14 degreees. (R.)
 
-December 11, evening (entry by S. M. Manucharyants).
+_December 11, evening_ (entry by S. M. Manucharyants).
 
 There have been no orders. Vladimir Ilyich did not phone once.
 
-December 12, morning (entry by N. S. Alliluyeva).
+_December 12, morning_ (entry by N. S. Alliluyeva).
 
-Vladimir Ilyich arrived in Moscow at 11, came to his office at 11.15, stayed there a short time and went home before 12. At 12 he was to see Rykov, Kamenev and Tsyurupa.
+Vladimir Ilyich arrived in Moscow at 11, came to his office at 11.15, stayed there a short time and went home before 12. At 12 he was to see Rykov, Kamenev and Tsyurupa.[19]
 
 Vladimir Ilyich left his office at 2 o’clock. Rykov, Kamenev and Tsyurupa sat with him till 2.
 
 For the evening so far nothing.
 
-December 12, evening (entry by M. A. Volodicheva).
+_December 12, evening_ (entry by M. A. Volodicheva).
 
-Vladimir Ilyich in his office at 5.30. Spoke on the phone for several minutes. Gave a letter to the Italian Lazzari to be sent off and asked to see to it that the person taking it was a trustworthy comrade. Dzerzhinsky from 6 to 6.45.
+Vladimir Ilyich in his office at 5.30. Spoke on the phone for several minutes. Gave a letter to the Italian Lazzari to be sent off and asked to see to it that the person taking it was a trustworthy comrade. Dzerzhinsky from 6 to 6.45.[96]
 
-Stomonyakov—(question of the foreign trade monopoly)—7.45.
+Stomonyakov[97]—(question of the foreign trade monopoly)—7.45.
 
 Left at 8.15.
 
-Vladimir Ilyich’s letter to Lazzari forwarded to Souvarine (“Luxe”, 23). He will make arrangements with reliable comrades and let us know about it tomorrow morning, or better still will phone him .
+Vladimir Ilyich’s letter to Lazzari forwarded to Souvarine (“Luxe”, 23). He will make arrangements with reliable comrades and let us know about it tomorrow morning, or better still will phonehim[20] .
 
-December 13, morning (entry by L. A. Fotieva).
+_December 13, morning_ (entry by L. A. Fotieva).
 
-Doctors came at 11. Ordered complete rest, he was to leave town
+Doctors came at 11. Ordered complete rest, he was to leave town[98]
 
-Round about 12 sent for Fotieva for winding up affairs. Dictated letters: to the Central Committee concerning Rozhkov, to Frumkin, Stomonyakov and Trotsky concerning foreign trade, and to his deputies concerning distribution of functions. At 12.30 Stalin came, left at 2.35.
+Round about 12 sent for Fotieva for winding up affairs. Dictated letters: to the Central Committee concerning Rozhkov,[99] to Frumkin, Stomonyakov and Trotsky concerning foreign trade,[100] and to his deputies concerning distribution of functions.[101] At 12.30 Stalin came, left at 2.35.
 
-December 18, evening (entry by L. A. Fotieva).
+_December 18, evening_ (entry by L. A. Fotieva).
 
-At 5.55 sent for Fotieva. Told of Frumkin’s and Trotsky’s answers. Arranged to see Krzhizhanovsky at 12 on December 14. Dictated, from 7.30 to 8.25, a letter to the plenum of the Central Committee on the question of foreign trade. Wanted to see Frumkin, but cancelled the engagement. Fairly good humour, joked. Only worried about the winding up of affairs.
+At 5.55 sent for Fotieva. Told of Frumkin’s and Trotsky’s answers. Arranged to see Krzhizhanovsky at 12 on December 14. Dictated, from 7.30 to 8.25, a letter to the plenum of the Central Committee on the question of foreign trade.[102] Wanted to see Frumkin, but cancelled the engagement. Fairly good humour, joked. Only worried about the winding up of affairs.
 
-December 14, morning (entry by L. A. Fotieva).
+_December 14, morning_ (entry by L. A. Fotieva).
 
 Phoned at 11, spoke with Fotieva about yesterday’s letter on foreign trade, asked not to give it to anybody, as he had an addition to make. Inquired whether Krzhizhanovsky was coming. Phoned again at 11.10.
 
-At 1.10 asked to be put through to Yaroslavsky. As Yaroslavsky could not be found, put off his talk or interview with him for the evening. At 2.25 sent for Fotieva, gave her a note for Avanesov to be sent to him together with the letter on foreign trade. Gave orders for the letter, when returned, to be sent to Frumkin, whom he would probably receive in the evening. Was very pleased to hear of the Politbureau’s decision concerning Rozhkov, laughed and said that this was very good news. Outwardly in good humour, jokes and laughs.
+At 1.10 asked to be put through to Yaroslavsky.[103] As Yaroslavsky could not be found, put off his talk or interview with him for the evening. At 2.25 sent for Fotieva, gave her a note for Avanesov to be sent to him together with the letter on foreign trade.[104] Gave orders for the letter, when returned, to be sent to Frumkin, whom he would probably receive in the evening. Was very pleased to hear of the Politbureau’s decision concerning Rozhkov, laughed and said that this was very good news.[105] Outwardly in good humour, jokes and laughs.
 
-December 14, evening (entry by M. A. Volodicheva).
+_December 14, evening_ (entry by M. A. Volodicheva).
 
-Vladimir Ilyich phoned at a quarter to six. Asked about the Politbureau minutes. Said he intended to dictate. Asked to be put through to Yaroslavsky. (Yaroslavsky was with him). At 7 o’clock, the doctor. Frumkin came, but did not see Vladimir Ilyich. At a little past eight Vladimir Ilyich inquired whether he was there. Asked Lydia Alexandrovna to remind him about Frumkin tomorrow at 12, when Frumkin would be seeing Tsyurupa. Asked to find out whether all the materials concerning the foreign trade monopoly had been sent to Trotsky and handed over those he had been keeping. They have to be shown to Lydia Alexandrovna. Vladimir Ilyich’s letter concerning Bukharin’s letter has been sent to Stalin and Trotsky at Vladimir Ilyich’s request. The addition, as he said, he would write separately.
+Vladimir Ilyich phoned at a quarter to six. Asked about the Politbureau minutes. Said he intended to dictate. Asked to be put through to Yaroslavsky. (Yaroslavsky was with him). At 7 o’clock, the doctor. Frumkin came, but did not see Vladimir Ilyich. At a little past eight Vladimir Ilyich inquired whether he was there. Asked Lydia Alexandrovna to remind him about Frumkin tomorrow at 12, when Frumkin would be seeing Tsyurupa. Asked to find out whether all the materials concerning the foreign trade monopoly had been sent to Trotsky and handed over those he had been keeping. They have to be shown to Lydia Alexandrovna. Vladimir Ilyich’s letter concerning Bukharin’s letter has been sent to Stalin and Trotsky at Vladimir Ilyich’s request.[21] [106] The addition, as he said, he would write separately.
 
 Before 8 told Lydia Alexandrovna that he would dictate: 1) a letter to Zinoviev concerning Rozhkov in Pskov; 2) to Kamenev concerning the Union of Socialist Republics; 3) an addition to the letter on foreign trade.
 
 Repeated round about 9 o’clock that he reserved the right to phone up to 10 o’clock. Round about 10 Maria Ilyinichna phoned and said that Vladimir Ilyich would not dictate today.
 
-December 15, morning (entry by L. A. Fotieva).
+_December 15, morning_ (entry by L. A. Fotieva).
 
-Phoned at 11.50. Asked for copies of yesterday’s letters. Sent for Fotieva and gave a letter he had written to Trotsky, telling Fotieva to type it herself and send it off, keeping a copy in a sealed envelope in the secret files. He found it very difficult to write, asked that the original be destroyed but it is preserved in the secret file together with the copy.
+Phoned at 11.50. Asked for copies of yesterday’s letters. Sent for Fotieva and gave a letter he had written to Trotsky, telling Fotieva to type it herself and send it off, keeping a copy in a sealed envelope in the secret files.[107] He found it very difficult to write, asked that the original be destroyed but it is preserved in the secret file together with the copy.
 
 Gave instructions about his books. Technical, medical and other books to be separated and sent back, books on agriculture to be turned over to Maria Ilyinichna, those on production propaganda, labour organisation and pedagogics to Nadezhda Konstantinovna, fiction to be kept until claimed, and publicist, political books, memoirs, etc., to be kept for him.
 
 He also gave orders that all the minutes of the Finance Committee be turned over to him with a memo of the secretary, not too long, but neither too short, from which he could get a clear idea of the work of the Finance Committee. Not very cheerful, said he was feeling worse, had not slept that night.
 
-December 15, evening (entry by L. A. Fotieva).
+_December 15, evening_ (entry by L. A. Fotieva).
 
-Phoned at 8.30. Dictated (first over the telephone, then invited me over to his flat) letters to Stalin and Trotsky. To Stalin concerning his possible speech at the Congress of Soviets. To Trotsky on a categorical protest against the question of foreign trade being removed from the agenda of the plenum, should that be contemplated. He finished round about 9.
+Phoned at 8.30. Dictated (first over the telephone, then invited me over to his flat) letters to Stalin and Trotsky. To Stalin concerning his possible speech at the Congress of Soviets.[108] To Trotsky on a categorical protest against the question of foreign trade being removed from the agenda of the plenum, should that be contemplated.[109] He finished round about 9.
 
-December 16, morning (entry by L. A. Fotieva).
+_December 16, morning_ (entry by L. A. Fotieva).
 
-At 11-11.45 doctors called (Kramer and Kozhevnikov). Nadezhda Konstantinovna sent down the letter to the deputies which she had taken down, apparently, yesterday evening or today before the doctors came. Pakaln says that Vladimir Ilyich has no wish to go to Gorki, saying that the journey by aero-sleigh was tiring and you could not go down by car. Pakaln tells that every day at 9.30 a dog (Aidu) is brought to him with whom he plays and is very fond of. A telegram has arrived from Foerster confirming that before addressing the congress he should have no less than 7 days complete rest. Vladimir Ilyich did not phone once and has given no orders.
+At 11-11.45 doctors called (Kramer and Kozhevnikov[110]).Nadezhda Konstantinovna sent down the letter to the deputies which she had taken down, apparently, yesterday evening or today before the doctors came.[111] Pakaln[112] says that Vladimir Ilyich has no wish to go to Gorki, saying that the journey by aero-sleigh was tiring and you could not go down by car. Pakaln tells that every day at 9.30 a dog (Aidu) is brought to him with whom he plays and is very fond of. A telegram has arrived from Foerster[113] confirming that before addressing the congress he should have no less than 7 days complete rest. Vladimir Ilyich did not phone once and has given no orders.
 
-December 16, evening (entry by L. A. Fotieva).
+_December 16, evening_ (entry by L. A. Fotieva).
 
 Nadezhda Konstantinovna phoned asking that Stalin be told in Vladimir Ilyich’s name that he would not address the Congress of Soviets. On being asked how Vladimir Ilyich was feeling, she said middling, he looked all right, but then it was difficult to say. She also asked, on his instructions, to phone Yarovslavsky secretly and ask him to make notes of the speeches of Bukharin and Pyatakov, and if possible others at the plenum, on the question of foreign trade.
 
-December 18, morning (entry by N. S. Alliluyeva).
+_December 18, morning_ (entry by N. S. Alliluyeva).
 
 A meeting of the Central Committee plenum is on. Vladimir Ilyich is not attending, he is ill—no orders or instructions.
 
-December 18, evening.
+_December 18, evening_.
 
-The plenum is in session. Vladimir Ilyich is not attending. With the evening session the plenum is closed.
+The plenum is in session. Vladimir Ilyich is not attending. With the evening session the plenum is closed.[114]
 
-December 23 (entry by M. A. Volodicheva).
+_December 23_ (entry by M. A. Volodicheva).
 
-A little after 8 Vladimir Ilyich called me to his flat. In the course of 4 minutes he dictated. Felt bad. Doctors called. Before starting to dictate, he said: “I want to dictate to you a letter to the congress. Take it down”. Dictated quickly, but his sick condition was obvious. Towards the end he asked what the date was. Why was I so pale, why wasn’t I at the congress, was sorry that he was taking up the time that I could have spent there. I received no more orders.
+A little after 8 Vladimir Ilyich called me to his flat. In the course of 4 minutes he dictated. Felt bad. Doctors called.[115] Before starting to dictate, he said: “I want to dictate to you a letter to the congress. Take it down”.[116] Dictated quickly, but his sick condition was obvious. Towards the end he asked what the date was. Why was I so pale, why wasn’t I at the congress,[117] was sorry that he was taking up the time that I could have spent there. I received no more orders.
 
-December 24 (entry by M. A. Volodicheva).
+_December 24_ (entry by M. A. Volodicheva).
 
-Next day (December 24) between 6 and 8 Vladimir Ilyich called me in again. Warned me that what he had dictated yesterday (December 23) and today (December 24) was strictly confidential. He emphasised this again and again. Demanded that everything he was dictating should be kept in a special place under special responsibility and to be considered categorically secret. He then added another order.
+Next day (December 24) between 6 and 8 Vladimir Ilyich called me in again. Warned me that what he had dictated yesterday (December 23) and today (December 24) was strictly confidential. He emphasised this again and again. Demanded that everything he was dictating should be kept in a special place under special responsibility and to be considered categorically secret. He then added another order.[118]
 
 Sukhanov’s “Notes on the Revolution”, Volumes III and IV, were taken for Vladimir Ilyich.
 
-December 29.
+_December 29_.
 
 Through Nadezhda Konstantinovna Vladimir Ilyich asked that lists of the new books be made up. The doctors have allowed him to read. Vladimir Ilyich is reading Sukhanov’s “Notes on the Revolution” (Volumes III and IV). Vladimir Ilyich is not interested in fiction. He asked that the lists be made up by sections.
 
-January 5, 1923.
+_January 5, 1923_.
 
-Vladimir Ilyich asked for lists of new books as from January 3 and Titlinov’s book “The New Church”.
+Vladimir Ilyich asked for lists of new books as from January 3 and Titlinov’s book “The New Church”.[119]
 
-January 17 (entry by M. A. Volodicheva).
+_January 17_ (entry by M. A. Volodicheva).
 
-Vladimir Ilyich called me in for half an hour between 6 and 7. He read and made corrections to his notes on Sukhanov’s book on the revolution. In the course of 10-15 minutes dictated a continuation on the same subject
+Vladimir Ilyich called me in for half an hour between 6 and 7. He read and made corrections to his notes on Sukhanov’s book on the revolution. In the course of 10-15 minutes dictated a continuation on the same subject[120]
 
 Was pleased with the new stand that made it easier for him to read books and his own manuscripts.
 
@@ -842,71 +905,71 @@ When dictating the sentence “Our Sukhanovs...” he paused at the words “...
 
 Watching him during dictation for several days running I noticed that he did not like to be interrupted in the middle of a sentence, as he lost the thread of his thoughts.
 
-January 18 (entry by M. A. Volodicheva).
+_January 18_ (entry by M. A. Volodicheva).
 
 Vladimir Ilyich did not send for me.
 
-January 19 (entry by M. A. Volodicheva).
+_January 19_ (entry by M. A. Volodicheva).
 
-Vladimir Ilyich sent for me round about 7 and a little after 8. Dictated his second variant about the Workers’ and Peasants’ Inspection (“How We Should Reorganise the W.P.I.”) for about 30 minutes. Said he wished to get it finished as quickly as possible.
+Vladimir Ilyich sent for me round about 7 and a little after 8. Dictated his second variant about the Workers’ and Peasants’ Inspection (“How We Should Reorganise the W.P.I.”[121]) for about 30 minutes. Said he wished to get it finished as quickly as possible.
 
-January 20.
+_January 20_.
 
 Vladimir Ilyich called me in today between 12 and 1 o’clock. Read his article “How We Should Reorganise the W.P.I.” Made amendments and additions to it.
 
-Said that Nadezhda Konstantinovna would give him information relating to one part of his article, and asked Lydia Alexandrovna to find out the same thing: what and how many bodies there were dealing with the scientific organisation of labour, how many congresses had been held on the subject and what groups had been represented at them. Was there any material in Petrograd? (Khloplyankin had sent the same material as Nadezhda Konstantinovna had, a little more detailed.)
+Said that Nadezhda Konstantinovna would give him information relating to one part of his article, and asked Lydia Alexandrovna to find out the same thing: what and how many bodies there were dealing with the scientific organisation of labour, how many congresses had been held on the subject and what groups had been represented at them. Was there any material in Petrograd? (Khloplyankin[122] had sent the same material as Nadezhda Konstantinovna had, a little more detailed.)
 
-Asked for a full list of books. I was with him for about 30 minutes.
+Asked for a full list of books.[123] I was with him for about 30 minutes.
 
-January 21 (entry by M. A. Volodicheva).
+_January 21_ (entry by M. A. Volodicheva).
 
 Vladimir Ilyich did not send for me.
 
-January 22 (entry by M. A. Volodicheva).
+_January 22_ (entry by M. A. Volodicheva).
 
-Vladimir Ilyich called me in for 25 minutes (from 12 to 12.25). Made corrections in the 2nd variant of the W.P.I. article. Finally chose this variant. As his time was limited he was in a great hurry. Asked me to put the article in order, retype it and give it to him by the evening. Nadezhda Konstantinovna, when letting me in, said he had stolen several minutes to look through the article. Nadezhda Konstantinovna told me that the nurse (on duty) had not wanted to let me in to him. After I had left, Nadezhda Konstantinovna came into the secretariat to tell me Vladimir Ilyich’s request “to leave a space in the places, if any, which I had not managed to take down”. She said that Vladimir Ilyich, being in a hurry, imagined that I had difficulty in following him. I asked him to be told that I had taken it all down, and if I had any doubts I would do as he had asked.
+Vladimir Ilyich called me in for 25 minutes (from 12 to 12.25). Made corrections in the 2nd variant of the W.P.I. article. Finally chose this variant. As his time was limited he was in a great hurry. Asked me to put the article in order, retype it and give it to him by the evening. Nadezhda Konstantinovna, when letting me in, said he had stolen several minutes to look through the article. Nadezhda Konstantinovna told me that the nurse (on duty) had not wanted to let me in to him. After I had left, Nadezhda Konstantinovna came into the secretariat to tell me Vladimir Ilyich’s request “to leave a space in the places, if any, which I had not managed to take down”. She said that Vladimir Ilyich, being in a hurry, imagined that I had difficulty in following him.I asked him to be told that I had taken it all down, and if I had any doubts I would do as he had asked.
 
-January 23 (entry by M. A. Volodicheva).
+_January 23_ (entry by M. A. Volodicheva).
 
-Vladimir Ilyich sent for me between 12 and 1 o’clock. Once more glanced through the article mentioned above and made slight changes. Asked me to insert them in his copy and ours and give one to Maria Ilyinichna for Pravda. Article corrected and handed to Maria Ilyinichna before 3 o’clock. He asked whether Lydia Alexandrovna had come back and whether our holidays were over?
+Vladimir Ilyich sent for me between 12 and 1 o’clock. Once more glanced through the article mentioned above and made slight changes. Asked me to insert them in his copy and ours and give one to Maria Ilyinichna for _Pravda_. Article corrected and handed to Maria Ilyinichna before 3 o’clock. He asked whether Lydia Alexandrovna had come back and whether our holidays were over?
 
-January 30 (entry by L. A. Fotieva).
+_January 30_ (entry by L. A. Fotieva).
 
-On January 24 Vladimir Ilyich sent for Fotieva and gave instructions to ask Dzerzhinsky or Stalin for the materials of the commission on the Georgian question and to make a detailed study of them. This assignment was given to Fotieva, Glyasser and Gorbunov. Object—report to Vladimir Ilyich, who wanted this for the Party congress. Apparently, he did not know the question was up at the Politbureau. He said: “Just before I got ill Dzerzhinsky told me about the work of the commission and about the ‘incident’, and this had a very painful effect upon me.”
+On January 24 Vladimir Ilyich sent for Fotieva and gave instructions to ask Dzerzhinsky or Stalin for the materials of the commission on the Georgian question and to make a detailed study of them. This assignment was given to Fotieva, Glyasser and Gorbunov. Object—report to Vladimir Ilyich, who wanted this for the Party congress. Apparently, he did not know the question was up at the Politbureau.[124] He said: “Just before I got ill Dzerzhinsky told me about the work of the commission and about the ‘incident’, and this had a very painful effect upon me.”
 
 On Thursday, January 25, he asked whether the materials had been received. I answered that Dzerzhinsky would not be arriving until Saturday. Therefore I had not yet been able to ask him.
 
 On Saturday I asked Dzerzhinsky, he said Stalin had the materials. I sent Stalin a letter, but he was out of town. Yesterday, January 29, Stalin phoned saying he could not give the materials without the Politbureau. Asked whether I had not been telling Vladimir Ilyich things he was not to be told—how was it he was posted about current affairs? For instance, his article about the W.P. I. showed that certain circumstances were known to him. I answered that I had not been telling anything and had no reason to believe he was posted about affairs. Today Vladimir Ilyich sent for me to learn the answer and said that he would fight to get the materials.
 
-On January 26 Vladimir Ilyich gave instructions for Tsyurupa, Svidersky and Avanesov to be told that if they agree with his article, they should arrange a number of conferences and discuss by way of preparation for the congress whether or not a plan should be drawn up, a synopsis of textbooks (apparently on the normalisation of labour). Do they know the books by Kerzhentsev and Yermansky? There is a plan of scientific organisation of labour, there is a normalisation department at the Workers’ and Peasants’ Inspection.
+On January 26 Vladimir Ilyich gave instructions for Tsyurupa, Svidersky and Avanesov to be told that if they agree with his article, they should arrange a number of conferences and discuss by way of preparation for the congress whether or not a plan should be drawn up, a synopsis of textbooks (apparently on the normalisation of labour). Do they know the books by Kerzhentsev and Yermansky?[125] There is a plan of scientific organisation of labour, there is a normalisation department at the Workers’ and Peasants’ Inspection.
 
-Today he asked what answer Tsyurupa had given, whether he, Svidersky, Avanesov, and Reske agreed with the article. And other members of the Board? I said I did not know this. He asked, wasn’t Tsyurupa dilly-dallying, procrastinating, was he frank with me. I said I had not had a chance to speak to him yet, I had only given him the instructions, which he said would be duly carried out.
+Today he asked what answer Tsyurupa had given, whether he, Svidersky, Avanesov, and Reske[126] agreed with the article. And other members of the Board?I said I did not know this. He asked, wasn’t Tsyurupa dilly-dallying, procrastinating, was he frank with me. I said I had not had a chance to speak to him yet, I had only given him the instructions, which he said would be duly carried out.
 
 On January 24 Vladimir Ilyich said: “First of all, about this ‘secret’ job of ours—I know that you are deceiving me.” To my assurances to the contrary, he answered: “I have my own opinion about that.”
 
-Today, January 30, Vladimir Ilyich said that yesterday, on asking whether he could address the congress on March 30, the doctor had answered in the negative, but had promised that he would be up by that time and within a month would be allowed newspapers. Reverting to the question of the Georgian commission, he said, laughingly: “That is not newspapers, so I can read it now.” Apparently not in a bad humour. No compress on his head.
+Today, January 30, Vladimir Ilyich said that yesterday, on asking whether he could address the congress on March 30, the doctor had answered in the negative, but had promised that he would be up by that time and within a month would be allowed newspapers. Reverting to the question of the Georgian commission, he said, laughingly: “That is not newspapers, so I can read it now.”Apparently not in a bad humour. No compress on his head.
 
-February 1 (entry by L. A. Fotieva).
+_February 1_ (entry by L. A. Fotieva).
 
-Today Vladimir Ilyich sent for me (at 6.30 p.m.). I told him the Politbureau had permitted the materials to be given out. He gave instructions what to pay attention to and generally how to use them. Vladimir Ilyich said: “If I were at large (at first he made a slip, then repeated, laughing: if I were at large) I would easily do all this myself.” It had been estimated that their study would take 4 weeks.
+Today Vladimir Ilyich sent for me (at 6.30 p.m.). I told him the Politbureau had permitted the materials to be given out.[127] He gave instructions what to pay attention to and generally how to use them.[128] Vladimir Ilyich said: “If I were at large (at first he made a slip, then repeated, laughing: if I were at large) I would easily do all this myself.” It had been estimated that their study would take 4 weeks.
 
 He asked what the attitude of Tsyurupa and the others was towards his article. I answered, according to the directions of Tsyurupa and Svidersky, that Svidersky was fully in agreement. Tsyurupa approved it in the part referring to the enlistment of Central Committee members, and doubted whether it was possible for the Workers’ and Peasants’ Inspection to discharge all its present functions with a staff reduced to 300-400 people. I do not know Avanesov’s point of view. Tomorrow there is to be a meeting of the whole Board.
 
 He asked whether the question of the article had been up before the Central Committee. I answered that I did not know this. Vladimir Ilyich was satisfied with these reports.
 
-February 2 (entry by M. A: Volodicheva).
+_February 2_ (entry by M. A: Volodicheva).
 
-Vladimir Ilyich sent for me at 11.45. Dictated article “Better Fewer, But Better” Finished at 12.30.
+Vladimir Ilyich sent for me at 11.45. Dictated article “Better Fewer, But Better”[129] Finished at 12.30.
 
 Asked Lydia Alexandrovna to come every other day. When asked, “At what time”, he said that he was now a free man. Casually mentioned that the only time that was ruled out was from 2 to 5; said 6 might do, or to arrange it with his sister.
 
-I had not seen him since January 23. Outwardly, a considerable change for the better: fresh, cheerful looking. Dictates, as always, excellently: without halts, seldom at a loss for words, speaks, gesticulating, rather than dictates. No compress on his head.
+I had not seen him since January 23. Outwardly, a considerable change for the better: fresh, cheerful looking. Dictates, as always, excellently: without halts, seldom at a loss for words, speaks, gesticulating, rather than dictates.[130] No compress on his head.
 
-February 8 (entry by L. A. Fotieva).
+_February 8_ (entry by L. A. Fotieva).
 
 Vladimir Ilyich sent for me at 7 o’clock for a few minutes. Asked whether we had looked through the materials. I answered that only externally and that they were less than we had expected. Asked whether this question had been up before the Politbureau. I answered that I had no right to talk about it. Asked: “Have you been forbidden to speak precisely and particularly about this?” “No, I have no right generally to talk about current business.” “So this is current business?” I realised that I had made a slip. I repeated that I had no right to talk. He said: “I heard about this business from Dzerzhinsky before I got ill. Has the commission reported to the Politbureau?” “Yes, it has. The Politbureau has endorsed its decision as far as I remember.” He said: “Well, I think you will make your report in about three weeks, and then I’ll send them a letter.” I answered: “We may not manage it in three weeks.” The doctors came (Foerster, who had just arrived, Kozhevnikov and Kramer) and I went away. Looked cheerful and buoyant, perhaps somewhat excited at Foerster’s visit—Foerster had not seen him for some time.
 
-February 4 (entry by M. A. Volodicheva).
+_February 4_ (entry by M. A. Volodicheva).
 
 Vladimir Ilyich sent for me today round about 6 o’clock. Asked whether I did not mind him calling me on holidays. (“You must take a rest, too, sometimes, mustn’t you?”)
 
@@ -916,29 +979,29 @@ Nadezhda Konstantinovna told me that the German doctor (Foerster) had seen him, 
 
 At 8 o’clock he sent for me again. He did not dictate, however, but looked through what he had written and made amendments. When he had finished he said that before sending the article to the press he wanted to show it to Tsyurupa and perhaps some other members of his board and intended to make certain additions to these thoughts of his. Dictated more slowly than usual. Compress on his head. Face went pale. Obviously tired.
 
-February 5 (entry by M. A. Volodicheva).
+_February 5_ (entry by M. A. Volodicheva).
 
 Today Vladimir Ilyich called me in at 12 o’clock. I was with him three-quarters of an hour. Dictated slowly. In one place, finding difficulty to express himself, he said: “It doesn’t go smoothly with me today somehow, not briskly” (he stressed the word). Asked for his article “How We Should Reorganise the W.P.I.” Read it for 3 or 4 minutes in silence. Then he continued a little longer and decided to stop, saying he would call me in today at 4 or 5, maybe 6 o’clock.
 
-February 5, evening (entry by M. I. Glyasser).
+_February 5, evening_ (entry by M. I. Glyasser).
 
 Vladimir Ilyich sent for Lydia Alexandrovna at 7 o’clock (ten to 7), but as she was indisposed he sent for me.
 
 Asked whether we had started sorting out the materials of the Georgian commission and by what date we planned to finish this work. I answered that we had distributed the materials and begun to read them, and as for the date, we expected to keep the deadline he had given us, that is, three weeks. He asked how we intended to read the materials. I said we had come to the conclusion that it was necessary for each of us to read everything. “Is that your unanimous decision?” “Yes.” Vladimir Ilyich began to figure out how much time was left until the congress. When I said a month and 25 days, he said that this term was probably sufficient, but if extra information was required, it might prove too little, all the more considering that it would take still longer to go to the Caucasus. He asked how much each of us was working, and said that in case of need we could use Volodicheva and Shushanika Manucharyants. Then he asked whether the decision for all to read everything had been formally adopted. I answered that we had no record of this decision in writing and asked whether he had anything against it maybe. He said that he would like us all to read everything, of course, but the tasks of our commission were very indefinite. On the one hand, he would not like to give us too much trouble, but on the other, we have to reckon with the need for widening these tasks as the work progresses. It may be necessary to obtain additional material. He asked where the materials were being kept, how we use them, whether we would make a brief summary of all the materials and whether we would have it typed (“wouldn’t it be too much trouble?”). Finally, Vladimir Ilyich decided that in the course of the next week we would decide how much time we needed and in what form we would handle these materials, and in handling them we would be guided by the necessity of drawing up a general survey of all the data on the points which the commission had mapped out as well as on those questions which he would put to us in the course of the work.
 
-Then Vladimir Ilyich ordered inquiries to be made of Popov as to how things stood with the working up of the census materials of the Central Statistical Board in Petrograd, Moscow and Kharkov (if a census in the last-named city was carried out), and by what date he intends to have them worked up and whether they would be published. Vladimir Ilyich would like to see them in print before the Party congress; he considers that in view of the special importance of this census the materials ought to be published even though those of previous censuses had not been published and Popov had only sent Vladimir Ilyich the tables. Popov, therefore, had to be got moving. An official inquiry should be sent to him about this, following a preliminary talk.
+Then Vladimir Ilyich ordered inquiries to be made of Popov as to how things stood with the working up of the census materials of the Central Statistical Board in Petrograd, Moscow and Kharkov (if a census in the last-named city was carried out), and by what date he intends to have them worked up and whether they would be published.[131] Vladimir Ilyich would like to see them in print before the Party congress; he considers that in view of the special importance of this census the materials ought to be published even though those of previous censuses had not been published and Popov had only sent Vladimir Ilyich the tables. Popov, therefore, had to be got moving. An official inquiry should be sent to him about this, following a preliminary talk.
 
 I was with Vladimir Ilyich altogether 20 minutes. I was seeing him for the first time since his illness. I thought he looked well and cheerful, only slightly paler than before. Speaks slowly, gesticulating with his left hand and stirring the fingers of his right. No compress on his head.
 
-February 6, evening (entry by M. A. Volodicheva).
+_February 6, evening_ (entry by M. A. Volodicheva).
 
 Vladimir Ilyich called me in between 7 and 9. I was there for about an hour and a half. First he began to read his article “Better Fewer, But Better”. The corrections, made in red ink, put Vladimir Ilyich in a good humour (not the corrections themselves, but the way they were inserted!). The article at his request had not been retyped, and the first deciphered copy had had the corrections added to it which Vladimir Ilyich had made during his reading. The corrections having been made not in proof-reader style, but in the ordinary secretarial way, Vladimir Ilyich, on second reading, found this inconvenient. He asked that the next time the whole thing should be retyped anew. Running through the article, Vladimir Ilyich made passing remarks, spoke about his old habit of writing and not dictating; that he understood now why stenographers do not satisfy him (“did not satisfy him,” he said); that he was accustomed to seeing his manuscript in front of him, stopping, pausing to think over difficult passages, passages in which he had “got stuck”, walking up and down the room, even running away to take a walk somewhere; that even now he often felt like seizing a pencil and writing or introducing corrections himself.
 
-He recollected how he tried to dictate an article of his to Trotsky’s stenographer back in 1918, and how, when he felt himself getting “stuck”, he “plunged” on in confusion with “incredible” speed, and how this led to his having had to burn the whole manuscript, after which he sat down to write himself and wrote “The Renegade Kautsky”, with which he was pleased.
+He recollected how he tried to dictate an article of his to Trotsky’s stenographer back in 1918, and how, when he felt himself getting “stuck”, he “plunged” on in confusion with “incredible” speed, and how this led to his having had to burn the whole manuscript, after which he sat down to write himself and wrote “The Renegade Kautsky”,[132] with which he was pleased.
 
 Vladimir Ilyich talked about all this very gaily, laughing his infectious laugh. I had never seen him in such a mood. He went on dictating part of this article. Dictation lasted 15-20 minutes. He stopped the dictation himself.
 
-February 7 (entry by L. A. Fotieva).
+_February 7_ (entry by L. A. Fotieva).
 
 Vladimir Ilyich sent for me. Spoke on 3 questions.
 
@@ -950,7 +1013,7 @@ Vladimir Ilyich sent for me. Spoke on 3 questions.
 
 Today Kozhevnikov said that there was a tremendous improvement in Vladimir Ilyich’s health. He was now moving his arm and had begun to believe himself that he would regain the use of it.
 
-February 7, morning (entry by M. A. Volodicheva).
+_February 7, morning_ (entry by M. A. Volodicheva).
 
 I was with Vladimir Ilyich at about 12.30. Said that he would dictate on any subjects and arrange the material at some future time. Dictated on the subject of 1) how Party and administrative bodies could be merged, and 2) whether it was convenient to combine educational activities with official activities.
 
@@ -958,64 +1021,392 @@ At the words “And the more abrupt the revolution ...” he stopped, repeated t
 
 To my remark that I was his unavoidable evil for a short space of time, as he would soon be able to write himself, he said: “Oh, that won’t be so soon!” His voice sounded weary, with a hint of pain in it.
 
-February 7, evening (entry by M. A. Volodicheva).
+_February 7, evening_ (entry by M. A. Volodicheva).
 
-Vladimir Ilyich called me between 7 and 9. Was with him for about an hour and a half. Completed the sentence at which he had stopped yesterday. Said: “I shall now try to develop the next subject.” There and then asked about the subjects he had already noted previously when these were read out, he remarked that one of them he had forgotten (on the correlation between the Central Board for Vocational Education and the general educational work among the people). Dictated the general part of his article “Better Fewer, But Better”. Dictated fast and freely, without difficulty, gesticulating.
+Vladimir Ilyich called me between 7 and 9. Was with him for about an hour and a half. Completed the sentence at which he had stopped yesterday. Said: “I shall now try to develop the next subject.” There and then asked about the subjects he had already noted previously[133] when these were read out, he remarked that one of them he had forgotten (on the correlation between the Central Board for Vocational Education and the general educational work among the people). Dictated the general part of his article “Better Fewer, But Better”. Dictated fast and freely, without difficulty, gesticulating.
 
 On finishing, said he would try later to fit this part in with his article as a whole. Tired. In the evening I learned from Nadezhda Konstantinovna that Vladimir Ilyich would not dictate tomorrow; he intended to read.
 
-February 9 (entry by L. A. Fotieva).
+_February 9_ (entry by L. A. Fotieva).
 
 In the morning Vladimir Ilyich sent for me. Confirmed that he would move the question of the Workers’ and Peasant’s Inspection at the congress. As for the census, he was worried whether the tables would be printed the way they should be. Agreed to my suggestion that instructions for having this checked should be put through Kamenev or Tsyurupa. The assignment to be given to Krzhizhanovsky or Svidersky. Mood and appearance excellent. Said that Foerster was inclined to allow him to receive visitors rather than newspapers. On my remarking that this really would seem to be. the best from the medical point of view, he said very gravely after a thoughtful pause that in his opinion it would be worse precisely from the medical point of view, because printed matter could be read and done with, whereas visits evoke an exchange.
 
-February 9, morning (entry by M. A. Volodicheva).
+_February 9, morning_ (entry by M. A. Volodicheva).
 
 Vladimir Ilyich called me in a little after 12. Said the retyped stuff pleased him better. Read the part of the article he had dictated yesterday, made practically no corrections. On finishing, said: “I think I’ve made a good job of it.” I had the impression that he was very pleased with that part of his article. Asked me to take down the end: “That is how I link up ...", etc. I stayed for about an hour.
 
-February 9, evening.
+_February 9, evening_.
 
 Vladimir Ilyich sent for Lydia Alexandrovna. Nadezhda Konstantinovna asked her to be given the general part of the article, as Vladimir Ilyich wanted her to read it.
 
-February 10 (entry by L. A. Fotieva).
+_February 10_ (entry by L. A. Fotieva).
 
 Called me in a little past 6. Asked that the article “Better Fewer, But Better” be given to Tsyurupa to read, if possible within 2 days.
 
-Asked for listed books. Looks tired, speaks with great difficulty, losing the thread of his thoughts and confusing words. Compress on his head.
+Asked for listed books.[134] Looks tired, speaks with great difficulty, losing the thread of his thoughts and confusing words. Compress on his head.
 
-February 12 (entry by L. A. Fotieva).
+_February 12_ (entry by L. A. Fotieva).
 
 Vladimir Ilyich is worse. Bad headache. Called me in for several minutes. According to Maria Ilyinichna, the doctors had upset him so much that. his lips quivered. Foerster the day before had said that he was emphatically prohibited newspapers, visitors and political information. Asked what he meant by the latter, Foerster replied: “Well, this, for example. You are interested in the census of Soviet employees.” The fact that the doctors knew about this upset Vladimir Ilyich. Apparently, furthermore, Vladimir Ilyich had the impression that it was not the doctors who gave instructions to the Central Committee, but the Central Committee that gave instructions to the doctors.
 
 Talked with me about the same 3 subjects, pleaded a headache. I said jokingly that I would treat him by suggestion and in two days he would have no more headaches.
 
-February 14 (entry by L. A. Fotieva).
+_February 14_ (entry by L. A. Fotieva).
 
 Vladimir Ilyich sent for me a little after 12. No headache. Said that he was quite well. That his was a nervous illness, that sometimes he felt quite well, i.e., his head quite clear, but sometimes he felt worse. Therefore we had to hurry with his requests, as he wanted to put some things through without fail in time for the congress and hoped that he would manage it. But if we dragged it out and thus ruined the business, he would be very very annoyed. The doctors came and we had to break off.
 
-February 14, evening.
+_February 14, evening_.
 
-Called me in again. Impediment in speech, obviously tired. Spoke again on the three points of his instructions. In special detail on the subject that agitated him most of all, namely, the Georgian question. Asked to hurry things up. Gave certain instructions.
+Called me in again. Impediment in speech, obviously tired. Spoke again on the three points of his instructions. In special detail on the subject that agitated him most of all, namely, the Georgian question. Asked to hurry things up. Gave certain instructions.[135]
 
-March 5 (entry by M. A. Volodicheva).
+_March 5_ (entry by M. A. Volodicheva).
 
-Vladimir Ilyich did not send for me until round about 12. Asked me to take, down two letters: one to Trotsky, the other to Stalin the first letter to be telephoned personally to Trotsky and the answer given to him as soon as possible. As to the second latter, he asked it to be put off, saying that he was not very good at it that day. He wasn’t feeling too good.
+Vladimir Ilyich did not send for me until round about 12. Asked me to take, down two letters: one to Trotsky,[136] the other to Stalin[137] the first letter to be telephoned personally to Trotsky and the answer given to him as soon as possible. As to the second latter, he asked it to be put off, saying that he was not very good at it that day. He wasn’t feeling too good.
 
-March 6 (entry by M. A. Volodicheva).
+_March 6_ (entry by M. A. Volodicheva).
 
-Asked about a reply to the first letter (reply over the telephone was taken down in shorthand). Read the second letter (to Stalin) and asked it to be handed to him personally and receive the answer from his own hands. Dictated a letter to the Mdivani group. Felt bad. Nadezhda Konstantinovna asked that this letter to Stalin should not be sent, and it was held up throughout the 6th. On the 7th I said I had to carry out Vladimir Ilyich’s instructions. She spoke to Kamenev, and the letter was handed to Stalin and Kamenev, and afterwards to Zinoviev when he got back from Petrograd. Stalin’s answer was received immediately on receipt of Vladimir Ilyich’s letter (the letter was handed to Stalin personally by me and his answer to Vladimir Ilyich dictated to me). The letter has not yet been handed to Vladimir Ilyich, as he has fallen ill.
+Asked about a reply to the first letter (reply over the telephone was taken down in shorthand). Read the second letter (to Stalin) and asked it to be handed to him personally and receive the answer from his own hands. Dictated a letter to the Mdivani group.[138] Felt bad. Nadezhda Konstantinovna asked that this letter to Stalin should not be sent, and it was held up throughout the 6th. On the 7th I said I had to carry out Vladimir Ilyich’s instructions. She spoke to Kamenev, and the letter was handed to Stalin and Kamenev, and afterwards to Zinoviev when he got back from Petrograd. Stalin’s answer was received immediately on receipt of Vladimir Ilyich’s letter (the letter was handed to Stalin personally by me and his answer to Vladimir Ilyich dictated to me). The letter has not yet been handed to Vladimir Ilyich, as he has fallen ill.[139]
+
+_Notes_
+
+[1] _Notes in the “Execution” column_: * Voted. Passed on to the Politbureau. Chicherin and Stalin informed. Volodicheva.
+
+[2] Haskell[140]—through Kamenev. Lers—interpreter. Stalin—carried out. Both received.
+
+[3] Kivdilo and Brodovsky have been notified through Zax,[141] all information about them can be got from Zax.
+
+[4] _Note in the “Execution” column_: * Forwarded 15/20 min. No. 8565.
+
+[5] _Notes in the “Execution” column_: * Sklyansky was received.
+
+[6] Forwarded to Politbureau in the evening.
+
+[7] _Notes in the “Execution” column_: * See supplementary card.[142]
+
+[8] Article cut out, pasted and sent to his flat.
+
+[9] _Note in the “Execution” column_: * Copy of the telegram mailed to Haskell over Litvinov’s signature. Received November 30.
+
+[10] _Note in the “Execution” column_: * Molotov’s appointment made for 12 He kept it.
+
+[11] _Notes in the “Execution” column_: * Kaizer reported: Earsman does not know himself when he is going away, but will spend a long time here, possibly even a few months.
+
+[12] The letter has been delivered to Munzenberg through Gorbunov. M. Volodicheva.
+
+[13] Put on Vladimir Ilyich’s desk.
+
+[14] _Note in the “Execution” column_: * Belenky reported that Dzerzhinsky was leaving Tiflis round about December 8, would stop on the way for inspections and be in Moscow round about December 13. Rykov left Tiflis on December 2 and will be here on December 4 in the morning. (As regards Rykov, he will check again and phone). Belenky phoned again and said that Rykov would be here at 6 p.m. today, said he would check it again and phone up. He has made inquiries down the line.
+
+[15] _Note in the “Execution” column_: * I phoned Belenky, asked him again to find out exactly. Promised to answer this evening.
+
+[16] Watch this.
+
+[17] _Notes in the “Execution” column_: * He did not, as he was kept late.
+
+[18] Received at a quarter to five and put on the desk. Volodicheva.
+
+[19] _Note in the “Execution” column_: * Saw them.
+
+[20] Check carefully at Vladimir Ilyich’s request. Souvarine signed for the letter, his personal signature received.
+
+[21] _Note in the “Execution” column_: * Does it have to be sent to Frumkin?
+
+[22] _The Journal of Lenin’s Duty Secretaries_ contains records of Lenin’s orders and instructions, reception of visitors and other facts from November 21, 1922 to March 6, 1923.
+
+The entries in the Journal were made by Secretary of the C.P.C. and the C.L.D. L.A. Fotieva, Assistant Secretary of the C.P.C. and the C.L.D. M.A.Volodicheva, secretaries N. S. Alliluyeva, M. I. Glyasser, and S. A. Flakserman, and Lenin’s librarian S. M. Manucharyants.
+
+The office book for registering outgoing mail was used for the Journal. Four columns were ruled off in it: date, who was on duty, orders and instructions, and notes on execution. The title page had the inscription: “Please write in this book all orders and instructions and all happenings during duty hours with a note regarding execution of orders. 21/XI—22.”
+
+[23] _Gorbunov, N. P._—Business Manager of the Council of People’s Commissars.
+
+[24] This refers to the meeting of the C.P.C. at which Lenin presided.
+
+[25] On November 21 the members of the Politbureau voted on the proposal made by the People’s Commissar for Foreign Affairs _G_. V. Chicherin that the Envoy Plenipotentiary of the R.S.F.S.R. in Italy V. V. Vorovsky be included in the delegation to the Lausanne Conference.
+
+[26] _Nazaretyan, A_. M.—Assistant Secretary of the C.C., R.C.P.
+
+[27] _Burakova, M. N._—technical secretary of the Politbureau.
+
+[28] See present edition, Vol. 33, p. 444.
+
+[29] Twenty-one questions were dealt with at this meeting of the Politbureau, among them: the Moscow conference of the R.S.F.S.R., Poland, Estonia, Finland, Latvia and Lithuania; reduction of armaments; the trusts; a joint society for the sale of platinum; agricultural loans; and questions relating to the People’s Commissariat for Education.
+
+[30] _Sklyansky, E. M._—Deputy Chairman of the Revolutionary Military Council of the Republic.
+
+[31] _Sokolnikov, G. Y._—Deputy People’s Commissar for Finance.
+
+[32] Lenin was sent a draft resolution for the Fourth Congress of the Comintern “A Rough Draft of an Agrarian Programme of Action” drawn up by E. Varga and a note from the Comintern Executive asking for his opinion on the draft. Lenin sent his remarks on the morning of November 25.
+
+[33] For Lenin’s correspondence with Stalin on the ship-repair programme see _Collected Works_, Vol. 45, Fifth Russian Edition, pp. 311-13.
+
+[34] _Earsman, and Garden, John S._—delegates to the Fourth Congress of the Comintern from the Communist Party of Australia.
+
+[35] The members of the Politbureau voted on Chicherin’s proposal that the Soviet Government send a note to the sponsors of the Lausanne Conference concerning the participation of the Soviet delegation in the conference proceedings and of Soviet representatives in the deliberations of the Commission on the Straits.
+
+[36] At the meeting of the Council of Labour and Defence chaired by Lenin thirteen questions were examined, among them: draft regulations on the Committee for Internal Trade; report of the C.L.D. Commission on the preparation of materials for the Tenth All-Russia Congress of Soviets; importation of grain to Turkestan to support the cotton industry.
+
+[37] The voting was on the decision of the Secretariat of the C.C., R.C.P. dated November 24 appointing a commission composed of F. E. Dzerzhinsky (chairman), D. Z. Manuilsky and V. S. Mitskevich-Kapsukas to urgently examine the statement by members of the C.C. of the Communist Party of Georgia, who had handed in their resignations on October 22, and to propose measures for establishing a durable peace in the C.C. of the Georgian Communist Party. Lenin abstained from voting.
+
+[38] That day the doctors ordered Lenin a week of complete rest.
+
+[39] Lenin dictated a letter to Stalin on the ship-re p air programme (see _Collected Works_, Vol. 45, Fifth Russian Edition, pp. 311- 42); a letter to Trotsky (copies to Zinoviev, Bukharin, Radek, Stalin and Kamenev) about a letter to the Italian delegates to the Fourth Congress of the Comintern and about Trotsky’s theses on N.E.P. (see _Collected Works_, Vol. 54, Fifth Russian Edition, p. 314); a letter to Trotsky, Zinoviev, Bukharin and Radek criticising the “Rough Draft of an Agrarian Programme of Action” (ibid., p. 313). The same day Lenin also ordered his signature to be put to a letter of greetings to the Fourth All-Russia Congress of the Educational Workers’ Union (see present edition, Vol. 33, p. 445).
+
+[40] This apparently refers to the Comintern Executive’s letter to Lenin asking him to receive a number of delegations to the Fourth Congress of the Comintern and Stalin’s letter concerning measures for combating the illicit trade in platinum. The same day Lenin instructed Gorbunov to circulate among all members of the Politbureau a draft decision on measures for combating the illicit trade in platinum. See also the interview with Lenin by Michael Farbman, correspondent of the _Observer_ and _Manchester Guardian_ (present edition, Vol. 33, pp. 388-89).
+
+[41] Lenin asked his C.P.C. and C.L.D. deputy Tsyurupa to take part in the work of the Politbureau commission appointed to draw up draft regulations on the trusts. On November 27 the Politbureau included Tsyurupa in the commission.
+
+[42] Apparently this refers to the articles published in _Pravda_ on February 2, 1923, in connection with the Soviet Government’s refusal to conclude a concession agreement with Urquhart, the English industrialist.
+
+[43] The report of V. P. Milyutin, Deputy Chairman of the Supreme Economic Council, on questions of trade, finance and industry was sent to Lenin as material for his report to the Tenth All-Russia Congress of Soviets.
+
+[44] _Münzenberg_, W.—Secretary General, Foreign Committee for the Organisation of International Workers’ Aid to the famine-stricken people of Soviet Russia.
+
+[45] _Kramer V. V._—professor, neuropathologist attending Lenin.
+
+[46] M. Sorokin, “_Nash promyshlenny Komsostav_” (“Our Industrial Captains”) (_Ekonomicheskaya Zhizn_, November 26, 1922). The entry wrongly gives the date as November 27.
+
+[47] Apparently Lenin was interested in the proposals and conclusions of the C.P.C. Commission on the inspection of R.S.F.S.R. trade agencies abroad. V. A. Avanesov, vice chairman of this commission, sent Lenin these materials on December 3 (see entry for December 3, evening).
+
+[48] _Bogdanov, P. A_.—Chairman, Supreme Economic Council.
+
+[49] _Fomin, V_. V.—Deputy People’s Commissar for Railways.
+
+[50] See _Collected Works_, Vol. 54, Fifth Russian Edition, pp. 314-15.
+
+[51] At its meeting on November 30 the Politbureau heard the report of the Commission of the C.C. plenum on the “Union of Republics” and adopted the basic principles of the U.S.S.R. Constitution.
+
+[52] See _Collected Works_. Vol. 45, Fifth Russian Edition, pp. 312-13.
+
+[53] On November 30 the Politbureau endorsed the decision of the C.C.’s Orgbureau of November 20 to convene the plenum of the C.C. on December 15.
+
+[54] This refers to the article “A Talk with Peshekhonov”.
+
+[55] _Adoratsky, V. V._—a scholar, prominent propagandist of Marxism. At Lenin’s request, prepared a volume of selected letters of K. Marx and F. Engels.
+
+[56] F. Engels, _Political Testament_ (Unpublished Letters). Moscow, 1923. The Central Party Archives of the Institute of Marxism- Leninism has a copy of this book that belonged to Lenin with his note to the librarian: “Keep on the shelf. 30/XI. 1922. _Lenin_” (see _Biblioteka Lenina v Kremle_ [Lenin’s Library in the Kremlin], Moscow, 1961, p. 56).
+
+[57] _Syrtsov, S. I._—member of the staff of the C.C., R.C.P.(B.)
+
+[58] _Knipovich, N. M._—professor, head of the Azov Expedition, whose main object was to make a general survey of the Azov Black Sea Basin for fish industry revival.
+
+[59] Apparently Lenin is referring to the article by F. Kin (Frumkin) “Specialists (An Essay at Statistical Survey)” published September 3, 1922 in _Pravda_ No. 197.
+
+[60] See present edition, Vol. 35, pp. 559-60.
+
+[61] The letter to A. I. Svidersky, Member of the Board of the People’s Commissariat of the Workers’ and Peasants’ Inspection, was signed by Lenin on December 5.
+
+[62] _Belenky, A_. Y. —member of the staff of the State Political Administration (G.P.U.).
+
+[63] On Lenin’s instructions M. I. Frumkin, Deputy People’s Commissar for Trade and Industry, drew up a report “Brief Materials on the State of Foreign Trade”, which he sent in on December 4.
+
+[64] This refers to A. G. Mikhailovsky’s memorandum on the country’s financial and economic position and the theses by A. M. Krasnoshchokov, Deputy People’s Commissar for Finance, on the financing of industry.
+
+[65] V. A. Avanesov had sent the findings of the C.P.C. Commission on the State Monopoly of Foreign Trade. Lenin read them carefully, made corrections, marginal notes and marks
+
+[66] On December 4 Gorbunov wrote in the book of orders: “Be posted on Kyshtym Works affair, prepare basic figures concerning the financing of the metallurgical industry, ditto the Donbas and Azneft, study the system of working up census data” (apparently the census of Soviet employees in Moscow and Petrograd, carried out in October-November 1922.—_Ed_.) (see _Istoricheski Archiv_, 1961, No. 5, p. 61).
+
+On returning to his office Lenin dictated a letter to I. I. Khodorovsky asking for information concerning patronage by urban cells of the R.C.P. over village cells and vice versa (see _Collected’ Works_, Vol. 54, Fifth Russian Edition, pp. 315-16). Lenin intended to mention this in his report to the Tenth All-Russia Congress of Soviets (see present edition, Vol. 36, p. 589). He dealt with this in his article “Pages From a Diary” (see present edition, Vol. 33, pp. 465-66).
+
+[67] A. L. Kolegayev visited Lenin in connection with fulfilment of the decision of the C.P.C. of November 16, 1922, on the question of subsidies to state theatres.
+
+[68] _Zhukov, I. P._—a power engineer.
+
+[69] See Vol. 33 of this edition, p. 446, and Vol. 54 of the Fifth Russian Edition, p. 316.
+
+[70] _Holtzmann, A. Z._—Chief of Central Electricity Board of the Supreme Economic Council. _Lavrentyev, P. F._—his deputy.
+
+[71] G. Reyes. _Nuevas y viejas rutas_. Buenos Aires, 1922 (New and Old Ways). The book was sent to Lenin from the Secretariat of the Comintern Executive, and returned on December 7 for translation (see _Biblioteka Lenina v Kremle_ [Lenin’s Library in the Kremlin] Moscow, 1961, p. 665).
+
+[72] See present edition, Vol. 33, pp. 447-51.
+
+[73] The list contains the following members of the delegation: J. Hans, Chairman of the Trade Unions Association of Czechoslovakia, Hamosta, Chairman of the Municipal Workers Trade Union, Frank, member of the Building Workers Trade Union, Richter, member of the Transport Workers Trade Union, Chapera, representative of the Gas and Electrical Industry Workers Trade Union. The delegation conveyed to Lenin greetings from the Czechoslovak workers.
+
+[74] _Popov, P. I._—Superintendent of the Central Statistical Board.
+
+[75] _Antselovich, N. M._—an official of the All-Russian Central Council of Trade unions.
+
+[76] L. A. Fotieva sent letters to member of the Board of the People’s Commissariat for Education V. N. Yakovleva and to L. B. Kamenev on the question of providing the pupils and teachers of all the schools with bread, and the following letter to Lenin’s deputies: “To Kamenev and Tsyurupa. Vladimir Ilyich requests you by Monday (December 9.—_Ed_.) to look through all the materials on the ‘Vishnevsky-Popov’ question in order to arrange a conference on Monday with Vladimir Ilyich and Rykov to decide our policy in regard to the Central Statistical Board.”
+
+[77] _Eiduk, A. V._—chairman of the Commission on Agricultural and Industrial Immigration. _Dovgalevsky, V. S._—People’s Commissar for Post and Telegraph.
+
+[78] Lenin wanted to see Board Member N. L. Meshcheryakov of the People’s Commissariat for Education about a flat for Professor N. I. Averbach, the eye specialist.
+
+[79] See present edition, Vol. 33, pp. 452-53.
+
+[80] Eighteen questions were examined at the meeting of the Politbureau: the Note on the Straits, the proceedings of the Moscow conference on disarmament, the report of the State Supplies Commission, grain exports, agricultural loans, the wage fund for December 1922, the reports at the Tenth All-Russia Congress of Soviets, the question of N. A. Rozhkov, member of the C.C. of the Menshevik party, and other questions.
+
+[81] Fotieva sent the following note to A. M. Nazaretyan: “Vladimir Ilyich suggests that Unschlicht’s four proposals on the question of issuing credentials to deportees should be adopted.”I. S. Unschlicht, Deputy Chairman of the G.P.U., proposed that the People’s Commissariats should be prohibited from issuing credentials to persons subject to administrative deportation.
+
+[82] Lenin asked Yakovleva to keep him informed about the work of the commission appointed on his motion by the Politbureau in the morning of December 7 to prepare the calculations for fully providing the pupils and teachers of all the schools with bread (see p. 429 of this volume).
+
+[83] Before leaving for Gorki, Lenin also left written orders to Gorbunov and Fotieva on the manner in which he was to be informed of any documents coming in from the C.C. of the R.C.P.(B.) (see _Collected Works_, Vol. 54, Fifth Russian Edition, p. 318). Lenin instructed his secretaries to send Tsyurupa and Rykov his proposals of December 4 concerning distribution of functions among the deputy chairmen of the C.P.C. and the C.L.D. (see pp. 428-29 of this volume).
+
+[84] The minutes of the Politbureau meeting on December 7 were sent to Lenin after his talk with Fotieva, who informed him of the decisions the Politbureau had adopted after his departure.
+
+[85] Lenin dictated to Volodicheva a letter to Stalin protesting against the decision of the Politbureau concerning Rozhkov and pro posing that this question be referred to the plenum of the C.C., R.C.P.(B.). The letter also dealt with the work of S. A. Lozovsky in the Profintern (see _Collected Works_, Vol. 54, Fifth Russian Edition, pp. 320-21).
+
+[86] The telegram referred to asked permission for the Soviet delegation at the Lausanne Conference to declare that the Soviet Government agreed to a conference of Black Sea states on the question of ensuring safety of navigation in the Black Sea.
+
+[87] See present edition, Vol. 33, p. 454.
+
+[88] See pp. 429-30 of this volume.
+
+[89] The C.C., R.C.P.(B.) plenum, scheduled for December 15, was put off to December 17.
+
+[90] This evidently refers to Lenin’s proposals concerning the distribution of functions among the deputy chairmen of the C.P.C. and the C.L.D. (see pp. 430-32 of this volume) and his letter concerning the routine work of the deputies and chairman of the C.P.C. (ibid., pp. 430-32).
+
+[91] This refers to Lenin’s letter to Lazzari (see _Collected Works_, Vol. 54, Fifth Russian Edition, pp. 322-23). Boris Souvarine—delegate to the Fourth Congress of the Comintern; Lenin, in this instance, used his services as a translator.
+
+[92] See Vol. 33 of this edition, pp. 335-43.
+
+[93] The voting was on the Politbureau’s decision (on the telegram of December 7) concerning the sentence in the trial of the Socialist-Revolutionaries in Baku. Lenin voted “for”. The Politbureau decided on December 14 not to object.
+
+[94] Frumkin’s comments on the theses of the C.P.C. Commission concerning the inspection of R.S. F.S.R. trade agencies abroad were received on December 11 and reported to Lenin on December 13.
+
+[95] The mail registration book had down Lenin’s letter to Frumkin under No. 8605. Under No. 8606 were instructions to Gorbunov to prepare for Lenin by Tuesday (December 12) the proofs of the book _Na Novikh Putyakh. Itogi novoi ekonomicheskoi politiki 1921-1922. Trudi pod redaktsiei komissii STO_ (On a New Path. Results of the New Economic Policy for 1921-1922. Papers edited by the C.L.D. Commission). Moscow, C.L.D. Publishing House, 1923 (Instalment II, Finances, Instalment III, Industry).
+
+[96] Dzerzhinsky informed Lenin of the results of the Politbureau Commission’s trip to Georgia to investigate the conflict between the Transcaucasian Committee and the Mdivani group. Lenin recalled this talk on January 24, 1923 (see p. 484 of this volume).
+
+[97] _Stomonyakov, B. S._—Trade Representative of the R.S.F.S.R. in Germany.
+
+[98] See Note 492 in this volume.
+
+[99] In this letter Lenin once more protested against the Politbureau’s decision of December 7 by which the Menshevik Rozhkov was allowed to live in Moscow. ^^See also Note 584 in this volume.^^
+
+[100] Lenin stated in his letters that he was unable to attend the forthcoming plenum of the C.C. He expressed his views on how his stand on the question of the foreign trade monopoly should be defended at the plenum and emphasised that vacillation on this question was inadmissible.
+
+[101] ^^See pp. 432-33 of this volume.^^
+
+[102] ^^See present edition, Vol. 33, pp. 455-59.^^
+
+[103] _Yaroslavsky, Y. M._—Chairman of the C.P.C. Commission on the inspection of all R.S.F.S.R. trade agencies abroad.
+
+[104] Lenin asked Avanesov to read his letter to the plenum of the C.C., R.C.P.(B.) on the question of the foreign trade monopoly and send his suggestions (see _Collected Works_, Vol. 54, Fifth Russian Edition, p. 325).
+
+[105] On December 14, the Politbureau revoked its decision of December 7 and resolved to banish Rozhkov to Pskov, warning him that at his first anti-Soviet act he would be sent out of the country.
+
+[106] This refers to Lenin’s letter to the plenum of the C.C., R.C.P.(B.), concerning the monopoly of foreign trade (see present edition, Vol. 33, pp. 455-59).
+
+[107] In this letter Lenin expressed the hope that the plenum would adopt a decision confirming the unalterable principle of the foreign trade monopoly, since some of those who had voted against the monopoly at the October plenum had adopted a correct stand (see _Collected Works_, Vol. 54, Fifth Russian Edition, pp. 325-26).
+
+[108] See present edition, Vol. 33, pp. 460-61.
+
+[109] In his letter Lenin stressed the need for having the question of the foreign trade monopoly discussed at the plenum of the C.C. and having it raised at the next congress of the Party (see _Collected Works_, Vol. 54, Fifth Russian Edition, pp. 325-26).
+
+[110] On the night of December 16 Lenin’s health took a sharp turn for the worse. Paralysis of the right arm and right leg set in. Then he began gradually to recover the use of his arm and leg.
+
+_Kozhevnikov, A_. M.—Neuropathologist in attendance on Lenin.
+
+[111] In this letter Lenin expressed his views on the distribution of duties among the deputy chairmen of the C.P.C. and the C.L.D., and on the need for making brief notes during the reception of visitors; he also suggested that a meeting of deputies be held without him on the question of the Central Statistical Board (see _Collected Works_, Vol. 54, Fifth Russian Edition, p. 327).
+
+[112] _Pakaln, P. P._—chief of Lenin’s bodyguard at Gorki.
+
+[113] _Foerster 0. R._—German neuropathologist, Professor; consulted the physicians attending Lenin.
+
+[114] The plenum of the C.C., R.C.P.(B.) held on December 18, support ed Lenin’s proposals and confirmed the unalterable principle of foreign trade monopoly. The plenum adopted a special decision for him to be informed, by arrangement with his doctors, of the plenum’s resolution and report.
+
+[115] On the night of December 23 paralysis of the right arm and right leg set in.
+
+[116] Lenin dictated his Letter to the Congress of the Party on December 23, 24, 25, 26, 29, 1922 and January 4, 1923 (see present edition, Vol. 36, pp. 593-97, 603-04). The letter dictated on December 23 was forwarded to Stalin by the secretariat the same day.
+
+[117] At this time the Tenth All-Russia Congress of Soviets was being held (from December 23 to 27, 1922).
+
+[118] “All the articles and documents,” Volodicheva wrote rater, in 1929, “which Lenin dictated between December 1922 (the 20th) and the beginning of March 1923 were typed at his request in five copies, one of which he asked to leave for him, three copies to be given to Nadezhda Konstantinovna, and one to his secretariat (strictly secret). The copy to be sent to _Pravda_ retyped fair with all his final corrections and changes was looked through by Lenin, after which it was passed on to Maria Ilyinichna. The three copies that Nadezhda Konstantinovna had received were also corrected. The rough copies were burnt by me. He asked that the sealed envelopes in which the copies of the documents were kept should be marked to the effect that they could only be opened by V. I. Lenin, and after his death by Nadezhda Konstantinovna. I did not write the words ‘and after his death’ on the envelopes. Lenin’s copies were kept in a file and corded for more convenient use.”
+
+[119] B. V. Titlinov, _Novaya Tserkov_ (The New Church), Petrograd, Moscow, 1923. After the corresponding entry in the “Books Issued Journal”, librarian Manucharyants wrote the following note: “In January Nadezhda Konstantinovna asked for literature for Vladimir Ilyich on the co-operatives. Khinchuk sent the following: 1) Meshcheryakov. _Co-operation and Socialism_. 2) Chayanov, _Basic Ideas and Forms of Organisation of Peasant Co-operation_. 3) Tugan-Baranovsky, _The Social Foundations of Co-operation_. 4) Prokopovich, _The Co-operative Movement in Russia, Its Theory and Practice.”_ and some other books.
+
+[120] This refers to Lenin’s article “Our Revolution (Apropos of N. Sukhanov’s Notes)” (see present edition, Vol. 33, pp. 476-79).
+
+[121] See present edition, Vol. 33, pp. 481-86. First variant—pp. 433-40 of this volume.
+
+[122] _Khloplyankin M. I._—Board member of the People’s Commissariat for Labour.
+
+[123] The next day (January 21) Volodicheva asked for the following magazines to be sent to Lenin: _Sotsialisticheski Vestnik_ No. 1, _Sovremenniye Zapiski_, v. XIII and _Zarya_ Nos. 9-10.
+
+[124] The report of the Dzerzhinsky commission was discussed at a meeting of the Politbureau on January 25, 1923. The commission’s proposals were endorsed.
+
+[125] Lenin is referring to the books: P. M. Kerzhentsev. _Printsipi Organizatsii_ (Principles of Organisation), Petrograd, 1922; 0. A. Yermansky. _Nauchnaya Organizatsia Truda i Systema_ _Taylora_ (The Scientific Organisation of Labour and the Taylor System), Moscow, 1922. These books are mentioned in Lenin’s article “Better Fewer, But Better” (see Vol. 33 of this edition, pp. 487-502). On Yermansky’s book see also Lenin’s. unfinished review “A Fly in the Ointment” (present edition, Vol. 33, pp. 368-69).
+
+[126] _Reske, N_. A.—Board member of the People’s Commissariat for Workers’ and Peasants’ Inspection.
+
+[127] On February 1 the Politbureau allowed the materials of the Dzerzhinsky Commission on the Georgian question to be given out.
+
+[128] Fotieva wrote down the following instructions of Lenin: “1) Why was the old C.C. of the C.P. of Georgia accused of deviationism. 2) What breach of Party discipline were they blamed for. 3) Why the Transcaucasian Committee is accused of suppressing the C.C. of the C.P. of Georgia. 4) The physical means o suppression (‘biomechanics’). 5) The line of the C.C. (of the R.C.P.(B.)— _Ed._) in Vladimir Ilyich’s absence and in his presence. 6) Attitude of the Commission. Did it examine only the accusations against the C.C. of the C.P. of Georgia or also against the Transcaucasian Committee? Did it examine the ’biomechanics’ incident? 7) The present situation (the election campaign, the Mensheviks, suppression, national discord)” (Central Party Archives, Institute of Marxism-Leninism of the C.C., C.P.S.U.).
+
+[129] See present edition, Vol. 33, pp. 487-502.
+
+[130] On February 2, through Krupskaya, Lenin asked for the following books to be obtained for him from M. P. Pavlovich: A. Y. Khodorov. _Mirovoi imperializm i Kitai (Opit Polit.-ekonom. issledovaniya_) (World Imperialism and China. An Essay at Politico-Economic Research). Shanghai, 1922, and M. P. Pavlovich. _Sovietskaya Rossia i imperialisticheskaya Yaponia_ (Soviet Russia and Imperialist Japan). These books were delivered to Lenin in the evening together with A. M. Khinchuk’s book _Tsentrosoyuz v usloviakh novoi ekonomicheskoi politiki_ (Centrosoyuz Under the New Economic Policy), Moscow, 1922.
+
+[131] This refers to the census of Soviet employees carried out in Moscow and Petrograd in October-November 1922.
+
+[132] This refers to Lenin’s “_The Proletarian Revolution and the Renegade Kautsky_”.
+
+[133] Apparently, on December 27 or 28 Lenin dictated his note on the subjects of his future work:
+
+“Memo:
+
+“The letter about increasing the number of Central Committee members omits mention of the ratio of the members of the enlarged Central Committee to the Workers’ and Peasants’ Inspection.
+
+“Subjects to be dealt with:
+
+“1. Centrosoyuz and its significance in the light of the NEP.
+
+“2. Correlation between Chief Board for Vocational Education and general educational work among the people.
+
+“3. The national question and internationalism (in the light of the recent conflict in the Georgian party).
+
+“4. The new book of public education statistics published in 1922.”
+
+[134] Lenin asked, among others, for the following books (in Russian—_Ed_.): V. S. Rozhitsin. _Modern Science and Marxism_. Kharkov, 1922; S. Y. Semkovsky. _Marxism as a Teaching Subject. Report at the All-Ukraine Pedagogical Conference (July 1922)._ Kharkov, 1922; M. Alsky. _Our Finances During the Civil War and NEP_. Moscow, 1923; S. N. Faulkner. _Turning-Point in the Crisis of World Industry_. Moscow, 1922; G. Tsiperovich. _By Ourselves! (Results of 5 Years of Economic Development)._ Petrograd, 1922; L. Axelrod (Orthodox). _Against Idealism. A Criticism of Certain Idealistic Trends in Philosophical Thought. Collection of Articles_. Moscow-Petrograd, 1922; Arthur Drews, _Die Christusmythe_. Moscow, 1923; P. G. Kurlov. _The End of Russian Tsarism. Reminiscences of an ex-commander of the gendarmery_. Moscow-Petrograd, 1920; S. I. Kanatchikov. _Topics of the Day (Pages of Proletarian Ideology)._ Petrograd, 1923; I. A. Modzalevsky. _Proletarian Mythmaking (On Ideological Deviations in Modern Proletarian Poetry)._ Semipalatinsk, 1922.
+
+[135] Fotieva wrote down the following: “Vladimir Ilyich’s instructions that a hint be given to Soltz (A. A. Soltz, member of the presidium of the Central Control Commission, R.C.P.(B.)—_Ed_.) that he (Lenin) was on the side of the injured party. Some one or other of the injured party was to be given to understand he was on their side.
+
+“3 moments: 1. One should not fight. 2. Concessions should be made. 3. One cannot compare a large state with a small one.
+
+“Did Stalin know? Why didn’t he react?
+
+“The name ‘deviationist’ for a deviation towards chauvinism and Menshevism proves the same deviation with the dominant-national chauvinists.
+
+“Collect printed matter for Vladimir Ilyich."
+
+Between February 15 and March 4 no entries were made in the Journal.
+
+[136] Lenin asked Trotsky to uphold the “Georgian case” at the plenum of the C.C. Trotsky, pleading illness, said he could not take upon himself such an obligation (see _Collected Works_, Vol. 54.Fifth Russian Edition, p. 329).
+
+[137] This refers to Lenin’s letter to Stalin, copies of which were sent to Kamenev and Zinoviev (see _Collected Works_, Vol. 54, Fifth Russian Edition, pp. 329-30).
+
+[138] Lenin stated in this letter that he was preparing a memorandum and speech on the Georgian question (see _Collected Works_, Vol. 54, Fifth Russian Edition, p. 330).
+
+[139] At this point the entries break off.
+
+The text beginning with the words: “Nadezhda Konstantinovna asked...”is written in the Journal in shorthand; this was deciphered by Volodicheva on July 14, 1956.
+
+[140] Haskell—colonel, Chief of the A.R.A.
+
+[141] _Zax, B. G._—Assistant Business Manager of the C.P.C.
+
+[142] The supplementary card said: “Supplementary to the materials on the question of foreign trade monopoly, asked for the minutes of the meeting presided over by Lezhava and others—list of automatic telephone numbers. All taken to his fiat. Gave Lydia Alexandrovna instructions for Frumkin, Lezhava and Tsyurupa in connection with the materials on foreign trade monopoly. Talked on the phone with Frumkin, Gorbunov and others. Looked through the C.L.D. agenda.” The same day Lenin was sent the minutes of the meeting of the C.L.D. Commission on Internal Trade held on October 13.
 
 LETTER TO P. G. MDIVANI, F. Y. MAKHARADZE AND OTHERS, 6 MARCH
 
 _Dated 6 March 1923._
 
-Top secret
+_Top secret_
 
-Comrades Mdivani, Makharadze and others Copy to Comrades Trotsky and Kamenev
+_Comrades Mdivani, Makharadze and others_ Copy to Comrades _Trotsky and Kamenev_
 
 Dear Comrades:
 
-I am following your case with all my heart. I am indignant over Orjonikidze’s rudeness and the connivance of Stalin and Dzerzhinsky. I am preparing for you notes and a speech.
+I am following your case with all my heart. I am indignant over Orjonikidze’s rudeness and the connivance of Stalin and Dzerzhinsky. I am preparing for you notes and a speech.[1]
 
-Respectfully yours, Lenin
+Respectfully yours, _Lenin_
 
 March 6, 1923
+
+_Notes_
+
+[1] See Note 765.
+
+Lenin was unable to prepare the letter and the speech on the “Georgian question”. On March 10, 1923, there was an acute deterioration in his condition.
+
+This letter is the last document dictated by Lenin.

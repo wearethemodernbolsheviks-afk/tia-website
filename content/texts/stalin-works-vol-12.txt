@@ -840,11 +840,11 @@ I do not think there is any need to dwell particularly on the statistics that de
 
 Here is the table:
 
-| Year   USSR   U.S.A.   Britain   Germany   France   Poland
-| 1927   82.4   95.5   105.5   100.1   86.6   88.5
-| 1928   100   100   100   100   100   100
-| 1929   123.5   106.3   107.9   101.8   109.4   99.8
-| 1930 (first quarter)   171.4   95.5   107.4   93.4   113.1   84.6
+| Year ¦ USSR ¦ U.S.A. ¦ Britain ¦ Germany ¦ France ¦ Poland
+| 1927 ¦ 82.4 ¦ 95.5 ¦ 105.5 ¦ 100.1 ¦ 86.6 ¦ 88.5
+| 1928 ¦ 100 ¦ 100 ¦ 100 ¦ 100 ¦ 100 ¦ 100
+| 1929 ¦ 123.5 ¦ 106.3 ¦ 107.9 ¦ 101.8 ¦ 109.4 ¦ 99.8
+| 1930 (first quarter) ¦ 171.4 ¦ 95.5 ¦ 107.4 ¦ 93.4 ¦ 113.1 ¦ 84.6
 
 What does this table show?
 

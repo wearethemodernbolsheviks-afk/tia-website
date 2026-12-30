@@ -470,21 +470,21 @@ The eight-hour system is now universally observed in the Soviet districts. There
 
 Because of the determined execution by the Soviet of its labour policy, the living conditions of the workers in the Soviet districts are greatly improved. First of all is the wages. The real wages of the workers of the Soviet districts has been generally increased as compared with the pre-Revolutionary period. The following table is a comparison of wages of the workers in Tingchow before and after the revolution which may be taken as an example:
 
-| Maximum   Minimum   Aver.
-| P-r   A-r.   d .   P-r   A-r   d.   A-r
-| Fruit workers   $10   monthly   $32   $22   $2   $22   $20   $30
-| Paper workers   $10   ''   35   25   3   31   28   33
-| Oil workers   6   ''   18   12   3   12   9   15
-| Medicine workers   6   ''   18   12   2   26   24   28
-| Tobacco workers   7   ''   36   29   3.5   30   26.5   28
-| Printers   15   ''   36   21   5   28   23   34
-| Metal workers   6   monthly   18   12   14   16
-| Dyeing workers   5.5   ''   20   14.5   2   18   16   19
-| Oil- paper workers   5   ''   21   16   2   17   15   19
-| Wine workers   6   ''   20   14   3   18   15
-| Weaving workers   10   35   25   2   31   29   32
-| Carpenters   0.6   daily   0.8   0.2
-| Boatmen   14   each travel from Tingchow to Shanghan   $46   $32
+|  ¦  ¦ _Maximum_ ¦  ¦ _Minimum_ ¦  ¦  ¦ _Aver._ ¦ 
+|  ¦ P-r ¦  ¦ A-r. ¦ d . ¦ P-r ¦ A-r ¦ d. ¦ A-r
+| Fruit workers ¦ $10 ¦ monthly ¦ $32 ¦ $22 ¦ $2 ¦ $22 ¦ $20 ¦ $30
+| Paper workers ¦ $10 ¦ '' ¦ 35 ¦ 25 ¦ 3 ¦ 31 ¦ 28 ¦ 33
+| Oil workers ¦ 6 ¦ '' ¦ 18 ¦ 12 ¦ 3 ¦ 12 ¦ 9 ¦ 15
+| Medicine workers ¦ 6 ¦ '' ¦ 18 ¦ 12 ¦ 2 ¦ 26 ¦ 24 ¦ 28
+| Tobacco workers ¦ 7 ¦ '' ¦ 36 ¦ 29 ¦ 3.5 ¦ 30 ¦ 26.5 ¦ 28
+| Printers ¦ 15 ¦ '' ¦ 36 ¦ 21 ¦ 5 ¦ 28 ¦ 23 ¦ 34
+| Metal workers ¦ 6 ¦ monthly ¦ 18 ¦ 12 ¦ 14 ¦  ¦  ¦ 16
+| Dyeing workers ¦ 5.5 ¦ '' ¦ 20 ¦ 14.5 ¦ 2 ¦ 18 ¦ 16 ¦ 19
+| Oil- paper workers ¦ 5 ¦ '' ¦ 21 ¦ 16 ¦ 2 ¦ 17 ¦ 15 ¦ 19
+| Wine workers ¦ 6 ¦ '' ¦ 20 ¦ 14 ¦ 3 ¦ 18 ¦ 15 ¦ 
+| Weaving workers ¦ 10 ¦  ¦ 35 ¦ 25 ¦ 2 ¦ 31 ¦ 29 ¦ 32
+| Carpenters ¦ 0.6 ¦ daily ¦ 0.8 ¦ 0.2 ¦  ¦  ¦  ¦ 
+| Boatmen ¦ 14 ¦ each travel from Tingchow to Shanghan ¦ < ¦ < ¦  ¦ $46 ¦ $32 ¦ 
 
 _[P-r means pre-Revolutionary period; A-r means after the revolution; d- means difference.]_
 
@@ -492,19 +492,19 @@ From this table we can easily see the great difference in the wages of the worke
 
 Wages in the village are also increased. The following table is the comparison of daily wage scales in cents which prevailed in different periods in Tienchen district of Kanhsien:
 
-| Maximum   Handicrafts men   Paper Workers   Farming hands   Coolies
-| Pre-rev.   30   40   28   45
-| Before May 1, 1931   30   40   30   67.5
-| Now   35   45   32   96
-| Difference   5   5   4   51
-| Average Pre-rev.   22   22   10   26
-| Before May 1, 1931   25   24   15   39
-| Now   30   30   20   50
-| Difference   8   8   10   24
-| Minimum Pre-rev.   10   14   3   10
-| Before May 1, 1931   15   21   6   ..
-| Now   20   25   10   20
-| Difference   10   11   7   10
+| _Maximum_ ¦ _Handicrafts men_ ¦ _Paper Workers_ ¦ _Farming hands_ ¦ _Coolies_
+| _Pre-rev._ ¦ 30 ¦ 40 ¦ 28 ¦ 45
+| _Before May 1, 1931_ ¦ 30 ¦ 40 ¦ 30 ¦ 67.5
+| _Now_ ¦ 35 ¦ 45 ¦ 32 ¦ 96
+| _Difference_ ¦ 5 ¦ 5 ¦ 4 ¦ 51
+| _Average Pre-rev._ ¦ 22 ¦ 22 ¦ 10 ¦ 26
+| _Before May 1, 1931_ ¦ 25 ¦ 24 ¦ 15 ¦ 39
+| _Now_ ¦ 30 ¦ 30 ¦ 20 ¦ 50
+| _Difference_ ¦ 8 ¦ 8 ¦ 10 ¦ 24
+| _Minimum Pre-rev._ ¦ 10 ¦ 14 ¦ 3 ¦ 10
+| _Before May 1, 1931_ ¦ 15 ¦ 21 ¦ 6 ¦ ..
+| _Now_ ¦ 20 ¦ 25 ¦ 10 ¦ 20
+| _Difference_ ¦ 10 ¦ 11 ¦ 7 ¦ 10
 
 This is the story of only one village. A similar situation is found in other villages. As to the wage scale prevalent in the state enterprises, there has been a general increase of from 20 percent to 40 percent in the past two years.
 
@@ -2120,14 +2120,14 @@ The agriculture of the Border Region was depressed during the period of the land
 
 Table 1.1 gives the statistics for livestock, cotton-planting and opening up of uncultivated lands in the past four years.
 
-| Table 1.1 Agricultural activity 1939-42
-| Year   Area of new land opened ( mu )   Area of cotton planted ( mu )   Livestock
-| Oxen   Donkeys   Sheep
-| 1939   1,002,774   3,767   150,892   124,935 1   1,171,366
-| 1940   698,989   15,177   193,238   135,054   1,723,037
-| 1941   390,087   39,087   202 914   137,001   1,724,203
-| 1942   281,413   94,405   --   --   --
-| Total   2,373,263   --   --   --   --
+| Table 1.1 Agricultural activity 1939-42 ¦ < ¦ < ¦ < ¦ < ¦ <
+| Year ¦ Area of new land opened (_mu_) ¦ Area of cotton planted (_mu_) ¦ Livestock ¦ < ¦ <
+| ^ ¦ ^ ¦ ^ ¦ Oxen ¦ Donkeys ¦ Sheep
+| 1939 ¦ 1,002,774 ¦ 3,767 ¦ 150,892 ¦ 124,935 1 ¦ 1,171,366
+| 1940 ¦ 698,989 ¦ 15,177 ¦ 193,238 ¦ 135,054 ¦ 1,723,037
+| 1941 ¦ 390,087 ¦ 39,087 ¦ 202 914 ¦ 137,001 ¦ 1,724,203
+| 1942 ¦ 281,413 ¦ 94,405 ¦ -- ¦ -- ¦ --
+| Total ¦ 2,373,263 ¦ -- ¦ -- ¦ -- ¦ --
 
 Explanation:
 
@@ -2227,19 +2227,19 @@ Putting it simply, the number of households more than doubled, and the number of
 
 The refugees who came settled mainly in Chuankou, Liulin, Jinpen. and Yaodian districts. In these districts there was a lot of unused land.
 
-| Table 1.2 The flow of refugees into Yan’an county (Yan'an City excluded), 1938-42
-| Year   Households   Number of people
-| 1938   239   1,200
-| 1939   533   1,976
-| 1940   1,137   6,090
-| 1941   5,040   14,207
-| 1942   1,050   6,237
-| Total   8,009   29,704
-| Comparison with 1937
-| Households   Number of people
-| 1937   7, 703   32, 705
-| Increase during 5 years   8, 009   29,704
-| Percentage increase   103.9%   90.8%
+| Table 1.2 The flow of refugees into Yan’an county (Yan'an City excluded), 1938-42 ¦ < ¦ <
+| Year ¦ Households ¦ Number of people
+| 1938 ¦ 239 ¦ 1,200
+| 1939 ¦ 533 ¦ 1,976
+| 1940 ¦ 1,137 ¦ 6,090
+| 1941 ¦ 5,040 ¦ 14,207
+| 1942 ¦ 1,050 ¦ 6,237
+| Total ¦ 8,009 ¦ 29,704
+| Comparison with 1937 ¦ < ¦ <
+|  ¦ Households ¦ Number of people
+| 1937 ¦ 7, 703 ¦ 32, 705
+| Increase during 5 years ¦ 8, 009 ¦ 29,704
+| Percentage increase ¦ 103.9% ¦ 90.8%
 
 (2) Statistics on how the government helped the refugees solve problems in production after they had come (Table 1.3).
 
@@ -2247,12 +2247,12 @@ The refugees who came settled mainly in Chuankou, Liulin, Jinpen. and Yaodian di
 
 (i) There was a lot of land. We proposed that the ownership of publicly-owned uncultivated land should go to those who opened it up. If the owner of privately-owned unused land did not open it up, we let refugees do so. The three-year exemption from tax was an incentive.
 
-| 1940   1941   1942   Total
-| Allocation of land (in mu )   10,220.00   3,451.00   6,335.00   20,006.00
-| Grain (in tan )   669.9   495.00   458.48   1,623.38
-| Seeds (in tan )   40.18   8.2   47.37   95.75
-| Agricultural tools (items)   424.00   2,133.00   427.00   2,984.00
-| Oxen   979.00   82.00   212.00   1,273.00
+|  ¦ 1940 ¦ 1941 ¦ 1942 ¦ Total
+| Allocation of land (in _mu_) ¦ 10,220.00 ¦ 3,451.00 ¦ 6,335.00 ¦ 20,006.00
+| Grain (in _tan_) ¦ 669.9 ¦ 495.00 ¦ 458.48 ¦ 1,623.38
+| Seeds (in _tan_) ¦ 40.18 ¦ 8.2 ¦ 47.37 ¦ 95.75
+| Agricultural tools (items) ¦ 424.00 ¦ 2,133.00 ¦ 427.00 ¦ 2,984.00
+| Oxen ¦ 979.00 ¦ 82.00 ¦ 212.00 ¦ 1,273.00
 
 (a) In 1942, 13,555 _jin_ of sweet potatoes [yangyu] were given up the refugees in addition, and on 273 occasions they were helped with oxen.
 
@@ -2264,10 +2264,10 @@ The refugees who came settled mainly in Chuankou, Liulin, Jinpen. and Yaodian di
 
 Statistics for this year (1942) [are shown in Table 1.4]. Table 1.4 Households reliant upon employers for food grain in 1942
 
-| Hired help [diao fenzi]   359 households
-| Share-cropping tenants [an zhuangjia]   466 households
-| Short-term contract labour [lan gong]   184 households
-| Total   1,009 households
+| Hired help [diao fenzi] ¦ 359 households
+| Share-cropping tenants [an zhuangjia] ¦ 466 households
+| Short-term contract labour [lan gong] ¦ 184 households
+| Total ¦ 1,009 households
 
 These households relied on their employers for food grain. However, the hired helpers [diao fenzi] could only get supplies for themselves. Hired farmhands and short-term contract labourers were able to get food grain for their family members as well. There were 650 households of the latter kind. At a rate of three people per household, this was altogether 1,950 persons. If we add on the 359 hired helpers, the full total was 2,309 people relaying on their employers for grain. If they had asked for aid from the government, at a rate of 5 _tou_ per man per year the amount of grain needed would have been 1,154.5 _tou_. What a large amount this would have been! Therefore on the basis of mutual agreement between employer and employee, the hiring of farmhands, helpers, and short-term contract labourers solved many great problems. It not only solved the problem of food grains. It also enlarged production and increased the supply of grain. Taking each household as one labour power, there were 1,009 labour powers altogether. One labour power could produce 2 _tan_ of grain, so in total they could increase grain production by 2,018 _tan_. After consumption this still left a surplus of 863.5 _tan_. By the following year these people were in a position to carry out production by themselves.
 
@@ -2297,13 +2297,13 @@ _How to Mobilize Loafers to Take Part in Production_
 
 (1) Statistical summary [given in Table 1.5]. Table 1.5 Mobilization of loafers, 1937-42
 
-| Year   Original number of loafers   Number joining in production   Number not yet taking part in production
-| 1937   1,629   299   1,330
-| 1938   1,246   578   668
-| 1939   543   120   423
-| 1940   359   175   184
-| 1941   184   126   58
-| 1942   145   40   105
+| Year ¦ Original number of loafers ¦ Number joining in production ¦ Number not yet taking part in production
+| 1937 ¦ 1,629 ¦ 299 ¦ 1,330
+| 1938 ¦ 1,246 ¦ 578 ¦ 668
+| 1939 ¦ 543 ¦ 120 ¦ 423
+| 1940 ¦ 359 ¦ 175 ¦ 184
+| 1941 ¦ 184 ¦ 126 ¦ 58
+| 1942 ¦ 145 ¦ 40 ¦ 105
 
 The chief reason for the increase in loafers in 1942 was that in 1941 Jinpenwan was taken from Gulin county and placed under the administration of this county. According to statistics, that district had forty-three idlers.
 
@@ -2699,16 +2699,16 @@ Here is an example to show the relationship between the cooperative and the peop
 
 _The Cooperative Situation throughout the County_
 
-| Table 5.1 Number of cooperatives in Yan'an county, 1941 and July 1942
-| 1941   1942
-| Branch cooperatives   18   30
-| District cooperatives   8   8
-| Total   26   38
-| Table 5.2 Capital (in yuan) invested in cooperatives in Yan'an county, 1941 and 1942 (half year)
-| 1941   1942 (for half year)
-| District cooperatives   264,207.56   312,207.56
-| Branch cooperatives   193,340.00   978,507.14
-| Total   457,547.56   1,290,714.70
+| Table 5.1 Number of cooperatives in Yan'an county, 1941 and July 1942 ¦ < ¦ <
+|  ¦ 1941 ¦ 1942
+| Branch cooperatives ¦ 18 ¦ 30
+| District cooperatives ¦ 8 ¦ 8
+| Total ¦ 26 ¦ 38
+| Table 5.2 Capital (in yuan) invested in cooperatives in Yan'an county, 1941 and 1942 (half year) ¦ < ¦ <
+|  ¦ 1941 ¦ 1942 (for half year)
+| District cooperatives ¦ 264,207.56 ¦ 312,207.56
+| Branch cooperatives ¦ 193,340.00 ¦ 978,507.14
+| Total ¦ 457,547.56 ¦ 1,290,714.70
 
 Within six months capital increased by 833,167.14 _yuan_. The fastest increase in capital was in the branch cooperatives, which are directly organized by the people with the support of the district cooperatives. Therefore the people are very enthusiastic about taking shares.
 
@@ -2982,40 +2982,40 @@ The following material is a summary by the Garrison Office of five years' produc
 
 _Table 8._
 
-| Income and expenditure of a regimental company in 1941
-| 1941 Income ( yuan )   1941 Expenditure ( yuan )
-| Transport of coal and charcoal (shitan)   698.20   Miscellaneous Expenses   1,312.00
-| Transport of salt   772.45   2 mules   2.850.00
-| Sawn planks   3,256. 40   1 donkey   574.00
-| Wooden beams   630.00   600 sweat shirts   600.00
-| Pig sales   738.02   shoes (2 pairs per man)   405.50
-| Stables   2,256.00   87 towels   128.00
-| Corn sales   998.20   Tobacco   179.00
-| Export business   935.60   Basins   90.00
-| Miscellaneous business   481 25   Production tools   181.00
-| Oil (840 jin )   16,800.00   Oil   16,880.0
-| Meat (1,610 jin )   16,100.00   Meat   16,100.00
-| Vegetables (4,690 jin )   4,690.00   Vegetables   4,690.00
-| Charcoal (5,000 jin )   500.00   Charcoal   500.00
-| Firewood (2,555 jin )   2,555.00   Firewood   2,555.00
-| Received Production capital   750.00   Supplementary provisions   3.771.00
-| Miscellaneous office payments   360.00   5 months' pay   567.50
-| Supplementary production payments   3,885.00   Rifle-cleaning   22.00
-| Supplementary provisions payments   3,771.00   Summer clothing   100.00
-| New Year costs   146.00
-| Office   339.00
-| Horse feed [?magan]   620.00
-| Total Net income 6.537.12 yuan   59,147.12   Total   52,530.00
+| Income and expenditure of a regimental company in 1941 ¦ < ¦ < ¦ <
+| 1941 Income (_yuan_) ¦ < ¦ 1941 Expenditure (_yuan_) ¦ <
+| Transport of coal and charcoal _(shitan)_ ¦ 698.20 ¦ Miscellaneous Expenses ¦ 1,312.00
+| Transport of salt ¦ 772.45 ¦ 2 mules ¦ 2.850.00
+| Sawn planks ¦ 3,256. 40 ¦ 1 donkey ¦ 574.00
+| Wooden beams ¦ 630.00 ¦ 600 sweat shirts ¦ 600.00
+| Pig sales ¦ 738.02 ¦ shoes (2 pairs per man) ¦ 405.50
+| Stables ¦ 2,256.00 ¦ 87 towels ¦ 128.00
+| Corn sales ¦ 998.20 ¦ Tobacco ¦ 179.00
+| Export business ¦ 935.60 ¦ Basins ¦ 90.00
+| Miscellaneous business ¦ 481 25 ¦ Production tools ¦ 181.00
+| Oil (840 _jin_) ¦ 16,800.00 ¦ Oil ¦ 16,880.0
+| Meat (1,610 _jin_) ¦ 16,100.00 ¦ Meat ¦ 16,100.00
+| Vegetables (4,690 _jin_) ¦ 4,690.00 ¦ Vegetables ¦ 4,690.00
+| Charcoal (5,000 _jin_) ¦ 500.00 ¦ Charcoal ¦ 500.00
+| Firewood (2,555 _jin_) ¦ 2,555.00 ¦ Firewood ¦ 2,555.00
+| Received Production capital ¦ 750.00 ¦ Supplementary provisions ¦ 3.771.00
+| Miscellaneous office payments ¦ 360.00 ¦ 5 months' pay ¦ 567.50
+| Supplementary production payments ¦ 3,885.00 ¦ Rifle-cleaning ¦ 22.00
+| Supplementary provisions payments ¦ 3,771.00 ¦ Summer clothing ¦ 100.00
+|  ¦  ¦ New Year costs ¦ 146.00
+|  ¦  ¦ Office ¦ 339.00
+|  ¦  ¦ Horse feed _[?magan]_ ¦ 620.00
+| Total Net income 6.537.12 _yuan_ ¦ 59,147.12 ¦ Total ¦ 52,530.00
 
 _Table 8._
 
-| The values (in yuan) or self-supporting production by Regimental headquarters
-| Regimental headquarters   197,426
-| Directly controlled forces   27,149
-| 1st Battalion headquarters   18,629
-| 2nd Battalion headquarters   12,777
-| 3rd Battalion headquarters   7,408
-| Total   263,389
+| _The values_ (in yuan) _or self-supporting production by_ Regimental headquarters ¦ <
+| Regimental headquarters ¦ 197,426
+| Directly controlled forces ¦ 27,149
+| 1st Battalion headquarters ¦ 18,629
+| 2nd Battalion headquarters ¦ 12,777
+| 3rd Battalion headquarters ¦ 7,408
+| Total ¦ 263,389
 
 A SUMMARY OF FIVE YEARS PRODUCTION BY THE GARRISON ARMY _(a) Outline_
 
@@ -3093,14 +3093,14 @@ The above is a brief summary of the brigade's agricultural production.
 
 The following list shows how much work and time it would cost a provisions unit for a hundred men to travel over 60 _li_ to make its purchases if it did not plant vegetables itself.
 
-| Monthly vegetable consumption (1 jin per man per day)   3,000 jin
-| Number of purchases (each time buying 100 jin )   30 times
-| Labour days per purchase (each time using 2 men)   4 days
-| Actual days per purchase (there and back 2 days)   2 days
-| Labour days per month   120 days
-| Actual days per month   60 days
-| Labour days per year   1,440 days
-| Actual days per year   720 days
+| Monthly vegetable consumption (1 _jin_ per man per day) ¦ 3,000 _jin_
+| Number of purchases (each time buying 100 _jin_) ¦ 30 times
+| Labour days per purchase (each time using 2 men) ¦ 4 days
+| Actual days per purchase (there and back 2 days) ¦ 2 days
+| Labour days per month ¦ 120 days
+| Actual days per month ¦ 60 days
+| Labour days per year ¦ 1,440 days
+| Actual days per year ¦ 720 days
 
 Using this table alone we can explode the lie that 'agricultural production is profitless and hinders training' .
 
@@ -3286,10 +3286,10 @@ The military farming system of the troops stationed in the Border Region is one 
 
 (4) We stipulate that the provisions unit of each combat company, apart from supplying all their own vegetables, should plant 600 _mu_ of grain. Table 8.3 lays down the tasks each unit can shoulder.
 
-| TROOP UNITS   A   B   C   D   E   F   G   H   TOTAL
-| NUMBER OF PRODUCTION UNITS   5   2   1   17   16   13   6   5   65
-| AREA TO BE PLANTED (mu)   3,000   1,200   600   10,200   9,600   7,800   3,600   3000   39,000
-| NUMBER OF MEN TO BE SELECTED FROM AMONG THE COOKS   30   12   6   11   96   78   36   30   390
+| TROOP UNITS ¦ A ¦ B ¦ C ¦ D ¦ E ¦ F ¦ G ¦ H ¦ TOTAL
+| NUMBER OF PRODUCTION UNITS ¦ 5 ¦ 2 ¦ 1 ¦ 17 ¦ 16 ¦ 13 ¦ 6 ¦ 5 ¦ 65
+| AREA TO BE PLANTED _(mu)_ ¦ 3,000 ¦ 1,200 ¦ 600 ¦ 10,200 ¦ 9,600 ¦ 7,800 ¦ 3,600 ¦ 3000 ¦ 39,000
+| NUMBER OF MEN TO BE SELECTED FROM AMONG THE COOKS ¦ 30 ¦ 12 ¦ 6 ¦ 11 ¦ 96 ¦ 78 ¦ 36 ¦ 30 ¦ 390
 
 _(B) The year's plan relies on the spring. This winter we must prepare for the work of the coming spring_
 
@@ -3303,12 +3303,12 @@ Table 8.4 lists the amount of preparatory work to be undertaken by all units and
 
 TABLE 8.4 -- PREPARATORY WORK NECESSARY BY SPRING 1944
 
-| UNITS   A   B   C   D   E   F   G   H   TOTAL
-| NUMBER OF PRODUCTION UNITS   5   2   1   17   16   13   6   5   65
-| NUMBER OF PLOUGH-OXEN   15   6   3   51   48   39   18   15   195
-| NUMBER OF PLOUGHS   15   6   3   51   48   39   18   15   195
-| NUMBER OF OTHER IMPLEMENTS   300   120   60   1,020   960   780   360   300   3,900
-| AMOUNT OF MANURE IN ' tan '   12,00   4,800   2,400   40,800   38,400   31,200   14,400   12,00   156,000
+| UNITS ¦ A ¦ B ¦ C ¦ D ¦ E ¦ F ¦ G ¦ H ¦ TOTAL
+| NUMBER OF PRODUCTION UNITS ¦ 5 ¦ 2 ¦ 1 ¦ 17 ¦ 16 ¦ 13 ¦ 6 ¦ 5 ¦ 65
+| NUMBER OF PLOUGH-OXEN ¦ 15 ¦ 6 ¦ 3 ¦ 51 ¦ 48 ¦ 39 ¦ 18 ¦ 15 ¦ 195
+| NUMBER OF PLOUGHS ¦ 15 ¦ 6 ¦ 3 ¦ 51 ¦ 48 ¦ 39 ¦ 18 ¦ 15 ¦ 195
+| NUMBER OF OTHER IMPLEMENTS ¦ 300 ¦ 120 ¦ 60 ¦ 1,020 ¦ 960 ¦ 780 ¦ 360 ¦ 300 ¦ 3,900
+| AMOUNT OF MANURE IN '_tan_' ¦ 12,00 ¦ 4,800 ¦ 2,400 ¦ 40,800 ¦ 38,400 ¦ 31,200 ¦ 14,400 ¦ 12,00 ¦ 156,000
 
 _(C) How much money is needed and how many workdays?_
 
@@ -3316,23 +3316,23 @@ _(C) How much money is needed and how many workdays?_
 
 TABLE 8.5 -- CAPITAL NEEDED TO FARM 600 _mu_
 
-| ITEM   COST ( yuan )
-| OXEN   12,000
-| PLOUGHS   600
-| OTHER IMPLEMENTS   6,000
-| MANURE & SEED   800
-| OX FODDER   2,700
-| TOTAL   22,100
+| ITEM ¦ COST (_yuan_)
+| OXEN ¦ 12,000
+| PLOUGHS ¦ 600
+| OTHER IMPLEMENTS ¦ 6,000
+| MANURE & SEED ¦ 800
+| OX FODDER ¦ 2,700
+| TOTAL ¦ 22,100
 
   NB (i) Each ox is reckoned at 4,000 _yuan_. (ii) Each plough at 200 _yuan_. (iii) Each implement at 100 _yuan_. (iv) Ox fodder at 900 _yuan_ per animal.
 
-| UNIT   A   B   C   D   E   F   G   H   TOTAL
-| OXEN   60,000   24,000   12,000   204,000   192,000   156,000   72,000   60,000   780,000
-| PLOUGHS   3,000   1,200   600   10,200   9,600   7,800   3,600   3,000   39,000
-| OTHER IMPLEMENTS   30,000   1,000   6,000   102,000   96,000   78,000   36,000   30,000   379,000
-| SEED, MANURE   4,000   1,600   800   13,600   12,800   10,400   4,800   4,000   52,000
-| OX FODDER   13,500   5,400   2,700   45,900   43,200   35,100   16,200   13,500   175,500
-| TOTAL   110,500   33,200   22,100   375,700   353,600   287,300   131,600   110,500   1,425,500
+| UNIT ¦ A ¦ B ¦ C ¦ D ¦ E ¦ F ¦ G ¦ H ¦ TOTAL
+| OXEN ¦ 60,000 ¦ 24,000 ¦ 12,000 ¦ 204,000 ¦ 192,000 ¦ 156,000 ¦ 72,000 ¦ 60,000 ¦ 780,000
+| PLOUGHS ¦ 3,000 ¦ 1,200 ¦ 600 ¦ 10,200 ¦ 9,600 ¦ 7,800 ¦ 3,600 ¦ 3,000 ¦ 39,000
+| OTHER IMPLEMENTS ¦ 30,000 ¦ 1,000 ¦ 6,000 ¦ 102,000 ¦ 96,000 ¦ 78,000 ¦ 36,000 ¦ 30,000 ¦ 379,000
+| SEED, MANURE ¦ 4,000 ¦ 1,600 ¦ 800 ¦ 13,600 ¦ 12,800 ¦ 10,400 ¦ 4,800 ¦ 4,000 ¦ 52,000
+| OX FODDER ¦ 13,500 ¦ 5,400 ¦ 2,700 ¦ 45,900 ¦ 43,200 ¦ 35,100 ¦ 16,200 ¦ 13,500 ¦ 175,500
+| TOTAL ¦ 110,500 ¦ 33,200 ¦ 22,100 ¦ 375,700 ¦ 353,600 ¦ 287,300 ¦ 131,600 ¦ 110,500 ¦ 1,425,500
 
 (2) How many workdays are required on 600 _mu_, from opening up the land and sowing seed to harvesting? It is estimated that opening land and sowing seed requires 500 days; preparation and spreading of manure, 800 days; three weddings, 1,800 days; and harvesting, 450 days. This makes 3,550 days in all.
 
@@ -3350,22 +3350,22 @@ Each company in the special duties battalion _[tewuying]_ should plant 80 _mu_ o
 
 The harvest totals are given [in Tables 8.7 and 8.8]. TABLE 8.7 -- HARVEST TOTAL ON 600 _mu_
 
-| HULLED GRAIN   80   Tan
-| VALUE OF GRAIN PER tan   1,250   Yuan
-| TOTAL GRAIN VALUE   100,000   Yuan
-| HAY   90,000   Jin
-| VALUE OF HAY PER 100 jin   100   Yuan
-| TOTAL VALUE OF HAY   90,000   Yuan
-| TOTAL VALUE GRAIN & HAY   190,000   Yuan
+| HULLED GRAIN ¦ 80 ¦ Tan
+| VALUE OF GRAIN PER _tan_ ¦ 1,250 ¦ Yuan
+| TOTAL GRAIN VALUE ¦ 100,000 ¦ Yuan
+| HAY ¦ 90,000 ¦ Jin
+| VALUE OF HAY PER 100 _jin_ ¦ 100 ¦ Yuan
+| TOTAL VALUE OF HAY ¦ 90,000 ¦ Yuan
+| TOTAL VALUE GRAIN & HAY ¦ 190,000 ¦ Yuan
 
 TABLE 8.8 -- HARVEST FOR 359 BRIGADE
 
-| UNIT   A   B   C   D   E   F   G   H   TOTAL
-| AREA PLANTED IN mu   3,000   1,200   600   10,200   9,600   7,800   3,600   3,000   39,000
-| GRAIN WHICH COULD BE HARVESTED IN tan   400   160   80   1,360   1,280   1,040   480   400   5,200
-| HAY (10,000 jin )   45   18   9   153   144   117   54   45   585
-| VALUE OF HAY CROPS (10,000 yuan )   50   20   10   170   160   130   60   50   650
-| TOTAL VALUE OF CROPS (10,000 yuan )   95   38   19   323   304   247   114   95   1,235
+| UNIT ¦ A ¦ B ¦ C ¦ D ¦ E ¦ F ¦ G ¦ H ¦ TOTAL
+| AREA PLANTED IN _mu_ ¦ 3,000 ¦ 1,200 ¦ 600 ¦ 10,200 ¦ 9,600 ¦ 7,800 ¦ 3,600 ¦ 3,000 ¦ 39,000
+| GRAIN WHICH COULD BE HARVESTED IN _tan_ ¦ 400 ¦ 160 ¦ 80 ¦ 1,360 ¦ 1,280 ¦ 1,040 ¦ 480 ¦ 400 ¦ 5,200
+| HAY (10,000 _jin_) ¦ 45 ¦ 18 ¦ 9 ¦ 153 ¦ 144 ¦ 117 ¦ 54 ¦ 45 ¦ 585
+| VALUE OF HAY CROPS (10,000 _yuan_) ¦ 50 ¦ 20 ¦ 10 ¦ 170 ¦ 160 ¦ 130 ¦ 60 ¦ 50 ¦ 650
+| TOTAL VALUE OF CROPS (10,000 _yuan_) ¦ 95 ¦ 38 ¦ 19 ¦ 323 ¦ 304 ¦ 247 ¦ 114 ¦ 95 ¦ 1,235
 
 After each regiment and unit has received this plan, it should at once call a meeting of production cadres to discuss implementation. The general plan for the regiment or unit and the plan for each provisions unit ( including their own plans for vegetables, edible oil, lamp-oil, hemp for making sandals and so forth for which they have been self-sufficient for three years) should be reported upwards by the end of November. It is important that this should be obeyed.
 

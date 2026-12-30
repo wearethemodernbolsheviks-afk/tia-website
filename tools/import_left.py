@@ -8,7 +8,7 @@ Run:  python3 tools/import_left.py <lenin.rda> <cominternlib> <redtexts/texts>  
 It writes content/texts/*.txt, the entries in catalogue.json and others.json, and content/lenin_index.json, which takes every
 line of the by-date index of Lenin's works to its place in these volumes. Running it again replaces what it wrote before.
 """
-import json, re, sys
+import json, posixpath, re, shutil, sys
 from pathlib import Path
 from bs4 import BeautifulSoup, NavigableString
 
@@ -57,7 +57,7 @@ def nameless(u, d):
     print('  no title:', u, t[:90]); return 'Untitled'
 
 
-INFO = {}
+INFO = {}; HAVE = []; PARTS = {}                 # PARTS: how many volumes each year is in already, so that the addresses stay put
 SKIP = {'footer', 'toc', 'next', 'updat', 'index', 'box', 'nil'}
 ROMAN = {'i': 1, 'v': 5, 'x': 10, 'l': 50}
 
@@ -79,8 +79,74 @@ def natural(name):
 
 
 def tidy(t):
-    t = clean(t); t = re.sub(r'^To:\s*', 'Letter to ', t); t = re.sub(r'\b([a-z])\.(?=\s|[A-Z]|$)', lambda m: m.group(1).upper() + '.', t)
+    t = clean(t); t = re.sub(r'^Vladimir (Ilyich )?Lenin (?=\w)', '', t).replace('all-Russia', 'All-Russia'); t = re.sub(r'^To:\s*', 'Letter to ', t); t = re.sub(r'\b([a-z])\.(?=\s|[A-Z]|$)', lambda m: m.group(1).upper() + '.', t)
     t = re.sub(r'\b(?:[A-Za-z]\.){2,}', lambda m: m.group().upper() if m.group() not in ('i.e.', 'e.g.') else m.group(), t); t = re.sub(r'\b(Ii|Iii|Iv|Vi|Vii|Viii|Ix|Xi|Xii)\b', lambda m: m.group().upper(), t); return t[:1].upper() + t[1:]
+
+
+COUNT = 'one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split()
+def parted(pieces):
+    """The parts of one work come with the work's title on every part. Give each the heading it has on its own page, and say what it is part of."""
+    g = {}
+    for p in pieces: g.setdefault((p[1].rsplit('/', 1)[0], p[6]), []).append(p)
+    head = lambda x: re.fullmatch(r'_[^\n]{2,240}_', x) and '_ ' not in x.strip('_') and x != '_Notes_'; new = {}
+    for (d, name), L in g.items():
+        if len(L) < 2 or re.match(r'(Letter|Telegram|Note |Telephone|To |Marginal|Letters)', name): continue
+        lead = {}
+        for p in L:
+            h = []
+            for i, x in enumerate(p[3][1:6]):
+                if head(x): h.append((i + 1, x))
+                elif h: break
+            lead[p[1]] = h
+        seen = [x for h in lead.values() for x in {x for _, x in h}]; common = {x for x in seen if seen.count(x) > max(1, len(L) * .4)}
+        for p in L:
+            h = [(i, x) for i, x in lead[p[1]] if x not in common and not DATE.match(x.strip('_()')) and not re.match(r'_\(?\w+ \d+ \(', x)]
+            if not h: continue
+            sec = re.fullmatch(r'_(?:Section|Chapter) (\w+)\.?_', h[0][1]); use = h[:2] if sec and len(h) > 1 else h[:1]; t = use[-1][1].strip('_').replace('_', '').strip().rstrip('.'); t = t[1:-1].strip() if re.fullmatch(r'\([^()]*\)', t) else t
+            if len(t) > 170: continue
+            t = re.sub(r'(?<=[\w”’),] )(Of|The|And|In|For|To|A|An|At|On|By|With|From|Into|As)(?= )', lambda m: m[0].lower(), t); num = sec and str(COUNT.index(sec.group(1).lower()) + 1 if sec.group(1).lower() in COUNT else sec.group(1))
+            if re.fullmatch(r'\d+[IVXivx]*', t): t = f'{name}: part {t.lower()}'
+            elif sec and 'Chapter' in h[0][1]: t = f'Chapter {num}: {t}' if len(use) > 1 else f'{name}: chapter {num}'
+            elif sec: t = f'{num}. {t}' if len(use) > 1 else f'{name}: section {num}'
+            elif len(t.split()) < 4 or re.match(r'(Preface|Introduction|Conclusion|Postscript|Source Ref|Notes?\b|Contents|Article)', t): t = f'{name}: {t[0].lower() + t[1:] if re.match(r"(Preface|Introduction|Conclusion|Postscript|Notes|Contents)", t) else t}'
+            gone = {i for i, _ in use}; line = p[3][0]; line = line if 'Part of' in line or t.startswith(name) else line[:-1].rstrip('.') + f'. Part of {name}._'
+            new[p[1]] = p[:2] + (caps(t), [line] + [x for i, x in enumerate(p[3]) if i and i not in gone]) + p[4:6] + (t,)
+    return [new.get(p[1], p) for p in pieces]
+
+
+PAGES = None                                    # a folder of the pages themselves (crawl of archive/lenin/works), which keep their headings, tables and notes
+def body(u, name, main):
+    """One piece from its own page: paragraphs, sub-headings, tables, Lenin's footnotes and the editors' notes with their numbers."""
+    f = PAGES and PAGES / u
+    if not f or not f.is_file(): return None
+    from import_mia import blocks
+    h = f.read_text(encoding='utf-8', errors='replace'); s = BeautifulSoup(h, 'lxml'); b = s.body or s
+    for x in b.find_all(class_=['information', 'infobloc_copyleft', 'footer-backward', 'footer-forward', 'skip']): x.decompose()
+    for x in b.find_all(class_='footnote-as-sidebar'):                              # a footnote set into the middle of a paragraph goes back to its place at the foot
+        x.extract(); n = x.find('a', href=True); slot = n and next((p for p in b.find_all('p', class_='endnote') if 'moved into the body' in p.get_text() and p.find('a', href=n['href'])), None); x.name = 'p'
+        if slot: slot.replace_with(x)
+        else: b.append(x)
+    for x in b.find_all(['h1', 'h2', 'h3', 'h4']):                                  # what stands over the title: the author's name, the number of the letter, the title
+        t = clean(re.sub(r'\[\d+\]', '', x.get_text(' '))); k = re.sub(r'\W', '', t.lower())
+        if x.find_previous('p') and len(clean(x.find_previous('p').get_text())) > 90: break
+        if not k or re.fullmatch(r'v?i?lenin|vladimirilyichlenin|\d{1,4}[a-z]?', k): x.decompose()
+        else: 
+            for y in x.find_all('u'): y.unwrap()
+    for x in b.find_all('img'):                                                     # tables, sketches and pages of manuscript that the edition gives as pictures
+        k = re.sub(r'[^\w.-]|_', '-', posixpath.normpath(posixpath.join(posixpath.dirname(u), x.get('src') or '-'))); f = PAGES.parents[2].parent / 'img' / k
+        if x.find_parent(class_='footer') or not f.is_file(): continue
+        alt = re.sub(r'[\[\]|_]+', ' ', x.get('alt') or '').strip(); alt = 'Table' if not alt or re.fullmatch(r'[\d-]+(\.\w+)?', alt) else alt; x.name = 'p' if not x.find_parent(['p', 'td', 'a']) else 'span'; x.string = f'[[IMG:{k}|{alt}]]'
+    first = next((clean(x.get_text(' ')) for x in b.find_all(['h1', 'h2', 'h3', 'h4']) if clean(x.get_text())), '')
+    out = blocks(str(s), name, True, [main, re.sub(r'\s*\[\d+\]', '', first)] if main else [re.sub(r'\s*\[\d+\]', '', first)])
+    out = [re.sub(r'(?<=[.!?”"_)])\s+pp?\. \d+(-\d+)?\.?$', '', x) if x.startswith('[') else x for x in out]     # the printed page the note belongs to
+    if '_Notes_' in out:                                                                        # the notes in the order of their numbers, each with the paragraphs that go with it
+        i = out.index('_Notes_') + 1; g = []
+        for x in out[i:]:
+            if re.match(r'\[\d+\]', x) or not g: g.append([x])
+            else: g[-1].append(x)
+        if all(re.match(r'\[\d+\]', y[0]) for y in g): g.sort(key=lambda y: int(re.match(r'\[(\d+)', y[0]).group(1)))
+        out[i:] = [x for y in g for x in y]
+    return out or None
 
 
 def lenin(rda):
@@ -124,7 +190,9 @@ def lenin(rda):
                 if book in stub: index[u] = (len(out), None); continue
                 stub.add(book); pieces.append((mo, u, caps(own), [f'_Dated {when}. This one is a book, and it has a page of its own in the archive, with its chapters and notes._'], 20, day, own)); continue
             paras, n, notes = [], 0, False; main = d.get('main', '')
-            for k, x in d['p']:
+            real = body(u, name, main); HAVE.append((u, bool(real)))
+            if real: paras, n = real, sum(len(x.split()) for x in real)
+            for k, x in ([] if real else d['p']):
                 x = clean(x)
                 x = clean(x.replace('[PLACEHOLDER]', '').replace('PLACEHOLDER', ''))
                 if k in SKIP or not x or x == '*' or x in ('NB',) and len(x) < 2: continue
@@ -143,7 +211,8 @@ def lenin(rda):
             title = name + (f', {day} {MONTH[mo - 1]}' if day and re.match(r'(Letter|Telegram|Note|Telephone|To )', name) and not name.startswith('Notes on') else '')
             line = f'_Dated {when}' + (f'. Part of {main}' if main and main != name else '') + '._'
             pieces.append((mo, u, caps(title), [line] + paras, n, day, name))
-        total = sum(p[4] for p in pieces); k = max(1, -(-total // BIG)); runs, run, acc = [], [], 0
+        pieces = parted(pieces)
+        total = sum(p[4] for p in pieces); k = PARTS.get(str(y)) or max(1, -(-total // BIG)); runs, run, acc = [], [], 0
         for i, p in enumerate(pieces):
             if run and len(runs) < k - 1 and acc >= total / k and p[0] != pieces[i - 1][0]: runs.append(run); run, acc = [], 0
             run.append(p); acc += p[4]
@@ -151,9 +220,13 @@ def lenin(rda):
         for r, run in enumerate(runs):
             tid = f'lenin-writings-{y}' + (f'-{r + 1}' if len(runs) > 1 else ''); ms = [p[0] for p in run if p[0] < 13]; loose = len(ms) < len(run)
             span = str(y) if len(runs) == 1 else (f'{MONTH[min(ms) - 1]} to {MONTH[max(ms) - 1]} {y}' if min(ms) < max(ms) else f'{MONTH[ms[0] - 1]} {y}') if ms else f'{y}, without a date'; words = sum(p[4] for p in run)
+            pics = {x for p in run for b in p[3] for x in re.findall(r'\[\[IMG:([\w.-]+)', b)}
+            if pics:
+                d = TEXTS / 'img' / tid; d.mkdir(parents=True, exist_ok=True)
+                for x in pics: shutil.copy(PAGES.parents[2].parent / 'img' / x, d / x)
             save(tid, [f'WRITINGS, {span.upper()}', 'by V. I. Lenin', f'_{len(run)} pieces in date order: articles, pamphlets, speeches, letters and telegrams. The English text is the Collected Works, as transcribed by the Lenin Internet Archive._'], [b for p in run for b in [p[2]] + p[3]])
             out.append({'id': tid, 'slug': tid[6:], 'title': f'Writings, {span}', 'subtitle': f'{len(run):,} pieces in date order' + (', the undated ones last' if loose and ms else ''), 'year': str(y), 'kind': 'hosted', 'lang': 'en', 'cols': ['collected-works'],
-                        'edition': f'{'What Lenin wrote' if len(runs) > 1 else 'Everything by Lenin'} from {span.replace(', without', ' without')} in the Lenin Internet Archive’s English text, which follows the Collected Works, Progress Publishers, Moscow, 1960–1970. Sub-headings, tables and note numbers inside the pieces were lost in transcription, so check the printed volume before you quote a table. Letters by Nadezhda Krupskaya that the edition prints with his are kept in their places.' + OK})
+                        'edition': f'{'What Lenin wrote' if len(runs) > 1 else 'Everything by Lenin'} from {span.replace(', without', ' without')} in the Lenin Internet Archive’s English text, which follows the Collected Works, Progress Publishers, Moscow, 1960–1970. Sub-headings, tables and notes are where the edition has them. Letters by Nadezhda Krupskaya that the edition prints with his are kept in their places.' + OK})
             for p in run: index[p[1]] = (tid, p[2]); INFO[p[1]] = [y, p[0] if p[0] < 13 else 0, p[5], p[6], p[4]]
             print(f'{tid}: {len(run)} pieces, {words:,} words')
     return out, index
@@ -170,6 +243,28 @@ def inline(el):
         if c.name == 'sup' and re.fullmatch(r'\s*[\[(]?\d{1,3}[\])]?\s*', c.get_text()): t = f'[{re.search(r"[0-9]+", c.get_text())[0]}]'
         o.append(t)
     return ''.join(o)
+
+
+def grid(tb):
+    """A table as lines of text: cells apart by ¦, with < for a cell that runs on from the left and ^ for one that runs down from above."""
+    rows, down = [], {}
+    if tb.find('table'): return None
+    for r, tr in enumerate(tb.find_all('tr')):
+        row, c = {}, 0
+        for td in tr.find_all(['td', 'th']):
+            while down.get(c, 0) > 0: row[c] = '^'; down[c] -= 1; c += 1
+            num = lambda k: max(1, min(40, int(re.sub(r'\D', '', td.get(k) or '') or 1))); w, h = num('colspan'), num('rowspan')
+            t = clean(inline(td)).replace('¦', '|'); t = re.sub(r'^[<^]$', '', t); t = '' if t in ('{', '}') else t
+            for k in range(w): row[c + k] = t if not k else '<'; down[c + k] = h - 1
+            c += w
+        while down.get(c, 0) > 0: row[c] = '^'; down[c] -= 1; c += 1
+        rows.append(row)
+    n = max([max(r) + 1 for r in rows if r] or [0]); rows = [[r.get(c, '') for c in range(n)] for r in rows if any(v not in ('', '<', '^') for v in r.values())]
+    keep = [c for c in range(n) if any(r[c] not in ('', '<', '^') for r in rows)]; rows = [[r[c] for c in keep] for r in rows]
+    for r in rows:                                                              # a cell that ran on from a column left out has nothing to run on from
+        if r and r[0] == '<': r[0] = ''
+    if len(keep) < 2 or len(rows) < 2: return None
+    return '\n'.join('| ' + ' ¦ '.join(r) for r in rows)
 
 
 def top(b, nt):
@@ -277,9 +372,11 @@ def red(lib, f, tid, title, y, src):
     return {'id': tid, 'slug': re.sub(r'[^a-z0-9]+', '-', title.lower()).strip('-')[:60].strip('-'), 'title': title, 'year': str(y), 'kind': 'hosted', 'lang': 'en', 'whole': True, 'edition': src + OK}
 
 
-def main(rda, lib, reds):
-    lib, reds = Path(lib), Path(reds); cf, of = ROOT / 'content/catalogue.json', ROOT / 'content/others.json'; cat, oth = json.loads(cf.read_text(encoding='utf-8')), json.loads(of.read_text(encoding='utf-8'))
+def main(rda, lib, reds, pages=None):
+    global PAGES; PAGES = Path(pages) if pages else None; lib, reds = Path(lib), Path(reds); cf, of = ROOT / 'content/catalogue.json', ROOT / 'content/others.json'; cat, oth = json.loads(cf.read_text(encoding='utf-8')), json.loads(of.read_text(encoding='utf-8'))
     for f in TEXTS.glob('lenin-writings-*.txt'): f.unlink()
+    for w in next(a for a in cat['authors'] if a['slug'] == 'lenin')['works']:
+        if m := re.match(r'lenin-writings-(\d{4})', w['id']): PARTS[m.group(1)] = PARTS.get(m.group(1), 0) + 1
     vols, index = lenin(rda); A = {a['slug']: a for a in cat['authors']}; P = {p['slug']: p for p in oth['people']}
 
     def put(a, new, drop=()):
@@ -308,4 +405,4 @@ def main(rda, lib, reds):
 
 
 def json_indent(f): m = re.search(r'\n( +)', f.read_text(encoding='utf-8')[:400]); return len(m.group(1)) if m else None
-if __name__ == '__main__': main(*sys.argv[1:4])
+if __name__ == '__main__': main(*sys.argv[1:5])

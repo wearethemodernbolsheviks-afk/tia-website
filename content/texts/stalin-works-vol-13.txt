@@ -2918,12 +2918,12 @@ Here are a few figures, taken from official data, that illustrate the course of 
 
 _Volume of Industrial Output (Per cent of 1929)_
 
-| 1929   1930   1931   1932   1933
-| U.S.S.R   100   129.7   161.9   184.7   201.6
-| U.S.A   100   80.7   68.1   53.8   64.9
-| Britain   100   92.4   83.8   83.8   86.1
-| Germany   100   88.3   71.7   59.8   66.8
-| France   100   100.7   89.2   69.1   77.4
+|  ¦ 1929 ¦ 1930 ¦ 1931 ¦ 1932 ¦ 1933
+| U.S.S.R ¦ 100 ¦ 129.7 ¦ 161.9 ¦ 184.7 ¦ 201.6
+| U.S.A ¦ 100 ¦ 80.7 ¦ 68.1 ¦ 53.8 ¦ 64.9
+| Britain ¦ 100 ¦ 92.4 ¦ 83.8 ¦ 83.8 ¦ 86.1
+| Germany ¦ 100 ¦ 88.3 ¦ 71.7 ¦ 59.8 ¦ 66.8
+| France ¦ 100 ¦ 100.7 ¦ 89.2 ¦ 69.1 ¦ 77.4
 
 As you see, this table speaks for itself.
 
@@ -2937,12 +2937,12 @@ Here is the corresponding table :
 
 _Volume of Industrial Output (Per cent of pre-war level)_
 
-| 1913   1929   1930   1931   1932   1933
-| U.S.S.R   100   194.3   252.1   314.7   359.0   391.9
-| U.S.A   100   170.2   137.3   115.9   91.4   110.2
-| Britain   100   99.1   91.5   83.0   82.5   85.2
-| Germany   100   113.0   99.8   81.0   67.6   75.4
-| France   100   139.0   140.0   124.0   96.1   107.6
+|  ¦ 1913 ¦ 1929 ¦ 1930 ¦ 1931 ¦ 1932 ¦ 1933
+| U.S.S.R ¦ 100 ¦ 194.3 ¦ 252.1 ¦ 314.7 ¦ 359.0 ¦ 391.9
+| U.S.A ¦ 100 ¦ 170.2 ¦ 137.3 ¦ 115.9 ¦ 91.4 ¦ 110.2
+| Britain ¦ 100 ¦ 99.1 ¦ 91.5 ¦ 83.0 ¦ 82.5 ¦ 85.2
+| Germany ¦ 100 ¦ 113.0 ¦ 99.8 ¦ 81.0 ¦ 67.6 ¦ 75.4
+| France ¦ 100 ¦ 139.0 ¦ 140.0 ¦ 124.0 ¦ 96.1 ¦ 107.6
 
 As you see, industry in Britain and Germany has not yet reached the pre-war level, while the United States and France have exceeded it by several per cent, and the U.S.S.R. has raised, increased its industrial output during this period by more than 290 per cent over the prewar level. _(Applause.)_
 
@@ -3138,10 +3138,10 @@ Here is the corresponding table :
 
 _Relative Importance of Industry in the Gross Output of the National Economy (Per cent of total, in prices of 1926-27)_
 
-| 1913   1929   1930   1931   1932   1933
-| 1.   Industry (without small industry)   42.1   54.5   61.6   66.   70.7   70.4
-| 2.   Agriculture   57.9   45.5   38.4   33.3   29.3   29.6
-| Total   100.0   100.0   100.0   100.0   100.0   100.0
+|  ¦  ¦ 1913 ¦ 1929 ¦ 1930 ¦ 1931 ¦ 1932 ¦ 1933
+| 1. ¦ Industry (without small industry) ¦ 42.1 ¦ 54.5 ¦ 61.6 ¦ 66. ¦ 70.7 ¦ 70.4
+| 2. ¦ Agriculture ¦ 57.9 ¦ 45.5 ¦ 38.4 ¦ 33.3 ¦ 29.3 ¦ 29.6
+|  ¦ Total ¦ 100.0 ¦ 100.0 ¦ 100.0 ¦ 100.0 ¦ 100.0 ¦ 100.0
 
 This means that our country has definitely and finally become an industrial country.
 
@@ -3151,16 +3151,16 @@ Here is the corresponding table:
 
 _Relative Importance of the Output of the Two Main Branches of Large-Scale Industry (In prices of 1926-27)_
 
-| Gross output (in thousand million rubles)
-| 1929   1930   1931   1932   1933
-| Total large-scale industry.   21.0   27.5   33.9   38.5   41.9
-| Of which:
-| Group "A": instruments and means of production   10.2   14.5   18.8   22.0   24.3
-| Group "B": consumer goods   10.8   13.0   15.1   16.5   17.6
-| Relative importance   (per cent of total)
-| Group "A": instruments and means of production . . .   48.5   52.6   55.4   57.0   58.0
-| Group "B": consumer goods   51.5   47.4   44.6   43.0   42.0
-| Total   100.0   100.0   100.0   100.0   100.0
+|  ¦ Gross output (in thousand million rubles) ¦ < ¦ < ¦ < ¦ <
+|  ¦ 1929 ¦ 1930 ¦ 1931 ¦ 1932 ¦ 1933
+| Total large-scale industry. ¦ 21.0 ¦ 27.5 ¦ 33.9 ¦ 38.5 ¦ 41.9
+| Of which: ¦ < ¦ < ¦ < ¦ < ¦ <
+| Group "A": instruments and means of production ¦ 10.2 ¦ 14.5 ¦ 18.8 ¦ 22.0 ¦ 24.3
+| Group "B": consumer goods ¦ 10.8 ¦ 13.0 ¦ 15.1 ¦ 16.5 ¦ 17.6
+| Relative importance ¦ (per cent of total) ¦ < ¦ < ¦ < ¦ <
+| Group "A": instruments and means of production . . . ¦ 48.5 ¦ 52.6 ¦ 55.4 ¦ 57.0 ¦ 58.0
+| Group "B": consumer goods ¦ 51.5 ¦ 47.4 ¦ 44.6 ¦ 43.0 ¦ 42.0
+| Total ¦ 100.0 ¦ 100.0 ¦ 100.0 ¦ 100.0 ¦ 100.0
 
 As you see, this table requires no explanation.
 
@@ -3170,18 +3170,18 @@ Here is the corresponding table:
 
 _Relative Importance of Various Branches of Industry (Per cent of total gross output)_
 
-| USSR
-| 1913   1929   1932   1933
-| Coal   2.9   2.1   1.7   2.0
-| Coke   0.8   0.4   0.5   0.6
-| Oil (extraction)   1.9   1.8   1.5   1.4
-| Oil (refining)   2.3   2.5   2.9   2.6
-| Iron and steel   No data   4.5   3.7   4.0
-| Non-ferrous metals   ,, ,,   1.5   1.3   1.2
-| Machine building   11.0   14.8   5.0   26.1
-| Basic chemicals   0.8   0.6   0.8   0.9
-| Cotton textiles   18.3   15.2   7.6   7.3
-| Woolen textiles   3.1   3.1   1.9   1.8
+|  ¦ USSR ¦ < ¦ < ¦ <
+| ^ ¦ 1913 ¦ 1929 ¦ 1932 ¦ 1933
+| Coal ¦ 2.9 ¦ 2.1 ¦ 1.7 ¦ 2.0
+| Coke ¦ 0.8 ¦ 0.4 ¦ 0.5 ¦ 0.6
+| Oil (extraction) ¦ 1.9 ¦ 1.8 ¦ 1.5 ¦ 1.4
+| Oil (refining) ¦ 2.3 ¦ 2.5 ¦ 2.9 ¦ 2.6
+| Iron and steel ¦ No data ¦ 4.5 ¦ 3.7 ¦ 4.0
+| Non-ferrous metals ¦ ,, ,, ¦ 1.5 ¦ 1.3 ¦ 1.2
+| Machine building ¦ 11.0 ¦ 14.8 ¦ 5.0 ¦ 26.1
+| Basic chemicals ¦ 0.8 ¦ 0.6 ¦ 0.8 ¦ 0.9
+| Cotton textiles ¦ 18.3 ¦ 15.2 ¦ 7.6 ¦ 7.3
+| Woolen textiles ¦ 3.1 ¦ 3.1 ¦ 1.9 ¦ 1.8
 
 This means that our industry is developing on a sound foundation, and that the key to reconstruction—the machine building industry—is entirely in our hands. All that is required is that we use it skilfully and rationally.
 
@@ -3191,19 +3191,19 @@ Here is the corresponding table:
 
 _Gross Output of Large-Scale Industry According to Social Sectors (In prices of 1926-27)_
 
-| (In million rubles)
-| 1929   1930   1931   1932   1933
-| Total output   21,025   27,477   33,903   38,464   41,968
-| Of which: I. Socialised industry. .   20,891   27,402   No data   38,436   41,940
-| Of which: a) State industry   19,143   24,989   ,, ,,   35,587   38,932
-| b) Co-operative industry   1,748   2,413   ,, ,,   2,849   3,008
-| II. Private industry . . .   134   75   ,, ,,   28   28
-| (Per cent of total)
-| Total output   100   100   100   100   100
-| Of which: I. Socialised industry. .   99.4   99.7   No data   99.93   99.93
-| Of which: a) State industry   91.1   90.9   ,, ,,   92.52   92.76
-| b) Co-operative industry   8.3   8.8   ,, ,,   7.41   7.17
-| II. Private industry . . .   0.6   0.3   ,, ,,   0.07   0.07
+|  ¦ _(In million rubles)_ ¦ < ¦ < ¦ < ¦ <
+| ^ ¦ 1929 ¦ 1930 ¦ 1931 ¦ 1932 ¦ 1933
+| Total output ¦ 21,025 ¦ 27,477 ¦ 33,903 ¦ 38,464 ¦ 41,968
+| Of which: I. Socialised industry. . ¦ 20,891 ¦ 27,402 ¦ No data ¦ 38,436 ¦ 41,940
+| Of which: a) State industry ¦ 19,143 ¦ 24,989 ¦ ,, ,, ¦ 35,587 ¦ 38,932
+| b) Co-operative industry ¦ 1,748 ¦ 2,413 ¦ ,, ,, ¦ 2,849 ¦ 3,008
+| II. Private industry . . . ¦ 134 ¦ 75 ¦ ,, ,, ¦ 28 ¦ 28
+|  ¦ _(Per cent of total)_ ¦ < ¦ < ¦ < ¦ <
+| Total output ¦ 100 ¦ 100 ¦ 100 ¦ 100 ¦ 100
+| Of which: I. Socialised industry. . ¦ 99.4 ¦ 99.7 ¦ No data ¦ 99.93 ¦ 99.93
+| Of which: a) State industry ¦ 91.1 ¦ 90.9 ¦ ,, ,, ¦ 92.52 ¦ 92.76
+| b) Co-operative industry ¦ 8.3 ¦ 8.8 ¦ ,, ,, ¦ 7.41 ¦ 7.17
+| II. Private industry . . . ¦ 0.6 ¦ 0.3 ¦ ,, ,, ¦ 0.07 ¦ 0.07
 
 From this table it is evident that the capitalist elements in industry have already come to an end and that the socialist system of economy is now the sole system, holding a position of monopoly, in our industry. _(Applause.)_
 
@@ -3271,22 +3271,22 @@ If we take the figures for the increase in the area under all crops, and separat
 
 _Area under All Crops in the U.S.S.R_
 
-| (In million hectares)
-| 1913   1929   1930   1931   1932   1933
-| Total crop area...   105.0   118.0   127.2   136.3   134.4   129.7
-| Of which : a) Grain crops..   94.4   96.0   101.8   104.4   99.7   101.5
-| b) Industrial crops.   4.5   8.8   10.5   14.0   14.9   12.0
-| c) Vegetables and melons   3.8   7.6   8.0   9.1   9.2   8.6
-| d) Fodder crops..   2.1   5.0   6.5   8.8   10.6   7.3
+|  ¦ _(In million hectares)_ ¦ < ¦ < ¦ < ¦ < ¦ <
+| ^ ¦ 1913 ¦ 1929 ¦ 1930 ¦ 1931 ¦ 1932 ¦ 1933
+| Total crop area... ¦ 105.0 ¦ 118.0 ¦ 127.2 ¦ 136.3 ¦ 134.4 ¦ 129.7
+| Of which : a) Grain crops.. ¦ 94.4 ¦ 96.0 ¦ 101.8 ¦ 104.4 ¦ 99.7 ¦ 101.5
+| b) Industrial crops. ¦ 4.5 ¦ 8.8 ¦ 10.5 ¦ 14.0 ¦ 14.9 ¦ 12.0
+| c) Vegetables and melons ¦ 3.8 ¦ 7.6 ¦ 8.0 ¦ 9.1 ¦ 9.2 ¦ 8.6
+| d) Fodder crops.. ¦ 2.1 ¦ 5.0 ¦ 6.5 ¦ 8.8 ¦ 10.6 ¦ 7.3
 
 _Area under Industrial Crops in the U.S.S.R_
 
-| (In million hectares)
-| 1913   1929   1930   1931   1932   1933
-| Cotton   0.69   1.06   1.58   2.14   2.17   2.05
-| Flax (long fibre) . .   1.02   1.63   1.75   2.39   2.51   2.40
-| Sugar-beet   0.65   0.77   1.04   1.39   1.54   1.21
-| Oil seeds   2.00   5.20   5.22   7.55   7.98   5.79
+|  ¦ _(In million hectares)_ ¦ < ¦ < ¦ < ¦ < ¦ <
+| ^ ¦ 1913 ¦ 1929 ¦ 1930 ¦ 1931 ¦ 1932 ¦ 1933
+| Cotton ¦ 0.69 ¦ 1.06 ¦ 1.58 ¦ 2.14 ¦ 2.17 ¦ 2.05
+| Flax (long fibre) . . ¦ 1.02 ¦ 1.63 ¦ 1.75 ¦ 2.39 ¦ 2.51 ¦ 2.40
+| Sugar-beet ¦ 0.65 ¦ 0.77 ¦ 1.04 ¦ 1.39 ¦ 1.54 ¦ 1.21
+| Oil seeds ¦ 2.00 ¦ 5.20 ¦ 5.22 ¦ 7.55 ¦ 7.98 ¦ 5.79
 
 These tables reflect the two main lines in agriculture: 1) The line of the greatest possible expansion of crop areas in the period when the reorganisation of agriculture was at its height, when collective farms were being formed in tens of thousands and were driving the kulaks from the land, seizing the vacated land and taking charge of it.
 
@@ -3300,13 +3300,13 @@ Here is the corresponding table :
 
 _Gross Output of Grain and Industrial Crops in the U.S.S.R_
 
-| (In million centners)
-| 1913   1929   1930   1931   1932   1933
-| Grain crops   801.0   717.4   835.4   694.8   698.7   898.0
-| Raw cotton   7.4   8.6   11.1   12.9   12.7   13.2
-| Flax fibre   3.3   3.6   4.4   5.5   5.0   5.6
-| Sugar-beet   109.0   62.5   140.2   120.5   65.6   90.0
-| Oil seeds   21.5   35.8   36.2   51.0   45.5   46.0
+|  ¦ _(In million centners)_ ¦ < ¦ < ¦ < ¦ < ¦ <
+| ^ ¦ 1913 ¦ 1929 ¦ 1930 ¦ 1931 ¦ 1932 ¦ 1933
+| Grain crops ¦ 801.0 ¦ 717.4 ¦ 835.4 ¦ 694.8 ¦ 698.7 ¦ 898.0
+| Raw cotton ¦ 7.4 ¦ 8.6 ¦ 11.1 ¦ 12.9 ¦ 12.7 ¦ 13.2
+| Flax fibre ¦ 3.3 ¦ 3.6 ¦ 4.4 ¦ 5.5 ¦ 5.0 ¦ 5.6
+| Sugar-beet ¦ 109.0 ¦ 62.5 ¦ 140.2 ¦ 120.5 ¦ 65.6 ¦ 90.0
+| Oil seeds ¦ 21.5 ¦ 35.8 ¦ 36.2 ¦ 51.0 ¦ 45.5 ¦ 46.0
 
 It can be seen from this table that the years in which the reorganisation of agriculture was at its height, viz., 1931 and 1932, were the years of the greatest decrease in the output of grain crops.
 
@@ -3324,12 +3324,12 @@ Here is the corresponding table:
 
 _Livestock in the U.S.S.R_
 
-| (Million head)
-| 1916   1929   1930   1931   1932   1933
-| a) Horses   35.1   34.0   30.2   26.2   19.6   16.6
-| b) Large cattle ...   58.9   68.1   52.5   47.9   40.7   38.6
-| c) Sheep and goats   115.2   147.2   108.8   77.7   52.1   50.6
-| d) Pigs   20.3   20.9   13.6   14.4   11.6   12.2
+|  ¦ _(Million head)_ ¦ < ¦ < ¦ < ¦ < ¦ <
+| ^ ¦ 1916 ¦ 1929 ¦ 1930 ¦ 1931 ¦ 1932 ¦ 1933
+| a) Horses ¦ 35.1 ¦ 34.0 ¦ 30.2 ¦ 26.2 ¦ 19.6 ¦ 16.6
+| b) Large cattle ... ¦ 58.9 ¦ 68.1 ¦ 52.5 ¦ 47.9 ¦ 40.7 ¦ 38.6
+| c) Sheep and goats ¦ 115.2 ¦ 147.2 ¦ 108.8 ¦ 77.7 ¦ 52.1 ¦ 50.6
+| d) Pigs ¦ 20.3 ¦ 20.9 ¦ 13.6 ¦ 14.4 ¦ 11.6 ¦ 12.2
 
 It can be seen from this table that in the period under review there was not an improvement, but a continual decline in the quantity of livestock in the country as compared with the pre-war level. It is obvious that this table reflects, on the one hand, the fact that livestock farming was most of all dominated by big kulak elements, and, on the other hand, the intense kulak agitation for the slaughter of livestock, which found favourable soil in the years of reorganisation.
 
@@ -3343,10 +3343,10 @@ How did the collectivisation of peasant farms develop in the period under review
 
 _Collectivisation_
 
-| 1929   1930   1931   1932   1933
-| Number of collective farms (thousands)   57.0   85.9   211.1   211.05   224.5
-| Number of households in collective farms (millions)   1.0   6.0   13.0   14.9   15.2
-| Per cent of peasant farms collectivised   3.9   23.6   52.7   61.5   65.0
+|  ¦ 1929 ¦ 1930 ¦ 1931 ¦ 1932 ¦ 1933
+| Number of collective farms (thousands) ¦ 57.0 ¦ 85.9 ¦ 211.1 ¦ 211.05 ¦ 224.5
+| Number of households in collective farms (millions) ¦ 1.0 ¦ 6.0 ¦ 13.0 ¦ 14.9 ¦ 15.2
+| Per cent of peasant farms collectivised ¦ 3.9 ¦ 23.6 ¦ 52.7 ¦ 61.5 ¦ 65.0
 
 And what was the development as regards the areas under grain crops according to sectors?
 
@@ -3354,12 +3354,12 @@ Here is the corresponding table:
 
 _Area under Grain Crops According to Sectors_
 
-| Sectors   (In million hectares)   Per cent of total area in 1913
-| 1929   1930   1931   1932   1933
-| 1. State farms   1.5   2.9   8.1   9.3   10.8   10.6
-| 2. Collective farms   3.4   29.7   61.0   69.1   75.0   73.9
-| 3. Individual peasant farms   91.1   69.2   35.3   21.3   15.7   15.5
-| Total grain crop area in the U.S.S.R.   96.0   101.8   104.4   99.7   101.5   100.0
+| Sectors ¦ (In million hectares) ¦ < ¦ < ¦ < ¦ < ¦ Per cent of total area in 1913
+| ^ ¦ 1929 ¦ 1930 ¦ 1931 ¦ 1932 ¦ 1933 ¦ ^
+| 1. State farms ¦ 1.5 ¦ 2.9 ¦ 8.1 ¦ 9.3 ¦ 10.8 ¦ 10.6
+| 2. Collective farms ¦ 3.4 ¦ 29.7 ¦ 61.0 ¦ 69.1 ¦ 75.0 ¦ 73.9
+| 3. Individual peasant farms ¦ 91.1 ¦ 69.2 ¦ 35.3 ¦ 21.3 ¦ 15.7 ¦ 15.5
+| Total grain crop area in the U.S.S.R. ¦ 96.0 ¦ 101.8 ¦ 104.4 ¦ 99.7 ¦ 101.5 ¦ 100.0
 
 What do these tables show?
 
@@ -3387,11 +3387,11 @@ Here is the corresponding table:
 
 _Number of Tractors Employed in Agriculture in the U.S.S.R. (Allowance made for depreciation)_
 
-| Number of tractors in thousands   Capacity in thousands of horse-power
-| 1929   1930   1931   1932   1933   1929   1930   1931   1932   1933
-| Total number of tractors   34.9   72.1   125.3   148.5   204.1   391.4   1,003.5   1,850.0   2,225.0   3,100.0
-| Of which: a) In machine and tractor stations   2.4   31.1   63.3   74.8   122.3   23.9   372.5   848.0   1,077.0   1,872.0
-| b) In state farms of all systems   9.7   27.7   51.5   64.0   81.8   123.4   483.1   892.0   1,043.0   1,318.0
+|  ¦ Number of tractors in thousands ¦ < ¦ < ¦ < ¦ < ¦ Capacity in thousands of horse-power ¦ < ¦ < ¦ < ¦ <
+| ^ ¦ 1929 ¦ 1930 ¦ 1931 ¦ 1932 ¦ 1933 ¦ 1929 ¦ 1930 ¦ 1931 ¦ 1932 ¦ 1933
+| Total number of tractors ¦ 34.9 ¦ 72.1 ¦ 125.3 ¦ 148.5 ¦ 204.1 ¦ 391.4 ¦ 1,003.5 ¦ 1,850.0 ¦ 2,225.0 ¦ 3,100.0
+| Of which: a) In machine and tractor stations ¦ 2.4 ¦ 31.1 ¦ 63.3 ¦ 74.8 ¦ 122.3 ¦ 23.9 ¦ 372.5 ¦ 848.0 ¦ 1,077.0 ¦ 1,872.0
+| b) In state farms of all systems ¦ 9.7 ¦ 27.7 ¦ 51.5 ¦ 64.0 ¦ 81.8 ¦ 123.4 ¦ 483.1 ¦ 892.0 ¦ 1,043.0 ¦ 1,318.0
 
 Thus, we have 204,000 tractors with a total of 3,100,000 H.P. working for the collective farms and state farms. This force, as you see, is not a small one; it is a force capable of pulling up all the roots of capitalism in the countryside; it is a force twice as great as the number of tractors that Lenin once mentioned as a remote prospect. [8]
 
@@ -3399,27 +3399,27 @@ As regards the number of agricultural machines in the machine and tractor statio
 
 _In Machine and Tractor Stations_
 
-| 1930   1931   1932   1933
-| Harvester combines (thousands)   7 (units)   0.1   2.2   11.5
-| Internal combustion and steam engines (thousands)   0.1   4.9   6.2   17.6
-| Complex and semi-complex threshers (thousands)   2.9   27.8   37.0   50.0
-| Electric threshing installations   168   268   551   1,283
-| MTS repair shops...   104   770   1,220   1,933
-| Motor lorries (thousands)   0.2   1.0   6.0   13.5
-| Passenger motor-cars (units)   17   191   245   2,800
+|  ¦ 1930 ¦ 1931 ¦ 1932 ¦ 1933
+| Harvester combines (thousands) ¦ 7 (units) ¦ 0.1 ¦ 2.2 ¦ 11.5
+| Internal combustion and steam engines (thousands) ¦ 0.1 ¦ 4.9 ¦ 6.2 ¦ 17.6
+| Complex and semi-complex threshers (thousands) ¦ 2.9 ¦ 27.8 ¦ 37.0 ¦ 50.0
+| Electric threshing installations ¦ 168 ¦ 268 ¦ 551 ¦ 1,283
+| MTS repair shops... ¦ 104 ¦ 770 ¦ 1,220 ¦ 1,933
+| Motor lorries (thousands) ¦ 0.2 ¦ 1.0 ¦ 6.0 ¦ 13.5
+| Passenger motor-cars (units) ¦ 17 ¦ 191 ¦ 245 ¦ 2,800
 
 _In State Farms Controlled by the People's Commissariat of State Farms_
 
-| 1930   1931   1932   1933
-| Harvester combines (thousands)   1.7   6.3   11.9   13.5
-| Internal combustion and steam engines thousands)   0.3   0.7   1.2   2.5
-| Complex and semi- complex threshers (thousands)   1.4   4.2   7.1   8.0
-| Electric installations   42   112   164   222
-| Repair shops: a) For capital repairs   72   133   208   302
-| b) For medium repairs   75   160   215   476
-| c) For running repairs   205   310   578   1,166
-| Motor lorries thousands)   2.1   3.7   6.2   10.9
-| Passenger motor-cars units)   118   385   625   1,890
+|  ¦ 1930 ¦ 1931 ¦ 1932 ¦ 1933
+| Harvester combines (thousands) ¦ 1.7 ¦ 6.3 ¦ 11.9 ¦ 13.5
+| Internal combustion and steam engines thousands) ¦ 0.3 ¦ 0.7 ¦ 1.2 ¦ 2.5
+| Complex and semi- complex threshers (thousands) ¦ 1.4 ¦ 4.2 ¦ 7.1 ¦ 8.0
+| Electric installations ¦ 42 ¦ 112 ¦ 164 ¦ 222
+| Repair shops: a) For capital repairs ¦ 72 ¦ 133 ¦ 208 ¦ 302
+| b) For medium repairs ¦ 75 ¦ 160 ¦ 215 ¦ 476
+| c) For running repairs ¦ 205 ¦ 310 ¦ 578 ¦ 1,166
+| Motor lorries thousands) ¦ 2.1 ¦ 3.7 ¦ 6.2 ¦ 10.9
+| Passenger motor-cars units) ¦ 118 ¦ 385 ¦ 625 ¦ 1,890
 
 I do not think that these figures require any explanation.
 

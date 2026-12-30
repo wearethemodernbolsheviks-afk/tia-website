@@ -2262,12 +2262,12 @@ The price which equals the cost of production of a commodity plus the average pr
 
 But the commodities are realised at an averaged-out, uniform price of production. The process of formation of an average rate of profit and price of production may be depicted in the form of the following table:
 
-| Branches of production   Constant capital   Variable capital   Surplus- value   Value of commodities   Average rate of profit (%)   Price of production of commodities   Variation of price of production from value
-| Leatherworking   70   30   30   130   30   120   -10
-| Textile
-| 80   20   20   120   20   120   Equal
-| Engineering   90   10   10   110   10   120   +10
-| Total   240   60   60   360   20   360
+| Branches of production | Constant capital | Variable capital | Surplus- value | Value of commodities | Average rate of profit (%) | Price of production of commodities | Variation of price of production from value
+| Leatherworking | 70 | 30 | 30 | 130 | 30 | 120 | -10
+| Textile |  |  |  |  |  |  | 
+|  | 80 | 20 | 20 | 120 | 20 | 120 | Equal
+| Engineering | 90 | 10 | 10 | 110 | 10 | 120 | +10
+| Total | 240 | 60 | 60 | 360 | 20 | 360 | 
 
 The commodities produced in each of the three branches are sold at 120 units (millions of dollars, say). Yet the value of the commodities in the leatherworking branch is 130 units, in the, textile branch 120 and in the engineering branch 110. In contrast to what happens under simple commodity production, under capitalism commodities are sold not at prices which correspond to their value but at prices which correspond to their prices of production.
 
@@ -2645,11 +2645,11 @@ Differential rent I is connected with the difference in the fertility of the soi
 
 From a more fertile piece a higher yield can be obtained with the same outlay of capital. Let us take for example three pieces which are identical in size but different in fertility.
 
-| Individual price of production   General price of production   Differential rent I In dollars
-| Pieces of land   Outlay of capital dollars   Average profit in dollars   Production in centres   Of all production in dollars   Of one centner in dollars   Of one centner in dollars   Of all production in dollars
-| I   100   20   4   120   30   30   120   0
-| II   100   20   5   120   24   30   150   30
-| III   100   20   6   120   20   30   180   60
+|  |  |  |  | Individual price of production |  | General price of production |  | Differential rent I In dollars
+| Pieces of land | Outlay of capital dollars | Average profit in dollars | Production in centres | Of all production in dollars | Of one centner in dollars | Of one centner in dollars | Of all production in dollars | 
+| I | 100 | 20 | 4 | 120 | 30 | 30 | 120 | 0
+| II | 100 | 20 | 5 | 120 | 24 | 30 | 150 | 30
+| III | 100 | 20 | 6 | 120 | 20 | 30 | 180 | 60
 
 The leaseholder of each of these pieces lays out 100 dollars on hire of workers, purchase of seed, machinery, implements, upkeep of cattle, and other expenses. The average profit is 20 per cent. Labour applied to these pieces of varying fertility gives a yield of 4 centners from the first plot, 5 from the second and 6 from the third.
 

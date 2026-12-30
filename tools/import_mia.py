@@ -11,7 +11,7 @@ from urllib.parse import urljoin, urldefrag
 from bs4 import BeautifulSoup, NavigableString
 
 ROOT = Path(__file__).resolve().parent.parent; sys.path.insert(0, str(ROOT / 'tools'))
-from import_left import caps, clean, save, MONTH, OK, inline, STALIN, MAO, NAMES
+from import_left import grid, caps, clean, save, MONTH, OK, inline, STALIN, MAO, NAMES
 B = 'https://www.marxists.org/'; SRC = None; MONS = '|'.join(m[:3] for m in MONTH); norm = lambda t: re.sub(r'\W', '', t.lower())
 SMALL = set('a an and as at but by for from in into nor of on or the to under upon with without'.split())
 KEEP = re.compile(r"^(U\.?S\.?S\.?R|C\.?P\.?S\.?U|C\.?C|R\.?S\.?|S\.?D|R\.?C\.?P|C\.?P|R\.?S\.?F|G\.?P\.?U|E\.?C|I{1,3}|IV|VI{0,3}|IX|XI{0,3}|XIV|XVI{0,3}|XV|XIX|XX|NEP|TASS|MTS)\b")
@@ -71,6 +71,7 @@ def blocks(html, title, sub=False, skip=()):
         if el.name == 'table':
             rows = ['   '.join(filter(None, (clean(c.get_text(' ')) for c in r.find_all(['td', 'th'])))) for r in el.find_all('tr')]; rows = [r for r in rows if r.strip()]
             if len(rows) == 1 and len(rows[0]) > 140: out.append(rows[0])
+            elif rows and (g := grid(el)): out.append(g)
             elif rows: out.append('\n'.join('| ' + r for r in rows))
             continue
         t = clean(inline(el))

@@ -538,6 +538,7 @@ def inline(s, lang):
 def plain(s, lang):
     s = re.sub(r'\[\[IMG:[^\]]*\]\]', ' ', s)
     s = re.sub(r'\{\{([^|{}]{1,12})\|([^|{}]{1,12})\}\}', r'{\1/\2}', s)
+    s = re.sub(r'(?:^|(?<=\n))[<^](?= ¦)|¦(?: [<^](?= ¦|\n|$))?', ' ', s)                 # the marks between the cells of a table
     s = re.sub(r'(?<![\w])_(?=\S)(.+?)(?<=\S)_(?![\w])', r'\1', s, flags=re.S)
     s = s.replace('--', '—' if lang == 'en' else '–')
     return re.sub(r'\s+', ' ', s).strip()
@@ -699,6 +700,25 @@ def link_notes(items, lang):
     return notes, refs, back
 
 
+def table_html(body):
+    """Rows of cells apart by ¦ (import_left.grid), with < and ^ where a cell runs across or down."""
+    rows = [[c.strip() for c in r.split('¦')] for r in body.replace('&lt;', '\x01').split('\n')]; out = ''; n = max(map(len, rows)); rows = [r + [''] * (n - len(r)) for r in rows]
+    num = lambda t: bool(re.fullmatch(r'[\d\s.,:%+*()/½¼¾⅓⅔°"”–—−-]+', re.sub(r'<sup.*?</sup>|<[^>]+>', '', t)))
+    first = next((i for i, r in enumerate(rows) if any(num(t) and re.search(r'\d', t) and not re.fullmatch(r'\(?1[5-9]\d\d([-–/]\d+)?\.?\)?', t) for t in r[1:])), 0)
+    for i, r in enumerate(rows):
+        o = ''
+        for j, t in enumerate(r):
+            if t in ('\x01', '^'): continue
+            w = 1
+            while j + w < n and r[j + w] == '\x01': w += 1
+            h = 1
+            while i + h < len(rows) and rows[i + h][j] == '^': h += 1
+            tag = 'th' if i < first else 'td'; at = (f' colspan="{w}"' if w > 1 else '') + (f' rowspan="{h}"' if h > 1 else '') + (' class="n"' if tag == 'td' and num(t) and t else '')
+            o += f'<{tag}{at}>{t.replace(chr(1), "&lt;")}</{tag}>'
+        out += f'<tr>{o}</tr>'
+    return f'<table>{out}</table>'
+
+
 def render_text(items, lang):
     parts, toc, index = [], [], []
     notes, refs, back = link_notes(items, lang)
@@ -775,7 +795,10 @@ def render_text(items, lang):
                     # the note's own number links back to the place in the text that cites it
                     body = re.sub(r'^\[(\d{1,3})\]', lambda m: f'<a class="fb" href="#{back[i]}" title="Back to the text">[{m.group(1)}]</a>', body, count=1)
             c = f' class="{cls}"' if cls else ''
-            parts.append(f'<p id="{pid}"{c}>{body}</p>')
+            if k in ('lines', 'qlines') and '¦' in v:
+                parts.append(f'<div id="{pid}" class="tb">{table_html(body)}</div>')
+            else:
+                parts.append(f'<p id="{pid}"{c}>{body}</p>')
             index.append([n, plain(v, lang)])
     return '\n'.join(parts), toc, index, parts
 
@@ -1085,6 +1108,7 @@ def build_reader(a, w, byslug, others):
         rights_txt(w), '-' * 60])) + '\n\n'
     txt = re.sub(r'\[\[IMG:[^|\]]*\|?([^\]]*)\]\]', lambda m: f'[{m.group(1) or "Picture"}: see the web page]', text)
     txt = re.sub(r'\{\{([^|{}]{1,12})\|([^|{}]{1,12})\}\}', r'{\1/\2}', txt)
+    txt = re.sub(r'(?m)^\| .*¦.*$', lambda m: re.sub(r' ¦ ', ' | ', re.sub(r'(?<=[|¦] )[<^](?= ¦|$)', '', m[0])), txt)
     (folder / f'{w["slug"]}.txt').write_text(txt_head + txt.strip() + '\n', encoding='utf-8')
     imgs = CONTENT / 'texts' / 'img' / w['id']
     if imgs.is_dir():
