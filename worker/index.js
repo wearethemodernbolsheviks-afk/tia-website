@@ -9,12 +9,13 @@
 
 import { cybRoute, Cybersyn } from './cybersyn.js';
 import { roomRoute, RoomLane } from './rooms.js';
+import { meetRoute, Meet } from './meet.js';
 import { modelRoute } from './model.js';
 import { massRoute, Mass, MassMedia } from './mass.js';
 // written by tools/build_archive.py; if a deploy ever runs without the built archive, this import fails,
 // the deploy is refused and the site stays as it was
 import { BUILT } from '../archive/_build.js';
-export { Cybersyn, RoomLane, Mass, MassMedia };
+export { Cybersyn, RoomLane, Mass, MassMedia, Meet };
 
 const PUB = 'https://technicalinvariance.substack.com';
 
@@ -25,6 +26,7 @@ export default {
     if (url.pathname.startsWith('/api/cyb/')) return cybRoute(request, env, url);
     if (url.pathname.startsWith('/api/room/')) return roomRoute(request, env, url);
     if (url.pathname.startsWith('/api/mass/')) return massRoute(request, env, url);
+    if (url.pathname === '/api/meet') return meetRoute(request, env);
     if (url.pathname.startsWith('/api/model/')) return modelRoute(request, url);
     if (url.pathname === '/api/orbits') return orbits();
     if (url.pathname === '/api/hit') return hit(request, env, ctx);

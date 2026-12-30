@@ -1,0 +1,47 @@
+import { bust } from '../../play/src/bust.js';
+// The archive as a piece of cloth. Every upright thread is a text, oldest on the left. Every thread across is somebody who carries it, and it
+// only passes over the texts they really have, so where nobody has a text the warp hangs bare. The site is the red thread.
+// The head is woven in, the way a jacquard loom does it: where the picture is light the thread across lies on top, where it's dark the warp does.
+// So it can only be seen as long as somebody holds the texts it's made of.
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, DYE = ['#2F4B8F', '#C98A14', '#5B3A26', '#3E6B4B', '#A8446A', '#6E5C9E', '#1F6F78', '#8A6B1E'];
+export const dye = (c) => DYE[c % DYE.length], RED = '#D3141C', INK = '#17110C', PAPER = '#E6DCC6';
+export class Cloth {
+  constructor(el, info) { this.el = el; this.g = el.getContext('2d'); this.info = info; this.rows = 96; this.cut = 0; this.fall = []; this.t = 0; this.mx = -1; this.my = -1; this.ppx = 0; this.hover = -1; this.fit(); addEventListener('resize', () => this.fit());
+    el.addEventListener('pointermove', (e) => { const b = el.getBoundingClientRect(); this.ppx = e.clientX - b.left - this.mx; this.mx = e.clientX - b.left; this.my = e.clientY - b.top; }); el.addEventListener('pointerleave', () => { this.mx = -1; this.hover = -1; });
+    let last = 0; const go = (now) => { if (document.hidden) { requestAnimationFrame(go); return; } if (now - last > 30) { last = now; this.step(); this.draw(); } if (!calm || this.t < 3) requestAnimationFrame(go); else setTimeout(() => requestAnimationFrame(go), 600); }; requestAnimationFrame(go); }
+  fit() { const b = this.el.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); this.W = b.width; this.H = b.height; this.d = d; this.el.width = b.width * d; this.el.height = b.height * d; this.small = b.width < 760; this.rows = this.small ? 84 : 132; this.nx = this.small ? 26 : 44; this.ny = this.small ? 26 : 34;
+    /* the net underneath: points held along the beam, the rest hanging */
+    this.x0 = this.small ? b.width * .06 : b.width * .36; this.x1 = this.small ? b.width * .94 : b.width * .985; this.y0 = this.small ? 92 : 84; this.y1 = b.height * (this.small ? .46 : .97); const P = this.P = []; for (let j = 0; j <= this.ny; j++) for (let i = 0; i <= this.nx; i++) { const x = this.x0 + (this.x1 - this.x0) * i / this.nx, y = this.y0 + (this.y1 - this.y0) * j / this.ny; P.push([x, y, x, y, x, y]); } this.n = 0; }
+  step() {
+    this.t += .032; const { P, nx, ny, t } = this, w = nx + 1, dx = (this.x1 - this.x0) / nx, dy = (this.y1 - this.y0) / ny; if (calm && this.t > .2) return; const loose = this.cut ? 1.9 : 1;
+    for (let j = 1; j <= ny; j++) for (let i = 0; i <= nx; i++) { const p = P[j * w + i], v = j / ny, vx = (p[0] - p[2]) * .965, vy = (p[1] - p[3]) * .965; p[2] = p[0]; p[3] = p[1]; const wind = Math.sin(t * .7 + i * .16 + j * .07) * Math.sin(t * .31 + j * .11) * .16 * v * loose + Math.sin(t * 1.9 + i * .5) * .03 * v; let px = 0, py = 0; if (this.mx >= 0) { const ax = p[0] - this.mx, ay = p[1] - this.my, q = Math.exp(-(ax * ax + ay * ay) / 5200); px = Math.max(-9, Math.min(9, this.ppx)) * q * .32; } p[0] += vx + wind + px + (p[4] - p[0]) * .0035; p[1] += vy + .05 + py + (p[5] - p[1]) * .003; }
+    this.ppx *= .8;
+    for (let k = 0; k < 3; k++) for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) { const a = P[j * w + i]; if (i < nx) this.pull(a, P[j * w + i + 1], dx, j === 0, j === 0); if (j < ny) this.pull(a, P[(j + 1) * w + i], dy, j === 0, false); }
+    for (const f of this.fall) { f.v += .35; f.y += f.v; f.a += f.w; f.x += f.u; } this.fall = this.fall.filter((f) => f.y < this.H + 80);
+  }
+  pull(a, b, L, fa, fb) { const x = b[0] - a[0], y = b[1] - a[1], d = Math.hypot(x, y) || 1, k = (d - L) / d * .5; if (!fa) { a[0] += x * k * (fb ? 2 : 1); a[1] += y * k * (fb ? 2 : 1); } if (!fb) { b[0] -= x * k * (fa ? 2 : 1); b[1] -= y * k * (fa ? 2 : 1); } }
+  at(u, v) { const { P, nx, ny } = this, w = nx + 1, x = Math.min(nx - 1e-6, Math.max(0, u * nx)), y = Math.min(ny - 1e-6, Math.max(0, v * ny)), i = x | 0, j = y | 0, a = x - i, b = y - j, p = P[j * w + i], q = P[j * w + i + 1], r = P[(j + 1) * w + i], s = P[(j + 1) * w + i + 1]; return [(p[0] * (1 - a) + q[0] * a) * (1 - b) + (r[0] * (1 - a) + s[0] * a) * b, (p[1] * (1 - a) + q[1] * a) * (1 - b) + (r[1] * (1 - a) + s[1] * a) * b]; }
+  /* the picture as over and under, for this many threads */
+  card(cols, rows) { const k = cols + 'x' + rows; if (this.ck === k) return this.cd; this.ck = k; const as = (this.x1 - this.x0) / (this.y1 - this.y0), h = 260, w = Math.round(h * as), b = bust(w, h, { yaw: -.42, pitch: .16, light: [-.15, .62, .62], zoom: 1.06, cy: -.3 }), d = b.getContext('2d').getImageData(0, 0, w, h).data, B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5], o = new Uint8Array(cols * rows); for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { let v = 0, a = 0, n = 0; for (let y = Math.floor(r / rows * h); y < (r + 1) / rows * h; y++) for (let x = Math.floor(c / cols * w); x < (c + 1) / cols * w; x++) { const i = (y * w + x) * 4; v += d[i]; a += d[i + 3]; n++; } v /= n * 255; a /= n * 255; const l = a > .5 ? .14 + v ** 1.15 : .06; o[r * cols + c] = l > (B[(r % 4) * 4 + c % 4] + .5) / 16 ? 1 : 0; } return (this.cd = o); }
+  /* who the thread in row r belongs to: the site and everybody who carries take turns down the cloth */
+  owner(r) { const o = this.O; return o.length ? o[r % o.length] : null; }
+  snip() { if (this.cut) { this.cut = 0; return; } const n = this.info().n; for (let r = 0; r < this.rows; r++) { const o = this.owner(r); if (!o || !o.site) continue; for (let k = 0; k < 7; k++) { if (Math.random() < .45) continue; const [x, y] = this.at((k + Math.random()) / 7, (r + .5) / this.rows); this.fall.push({ x, y, v: -1 - Math.random() * 2, u: (Math.random() - .5) * 1.6, a: Math.random() * 3, w: (Math.random() - .5) * .16, l: 26 + Math.random() * 70, c: Math.random() * 5 }); } } this.cut = 1; void n; }
+  draw() {
+    const { g, d } = this, I = this.info(), n = Math.max(1, I.n), rows = this.rows; this.n = n; this.O = I.who; g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, this.W, this.H); g.lineCap = 'butt';
+    const cols = this.small ? Math.min(n, 72) : n, of = (c) => Math.min(n - 1, Math.floor((c + .5) / cols * n)), tw = (this.x1 - this.x0) / cols, th = (this.y1 - this.y0) / rows, live = (r) => { const o = this.owner(r); return o && !(o.site && this.cut) ? o : null; };
+    /* the beam */
+    g.fillStyle = INK; g.fillRect(this.x0 - 14, this.y0 - 9, this.x1 - this.x0 + 28, 7); 
+    /* warp. A text nobody holds is a thinner, slacker thread */
+    const pts = []; for (let r = 0; r <= rows; r += 2) { const row = []; for (let c = 0; c < cols; c++) row.push(this.at((c + .5) / cols, r / rows)); pts.push(row); }
+    for (let c = 0; c < cols; c++) { const k = of(c); let held = 0; for (const o of this.O) if (!(o.site && this.cut) && o.has(k)) held++; g.strokeStyle = INK; g.globalAlpha = held ? .9 : .5; g.lineWidth = held ? Math.max(1, tw * .34) : .7; g.beginPath(); const sl = held ? 0 : 1; pts.forEach((row, r) => { const p = row[c], x = p[0] + (sl ? Math.sin(r * .5 + c * 2.1 + this.t * 1.4) * tw * .55 : 0); r ? g.lineTo(x, p[1]) : g.moveTo(x, p[1]); }); g.stroke(); } g.globalAlpha = 1;
+    /* weft */
+    const K = this.card(cols, rows); g.lineWidth = Math.max(1.2, th * .84); for (let r = 0; r < rows; r++) { const o = live(r); if (!o) continue; g.strokeStyle = o.colour; const v = (r + .5) / rows; g.beginPath(); for (let c = 0; c < cols; c++) { if (!K[r * cols + c] || !o.has(of(c))) continue; let e = c; while (e + 1 < cols && K[r * cols + e + 1] && o.has(of(e + 1)) && e - c < 5) e++; const L = K[r * cols + c - 1] && c ? 0 : .06, R = .06; for (let q = c; q <= e; q++) { const a = this.at((q + (q === c ? L : 0)) / cols, v); q === c ? g.moveTo(...a) : g.lineTo(...a); } g.lineTo(...this.at((e + 1 - R) / cols, v)); c = e; } g.stroke();
+      g.globalAlpha = .3; g.lineWidth = Math.max(.8, th * .34); g.beginPath(); for (let c = 0; c < cols; c++) if (!K[r * cols + c] && o.has(of(c))) { const a = this.at((c - .02) / cols, v), b = this.at((c + .3) / cols, v), d2 = this.at((c + .7) / cols, v), f = this.at((c + 1.02) / cols, v); g.moveTo(...a); g.lineTo(...b); g.moveTo(...d2); g.lineTo(...f); } g.stroke(); g.globalAlpha = 1; g.lineWidth = Math.max(1.2, th * .84); }
+    /* loose ends */
+    g.strokeStyle = INK; g.lineWidth = 1; g.beginPath(); for (let c = 0; c < cols; c++) { const p = this.at((c + .5) / cols, 1); g.moveTo(...p); g.quadraticCurveTo(p[0] + Math.sin(this.t + c) * 3, p[1] + 9, p[0] + Math.sin(c * 7.3) * 5, p[1] + 13 + (c * 37 % 11)); } g.stroke();
+    /* the threads that fell when the site was cut */
+    g.strokeStyle = RED; g.lineWidth = Math.max(1.2, th * .7); for (const f of this.fall) { g.beginPath(); const x = Math.cos(f.a) * f.l / 2, y = Math.sin(f.a) * f.l / 2; g.moveTo(f.x - x, f.y - y); g.quadraticCurveTo(f.x + Math.sin(f.c + f.a * 3) * 14, f.y + 10, f.x + x, f.y + y); g.stroke(); }
+    /* the text under the pointer */
+    this.hover = -1; if (this.mx >= this.x0 && this.mx <= this.x1 && this.my > this.y0 && this.my < this.y1 + 20) { const c = Math.max(0, Math.min(cols - 1, Math.floor((this.mx - this.x0) / tw))); this.hover = of(c); g.strokeStyle = INK; g.lineWidth = Math.max(3, tw * .8); g.beginPath(); pts.forEach((row, r) => (r ? g.lineTo(...row[c]) : g.moveTo(...row[c]))); g.stroke(); }
+  }
+}

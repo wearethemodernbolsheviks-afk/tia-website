@@ -1,0 +1,1 @@
+{ "name": "tia-carry", "private": true, "type": "module", "scripts": { "build": "node build.mjs" }, "dependencies": { "@noble/ed25519": "3.3.0", "@trystero-p2p/nostr": "0.27.0" }, "devDependencies": { "esbuild": "^0.25.0" } }
