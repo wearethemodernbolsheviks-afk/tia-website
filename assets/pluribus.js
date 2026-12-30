@@ -3,12 +3,13 @@
       ranks every passage for each of them with BM25, and the lists are merged;
    2. read: the best seven passages, numbered, go to the model, which may use nothing else and must say which it used;
    3. check: every quotation in the answer is looked for, word for word, in what it read. One that isn't there is struck out.
-   The model is Qwen3 on this device's graphics chip (WebLLM), one already running on this computer (anything that speaks the
+   The model is Qwen3 in the page itself (wllama, which is llama.cpp built for browsers), on the graphics chip if the browser lets it
+   and on the processor if not; or one already running on this computer (anything that speaks the
    OpenAI chat API), or none, and then the passages alone are shown. */
 (() => {
   'use strict';
   const root = document.querySelector('[data-pluribus]'); if (!root) return;
-  const D = '/librarian/data/', WEBLLM = 'https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.85/+esm', READ = 7, SHOW = 14;
+  const D = '/librarian/data/', ENGINE = '/assets/pluribus/', FILES = location.origin + '/api/model/', SHOW = 14;
   const $ = (s, r) => (r || root).querySelector(s), $$ = (s, r) => [...(r || root).querySelectorAll(s)];
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const num = (n) => n.toLocaleString('en'), many = (n, a, b) => num(n) + ' ' + (n === 1 ? a : b);
@@ -96,19 +97,42 @@
   function light(o) { Object.assign(lit, o); paint(); const on = new Set([...lit.read, ...lit.cited].map((ci) => workOf(ci).a.i)); root.classList.toggle('pl-lit', on.size > 0); rays = null; kick(); }
 
   /* ---------- the models ---------- */
-  const QWEN = [['Qwen3-0.6B-q4f16_1-MLC', 'Small', '0.4 GB', 'Phones and older laptops. Quick, and careless with detail.'], ['Qwen3-1.7B-q4f16_1-MLC', 'Medium', '1 GB', 'Most laptops. Fine for short answers.'], ['Qwen3-4B-q4f16_1-MLC', 'Large', '2.3 GB', 'Laptops with a decent graphics chip. It reads a good deal better.'], ['Qwen3-8B-q4f16_1-MLC', 'Largest', '4.7 GB', 'Desktops and gaming laptops.']];
+  const QWEN = [['Qwen3-0.6B-Q4_K_M.gguf', 'Small', '0.4 GB', 'Runs nearly anywhere, phones included. Quick, and careless with detail.'], ['Qwen3-1.7B-Q4_K_M.gguf', 'Medium', '1.1 GB', 'Most laptops. Fine for short answers.'], ['Qwen3-4B-Q4_K_M.gguf', 'Large', '2.5 GB', 'Laptops with a decent graphics chip. It reads a good deal better.'], ['Qwen3-8B-Q4_K_M.gguf', 'Largest', '5 GB', 'Desktops and gaming laptops.']];
   let gpu = !!navigator.gpu, engine = null, engineId = '', lib = null, thread = [], halt = null;
-  const val = (n) => { const r = $(`input[name="${n}"]:checked`); return r ? r.value : ''; }, mode = () => val('pl-mode') || 'search', way = () => val('pl-way') || 'answer', qwen = () => QWEN.find((m) => m[0] === val('pl-qwen')) || QWEN[1];
+  const val = (n) => { const r = $(`input[name="${n}"]:checked`); return r ? r.value : ''; }, mode = () => val('pl-mode') || 'search', way = () => val('pl-way') || 'answer', qwen = () => QWEN.find((m) => m[0] === val('pl-qwen')) || QWEN[0];
+  /* what it can read at once: on the processor every word it reads costs time, so it gets fewer passages and writes less */
+  const lim = () => (mode() === 'qwen' && !gpu ? { read: 4, w: 100, ctx: 2560, out: 260, long: 380 } : { read: 7, w: 180, ctx: 4096, out: 560, long: 750 });
   const say = (t, bad) => { const s = $('[data-status]'); s.textContent = t; s.classList.toggle('bad', !!bad); };
   const bar = (n) => { $('[data-bar]').style.width = n + '%'; };
+  const wasm = () => { try { return typeof WebAssembly === 'object' && typeof WebAssembly.instantiate === 'function'; } catch (e) { return false; } }, quiet = { debug() {}, log() {}, warn() {}, error: (...a) => console.warn('Pluribus:', ...a) };
+  const engineLib = async () => { if (!lib) { lib = await import(ENGINE + 'wllama.js').catch(() => { throw new Error('The engine didn’t load. Check the connection and ask again.'); }); Object.assign(lib.DOWNLOAD_CONFIG, { partSize: 32 << 20, savePrefixEvery: 32 << 20 }); } return lib; };   // small steps, so a broken download loses little
+  const abs = (f) => new URL(ENGINE + f, location.href).href, off = async () => { const e = engine; engine = null; engineId = ''; if (e) await e.exit().catch(() => {}); }, net = (t) => /fetch|network|http|status|\b(50\d|40\d)\b/i.test(t);
+  /* our own address first, and Hugging Face itself if that fails. Whichever one worked is remembered, because the saved file goes by its address */
+  const sources = (m) => { const a = [FILES + m[0], 'https://huggingface.co/unsloth/' + m[0].replace('-Q4_K_M.gguf', '-GGUF') + '/resolve/main/' + m[0]], k = (keep.get().from || {})[m[0]]; return k ? [k, ...a.filter((x) => x !== k)] : a; };
+  async function start(m, ngl) { let bad; for (const u of sources(m)) { try { const w = await startFrom(u, m, ngl); keep.set({ from: { ...(keep.get().from || {}), [m[0]]: u } }); return w; } catch (e) { if (halt.signal.aborted || !net(String((e && e.message) || e))) throw e; bad = bad || e; } } throw bad; }
+  async function startFrom(u, m, ngl) {
+    const L = await engineLib(), w = new L.Wllama({ default: abs('wllama.wasm') }, { logger: quiet, allowOffline: true }); w.setCompat({ wasm: abs('compat.wasm') });
+    try { await w.loadModelFromUrl(u, { retries: 4, n_ctx: lim().ctx, n_parallel: 1, n_batch: ngl ? 1024 : 128, n_ubatch: ngl ? 512 : 128, n_gpu_layers: ngl, signal: halt.signal, progressCallback: ({ loaded, total }) => { const n = Math.floor(loaded / total * 100); bar(n); say(n < 100 ? `Downloading Qwen3, ${n}% of ${m[2]}. Only this once.` : 'Starting it up…'); } }); return w; } catch (e) { await w.exit().catch(() => {}); throw e; }
+  }
   async function load(m) {
-    if (engine && engineId === m[0]) return engine; say('Fetching the engine…'); lib = lib || await import(WEBLLM); let id = m[0]; const list = lib.prebuiltAppConfig.model_list.map((x) => x.model_id);
-    if (!list.includes(id)) { const alt = list.find((x) => x.startsWith('Qwen3-' + id.split('-')[1])); if (!alt) throw new Error('This version of the engine hasn’t got that size. Try another.'); id = alt; }
-    if (engine) await engine.unload(); engine = null; engine = await lib.CreateMLCEngine(id, { initProgressCallback: (p) => { const n = Math.round((p.progress || 0) * 100); bar(n); say(n < 100 ? `Loading Qwen3, ${n}%. It’s only downloaded once.` : 'Starting it up…'); } });
+    if (engine && engineId === m[0]) return engine; say('Starting the engine…'); await off(); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+    try { engine = await start(m, gpu ? 99999 : 0); } catch (e) {
+      if (halt.signal.aborted) throw new Error('Stopped.'); if (!gpu || net(String(e && e.message))) throw plainly(e);
+      console.warn('Pluribus: the graphics chip refused it, so it goes to the processor.', e); noGPU(); say('Trying it on the processor…'); try { engine = await start(m, 0); } catch (x) { throw plainly(x); }
+    }
     engineId = m[0]; bar(0); keep.set({ got: [...new Set([...(keep.get().got || []), m[0]])] }); return engine;
   }
+  function plainly(e) { const t = String((e && e.message) || e); console.warn('Pluribus:', e); if (/quota|space/i.test(t)) return new Error('There isn’t room for it on this device. Free some space, or take a smaller size.'); if (net(t)) return new Error('The download broke off. Ask again and it carries on from where it stopped.'); if (/memory|alloc|oom|abort/i.test(t)) return new Error('That size doesn’t fit in this browser’s memory. Take a smaller one.'); return new Error('The model wouldn’t start here (' + t.slice(0, 120) + '). Try a smaller size, or another browser.'); }
   async function ask(msgs, max, onText) {
-    if (mode() === 'qwen') { const e = await load(qwen()); let out = ''; for await (const c of await e.chat.completions.create({ messages: msgs, stream: true, temperature: .25, max_tokens: max, extra_body: { enable_thinking: false } })) { const d = c.choices[0] && c.choices[0].delta.content; if (d) { out += d; if (onText) onText(out); } if (halt.signal.aborted) { e.interruptGenerate(); } } return out; }
+    if (mode() === 'qwen') {
+      const e = await load(qwen()); let out = '', first = true; say(onText ? 'Reading…' : 'Working out what to look for…');
+      try {
+        for await (const c of await e.createChatCompletion({ messages: msgs, stream: true, temperature: .25, top_p: .9, max_tokens: max, penalty_repeat: 1.05, cache_prompt: true, return_progress: true, abortSignal: halt.signal, chat_template_kwargs: { enable_thinking: false } })) {
+          const g = c.prompt_progress; if (g && g.total && first && onText) { const n = Math.round(g.processed / g.total * 100); bar(n); say(`Reading, ${n}%`); }
+          const d = c.choices && c.choices[0] && c.choices[0].delta && c.choices[0].delta.content; if (d) { if (first) { first = false; bar(0); } out += d; if (onText) onText(out); }
+        }
+      } catch (x) { if (!halt.signal.aborted) { await off(); throw plainly(x); } } return out;
+    }
     const base = ($('[data-base]').value || 'http://localhost:11434').replace(/\/+$/, '').replace(/\/v1$/, ''), model = $('[data-model]').value || 'qwen3:8b'; let r;
     try { r = await fetch(base + '/v1/chat/completions', { method: 'POST', signal: halt.signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model, messages: msgs, stream: true, temperature: .25, max_tokens: max + 200 }) }); } catch (e) { if (halt.signal.aborted) return ''; throw new Error('Nothing answered at ' + base + '. Is the model running, and is it allowed to talk to this site? The steps are under “Which model answers”.'); }
     if (!r.ok) throw new Error('The model on this computer answered with an error, ' + r.status + '. Check its name.'); const rd = r.body.getReader(), dec = new TextDecoder(); let buf = '', out = '';
@@ -121,9 +145,9 @@
   }
   const SYS = 'You answer questions from an archive of political and philosophical texts. Use only the numbered passages you are given. After each claim put the number of the passage it comes from, like [1] or [2][4]. When you quote, copy the words exactly from a passage and put them in quotation marks. Never invent a quotation, a date or a title, and add nothing from outside the passages. Say which writer holds which view. Passages headed Marx and Engels may be by either of them, or a note by their editors. If the passages do not answer the question, say so plainly. ';
   function prompt(q, ps, cmp) {
-    const m = [{ role: 'system', content: SYS + (cmp ? 'Go through it writer by writer: what each one says about the question, in their own terms, then where they agree and where they differ. Do not judge between them. ' : 'Answer in four to eight sentences. ') + 'Write in the language of the question.' }], last = thread[thread.length - 1];
+    const m = [{ role: 'system', content: SYS + (cmp ? 'Go through it writer by writer: what each one says about the question, in their own terms, then where they agree and where they differ. Do not judge between them. ' : `Answer in ${lim().read < 7 ? 'three to five' : 'four to eight'} sentences. `) + 'Write in the language of the question.' }], last = thread[thread.length - 1];
     if (last && last.text) m.push({ role: 'user', content: last.q }, { role: 'assistant', content: last.text.replace(/\s*\[[\d,\s]+\]/g, '').slice(0, 700) });
-    m.push({ role: 'user', content: 'Passages:\n\n' + ps.map((p, i) => `[${i + 1}] ${p.w.author}, ${piece(p)}${p.w.title}${p.w.year ? ' (' + p.w.year + ')' : ''}:\n${p.t.split(/\s+/).slice(0, 180).join(' ')}`).join('\n\n') + '\n\nQuestion: ' + q + ' /no_think' }); return m;
+    m.push({ role: 'user', content: 'Passages:\n\n' + ps.map((p, i) => `[${i + 1}] ${p.w.author}, ${piece(p)}${p.w.title}${p.w.year ? ' (' + p.w.year + ')' : ''}:\n${p.t.split(/\s+/).slice(0, lim().w).join(' ')}`).join('\n\n') + '\n\nQuestion: ' + q + ' /no_think' }); return m;
   }
 
   /* ---------- checking the quotations ---------- */
@@ -142,20 +166,20 @@
   /* ---------- a question ---------- */
   const piece = (p) => (p.w.author === 'Marx and Engels' && p.h ? (p.h === p.h.toUpperCase() ? p.h.charAt(0) + p.h.slice(1).toLowerCase().replace(/\b(marx|engels|hegel|paris|german|germany|france|french|england|english|prussian?|russian?|america|europe|commune|ireland|irish|india|china|proudhon|ricardo|smith)\b/g, (x) => x[0].toUpperCase() + x.slice(1)).replace(/^[ivxlc]+(?=\.)/i, (x) => x.toUpperCase()).replace(/^((?:[IVXLC]+|\d+)\. )([a-z])/, (x, y, z) => y + z.toUpperCase()).replace(/^(Ch\. \d+: )([a-z])/, (x, y, z) => y + z.toUpperCase()) : p.h) + ', in ' : '');
   function source(p, i, qw) { const w = p.t.split(/\s+/), t = esc(w.slice(0, 75).join(' ') + (w.length > 75 ? ' …' : '')).replace(/[\p{L}']+/gu, (x) => (qw.has(x.toLowerCase()) ? '<mark>' + x + '</mark>' : x)); return `<li data-ci="${p.ci}"><a href="${esc(p.w.path)}#${esc(p.a)}"><span class="pl-n">${i}</span><span class="pl-by"><b>${esc(p.w.author)}</b> ${esc(piece(p) + p.w.title)}${p.w.year ? ', ' + esc(p.w.year) : ''}</span><span class="pl-x">${t}</span></a></li>`; }
-  function consent(box, m) { return new Promise((ok) => { const d = document.createElement('div'); d.className = 'pl-get'; d.innerHTML = `<p>The passages are below. To write an answer from them, your browser has to download the model first: ${m[2]}, once, from Hugging Face. After that it stays on this device.</p><div class="pl-row"><button type="button" class="pl-b on">Download ${m[2]} and answer</button><button type="button" class="pl-b">The passages are enough</button></div>`; const [y, n] = $$('button', d); y.onclick = () => { d.remove(); ok(true); }; n.onclick = () => { d.remove(); ok(false); }; box.append(d); }); }
+  function consent(box, m) { return new Promise((ok) => { const d = document.createElement('div'); d.className = 'pl-get'; d.innerHTML = `<p>The passages are below. To write an answer from them, your browser has to download the model first: ${m[2]}, once. After that it stays on this device.${gpu ? '' : ' This browser can’t use the graphics chip, so give it a minute or two for each answer.'}</p><div class="pl-row"><button type="button" class="pl-b on">Download ${m[2]} and answer</button><button type="button" class="pl-b">The passages are enough</button></div>`; const [y, n] = $$('button', d); y.onclick = () => { d.remove(); ok(true); }; n.onclick = () => { d.remove(); ok(false); }; box.append(d); }); }
   async function run() {
     const q = $('[data-q]').value.trim(); if (!q || busy) return; busy = true; halt = new AbortController(); root.classList.add('pl-busy'); $('[data-go]').textContent = 'Stop'; $('[data-q]').blur();
     const cmp = way() === 'compare', m = mode(), pick = $('[data-writer]').value, turn = document.createElement('article'); turn.className = 'pl-turn'; turn.innerHTML = `<h2>${esc(q)}</h2><p class="pl-trace"></p><div class="pl-ans" aria-live="polite"></div><div class="pl-src"></div>`;
     $('[data-thread]').prepend(turn); $('[data-thread]').hidden = false; const tr = $('.pl-trace', turn),  ans = $('.pl-ans', turn), src = $('.pl-src', turn), note = (t) => { const s = document.createElement('span'); s.textContent = t; tr.append(s); }, rec = { q, text: '' };
     try {
       await ready(); light({ found: [], read: [], cited: [] }); say(`Searching ${num(meta.n)} passages…`); const last = thread[thread.length - 1], full = last && (words(q).filter((w) => !stop.has(w)).length < 3 || /\b(he|she|it|they|them|that|this|his|her|their)\b/i.test(q)) ? last.q + ' ' + q : q, who = named(q), only = pick ? new Set([writers[+pick]]) : who.length && !(cmp && who.length < 2) ? new Set(who) : null;
-      let qs = [full], hit = await find(qs, full, only, cmp); const show = () => { const qw = new Set(words(qs.join(' ')).filter((w) => !stop.has(w) && w.length > 2)), a = m === 'search' ? hit.ps.length : READ; src.innerHTML = `<h3>${m === 'search' ? 'Passages, best first' : 'What it read'}</h3><ol>${hit.ps.slice(0, a).map((p, i) => source(p, i + 1, qw)).join('')}</ol>` + (hit.ps.length > a ? `<details><summary>${many(hit.ps.length - a, 'more passage', 'more passages')} it found and didn’t use</summary><ol>${hit.ps.slice(a).map((p, i) => source(p, a + i + 1, qw)).join('')}</ol></details>` : ''); light({ found: hit.found, read: hit.ps.slice(0, a).map((p) => p.ci), cited: [] }); };
+      let qs = [full], hit = await find(qs, full, only, cmp); const show = () => { const qw = new Set(words(qs.join(' ')).filter((w) => !stop.has(w) && w.length > 2)), a = m === 'search' ? hit.ps.length : lim().read; src.innerHTML = `<h3>${m === 'search' ? 'Passages, best first' : 'What it read'}</h3><ol>${hit.ps.slice(0, a).map((p, i) => source(p, i + 1, qw)).join('')}</ol>` + (hit.ps.length > a ? `<details><summary>${many(hit.ps.length - a, 'more passage', 'more passages')} it found and didn’t use</summary><ol>${hit.ps.slice(a).map((p, i) => source(p, a + i + 1, qw)).join('')}</ol></details>` : ''); light({ found: hit.found, read: hit.ps.slice(0, a).map((p) => p.ci), cited: [] }); };
       if (hit.ps.length) show(); const model = m === 'qwen' && !engine && !(keep.get().got || []).includes(qwen()[0]) && hit.ps.length ? (say('Found some. One thing first.'), await consent(ans, qwen())) : m !== 'search';
-      if (model) { say('Working out what to look for…'); const more = await plan(full).catch((e) => { if (e instanceof TypeError || halt.signal.aborted) return []; throw e; }); if (more.length) { note('Searched for: ' + more.join('; ')); qs = [full, ...more]; hit = await find(qs, full, only, cmp); } }
+      if (model && lim().read === 7) { say('Working out what to look for…'); const more = await plan(full).catch((e) => { if (e instanceof TypeError || halt.signal.aborted) return []; throw e; }); if (more.length) { note('Searched for: ' + more.join('; ')); qs = [full, ...more]; hit = await find(qs, full, only, cmp); } }
       if (!hit.ps.length) { ans.innerHTML = '<p>Nothing in the archive matches those words. Try others, or ask about a writer by name.</p>'; say(''); return; }
-      show(); const read = hit.ps.slice(0, READ); note(`Found ${many(hit.found.length, 'passage', 'passages')} by ${many(new Set(hit.found.map((c) => workOf(c).a.i)).size, 'writer', 'writers')}`);
+      show(); const read = hit.ps.slice(0, lim().read); note(`Found ${many(hit.found.length, 'passage', 'passages')} by ${many(new Set(hit.found.map((c) => workOf(c).a.i)).size, 'writer', 'writers')}`);
       if (only) note('Only ' + [...only].map((a) => a.name).join(' and ')); if (!model) { if (m !== 'search') $('h3', src).textContent = 'Passages, best first'; say(''); return; }
-      say('Reading…'); note('Read ' + read.length); let raw = 0; rec.text = bare(await ask(prompt(q, read, cmp), cmp ? 750 : 560, (t) => { if (raw) return; raw = requestAnimationFrame(() => { raw = 0; if (!rec.text) { say('Writing…'); ans.innerHTML = render(t, read).html; } }); }));
+      say('Reading…'); note('Read ' + read.length); let raw = 0; rec.text = bare(await ask(prompt(q, read, cmp), cmp ? lim().long : lim().out, (t) => { if (raw) return; raw = requestAnimationFrame(() => { raw = 0; if (!rec.text) { say('Writing…'); ans.innerHTML = render(t, read).html; } }); }));
       if (!rec.text) { ans.innerHTML = halt.signal.aborted ? '<p>Stopped.</p>' : '<p>The model had nothing to say. Ask it again, or try a bigger one.</p>'; return; }
       const r = render(rec.text, read, true), all = r.ok + r.bad; ans.innerHTML = r.html; light({ cited: r.used }); $$('li', src).forEach((l) => l.classList.toggle('used', r.used.includes(+l.dataset.ci)));
       note(all ? (r.bad ? `Checked ${many(all, 'quotation', 'quotations')}, and ${r.bad} of them ${r.bad === 1 ? 'isn’t' : 'aren’t'} in the text` : all === 1 ? 'Checked 1 quotation, and it’s in the text' : `Checked ${all} quotations, and they’re all in the text`) : 'It didn’t quote anybody'); if (!r.used.length) note('It didn’t say where it got this, so don’t rely on it');
@@ -166,17 +190,21 @@
   function copy(q, ans, read, used) { const c = ans.cloneNode(true); $$('.pl-row', c).forEach((x) => x.remove()); $$('.pl-c', c).forEach((x) => { x.textContent = ' [' + x.textContent + ']'; }); $$('q', c).forEach((x) => { x.textContent = x.className === 'bad' ? '[words that aren’t in the text, removed]' : '“' + x.textContent + '”'; }); return q + '\n\n' + $$('p', c).map((p) => p.textContent.trim()).join('\n\n') + '\n\n' + read.map((p, i) => (used.includes(p.ci) ? `[${i + 1}] ${p.w.author}, ${p.w.title}${p.w.year ? ', ' + p.w.year : ''}: ${location.origin}${p.w.path}#${p.a}\n` : '')).join('') + '\nWritten by a small AI model from these passages. Check it before you use it.'; }
 
   /* ---------- the page ---------- */
-  $('[data-qwen]').innerHTML = QWEN.map((m, i) => `<label><input type="radio" name="pl-qwen" value="${m[0]}"${i === 1 ? ' checked' : ''}><span><b>${m[1]}, ${m[2]}</b><small>${m[3]}</small></span></label>`).join('');
-  const sync = () => { root.dataset.mode = mode(); keep.set({ mode: gpu ? mode() : undefined, way: way(), base: $('[data-base]').value, model: $('[data-model]').value, qwen: val('pl-qwen') }); };
+  $('[data-qwen]').innerHTML = QWEN.map((m, i) => `<label><input type="radio" name="pl-qwen" value="${m[0]}"${i === 0 ? ' checked' : ''}><span><b>${m[1]}, ${m[2]}</b><small>${m[3]}</small></span></label>`).join('');
+  const sync = () => { root.dataset.mode = mode(); keep.set({ mode: mode(), way: way(), base: $('[data-base]').value, model: $('[data-model]').value, qwen: val('pl-qwen') }); };
   const tick = (n, v) => { const e = $(`input[name="${n}"][value="${v}"]`); if (e && !e.disabled) e.checked = true; };
   const was = keep.get(); for (const k of ['mode', 'way', 'qwen']) if (was[k]) tick('pl-' + k, was[k]); if (was.base) $('[data-base]').value = was.base; if (was.model) $('[data-model]').value = was.model;
-  const noGPU = () => { gpu = false; $('[data-nogpu]').hidden = false; const r = $('input[value="qwen"]'); r.disabled = true; if (r.checked) tick('pl-mode', 'search'); root.dataset.mode = mode(); };
-  const can = (async () => { try { if (!navigator.gpu || !await navigator.gpu.requestAdapter()) noGPU(); } catch (e) { noGPU(); } })();   // a browser can have the interface and no chip behind it
+  function noGPU() { gpu = false; $('[data-nogpu]').hidden = false; }
+  const can = (async () => {                                       // a browser can have the interface and no chip behind it
+    try { if (!navigator.gpu || !await navigator.gpu.requestAdapter()) noGPU(); } catch (e) { noGPU(); }
+    if (!wasm()) { $('[data-nogpu]').textContent = 'This browser can’t run a model at all, so you’ll get the passages.'; const r = $('input[value="qwen"]'); r.disabled = true; if (r.checked) tick('pl-mode', 'search'); }
+    if (!QWEN.some((m) => m[0] === was.qwen) && gpu && !matchMedia('(pointer: coarse)').matches) tick('pl-qwen', QWEN[1][0]); root.dataset.mode = mode();
+  })();
   root.addEventListener('change', sync); root.dataset.mode = mode();
   $('[data-form]').addEventListener('submit', (e) => { e.preventDefault(); if (busy) { halt.abort(); say('Stopping…'); return; } can.then(run); });
   $$('[data-try]').forEach((b) => b.addEventListener('click', () => { if (busy) return; $('[data-q]').value = b.textContent; tick('pl-way', b.dataset.try || 'answer'); can.then(run); }));
   $('[data-again]').addEventListener('click', () => { if (busy) return; thread = []; $('[data-thread]').replaceChildren(); $('[data-thread]').hidden = true; $('[data-again]').hidden = true; light({ found: [], read: [], cited: [] }); say(''); $('[data-q]').focus(); });
-  $('[data-forget]').addEventListener('click', async () => { const m = qwen(); try { lib = lib || await import(WEBLLM); if (engineId === m[0] && engine) { await engine.unload(); engine = null; engineId = ''; } await lib.deleteModelAllInfoInCache(m[0]); keep.set({ got: (keep.get().got || []).filter((x) => x !== m[0]) }); say(m[1] + ' is off this device.'); } catch (e) { say(e.message || String(e), true); } });
+  $('[data-forget]').addEventListener('click', async () => { const m = qwen(); if (busy) return; try { const L = await engineLib(); if (engineId === m[0]) await off(); await new L.ModelManager({ allowOffline: true, logger: quiet }).cacheManager.deleteMany((e) => ((e.metadata && e.metadata.originalURL) || e.name).includes(m[0])); keep.set({ got: (keep.get().got || []).filter((x) => x !== m[0]) }); say(m[1] + ' is off this device.'); } catch (e) { say(e.message || String(e), true); } });
   $('[data-origin]').textContent = location.origin; const ask0 = new URLSearchParams(location.search).get('q'); if (ask0) { $('[data-q]').value = ask0.slice(0, 400); can.then(run); }
   ready().then(() => { $('[data-writer]').insertAdjacentHTML('beforeend', writers.map((a, i) => [a, i]).sort((x, y) => (surname(x[0]) < surname(y[0]) ? -1 : 1)).map(([a, i]) => `<option value="${i}">${esc(a.name)}</option>`).join('')); (document.fonts ? document.fonts.ready : Promise.resolve()).then(layout); let t = 0, w = innerWidth; addEventListener('resize', () => { if (innerWidth === w) return; w = innerWidth; clearTimeout(t); t = setTimeout(layout, 150); }); new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] }); new ResizeObserver(() => { if (A && Math.abs(hero.offsetHeight - A.h) > 2) frame(); }).observe(hero); }).catch(() => say('The index didn’t load. Reload the page to try again.', true));
 })();

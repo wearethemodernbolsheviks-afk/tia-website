@@ -225,11 +225,11 @@ def build_page():
   <section class="pl-sec">
     <h2>Which model answers</h2>
     <div class="pl-set">
-      <label><input type="radio" name="pl-mode" value="qwen" checked><span><b>One in this browser</b><small>Qwen3, an open model. It’s downloaded once and runs on your graphics chip. You need a fairly recent computer or phone.</small></span></label>
+      <label><input type="radio" name="pl-mode" value="qwen" checked><span><b>One in this browser</b><small>Qwen3, an open model. It’s downloaded once and then runs on this device, on the graphics chip if the browser allows it and on the processor if not.</small></span></label>
       <label><input type="radio" name="pl-mode" value="local"><span><b>One on this computer</b><small>If you already run Ollama, LM Studio or llamafile, Pluribus can use a bigger and better model.</small></span></label>
       <label><input type="radio" name="pl-mode" value="search"><span><b>None</b><small>You get the passages and no answer. It’s instant and works anywhere.</small></span></label>
     </div>
-    <p class="pl-no" data-nogpu hidden>This browser can’t run a model by itself, so you’ll get the passages. Chrome or Edge on a newer computer can, and so can a model already running on this one.</p>
+    <p class="pl-no" data-nogpu hidden>This browser can’t use the graphics chip, so the model runs on the processor. It works, but it’s slow, so take the small one. Chrome or Edge on a newer computer is a lot faster.</p>
     <div class="pl-more q"><div class="pl-set" data-qwen></div><button type="button" class="pl-lk" data-forget>Take the chosen size off this device</button></div>
     <div class="pl-more l"><div class="pl-set"><label class="t">Address<input data-base value="http://localhost:11434" spellcheck="false"></label><label class="t">Model<input data-model value="qwen3:8b" spellcheck="false"></label></div>
       <details><summary>How to set it up</summary><div class="pl-notes">
@@ -241,6 +241,7 @@ def build_page():
     <h2>Before you trust it</h2>
     <p>Pluribus is an ordinary open model, Qwen3, with our search in front of it and a check behind it. We haven’t trained it on the archive. A trained model would write more like Marx and remember him badly, and then you’d get sentences he never wrote. This one has to look things up.</p>
     <p>When it quotes somebody, the page looks for those words in what it read. If they’re there, they’re underlined in red. If they aren’t, they’re struck out. The check can’t tell whether a real quotation is being used to say something the writer didn’t mean, so follow the number and read the paragraph.</p>
+    <p>The model comes to you through our own address, so our server can see that somebody downloaded it. If that doesn’t work, the page asks Hugging Face, where the file is kept. The question and the answer stay on your device.</p>
     <p>Small models misread things. A bigger size makes fewer mistakes.</p>
     <p>The Collected Works volumes hold Marx, Engels and their editors’ footnotes, and the search can’t always tell a footnote from the text. If a line sounds like a history book, it probably is one, so look at the page.</p>
     <p>Qwen is made by Alibaba and repeats the Chinese government’s line on some history. Holding it to the passages helps. If that bothers you, run a different model on your own computer.</p>
