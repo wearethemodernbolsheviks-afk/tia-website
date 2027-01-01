@@ -26,12 +26,14 @@ OUT = ROOT / 'librarian' / 'data'
 sys.path.insert(0, str(ROOT / 'tools'))
 
 # roughly when each writer was born, only to set them out in order on Pluribus's skyline
-BORN = {'heraclitus': -535, 'plato': -427, 'aristotle': -384, 'epicurus': -341, 'lucretius': -99, 'spinoza': 1632, 'locke': 1632, 'voltaire': 1694,
+BORN = {'archimedes': -287, 'bacon': 1561, 'galilei': 1564, 'harvey': 1578, 'hooke': 1635, 'huygens': 1629, 'newton': 1642, 'hutton': 1726, 'lavoisier': 1743, 'faraday': 1791, 'lyell': 1797, 'darwin': 1809, 'snow': 1813, 'lovelace': 1815, 'boole': 1815, 'tyndall': 1820, 'mendel': 1822, 'pasteur': 1822, 'wallace': 1823, 'huxley': 1825, 'poincaré': 1854, 'planck': 1858, 'arrhenius': 1859, 'curie': 1867, 'rutherford': 1871, 'einstein': 1879, 'eddington': 1882,
+        'heraclitus': -535, 'plato': -427, 'aristotle': -384, 'epicurus': -341, 'lucretius': -99, 'spinoza': 1632, 'locke': 1632, 'voltaire': 1694,
         'smith': 1723, 'kant': 1724, 'paine': 1737, 'jefferson': 1743, 'madison': 1751, 'malthus': 1766, 'hegel': 1770, 'ricardo': 1772,
         'feuerbach': 1804, 'stirner': 1806, 'proudhon': 1809, 'bakunin': 1814, 'marx': 1818, 'engels': 1820, 'lassalle': 1825, 'kropotkin': 1842,
         'lafargue': 1842, 'bernstein': 1850, 'kautsky': 1854, 'plekhanov': 1856, 'zetkin': 1857, 'gorter': 1864, 'goldman': 1869, 'lenin': 1870,
         'luxemburg': 1871, 'liebknecht': 1871, 'kollontai': 1872, 'hilferding': 1877, 'trotsky': 1879, 'bukharin': 1888, 'bordiga': 1889,
         'gramsci': 1891, 'damen': 1893, 'party': 1943, 'stalin': 1878, 'mao': 1893, 'zedong': 1893, 'sorel': 1847}
+SCIENTISTS = ('archimedes', 'bacon', 'galilei', 'harvey', 'hooke', 'huygens', 'newton', 'hutton', 'lavoisier', 'faraday', 'lyell', 'darwin', 'snow', 'lovelace', 'boole', 'tyndall', 'mendel', 'pasteur', 'wallace', 'huxley', 'poincaré', 'planck', 'arrhenius', 'curie', 'rutherford', 'einstein', 'eddington')   # they answer about nature, and stay quiet about wages
 TARGET, MAXW = 200, 320          # words per passage: aim, and the most before a long paragraph is split
 GROUP, SHARDS, CAP = 128, 1024, 600
 
@@ -82,6 +84,7 @@ def main():
     import build_archive as B
     authors, byslug, works, cols = B.load()
     names = {a['slug']: a.get('name') or a['slug'] for a in authors}
+    full = {x['slug']: x['name'] for x in json.loads((ROOT / 'content' / 'others.json').read_text(encoding='utf-8'))['people'] if x.get('group') == 'NM-11'}
     wlist, chunks = [], []
     seen, skip = set(), set()
     for wid, path, ptitle, body in pages():
@@ -96,10 +99,11 @@ def main():
         if an.isupper():                       # 'KARL MARX' -> 'Karl Marx', keeping 'G. W. F.' and the like
             an = re.sub(r"[A-Za-z]+(?:'[A-Za-z]+)?", lambda m: m.group(0).capitalize() if len(m.group(0)) > 1 else m.group(0), an.lower()).replace(' Of ', ' of ')
             an = re.sub(r'\b([a-z])\.', lambda m: m.group(1).upper() + '.', an)
+        an = full.get(path.strip('/').split('/')[1], an)
         cw = '/collected-works-' in path      # the MECW volumes hold both men
         if cw:
             an = 'Marx and Engels'
-        wlist.append({'id': wid, 'title': title, 'author': an, 'b': 1819 if cw else BORN.get(an.split()[-1].lower(), 1900), 'year': str(w.get('year', '')), 'path': path, 's': len(chunks)})
+        wlist.append({'id': wid, 'title': title, 'author': an, 'b': 1819 if cw else BORN.get(an.split()[-1].lower(), 1900), 'year': str(w.get('year', '')), 'path': path, 's': len(chunks), **({'sci': 1} if not cw and an.split()[-1].lower() in SCIENTISTS else {})})
         head, buf, bufw, anchor = '', [], 0, None
 
         def flush():
@@ -187,8 +191,19 @@ def main():
     print(f'{tot / 1e6:.1f} MB written')
     import pluribus_canon
     canon, lost = pluribus_canon.resolve(wlist, chunks)   # the classic questions, answered by sentences found in the texts just now
-    (ROOT / 'librarian' / 'canon.json').write_text(json.dumps({'canon': canon, 'quips': pluribus_canon.QUIPS, 'kind': pluribus_canon.KIND, 'plain': pluribus_canon.PLAIN, 'grief': pluribus_canon.GRIEF, 'never': pluribus_canon.NEVER}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    (ROOT / 'librarian' / 'canon.json').write_text(json.dumps({'canon': canon, 'notes': notes(), 'quips': [[k, [x.replace('{works}', str(len(wlist))) for x in l]] for k, l in pluribus_canon.QUIPS], 'kind': pluribus_canon.KIND, 'plain': pluribus_canon.PLAIN, 'grief': pluribus_canon.GRIEF, 'never': pluribus_canon.NEVER}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     print(f'{sum(len(r) for _, r in canon)} classic answers' + (', not found: ' + '; '.join(lost) if lost else ''))
+
+
+def notes():
+    """What Pluribus explains in its own words (content/pluribus-notes.txt): [pattern, id, title, searches, points, about nature or not]."""
+    out, sci = [], False
+    for b in re.split(r'^== ', (ROOT / 'content' / 'pluribus-notes.txt').read_text(encoding='utf-8'), flags=re.M)[1:]:
+        head, *l = [x.strip() for x in b.splitlines() if x.strip()]; i, t = [x.strip() for x in head.split('|', 1)]
+        sci = (sci or i == 'e_mc2') and i != 'unemploy_future'       # the second half of the file is about nature
+        q = next(x[1:].strip() for x in l if x[0] == '?'); s = next((x[1:].strip() for x in l if x[0] == '>'), ''); re.compile(q.replace('’', "'"))
+        out.append([q, i, t, [x.strip() for x in s.split(';') if x.strip()], [x for x in l if x[0] not in '?>'], int(bool(sci))])
+    return out
 
 
 def sun(n, width, size=600, r=112):
@@ -222,15 +237,16 @@ def build_page():
         if f.exists():
             t = json.dumps(dict(l.split('|', 1) for l in f.read_text(encoding='utf-8').splitlines() if l.strip()), ensure_ascii=False, separators=(',', ':'))
             (ROOT / 'librarian' / 'plain' / f"{x['id']}.json").write_text(t, encoding='utf-8'); pl.append(x['id'] + ':' + hashlib.sha256(t.encode()).hexdigest()[:8])
-    body = f"""<div class="dk-main pl" data-pluribus data-mode="qwen" data-v="{dv}" data-canon="{cv}" data-plain="{' '.join(pl)}" data-near="{near}">
+    body = f"""<div class="dk-main pl" data-pluribus data-mode="qwen" data-v="{dv}" data-canon="{cv}" data-plain="{' '.join(pl)}" data-near="{near}" data-prompts="{v('assets/pluribus/prompts.js')}">
   <section class="bs"></section>
   <section class="dk-hero" id="pl-top">
     <canvas class="pl-art" data-art aria-hidden="true"></canvas>
-    <h1 class="dk-h1"><span class="pl-word">Pluribus</span> <span class="pl-ver">1.2</span></h1>
+    <h1 class="dk-h1"><span class="pl-word">Pluribus</span> <span class="pl-ver">1.3</span></h1>
     <div class="pl-in">
-    <p class="dk-lede">Ask the archive something. Pluribus searches {meta['n']:,} passages from {len(wl)} works, reads the best of them, and answers with their own words and a link to every paragraph it used. Reply if you don’t agree. It runs on your own device, so we never see the question, and you can <a href="#pl-take">download it</a> and use it with no connection.</p>
+    <p class="dk-lede">Ask the archive something. Pluribus searches {meta['n']:,} passages from {len(wl)} works, reads the best of them, and answers with their own words and a link to every paragraph it used. Reply if you don’t agree. It runs on your own device, so nobody sees the question unless you switch to Fast, and you can <a href="#pl-take">download it</a> and use it with no connection.</p>
     <form class="pl-ask" data-form>
       <div class="pl-box"><input data-q type="text" enterkeyhint="search" autocomplete="off" maxlength="400" aria-label="Your question" placeholder="Why do I hate my job?" required><button type="submit" data-go>Ask</button></div>
+      <div class="pl-fast" data-fast hidden><div role="group" aria-label="Where it’s answered"><button type="button" data-to="" aria-pressed="true">On this device</button><button type="button" data-to="fast" aria-pressed="false">Fast</button></div><p role="status"></p></div>
       <div class="pl-opts"><label><input type="radio" name="pl-way" value="answer" checked>Answer me</label><label><input type="radio" name="pl-way" value="compare">Compare the writers</label><select data-writer aria-label="Which writer"><option value="">All the writers</option></select><button type="button" class="pl-lk" data-again hidden>Start again</button></div>
       <div class="pl-try">{''.join(f'<button type="button" data-try="{k}">{B.esc(t)}</button>' for k, t in tries)}</div>
       <p data-status role="status"></p><div class="pl-bar"><i data-bar></i></div>
@@ -262,9 +278,11 @@ def build_page():
   <section class="pl-sec pl-notes">
     <h2>Before you trust it</h2>
     <p>Pluribus Pocket doesn’t write anything. It looks through the archive for the sentences that come closest to your question and shows them to you as they stand. One sentence on its own can be a writer repeating what an opponent said, so follow the link and read around it. The other three write an answer as well, and for that they have an open model called Qwen3 inside, with our search in front of it and a check behind it. Desk has the 1.7B size, Workshop 4B and Institute 8B. Alibaba made them and gives them away under the Apache 2.0 licence, and we use them unchanged. We haven’t trained it on the archive. A trained model would write more like Marx and remember him badly, and then you’d get sentences he never wrote. This one has to look things up.</p>
-    <p>If you don’t name a writer, it answers from Marx, Engels, Lenin and the communist left first. Stalin, Mao and the Soviet textbooks are in the archive too, and they come up when you ask for them or compare the writers.</p>
+    <p>Some things it explains itself before it quotes anybody: {len(notes())} of them, from surplus value to black holes. We wrote those. They’re where we stand, and they’re marked as ours, so argue with them. The jokes are ours too.</p>
+    <p>If you don’t name a writer, it answers from Marx, Engels, Lenin and the communist left first. On nature it goes to the scientists. Stalin, Mao and the Soviet textbooks are in the archive too, and they come up when you ask for them or compare the writers.</p>
     <p>When it quotes somebody, the page looks for those words in what it read. If they’re there, they’re underlined in red. If they aren’t, they’re struck out. The check can’t tell whether a real quotation is being used to say something the writer didn’t mean, so follow the number and read the paragraph.</p>
-    <p>The model comes to you through our own address, so our server can see that somebody downloaded it. If that doesn’t work, the page asks Hugging Face, where the file is kept. The question and the answer stay on your device.</p>
+    <p>The model comes to you through our own address, so our server can see that somebody downloaded it. If that doesn’t work, the page asks Hugging Face, where the file is kept. The question and the answer stay on your device, unless you use Fast.</p>
+    <p>Fast is different. It sends your question, the passages and your last two turns to Cloudflare, where a much bigger open model writes the answer: Gemma 4, made by Google and given away under the Apache 2.0 licence. We don’t write any of it down, and Cloudflare says it doesn’t keep it or train on it. To share it out we count answers under a code made from your address, and that’s thrown away every night. You get 25 a day. When the day’s free answers are gone, Pluribus goes back to the one on your device. If the question’s private, leave Fast off.</p>
     <p>The ones that write can misread a passage. The bigger ones do it less.</p>
     <p>The Collected Works volumes hold Marx, Engels and their editors’ footnotes, and the search can’t always tell a footnote from the text. If a line sounds like a history book, it probably is one, so look at the page.</p>
     <p>Qwen repeats the Chinese government’s line on some history. Holding it to the passages helps. If that bothers you, bring a different model of your own.</p>
@@ -272,16 +290,16 @@ def build_page():
   </section>
 </div>
 <script src="/assets/pluribus.js?v={v('assets/pluribus.js')}" defer></script>"""
-    out = B.page('Pluribus 1.2 · Technical Invariance Authority', 'Ask the archive a question. Pluribus reads the passages that fit, links to every paragraph it used, and strikes out any quotation that isn’t in the text.',
+    out = B.page('Pluribus 1.3 · Technical Invariance Authority', 'Ask the archive a question. Pluribus reads the passages that fit, links to every paragraph it used, and strikes out any quotation that isn’t in the text.',
                  '/librarian/', body, script=False, active='Archive', head=f'<script>if(/[?&]beside/.test(location.search)&&parent!==window){{document.documentElement.classList.add("beside");document.write(\'<link rel="stylesheet" href="/assets/beside.css?v={v("assets/beside.css")}">\')}}</script><link rel="icon" type="image/svg+xml" href="/assets/pluribus.svg?v={v("assets/pluribus.svg")}"><link rel="stylesheet" href="/assets/pluribus.css?v={v("assets/pluribus.css")}">')
     out = re.sub(r'<link rel="icon"(?![^>]*pluribus)[^>]*>', '', out)
     # on this page the thing to install is Pluribus, not the whole site
     out = out.replace('href="/manifest.webmanifest"', 'href="/librarian/app.webmanifest"').replace('name="apple-mobile-web-app-title" content="TIA"', 'name="apple-mobile-web-app-title" content="Pluribus"')
     out = re.sub(r'<link rel="apple-touch-icon"[^>]*>', '<link rel="apple-touch-icon" href="/assets/app/pluribus-180.png">', out)
     (ROOT / 'librarian' / 'app.webmanifest').write_text(json.dumps({'name': 'Pluribus', 'short_name': 'Pluribus', 'id': '/librarian/', 'start_url': '/librarian/?source=app', 'scope': '/librarian/',
-        'description': f"Ask the archive a question. {meta['n']:,} passages from {len(wl)} works, and it runs on your own device.", 'display': 'standalone', 'background_color': '#E6DCC6', 'theme_color': '#000000', 'lang': 'en', 'categories': ['books', 'education'],
+        'description': f"Ask the archive a question. {meta['n']:,} passages from {len(wl)} works, and it can run on your own device.", 'display': 'standalone', 'background_color': '#E6DCC6', 'theme_color': '#000000', 'lang': 'en', 'categories': ['books', 'education'],
         'icons': [{'src': f'/assets/app/pluribus-{n}.png', 'sizes': f'{n}x{n}', 'type': 'image/png', 'purpose': u} for n, u in ((192, 'any'), (512, 'any'), (512, 'maskable'))]}, ensure_ascii=False, indent=1), encoding='utf-8')
-    shell = ['/librarian/'] + list(dict.fromkeys(re.findall(r'<(?:link|script)[^>]*?(?:href|src)="(/assets/[^"]+\.(?:css|js|svg)(?:\?[^"]*)?)"', out))) + ['/assets/pluribus/wllama.js', '/librarian/app.webmanifest', '/librarian/canon.json?v=' + cv, '/assets/app/pluribus-192.png']
+    shell = ['/librarian/'] + list(dict.fromkeys(re.findall(r'<(?:link|script)[^>]*?(?:href|src)="(/assets/[^"]+\.(?:css|js|svg)(?:\?[^"]*)?)"', out))) + ['/assets/pluribus/wllama.js', '/assets/pluribus/prompts.js?v=' + v('assets/pluribus/prompts.js'), '/librarian/app.webmanifest', '/librarian/canon.json?v=' + cv, '/assets/app/pluribus-192.png']
     sw = (ROOT / 'tools' / 'pluribus_sw.js').read_text(encoding='utf-8').replace('__SHELL__', json.dumps(shell)).replace('__DATA__', dv)
     (ROOT / 'librarian' / 'sw.js').write_text(sw.replace('__V__', hashlib.sha256((sw + out).encode()).hexdigest()[:10]), encoding='utf-8')
     (ROOT / 'librarian' / 'index.html').write_text(out, encoding='utf-8')

@@ -31,7 +31,7 @@ TEND_ORDER = [('founders', 'Founders'), ('second', 'Second International'), ('bo
 SPECTRUM = [TEND_C[k] for k, _ in TEND_ORDER]
 GROUP_C = {'philosophers': '#B48CFF', 'bourgeois-revolutions': '#FF8C42', 'economists': '#4DA3FF', 'utopians': '#34CFB0',
            'anarchists': '#B5ADA8', 'revisionists': '#F2C14E', 'orthodox-centre': IVORY, 'stalinist-line': '#C9824A',
-           'chinese-line': '#FF6FB5', 'national-liberation': '#4CC96B'}
+           'chinese-line': '#FF6FB5', 'national-liberation': '#4CC96B', 'scientists': '#9AEBF0'}
 COL_C = {'the-programme': IVORY, 'marx-and-engels': '#FF2A2A', 'second-international': '#F2C14E',
          'lenin-and-october': '#FF6B3D', 'the-german-left': '#FF4FA3', 'the-communist-left': '#4DA3FF', 'beyond-europe': '#4CC96B', 'collected-works': '#E8C27A'}
 GAME_C = {'plan1': '#4CC96B', 'behind-jupiter': '#4DA3FF', 'wither': '#B48CFF'}
@@ -165,7 +165,7 @@ def sec_head(num, title, line='', accent=RED, link=None, h='h2', hid=''):
 GROUPS_FOR_KEY = [('philosophers', 'Philosophers'), ('bourgeois-revolutions', 'Bourgeois revolutions'), ('economists', 'Economists'),
                   ('utopians', 'Early socialists'), ('anarchists', 'Anarchists'), ('revisionists', 'Revisionists'),
                   ('orthodox-centre', 'Orthodox centre'), ('stalinist-line', 'Stalinist line'), ('chinese-line', 'Chinese line'),
-                  ('national-liberation', 'National liberation')]
+                  ('national-liberation', 'National liberation'), ('scientists', 'Scientists')]
 
 
 def header(active=None):

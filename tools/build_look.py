@@ -245,10 +245,10 @@ def hub(k):
 
 def read(groups, facts):
     """The writers by name. groups: [(name, [(name, address, years, texts, portrait, plate, words to search)])]"""
-    out = ''.join(f'<section data-g><h2>{esc(g)}</h2><ul>' + ''.join(f'<li data-s="{esc(s)}"><a href="{u}" data-face="{im}" data-words="{own_words(im)}"><b>{badge(n, 26)}{esc(n)}</b><span>{esc(y.replace(' — ', '–').replace('TODAY', 'today'))}</span><em>{t or ""}</em></a></li>' for n, u, y, t, im, pl, s in ws) + '</ul></section>' for g, ws in groups)
+    out = ''.join(f'<section data-g id="{re.sub("[^a-z]+", "-", g.lower()).strip("-")}"><h2>{esc(g)}</h2><ul>' + ''.join(f'<li data-s="{esc(s)}"><a href="{u}" data-face="{im}" data-words="{own_words(im)}"><b>{badge(n, 26)}{esc(n)}</b><span>{esc(y.replace(' — ', '–').replace('TODAY', 'today'))}</span><em>{t or ""}</em></a></li>' for n, u, y, t, im, pl, s in ws) + '</ul></section>' for g, ws in groups)
     return f"""<div class="nt nt-hub nt-read">{picture(FRONT['read'])}<section class="nt-scene nt-short"><div class="nt-foot"><h1 {word('Read')}>Read</h1><p>{facts["texts"]} complete texts by {facts["writers"]} writers, {facts["words"]} words. Read them, listen to them or download them.</p></div>
 <form class="nt-q" role="search" action="/archive/all/"><label class="sr" for="ntq">Find a writer, or press Enter to search inside every text</label><input id="ntq" name="q" type="search" placeholder="A writer, or any phrase" autocomplete="off"><button>Search the texts</button></form>
-<p class="nt-quick"><a href="/manifesto/">Start with the Manifesto</a><a href="/archive/marx/capital-volume-one/">Capital, volume I</a><a href="/archive/all/">Every text by date</a></p></section>
+<p class="nt-quick"><a href="/manifesto/">Start with the Manifesto</a><a href="/archive/marx/capital-volume-one/">Capital, volume I</a><a href="#scientists">The scientists</a><a href="/archive/all/">Every text by date</a></p></section>
 <div class="nt-names">{out}<p class="nt-none" hidden>No writer by that name. Press Enter to search inside the texts.</p></div><div class="nt-face" aria-hidden="true"></div></div>"""
 
 

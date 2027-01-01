@@ -1,4 +1,4 @@
-/* The galaxy: every passage in the archive, 146,659 of them, as a speck of ink placed near the others that are about the same thing.
+/* The galaxy: every passage in the archive, as a speck of ink placed near the others that are about the same thing.
    Fly in and the specks turn into sentences. Open one and you're reading the text, with its thread through the galaxy drawn in red.
    Positions: assets/galaxy/pts.bin (tools/build_galaxy.py). Words and search: the same index Pluribus uses, in /librarian/data/. Nothing you type leaves the page. */
 (function () {

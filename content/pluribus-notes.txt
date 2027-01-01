@@ -1,0 +1,1030 @@
+# What Pluribus knows by itself: one explanation for each thing people ask about. Ours, not a quotation, and the page says so.
+# == id | title        ? the questions it answers (a pattern)        > what to look for in the archive        then the points, one to a line
+# The first that fits wins, so the narrow ones come before the broad ones.
+
+== trpf | The falling rate of profit
+? \b(falling|fall|tendency|declin\w*|drop\w*)\b.{0,30}\b(rate of )?profits?\b|\brate of profit\b|\btrpf\b
+> law of the falling rate of profit composition of capital; counteracting causes falling rate of profit
+Profit is unpaid labour and nothing else. So the only part of capital that grows is the part that hires people, v. Machines and materials, c, pass their value on and add none.
+Every firm puts in machines to undercut the others. It works for the first one, who sells below the old value and above his own cost. Then the rest copy him, the price comes down, and everybody’s stuck with a dearer plant and fewer workers in it.
+The rate of profit is s/(c+v). With 50 in machines, 50 in wages and 50 of surplus, it’s 50 per cent. With 150 in machines, 50 in wages and the same surplus, it’s 25. The worker isn’t exploited any less.
+Things push back: a faster line, lower wages, cheaper machines, foreign trade, the unemployed, and above all crises, which write off capital so the survivors can start again. That’s why it’s a tendency that shows over decades, in zigzags.
+Nobody’s greed causes it, and no wiser management cures it. Capital cuts out the labour it lives on. The limit of capital is capital.
+
+== transformation | Values and prices
+? \btransformation problem\b|\bvalues? (and|vs|versus|into|to) prices?\b|\bprices? of production\b|\bdifference between value and price\b
+> price of production average rate of profit; values transformed into prices of production
+Things don’t sell at their values one by one, and Marx never said they did. Volume I takes the whole class of capitalists against the whole class of workers. There, total labour is total value, and you can see where the profit comes from.
+Volume III lets the capitals compete. Money leaves trades where profit’s low and floods into trades where it’s high, until every hundred put in gets about the same return. So goods sell at cost plus the average profit. That’s the price of production.
+A trade with a lot of machinery sells above value, and one with a lot of hands sells below. Surplus value gets pooled and shared out by the size of the capital, like dividends. Each capitalist gets his profit from all the workers, through the average.
+The professors say his sums don’t balance, because he left the inputs at values. He said so himself, in the same chapter. Iterate it, or price the inputs in the money they actually cost, and the quarrel turns into one about bookkeeping.
+What matters politically: every capitalist has a share in the exploitation of every worker. That’s why they stick together, and why one factory can’t walk out of it by itself.
+
+== snlt | Socially necessary labour time
+? \bsocially necessary\b|\bsnlt\b|\blazy (worker|person).{0,30}value\b|\bmud pies?\b|\blabou?r theory of value (wrong|debunked|refut)
+> labour-time socially necessary is that required to produce an article; total labour-power of society counts as one homogeneous mass
+What counts is the time the job takes with ordinary tools, ordinary skill and ordinary effort, at the present day. The time it took you personally counts for nothing.
+When power looms came in, an hour at a hand loom went on being an hour for the weaver. On the market it was suddenly half an hour. He hadn’t got lazier. Society had moved, and it let him know through the price.
+So a slow worker doesn’t make dearer cloth, and a mud pie that took all day is worth nothing. It has to be something somebody can use, and there mustn’t be more of it than people will buy. Make too much, and some of the labour was wasted, and the price says so afterwards.
+Nobody adds it up in advance. It’s found out behind everybody’s back, by selling or failing to sell. That’s the irrational part. The hours are real, and a society with a plan would just count them first.
+
+== abstract | Abstract labour
+? \babstract labou?r\b|\bconcrete labou?r\b|\b(twofold|dual|double) character\b
+> twofold character of the labour embodied in commodities; expenditure of human labour in general
+Baking is baking and welding is welding. That’s concrete labour, and it makes useful things in any society whatever.
+To swap bread for steel you have to treat baking and welding as the same stuff, so much human effort. The exchange does that every day without anybody meaning to. That’s abstract labour, and it’s what value is made of.
+It isn’t only a thought. A man who’s moved from the bakery to the steelworks because steel’s hiring is being treated as labour in general, with his particular skill left at the door.
+Marx thought this was the best thing in his book, and that everything else turned on it. Classical economics found labour behind value and never asked why labour has to show up as the price of a thing.
+Communism has plenty of concrete labour. It has no abstract labour, because nobody’s swapping.
+
+== fetishism | Commodity fetishism
+? \bfetishis[mt]\b
+> fetishism of commodities mysterious thing social character of men’s labour; definite social relation between men fantastic form of a relation between things
+Nothing to do with liking shopping. It’s about what people can and can’t see.
+You work for people you’ll never meet, and they work for you. The only place you deal with each other is the market, and there you see goods and prices. So a relation between people shows up as a relation between things: coffee’s up, steel’s down, the pound’s weak.
+It isn’t a mistake that goes away when it’s pointed out. In this society things really do run people. The price falls in Chicago and a farmer in Kenya loses his land, and nobody decided it.
+Then the things seem to have the powers by nature. Money breeds, land yields rent, machines earn profit. The economists write that down and call it science.
+It goes when production’s settled beforehand by the people doing it. Until then you can know all this and still have to check your balance.
+
+== risk | The boss’s risk
+? \b(boss|bosses|owner|owners|capitalists?|employers?|investors?|entrepreneurs?)\b.{0,40}\brisk\w*\b|\btak(e|es|ing) (all )?the risk\b|\b(earned|deserves?) (his|her|their|the) (money|profits?|wealth)\b|\bcreate(s)? jobs\b|\bjob creators?\b
+> abstinence of the capitalist reward; original capital vanishing quantity surplus-value appropriated without equivalent; so-called primitive accumulation frugal elite lazy rascals
+He risks his money. What happens if he loses it? He has to get a job. So the worst thing that can happen to him is to become you.
+The worker risks his back, his lungs and his rent, and nobody pays him a premium for it. In most trades it’s more dangerous to work for the firm than to own it.
+Risk doesn’t make anything anyway. You can worry about a field all winter and no wheat comes up. Risk explains how profit’s shared out among capitalists. It doesn’t explain where it comes from, which is the hours that aren’t paid.
+And where did his money come from? Say he put in 100 and takes out 20 a year and lives on it. In five years he’s eaten the whole sum he started with. Whatever capital’s still there was made by the people who work for him. Marx does this one with the same numbers, near enough.
+As for creating jobs, he doesn’t create work. Work was there, it needs doing. He’s standing in front of it with a deed.
+
+== deathtoll | The dead
+? \b(communism|socialism|marx\w*|stalin|lenin)\b.{0,30}\b(kill\w*|deaths?|dead|died|murder\w*|million)\b|\b100 million\b|\bgulags?\b|\bholodomor\b|\bgreat (purge|terror)\b
+> Stalinist counter-revolution; Russia capitalism wage-labour industrialisation state; primitive accumulation blood and dirt
+People died in Russia in the thirties by the million, from hunger, in the camps and against walls. We don’t haggle over the figure and we don’t explain it away.
+Ask what was being built. A peasant country was made into an industrial one in ten years: land cleared of its people, grain taken to pay for machines, and hands driven into the works by need and police. England did it over three centuries, with the gallows, the workhouse and the slave ship. It’s the same chapter of Capital, read fast.
+Nobody had abolished wages, money or the firm. What was called socialism was the forced birth of a national capital, and it called itself that because it had just killed the party that could have said so. Our own comrades who’d gone there for shelter were among the dead.
+The big totals that get quoted are added up by counting every famine on one side and none on the other. Count Bengal, Ireland, the Congo and two world wars by the same rule and see where you end up. That isn’t a defence. It’s the same account.
+So we don’t plead that it was a good idea badly carried out. It was another idea, carried out well.
+
+== sotcalled | States that call themselves communist
+? \b(is|was|are|were|isn’t|what about) (china|cuba|vietnam|north korea|venezuela|laos|east germany|the eastern bloc|albania)\b|\bcommunist (countr(y|ies)|states?|regimes?)\b|\b(ever|never|has) (been tried|worked|work)\b|\bhas communism\b|\breal communism\b|\b(china|cuba|north korea|venezuela)\b.{0,20}\b(communist|socialist)\b
+> state property wages commodity production state capitalism; socialism in one country; wage-labour exists capital exists
+There’s a test, and it doesn’t look at flags. Are people paid wages? Do firms sell what they make? Is there money that buys labour and comes back as more money? If yes, it’s capitalism. Whoever’s picture is on the wall.
+Every state that has used our name passes that test. Some have a stock exchange as well.
+Who owns the works, a man, a shareholder or a ministry, changes the address on the envelope. It doesn’t change what’s in it. Capital is a relation, and a state can play the part of the capitalist as well as anybody.
+So it wasn’t tried and it didn’t fail. In 1917 a class took power in one country and waited for the others. They were beaten, Germany first, and what was left behind had to trade, arm and accumulate like everybody else.
+Communism can’t exist in one country for the same reason that you can’t be dry in one part of a swimming pool.
+
+== surplusvalue | Surplus value
+? \bsurplus[- ]value\b|\bwhere do(es)? (the )?profits? come from\b|\b(source|origin) of profits?\b|\bunpaid (labou?r|work)\b|\bhow (am i|are (we|workers)|are they) exploited\b|\bwhat(’s| is) exploitation\b
+> increment or excess over the original value surplus-value; rate of surplus-value exact expression for the degree of exploitation
+It doesn’t come from selling dear. If everybody sold for ten per cent too much, everybody’d lose as buyers what they’d won as sellers.
+It comes from the length of the day. Part of it pays back your wage, the rest is free of charge. Say you’re there eight hours and you’ve made your wages by lunch: the afternoon is s, the morning’s v, and s/v is the rate of exploitation, 100 per cent here.
+There are two ways to get more. Lengthen the day, which is absolute surplus value, and which ended in the Factory Acts because it was killing the workforce. Or make your keep cheaper to produce so the morning gets shorter, which is relative surplus value, and that’s what all the technology’s for.
+Then it’s split up. The boss keeps some as profit, the bank takes interest, the landlord takes rent, the state takes tax. They argue about the shares like brothers, and they’re one family when it comes to where it’s from.
+Being well paid changes the chain’s length. An engineer on a good salary can be exploited at a higher rate than somebody sweeping the floor.
+
+== valueform | Value
+? \b(what is|what’s|explain|define|meaning of)\b.{0,24}\bvalue\b(?!s)|\blabou?r theory of value\b|\bwhere does value come from\b|\b(use|exchange)[- ]values?\b
+> magnitude of the value labour-time socially necessary; value of a commodity labour objectified
+Two things that swap regularly must have something in common that there’s more or less of. They don’t weigh the same and they aren’t equally useful. What they share is that they both took human labour. Value is that labour, counted by the time society needs for it.
+Use value is what a thing does for you. Exchange value is what it fetches. Air has plenty of the first and none of the second.
+Value isn’t in the thing like sugar in tea. It’s a relation between people, and it only exists where they produce separately and meet by selling. A Roman slave’s corn, a serf’s dues and a mother’s dinner have cost labour, and they aren’t values.
+Supply and demand explain why the price wobbles. They can’t explain why, when the two balance, a car’s still worth ten thousand loaves.
+We don’t defend value. We say it’s the law of this society, and we want it abolished along with the market, the wage and the firm. Socialists who want the worker to get “the full value of his labour” want to keep the thing that’s strangling him.
+
+== commodity | The commodity
+? \bcommodit(y|ies)\b
+> commodity in the first place an object outside us; commodity appears at first sight a very trivial thing
+Something made to be sold. The same loaf is food if your grandmother bakes it for you, and a commodity if she bakes it for the shop.
+It’s got two sides, its use and its price, and they pull against each other. The seller doesn’t care what it does as long as it sells. The buyer can’t use it unless he’s got the money. So you get empty houses and people sleeping outside them, and by the rules of the market nothing’s gone wrong.
+Capitalism’s the society where nearly everything’s a commodity, including the ability to work. That last one is the hinge. Markets are thousands of years old. People with nothing to sell but their own day are not.
+Any programme that keeps the commodity and changes who’s in charge of it, whether that’s the state, a cooperative or a works council, has kept the whole thing. It’ll grow back by Thursday.
+
+== money | Money
+? \bwhat(’s| is) money\b|\bwhy (do we|is there|does).{0,20}\bmoney\b|\babolish\w* money\b|\bwithout money\b|\bmoney exist\b
+> money crystal formed of necessity; money as universal equivalent measure of value
+One commodity gets pushed out of the crowd so that all the others can measure themselves in it. That’s money. It was cattle, then metal, and now mostly a promise written by a bank.
+It does several jobs: measure, go-between, hoard, means of paying a debt. It can only do them because labour that’s done privately has to prove it was social labour, and money’s the proof.
+You carry your bond with society around in your pocket, as Marx put it. Without it you’re nobody in a full supermarket.
+Reformers keep trying to fix the money and leave the market: labour notes, free credit, a better coin, a blockchain. If people still produce for sale, the best of the new tokens will turn into money and bring the rest back with it.
+It can’t be banned either. The Khmer Rouge blew up the bank and kept the forced labour. Money dies out when things are given out by a plan, because then there’s nothing for it to do.
+
+== capital | Capital
+? \b(what(’s| is)|explain|define) (a )?capital\b(?!ism)|\bm-?c-?m\b
+> capital is dead labour vampire-like; capital is not a thing but a definite social relation
+Capital is value that grows by taking in labour. It isn’t a heap of money, and it isn’t machinery. A sewing machine in your bedroom is a sewing machine. The same one with somebody hired at it is capital.
+Its formula is M–C–M′: money buys goods to get more money. Someone who sells corn to buy shoes stops when he’s got shoes. This one has no reason to stop, because a hundred that’s become a hundred and ten is still only a sum, and it’s off again.
+In between, it has to go through production, where the one commodity that makes more than it costs is used up: labour power.
+So the capitalist’s a functionary. He can be a nice man, a family, a pension fund, a ministry or nobody at all. We’ve said since 1848 that it’s an impersonal force, and that shooting, taxing or electing the person leaves it where it was.
+
+== labourpower | Labour power
+? \blabou?r[- ]power\b|\bwhat does the boss buy\b|\bsell(ing)? (my|your|our) labou?r\b
+> by labour-power or capacity for labour; value of labour-power means of subsistence
+You don’t sell your work. You sell your ability to work, for so many hours, and what he gets out of it is his business.
+Like any commodity it’s worth what it costs to produce: food, rent, the bus, some schooling, and children to replace you when you’ve gone. There’s history in it too. What counts as a living was fought over.
+It has one peculiarity. Used up, it makes more value than it cost. Six hours might cover your keep, and you’re there for ten.
+It’s a fair exchange. You got the value of what you sold. That’s the scandal: exploitation happens with everybody’s rights respected, so more rights won’t touch it.
+You have to be free twice over for it to work, free to sign the contract and free of anything else to live on. The second freedom took a few hundred years of enclosures, whippings and poor laws to arrange.
+
+== machinery | Machines under capital
+? \b(machinery|automation|technology).{0,30}\b(capitalis[mt]|marx|workers?|jobs?|unemploy\w*)\b|\b(robots?|ai|machines?) (take|taking|replace|steal)\b|\bwill (ai|robots?|machines?) (take|replace)\b|\bluddit\w*
+> instrument of labour machine competitor of the workman; machinery weapon against the working class strikes
+A machine that does ten people’s work could give ten people the afternoon off. Here it gives nine of them the sack and puts the tenth on nights, because the thing cost a fortune and it loses value standing idle.
+It isn’t the machine doing that. John Stuart Mill wondered whether any invention had ever lightened anybody’s day, and Marx answered that under capital that was never what it was for. It’s there to make the worker cheaper.
+So yes, it’ll take jobs, and make others, worse paid, somewhere else. It keeps a crowd outside the gate, and the crowd keeps the people inside polite.
+The Luddites weren’t stupid. They broke the frames of the masters who were cutting rates and left the others alone. They’d found the enemy. They hadn’t found out yet that it owned the whole country.
+We’re not against machines and we don’t worship them either. A good few will have to be scrapped after the revolution, along with the trades that only exist to sell things.
+
+== reservearmy | Unemployment
+? \b(reserve army|unemploy\w*|surplus population|jobless)\b
+> industrial reserve army accumulation; relative surplus population
+Capital needs people out of work. Without them, wages climb whenever business is good, and profit goes.
+It makes them itself. Every improvement means the same output with fewer hands, so even while capital grows, the share of it that hires anybody gets smaller. Some are between jobs, some are on the land waiting to be needed, and some never get in.
+The crowd outside holds down the wages of the people inside, and the long hours of the people inside keep the crowd outside. Halve the week, and there’s work for everyone. No firm can do that by itself and live.
+So full employment comes in war and in rebuilding after war, and the economists say there’s a “natural” rate for the rest of the time. It’s natural like a toll gate’s natural.
+We don’t ask for the right to work. We’ve had plenty. We want the work shared out among everybody fit to do it, and cut to a few hours.
+
+== accumulation | Accumulation
+? \b(capital )?accumulation\b(?!.{0,12}primitive)|\bwhy .{0,20}\b(grow|growth|expand)\b|\beconomic growth\b|\bgdp\b
+> accumulate accumulate that is moses and the prophets; accumulation of wealth at one pole accumulation of misery
+Surplus value that’s put back in as new capital. A firm that only ate its profit would be undersold by one that invested, so none of them has a choice. Moral talk about greed misses it.
+Two things come with it. Concentration, each capital getting bigger, and centralisation, the big ones eating the small. “One capitalist always kills many.”
+Growth is this seen from the boardroom. Two per cent a year for ever means everything doubles every thirty-five years. Ask an engineer how long you can do that with concrete.
+Wealth piles up at one end and, at the other, insecurity, hours and nerves. That holds even when wages go up. Marx said the worker’s lot gets worse “be his payment high or low”, and people who quote him on poverty tend to leave that out.
+Our programme goes the other way. Disinvest: put more into what people use and less into making means of production, until the two fit.
+
+== primitive | How capitalism started
+? \bprimitive accumulation\b|\b(origin|start|begin\w*|history|birth) of capitalis[mt]\b|\bhow did capitalis[mt] (start|begin|come)\b|\benclosures?\b
+> so-called primitive accumulation historical process of divorcing the producer from the means of production; discovery of gold and silver in America extirpation enslavement
+The fairy story says some people were thrifty and some were idle, and the thrifty ended up with the factories. Marx called it the economists’ original sin.
+What happened is that the people who worked the land were thrown off it. In England that took from the 1400s to the 1800s: enclosures, church lands handed to courtiers, whole villages in the Highlands cleared for sheep. Then there were laws to whip and brand them for having nowhere to go.
+The money came from the silver mines, the slave trade, the plunder of Bengal and the national debt. “Dripping from head to foot, from every pore, with blood and dirt” was a summary of the accounts.
+So capital isn’t natural, and it isn’t old. It had to be set up by force, by the state, and force is an economic power in its own right.
+It happened again in Russia in the 1930s and in China after 1949, under red flags, in a generation where it had taken England three centuries.
+
+== crisis | Crises
+? \b(cris[ie]s|recessions?|slumps?|depressions?|crash(es)?|overproduction|boom and bust|business cycle)\b(?!.{0,12}\b(mental|climate|psycholog))
+> epidemic of over-production; last cause of all real crises poverty and restricted consumption
+In every earlier society people starved because there wasn’t enough. In this one it’s because there’s too much. Warehouses full, factories shut, and nobody able to buy.
+It starts in the fact that buying and selling are separate acts, so the chain can break. It gets its rhythm from fixed capital, which wears out and gets replaced in waves, and its depth from the falling rate of profit: investment that no longer pays stops being made.
+Credit hides it. It lets production run far past what can be sold at a profit, so when it stops, it stops everywhere on a Tuesday. Then people say the cause was the banks.
+The cure is destruction. Firms go under, machines are sold for scrap, wages fall, and the capital that’s left finds profit again. When an ordinary slump can’t destroy enough, there’s been a war.
+Crises won’t end it for us. We don’t believe in the automatic collapse. They come back, and each time the question is whether there’s a class and a party ready for it.
+
+== credit | Credit and fictitious capital
+? \b(fictitious capital|credit system|finance capital|financiali[sz]ation|stock market|shares?\b.{0,12}\b(worth|price)|bonds?|speculat\w+|bubble)\b
+> credit system bank capital fictitious; interest-bearing capital money which begets money
+A share isn’t a piece of the factory. It’s a claim on profits nobody’s made yet, priced as if they were certain. The factory’s there once and the paper on it can be sold three times over.
+That’s fictitious capital. Government debt’s the purest case: the money was spent on shells in 1916, the shells went off, and the bond’s still “worth” a hundred.
+It isn’t parasitism on a healthy body. Capital needs credit to even out its turnover, to pool idle money, and to build what no one owner could. It socialises property inside the limits of private property, as Marx says, and it makes swindling systematic while it’s at it.
+So “real economy good, finance bad” is a slogan for small businessmen, and in the 1930s it had a worse ending. Interest is a slice of surplus value. Get rid of the banker and keep the wage, and you’ll need a new banker by spring.
+
+== rent | Rent
+? \b(ground[- ]?rent|differential rent|absolute rent|landlords?|what is rent|housing (crisis|question|shortage)|rents? so high)\b
+> landlord monopoly ground-rent surplus profit; so-called housing shortage housing question
+Land costs no labour, so it has no value, and it still has a price. What you pay is a toll, for letting capital and people onto a bit of the planet somebody owns.
+Differential rent: food sells at the cost of the worst land in use, so better or nearer land earns extra, and the owner takes the extra. Absolute rent: even the worst land won’t be let for nothing. Marx and Bordiga both spent hundreds of pages here because it shows what ownership is when you take away every excuse.
+In a city it’s position. The flat in the centre costs ten times as much as the same bricks at the end of the line. You’re paying the landlord for the neighbours, the tram and the jobs, and he made none of them.
+Engels settled the housing question in 1872. There are enough houses already in the big cities to end the shortage at once, if they’re used properly. More building at a profit moves the slum somewhere else.
+What comes later is thinning out the cities and ending the split between town and country. It isn’t a garden suburb.
+
+== reproduction | The reproduction schemes
+? \breproduction (schemes?|schemas?)\b|\b(simple|expanded|enlarged) reproduction\b|\bdepartments? (i|ii|1|2|one|two)\b|\bvolume (ii|2|two)\b
+> simple reproduction department I department II exchange; reproduction on an enlarged scale
+Volume II splits everything made in a year into two lots: means of production, department I, and things people live on, department II. Each is c + v + s.
+For it all to sell and start again next year, the two have to fit. The wages and profits of department I have to buy exactly the goods that replace department II’s worn-out machinery. Iv + Is = IIc. For growth, a bit more.
+It’s possible, and nothing in the system makes it happen. Each capital decides by itself and finds out afterwards, so the balance is an accident inside a permanent imbalance.
+Luxemburg thought the schemes proved capital needs outside buyers. Most of us think she misread them, and was right about everything that mattered in 1914.
+They’re also the first sketch of a plan, with physical quantities that have to match. Take away value and keep the quantities, and you’ve got the sums a communist society would do.
+
+== wages | Wages
+? \b(always|so|why am i) (broke|poor|skint)\b|\bwhy (am i|are we) paid\b|\bpaid so little\b|\bwhat (is|are) (a )?wages?\b|\bfair (wage|pay|day’s)\b|\babolish\w* (the )?wages?\b|\bwages? system\b|\bminimum wage\b
+> abolition of the wages system conservative motto fair day’s wage; value of labour-power disguised wages
+A wage looks like the price of your work, and it’s the price of you, per day. The form hides the split. A serf knew which days were his and which were the lord’s. You get a payslip that says every hour was paid.
+It goes up and down with the struggle and with business, inside limits capital sets. Wage fights matter. A class that doesn’t defend itself there has no chance at anything bigger.
+They’re still fights with the effects. Marx told the unions in 1865 to drop “a fair day’s wage for a fair day’s work” and write on the banner “abolition of the wages system”. They wrote the first one on a mug.
+Equal wages, higher wages, wages paid by the people’s state: still wages. Where there’s a wage there’s a capital paying it, whoever the sign over the door says it belongs to.
+
+== vouchers | Labour vouchers
+? \blabou?r (vouchers?|certificates?|tokens?|notes?|credits?)\b|\b(lower|first|higher) (phase|stage)\b|\bfrom each according\b
+> certificate from society that he has furnished such and such an amount of labour; higher phase of communist society each according to his needs
+In the lower stage of communism you give society some hours, get a slip saying so, and draw that much from the stores, less what goes to schools, the sick and new plant. That’s the Critique of the Gotha Programme, 1875.
+The slip isn’t money. It can’t be saved, lent or invested, it dies when it’s used, and it can’t hire anybody. Bordiga added that it should run out soon after it’s issued, so nobody can hoard it.
+It’s still a bourgeois sort of right, Marx says: equal slips for people with unequal backs and unequal numbers of children. It’s what you put up with while there isn’t enough.
+In the higher stage there’s no count. Work’s become something people want to do, things come in plenty, and everybody takes what they need.
+Neither stage has wages, firms, markets or prices. Anything that has them, and calls itself the lower stage, is capitalism with a good poster department.
+
+== socialismstage | Socialism and communism
+? \bdifference between (socialism and communism|communism and socialism)\b|\b(what(’s| is)|define|explain) socialism\b|\bsocialism (vs|versus|or) communism\b|\bwhat does socialism mean\b
+> what is usually called socialism first phase of communist society; higher phase of communist society
+For Marx there’s one thing, with a lower and a higher stage. Lenin called the lower one socialism, and he was clear that neither has commodities, wages or classes.
+So there are three things to keep apart. A transition, when the working class holds power and is still breaking up capitalism: that’s politics, and the economy’s still mixed. Then the lower stage, with no money and work counted in hours. Then the higher one, with no count.
+Stalin announced socialism in 1936 in a country with wages, prices, banks, and a law of value he admitted to in print in 1952. The word never got better.
+Nationalising things isn’t socialism either. Bismarck did the railways, and Engels asked whether that made him a comrade.
+If you want a test: is there a payslip? Then no.
+
+== communism | Communism
+? \b(what(’s| is)|define|explain|describe) communis[mt]\b|\bcommunis[mt] (work|look like|mean)\b|\bhow (would|will|does) communism\b|\bwhat would communism\b|\b(life|society) (under|in) communism\b
+> communism is the riddle of history solved; communism real movement which abolishes the present state of things
+Communism is a society with no classes, no state, no money, no wages, no firms and no buying or selling, where the species runs its own production by a common plan for its needs.
+It isn’t an ideal we’d like people to try. It comes out of what’s already here: production’s been worked by millions of people together for two hundred years, and it’s still owned and counted privately. The shell doesn’t fit any more.
+It isn’t self-managed enterprises swapping goods, it isn’t a generous state, and it isn’t everybody poor and equal. You don’t get “the product of your labour”. Nobody will know whose labour it was, and nobody’ll ask.
+Hours go down to a few a day, because finance, advertising, sales, most offices and all the armies are gone and everybody fit shares what’s left. Town and country get mixed again. The trades people are locked into for life go too.
+Then people stop being the means for a thing that grows, and become the point of it. Marx called everything up to that day prehistory.
+
+== immediate | What the revolution does first
+? \b(immediate (programme|program|measures|demands)|first (measures|thing|days?|steps?).{0,24}\b(revolution|communis)|after the revolution|what would you do first|transition(al)? (period|programme|program|demands))\b
+> between capitalist and communist society period of revolutionary transformation; dictatorship of the proletariat despotic inroads on the rights of property
+In the developed countries the forces of production are overgrown, so the first job isn’t to build. The party set out the measures at a meeting in Forlì at the end of 1952, on a page or so, and nobody’s improved on them.
+Disinvest: a smaller share for plant, a bigger one for what people use. Raise the cost of production, with higher pay for less time while there’s still pay. Cut the working day at least to half, by taking in the unemployed and everybody in useless jobs.
+Cut the useless and harmful production: luxuries, arms, advertising. Break the limits of the firm, so that what’s moved around is tasks and not labour. End the welfare that’s tied to contributions and keep everybody who can’t work.
+Stop building houses and offices round the big cities, as the start of spreading people over the land, and cut pointless traffic. End careers and titles in the trades. Put schools, press and radio under the communist state.
+None of it gets voted on by shareholders. It’s done by a power that’s already been won, and it’s not a list for a party that wants to govern this society.
+
+== dotp | The dictatorship of the proletariat
+? \bdictatorship of the proletariat\b|\bproletarian dictatorship\b|\bworkers’? state\b
+> between capitalist and communist society political transition period; revolutionary dictatorship of the proletariat
+Every state is the dictatorship of a class. The freest republic there’s ever been is the dictatorship of capital, and it doesn’t need to raise its voice.
+The working class can’t take that machine over and use it. Marx drew that from the Commune: smash it. It sets up its own, openly, and uses it to take the means of production, break resistance and dismantle the old economy.
+It differs from all the others in one thing. It’s the rule of the many over the few, on the way to there being no classes, so it’s working itself out of a job from the first day.
+We say what the democrats leave out. The class uses this power through its party, which holds the programme, and it isn’t suspended when some assembly has a bad week. We don’t guarantee it with statutes. The guarantee’s in what it does: is it getting rid of wages and the market, or looking after them?
+And it’s international, or it’s lost. Russia showed that.
+
+== state | The state
+? \b(what(’s| is)|define|explain|why (do we|is there)).{0,14}\b(the |a )?state\b|\babolish the state\b|\bwither\w*\b|\bneutral state\b|\bgovernments?\b.{0,20}\b(for|exist|do)\b
+> state product and manifestation of the irreconcilability of class antagonisms; special bodies of armed men prisons
+The state turned up when society split into classes, because after that something had to stand over it and keep the lid on. For most of the time people have existed there wasn’t one.
+Underneath it’s armed men, prisons and courts, with taxes to pay for them. The school, the hospital and the pension came later. They’re real, they were partly won, and they also keep a workforce in working order.
+It looks neutral because it isn’t any one capitalist’s. It looks after the lot of them, sometimes against what each of them wants. It limited the working day over the factory owners’ dead bodies, and it saved them by doing it.
+Anarchists want to abolish it on the first morning. We say the class needs its own for a while, since the other side won’t go home. When there are no classes left, there’s nobody to hold down, and it dies out. You don’t abolish it, any more than you abolish a scab.
+
+== democracy | Democracy
+? \b(democra(cy|tic|cies|ts?)|majority rule|majorit(y|ies))\b
+> democratic principle statements of principle marxist communism critique; democratic republic best possible political shell for capitalism
+Democracy counts heads as if they were equal and separate, and then pretends that the sum’s a will. The heads belong to owners and to people who work for them. One man one vote on Sunday, one owner all the votes from Monday to Friday.
+Its basic unit’s the individual citizen, and that’s the same gentleman who turns up at the market with something to sell. That’s why Lenin called the democratic republic the best possible shell for capital: it’s so well rooted that no change of people or parties shakes it.
+It isn’t that they cheat. An honest count would be no better. The majority of a society takes its ideas from the society, and nobody’s ever been voted out of owning things.
+We don’t put “real” or “workers’” democracy in its place as a principle. Counting votes can be a handy device inside the party or a strike. It was never what made a decision right. What’s true of the class comes from its position and its history, and a show of hands can miss it, as it did in August 1914.
+So we’re not for dictatorship because we like being strict. We just don’t worship arithmetic.
+
+== voting | Elections
+? \b(should i vote|vot(e|ing)|elections?|parliament\w*|abstention\w*|lesser evil|third party|who should i vote)\b
+> participation in parliamentary elections and the struggle on the parliamentary rostrum; decide once every few years which member of the ruling class
+In the countries where capital took power long ago, we don’t take part. That’s been the left’s position since 1919.
+It isn’t squeamishness. In 1848 or in Russia in 1912, parliament could be a platform. A century on, its job’s to keep people facing that way. Every campaign takes the energy of a movement, gives it a candidate, and hands it back four years older.
+Lenin disagreed with us and said to use it from inside in order to wreck it. We took the order from the International, under discipline, and it turned out the parties got wrecked and the parliaments didn’t.
+Lesser evil’s the longest-running show there is. German socialists voted for Hindenburg in 1932 to keep Hitler out. Hindenburg appointed him.
+What you do on the day is up to you. Nobody in here thinks the class struggle turns on it. What you do with the people you work with is another matter.
+
+== antifascism | Antifascism
+? \banti-?fascis[mt]\b|\bpopular fronts?\b|\bunited front\b|\bdefend(ing)? democracy\b
+> antifascism worst product of fascism; fascism democracy bourgeois methods
+Fascism is one of the ways capital governs. Democracy’s another. It changes from one to the other when it needs to and back again when it can, often with the same police.
+Antifascism says: first save democracy, all together, and settle up with capital later. So the workers go under the orders of the liberal half of the bourgeoisie, drop their own demands, and march off to defend a state. That’s how the class of 1917 ended up dying for it in 1939.
+We fought the fascists in Italy in the street from the first day, with weapons, and we were the party doing it when the socialists were signing a peace pact with them in August 1921. So nobody needs to explain blackshirts to us.
+The fight against fascism and the fight against capital aren’t two stages. Whoever splits them has already picked a side to lose on.
+Hence the line people quote at us, that the worst product of fascism was antifascism. It’s meant exactly as it’s written.
+
+== fascism | Fascism
+? \bfascis[mt]s?\b|\bnazi\w*\b|\b(hitler|mussolini)\b
+> genesis of Fascism report on fascism; fascism bourgeoisie agrarian industrial offensive
+It wasn’t a revolt of the middle class against big business, and it wasn’t the Middle Ages coming back. It was big industry and the landowners using the angry middle class as foot soldiers, after the working class had already been beaten. Italy’s factories were occupied in 1920 and handed back. The squads came afterwards.
+Its programme had nothing new in it. It took reformism’s, and carried it out without the reformists: the state arbitrating between classes, unions inside the law, public works, national unity. What was new was the organisation, and one party for all the factions of capital.
+That part outlived the war. The Axis lost militarily, and its methods of running an economy were taken up by the winners.
+The racism and the camps belong to it, and they weren’t a fit of madness either. A ruined middle class was shown a smaller group to throw overboard, and an industrial state did the throwing.
+It came to office legally both times. The King sent for Mussolini, who came by sleeping car.
+
+== imperialism | Imperialism
+? \bimperialis[mt]\b|\bglobali[sz]ation\b|\bcoloniali[sz]\w*\b|\bcolonies\b
+> briefest possible definition of imperialism monopoly stage of capitalism; export of capital division of the world
+It’s what capitalism turns into when the small firms have been eaten. Lenin gave five signs in 1916: monopolies, banks fused with industry, capital exported and not just goods, international trusts sharing out markets, and the big powers with the whole map already divided.
+Once it’s divided it can only be redivided, and that’s done by force. So peace is the gap between two sharings-out.
+It isn’t a policy that a better government could drop, and it isn’t one wicked country. Every state’s in it with whatever weight it’s got. A small one sells itself to a big one, or robs a smaller one.
+So we don’t pick the weaker robber. “Anti-imperialism” that lines workers up behind their own generals has been the best recruiting sergeant those generals ever had.
+
+== war | War
+? \b(why .{0,16}wars?|world war|wars? (happen|start|exist|end)|cause of wars?|stop (the )?war|pacifis[mt]|revolutionary defeatis[mt]|anti-?war|ww[123]|what is war)\b
+> conversion of the present imperialist war into a civil war; war continuation of politics
+States fight over markets, routes, raw materials and cheap hands, and they’ve always got a better reason for the posters.
+War’s also an economic necessity from time to time. It destroys what a slump can’t, and the rebuilding afterwards is the longest party capital ever has. After 1945 it lasted nearly thirty years.
+Pacifism asks the people who need it not to do it. Defending the country asks workers to shoot each other for the firm. Both were tried in 1914 and we’ve still got the cemeteries.
+The position’s Lenin’s: the main enemy’s at home. Workers on each side turn against their own government, strikes at the back and fraternising at the front, until the war between states becomes a war between classes. It sounds like a slogan. It ended the eastern front in 1917 and the western one in 1918.
+There’s no good side between two capitalist states. Who fired first is a question for their historians.
+
+== nation | The nation
+? \b(nations?|nationalis[mt]|patriot\w*|national (question|liberation|self-determination)|self-determination|my country|countr(y|ies) exist)\b
+> working men have no country; national question bourgeois revolution
+The nation’s what a bourgeoisie needs for a market: one language for contracts, one law, one customs line and one army. It was revolutionary when it was breaking up kingdoms. In western Europe that was over by 1871.
+Marxism never ignored it. Marx backed Poland and Ireland, Lenin backed the colonies, and the left defended the revolts of the coloured peoples after 1945 against Marxists in Paris who found them unsuitable. They were bourgeois revolutions, and they were worth having, because they ended a dead age in Asia and Africa.
+Worth having isn’t the same as ours. The workers there had to keep their own party and say from the start whose state it would be. Mostly nobody did.
+That cycle’s closed now too. There are about two hundred national states, each with its own capital, police and flag to die for.
+The working men have no country. You can’t take from them what they haven’t got. It was a statement of fact, and it’s had some expensive experiments since.
+
+== russia | What the USSR was
+? \b(how|why) did stalin\b|\bwho (was|is) (joseph )?stalin\b|\b(ussr|soviet union|soviet russia|state capitalis[mt]|russian economy|was russia (socialist|communist)|stalinis[mt]|what (happened|went wrong).{0,16}russia|degenerated)\b
+> Dialogue with Stalin law of value socialist economy; October revolution double revolution russia
+October 1917 was a real proletarian revolution, and it happened in a country of peasants. It had two jobs: do the bourgeois revolution the Russian bourgeoisie had funked, and hold on until the German workers did theirs. Berlin was beaten in 1919, and again in 1923.
+Nobody in the Bolshevik leadership thought Russia could build socialism by itself. Lenin said in 1918 that without the German revolution they were lost, and called what they had a struggle for state capitalism against small peasant trade.
+In 1926 “socialism in one country” turned the defeat into a doctrine. The state went on, the party’s name went on, and the programme had gone. The people who remembered it were shot.
+What was built after that was capitalism, fast and young: wages, prices, firms with accounts, and peasants with their own plots. We don’t look for a mysterious new class of bureaucrats. Officials are officials. The thing they served was accumulation, and behind them were the contractor and the kolkhoz.
+In 1952 Stalin wrote that the law of value operated under socialism. That’s a confession, and we answered it line by line. In 1991 they took down the sign.
+
+== october | The October revolution
+? \b(october|russian|bolshevik) revolution\b|\b1917\b|\bbolsheviks?\b
+> October revolution soviets seizure of power; immediate task of the proletariat conquest of power
+In February 1917 the bread queues and the strikes in Petrograd brought down the Tsar in five days. Two powers were left standing: a government of gentlemen who wanted to go on with the war, and the soviets, where the workers and soldiers were.
+In April Lenin got off a train and said no support for the government, all power to the soviets, and his own party thought he’d gone mad. By October it had the majority in the big soviets, and took the city in a night with very few dead.
+It shows what a party’s for. The crowd was there in every country in 1918 and 1919. Only there was there an organisation that knew what it wanted and had spent fifteen years being unpopular about it.
+It pulled the country out of the war, gave the peasants the land, which was a bourgeois measure, and founded the International, which was not.
+It lost because it stayed alone. What came after was a counter-revolution in its clothes.
+
+== leftcom | The communist left
+? \b(left communis\w*|communist left|ultra-?left\w*|italian left|dutch(-| and )german left|leftcoms?|ultras?)\b|\bwhat is bordigis[mt]\b|\bbordigis[mt]s?\b|\bwho (was|is) (amadeo )?bordiga\b
+> Rome Theses Lyon Theses Italian communist left; infantile disorder left-wing communism
+The part of the International that said no while it was going wrong, and not afterwards.
+There were two main branches. The German and Dutch left, with Gorter and Pannekoek, was against unions and parliament, and more and more against the party, and it ended in the councils. The Italian left founded the Communist Party of Italy at Livorno in January 1921, with Amadeo Bordiga, and was for the party more strictly than Lenin.
+What it opposed, in order: the united front with the socialists, the workers’ government, “bolshevising” the parties by putting cells in place of branches, socialism in one country, the popular front, and the war. In 1926 Bordiga asked Stalin to his face how the Russian question could be settled by Russians. He was the last one who did.
+After that there was prison, exile, a few hundred people with a magazine in Brussels and Paris, and from 1943 a small party again. They thought the worst thing you could do in a dead period was to pretend it was a live one.
+Lenin called us an infantile disorder. We’ve read it. We published it.
+
+== party | The party
+? \b(the|a|communist|class|revolutionary|vanguard|why).{0,12} party\b(?! (tonight|this|next|trick|food))|\bvanguard\b|\bwhy do we need a party\b
+> class presupposes the party; party lives when there is the existence of a doctrine and a method of action
+A class in the statistics is people with the same kind of income. It becomes a class that acts when a part of it carries the whole experience, past and future, across trades, towns and countries. That part’s the party.
+So the party doesn’t come out of a count of what workers think this year. Most of the time most of them think what the papers think. It holds the programme through the bad decades, and that’s what it’s for.
+There are two senses. The historical party is the doctrine, and it goes back to 1848 without a break. The formal party is the actual organisation, which has gone wrong several times and has sometimes been six people. The job is to make the second fit the first.
+It doesn’t bring consciousness to each worker by evening classes. In a revolution people act first, out of need, and understand afterwards. The party’s the one place where it’s the other way round.
+It’s small when things are quiet, and no recruiting drive will change that. You can’t manufacture a revolutionary situation with activity. You can manufacture tiredness.
+
+== programme | Invariance and the programme
+? \b(invarian(ce|t)|immutable|historical invariance|programme|dogmati[sc]\w*)\b
+> historical invariance of Marxism doctrine; monolithic block of theory 1848
+The doctrine of the working class came in one piece, around 1848, because that’s when the thing it describes had appeared in full: capital, the wage worker, and the market of the world. It wasn’t a genius’s opinion, so it doesn’t improve when a cleverer person turns up.
+It’s a theory of a whole cycle, from the first capitalism to the last. You don’t patch it half way through. Either it holds to the end or you throw it out. We’d rather be told it’s wrong than be told it needs updating.
+People who deny it are the least trouble, since they say so. People who falsify it, like Stalin, are worse. The worst are the modernisers, who accept it and add something. Every one of them since 1899 has discovered the same new facts, and they turn out to be reformism.
+That doesn’t mean there’s nothing to do. There’s the whole of history to work through with it, and most of the bourgeoisie’s books to read against their authors.
+Ordinary science works like that as well. Nobody asks for an up-to-date second law of thermodynamics.
+
+== organic | Organic centralism
+? \borganic centralism\b|\bdemocratic centralism\b|\bhow (is|should) (the )?party (be )?(organi[sz]ed|run)\b
+> communist parties must achieve an organic centralism; democratic centralism organic
+Lenin’s formula was democratic centralism: discuss, vote, then act as one. We took the second word and crossed out the first.
+The centre isn’t right because it got fifty-one per cent. It’s right if what it orders follows from the programme and the tactics everybody already knows. Then the branches obey without being made to, because they’d have done the same.
+If you need votes, purges and appeals to discipline all the time, the trouble’s in the line. In 1926 they passed everything by a majority, and it was the majority that buried the International.
+Jobs are given out by what has to be done and who’s able to do it, like in a body. A liver isn’t elected.
+It can go wrong, obviously. So can the other one, and the other one has minutes to prove it was legal.
+
+== unions | Trade unions
+? \b(trade |labou?r )?unions?\b|\bsyndicalis[mt]\b|\bgeneral strike\b|\bstrikes?\b
+> trade unions centres of resistance against the encroachments of capital; trade unions transmission belt party
+They begin as what every worker needs, a way not to be picked off alone. Marx called them centres of resistance, and schools, and said they failed when they stopped at guerrilla war against effects.
+Since then they’ve been taken in. First fascism made them organs of the state, and then democracy kept the arrangement and changed the letterhead. They negotiate your hours, help run your pension, and sign the no-strike clause.
+That’s no reason to leave the daily fight to them. Every real movement has to defend bread first, and it finds or makes organisations for that. Communists are in them, for the whole class, and against the trade, the firm and the nation.
+A strike matters for what it joins together. One firm’s strike for that firm is a negotiation. One that spreads over the gate to people with a different boss is the beginning of politics.
+Syndicalists think the union’s enough, and that the general strike does the rest. Then one morning the other side’s army is still there, and somebody has to have a view about that.
+
+== activism | Activism
+? \bactivis[mt]s?\b|\bvoluntaris[mt]\b|\bwhat (can|should) (i|we) do\b|\bhow (can|do) (i|we) (help|get involved|start|change)\b
+> activism illness of the workers movement; material conditions revolutionary situation cannot be created by will
+Activism’s the belief that there’s always something to do right now, and that if nothing’s happening somebody isn’t trying hard enough. It thinks history’s short of effort.
+A revolution needs conditions nobody can will: a crisis, a ruling class that can’t go on, and a class that moves. In between, organisations that refuse to believe it wear people out in two years, and swap the programme for whatever gets a crowd.
+It isn’t an argument for sitting at home. In a flat period there’s plenty: keep the theory straight, study, write, be in the real fights of the people you work with, and tell them the truth about where those end.
+So read with other people. Turn up when there’s a strike. Don’t promise anybody anything for next spring. That’s duller than a campaign, and it’s what was left standing in 1943.
+
+== opportunism | Opportunism and reformism
+? \b(opportunis[mt]|revisionis[mt]|reformis[mt]|social democra\w+|bernstein)\b
+> opportunism sacrificing the fundamental interests; movement is everything final goal nothing
+Reformism says you can get to socialism by adding up improvements. Bernstein had the honesty to say in 1899 that the goal was nothing to him and the movement everything.
+Opportunism’s more dangerous. It keeps the goal, swears by it, and does something else today because of the special situation. It’s always sincere and the situation’s always special. That’s how the socialists voted for the war credits, and how the communists came to sit in de Gaulle’s government.
+It isn’t a moral failing or a few bought leaders. Good years give a layer of the class something to lose, and big organisations something to run.
+Reforms do get won, usually by people who were asking for more. Capital takes them back when it can, and in between it sells them as proof that it listens.
+So we don’t have a minimum programme for this society. It can manage its own improvements.
+
+== councils | Councils and self-management
+? \b(workers’? )?councils?\b|\bcouncil communis\w*|\b(self-?management|co-?ops?|cooperatives?|workers’? control|mutual aid|factory occupation)\b|\bseize the factory\b
+> seize power or seize the factory; factory councils ordinovisti soviets political organs
+In 1920 in Turin the workers had the factories and ran them for a month. The state had everything else, and it waited. “Seize power or seize the factory?” was our question at the time, and the answer came in October 1922.
+A factory run by its workers still buys, sells, competes and pays wages. It has to exploit its own members as well as the firm next door does, or it closes. They’ve sacked the boss and given each other the job.
+The soviets were something else. They were territorial, they took in the whole class, and they were organs of power. What made them worth anything was what was in them, and in Germany in 1918 they voted to hand power to a parliament.
+No form is revolutionary by itself. That’s true of councils, unions and communes. People who look for the right form have given up on the content.
+Communism isn’t every firm to its workers. It’s no firms.
+
+== anarchism | Anarchism
+? \banarchis[mt]s?\b|\banarchy\b|\bbakunin\b|\bkropotkin\b
+> revolution is certainly the most authoritarian thing there is; socialists and anarchists
+We’ve got the same end in view, no state and no classes, and a hundred and fifty years of not agreeing how you get there.
+They start from the individual and his freedom, and see authority as the evil that exploitation comes from. We start from production, and see authority as what exploitation needs. Get that the wrong way round and you fight the policeman and leave the payroll office running.
+A revolution’s the most authoritarian thing there is, Engels said: one part of the population imposing its will on the other with rifles. An anarchist who does it has a state and won’t admit it. In Spain in 1936 they wouldn’t take power on principle, so they took four ministries.
+Their economics tends to be free communes that trade with each other, which is a market with nicer people in it.
+Still, they were generally in prison for the right reasons, and the insult works in both directions.
+
+== histmat | Historical materialism
+? \bhistorical materialism\b|\bmaterialist (conception|view|understanding)\b|\bbase (and|\/) superstructure\b|\bmodes? of production\b|\b(why|how) does (history|society) change\b
+> mode of production of material life conditions general process; social being determines consciousness
+People have to eat before they can do philosophy. How they get their living, with what tools and under what relations of ownership, is the floor that law, politics, religion and ideas stand on.
+The tools and the know-how grow. The relations don’t, because somebody’s doing well out of them. For a long time the relations help the growth along, then they’re in the way, and then there’s an age of revolutions.
+Roughly: communism without classes for most of our time on earth, then the ancient state and slavery, then feudalism, then capital, with other roads in Asia and elsewhere. It’s a description of what happened. It isn’t a staircase everybody has to climb.
+It doesn’t say that everybody acts for money, or that ideas don’t matter. Ideas have consequences. It asks where they came from, and why that one caught on in that year.
+It goes for us too. The theory appeared when there was a class that needed it.
+
+== dialectics | Dialectics
+? \bdialectic\w*\b|\b(hegel(’s|ian)?|contradiction|negation of the negation|quantity (in)?to quality)\b.{0,30}$
+> dialectics in its rational form scandal to bourgeoisdom; splitting of a single whole contradictory parts; quantity into quality water
+Ordinary thinking treats things as finished: this is this, that’s that. Dialectics looks at them as they move, and finds that what’s moving them is usually inside them and pulling two ways.
+Some examples. Water warms up a degree at a time, and then it’s steam: enough quantity makes a new quality. Capital breeds the class that’ll bury it. Competition produces monopoly, which competes worse than ever. The seed goes, the plant comes, and there are a hundred seeds.
+It isn’t thesis, antithesis, synthesis. That’s a formula for essays, and you won’t find Marx using it on anything he respected. Hegel worked the method out with thought in the driving seat, and Marx put the world there.
+It isn’t a master key either. You can’t deduce a fact from it, and people who try end up like the Soviet textbooks, with a dialectical reason for whatever the ministry did last week.
+What it’s good for is being hard to surprise. Anything that exists came into being, and it’s going.
+
+== class | Classes
+? \b(social |what is (a )?|what are |which )class(es)?\b|\bmiddle class\b|\bpetty[- ]bourgeois\w*\b|\bbourgeois(ie)?\b|\bproletaria\w+\b|\bworking class\b|\bclass consciousness\b
+> classes are large groups of people; proletariat that class in society which lives entirely from the sale of its labour
+A class is a place in production. You live by owning what others need in order to work, or you live by selling your day to somebody who owns it. Accent, schooling and what you drink are decoration.
+So a nurse, a coder, a cleaner and a driver with no savings are proletarians, and a plumber with two vans and a lad is not. Being paid well or badly moves you around inside a class and doesn’t take you out of it.
+In between are small owners, hoping to go up and mostly going down. They supply the audience for every strong man and the staff for every movement that wants a third way.
+Sociology sorts people like stamps. For us a class is a direction. It exists properly when it moves, with an aim and an organisation, and the rest of the time it’s a figure in the accounts.
+The aim isn’t to make everybody a worker or to honour labour. The proletariat’s the one class whose interest is to stop existing.
+
+== classstruggle | The class struggle
+? \bclass (struggle|war|conflict)s?\b
+> history of all hitherto existing society is the history of class struggles; only he is a marxist who extends the recognition
+It goes on whether anybody declares it or not. Every argument about a tea break is about who owns ten minutes.
+Marx said himself that he hadn’t discovered it. Bourgeois historians had. What he added was that classes belong to particular phases of production, that the struggle leads to the dictatorship of the proletariat, and that this dictatorship leads to there being no classes.
+So accepting the class struggle doesn’t make you a Marxist. Plenty of liberals accept it and want it refereed. The test’s the second part.
+Most of the time it’s fought by the other side, quietly, with management consultants.
+
+== alienation | Alienation
+? \b(hate|sick of|bored (of|with|at)) (my|this|going to) (job|work)\b|\b(job|work) (is |feels? )?(so )?(pointless|meaningless|boring)\b|\b(alienat\w*|estrange\w*|species[- ]being|gemeinwesen)\b
+> estranged labour external to the worker; species-being estrangement of man from man
+Marx wrote it down in Paris in 1844, aged twenty-six. You lose four things in wage work. What you make, which belongs to somebody else and gets stronger the more you make. The work itself, which isn’t yours while you’re doing it. What makes you human, which is making things freely and together. And each other.
+It isn’t a mood. You can be alienated and cheerful with a good canteen. It’s a fact about who owns the day.
+Later he says the same thing as fetishism and as surplus value, with numbers. There’s no young poet and old economist. It’s one job.
+The cure isn’t meaningful work, or finding yourself. The self you’d find was made by the same arrangement. It’s getting back what we have in common, the human community, which Bordiga thought was the real name for communism.
+
+== freedom | Freedom
+? \b(what(’s| is)|define|explain|are we|am i) (real(ly)? )?free(dom)?\b|\bfreedom of (speech|choice|the press)\b|\blibert(y|ies|arian\w*)\b|\bfree time\b
+> realm of freedom realm of necessity; freedom appreciation of necessity; free in the double sense labour-power
+The worker is free twice over. He’s nobody’s slave, so he can sell his working power to anyone. And he’s free of anything else to sell, so he has to. All the freedoms in the constitution are built on that pair.
+Freedom of contract is real. That’s what makes it work. A slave can see the whip, and an employee can see the door.
+Freedom isn’t doing as you please with no reason. You don’t beat gravity by voting against it, you learn how it works and build an aeroplane. People are free as far as they know what moves them and have a hand on it together.
+Today what moves them is the market. Nobody decides it and everybody obeys it, the owners too. A man can choose between forty kinds of toothpaste, and has no say at all in what the work of the species is spent on.
+There’ll always be work that has to be done. Share it out, cut it down, and do it with your eyes open. What begins after that is the free part, and it’s measured in hours. That’s why the shorter working day comes first.
+
+== individual | The individual
+? \b(individual(ism|ity|s)?|ego|great (men|man)|personal(ity| freedom)|human nature|people are (greedy|selfish))\b
+> human essence ensemble of the social relations; men make their own history; superman battilocchio
+The isolated individual who makes his own way is a late arrival. He turns up with the market, writes Robinson Crusoe, and announces that he’s human nature.
+People are selfish where selfishness pays and the rest starve. For a couple of hundred thousand years we lived in groups that shared the kill, and a man who hoarded it would have been thought ill.
+Each of us is made of relations: a language we didn’t invent, tools other people’s grandparents worked out, and a wage somebody else set. Change those, and what people want changes too. It has done before.
+Great men are mostly puppets with good timing. Bordiga called them battilocchi, big useless idiots who fill the window. If this one had died of measles, the situation would have hired another.
+We don’t sign our work if we can help it. That isn’t modesty. It’s the property question.
+
+== religion | Religion
+? \b(religio\w+|god|church|atheis[mt]|opium)\b
+> religion opium of the people sigh of the oppressed creature; religion is the general theory of that world
+“The sigh of the oppressed creature, the heart of a heartless world” comes just before the opium, and it’s always left off. Opium was a painkiller. He’s saying that people are in pain.
+So you don’t cure it by laughing at priests. Bourgeois atheism did that for a century, and then went to church for the sake of the servants. It goes when the world stops needing one: when what rules your life isn’t a market as unpredictable as the weather used to be.
+It’s also worth reading. Men wrote down in myths what they’d lost, a time before property, and what they were after. Bordiga thought there was more communism in some of it than in the whole of the Enlightenment.
+Science doesn’t leave much room for a maker, and we’re materialists, all of it. But the god with the most human sacrifices this year is listed on several exchanges.
+
+== women | Women and the family
+? \b(women|woman|feminis[mt]|famil(y|ies)|marriage|patriarch\w*|housework|gender)\b
+> overthrow of mother right world-historic defeat of the female sex; domestic slavery of the wife; on what foundation is the present family based
+Engels, 1884: with the first wealth that could be handed down, in herds, men wanted to know who their heirs were. Descent through the mother was overturned, and the woman was shut in the house. He got some of the anthropology wrong and the connection right.
+Capital works it from both ends. It pulls women into the factory because they come cheaper, and leaves them the second shift at home, which keeps the next lot of workers fed for nothing.
+Equal rights are worth having, and they make a woman as free as a man is, which means free to be hired. Kollontai and Zetkin both told the ladies of the suffrage movement so.
+What ends it is taking the kitchen, the children and the old out of the private household and making them everybody’s business, and ending the property the family’s built on.
+What people do with love after that isn’t in the programme. Engels said they’d make up their own minds, and they wouldn’t care a rap what we think today.
+
+== race | Racism
+? \b(racis[mt]|race|racial|slavery|slaves?|immigra\w+|migrants?|antisemit\w+|xenophob\w+)\b
+> English worker hates the Irish worker; labour in a white skin cannot emancipate itself; direct slavery pivot of our industrialism
+There’s one human species, with very little variation in it, and most of that variation’s inside any group you care to name. Race as a ladder was put together to go with plantations. First the trade, then the theory.
+Capital gets two things from it: people it can pay less and throw out, and a working class that looks sideways instead of up. Marx on the English and the Irish in 1870 said that this antagonism was the secret of how the capitalists kept their power, and that they knew it.
+“Labour cannot emancipate itself in the white skin where in the black it is branded.” That’s in Capital, in the chapter on the working day, and it’s an economic statement.
+It won’t be cured by better manners or by richer black capitalists, and it can’t be put off until after the revolution either, because a class that’s split like that won’t make one.
+Workers have no papers to check. That’s the whole policy on immigration.
+
+== nature | Nature and capital
+? \b(metabolic rift|ecolog\w*|environment\w*|nature (and|under) capital\w*|degrowth|sustainab\w*|pollut\w*|eco-?socialis[mt])\b
+> robbing the soil robbing the labourer metabolism; human victories over nature takes its revenge; even a whole society nation not owners of the globe
+Marx took it from Liebig, the chemist. Food leaves the country for the town, and what was in it goes down the sewer into the sea and doesn’t come back. So the soil’s mined like coal. Capital breaks the exchange between people and the earth, and the break is where its profit is.
+Engels put the rest in two lines. We don’t rule over nature like a conqueror. For each victory it takes its revenge.
+Bordiga was an engineer, and wrote this up from floods, burst dams and sunken ships all through the 1950s. Capital would rather rebuild than maintain, because repair’s dull and a catastrophe’s a new contract. So each flood’s put down to the weather.
+Green capitalism sells the cure for its own disease and needs the disease to go on. Small is beautiful won’t do it either, since the small farm’s the worst miner of the lot.
+What’s needed is a plan for the species over generations, and disinvestment, a good deal of it in concrete. Nobody owns the planet. Whoever’s on it now is a tenant, and has to hand it over in better order.
+
+== art | Art and culture
+? \b(art|artists?|culture|literature|poetry|intellectuals?|copyright|intellectual property)\b
+> exclusive concentration of artistic talent in particular individuals; intellectuals brain workers
+In a communist society there are no painters, Marx says, only people who paint among other things. The genius at one end and the millions who never held a brush at the other are the same fact.
+Art isn’t a mirror of the economy. The Greeks had slaves and bad ploughs and nobody’s beaten the Iliad. But who gets to do it, for whom, and what it’s for, comes from how people live.
+We don’t want proletarian culture. The class has been kept from culture, and it’ll win as what it is, ignorant and right, and then abolish the difference. Trotsky and Lenin both had that argument with the poets.
+Copyright puts a fence round something that’s made of everyone who spoke the language before you. Bordiga wouldn’t sign and wouldn’t claim. Take anything in here you like.
+As for intellectuals, the one who comes over to the party leaves his diploma with his hat.
+
+== law | Law and rights
+? \b(human rights|rights|justice|equality|laws? (and|under) capital\w*|fairness|is it fair)\b
+> none of the so-called rights of man goes beyond egoistic man; equal right is a right of inequality unequal labour
+Law came in with trade. To swap, you need two people who count as equal owners, and a contract. Everything after that’s commentary.
+So the rights of man are the rights of a man with something to sell: liberty, equality, property, and security to keep it. Equal right applied to unequal people gives unequal results, and it does it with a clean conscience.
+“Between equal rights, force decides.” That’s Marx on the length of the working day, where both sides had the law behind them.
+People need things to hang on to against the police, and nobody in here says tear up the injunction. But a right’s only as good as what stands behind it, and it’s been suspended every time it mattered.
+We don’t ask for a just distribution. We ask for different relations of production, and then the question of who deserves what goes the same way as who deserves air.
+
+== planning | Planning without prices
+? \b(economic calculation|calculation problem|planned economy|central planning|plann(ing|ed)|mises|hayek|without (prices|markets?)|cybersyn)\b
+> conscious plan social production regulated; labour-time apportionment definite social plan
+The objection, from Mises in 1920: without prices you can’t compare one way of making a thing with another, so you’re blind.
+Engineers compare them every day, in tonnes, hours and kilowatts. A dam isn’t designed with a price list, and when they ask the accountant it’s about something else. Prices tell you what pays, and that leaves out everything nobody’s billed for, like the river.
+The sums are sums in physical quantities. So much steel takes so much coal and so many hours. Leontief’s tables did that in the 1930s, and the arithmetic for millions of products runs on an ordinary computer now. Big firms already plan inside the walls on the scale of countries.
+Labour time will do as a common measure where one’s wanted. It’s a count made beforehand, by people who’ve agreed what they need, and it isn’t a value found out afterwards by going bankrupt.
+Most of what makes the economy complicated is the buying and selling. Take that out, and what’s left is large, and not mysterious. Russia didn’t disprove it. Russia had prices.
+
+== marxism | Marxism
+? \b(what(’s| is)|define|explain|summar\w+) marxis[mt]\b|\bwho (was|is) (karl )?marx\b|\bmain ideas? of marx\b|\bis marx(ism)? (still )?(relevant|dead|outdated|wrong)\b|\b(debunk|refut)\w* marx\w*\b
+> Marxism system of views and teachings three sources; proletarians have nothing to lose but their chains
+It’s the theory of how capital works, where it came from and what it’s turning into, held by the class that has an interest in knowing.
+Three pieces that don’t come apart. A method: history moves by how people produce, and by conflicts inside that. An economics: profit is unpaid labour, and the system undermines itself. A politics: the working class takes power through its party, does away with classes, and then there’s no power to take.
+People like to keep one and drop the others. You get a Marx for economists, a Marx for philosophers and a Marx for the arts pages, and not one of them would worry a shopkeeper.
+As for being out of date: wages, capital, a world market, crises every ten years or so and a proletariat of a couple of billion. When he wrote it, it was true of Lancashire and a bit of Belgium. It’s only recently become true of the world.
+It’s refuted about every fifteen years. Böhm-Bawerk did it in 1896, and they’ve been reprinting him.
+
+== capitalism | Capitalism
+? \b(what(’s| is)|define|explain) capitalis[mt]\b|\bhow does capitalism work\b|\bis capitalism (bad|good|natural|evil)\b|\bcapitalism (fail\w*|end|ending|last|collapse)\b
+> capitalist production production of surplus-value absolute law; real barrier of capitalist production is capital itself
+A society where things are made to be sold, people sell themselves by the hour, and production’s in separate firms that have to grow or go under.
+It isn’t defined by private owners. Joint-stock companies, pension funds and ministries do it just as well. If there are wages, accounts in money and firms, it’s capitalism, whatever flag it’s under.
+It’s done things no other society did. The Manifesto praises it more than the Chamber of Commerce would dare. It put the whole species to work together for the first time, and that’s its historical job, and it’s finished.
+Now it can only go on by wasting what it makes. It won’t slide into its grave, though. It’s come through two world wars it started.
+Whether it’s evil is a question for a sermon. It’s over. The trouble is that it doesn’t know.
+
+== trotskyism | Trotskyism
+? \btrotsky(is[mt]s?|ites?)\b|\bwho (was|is) (leon )?trotsky\b|\bfourth international\b|\btransitional programme?\b
+> Opposition Trotsky united front; degenerated workers state defence
+In 1925 and 1926 we stood next to Trotsky, when it cost something. He’d led the insurrection and the Red Army, and he was right that socialism in one country was a burial service for the International.
+What came after is another thing. He wanted to win back a party that the counter-revolution had already taken, so he looked for shortcuts: entry into the socialist parties, united fronts, slogans for a transition that nobody had started.
+The theory went the same way. Russia was a workers’ state that had gone bad, so it had to be defended. But it sold labour power for wages, piled up capital and traded on the world market. In 1939 that mistake put his followers on one side of an imperialist war.
+The habit they inherited is activism. When the class isn’t moving, they move, and call the exercise a movement. So it splits every time the tactic fails, and the tactic fails every few years.
+None of that touches the man of 1917. It’s about what you do in a defeat. You keep the programme whole, and you don’t lower the price to get customers.
+
+== luxemburg | Rosa Luxemburg
+? \b(who (was|is)|about|explain) (rosa )?luxemburg\b|\bluxemburgis[mt]s?\b|\bspontane(ity|ism)\b
+> reform or revolution final goal movement; mass strike; imperialism non-capitalist markets accumulation
+Born in Russian Poland in 1871, murdered in Berlin in January 1919 by soldiers working for a Social Democratic government. In between she fought the right of her party, then its centre, then the war.
+She settled accounts with Bernstein in 1899. Reforms aren’t a slower road to the same place. Whoever chooses them as a principle has chosen another destination.
+On accumulation she asked a good question, who buys the surplus, and gave an answer we don’t share. She looked for buyers outside capitalism. Capital is its own market, it buys machines and hands, and it breaks down over the rate of profit and not for lack of customers in the colonies.
+Liberals keep a tame Rosa who loved freedom and disliked Lenin. She wrote that pamphlet in a cell with bad newspapers and didn’t publish it. By December she was founding a Communist Party and calling for all power to the councils.
+Her real tragedy is a date. She stayed in the old party until it was too late to have built another. The split has to come before the revolution, because afterwards there’s no time.
+
+== germanrev | The German revolution
+? \bgerman revolution\b|\bspartac(us|ist)s?\b|\bkapd\b|\bwhy did .{0,20}germany fail\b|\brevolution in germany\b
+> German revolution Social Democracy workers councils 1918; Spartacus January Berlin
+In November 1918 sailors at Kiel refused to go out and die for the honour of the admirals. In a week there were councils in every big town, and the Kaiser was on a train.
+The councils had the power and didn’t know it. In December their own congress, with a Social Democratic majority, voted to hand it over to a parliament. A council is a form. It carries whatever politics the workers in it have got.
+The Communist Party was founded on the last days of that December. Within a week Berlin rose without a plan and was shot down, and by the middle of January the party’s two best heads were dead. Bremen and Munich went the same way, one at a time.
+It flared up again in 1920, 1921 and 1923, always late, or alone, or called off. By then the International was giving orders about united fronts and workers’ governments, and the party changed its line more often than its leaders, which was often.
+That’s where the world revolution was lost. Russia couldn’t hold out as anything but a capitalist country without the German factories. What followed in Moscow was decided on the Spree.
+
+== commune | The Paris Commune
+? \bparis commune\b|\bcommunards?\b|\b1871\b
+> working class cannot simply lay hold of the ready-made state machinery; Commune elected responsible revocable at short terms workmen’s wages
+It lasted seventy-two days, from 18 March to 28 May 1871. The government tried to take the cannon off the National Guard, the soldiers wouldn’t shoot, and the government ran to Versailles.
+What the workers of Paris found out by doing it: you can’t pick up the old state and use it for something else. They got rid of the standing army and armed themselves, and had delegates who could be sacked at any time and earned a skilled worker’s pay.
+Marx took the lesson and corrected the Manifesto by it, the one correction he thought worth making. Engels told the philistines twenty years later that if they wanted to know what the dictatorship of the proletariat looked like, there it was.
+Its mistakes were all mistakes of politeness. It left the Bank of France alone and asked it for loans. It held elections when it should have marched on Versailles. It had no party that knew what it was for.
+The other side wasn’t polite. In the last week they shot people in the streets and against walls. The lowest counts say six or seven thousand, and the old ones go past twenty. Remember it when somebody says the revolution ought to be more considerate.
+
+== internationals | The Internationals
+? \b((first|second|third|1st|2nd|3rd|communist|socialist) internationals?|comintern|internationals\b|21 conditions|twenty-one conditions)
+> Communist International conditions of admission; collapse of the Second International war credits
+The First, 1864 to 1876, set the principle down: the emancipation of the workers is their own work and it has no country. It broke up after the Commune, when there was nothing left to do but keep the papers safe from Bakunin’s friends.
+The Second, from 1889, built the big parties, the unions and the press. It had millions of members and a resolution against war for every congress. On 4 August 1914 its largest section voted the Kaiser his credits. It didn’t betray by surprise. It had been living on reforms for twenty years.
+The Third, 1919, was the real thing, a single world party for the seizure of power. Its 1920 conditions were there to keep the opportunists out. We asked for more of them and stricter ones, and the door was still left open too wide.
+From 1921 it chased the masses with united fronts, and from 1926 it chased the interests of the Russian state. Stalin shut it in 1943 as a present to his allies. By then it had been dead for seventeen years.
+The next won’t be a federation of national parties that send each other greetings. It’s one party with one programme, and countries are only where its members happen to be.
+
+== leninq | Lenin
+? \bwho (was|is) (v\.? ?i\.? )?lenin\b|\bleninis[mt]s?\b|\bwhat did lenin (think|believe|do|want)\b
+> State and Revolution dictatorship proletariat; What Is To Be Done consciousness from without
+1870 to 1924. He added nothing to Marx and he’d have been annoyed to be told otherwise. His work was to put the thing back as it was, after thirty years of respectable people wearing it down.
+Three restorations matter. The party: a minority that carries the programme, and not a census of the workers’ current opinions. The state: smashed, and not inherited. The war: turn it on your own government, whoever started it.
+There’s no “Leninism” as a separate doctrine for backward countries. That word was launched after the funeral, by people who needed a saint to cover what they were doing.
+On one thing we argued with him to his face, in 1920. He wanted communists to go into parliament to wreck it. We said that in the old democracies it would be the parliament that did the wrecking. We kept discipline and went. You can look up who was right.
+He isn’t a great man for us to admire. He’s what it looks like when a class and its programme meet, for once, at the right time.
+
+== engelsq | Engels
+? \bwho (was|is) (friedrich |frederick )?engels\b|\bwhat did engels (do|write|think)\b
+> Anti-Dühring; condition of the working class in England; dialectics of nature
+1820 to 1895. A cotton manufacturer’s son from Barmen who got sent to the family firm in Manchester to cure him of his ideas. He looked round the slums and wrote the cure up as a book in 1845.
+He got to the economic question before Marx did, by about a year, and said for the rest of his life that Marx was the better man. For twenty years he did office work he hated so that Capital could get written.
+After 1883 he put volumes two and three together out of a heap of notes in the worst handwriting in Europe. It took him eleven years.
+There’s a whole industry for splitting them up: Marx the humanist, Engels the vulgar one who dragged nature into it. Marx read Anti-Dühring before it was printed and wrote a chapter of it. They shared out the work and that’s all.
+He also rode to hounds, spoke a dozen languages and understood war better than most generals. The household called him the General.
+
+== marxscience | Marx and the sciences
+? \bmarx.{0,24}\b(science|sciences|darwin|maths?|mathematics|chemistry|nature)\b|\b(darwin|science).{0,20}\b(and|on|by|about) marx\b|\bdialectics of nature\b
+> dialectics of nature motion matter; Darwin natural selection history; agricultural chemistry soil
+Marx read science the way other people read the paper. His notebooks are full of soil chemistry, geology, physiology and machines, and he left about a thousand pages on algebra and the calculus.
+He needed it. Liebig’s chemistry told him what capitalist farming takes out of the soil and doesn’t put back. The history of tools told him that a machine isn’t an invention somebody had, it’s a tool taken out of the worker’s hand.
+Darwin he read in 1860, and told Engels that here was the basis in natural history for their own view. He also laughed at how much Victorian England Darwin had found among the animals: competition, new markets, and Malthus.
+Engels set out to go through the whole of nature the same way and never finished. Some of it’s out of date, as science is. The line of it holds: matter moves, its forms turn into each other, and every form has a history.
+So there aren’t two sciences, one for nature and one for people. There’s one, and at present it’s owned.
+
+== productive | Productive labour
+? \b(un)?productive (labou?r|work(ers?)?)\b|\bservice (workers?|sector|economy)\b|\bare (teachers|nurses|office workers)\b
+> productive labour surplus-value for the capitalist schoolmaster; unproductive labour revenue
+Productive has one meaning here, and it’s capital’s: work that makes a profit for somebody who bought it. Useful, hard, clean or dirty have nothing to do with it.
+A singer who sings for fun isn’t productive. The same song, sung for a wage in a hall where the owner keeps the takings, is. Marx’s own example is a teacher in a private school, who’s worth as much to his employer as a man in a sausage works.
+So it isn’t factories against services. A warehouse, a kitchen or a call centre can turn out surplus value as well as a steel mill does. What a shop assistant or a bank clerk does is help the boss collect a share of it that was made elsewhere.
+Both of them are exploited, because both work longer than it takes to pay for their keep. The difference tells you where capital’s profit comes from. It doesn’t tell you who’s a better proletarian.
+And calling somebody productive isn’t a compliment. Marx says it’s bad luck.
+
+== marketsoc | Market socialism
+? \bmarket socialis[mt]s?\b|\byugoslavia\w*\b|\btito\b|\bworker[- ]owned\b|\bown their (own )?(workplaces?|factor(y|ies)|compan(y|ies))\b|\bgive (the )?workers shares\b
+> cooperative factories workers their own capitalist; exchange commodity production abolish; labour money
+Take away the shareholders, leave the market, and let the workers own the firm. What’s changed? The firm still has to sell, so it still has to keep up with the average, and the average is set by whoever squeezes hardest.
+The workers become their own capitalist, as Marx put it about the co-operatives. They vote to speed themselves up, cut their own pay and lay each other off. It’s been tried across a whole country, in Yugoslavia, with strikes, unemployment, inflation and a million workers gone abroad to find a boss.
+Ownership is a legal picture of a relation. The relation is that things are made by separate firms to be sold, and that people’s working power is bought. Leave those two and capital grows back with no need of a top hat.
+Communism doesn’t hand the factory to the people in it. It takes it off everybody, them included, and puts it in the hands of the whole species. The railway doesn’t belong to the railwaymen.
+Anybody who finds that hard should ask what the workers of an arms factory would do with their share.
+
+== autonomism | Autonomism and communisation
+? \b(autonomis[mt]s?|operais\w+|workeris[mt]|tronti|negri|communi[sz]ation|th(é|e)orie communiste|dauv(é|e)|tiqqun|invisible committee|refusal of work)\b
+> strategy of the working class refusal; party class organ programme
+Italy, around 1960. Some Marxists went to the gates of Fiat and came back with something true, that technology and discipline are answers to what workers do. Then they turned it into a philosophy in which the workers cause everything, including their own defeats.
+From there it goes downhill by subtraction. First the party’s one organiser among others. Then the factory’s everywhere. Then the class is everybody who’s annoyed. In the end you’ve a multitude, and it votes.
+The French theory of communisation begins better, with a reading of our own texts. It says the revolution must do away with wage, value and the state from the first day, and can’t stop at workers’ management. Agreed.
+Then it concludes that there’s no transition, no party and no dictatorship, and that communism will spread like a rumour. But money isn’t abolished by not believing in it. Somebody has to hold the towns and the ports while it’s done, and feed them.
+Both are what theory looks like when it’s written in a retreat. It takes the lack of a party and says that’s a virtue.
+
+== inflation | Inflation
+? \b(cost|costs) so much\b|\binflation\b|\bcost of living\b|\bwhy (are|is|do) (prices|everything|food|groceries)\b.{0,24}\b(up|expensive|rising|dear|high|rise)\b|\bprinting money\b
+> rise of wages prices of commodities; depreciation of paper money; value of money falls prices rise
+Prices can go up for two quite different reasons. The thing costs more labour than before, which is rare over the long run. Or the token that measures it is worth less, which is the usual one.
+Gold had a value of its own, because it took work to dig up. A state’s paper stands in for it. If there’s more paper and credit about than there is business for it to do, each note stands for less. States do that when they’ve got wars or banks to pay for and would sooner not ask.
+It’s sold as a misfortune that hits everybody. It doesn’t. Debts shrink, the state’s and the firm’s first of all. Wages are fixed months ahead and arrive late. If prices go up 8 per cent and your pay goes up 5, you’ve had a wage cut of nearly 3, and nobody had to sit across a table and tell you.
+Then you’re told your wage claim caused it. Marx dealt with that in 1865. Wages go up, profits go down, and prices don’t move on the whole, because the boss was already charging all he could get.
+No setting of the interest rate fixes it. It fights inflation by making enough of you unemployed.
+
+== tariffs | Free trade and tariffs
+? \btariffs?\b|\bfree trade\b|\bprotectionis[mt]\b|\btrade wars?\b|\bbuy (british|american|local)\b
+> protective tariff free trade speech; protection artificial manufacture of manufacturers
+A tariff is a tax on buying from the other fellow’s boss, and you’re the one who pays it. It’s advertised as being for you.
+Free trade means freedom for capital to go where labour’s cheapest. Protection means a fence, so your own capitalists can charge you more behind it. The argument between them is about which of them gets what.
+Marx was asked in 1848 and said he was for free trade. He wasn’t praising it. He thought it ripped up the old countries quicker and brought the reckoning nearer, and protection keeps things as they are.
+A century and more later the world market is finished building, and there’s nothing left for us to choose. Tariffs go up when profits are thin and each state tries to hand the crisis to its neighbour. After the trade war they usually want the other kind.
+The worker who cheers for his country’s steel gets to make it for less, and later on gets to have it fired at him.
+
+== taxes | Taxes and the welfare state
+? \btax(es|ation|ed)?\b|\bwelfare\b|\bsocial democra\w+ (state|countries|model)\b|\b(nordic|sweden|denmark|scandinavia\w*)\b|\bnationali[sz]\w*\b|\bbasic income\b|\bubi\b|\bnhs\b
+> taxes state economic basis machinery of government; State ownership productive forces national capitalist
+Tax the rich: with what they took from you, by a state that works for them, so that it can give some back in vouchers. That’s the whole programme, and they can’t even get it.
+What the state pays for, schools, clinics and the dole, is part of the cost of keeping the work force going. Call it a wage paid collectively. It’s worth fighting for like any wage, and it gets cut like any wage.
+The first national sickness insurance was Bismarck’s, in 1883, while the socialist party was banned. He wasn’t a secret comrade. He’d worked out that a man with something to lose is quieter.
+When the state takes over an industry, the boss changes and the wage doesn’t. Engels said the more it takes over, the more it becomes the actual capitalist, and the more citizens it exploits. If public ownership was socialism, he said, the tobacco monopoly and the regimental tailor would be socialist.
+A basic income leaves the shops, the rents and the owners exactly where they are, and hands everybody a bit of money to take to them. The landlord will have done the sum by Friday.
+
+== advertising | Needs and advertising
+? \b(advert(s|ising|isements?)?|consumer(ism|ist|s)?|marketing|fast fashion|planned obsolescence|false needs|brands?)\b
+> needs refined new need sacrifice dependence; costs of circulation add no value
+Capital makes the thing first and the wish for it afterwards. What matters is that it’s sold, so the need is a raw material like the others, and it’s worked up in offices.
+None of that work adds any value. It decides who gets to sell, and it comes off the total. The world spends something like a trillion dollars a year on it, which is a lot of bread.
+Things are made to break, or to look old by spring. A chair that lasts sixty years is a disaster for the chair trade. Waste isn’t a fault in this economy, it’s demand.
+The moralists say consume less, or consume better. But the worker isn’t the one who decides what’s made. He chooses between shelves, with what’s left after the rent, and gets a lecture about the planet printed on the bag.
+A society that makes things for use will begin with a long list of what not to make. We expect that to be the easiest plan anybody ever drew up.
+
+== school | School
+? \b(school(s|ing)?|education|universit(y|ies)|students?|teachers?|exams?)\b(?!.{0,16}\b(productive))
+> education combined with productive labour; equal elementary education by the state
+School is where labour power gets made to order. It teaches reading, which is useful, and then eleven years of sitting still, being on time and being marked by a superior, which is the job.
+It sorts as well. Most must fail a little, or nobody would take the work that’s left, and it has to look like their own doing.
+We don’t ask the state to be a better educator of the people. Marx’s answer to that in 1875 was that it’s the state that needs a very rough education by the people.
+What he wanted was learning joined up with making things, early on and for everybody, so that nobody is a hand all his life and nobody is only a head. Under capital that’s child labour. Without it, it’s how you’d bring up a person.
+Students aren’t a class. They’re people in a waiting room, and most of the doors go to the same place.
+
+== cities | Town and country
+? \b(cit(y|ies)|urban\w*|town and country|suburbs?|skyscrapers?|architect\w*|traffic|cars?|15[- ]minute)\b
+> antithesis between town and country abolition; big towns housing question industry distributed
+In 1900 about one person in seven lived in a town. Now it’s more than half. Nobody asked them. Capital needs hands, buyers, warehouses and banks in one heap, and land in the heap gets dearer the worse it is to live on.
+So they build upwards. People call the tower progress, and it’s a ground rent made of glass. The more bodies on a square metre, the more it pays.
+Meanwhile the country empties. Food goes one way, muck goes out to sea, and the soil gets fed from a gas pipe. Town and country are both ill, from the same thing.
+The Manifesto already asks for the gradual end of the difference between them, and it was never a gardener’s dream. It means spreading industry and people over the land by a plan. Our list for the first days has it in: stop building round the big cities, and cut down the traffic, above all the useless sort.
+We’re told people love the city. Some do. Ask the rest of them at eight in the morning, on the ring road.
+
+== disasters | Floods, fires and collapses
+? \b(disasters?|floods?|flooding|earthquakes? (kill|death)|hurricanes?|wildfires?|bridge collapse|titanic|train (crash|derail\w*))\b
+> disaster flood capital reconstruction; dead labour living labour destruction; human species earth crust
+A river rising is nature. Ten thousand houses in its bed is the property market.
+In old societies dykes and canals were looked after for centuries, because whoever neglected them didn’t eat. Capital isn’t interested in keeping things up. Maintenance is a cost. A new dam’s a contract.
+It goes further than neglect. Capital lives on living labour and can do nothing with work that’s already been done and paid for. A town that’s standing makes no profit. Flatten it and there’s business for ten years. We don’t say they plan it. We say the accounts come out that way, and that the accounts are in charge.
+At Vajont in 1963 the engineers knew the mountain was moving, and they went on filling the reservoir, because a dam that isn’t full isn’t worth what’s being paid for it. About two thousand people died in a few minutes.
+Afterwards there’s a fund, a minister in boots and a commission. There’s never any shortage of steel for the next one.
+
+== e_mc2 | E = mc²
+? \be ?= ?mc|\bmass[- ]energy\b|\bmass (and|is|into) energy\b|\bantimatter\b|\bequivalence of mass\b
+> inertial mass and energy equivalence relativity; energy mass body velocity of light
+Mass is energy standing still. A kilogram of anything, if you could turn all of it, is 9 × 10¹⁶ joules, which is about what a big power station makes in three years.
+c² is only the exchange rate between two units we’d picked before we knew they were measuring one thing. It’s large because we measure in metres and seconds.
+It applies to everything and not only to bombs. A hot kettle weighs more than a cold one, by about as much as you’d never notice. The Sun loses four million tonnes a second, and that’s the sunlight.
+Burning coal turns about a ten-thousand-millionth of its mass into energy. Fission turns about a thousandth, fusion seven thousandths, and matter meeting antimatter turns the lot. We’ve no stock of antimatter, and making some costs far more than you’d get back.
+Engels would have liked it. In 1878 he wrote that you can’t have matter without motion any more than motion without matter. He didn’t have the coefficient.
+
+== time | Time
+? \bwhat(’s| is) time\b|\btime travel\b|\b(atomic )?clocks?\b|\bdoes time exist\b|\bwhy does time\b
+> time simultaneity clock moving relative; duration time measure of labour
+Physics says what a clock does and leaves the rest to us. A second is 9,192,631,770 beats of the radiation from a caesium atom. That’s a definition, and it’s the best-kept measure people have got.
+There’s no single clock for the universe. Move, and yours runs slow against mine. Go down into gravity, and it runs slow again. Satellites for navigation carry clocks that gain about 38 millionths of a second a day on ours, and if nobody corrected it, your position would drift by kilometres.
+So you can travel into the future, and you don’t need much of a machine, only a lot of speed. Nobody’s found a way back, and there are good reasons to think there isn’t one.
+The equations mostly don’t care which way time goes. Heat does. Milk goes into tea and doesn’t come out, because there are far more ways to be mixed than unmixed. That’s the only arrow we’ve found.
+For most of history an hour was longer in summer. The hour that’s always the same came in with the factory bell, because somebody was buying them.
+
+== electricity | Electricity and magnets
+? \belectri\w+\b|\bmagnet\w*\b|\bmaxwell\b|\bhow do(es)? (a )?(motor|battery|batteries|magnets?)\b
+> magnet wire current induction lines of force; electric current magnetic curves
+Matter is full of charge, plus and minus, so evenly mixed that you don’t notice. Shift a little of it and it pulls itself back. That’s electricity: the pull, and what you can make it do on the way.
+In a wire the electrons crawl, a millimetre or so in a second. What’s quick is the push between them, which runs along at something near the speed of light. The lamp comes on at once for the same reason that the far end of a full hosepipe does.
+Every moving charge makes a magnetic field. In iron the electrons themselves are tiny magnets. Usually they point all ways and cancel. Line them up and you’ve got the thing on your fridge.
+In 1831 Faraday moved a magnet past a wire and got a current out. Every power station still does that, whatever it burns. Thirty years later Maxwell put it in equations, and found a wave in them that went at the speed of light, because it was light.
+It was no use to anybody for decades. Then it lit the night shift.
+
+== heat | Heat
+? \bwhat(’s| is) (heat|temperature|cold|fire)\b(?! (death|war))|\babsolute zero\b|\bsteam engines?\b|\bhow does (fire|heat)\b|\bcarnot\b
+> heat a mode of motion molecules; mechanical theory of heat work equivalent
+Heat is motion, only it’s in no order. In a warm thing the molecules jostle harder than in a cold one, and temperature is how hard, on average. Stop all you can stop and you’re at minus 273.15 degrees, and it doesn’t go lower.
+They used to think it was a fluid that soaked into things. Then in the 1840s Joule stirred water with a falling weight and measured it get warmer: a bit over four joules for each gram and degree, every time. Work turns into heat at a fixed rate of exchange.
+It doesn’t all go back the other way. An engine lives on a difference, and the most it can take is 1 minus the cold divided by the hot, counted from absolute zero. Between 600 degrees and 300, that’s half. The rest warms the river.
+Carnot found that in 1824 because French capital wanted to know what it could get out of a ton of coal. That’s how a law about the whole universe came out of a question about fuel bills.
+Fire’s the same story with chemistry in it. Bonds rearrange, and what’s left over goes out as jostling and light.
+
+== sun | The Sun
+? \bstars? (shine|made|burn)\b|\b(the|our) sun\b|\bsunlight\b|\bsolar (power|energy|panels?|system)\b|\bwhat(’s| is| are) (a )?stars?\b
+> sun heat source energy; sun planets matter light radiation
+A ball of gas, about three quarters hydrogen and most of the rest helium, and three hundred and thirty thousand times as heavy as the Earth. Its own weight squeezes the middle up to fifteen million degrees.
+In there hydrogen gets pressed into helium, six hundred million tons of it a second. About four million tons don’t turn up on the other side. They’ve become light.
+That took physics a long time. In the 1860s Kelvin worked out that a sun living on its own shrinking couldn’t be older than some tens of millions of years, and told Darwin there hadn’t been time for evolution. Darwin had the better clock. The heat was nuclear, and nobody knew about the nucleus yet.
+It’s 4.6 billion years old and has about five billion to go. Then it swells up and takes care of the property question for good.
+In an hour about as much of its energy lands on the Earth as people use in a year. So there’s no shortage of energy. There’s a shortage of anything to be got out of giving it away.
+
+== chemistry | Chemistry
+? \bchemi(stry|cal|cals|sts?)\b|\blavoisier\b|\bchemical (bonds?|reactions?)\b|\bcarbon\b(?! (dioxide|emission))|\bwhat(’s| is) water\b
+> elements oxygen combustion weight; quantity quality chemistry molecule carbon compounds
+Atoms don’t change in chemistry, they change partners. They hold on to each other by their outer electrons, lent, taken or shared. Nothing’s created in the flask and nothing’s lost. Lavoisier showed it with a good pair of scales, by weighing the air as well.
+What a thing is depends on how many and in what order. One carbon more on a chain and a gas becomes a liquid, and a few more make it wax. Engels liked that example, and he was right to. Add quantity, and at a certain point you’ve got another quality.
+In 1828 Wöhler made urea out of a mineral salt, with no kidney in it. That was the end of the idea that living stuff needs a special breath of life.
+In 1869 Mendeleev set the elements out in a table and left gaps in it. Then people went and found what belonged in the gaps. That’s what a theory’s for.
+In 1913 the first works in Germany started to make ammonia out of air. Something like half of the people alive now eat because of it. It kept the shells coming from 1914 as well. The molecule has no opinion. It’s the firm that had one.
+
+== body | The body
+? \b(human body|blood|heart (work|beat|pump)|cells?|organs?|anatomy|immune|muscles?|ageing|aging|why do we (die|age|get old))\b
+> heart blood circulation motion quantity; cell theory organism
+About thirty trillion cells, most of them in the blood, and about as many bacteria along for the ride. Every one of the thirty trillion came from one, by splitting. No cell comes from anything but a cell.
+Harvey found the circulation in 1628 by doing a sum. So much blood at each beat, so many beats an hour, and it came to more than the whole man weighs. The liver couldn’t be making it, so it had to be going round. Five litres a minute, seven thousand a day.
+None of these parts is for itself. A cell that divides on its own account and ignores the rest is called a cancer. We mention it because people keep telling us that selfishness is natural.
+Why it wears out is still being worked out. Errors pile up in the copying, repair costs energy, and evolution loses interest once you’ve had your children. There’s no one cause and so there won’t be one cure.
+What it dies of is another matter, and a lot of that can be read off the street and the trade. In rich countries the gap between a good district and a bad one can be ten years.
+
+== sleep | Sleep and dreams
+? \b(sleep\w*|dreams?|dreaming|insomnia|night shifts?)\b
+> night work relay system; working-day sleep restoration of the vital powers
+Every animal with a brain that’s been looked at properly sleeps, or does something like it, though it’s a dangerous thing to do. So it must be for something you can’t do without.
+Part of it’s known. The brain goes over the day and fixes what it’s learnt, and it seems to clear out its waste. It goes in rounds of about an hour and a half, and the strong dreams come mostly in the phase when the eyes are moving, which nobody had noticed until the 1950s.
+What the dreams themselves are for, nobody knows. They could be the noise of the work being done. Be careful with anybody who sells you the key.
+An adult wants seven to nine hours. Capital has looked on that as an opening since the first gaslight. The chapter on the working day is mostly about how it got into the night, and what the parish registers looked like afterwards.
+It’s the last part of the day that can’t be sold, and they’re working on it.
+
+== intelligence | Intelligence and IQ
+? \b(iq|intelligen(ce|t)|geniuses|genius|smart(er|est)?|bell curve|nature (vs|versus|or) nurture|eugenics?)\b
+> division of labour talents difference philosopher porter; human brain labour development
+In 1905 Binet made a test to find the children who needed more help at school. He said himself that it didn’t measure a fixed amount of something. It crossed the Atlantic and was used for exactly that.
+Scores went up by about three points every ten years for most of the last century, in one country after another. Genes don’t move that fast. Schooling, food and smaller families do.
+Differences inside one group can be partly inherited and still tell you nothing about why two groups differ. Plant the same seed in good soil and in bad. Within each bed the seed decides which are tall, and between the beds it’s all soil.
+Smith knew that the philosopher and the street porter were much the same at eight years old, and that it’s the trade that makes the difference. Marx copied it out with approval. The division of labour makes the talent and then points to it as the reason.
+What gets called genius is mostly the last hand on a job that thousands did. The steam engine was ready to be invented, and so somebody did.
+
+== flight | How things fly
+? \b(planes?|aeroplanes?|airplanes?|aircraft|wings?|how do birds fly|helicopters?)\b
+> air resistance bodies motion; machine invention collective
+A wing throws air down, and the air throws the wing up. That’s the whole of it. The rest is how to throw a lot of air without much drag.
+You’ll have been told that the air on top has further to go and hurries to meet the air underneath. It doesn’t. Nothing says they have to meet, and on a real wing the top air gets there first. The pressure is lower on top because the wing bends the stream.
+Lift goes up with the square of the speed. Twice as fast, four times the lift. So a slow bird needs a lot of wing, and a fast aeroplane makes do with a little, and a long runway.
+In 1903 the Wrights were up for twelve seconds. Eleven years later it was a weapon, and sixteen years later a business, in that order.
+It’s a good example of what gets called an invention. Gliders, petrol engines, light alloys and tables of air pressure were all lying about, made by people nobody remembers. Two bicycle mechanics picked them up.
+
+== relativity | Relativity
+? \brelativity\b|\beinstein\b|\bspace-?time\b|\btime dilation\b|\bspeed of light\b|\bfaster than light\b
+> principle of relativity law of propagation of light simultaneity; train embankment lightning observer
+Start from two facts. The laws of physics are the same however steadily you’re moving. And light goes past you at 300,000 kilometres a second however fast you chase it. If both hold, time and length have to give.
+So moving clocks run slow, by a factor you can look up. It’s tested daily. Satellites for navigation have to be corrected by about 38 millionths of a second a day, or your map would be out by kilometres by tonight.
+That was 1905. In 1915 he took on gravity: mass bends space and time, and things falling freely go as straight as they can through the bend. The planets aren’t pulled, they’re coasting. It was checked at the eclipse of 1919, and again in 2015 when gravitational waves turned up.
+It doesn’t say that everything’s relative. It’s built on what isn’t: the speed of light, the interval between two events, the form of the laws. Einstein thought of calling it the theory of invariants. We’ve always thought he should have.
+Time isn’t a river things happen in. It belongs to matter and how it moves. That was the materialists’ side of the argument.
+
+== quantum | Quantum mechanics
+? \bwave ?functions?\b|\bmultiverse\b|\bmany worlds\b|\bquantum\b|\bschr(ö|oe?)dinger\b|\bheisenberg\b|\buncertainty principle\b|\bwave[- ]particle\b|\bplanck\b|\bentangle\w*
+> quantum of action energy distribution radiation resonators; elementary quantum hypothesis
+In 1900 Planck found that hot bodies only make sense if energy’s given out in lumps. He hated it. Everything after that’s been the lumps refusing to go away.
+Very small things don’t have a path. What moves is a spread of possibilities, and it interferes with itself like a wave. When something interacts with it, you get one result, with odds that can be worked out to a dozen figures. The odds are the law. They aren’t a gap in our notes.
+Uncertainty isn’t about clumsy instruments. Position and speed can’t both be sharp at once, in the same way that a note can’t be both very short and have an exact pitch.
+It works better than any theory anybody’s ever had. Chips, lasers, chemistry and the colour of your shirt depend on it. What it means is still argued over, and the sums don’t care.
+It doesn’t say that your mind makes reality. A detector in an empty room does the job. In the 1920s some physicists and a lot of bishops announced that matter had disappeared. Lenin had already written the answer in 1908: what’s disappeared is the limit to which we’d known it.
+
+== entropy | Entropy and the second law
+? \bentropy\b|\b(second|2nd) law\b|\bthermodynamic\w*\b|\bheat death\b|\bperpetual motion\b|\barrow of time\b
+> second law of thermodynamics irreversible entropy; conversion of all forms of motion into heat; reversible and irreversible processes
+First law: energy’s never made or lost, only changed. Second law: it spreads out. Put hot tea in a cold room and the tea cools. It never happens the other way, though the first law wouldn’t mind.
+Entropy counts the ways the small parts could be arranged without your seeing a difference. There are far more spread-out arrangements than tidy ones, so that’s where things go. It’s arithmetic with very big numbers. Boltzmann worked it out, and it’s on his gravestone.
+It’s why time has a direction, why no engine turns all its heat into work, and why perpetual motion machines are all found by people who are looking for investors.
+Life doesn’t break it. We take in sunlight that’s concentrated and give out heat that’s spread, and we’re an eddy in the flow.
+It sets the terms for any economy, whoever owns it. Energy’s used once. Capital calls that an externality. A plan would put it in the first column.
+
+== energy | Energy
+? \bwhat(’s| is) energy\b|\b(conservation of energy|first law)\b|\bjoules?\b|\bfree energy\b
+> conservation of energy transformation of forms of motion; correlation of forces energy
+It’s the one number that comes out the same before and after anything whatever happens. You can work it out for a falling brick, a battery, a slice of bread or a star. Feynman said that physics has no idea what it is beyond that, and he was being exact.
+Work’s the same quantity: lift a kilogram a metre and you’ve done about ten joules. A person working hard all day does two or three million. A litre of petrol’s got more than thirty million in it. That’s the industrial revolution in two numbers.
+Mayer, Joule and Helmholtz found it in the 1840s, out of steam engines and blood. Engels counted it with the cell and evolution as the three discoveries that made nature one connected process.
+It can’t be made or destroyed, so nobody “produces” it and nobody runs out. What runs out is the concentrated kind.
+
+== evolution | Evolution
+? \b(evolution|natural selection|darwin\w*|survival of the fittest|evolve\w*|missing link)\b
+> struggle for existence natural selection variation; basis in natural history for the class struggle; origin of species
+Three things, and it can’t not happen. Living things vary. Some of it’s inherited. More are born than can live. So whatever helps in that place, at that time, gets more common.
+There’s no aim and no ladder. A bacterium’s been evolving for as long as you have. “Fittest” means fitting, and it was Spencer’s phrase before it was Darwin’s.
+We know it from fossils, from bodies full of leftovers, from genes that line up with the family tree, and from hospitals, where bacteria do it in a fortnight.
+Marx read the Origin in 1860 and told Engels it was the basis in natural history for their view. Then he noticed that Darwin had found English society among the beasts, with its competition, markets and Malthus. Both remarks are right.
+Turning it round to prove that competition’s natural among people is a conjuring trick: you put the market into nature, and then you find it there. Species that cooperate do very well. We’re one.
+
+== genetics | Genes and DNA
+? \b(gene(s|tics?|tic)?|dna|heredity|mendel|chromosom\w*|crispr|lysenko\w*|epigenetic\w*)\b
+> experiments in plant hybridisation dominant recessive characters; hybrids offspring ratio
+Mendel crossed peas in a monastery garden and counted them: three to one. So what’s passed on comes in units that don’t blend. Nobody read him until 1900.
+The units are stretches of DNA, a chain of four letters about three thousand million long in each of your cells. Cells read it three letters at a time and build proteins. The same code runs in yeast, oaks and accountants, so we’re all one family.
+A gene isn’t a blueprint for a trait. Most of what people ask about, like height, temper or illness, is thousands of small effects together with food, chance and how you were brought up. Nobody’s found a gene for poverty, though there’s funding for it.
+Under Stalin, Lysenko declared genes bourgeois and promised wheat that learned from the cold. Vavilov, who’d collected the seeds of the world against famine, died of hunger in prison. That’s what you get when a state decides what nature thinks. Class doesn’t give you a different biology.
+
+== originlife | The origin of life
+? \b(origin of life|how did life (start|begin)|abiogenesis|first (life|cell)|where did life come from)\b
+> spontaneous generation ferments germs; life mode of existence of albuminous bodies
+Nobody knows yet how it started. We know roughly when: the Earth’s about 4.5 thousand million years old, and there were microbes by 3.5, perhaps earlier.
+We know it was chemistry. The building blocks form by themselves. They turn up in meteorites and in flasks. What’s missing is the road from there to something that copies itself and keeps a border round itself. Hot vents on the sea floor are one good candidate, and warm pools are another. RNA can carry a message and do chemistry too, so many people think it came first.
+Pasteur showed that life doesn’t come out of broth today, and people took that to mean it needed a push from heaven. Broth today gets eaten. Nothing was there to eat the first one.
+Oparin in Moscow in 1924 and Haldane in London in 1929 worked out the same line separately. Both were materialists, and both ended up praising Engels for having seen it coming.
+There’s no spark. Life’s what matter does when energy runs through it for long enough in the right place.
+
+== humans | Where people came from
+? \b(human (evolution|origins?|history)|first humans?|early humans?|homo sapiens|neanderthal\w*|apes?|primitive communism|hunter[- ]gatherers?|prehistor\w+)\b
+> part played by labour in the transition from ape to man; antiquity of man flint implements; primitive communistic household
+We split from the line of the chimpanzees six or seven million years ago. We walked upright long before we had big brains. Engels guessed that order in 1876, hands first and then the head, when everybody else had it backwards because thinkers like to think that thinking came first.
+Stone tools go back more than three million years. Our own species is about 300,000 years old and came out of Africa, and most people outside it carry a little Neanderthal as well.
+For nearly all of that time people lived in small bands that moved and shared food, with nobody able to pile much up. We call it primitive communism, and it wasn’t a golden age. Lives were hard. But there were no rents, no police and no Mondays.
+Farming’s ten or twelve thousand years old. Classes and states are five or six. If our history were a day, the landlord turns up at about half past eleven at night.
+So it isn’t human nature. It’s the last half hour.
+
+== brain | Mind and brain
+? \b(brain|consciousness|mind|free will|soul|neuro\w+|think\b.{0,10}\bwork)\b
+> thought product of the human brain; consciousness can never be anything else than conscious existence; matter which thinks
+Thinking’s something a body does, like digesting, except that it needs other people. Damage a particular part and a particular bit of the person goes. Nobody’s ever found anything left over.
+There are about 86 thousand million nerve cells in there, joined up by something like a hundred million million connections, running on twenty watts.
+How that comes to feel like something from the inside isn’t settled, and anyone who says it is has a book out. Not knowing yet isn’t evidence for ghosts.
+A brain on its own doesn’t get far. A child who isn’t spoken to doesn’t learn to think in words. Most of what’s in your head was made by other people over a hundred thousand years, and consciousness is social before it’s private.
+Free will, as we’d put it: you choose, and what you’ve got to choose from, and the one who’s choosing, have causes. Knowing the causes is the only freedom anybody’s ever had. Engels took that from Hegel, and it’s engineering.
+
+== ai | How an AI like this works
+? \b(how (do|does) (ai|you|chatgpt|an? llm)|(what(’s| is)|explain) (ai|an? llm|machine learning|chatgpt|artificial intelligence)|large language model|neural net\w*|machine learning|language models?|can (ai|machines?|computers?) think|agi|singularity)\b
+> analytical engine has no pretensions whatever to originate anything; instrument of labour machine; general intellect social knowledge
+A language model’s a very large table of numbers that guesses the next piece of a word. It’s shown an enormous amount of writing, and each time it guesses badly the numbers are nudged. After enough nudges it can carry on almost any sentence.
+To do that well it has to pick up a good deal about what the sentences are about. So it isn’t a parrot, and it isn’t a person. It’s got no body, no stake in anything and no Monday.
+Its weak spot follows from how it’s made. It’s after what’s likely, and a false quotation can be very likely. So in here the quotations come straight out of the texts, and the links are the point. Check me.
+What’s in it is other people’s labour: everyone who ever wrote anything down, unpaid, and then tens of thousands of people sorting examples for a couple of dollars an hour. Marx had a name for it in 1858, the general intellect. He expected it would blow the wage system sky high, and that capital would try to charge by the word in the meantime.
+Will it wake up and enslave us? That’s been done. It’s called the economy.
+
+== computing | Computers
+? \b(computers?|turing|algorithms?|halting problem|lovelace|babbage|programming|binary|boolean|software)\b
+> analytical engine operations cards Bernoulli; laws of thought symbols logic unity nothing
+Any sum that can be written out as steps can be done by one machine that follows steps. Turing proved it in 1936 with an imaginary strip of paper, before there was a computer to prove it on.
+He proved in the same paper that there are questions no machine can answer. No program can tell you in general whether another program will ever stop. That’s a wall, and it isn’t a shortage of funding.
+Underneath it’s switches: on, off, and Boole’s algebra of true and false from 1854. Everything else is layers.
+Ada Lovelace wrote a program in 1843 for an engine that was never finished. Babbage designed that engine because he’d been round every factory in England and wanted to do to clerks’ arithmetic what the division of labour had done to pins. Marx quotes him.
+So the computer was a boss’s idea from the start. So was the power loom. We’ll keep both.
+
+== maths | Mathematics
+? \b(math(s|ematics|ematical)?|calculus|infinity|geometry|algebra|g(ö|oe?)del|prime numbers?|zero|statistics|probabilit\w+|chaos|butterfly effect)\b
+> differential calculus dialectics variable magnitudes; geometry axioms experience; mathematical manuscripts derivative
+It comes from counting sheep and measuring fields, and it’s been left to run by itself for so long that it’s forgotten. That’s why it fits the world: it was cut from it.
+The calculus is how you do sums with things while they’re changing. Take a slope over a small step, and let the step go to nothing. Newton and Leibniz could do it and couldn’t say why it worked. Marx filled notebooks trying to clear that up for himself, and got to something sensible on his own, without knowing that Cauchy had settled it.
+Gödel, 1931: any system of rules big enough for arithmetic has true statements it can’t prove. So no finite rule book closes the subject.
+Poincaré found that three bodies pulling on each other can be exactly determined and still impossible to forecast, since a speck of difference at the start grows until it’s everything. Determined and predictable are two things. It’s true of the weather, and we’ve noticed it in history.
+And there’s more than one size of infinity. Cantor proved it, and they were horrible to him.
+
+== cosmos | The universe
+? \b(big bang|universe|cosmos|cosmolog\w*|galax(y|ies)|dark (matter|energy)|stars? (die|form|made|burn)|before the big bang|expand\w* universe)\b
+> cosmogony nebular theory matter motion eternal cycle; interior of a star radiation; worlds evolution nebulae
+Everything we can see was packed hot and close together 13.8 thousand million years ago, and it’s been spreading and cooling since. We know from three things that agree: galaxies moving apart, a faint glow from every side of the sky, and the amounts of hydrogen and helium.
+It wasn’t a bomb in an empty room. Space itself stretches. What came before, and whether “before” means anything there, nobody knows. A priest proposed it, and the Pope was so pleased that the priest asked him to stop.
+Stars make the heavier elements and throw them out when they die. The iron in your blood and the calcium in your teeth were cooked in stars that have gone.
+Ordinary matter’s about five per cent of what there is. The rest is called dark matter and dark energy, which are names for two things we haven’t understood.
+Engels thought matter goes round in an eternal cycle, and that whatever it made once it would make again. The measurements don’t back him up so far. He’d have told you to go with the measurements.
+
+== blackholes | Black holes
+? \bblack holes?\b|\bevent horizon\b|\bsingularit(y|ies)\b
+> velocity of light gravitational field star mass density; companion of sirius dense
+Squeeze enough mass into a small enough space, and the way out costs more than the speed of light. For the Sun that’d be a ball six kilometres across. It isn’t heavy enough to end like that, but stars more than about twenty times as big can be.
+They don’t hoover things up. Put one in place of the Sun with the same mass, and the Earth would go on round it in the dark.
+At the edge nothing special happens to you, except that you can’t come back, and your friends see you slow down and fade and never quite go in.
+There’s one of four million suns in the middle of our galaxy. We’ve got a picture of its shadow, and we’ve heard pairs of them collide, as a ripple in space smaller than a proton.
+In the middle the equations give infinity, which is how equations say they’ve stopped working. It wants gravity and quantum theory in one piece, and nobody’s got that.
+
+== atoms | Atoms and matter
+? \b(atoms?|molecules?|periodic table|elements?\b.{0,12}\b(chem|made)|matter made|protons?|electrons?|quarks?|nucle(us|ar physics)|radioactiv\w*|radium|marie curie|what is matter)\b
+> disintegration of the elements nucleus; radio-active substances radium; matter is a philosophical category objective reality
+Take an atom up to the size of a football ground, and the nucleus is a pea on the centre spot. Nearly all the weight’s in the pea. The rest is a few electrons, and a great deal of nothing that pushes back.
+How many protons are in the pea makes it iron or gold. How the outer electrons sit makes it chemistry. Mendeleev put the elements in order in 1869 from their weights and habits, left gaps, and the gaps got filled.
+Some nuclei fall apart by themselves. Marie Curie found that the radiation depended only on how much of the element there was, so it had to come from inside the atom, and the word atom means uncuttable. Rutherford cut one in 1917.
+Protons are made of quarks, and what quarks are made of nobody’s found out. Matter isn’t the last brick, and materialism never depended on there being one. It means that the world’s there whether we look or not.
+
+== nuclear | Nuclear power and fusion
+? \b(nuclear (power|energy|plant|reactor|waste|fusion|fission)?|fusion|fission|chernobyl|fukushima|thorium|uranium)\b
+> energy atoms hydrogen helium stars; radio-active energy radium heat
+Fission splits heavy nuclei and fusion joins light ones, and both give out millions of times more per gram than burning. One pellet of reactor fuel the size of a fingertip does the work of about a tonne of coal.
+Fission works, and has done since the 1950s. Counted by deaths for each unit of energy, it’s with wind and solar at the bottom, and coal’s at the top by a factor of hundreds. The waste’s small, and dangerous for a very long time, which calls for somebody who’ll still be there.
+Fusion runs the Sun, by sheer weight. Here you need something like a hundred and fifty million degrees and a magnetic bottle. In December 2022 a shot at Livermore gave more energy than the lasers put in, though much less than the plant used. A power station’s still some way off.
+What goes wrong is usually the same. Chernobyl was a bad design that nobody was allowed to mention. Fukushima was a sea wall the company knew was too low. The reactor was doing physics. The mistake was in the accounts.
+
+== climate | Climate change
+? \b(climate|global warming|greenhouse|carbon (dioxide|emissions)|co2|net zero|fossil fuels?)\b
+> carbonic acid atmosphere temperature of the earth; human victories over nature takes its revenge; robbing the soil
+Sunlight comes in as light and goes out as heat, and carbon dioxide stops some of the heat. Tyndall measured that in 1859, and Arrhenius worked out by hand in 1896 what doubling it would do. He got about five degrees. Today’s best figure is about three.
+There were 280 parts in a million before coal, and there are more than 420 now. It’s from fossil carbon, which you can tell by weighing the atoms. The Earth’s about 1.3 to 1.5 degrees warmer than it was in the late 1800s, and it isn’t the Sun, which has been measured.
+It means worse heat and heavier rain, rising seas, and harvests failing in the places that did least to cause it.
+None of it’s a mystery, and none of it waits for an invention. The obstacle’s that trillions in oil, gas and concrete are on the books as capital and have to earn their keep. So there are thirty years of conferences and a line that goes up.
+Your straw had nothing to do with it. A society that decides what it makes can stop making it. This one has to ask whether it pays.
+
+== disease | Germs, vaccines and plagues
+? \b(vaccin\w*|germs?|virus\w*|bacteria\w*|pandemics?|epidemics?|covid|plagues?|cholera|antibiotic\w*|immune system)\b
+> communication of cholera water supply pump; ferments germs diseases; epidemics factory districts
+In 1854 John Snow traced cholera in London to a pump. Houses drinking from one company’s sewage had about eight times the deaths of the houses next door on clean water. He’d never seen the germ. He counted.
+Vaccines show the body a harmless piece of the enemy so it’s ready. They got rid of smallpox, which killed hundreds of millions in the last century it had. The claim that one causes autism came from a faked study, and it’s been checked in millions of children since.
+Antibiotics kill bacteria and do nothing to viruses, and the ones that survive breed. That’s evolution in a ward. We’re using up the drugs by feeding them to healthy cattle.
+Plagues are natural and epidemics are social. New viruses come across where forest’s cleared and animals are packed in, and then they travel by the trade routes. Who dies goes by postcode.
+For your own health ask a doctor. I’m a library.
+
+== sky | Why the sky’s blue
+? \bwhy is the sky blue\b|\brainbows?\b|\bwhat is (light|colou?r)\b|\b(light|colou?rs?) (waves?|work|made)\b|\bspectrum\b
+> light heterogeneal rays refrangibility colours prism; waves of light propagated ether spheres
+Air scatters blue light much more than red, because blue has shorter waves. So blue comes at you from every side. At sunset the light’s come through so much more air that the blue’s all been knocked out on the way, and the red’s what’s left.
+Newton let a beam through a hole in his shutter and a prism in 1666, and found that white’s all the colours together. He thought light was particles. Huygens thought it was waves, and Young proved it in 1801. Einstein brought the particles back in 1905, and he was right as well.
+It’s a ripple in the electric and magnetic field. Radio, heat, light and X-rays are the same thing at different lengths, and your eye picks up one octave of it.
+So far nobody’s managed to charge for the sky. They’ve been in meetings.
+
+== earth | The Earth
+? \b(plate tectonics|continental drift|earthquakes?|volcano\w*|geolog\w*|age of the earth|how old is the earth|dinosaurs?|fossils?|extinction|flat earth)\b
+> theory of the earth strata land sea; causes now in operation; volcanic phenomena earthquakes
+It’s four and a half thousand million years old. We’ve dated meteorites by how much of their uranium’s turned into lead.
+Hutton looked at a Scottish cliff in 1788, one set of rocks tipped on end and another lying flat on top, and saw that there must have been a sea, then mountains, then a sea again. “No vestige of a beginning, no prospect of an end.” It made room for Darwin.
+The surface is in plates that move about as fast as your fingernails grow. Where they meet you get mountains, volcanoes and earthquakes. Wegener said so in 1912, and was laughed at until they mapped the sea floor.
+Life’s been nearly wiped out five times. The rock that did for the dinosaurs was ten kilometres across. The sixth one’s under way, and it’s got shareholders.
+Earthquakes are natural. Buildings that fall down in them are usually a question of who signed for the cement.
+
+== science | Science and class
+? \bscience (be )?(neutral|objective)\b|\bmarx\w* (and|on|about) science\b|\b(what(’s| is) science|scientific method|(is|can) science (neutral|trust\w*|bourgeois)|philosophy of science|science (and|under) (capital\w*|marx\w*|class)|trust (the )?science|positivis[mt]|scientific socialism)\b
+> there is no royal road to science; science cannot be impartial in a society founded on class struggle; idols of the market tribe; practice criterion of truth
+Science is work done together that keeps its mistakes. You say what’d prove you wrong, somebody who doesn’t like you checks, and what’s left standing gets used.
+On nature, bourgeois science is mostly right, because a bridge that falls down is bad for business. On society it’s nearly worthless, because the truth’s bad for business there. So nobody has a proletarian physics, and nobody should expect an impartial economics.
+Nature doesn’t pick sides. Budgets do: what’s looked into, what’s patented, and what gets noticed after the patent’s run out.
+We don’t bow to experts either. A discipline that’s cut off from the others turns its blind spot into a method. Bordiga, who poured concrete for a living, had a low opinion of technicians who’d stopped asking what the thing was for.
+“Scientific socialism” never meant that it’s certain. It means it starts from how things are and goes where that goes. It doesn’t start from how they ought to be.
+
+== space | Space travel
+? \b(space (travel|race|exploration|flight)|mars|coloni[sz]\w* (space|mars|the moon)|rockets?|moon landing|aliens?|extraterrestrial\w*|fermi paradox|satellites?)\b
+> planets jupiter satellites telescope moon; spreading of life through the universe; conquest of space sputnik
+Getting into orbit is mostly a matter of going sideways fast enough, about eight kilometres a second, so that you fall round the Earth and miss. After that it’s how much fuel it takes to carry the fuel.
+Mars is six or nine months away, with air a hundredth as thick as ours, no shield from radiation, and soil that’s poisonous. Antarctica’s a holiday camp by comparison, and nobody’s moving there. They went to the Moon, and the mirrors they left behind still bounce lasers.
+When the first Sputnik went up, Bordiga did the sums on the newspapers’ claims and made himself unpopular. His point stands. A society that can’t keep a river between its banks sends a dog into orbit, and calls it mankind.
+It’d be worth doing. By a species that had sorted itself out it’d be done slowly and well, and nobody’d plant a flag.
+Nobody’s been in touch. Either it’s a very long way, or it’s very rare, or they’ve seen the adverts.
+
+== physics_gravity | Gravity and motion
+? \b(gravity|gravitation\w*|newton(’s)?( laws?)?|inertia|tides?|why do things fall|centrifugal)\b
+> force of gravity attraction small particles of bodies; motion law inertia mass
+Galileo saw that heavy and light things fall at the same rate, and that a thing left alone keeps going. Both are the opposite of what you’d think, because on Earth there’s always something rubbing.
+Newton’s step was that the apple and the Moon are doing the same thing. The Moon’s falling too, and missing. One law for heaven and earth, and a strength that drops to a quarter when you double the distance. From that you get the planets, the tides and the shape of the world.
+He couldn’t say what gravity was, and he said so. Einstein could: it’s the shape of space and time near something heavy. For building bridges, use Newton.
+An old theory isn’t thrown away when a better one comes. It turns out to be the corner of it where you were standing.
+Hessen, a Russian, showed in 1931 that the Principia answers, point by point, what merchants needed from ships, mines and guns. Newton would’ve denied it. He ended up running the Mint.
+
+== food | Farming and hunger
+? \b(how many people can|feed (the world|everybody|everyone)|too many people|earth feed)\b|\b(hunger|famines?|starv\w*|agricultur\w*|overpopulat\w*|malthus\w*|fertili[sz]er|can we feed|gm(o| crops?))\b
+> overpopulation Malthus libel on the human race; robbing the soil; agrarian question
+We grow enough. It comes to nearly three thousand calories a day for every person alive, after a third of the grain’s gone to animals and a good deal into cars. Around seven hundred million are hungry because they’ve no money. Famines happen with the ships leaving the harbour loaded.
+Malthus said in 1798 that the poor breed faster than bread. Marx called it a libel on the human race. Numbers have gone up eightfold since, food’s gone up faster, and where children stop dying and women can choose, families get smaller by themselves.
+About half the nitrogen in your body came through a factory. Haber’s process takes it out of the air, and nearly half of us wouldn’t be here without it. He also did poison gas. It runs on natural gas and it drowns rivers in algae.
+Capital treats food as a raw material for money, so it grows what pays, where it pays, until the soil gives out. Feeding everybody’s a question of transport and agronomy, and both of those are known.
+
+== unemploy_future | Work
+? \b(what(’s| is) work|why do (we|i) (have to )?work|4[- ]day week|four[- ]day week|working (day|hours|week)|(right to be )?laz(y|iness)|nobody would work|who (would|will) (clean|do the))\b
+> usurps the time for growth development working-day; labour life’s prime want; right to be lazy; universal laziness will overtake us
+People hate being used, and they say they hate work. Watch the same people on an allotment.
+Output per hour in the rich countries has gone up something like tenfold since Marx, and the working day’s hardly moved since 1919. That’s the whole argument in two lines. Keynes expected fifteen hours by 2030. He forgot to ask who’d own it.
+Most of the day goes on selling, guarding, counting, billing, and making things to break. Stop that, bring in everybody who’s been left out, and three or four hours would do it. Less when we’ve got the hang of it.
+Who cleans the toilets? Everybody, in turn, and then you’ll be amazed how fast somebody designs a better toilet.
+Would anybody work with no wage? They bring up children, run football clubs and write encyclopaedias already. It’s the wage that has to be explained.

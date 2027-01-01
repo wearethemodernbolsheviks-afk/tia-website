@@ -61,6 +61,12 @@
    "slug": "national-liberation",
    "title": "National Liberation",
    "blurb": "Leaders of anti-colonial and partisan revolutions who took up Lenin's name: Ho Chi Minh in Vietnam, Tito in Yugoslavia, Fidel Castro and Che Guevara in Cuba."
+  },
+  {
+   "code": "NM-11",
+   "slug": "scientists",
+   "title": "The Scientists",
+   "blurb": "Nature, from Archimedes’ levers to Einstein’s clocks: the people who worked out how it goes, in their own words. Marx and Engels read a good many of them."
   }
  ],
  "people": [
@@ -2486,6 +2492,596 @@
      "year": "1927",
      "kind": "link",
      "url": "https://www.marxists.org/history/usa/parties/cpusa/voices-of-revolt/01-Maximilien-Robespierre-VOR-ocr.pdf"
+    }
+   ]
+  },
+  {
+   "slug": "archimedes",
+   "name": "Archimedes",
+   "years": "c. 287 BC — 212 BC",
+   "place": "Syracuse",
+   "group": "NM-11",
+   "role": "He weighed shapes against each other on an imaginary lever and got their volumes, eighteen centuries before the calculus. A Roman soldier killed him.",
+   "works": [
+    {
+     "id": "archimedes-method",
+     "slug": "the-method",
+     "title": "The Method",
+     "year": "c. 250 BC",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "Translated from J. L. Heiberg’s German edition by Lydia G. Robinson, Chicago, 1909.",
+     "key": true
+    }
+   ]
+  },
+  {
+   "slug": "bacon",
+   "name": "Francis Bacon",
+   "years": "1561 — 1626",
+   "place": "London",
+   "group": "NM-11",
+   "role": "He said knowledge has to be got out of nature by experiment, in order, by many people together. Marx called him the real founder of English materialism.",
+   "works": [
+    {
+     "id": "bacon-1620-novum-organum",
+     "slug": "novum-organum",
+     "title": "Novum Organum",
+     "year": "1620",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "Edited by Joseph Devey, 1902, from the older English translation.",
+     "key": true
+    }
+   ]
+  },
+  {
+   "slug": "galileo",
+   "name": "Galileo Galilei",
+   "years": "1564 — 1642",
+   "place": "Pisa → Florence",
+   "group": "NM-11",
+   "role": "He pointed a telescope at the sky and found mountains on the Moon and four moons going round Jupiter. The Church locked him in his house for what followed from it.",
+   "works": [
+    {
+     "id": "galileo-1610-sidereal-messenger",
+     "slug": "the-sidereal-messenger",
+     "title": "The Sidereal Messenger",
+     "year": "1610",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "Translated by Edward Stafford Carlos, London, 1880.",
+     "key": true
+    }
+   ]
+  },
+  {
+   "slug": "harvey",
+   "name": "William Harvey",
+   "years": "1578 — 1657",
+   "place": "London",
+   "group": "NM-11",
+   "role": "He measured how much blood the heart moves in half an hour, saw that the body couldn’t be making that much, and concluded that it goes round.",
+   "works": [
+    {
+     "id": "harvey-1628-motion-of-the-heart",
+     "slug": "on-the-motion-of-the-heart",
+     "title": "On the Motion of the Heart and Blood in Animals",
+     "year": "1628",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "Translated from the Latin by Robert Willis, 1847.",
+     "key": true
+    }
+   ]
+  },
+  {
+   "slug": "hooke",
+   "name": "Robert Hooke",
+   "years": "1635 — 1703",
+   "place": "London",
+   "group": "NM-11",
+   "role": "He ran the experiments for the Royal Society. Looking at a slice of cork through a microscope he saw little boxes, and called them cells.",
+   "works": [
+    {
+     "id": "hooke-1665-micrographia",
+     "slug": "micrographia",
+     "title": "Micrographia",
+     "year": "1665",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "The text of the first edition, London, 1665.",
+     "key": true
+    }
+   ]
+  },
+  {
+   "slug": "huygens",
+   "name": "Christiaan Huygens",
+   "years": "1629 — 1695",
+   "place": "The Hague → Paris",
+   "group": "NM-11",
+   "role": "He said light was a wave, built the pendulum clock, and worked out that Saturn has a ring.",
+   "works": [
+    {
+     "id": "huygens-1690-treatise-on-light",
+     "slug": "treatise-on-light",
+     "title": "Treatise on Light",
+     "year": "1690",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "Translated by Silvanus P. Thompson, London, 1912.",
+     "key": true
+    }
+   ]
+  },
+  {
+   "slug": "newton",
+   "name": "Isaac Newton",
+   "years": "1642 — 1727",
+   "place": "Cambridge → London",
+   "group": "NM-11",
+   "role": "Gravity, the laws of motion, the calculus, and the colours in white light. He also ran the Mint and had coiners hanged.",
+   "works": [
+    {
+     "id": "newton-1704-opticks",
+     "slug": "opticks",
+     "title": "Opticks",
+     "year": "1704",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "The fourth edition, London, 1730.",
+     "key": true
+    }
+   ]
+  },
+  {
+   "slug": "hutton",
+   "name": "James Hutton",
+   "years": "1726 — 1797",
+   "place": "Edinburgh",
+   "group": "NM-11",
+   "role": "He looked at Scottish rocks and saw that the land is worn into the sea and raised again, over and over. He found no trace of a beginning.",
+   "works": [
+    {
+     "id": "hutton-1795-theory-of-the-earth",
+     "slug": "theory-of-the-earth",
+     "title": "Theory of the Earth, Volume I",
+     "year": "1795",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "The text of the first edition, Edinburgh, 1795.",
+     "key": true
+    }
+   ]
+  },
+  {
+   "slug": "lavoisier",
+   "name": "Antoine Lavoisier",
+   "years": "1743 — 1794",
+   "place": "Paris",
+   "group": "NM-11",
+   "role": "He put everything on the scales before and after, and found that nothing was lost. He named oxygen. He was also a tax collector, and they guillotined him for that.",
+   "works": [
+    {
+     "id": "lavoisier-1789-elements-of-chemistry",
+     "slug": "elements-of-chemistry",
+     "title": "Elements of Chemistry",
+     "year": "1789",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "Translated by Robert Kerr, Edinburgh, 1790.",
+     "key": true
+    }
+   ]
+  },
+  {
+   "slug": "faraday",
+   "name": "Michael Faraday",
+   "years": "1791 — 1867",
+   "place": "London",
+   "group": "NM-11",
+   "role": "A blacksmith’s son and a bookbinder’s apprentice, with hardly any mathematics. He found out how to get electricity from a moving magnet, and every power station still does it his way.",
+   "works": [
+    {
+     "id": "faraday-1861-candle",
+     "slug": "the-chemical-history-of-a-candle",
+     "title": "The Chemical History of a Candle",
+     "year": "1861",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "Edited by William Crookes, from lectures given at the Royal Institution.",
+     "key": true
+    }
+   ]
+  },
+  {
+   "slug": "lyell",
+   "name": "Charles Lyell",
+   "years": "1797 — 1875",
+   "place": "London",
+   "group": "NM-11",
+   "role": "He taught geologists to explain the past by causes still at work, and gave Darwin the time evolution needs.",
+   "works": [
+    {
+     "id": "lyell-1863-antiquity-of-man",
+     "slug": "the-antiquity-of-man",
+     "title": "The Antiquity of Man",
+     "year": "1863",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "The third edition, as printed in Everyman’s Library, without the editor’s introduction.",
+     "key": true
+    }
+   ]
+  },
+  {
+   "slug": "darwin",
+   "name": "Charles Darwin",
+   "years": "1809 — 1882",
+   "place": "Shrewsbury → Down",
+   "group": "NM-11",
+   "role": "He showed that living things come from other living things, and how: there are more born than can live, they aren’t all the same, and the ones that fit leave more behind. Marx read him in 1860 and wrote to Engels that here was the basis in natural history for their view.",
+   "works": [
+    {
+     "id": "darwin-1859-origin-of-species",
+     "slug": "the-origin-of-species",
+     "title": "On the Origin of Species",
+     "year": "1859",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "The text of the first edition, London, 1859: the one Engels and Marx read.",
+     "key": true
+    },
+    {
+     "id": "darwin-1871-descent-of-man",
+     "slug": "the-descent-of-man",
+     "title": "The Descent of Man",
+     "year": "1871",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "The second edition, London, 1874.",
+     "key": true
+    }
+   ]
+  },
+  {
+   "slug": "snow",
+   "name": "John Snow",
+   "years": "1813 — 1858",
+   "place": "York → London",
+   "group": "NM-11",
+   "role": "The son of a labourer in a coal yard. He traced cholera to a water pump by going from door to door, before anybody had seen the germ.",
+   "works": [
+    {
+     "id": "snow-1855-cholera",
+     "slug": "on-the-mode-of-communication-of-cholera",
+     "title": "On the Mode of Communication of Cholera",
+     "year": "1855",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "The second edition, London, 1855.",
+     "key": true
+    }
+   ]
+  },
+  {
+   "slug": "lovelace",
+   "name": "Ada Lovelace",
+   "years": "1815 — 1852",
+   "place": "London",
+   "group": "NM-11",
+   "role": "She translated a paper on Babbage’s Analytical Engine and added notes three times as long, with a program in them. It was for a computer nobody had built.",
+   "works": [
+    {
+     "id": "lovelace-1843-analytical-engine",
+     "slug": "the-analytical-engine",
+     "title": "Sketch of the Analytical Engine",
+     "year": "1843",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "The memoir by L. F. Menabrea, translated by Ada Lovelace with her own notes, from Taylor’s Scientific Memoirs.",
+     "key": true
+    }
+   ]
+  },
+  {
+   "slug": "boole",
+   "name": "George Boole",
+   "years": "1815 — 1864",
+   "place": "Lincoln → Cork",
+   "group": "NM-11",
+   "role": "A shoemaker’s son who taught himself. He turned reasoning into an algebra of ones and noughts, and every computer runs on it.",
+   "works": [
+    {
+     "id": "boole-1854-laws-of-thought",
+     "slug": "the-laws-of-thought",
+     "title": "An Investigation of the Laws of Thought",
+     "year": "1854",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "The text of the first edition, London, 1854.",
+     "key": true
+    }
+   ]
+  },
+  {
+   "slug": "tyndall",
+   "name": "John Tyndall",
+   "years": "1820 — 1893",
+   "place": "Leighlinbridge → London",
+   "group": "NM-11",
+   "role": "He measured how gases in the air hold heat in, which is the greenhouse effect, and he told an audience in Belfast that matter was enough.",
+   "works": [
+    {
+     "id": "tyndall-1874-belfast-address",
+     "slug": "the-belfast-address",
+     "title": "The Belfast Address",
+     "year": "1874",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "Delivered to the British Association, with additions, London, 1874.",
+     "key": true
+    }
+   ]
+  },
+  {
+   "slug": "mendel",
+   "name": "Gregor Mendel",
+   "years": "1822 — 1884",
+   "place": "Brno",
+   "group": "NM-11",
+   "role": "A friar who crossed peas for eight years, counted them, and found the laws of inheritance. Nobody noticed until he’d been dead for sixteen years.",
+   "works": [
+    {
+     "id": "mendel-1866-plant-hybridisation",
+     "slug": "experiments-in-plant-hybridisation",
+     "title": "Experiments in Plant Hybridisation",
+     "year": "1866",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "The Royal Horticultural Society’s translation, with William Bateson’s corrections, Cambridge, 1902.",
+     "key": true
+    }
+   ]
+  },
+  {
+   "slug": "pasteur",
+   "name": "Louis Pasteur",
+   "years": "1822 — 1895",
+   "place": "Dole → Paris",
+   "group": "NM-11",
+   "role": "He proved that fermentation and rot are the work of living things, and that they come from other living things and never out of nothing.",
+   "works": [
+    {
+     "id": "pasteur-1876-studies-on-fermentation",
+     "slug": "studies-on-fermentation",
+     "title": "Studies on Fermentation",
+     "year": "1876",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "Translated by Frank Faulkner and D. Constable Robb, London, 1879.",
+     "key": true
+    }
+   ]
+  },
+  {
+   "slug": "wallace",
+   "name": "Alfred Russel Wallace",
+   "years": "1823 — 1913",
+   "place": "Usk → the Malay Archipelago",
+   "group": "NM-11",
+   "role": "He hit on natural selection by himself, with a fever, on an island. He collected beetles for a living, and ended up a socialist.",
+   "works": [
+    {
+     "id": "wallace-1870-natural-selection",
+     "slug": "contributions-to-natural-selection",
+     "title": "Contributions to the Theory of Natural Selection",
+     "year": "1870",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "The second edition, London, 1871.",
+     "key": true
+    }
+   ]
+  },
+  {
+   "slug": "huxley",
+   "name": "Thomas Henry Huxley",
+   "years": "1825 — 1895",
+   "place": "Ealing → London",
+   "group": "NM-11",
+   "role": "He argued Darwin’s case in public when Darwin wouldn’t. He also lectured to working men in the evenings, and Marx and Liebknecht went.",
+   "works": [
+    {
+     "id": "huxley-1863-mans-place-in-nature",
+     "slug": "mans-place-in-nature",
+     "title": "Evidence as to Man’s Place in Nature",
+     "year": "1863",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "On the natural history of the man-like apes, the first of its three essays. London, 1863.",
+     "key": true
+    }
+   ]
+  },
+  {
+   "slug": "poincare",
+   "name": "Henri Poincaré",
+   "years": "1854 — 1912",
+   "place": "Nancy → Paris",
+   "group": "NM-11",
+   "role": "He found chaos in the three-body problem, and came within a step of relativity. Lenin argued with him in 1908.",
+   "works": [
+    {
+     "id": "poincare-1902-science-and-hypothesis",
+     "slug": "science-and-hypothesis",
+     "title": "Science and Hypothesis",
+     "year": "1902",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "Translated by W. J. Greenstreet, London, 1905.",
+     "key": true
+    }
+   ]
+  },
+  {
+   "slug": "planck",
+   "name": "Max Planck",
+   "years": "1858 — 1947",
+   "place": "Kiel → Berlin",
+   "group": "NM-11",
+   "role": "In 1900 he had to assume that energy comes in lumps to get a formula to fit. He spent years trying to get out of it, and couldn’t.",
+   "works": [
+    {
+     "id": "planck-1909-eight-lectures",
+     "slug": "eight-lectures-on-theoretical-physics",
+     "title": "Eight Lectures on Theoretical Physics",
+     "year": "1909",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "Delivered at Columbia University. Translated by A. P. Wills, New York, 1915.",
+     "key": true
+    },
+    {
+     "id": "planck-1920-quantum-theory",
+     "slug": "the-origin-of-the-quantum-theory",
+     "title": "The Origin and Development of the Quantum Theory",
+     "year": "1920",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "His Nobel lecture. Translated by H. T. Clarke and L. Silberstein, Oxford, 1922.",
+     "key": true
+    }
+   ]
+  },
+  {
+   "slug": "arrhenius",
+   "name": "Svante Arrhenius",
+   "years": "1859 — 1927",
+   "place": "Uppsala → Stockholm",
+   "group": "NM-11",
+   "role": "In 1896 he worked out by hand how much the Earth would warm if we doubled the carbon dioxide in the air. He thought it’d be nice.",
+   "works": [
+    {
+     "id": "arrhenius-1908-worlds-in-the-making",
+     "slug": "worlds-in-the-making",
+     "title": "Worlds in the Making",
+     "year": "1908",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "Translated by H. Borns, New York, 1908.",
+     "key": true
+    }
+   ]
+  },
+  {
+   "slug": "curie",
+   "name": "Marie Curie",
+   "years": "1867 — 1934",
+   "place": "Warsaw → Paris",
+   "group": "NM-11",
+   "role": "She took tonnes of ore apart in a shed to get a tenth of a gram of radium, and showed that the radiation comes from the atom itself. It killed her.",
+   "works": [
+    {
+     "id": "curie-1903-radio-active-substances",
+     "slug": "radio-active-substances",
+     "title": "Radio-active Substances",
+     "year": "1903",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "Her doctoral thesis, in the translation printed in the Chemical News, 1903.",
+     "key": true
+    },
+    {
+     "id": "curie-1921-discovery-of-radium",
+     "slug": "the-discovery-of-radium",
+     "title": "The Discovery of Radium",
+     "year": "1921",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "An address at Vassar College, 14 May 1921.",
+     "key": true
+    }
+   ]
+  },
+  {
+   "slug": "rutherford",
+   "name": "Ernest Rutherford",
+   "years": "1871 — 1937",
+   "place": "Nelson → Cambridge",
+   "group": "NM-11",
+   "role": "He found that the atom’s nearly all empty, with a nucleus in the middle, and was the first to break one on purpose.",
+   "works": [
+    {
+     "id": "rutherford-1924-disintegration",
+     "slug": "the-disintegration-of-the-elements",
+     "title": "The Natural and Artificial Disintegration of the Elements",
+     "year": "1924",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "An address at the centenary of the Franklin Institute, Philadelphia, 1924.",
+     "key": true
+    }
+   ]
+  },
+  {
+   "slug": "einstein",
+   "name": "Albert Einstein",
+   "years": "1879 — 1955",
+   "place": "Ulm → Princeton",
+   "group": "NM-11",
+   "role": "Time runs slower if you’re moving, mass is energy, and gravity is the shape of space. He also wrote an article called “Why Socialism?”",
+   "works": [
+    {
+     "id": "einstein-1916-relativity",
+     "slug": "relativity",
+     "title": "Relativity: The Special and the General Theory",
+     "year": "1916",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "Translated by Robert W. Lawson, London, 1920, from the copy at the Marxists Internet Archive, with the equations typed out again.",
+     "key": true
+    },
+    {
+     "id": "einstein-1922-sidelights",
+     "slug": "sidelights-on-relativity",
+     "title": "Sidelights on Relativity",
+     "year": "1922",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "Two addresses, translated by G. B. Jeffery and W. Perrett, London, 1922.",
+     "key": true
+    }
+   ]
+  },
+  {
+   "slug": "eddington",
+   "name": "Arthur Eddington",
+   "years": "1882 — 1944",
+   "place": "Kendal → Cambridge",
+   "group": "NM-11",
+   "role": "He went to an island off Africa in 1919 to photograph an eclipse, and the stars were where Einstein had said they’d be. Then he worked out what holds a star up.",
+   "works": [
+    {
+     "id": "eddington-1920-space-time-gravitation",
+     "slug": "space-time-and-gravitation",
+     "title": "Space, Time and Gravitation",
+     "year": "1920",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "The text of the first edition, Cambridge, 1920.",
+     "key": true
+    },
+    {
+     "id": "eddington-1927-stars-and-atoms",
+     "slug": "stars-and-atoms",
+     "title": "Stars and Atoms",
+     "year": "1927",
+     "kind": "hosted",
+     "lang": "en",
+     "edition": "The text of the first edition, Oxford, 1927.",
+     "key": true
     }
    ]
   }

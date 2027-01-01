@@ -1474,7 +1474,7 @@ def build_index(authors, byslug, works, cols, nm=None):
   </section>
 </div>"""
     ar_scripts = '<script src="/assets/trends.js?v=' + _v('assets/trends.js') + '" defer></script>\n<script src="/assets/ar-tabs.js?v=' + _v('assets/ar-tabs.js') + '" defer></script>\n'
-    ar_desc = 'The major Marxists by tendency, with their works by date and 245 full texts to read, listen to and download.'
+    ar_desc = f'The major Marxists by tendency, and the philosophers, economists and scientists they argued with or learnt from. {nh} full texts to read, listen to and download.'
     out = page('All texts · TIA Archive', ar_desc, '/archive/all/', body.replace('>Archive</h1>', '>All texts</h1>', 1), css=INDEX_CSS + TRENDS_CSS + AR_TABS_CSS, scripts=ar_scripts)
     (ROOT / 'archive' / 'all').mkdir(parents=True, exist_ok=True)
     (ROOT / 'archive' / 'all' / 'index.html').write_text(out.replace('<link rel="canonical"', '<meta name="robots" content="noindex">\n<link rel="canonical"', 1), encoding='utf-8')
@@ -4188,7 +4188,7 @@ TL_RED, TL_WHITE = '#FF2A2A', '#F3EDE5'
 # one colour per band of the timeline; black lines get a grey edge so they show on the dark ground
 TL_COLOUR = {'marxists': TL_RED, 'philosophers': '#B48CFF', 'economists': '#4DA3FF', 'utopians': '#34CFB0',
              'anarchists': '#000000', 'revisionists': '#F2C14E', 'stalinist-line': '#C9824A', 'chinese-line': '#FF6FB5',
-             'national-liberation': '#4CC96B', 'orthodox-centre': TL_WHITE, 'bourgeois-revolutions': '#FF8C42'}
+             'national-liberation': '#4CC96B', 'scientists': '#9AEBF0', 'orthodox-centre': TL_WHITE, 'bourgeois-revolutions': '#FF8C42'}
 TL_EDGE = '#B5ADA8'
 
 
@@ -4196,7 +4196,7 @@ def life(s):
     if re.search(r'\bBC\b', s):
         ys = [-int(y) for y in re.findall(r'\b(\d{1,4})\b', s)]
     else:
-        ys = [int(y) for y in re.findall(r'\b(1[6-9]\d\d|20\d\d)\b', s)]
+        ys = [int(y) for y in re.findall(r'\b(1[4-9]\d\d|20\d\d)\b', s)]
     return ys[0], (ys[1] if len(ys) > 1 else None)
 
 
@@ -4362,7 +4362,7 @@ AR_CSS = """
 """
 NM_POSTER = {'NM-01': 'p_mon_moon', 'NM-02': 'p_hp_napoleon', 'NM-03': 'p_mon_towers', 'NM-04': 'p_rom_five_year',
              'NM-05': 'p_hp_marianne', 'NM-06': 'p_share_the_land', 'NM-07': 'p_mon_motherland_bw',
-             'NM-08': 'p_mon_worker_kolkhoz', 'NM-09': 'p_mon_tiananmen', 'NM-10': 'p_raise_it_higher'}
+             'NM-08': 'p_mon_worker_kolkhoz', 'NM-09': 'p_mon_tiananmen', 'NM-10': 'p_raise_it_higher', 'NM-11': 'p_mon_moon'}
 NM_INDEX_POSTER = 'p_mon_motherland_sunset'
 NM_CSS = """
 .nm-grp { margin-top: 52px; scroll-margin-top: 90px; }

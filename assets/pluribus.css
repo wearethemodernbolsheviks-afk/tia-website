@@ -58,3 +58,14 @@ html .pl.pl :is(.pl-box, .pl-reply) input:focus-visible { outline: 0 !important;
 /* Pluribus speaking for itself: not set like a quotation, so nobody mistakes it for one */
 .pl-quip:empty { display: none; } .pl-quip { max-width: 1000px; margin: 0 0 clamp(26px, 3vw, 44px); padding: 22px 26px 20px; background: #E6DCC6; } .pl-quip p { margin: 0; font: 400 clamp(22px, 2.6vw, 38px)/1.3 "Invariance Text", sans-serif; color: #17110C; } .pl-quip a { color: #A80C12; text-underline-offset: 4px; } .pl-quip small { display: block; margin: 14px 0 0; font-size: 15.5px; color: #5E4F3B; }
 .pl .pl-trace:empty { display: none !important; } .pl-says:empty, .pl-ans:empty, .pl-src:empty { display: none; }
+/* what Pluribus explains itself: numbered points, the way the theses were set */
+.pl-note:empty { display: none; } .pl-note { max-width: 1060px; margin: 0 0 clamp(36px, 5vw, 72px); padding: clamp(22px, 3vw, 44px) clamp(20px, 3.4vw, 52px) clamp(20px, 2.4vw, 34px); background: #E6DCC6; color: #17110C; border-top: 14px solid #D3141C; }
+.pl-note h3 { margin: 0 0 clamp(14px, 2vw, 26px) !important; font: 400 clamp(30px, 4.4vw, 68px)/1 "Invariance Orbit", "Invariance Text", sans-serif !important; color: #17110C !important; text-transform: none; letter-spacing: 0; }
+.pl-note ol { list-style: none; margin: 0; padding: 0; counter-reset: p; } .pl-note li { counter-increment: p; display: grid; grid-template-columns: clamp(34px, 5vw, 76px) 1fr; margin: 0; padding: 15px 0; border-top: 2px solid #17110C; font: 400 clamp(18px, 1.35vw, 21px)/1.5 "Invariance Text", sans-serif; color: #17110C; } .pl-note li::before { content: counter(p); font: 400 clamp(26px, 3vw, 44px)/.95 "Invariance Orbit", "Invariance Text", sans-serif; color: #A80C12; }
+.pl-note small { display: block; margin: 12px 0 0; padding: 14px 0 0; border-top: 2px solid #17110C; font-size: 16px; color: #3B2F24; }
+/* where it's answered */
+.pl-fast[hidden] { display: none; } .pl-fast { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 14px 0 0; } .pl-fast > div { display: flex; border: 2px solid #17110C; background: #E6DCC6; }
+.pl-fast button { min-height: 44px; padding: 8px 18px; border: 0; border-radius: 0; background: none; color: #17110C; font: 400 17px/1.2 "Invariance Text", sans-serif; cursor: pointer; } .pl-fast button[aria-pressed=true] { background: #17110C; color: #E6DCC6; } .pl-fast button[data-to=fast][aria-pressed=true] { background: #D3141C; color: #fff; }
+.pl-fast p { flex: 1 1 260px; margin: 0; font-size: 16.5px; line-height: 1.4; color: #17110C; text-shadow: 0 0 5px #E6DCC6, 0 0 5px #E6DCC6, 0 0 5px #E6DCC6, 0 0 5px #E6DCC6; }
+html[data-one] #pl-top .pl-fast p { background: #E6DCC6; padding: 3px 8px 3px 0; }
+.pl-sent { max-width: 1180px; margin: 12px 0 0 !important; font-size: 16px; line-height: 1.5; color: var(--pl-ink); } .pl-sent .pl-lk { min-height: 0; padding: 0; font-size: 16px; }

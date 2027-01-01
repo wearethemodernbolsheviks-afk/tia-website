@@ -5,6 +5,8 @@
   "name": "tia-website",
   "main": "worker/index.js",
   "compatibility_date": "2025-09-01",
+  // Pluribus, the fast way (worker/fast.js). It stops itself below the free daily allowance, so it costs nothing
+  "ai": { "binding": "AI" },
   "assets": {
     "directory": "./",
     "binding": "ASSETS",
@@ -16,7 +18,7 @@
   // and Mass (worker/mass.js), the public board: one for the posts and votes, one for each picture or video. It opens when
   // whoever runs the site signs in with the STATS_KEY secret (or MASS_KEY, if that is set)
   "durable_objects": {
-    "bindings": [{ "name": "STATS", "class_name": "Stats" }, { "name": "CYB", "class_name": "Cybersyn" }, { "name": "ROOMS", "class_name": "RoomLane" }, { "name": "MASS", "class_name": "Mass" }, { "name": "MASSM", "class_name": "MassMedia" }, { "name": "MEET", "class_name": "Meet" }]
+    "bindings": [{ "name": "STATS", "class_name": "Stats" }, { "name": "CYB", "class_name": "Cybersyn" }, { "name": "ROOMS", "class_name": "RoomLane" }, { "name": "MASS", "class_name": "Mass" }, { "name": "MASSM", "class_name": "MassMedia" }, { "name": "MEET", "class_name": "Meet" }, { "name": "FAST", "class_name": "Fast" }]
   },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Stats"] }, { "tag": "v2", "new_sqlite_classes": ["Cybersyn"] }, { "tag": "v3", "new_sqlite_classes": ["RoomLane"] }, { "tag": "v4", "new_sqlite_classes": ["Mass", "MassMedia"] }, { "tag": "v5", "new_sqlite_classes": ["Meet"] }]
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Stats"] }, { "tag": "v2", "new_sqlite_classes": ["Cybersyn"] }, { "tag": "v3", "new_sqlite_classes": ["RoomLane"] }, { "tag": "v4", "new_sqlite_classes": ["Mass", "MassMedia"] }, { "tag": "v5", "new_sqlite_classes": ["Meet"] }, { "tag": "v6", "new_sqlite_classes": ["Fast"] }]
 }

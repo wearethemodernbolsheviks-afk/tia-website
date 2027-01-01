@@ -4,7 +4,7 @@
  "id": "/librarian/",
  "start_url": "/librarian/?source=app",
  "scope": "/librarian/",
- "description": "Ask the archive a question. 146,659 passages from 408 works, and it runs on your own device.",
+ "description": "Ask the archive a question. 155,792 passages from 440 works, and it can run on your own device.",
  "display": "standalone",
  "background_color": "#E6DCC6",
  "theme_color": "#000000",

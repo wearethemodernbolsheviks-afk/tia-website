@@ -2,14 +2,18 @@
 Each card has a moving picture of its own (assets/cards.js draws it, by the name in `art`). build_look.hub puts the page together.
 The colours are in assets/cards.css, a line for each. (id, art, title, address, words, [(a way in, its address, a note, the picture it brings up)])"""
 import html
+import json
+from pathlib import Path
 from urllib.parse import quote
 
 esc = html.escape
+_L = Path(__file__).resolve().parents[1] / 'librarian' / 'data'          # how much there is, from the index itself
+NW = len(json.loads((_L / 'works.json').read_text(encoding='utf-8'))); NP = json.loads((_L / 'meta.json').read_text(encoding='utf-8'))['n']
 Q = lambda q: ('/librarian/#ask=' + quote(q))
 CARDS = {
     'talk': [
         ('tia', '', 'TIA', '/app/', 'This whole site as an app on your phone. Save a text and you can read it with no signal.', [
-            ('Get the app', '/app/', 'free'), ('Your saved texts', '/app/#saved', 'no signal needed'), ('Manifesto of the Communist Party', '/archive/marx/communist-manifesto/', '50 min'), ('Every text, by date', '/archive/all/', '408'),
+            ('Get the app', '/app/', 'free'), ('Your saved texts', '/app/#saved', 'no signal needed'), ('Manifesto of the Communist Party', '/archive/marx/communist-manifesto/', '50 min'), ('Every text, by date', '/archive/all/', str(NW)),
             ('The atlas', '/atlas/', '149 events'), ('Films', '/dispatches/#video', 'ours')]),
         ('pluribus', 'threads', 'Pluribus', '/librarian/', 'It answers from the texts and links to the paragraph, and you can argue with it.', [
             (q, Q(q), '') for q in ('Why do I hate my job?', 'Will AI take my job?', 'Why am I always broke?', 'What is the state?')]),
@@ -59,7 +63,7 @@ CARDS = {
 
 # id: (kind, the line under the name, [the count at the foot], columns)
 ABOUT = {
-    'tia': ('Main app', 'Phone · tablet · computer', ('408 full texts', '149 events on the map'), 2), 'pluribus': ('Answers', 'On your own device', ('146,659 passages', 'from 408 works'), 1),
+    'tia': ('Main app', 'Phone · tablet · computer', (f'{NW} full texts', '149 events on the map'), 2), 'pluribus': ('Answers', 'On your own device, or Fast', (f'{NP:,} passages', f'from {NW} works'), 1),
     'mass': ('Public board', 'Anybody can read it', ('Up and down', 'both numbers shown'), 1), 'rooms': ('Group chat', 'Only the members can read it', ('Encrypted', 'run by vote'), 1),
     'sovnet': ('Browser', 'Windows · Mac · Linux · Android', ('Free', 'nobody makes money from it'), 1), 'samizdat': ('Toolkit', 'Print it, clean it, pass it on', ('4 tools', 'in your browser'), 2),
     'motion': ('The book', 'Volumes one and two, 1867 and 1885', ('54 chapters', 'every one drawn'), 2), 'models': ('Theory, running', 'Volumes one to three', ('5 models', '3 calculators'), 1),

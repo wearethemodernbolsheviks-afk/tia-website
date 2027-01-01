@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pluribus 1.2 · Technical Invariance Authority</title>
+<title>Pluribus 1.3 · Technical Invariance Authority</title>
 <meta name="description" content="Ask the archive a question. Pluribus reads the passages that fit, links to every paragraph it used, and strikes out any quotation that isn’t in the text.">
 <link rel="canonical" href="https://invariancetech.info/librarian/">
 <link rel="preload" as="image" href="/assets/plates/graded/orbit-sketch.webp" fetchpriority="high">
@@ -20,7 +20,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Technical Invariance Authority">
-<meta property="og:title" content="Pluribus 1.2 · Technical Invariance Authority">
+<meta property="og:title" content="Pluribus 1.3 · Technical Invariance Authority">
 <meta property="og:description" content="Ask the archive a question. Pluribus reads the passages that fit, links to every paragraph it used, and strikes out any quotation that isn’t in the text.">
 <meta property="og:url" content="https://invariancetech.info/librarian/">
 <meta property="og:image" content="https://invariancetech.info/assets/og_tia_v2.png">
@@ -33,7 +33,7 @@
 <link rel="stylesheet" href="/assets/deco.css?v=2fd9b7ca">
 <link rel="stylesheet" href="/assets/study.css?v=2f50703b">
 <link rel="stylesheet" href="/assets/plx.css?v=a0f1bbc5">
-<script>if(/[?&]beside/.test(location.search)&&parent!==window){document.documentElement.classList.add("beside");document.write('<link rel="stylesheet" href="/assets/beside.css?v=c637966d">')}</script><link rel="icon" type="image/svg+xml" href="/assets/pluribus.svg?v=ebe17f9c"><link rel="stylesheet" href="/assets/pluribus.css?v=235355a7"><style>html:not([data-one]) .nt{display:none!important}</style>
+<script>if(/[?&]beside/.test(location.search)&&parent!==window){document.documentElement.classList.add("beside");document.write('<link rel="stylesheet" href="/assets/beside.css?v=c637966d">')}</script><link rel="icon" type="image/svg+xml" href="/assets/pluribus.svg?v=ebe17f9c"><link rel="stylesheet" href="/assets/pluribus.css?v=c577966b"><style>html:not([data-one]) .nt{display:none!important}</style>
 <script>if(document.documentElement.hasAttribute('data-one'))document.write('<link rel="stylesheet" href="/assets/one.css?v=c46310b0">')</script>
 </head>
 <body data-door="read">
@@ -58,15 +58,16 @@
   <p class="dk-pal-f"><span>↑ ↓ to move · Enter to open</span><a data-full href="/archive/">Search inside the full texts →</a></p>
 </div></div>
 <main id="main">
-<div class="dk-main pl" data-pluribus data-mode="qwen" data-v="871a3c8c6a" data-canon="437a39301b" data-plain="lafargue-1880-right-to-be-lazy:8f19616d lenin-1917-state-and-revolution:8c37034e marx-1867-capital-1:0bf8aec2 marx-engels-1848-manifesto:46ea08ed marx-1875-gotha:1f4f87e4" data-near="1">
+<div class="dk-main pl" data-pluribus data-mode="qwen" data-v="33b26fe800" data-canon="563cdd55fd" data-plain="lafargue-1880-right-to-be-lazy:8f19616d lenin-1917-state-and-revolution:8c37034e marx-1867-capital-1:0bf8aec2 marx-engels-1848-manifesto:46ea08ed marx-1875-gotha:1f4f87e4" data-near="1" data-prompts="75382f66">
   <section class="bs"></section>
   <section class="dk-hero" id="pl-top"><i class="s-plx" aria-hidden="true" style="background-image:url(/assets/plates/graded/orbit-sketch.webp)" title="Plate 45: Orbits, sketched"><b>PL. 45 · Orbits, sketched</b></i>
     <canvas class="pl-art" data-art aria-hidden="true"></canvas>
-    <h1 class="dk-h1"><span class="pl-word">Pluribus</span> <span class="pl-ver">1.2</span></h1>
+    <h1 class="dk-h1"><span class="pl-word">Pluribus</span> <span class="pl-ver">1.3</span></h1>
     <div class="pl-in">
-    <p class="dk-lede">Ask the archive something. Pluribus searches 146,659 passages from 408 works, reads the best of them, and answers with their own words and a link to every paragraph it used. Reply if you don’t agree. It runs on your own device, so we never see the question, and you can <a href="#pl-take">download it</a> and use it with no connection.</p>
+    <p class="dk-lede">Ask the archive something. Pluribus searches 155,792 passages from 440 works, reads the best of them, and answers with their own words and a link to every paragraph it used. Reply if you don’t agree. It runs on your own device, so nobody sees the question unless you switch to Fast, and you can <a href="#pl-take">download it</a> and use it with no connection.</p>
     <form class="pl-ask" data-form>
       <div class="pl-box"><input data-q type="text" enterkeyhint="search" autocomplete="off" maxlength="400" aria-label="Your question" placeholder="Why do I hate my job?" required><button type="submit" data-go>Ask</button></div>
+      <div class="pl-fast" data-fast hidden><div role="group" aria-label="Where it’s answered"><button type="button" data-to="" aria-pressed="true">On this device</button><button type="button" data-to="fast" aria-pressed="false">Fast</button></div><p role="status"></p></div>
       <div class="pl-opts"><label><input type="radio" name="pl-way" value="answer" checked>Answer me</label><label><input type="radio" name="pl-way" value="compare">Compare the writers</label><select data-writer aria-label="Which writer"><option value="">All the writers</option></select><button type="button" class="pl-lk" data-again hidden>Start again</button></div>
       <div class="pl-try"><button type="button" data-try="answer">Will AI take my job?</button><button type="button" data-try="answer">Why am I always broke?</button><button type="button" data-try="answer">What did Marx learn from the Paris Commune?</button><button type="button" data-try="compare">What is freedom?</button></div>
       <p data-status role="status"></p><div class="pl-bar"><i data-bar></i></div>
@@ -81,7 +82,7 @@
     <div class="pl-levels" data-qwen></div>
     <div class="pl-take"><button type="button" class="pl-b on" data-take>Download Pluribus</button><p data-told role="status"></p></div><div class="pl-bar"><i data-tbar></i></div>
     <p class="pl-no" data-nogpu hidden>This browser can’t use the graphics chip. Pocket doesn’t need it. The others will run on the processor instead, and they’ll be slow.</p>
-    <p class="pl-cap">It brings all 146,659 passages with it. Once it’s on your phone or computer you can ask it things on a plane, or with the internet switched off. <button type="button" class="pl-lk" data-forget>Take the chosen one off this device</button></p>
+    <p class="pl-cap">It brings all 155,792 passages with it. Once it’s on your phone or computer you can ask it things on a plane, or with the internet switched off. <button type="button" class="pl-lk" data-forget>Take the chosen one off this device</button></p>
   </section>
   <section class="pl-sec">
     <h2>Or bring your own</h2>
@@ -98,16 +99,18 @@
   <section class="pl-sec pl-notes">
     <h2>Before you trust it</h2>
     <p>Pluribus Pocket doesn’t write anything. It looks through the archive for the sentences that come closest to your question and shows them to you as they stand. One sentence on its own can be a writer repeating what an opponent said, so follow the link and read around it. The other three write an answer as well, and for that they have an open model called Qwen3 inside, with our search in front of it and a check behind it. Desk has the 1.7B size, Workshop 4B and Institute 8B. Alibaba made them and gives them away under the Apache 2.0 licence, and we use them unchanged. We haven’t trained it on the archive. A trained model would write more like Marx and remember him badly, and then you’d get sentences he never wrote. This one has to look things up.</p>
-    <p>If you don’t name a writer, it answers from Marx, Engels, Lenin and the communist left first. Stalin, Mao and the Soviet textbooks are in the archive too, and they come up when you ask for them or compare the writers.</p>
+    <p>Some things it explains itself before it quotes anybody: 116 of them, from surplus value to black holes. We wrote those. They’re where we stand, and they’re marked as ours, so argue with them. The jokes are ours too.</p>
+    <p>If you don’t name a writer, it answers from Marx, Engels, Lenin and the communist left first. On nature it goes to the scientists. Stalin, Mao and the Soviet textbooks are in the archive too, and they come up when you ask for them or compare the writers.</p>
     <p>When it quotes somebody, the page looks for those words in what it read. If they’re there, they’re underlined in red. If they aren’t, they’re struck out. The check can’t tell whether a real quotation is being used to say something the writer didn’t mean, so follow the number and read the paragraph.</p>
-    <p>The model comes to you through our own address, so our server can see that somebody downloaded it. If that doesn’t work, the page asks Hugging Face, where the file is kept. The question and the answer stay on your device.</p>
+    <p>The model comes to you through our own address, so our server can see that somebody downloaded it. If that doesn’t work, the page asks Hugging Face, where the file is kept. The question and the answer stay on your device, unless you use Fast.</p>
+    <p>Fast is different. It sends your question, the passages and your last two turns to Cloudflare, where a much bigger open model writes the answer: Gemma 4, made by Google and given away under the Apache 2.0 licence. We don’t write any of it down, and Cloudflare says it doesn’t keep it or train on it. To share it out we count answers under a code made from your address, and that’s thrown away every night. You get 25 a day. When the day’s free answers are gone, Pluribus goes back to the one on your device. If the question’s private, leave Fast off.</p>
     <p>The ones that write can misread a passage. The bigger ones do it less.</p>
     <p>The Collected Works volumes hold Marx, Engels and their editors’ footnotes, and the search can’t always tell a footnote from the text. If a line sounds like a history book, it probably is one, so look at the page.</p>
     <p>Qwen repeats the Chinese government’s line on some history. Holding it to the passages helps. If that bothers you, bring a different model of your own.</p>
     <p>The search covers the English texts. The German Werke aren’t in it yet.</p>
   </section>
 </div>
-<script src="/assets/pluribus.js?v=2e21b963" defer></script>
+<script src="/assets/pluribus.js?v=9be6750a" defer></script>
 </main>
 <aside class="tia-follow" aria-label="Follow TIA"><div class="tia-follow-in"><p class="tia-follow-k">Follow TIA</p>
   <p class="tia-follow-t">New texts, models, maps and films, every week.</p>
