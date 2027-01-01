@@ -125,11 +125,6 @@ def own_words(face):
     return m.group(1) if m and (ROOT / 'assets' / 'one' / 'words' / f'{m.group(1)}.txt').exists() else ''
 
 
-# what each picture on the home page is made of, in the Invariance look
-MADE = {'open': 'Scroll, and the photograph comes apart into points', 'talk': 'An old chart of the sky. Everybody goes round everybody', 'read': 'Karl Marx, typed in the words of the Manifesto', 'map': 'Every red needle is an event in the atlas', 'analyse': 'A year of profit at the 500 biggest US companies. Every point is the same amount of money. The ten in white took more than a third',
-        'build': 'The same points, as strokes of an engraving', 'act': 'The same points, now a man with a hammer', 'about': 'Hammer, sickle and sword, out of the same points'}
-
-
 def one_data(root=ROOT):
     """What the points of the Invariance look are arranged into (assets/one.js): the profits of the 500 companies, the places in the atlas,
     and for every writer a page of their own words, to print their face with."""
@@ -188,7 +183,7 @@ def home(f):
     """f: counts. One picture at a time, cut to the next as you scroll: the title, then each section with its pages, then every page."""
     line = {'talk': 'Free, no account with anybody, nothing to buy.', 'read': f'{f["texts"]} complete texts by {f["writers"]} writers.', 'map': f'{f["events"]} uprisings, wars and turning points since 1776.', 'analyse': 'The book in moving pictures, and the figures for this year.',
             'build': '71 industries, planned in hours of labour.', 'act': 'Free to use, copy and hand on.', 'about': 'An organization for world revolution.'}
-    secs = ''.join(f'<section class="nt-scene" id="s-{k}" data-pic="{FRONT[k]}"><ol class="nt-list">' + ''.join(f'<li><a href="{h}"><b>{esc(a)}</b><span>{esc(d)}</span></a></li>' for a, h, d in s) + f'</ol><div class="nt-foot"><h2 {word(n)}><a href="{u}">{n}</a></h2><p>{esc(line[k])}</p></div><p class="nt-cap" aria-hidden="true">{MADE[k]}</p></section>' for k, n, u, _, s in DOORS)
+    secs = ''.join(f'<section class="nt-scene" id="s-{k}" data-pic="{FRONT[k]}"><ol class="nt-list">' + ''.join(f'<li><a href="{h}"><b>{esc(a)}</b><span>{esc(d)}</span></a></li>' for a, h, d in s) + f'</ol><div class="nt-foot"><h2 {word(n)}><a href="{u}">{n}</a></h2><p>{esc(line[k])}</p></div></section>' for k, n, u, _, s in DOORS)
     return f"""<div class="nt nt-home">{picture('red-corridor')}
 <section class="nt-scene nt-first" data-pic="red-corridor"><form class="nt-ask" data-ask action="/librarian/" role="search"><label for="nt-askq">Ask Pluribus</label><input id="nt-askq" type="text" maxlength="400" autocomplete="off" enterkeyhint="go" placeholder="Ask Pluribus: why do I hate my job?"><button aria-label="Ask">→</button></form><div class="nt-foot"><h1 {word('World revolution')}>World revolution</h1><p>Read the theory. Look at capital as it is. Organise.</p>
 <p class="nt-row"><a class="nt-go" href="/archive/marx/communist-manifesto/">Start with the Manifesto →</a><a class="nt-go" href="/rooms/">Open a private room →</a><a class="nt-go" href="/mass/">Post something in public →</a><a class="nt-go nt-film" href="/assets/film/what-they-took.mp4" data-film>Watch the film, 1:06</a><button type="button" class="nt-hold" data-hold hidden>Pause</button></p></div></section>
