@@ -44,7 +44,7 @@ CARDS = {
         ('world', 'share', 'A plan for everybody', '/plan/world/', 'Everybody’s work as dots, a billion hours each. Share it out and see how long a week we’d all have.', [
             ('Share the world’s work out', '/plan/world/', 'try it'), ('What the theory says', '/plan/theory/', ''), ('The world grid', '/futures/world-grid/', 'power'), ('The places it depends on', '/atlas/infrastructure/', 'map')]),
         ('games', 'lightsout', 'Games', '/lights-out/', 'The stars are going out in a line that points at us. Or ring the sun with mirrors, if the council lets you.', [
-            ('Lights out', '/lights-out/', 'nine chapters', 'lightsout'), ('Swarm', '/swarm/', '15 minutes', 'mirrors'), ('Night shift', '/night-shift/', 'you have eight minutes'), ('Petrograd, 1917', '/petrograd/', 'walk through it'), ('Never Built', '/never-built/', 'fly through it')]),
+            ('Technate', '/technate/', 'an hour and a half'), ('Lights out', '/lights-out/', 'nine chapters', 'lightsout'), ('Swarm', '/swarm/', '15 minutes', 'mirrors'), ('Night shift', '/night-shift/', 'you have eight minutes'), ('Petrograd, 1917', '/petrograd/', 'walk through it'), ('Never Built', '/never-built/', 'fly through it')]),
     ],
     'act': [
         ('protest', 'crowd', 'Going to a protest', '/safety/', 'One sheet, so you can print it and put it in your pocket.', [
