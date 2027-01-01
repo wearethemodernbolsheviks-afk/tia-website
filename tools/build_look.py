@@ -2,6 +2,7 @@
 the home page, the section pages and the writers' pages. The styles are in tools/look, the moving pictures in assets/one.js.
 
 DOORS is the only place the menu is written: everything that lists pages is made from it."""
+import hashlib
 import html
 import re
 import json
@@ -13,39 +14,40 @@ esc = html.escape
 # id, name, first page, what it is, [(page, address, what it is)]
 DOORS = [
     ('talk', 'Apps', '/apps/', 'Things you can use today', [
-        ('Pluribus', '/librarian/', 'Ask it anything. It answers from the texts, and you can argue with it'),
-        ('Mass', '/mass/', 'A public board. Votes push a post up or down, and nothing else does'), ('Council rooms', '/rooms/', 'Private and encrypted. The members vote on everything'),
-        ('Secret ballot', '/ballot/', 'A vote where nobody can see who voted for what, and anybody can check the count'), ('Sovnet', '/sovnet/', 'Our browser, for computers and Android'), ('Sovnet OS', '/sovnet/os/', 'A whole computer on a USB stick that forgets everything'),
-        ('Photo cleaner', '/safety/photos/', 'Strip a picture before posting'), ('Samizdat press', '/press/', 'Print a text as a booklet'), ('Read offline', '/app/', 'Take the archive with you')]),
+        ('TIA', '/app/', 'This whole site as an app on your phone, and it works with no signal'), ('Pluribus', '/librarian/', 'Ask it anything. It answers from the texts, and you can argue with it'),
+        ('Mass', '/mass/', 'A public board. Votes push a post up or down, and nothing else does'), ('Council rooms', '/rooms/', 'Private and encrypted group chat, with a secret ballot. The members vote on everything'),
+        ('Sovnet', '/sovnet/', 'Our browser, and a computer on a USB stick that forgets everything'), ('Samizdat', '/samizdat/', 'Print a text, clean a photo, pass a book on')]),
     ('read', 'Read', '/archive/', 'Marx to the communist left, in full', [
         ('All texts', '/archive/all/', 'Sort, filter, search inside'),
-        ('Carry it', '/carry/', 'Keep the books on your own device and pass them on'), ('Pluribus', '/librarian/', 'Ask the archive, and check what it quotes'), ('Galaxy of texts', '/archive/galaxy/', 'Every subject as a star map'),
+        ('Pluribus', '/librarian/', 'Ask the archive, and check what it quotes'), ('Galaxy of texts', '/archive/galaxy/', 'Every subject as a star map'),
         ('Translators’ choices', '/archive/translation/', 'One German sentence, many Englishes')]),
     ('map', 'Map', '/atlas/', 'Where it happened, year by year', [
         ('The atlas', '/atlas/', 'Struggle on one globe since 1776'), ('Petrograd', '/petrograd/', 'Walk through one night in 1917, on the real streets'), ('Never Built', '/never-built/', 'Fly through the city Soviet architects drew in the 1920s'), ('Revolutions', '/atlas/revolutions/', 'Forty-eight of them on the map, eight of them day by day'), ('Night shift', '/night-shift/', 'Missiles on the screen, and you have eight minutes'), ('Who’s watching', '/watching/', 'The satellites that can photograph your street'), ('Borders', '/atlas/borders/', 'How the states were drawn')]),
     ('analyse', 'Capital', '/analysis/', 'The book, the theory and the world as it is', [
-        ('Capital in motion', '/capital/', 'Volumes one and two in pictures you can move'), ('Models', '/models/', 'The theory, running on real numbers'), ('Calculators', '/calculators/', 'Your own hours, prices and strike fund'),
+        ('Capital in motion', '/capital/', 'Volumes one and two in pictures you can move'), ('Models', '/models/', 'The theory, running on real numbers, or on yours'),
         ('Map of capital', '/spectre/capital/', 'Who made the profit'), ('What it runs on', '/atlas/infrastructure/', 'Ports, straits, oil and the industries everything waits for'), ('Strikes', '/spectre/strikes/', 'Who stopped work')]),
     ('build', 'Build', '/lab/', 'Planning, machines and futures', [
-        ('The cybernetic plan', '/plan/', 'An economy run on hours, the science behind it, and a version for your own co-op'),
-        ('The world plan', '/plan/world/', 'Every country’s work in 7,500 dots, and what happens if you share it out'), ('Futures', '/futures/', 'What planning could build'), ('Lights out', '/lights-out/', 'The stars are going out, one at a time'), ('Swarm', '/swarm/', 'Ring the sun with mirrors, if the council lets you'), ('Build a drone', '/experiments/drone/', 'A camera drone, part by part')]),
+        ('The plan', '/plan/', 'An economy run on hours: for a country, the whole world, or your own co-op'),
+        ('Futures', '/futures/', 'What planning could build'), ('Lights out', '/lights-out/', 'The stars are going out, one at a time'), ('Swarm', '/swarm/', 'Ring the sun with mirrors, if the council lets you'), ('Build a drone', '/experiments/drone/', 'A camera drone, part by part')]),
     ('act', 'Act', '/act/', 'How to do it and stay safe', [
         ('Going to a protest', '/safety/', 'Before, during and after'), ('Digital security', '/safety/digital/', 'Phones, chats, accounts'), ('Study circles', '/circle/', 'A plan for reading together')]),
     ('about', 'About', '/about/', 'Who we are', [
         ('About', '/about/', 'Who we are and what we want'), ('Writing', '/dispatches/', 'Essays on the crisis and the war'), ('Films', '/dispatches/#video', 'Our videos'), ('Plates', '/plates/', 'The pictures on this site')]),
 ]
-MORE = {'/sovnet/os/': 'talk', '/plan/world/': 'build', '/carry/': 'read', '/lights-out/': 'build', '/night-shift/': 'map', '/watching/': 'map', '/swarm/': 'build', '/spectre/': 'analyse', '/experiments/': 'build', '/models/': 'analyse', '/safety/': 'act', '/safety/photos/': 'talk', '/rooms/': 'talk', '/apps/': 'talk', '/mass/': 'talk', '/ballot/': 'talk', '/circle/': 'act', '/sovnet/': 'talk', '/archive/': 'read', '/share/': 'talk', '/tendencies/': 'read', '/uprisings/': 'map', '/atlas/narrows/': 'analyse', '/capital/': 'analyse'}
+MORE = {'/calculators/': 'analyse', '/sovnet/os/': 'talk', '/plan/world/': 'build', '/carry/': 'talk', '/press/': 'talk', '/samizdat/': 'talk', '/app/': 'talk', '/lights-out/': 'build', '/night-shift/': 'map', '/watching/': 'map', '/swarm/': 'build', '/spectre/': 'analyse', '/experiments/': 'build', '/models/': 'analyse', '/safety/': 'act', '/safety/photos/': 'talk', '/rooms/': 'talk', '/apps/': 'talk', '/mass/': 'talk', '/ballot/': 'talk', '/circle/': 'act', '/sovnet/': 'talk', '/archive/': 'read', '/share/': 'talk', '/tendencies/': 'read', '/uprisings/': 'map', '/atlas/narrows/': 'analyse', '/capital/': 'analyse'}
 
 # Pages that are about one thing. The menu has the first; the rest hang from a line under it. (what they share, its line in the menu, [(name, address)])
 FAMILIES = [
     ('What it runs on', '/atlas/infrastructure/', [('Places', '/atlas/infrastructure/'), ('Straits and oil', '/atlas/narrows/'), ('Industries', '/spectre/chokepoints/')]),
     ('Revolutions', '/atlas/revolutions/', [('All forty-eight', '/atlas/revolutions/'), ('Eight of them, day by day', '/uprisings/')]),
-    ('The plan', '/plan/', [('Run it', '/plan/'), ('The science behind it', '/plan/theory/'), ('Cybersyn, for your own group', '/experiments/cybersyn/')]),
+    ('The plan', '/plan/', [('Run it', '/plan/'), ('The whole world', '/plan/world/'), ('The science behind it', '/plan/theory/'), ('Cybersyn, for your own group', '/experiments/cybersyn/')]),
     ('Lenin', '/archive/', [('His page', '/archive/lenin/'), ('Day by day', '/archive/lenin/day-by-day/')]),
     ('Council rooms', '/rooms/', [('Open a room', '/rooms/'), ('How the rooms work', '/rooms/how/'), ('Secret ballot', '/ballot/')]),
     ('The working day', '', [('In the book', '/capital/the-working-day/'), ('As a model', '/models/working-day/'), ('With your own hours', '/calculators/#unpaid')]),
     ('Departments I and II', '', [('In the book', '/capital/does-it-fit/'), ('As a model', '/models/reproduction/')]),
-    ('Reading without a signal', '/app/', [('Put it on your phone', '/app/'), ('Pass a text to another phone', '/share/')]),
+    ('Models', '/models/', [('Models', '/models/'), ('Calculators', '/calculators/')]),
+    ('Sovnet', '/sovnet/', [('The browser', '/sovnet/'), ('The USB computer', '/sovnet/os/')]),
+    ('Samizdat', '/samizdat/', [('Print a booklet', '/press/'), ('Clean a photo', '/safety/photos/'), ('Pass a text on', '/share/'), ('Carry the archive', '/carry/')]),
 ]
 
 
@@ -196,7 +198,13 @@ def home(f):
 # ---------------------------------------------------------------- the pages the doors open on
 # a list, one word, and the picture of whatever is under the hand
 HUBS = {
-    'talk': ('Apps', 'Pluribus is for questions. Mass is a noticeboard on a busy street and Council rooms is a room with the door shut, so pick the right one. The rest you can use on your own.', [
+    'samizdat': ('Samizdat', 'Four tools for getting a text or a picture out of here and into somebody’s hands.', [
+        ('Print a booklet', '/press/', 'Any text in the archive, laid out to print, fold and staple.', 'Print at home', 'marx-silhouette'),
+        ('Clean a photo', '/safety/photos/', 'Take the place, the time and the phone out of a picture, and cover the faces.', 'In your browser', 'two-heads'),
+        ('Pass a text on', '/share/', 'From one phone to another, with no internet at all.', 'Two phones', 'orbit-sphere'),
+        ('Carry the archive', '/carry/', 'Keep every free text on your own device and pass them to whoever comes next.', 'Works without us', 'orbit-sphere')]),
+    'talk': ('Apps', 'Six free apps. Nobody makes money from any of them, and you can copy them and hand them on.', [
+        ('TIA', '/app/', 'This whole site as an app on your phone. Save a text and you can read it with no signal.', 'Free app', 'window-earth'),
         ('Pluribus', '/librarian/', 'Ask it anything. It answers in the writers’ own words, links to the paragraph, and you can write back if you don’t agree.', 'On your own device', 'orbit-sketch'),
         ('Mass', '/mass/', 'A public board. Votes move a post up or down, both numbers are there to see, and everything a moderator does is on record.', 'Anybody can read it', 'black-hole'),
         ('Council rooms', '/rooms/', 'Encrypted group chat that nobody owns. The members vote on who comes in and who goes.', 'Only the members can read it', 'orbit-sphere'),
@@ -206,7 +214,7 @@ HUBS = {
         ('Photo cleaner', '/safety/photos/', 'Take the place, time and phone out of a picture before you post it.', 'In your browser', 'two-heads'),
         ('Samizdat press', '/press/', 'Turn any text in the archive into a booklet you can print and fold.', 'Print at home', 'marx-silhouette'),
         ('Carry the archive', '/carry/', 'Keep every free text on your own device and pass them to whoever comes next, so they’re still there if the site isn’t.', 'Works without us', 'orbit-sphere'),
-        ('Read offline', '/app/', 'Put the archive on a phone that has no signal, and pass texts to another one.', 'Free app', 'window-earth')]),
+        ('Pass a text on', '/share/', 'From one phone to another, with no internet at all.', 'Two phones', 'orbit-sphere')]),
     'analyse': ('Capital', 'The book first, then the same ideas with numbers you can change, then the world they describe, from company filings and official statistics.', [
         ('Capital in motion', '/capital/', 'Volumes one and two, 54 chapters, in pictures you can move, with the text underneath.', '54 chapters', 'marx-monument'),
         ('Models', '/models/', 'The working day, value and price, reproduction, the falling rate of profit, booms and slumps.', 'Theory, running', 'orbit-sphere'),
@@ -228,13 +236,14 @@ HUBS = {
         ('Study circles', '/circle/', 'A reading plan for a group, week by week, with questions.', 'For two or more', 'imagined-meeting'),
         ('The apps', '/apps/', 'Something to argue with, a public board, private rooms, a secret ballot and a browser, all free to use, copy and hand on.', 'Seven of them', 'window-neon')]),
 }
-HUB_PATH = {'/apps/': 'talk', '/analysis/': 'analyse', '/lab/': 'build', '/act/': 'act'}
+HUB_PATH = {'/samizdat/': 'samizdat', '/apps/': 'talk', '/analysis/': 'analyse', '/lab/': 'build', '/act/': 'act'}
 
 
 def hub(k):
-    t, lede, items = HUBS[k]
-    li = ''.join(f'<li><a href="{u}" data-pic="{im}"><b>{esc(a)}</b><span>{esc(d)}</span></a></li>' for a, u, d, _, im in items)
-    return f"""<div class="nt nt-hub">{picture(FRONT[k]).replace('nt-pic"', 'nt-pic side"')}<section class="nt-scene"><ol class="nt-list">{li}</ol><div class="nt-foot"><h1 {word(t)}>{t}</h1><p>{esc(lede)}</p></div></section></div>"""
+    """Apps, Capital, Build and Act: a card for each thing (hub_cards)"""
+    import hub_cards
+    v = lambda f: hashlib.md5((ROOT / 'assets' / f).read_bytes()).hexdigest()[:8]
+    return hub_cards.page(k, HUBS[k][0], HUBS[k][1]).replace('__CARDS__', v('cards.js')).replace('<div class="cd-index"', f'<link rel="stylesheet" href="/assets/cards.css?v={v("cards.css")}">\n<div class="cd-index"', 1)
 
 
 def read(groups, facts):

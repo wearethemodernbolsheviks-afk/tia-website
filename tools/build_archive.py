@@ -323,11 +323,26 @@ def tone(t):
     return re.sub(r' style="[^"]*"', lambda m: css(m.group(0)), t)
 
 
+ANCHORED = {'/safety/', '/safety/digital/', '/sovnet/', '/sovnet/os/', '/rooms/how/', '/circle/', '/plan/theory/', '/spectre/capital/', '/spectre/strikes/', '/atlas/infrastructure/', '/experiments/drone/'}
+
+
+def anchored(body):
+    """an address for every heading, so the cards on the section pages can link to it (hub_cards)"""
+    have = set(re.findall(r' id="([^"]+)"', body))
+    def one(m):
+        if ' id=' in m.group(2): return m.group(0)
+        k = re.sub(r'[^a-z0-9]+', '-', html.unescape(next((w for w in re.split(r'<[^>]+>', m.group(3)) if w.strip()), '')).lower()).strip('-')[:60]
+        if not k or k in have: return m.group(0)
+        have.add(k); return f'<{m.group(1)} id="{k}"{m.group(2)}>{m.group(3)}</{m.group(1)}>'
+    return re.sub(r'<(h[23])((?: [^>]*)?)>(.*?)</\1>', one, body, flags=re.S)
+
+
 def page(title, desc, path, body, css='', ticker=None, current_label=None, foot_label=None, script=True, bg=None,
          active='Archive', reader=False, wrap=False, head='', scripts='', og=None):
     """Wrap body markup in the shared chrome: the frame, the header with its colour key, the footer."""
     title = re.sub(r'(?: · Spectre)? · TIA(?: Lab| Futures| Atlas)?$', ' · Technical Invariance Authority', title)   # one brand name in every tab
     body = sheet.with_more_plates(path, sheet.with_plate(path, sheet.with_figure(path, sheet.hero_meta(path, body))))
+    if path in ANCHORED: body = anchored(body)
     if path in build_look.HUB_PATH:
         body = build_look.hub(build_look.HUB_PATH[path]) + body
     canon = SITE + path
@@ -351,7 +366,7 @@ def page(title, desc, path, body, css='', ticker=None, current_label=None, foot_
 <title>{esc(title)}</title>
 <meta name="description" content="{attr(desc)}">
 <link rel="canonical" href="{canon}">
-{f'<link rel="preload" as="image" href="{sheet._gr(sheet.HERO_MAP[path])}" fetchpriority="high">' if path in sheet.HERO_MAP else ''}
+{f'<link rel="preload" as="image" href="{sheet._gr(sheet.HERO_MAP[path])}" fetchpriority="high">' if path in sheet.HERO_MAP and path not in build_look.HUB_PATH else ''}
 <meta name="theme-color" content="#000000">
 <script>try{{var m=document.cookie.match(/(?:^|; )tia-ui=([^;]*)/),u=JSON.parse(localStorage.getItem('tia-ui')||(m?decodeURIComponent(m[1]):'{{}}')),qt=new URLSearchParams(location.search).get('theme');var ok=/^(one|contrast)$/;if(qt&&ok.test(qt)){{u.theme=qt;localStorage.setItem('tia-ui',JSON.stringify(u))}}var t=u.theme==='contrast'?'contrast':'one';if(t==='one'){{document.documentElement.setAttribute('data-one','');t='palantir';if(!/tia-read/.test(Object.keys(localStorage).join()))document.documentElement.setAttribute('data-read','paper')}}document.documentElement.setAttribute('data-theme',t);if(u.font==='plain')document.documentElement.setAttribute('data-font','plain')}}catch(e){{}}try{{var qx=new URLSearchParams(location.search).get('plx');if(qx==='1'){{localStorage.setItem('tia-plx','1');localStorage.setItem('tia-plx-seen','1')}}else if(qx==='0')localStorage.setItem('tia-plx','0');if(localStorage.getItem('tia-plx')!=='0')document.documentElement.setAttribute('data-plx','');var ck=sessionStorage.getItem('tia-cut');if(ck&&!matchMedia('(prefers-reduced-motion: reduce)').matches){{sessionStorage.removeItem('tia-cut');var cj=JSON.parse(ck);document.documentElement.setAttribute('data-cut','');document.documentElement.style.setProperty('--cut','url('+cj.u+')');document.documentElement.style.setProperty('--cut-l',JSON.stringify(cj.l||''))}}}}catch(e){{}}</script>
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon_32.png?v=3">
@@ -5134,7 +5149,8 @@ def add_theory_boxes():
 def build_act():
     """Act and Talk: the tools, and the places to talk, each on one page. Invariance draws its own version from build_look.HUBS; high contrast gets this list."""
     for k, title, desc in [('act', 'Act', 'Free tools for people who organise: a protest sheet, a security guide, a photo cleaner and booklets to print.'),
-                           ('talk', 'Apps', 'Free apps: Mass, a public board run by votes; Council rooms, encrypted group chat; a secret ballot anyone can check; and Sovnet, a private browser.')]:
+                           ('talk', 'Apps', 'Free apps: the whole site on your phone; Pluribus, which answers from the texts; Mass, a public board; Council rooms, encrypted group chat; Sovnet, a private browser; and Samizdat, to print and pass things on.'),
+                           ('samizdat', 'Samizdat', 'Print a text as a booklet, take the place and the faces out of a photo, pass a book from phone to phone with no internet, or carry the whole archive.')]:
         _hub_page(k, title, desc, 'apps' if k == 'talk' else k)
     redirect_stub('/talk/', '/apps/', 'Apps')
 

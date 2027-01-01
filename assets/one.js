@@ -213,11 +213,12 @@
       $$('.nt-names a[data-words]', H).forEach(function (a) { function go() { clearTimeout(wait); wait = setTimeout(function () { sc.to('@face', a.dataset.face + '|' + a.dataset.words); }, 90); } a.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') go(); }); a.addEventListener('focus', go); }); }
     var q = $('#ntq', H); if (q) q.addEventListener('input', function () { var v = q.value.trim().toLowerCase(), n = 0; $$('[data-g]', H).forEach(function (g) { var k = 0; $$('li', g).forEach(function (l) { var ok = !v || l.dataset.s.indexOf(v) >= 0 || $('h2', g).textContent.toLowerCase().indexOf(v) >= 0; l.hidden = !ok; if (ok) k++; }); g.hidden = !k; n += k; }); $('.nt-none', H).hidden = n > 0; });
   }
+  function cards() { $('.nt-shell').dataset.on = root.dataset.on = 'cards'; ruler(); }   // assets/cards.js draws them
   function hero() {
     var shell = $('.nt-shell'), n = shell && shell.dataset.pic || 'red-corridor', h = $$('.s-tb, .dk-hero, .rd-top, .au-hero, .cy-hero').filter(function (x) { return x.offsetParent && x.offsetWidth > 200; })[0]; if (!h) { var t = $$('main h1').filter(function (x) { return x.offsetWidth; })[0]; h = t && t.parentNode; if (!h || h.offsetWidth < 300) return; }
     shell.dataset.on = root.dataset.on = DOOR; h.classList.add('nt-has'); shown($$('h1', h)); ruler(); var box = el('div', 'nt-pic'); box.append(el('canvas'), el('i')); h.prepend(box); var P = location.pathname;
     n = /^\/archive\/marx\//.test(P) ? '@marx' : pageOf(P) || MAIN[DOOR] || n;
     var w = $('.rd-top') && P.split('/')[2]; if (h.classList.contains('rd-top') && document.body.dataset.words) solo(box, 'read', '@face', [.8, .56, .86], ATP, '/assets/hexl/' + w + '.webp|' + w, h.classList.contains('rd-top') ? INK.read.g : NIGHT[DOOR]); else solo(box, DOOR === 'open' ? 'open' : DOOR, n, [.79, .57, .86, .5], ATP, '', h.classList.contains('rd-top') ? INK.read.g : NIGHT[DOOR]);
   }
-  try { var H1 = $('.nt-home'), K = $('.nt-hub'); if (H1) home(H1); else if (K) hub(K); else hero(); } catch (e) { if (window.console) console.warn('One:', e); }
+  try { var H1 = $('.nt-home'), K = $('.nt-hub'), C = $('.cd-index'); if (H1) home(H1); else if (C) cards(C); else if (K) hub(K); else hero(); } catch (e) { if (window.console) console.warn('One:', e); }
 })();
