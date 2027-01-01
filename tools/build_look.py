@@ -18,7 +18,7 @@ DOORS = [
         ('Mass', '/mass/', 'A public board. Votes push a post up or down, and nothing else does'), ('Council rooms', '/rooms/', 'Private and encrypted group chat, with a secret ballot. The members vote on everything'),
         ('Sovnet', '/sovnet/', 'Our browser, and a computer on a USB stick that forgets everything'), ('Samizdat', '/samizdat/', 'Print a text, clean a photo, pass a book on')]),
     ('read', 'Read', '/archive/', 'Marx to the communist left, in full', [
-        ('All texts', '/archive/all/', 'Sort, filter, search inside'),
+        ('All texts', '/archive/all/', 'Sort, filter, search inside'), ('The Manifesto in motion', '/manifesto/', 'One dot for every word of it, and all of it in plain words'),
         ('Pluribus', '/librarian/', 'Ask the archive, and check what it quotes'), ('Galaxy of texts', '/archive/galaxy/', 'Every subject as a star map'),
         ('Translators’ choices', '/archive/translation/', 'One German sentence, many Englishes')]),
     ('map', 'Map', '/atlas/', 'Where it happened, year by year', [
@@ -34,13 +34,13 @@ DOORS = [
     ('about', 'About', '/about/', 'Who we are', [
         ('About', '/about/', 'Who we are and what we want'), ('Writing', '/dispatches/', 'Essays on the crisis and the war'), ('Films', '/dispatches/#video', 'Our videos'), ('Plates', '/plates/', 'The pictures on this site')]),
 ]
-MORE = {'/calculators/': 'analyse', '/sovnet/os/': 'talk', '/plan/world/': 'build', '/carry/': 'talk', '/press/': 'talk', '/samizdat/': 'talk', '/app/': 'talk', '/lights-out/': 'build', '/night-shift/': 'map', '/watching/': 'map', '/swarm/': 'build', '/spectre/': 'analyse', '/experiments/': 'build', '/models/': 'analyse', '/safety/': 'act', '/safety/photos/': 'talk', '/rooms/': 'talk', '/apps/': 'talk', '/mass/': 'talk', '/ballot/': 'talk', '/circle/': 'act', '/sovnet/': 'talk', '/archive/': 'read', '/share/': 'talk', '/tendencies/': 'read', '/uprisings/': 'map', '/atlas/narrows/': 'analyse', '/capital/': 'analyse'}
+MORE = {'/manifesto/': 'read', '/calculators/': 'analyse', '/sovnet/os/': 'talk', '/plan/world/': 'build', '/carry/': 'talk', '/press/': 'talk', '/samizdat/': 'talk', '/app/': 'talk', '/lights-out/': 'build', '/night-shift/': 'map', '/watching/': 'map', '/swarm/': 'build', '/spectre/': 'analyse', '/experiments/': 'build', '/models/': 'analyse', '/safety/': 'act', '/safety/photos/': 'talk', '/rooms/': 'talk', '/apps/': 'talk', '/mass/': 'talk', '/ballot/': 'talk', '/circle/': 'act', '/sovnet/': 'talk', '/archive/': 'read', '/share/': 'talk', '/tendencies/': 'read', '/uprisings/': 'map', '/atlas/narrows/': 'analyse', '/capital/': 'analyse'}
 
 # Pages that are about one thing. The menu has the first; the rest hang from a line under it. (what they share, its line in the menu, [(name, address)])
 FAMILIES = [
     ('What it runs on', '/atlas/infrastructure/', [('Places', '/atlas/infrastructure/'), ('Straits and oil', '/atlas/narrows/'), ('Industries', '/spectre/chokepoints/')]),
     ('Revolutions', '/atlas/revolutions/', [('All forty-eight', '/atlas/revolutions/'), ('Eight of them, day by day', '/uprisings/')]),
-    ('The plan', '/plan/', [('Run it', '/plan/'), ('The whole world', '/plan/world/'), ('The science behind it', '/plan/theory/'), ('Cybersyn, for your own group', '/experiments/cybersyn/')]),
+    ('The plan', '/plan/', [('Run it', '/plan/'), ('How it works', '/plan/engine/'), ('The whole world', '/plan/world/'), ('The science behind it', '/plan/theory/'), ('Cybersyn, for your own group', '/experiments/cybersyn/')]),
     ('Lenin', '/archive/', [('His page', '/archive/lenin/'), ('Day by day', '/archive/lenin/day-by-day/')]),
     ('Council rooms', '/rooms/', [('Open a room', '/rooms/'), ('How the rooms work', '/rooms/how/'), ('Secret ballot', '/ballot/')]),
     ('The working day', '', [('In the book', '/capital/the-working-day/'), ('As a model', '/models/working-day/'), ('With your own hours', '/calculators/#unpaid')]),
@@ -190,7 +190,7 @@ def home(f):
     secs = ''.join(f'<section class="nt-scene" id="s-{k}" data-pic="{FRONT[k]}"><ol class="nt-list">' + ''.join(f'<li><a href="{h}"><b>{esc(a)}</b><span>{esc(d)}</span></a></li>' for a, h, d in s) + f'</ol><div class="nt-foot"><h2 {word(n)}><a href="{u}">{n}</a></h2><p>{esc(line[k])}</p></div></section>' for k, n, u, _, s in DOORS)
     return f"""<div class="nt nt-home">{picture('red-corridor')}
 <section class="nt-scene nt-first" data-pic="red-corridor"><form class="nt-ask" data-ask action="/librarian/" role="search"><label for="nt-askq">Ask Pluribus</label><input id="nt-askq" type="text" maxlength="400" autocomplete="off" enterkeyhint="go" placeholder="Ask Pluribus: why do I hate my job?"><button aria-label="Ask">→</button></form><div class="nt-foot"><h1 {word('World revolution')}>World revolution</h1><p>Read the theory. Look at capital as it is. Organise.</p>
-<p class="nt-row"><a class="nt-go" href="/archive/marx/communist-manifesto/">Start with the Manifesto →</a><a class="nt-go" href="/rooms/">Open a private room →</a><a class="nt-go" href="/mass/">Post something in public →</a><a class="nt-go nt-film" href="/assets/film/what-they-took.mp4" data-film>Watch the film, 1:06</a><button type="button" class="nt-hold" data-hold hidden>Pause</button></p></div></section>
+<p class="nt-row"><a class="nt-go" href="/manifesto/">Start with the Manifesto →</a><a class="nt-go" href="/rooms/">Open a private room →</a><a class="nt-go" href="/mass/">Post something in public →</a><a class="nt-go nt-film" href="/assets/film/what-they-took.mp4" data-film>Watch the film, 1:06</a><button type="button" class="nt-hold" data-hold hidden>Pause</button></p></div></section>
 {secs}</div>"""
 
 
@@ -250,7 +250,7 @@ def read(groups, facts):
     out = ''.join(f'<section data-g><h2>{esc(g)}</h2><ul>' + ''.join(f'<li data-s="{esc(s)}"><a href="{u}" data-face="{im}" data-words="{own_words(im)}"><b>{badge(n, 26)}{esc(n)}</b><span>{esc(y.replace(' — ', '–').replace('TODAY', 'today'))}</span><em>{t or ""}</em></a></li>' for n, u, y, t, im, pl, s in ws) + '</ul></section>' for g, ws in groups)
     return f"""<div class="nt nt-hub nt-read">{picture(FRONT['read'])}<section class="nt-scene nt-short"><div class="nt-foot"><h1 {word('Read')}>Read</h1><p>{facts["texts"]} complete texts by {facts["writers"]} writers, {facts["words"]} words. Read them, listen to them or download them.</p></div>
 <form class="nt-q" role="search" action="/archive/all/"><label class="sr" for="ntq">Find a writer, or press Enter to search inside every text</label><input id="ntq" name="q" type="search" placeholder="A writer, or any phrase" autocomplete="off"><button>Search the texts</button></form>
-<p class="nt-quick"><a href="/archive/marx/communist-manifesto/">Start with the Manifesto</a><a href="/archive/marx/capital-volume-one/">Capital, volume I</a><a href="/archive/all/">Every text by date</a></p></section>
+<p class="nt-quick"><a href="/manifesto/">Start with the Manifesto</a><a href="/archive/marx/capital-volume-one/">Capital, volume I</a><a href="/archive/all/">Every text by date</a></p></section>
 <div class="nt-names">{out}<p class="nt-none" hidden>No writer by that name. Press Enter to search inside the texts.</p></div><div class="nt-face" aria-hidden="true"></div></div>"""
 
 

@@ -289,13 +289,15 @@ def build_capital_page(page, dm, ABOUT_CSS, _v, stats):
     {app('co:789019', '/assets/spectre/capital.json')}
     <h2 class="dk-h2" style="margin-top: 28px">Where this comes from</h2>
     <p>The company list and financials are from the S&amp;P 500 datasets on GitHub (CC BY-SA 4.0), current as of November 2026; the financials themselves are each company's latest annual report to the SEC, and every file links to its filings. Sectors are the standard GICS ones. Headquarters are placed by city or, failing that, by state. Figures are one year of reported net profit, which companies have every reason to dress up or down, so read them as a floor for what's extracted, not a ceiling.</p>
+    <p>On <a href="/spectre/capital/">what do they make off you?</a> we divide a company’s net profit by how many people work for it, and then by 1,654, the hours the average person in the US worked in 2019, full and part time together. Headcounts come from the companies’ own reports by way of public lists, from 2024 to 2026, so some are a year or two older than the profit. It doesn’t count people who work for the company through a contractor or a franchise, and it doesn’t count what went on interest, rent and tax, which your work paid for too.</p>
     <p class="sp-n">No private individuals. Directors and executives, when they arrive, appear only in their public corporate roles.</p>
   </div>
 </div>"""
     out = page('The map of capital · Spectre · TIA', 'The 500 biggest US companies, what they earned, and how much of the profit ends up with a handful of them.',
-               '/spectre/capital/', body, css=ABOUT_CSS + SP_CSS + CAP_CSS, script=False, active='Analysis', scripts=_script(_v))
-    d = ROOT / 'spectre' / 'capital'; d.mkdir(parents=True, exist_ok=True)
+               '/spectre/capital/files/', body, css=ABOUT_CSS + SP_CSS + CAP_CSS, script=False, active='Analysis', scripts=_script(_v))
+    d = ROOT / 'spectre' / 'capital' / 'files'; d.mkdir(parents=True, exist_ok=True)
     (d / 'index.html').write_text(out, encoding='utf-8')
+    import money_page; money_page.build()
 
 
 CK_CSS = """

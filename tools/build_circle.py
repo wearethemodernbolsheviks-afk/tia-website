@@ -1,8 +1,10 @@
-"""Study circles: three guided reading tracks, a text a week with questions for discussion, progress kept on the reader's
-own device (localStorage, nothing sent anywhere). Writes circle/index.html.
+"""Study circles: three reading tracks, a text a week. The page (assets/circle/circle.js) runs the meeting; the texts, the questions and the
+passages to read out (content/circle.json, from tools/circle_read.py) go into assets/circle/tracks.json. Writes circle/index.html.
 Run from build_archive.py after the reading pages exist (it looks up chapter anchors in them), or alone:
     python3 tools/build_circle.py
 """
+import hashlib
+import json
 import re
 import sys
 from pathlib import Path
@@ -10,6 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'tools'))
 
+DESC = 'Get a few people round a table, or on a call. This page runs the meeting: who opens, what to read out, what to ask, and whose turn it is.'
 C1, C2, C3 = '/archive/marx/capital-volume-one/', '/archive/marx/capital-volume-two/', '/archive/marx/capital-volume-three/'
 
 # each week: (title of the reading, path, heading to jump to or None, what to read, questions, a model or page to try)
@@ -146,149 +149,35 @@ def anchor(path, head):
     return '#' + m.group(1) if m else ''
 
 
-CSS = """
-.ci-intro { margin-top: 26px; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 28px; align-items: start; }
-.ci-how { padding: 18px 20px; border: 1px solid var(--line, #262626); background: var(--panel, #0D0D0D); }
-.ci-how h2 { margin: 0 0 8px; font-family: var(--mono); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--red, #FF2A2A); }
-.ci-how ol { margin: 0; padding-left: 20px; font-family: var(--serif); font-size: 16px; line-height: 1.55; color: var(--ink, #EDE6DC); }
-.ci-how p { margin: 10px 0 0; font-family: var(--mono); font-size: 12px; line-height: 1.5; color: var(--mute, #8A807A); }
-.ci-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin: 0 0 18px; align-self: start; }
-.ci-tabs button { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border: 1px solid var(--line, #262626); border-top: 3px solid var(--c); background: none; color: var(--ink, #EDE6DC); text-align: left; cursor: pointer; font: inherit; }
-.ci-tabs button[aria-selected="true"] { background: var(--panel, #0D0D0D); border-color: var(--c); }
-.ci-tabs b { font-family: var(--mono); font-weight: 400; font-size: 18px; color: #FFFFFF; }
-.ci-tabs small { font-family: var(--mono); font-size: 12px; color: var(--c); }
-.ci-bar { height: 4px; background: #262626; margin-top: 6px; } .ci-bar i { display: block; height: 100%; width: 0; background: var(--c); transition: width 0.3s; }
-.ci-track[hidden] { display: none; }
-.ci-track > p { max-width: 46em; margin: 0 0 18px; font-family: var(--serif); font-size: 18px; line-height: 1.55; color: var(--ink, #EDE6DC); }
-.ci-weeks { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
-.ci-wk { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 18px; padding: 20px 22px; border: 1px solid var(--line, #262626); border-left: 4px solid var(--c); background: var(--panel, #0D0D0D); }
-.ci-wk.done { opacity: 0.62; }
-.ci-n { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--c); }
-.ci-n b { display: block; font-size: 40px; font-weight: 400; line-height: 1; letter-spacing: -0.03em; color: #FFFFFF; }
-.ci-wk h3 { margin: 0; font-family: var(--serif); font-size: 22px; font-weight: 600; line-height: 1.25; }
-.ci-wk h3 a { color: #FFFFFF; } .ci-wk h3 a:hover { color: var(--c); }
-.ci-wk h3 small { display: block; margin-top: 2px; font-family: var(--mono); font-size: 12px; font-weight: 400; color: var(--mute, #8A807A); }
-.ci-read { margin: 8px 0 0; font-family: var(--mono); font-size: 13px; color: var(--ink, #EDE6DC); }
-.ci-q { margin: 12px 0 0; padding-left: 20px; font-family: var(--serif); font-size: 17px; line-height: 1.55; color: var(--ink, #EDE6DC); }
-.ci-q li + li { margin-top: 6px; }
-.ci-f { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-top: 14px; font-family: var(--mono); font-size: 13px; }
-.ci-f a { color: var(--c); }
-.ci-f label { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; color: var(--ink, #EDE6DC); }
-.ci-f input { width: 18px; height: 18px; accent-color: var(--c); }
-.ci-note { margin: 22px 0 0; font-family: var(--mono); font-size: 12px; color: var(--mute, #8A807A); }
-.ci-note button { margin-left: 10px; padding: 4px 10px; border: 1px solid var(--line, #262626); background: none; color: var(--mute, #8A807A); font: inherit; cursor: pointer; }
-
-.ci-share { margin-top: 26px; padding: 18px 20px; border: 1px solid var(--line, #262626); background: var(--panel, #0D0D0D); }
-.ci-share h2 { margin: 0 0 6px; font-family: var(--mono); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--red, #FF2A2A); }
-.ci-share p { margin: 0 0 10px; font-family: var(--serif); font-size: 16px; line-height: 1.5; color: var(--ink, #EDE6DC); }
-.ci-row { display: flex; flex-wrap: wrap; gap: 8px; }
-.ci-row input { flex: 1 1 220px; padding: 10px 12px; border: 1px solid #3A3A3A; background: #000000; color: #FFFFFF; font: 14px var(--mono); }
-.ci-link { word-break: break-all; font-family: var(--mono) !important; font-size: 12px !important; color: #7FE3FF !important; }
-@media (max-width: 800px) { .ci-intro { grid-template-columns: 1fr; } .ci-wk { grid-template-columns: 1fr; gap: 6px; } .ci-n b { display: inline; font-size: 28px; margin-right: 8px; } .ci-tabs button { min-width: 0; flex: 1 1 100%; } }
-@media print { .ci-share, .ci-tabs, .ci-f label, .ci-note, .ci-how { display: none !important; } .ci-track[hidden] { display: block !important; } .ci-wk { break-inside: avoid; } }
-"""
-
-JS = r"""(function () {
-  var KEY = 'tia-circle', st = {};
-  try { st = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { st = {}; }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
-  var tabs = [].slice.call(document.querySelectorAll('.ci-tabs button')), tracks = [].slice.call(document.querySelectorAll('.ci-track'));
-  function show(id) { tabs.forEach(function (b) { b.setAttribute('aria-selected', b.dataset.t === id ? 'true' : 'false'); }); tracks.forEach(function (t) { t.hidden = t.id !== 'ci-' + id; }); st._t = id; save(); }
-  function count() { tabs.forEach(function (b) { var n = (st[b.dataset.t] || []).length, all = document.querySelectorAll('#ci-' + b.dataset.t + ' .ci-wk').length;
-      b.querySelector('small').textContent = n ? n + ' of ' + all + ' weeks done' : all + ' weeks'; b.querySelector('.ci-bar i').style.width = (100 * n / all) + '%'; }); }
-  tabs.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.t); }); });
-  [].slice.call(document.querySelectorAll('.ci-wk input[type=checkbox]')).forEach(function (c) {
-    var t = c.dataset.t, w = +c.dataset.w, li = c.closest('.ci-wk'), on = (st[t] || []).indexOf(w) >= 0; c.checked = on; li.classList.toggle('done', on);
-    c.addEventListener('change', function () { var a = st[t] || (st[t] = []), i = a.indexOf(w); if (c.checked && i < 0) a.push(w); if (!c.checked && i >= 0) a.splice(i, 1); li.classList.toggle('done', c.checked); save(); count(); });
-  });
-  var rs = document.getElementById('ci-reset'); if (rs) rs.addEventListener('click', function () { var t = st._t; st = { _t: t }; save(); [].slice.call(document.querySelectorAll('.ci-wk input')).forEach(function (c) { c.checked = false; c.closest('.ci-wk').classList.remove('done'); }); count(); });
-
-  // private links: the circle's place, encrypted with a passphrase the group shares. The secret travels in the part of
-  // the link after '#', which browsers never send to any server.
-  var te = new TextEncoder(), td = new TextDecoder();
-  function b64(u) { return btoa(String.fromCharCode.apply(null, u)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
-  function unb64(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
-  function key(pass, salt) { return crypto.subtle.importKey('raw', te.encode(pass), 'PBKDF2', false, ['deriveKey']).then(function (k) {
-      return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: salt, iterations: 250000, hash: 'SHA-256' }, k, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']); }); }
-  var sb = document.getElementById('ci-share-go'), out = document.getElementById('ci-share-out');
-  if (sb && window.crypto && crypto.subtle) sb.addEventListener('click', function () {
-    var pass = document.getElementById('ci-pass').value, note = document.getElementById('ci-note').value.slice(0, 280);
-    if (pass.length < 8) { out.textContent = 'Use a passphrase of at least 8 characters, and tell it to the group in person.'; return; }
-    var t = st._t || 'first', data = te.encode(JSON.stringify({ t: t, w: st[t] || [], n: note })), salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
-    key(pass, salt).then(function (k) { return crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, k, data); }).then(function (ct) {
-      var all = new Uint8Array(28 + ct.byteLength); all.set(salt, 0); all.set(iv, 16); all.set(new Uint8Array(ct), 28);
-      var link = location.origin + '/circle/#c=' + b64(all); out.textContent = link;
-      if (navigator.clipboard) navigator.clipboard.writeText(link).then(function () { out.textContent = link + '  (copied)'; }, function () {});
-    });
-  });
-  var m = /[#&]c=([A-Za-z0-9_-]+)/.exec(location.hash), box = document.getElementById('ci-open');
-  if (m && box && window.crypto && crypto.subtle) {
-    box.hidden = false;
-    document.getElementById('ci-open-go').addEventListener('click', function () {
-      var all = unb64(m[1]), msg = document.getElementById('ci-open-out');
-      key(document.getElementById('ci-open-pass').value, all.slice(0, 16)).then(function (k) { return crypto.subtle.decrypt({ name: 'AES-GCM', iv: all.slice(16, 28) }, k, all.slice(28)); }).then(function (pt) {
-        var d = JSON.parse(td.decode(pt)); st[d.t] = (d.w || []).slice(); save(); show(d.t);
-        [].slice.call(document.querySelectorAll('.ci-wk input[type=checkbox]')).forEach(function (c) { var on = (st[c.dataset.t] || []).indexOf(+c.dataset.w) >= 0; c.checked = on; c.closest('.ci-wk').classList.toggle('done', on); });
-        count(); msg.textContent = 'Opened. Your circle is on week ' + (Math.max.apply(null, [0].concat(d.w || [])) + 1) + '.' + (d.n ? ' Note: ' + d.n : '');
-        history.replaceState(null, '', '/circle/');
-      }, function () { msg.textContent = 'That passphrase does not open this link.'; });
-    });
-  }
-  var h = (location.hash || '').replace('#', ''); show(['first', 'left', 'economy'].indexOf(h) >= 0 ? h : (st._t || 'first')); count();
-})();"""
+SAY = {'first': 'If it’s all new to you. The Manifesto, the heart of Capital, the state and the war.', 'left': 'The people who broke with Moscow from the left, and why they did.', 'economy': 'All three volumes of Capital, a piece at a time.'}
+PART = {'first': {3: 'What a commodity is', 4: 'The working day'},
+        'economy': {1: 'The fetish', 2: 'Money becomes capital', 3: 'The rate of exploitation', 4: 'Machines', 5: 'The reserve army', 6: 'The two departments', 7: 'Prices and the average profit', 8: 'The falling rate of profit'}}
 
 
 def build():
-    import build_archive as B
-    esc = B.esc
-    tabs, panels = '', ''
+    v = lambda p: hashlib.sha1((ROOT / p).read_bytes()).hexdigest()[:10]
+    reads, out = json.loads((ROOT / 'content/circle.json').read_text(encoding='utf-8')), {}
     for tr in TRACKS:
-        tabs += (f'<button type="button" role="tab" data-t="{tr["id"]}" aria-controls="ci-{tr["id"]}" style="--c: {tr["colour"]}"><b>{esc(tr["title"])}</b>'
-                 f'<small>{len(tr["weeks"])} weeks</small><span class="ci-bar"><i></i></span></button>')
-        items = ''
+        weeks = []
         for i, (title, path, head, read, qs, extra) in enumerate(tr['weeks'], 1):
-            href = path + anchor(path, head)
             who = 'Karl Marx and Friedrich Engels' if 'manifesto' in path else WHO.get(path.split('/')[2], '')
-            items += (f'<li class="ci-wk" style="--c: {tr["colour"]}"><div class="ci-n">Week<b>{i:02d}</b></div><div>'
-                      f'<h3><a href="{B.attr(href)}">{esc(title)}</a>{f"<small>{esc(who)}</small>" if who else ""}</h3>'
-                      f'<p class="ci-read">Read: {esc(read)}</p>'
-                      f'<ol class="ci-q">' + ''.join(f'<li>{esc(q)}</li>' for q in qs) + '</ol>'
-                      f'<div class="ci-f"><a href="{B.attr(href)}">Open the text →</a>'
-                      + (f'<a href="{B.attr(extra[0])}">{esc(extra[1])} →</a>' if extra else '') +
-                      f'<label><input type="checkbox" data-t="{tr["id"]}" data-w="{i}"> Done</label></div></div></li>')
-        panels += (f'<section class="ci-track" id="ci-{tr["id"]}" role="tabpanel" style="--c: {tr["colour"]}"><p>{esc(tr["blurb"])}</p><ol class="ci-weeks">{items}</ol></section>')
-    body = f"""<div class="dk-main">
-  <section class="dk-hero">
-    <p class="dk-kick">{B.dm()}Study circles{B.dm()}</p>
-    <h1 class="dk-h1">Read together, a text a week</h1>
-    <p class="dk-lede">Three reading tracks of eight weeks each, with what to read and questions to argue over. Meet once a week, in a room or a call. Tick off the weeks as you go: the ticks stay on this device and go nowhere else.</p>
-  </section>
-  <div class="ab-wrap">
-    <div class="ci-intro">
-      <div class="ci-tabs" role="tablist" aria-label="Reading tracks">{tabs}</div>
-      <aside class="ci-how"><h2>Running a circle</h2><ol>
-        <li>Keep it small: four to ten people.</li>
-        <li>Everyone reads before the meeting. Mark the passages you did not understand; those are the best ones to bring.</li>
-        <li>One person opens with ten minutes on the text, a different person each week.</li>
-        <li>Use the questions to start, not to finish. Stay on the text before moving to the news.</li>
-        <li>End by agreeing the next week’s reading.</li>
-        <li>To keep talking between meetings, open a <a href="/rooms/">Council room</a>: private, no accounts, and the group decides everything by vote.</li>
-      </ol><p>Print this page for the group: every track prints in full.</p></aside>
-    </div>
-    {panels}
-    <p class="ci-note">Your progress is kept in this browser only.<button type="button" id="ci-reset">Clear it</button></p>
-    <section class="ci-share" id="ci-open" hidden><h2>Open your circle's link</h2><p>Someone shared your circle's place. Enter the passphrase your group agreed.</p>
-      <div class="ci-row"><input type="password" id="ci-open-pass" placeholder="Passphrase" autocomplete="off"><button type="button" class="dk-btn" id="ci-open-go">Open</button></div><p id="ci-open-out" aria-live="polite"></p></section>
-    <section class="ci-share"><h2>Share your place privately</h2><p>Make a link that carries this track's ticked weeks and a short note, locked with a passphrase. Agree the passphrase in person. Nothing is stored on our server: the locked data travels inside the link itself, after the #, which browsers never send.</p>
-      <div class="ci-row"><input type="password" id="ci-pass" placeholder="Passphrase, 8 characters or more" autocomplete="off"><input type="text" id="ci-note" maxlength="280" placeholder="Note (optional): next meeting, who opens"><button type="button" class="dk-btn" id="ci-share-go">Make the link</button></div>
-      <p id="ci-share-out" class="ci-link" aria-live="polite"></p></section>
-  </div>
-</div>
-<script>{JS}</script>"""
-    out = B.page('Study circles · Technical Invariance Authority', 'Three eight-week reading tracks with questions for discussion: first steps, the communist left, and political economy beside models you can run.',
-                 '/circle/', body, css=B.ABOUT_CSS + CSS, script=False, active='Archive')
-    d = ROOT / 'circle'; d.mkdir(exist_ok=True)
-    (d / 'index.html').write_text(out, encoding='utf-8')
+            weeks.append({'title': title, 'by': who, 'part': PART.get(tr['id'], {}).get(i), 'href': path + anchor(path, head), 'read': read, 'qs': qs, 'pass': reads[tr['id']][i - 1], 'extra': extra})
+        out[tr['id']] = {'title': tr['title'], 'say': SAY[tr['id']], 'blurb': tr['blurb'], 'weeks': weeks}
+    (ROOT / 'assets/circle/tracks.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    doc = f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' wss://invariancetech.info wss://www.invariancetech.info; frame-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="referrer" content="same-origin"><meta name="theme-color" content="#0C4B37"><title>Study circle · Technical Invariance Authority</title>
+<meta name="description" content="{DESC}"><link rel="canonical" href="https://invariancetech.info/circle/"><link rel="icon" type="image/png" href="/assets/favicon_32.png?v=3"><link rel="manifest" href="/manifest.webmanifest">
+<meta property="og:title" content="Study circle"><meta property="og:description" content="{DESC}"><meta property="og:type" content="website"><meta property="og:url" content="https://invariancetech.info/circle/"><meta property="og:image" content="https://invariancetech.info/assets/circle/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/fonts/fonts.css"><link rel="stylesheet" href="/assets/circle/circle.css?v={v('assets/circle/circle.css')}"></head>
+<body data-v="{v('assets/circle/tracks.json')}"><canvas id="cv" role="img" aria-label="A round table made of dots, with a seat for everybody. The dots go out as the time runs down."></canvas>
+<header class="bar"><a href="/" aria-label="Technical Invariance Authority"><span class="w">Technical Invariance Authority</span><span class="s">TIA</span></a><span class="gap"></span><button type="button" id="al">All the weeks, written out</button></header>
+<main id="p"><noscript><h1>Study circle</h1><p>This needs JavaScript. <a href="/archive/">The texts are all here</a>.</p></noscript></main><div id="c" hidden></div><div id="fl" role="status" hidden></div>
+<section id="list" hidden><div class="x"><button type="button" id="pr">Print</button><button type="button" id="lx">Close</button></div><h2>All the weeks</h2>
+<p>Four to ten people is about right. Everybody reads before the meeting and marks the bits they didn’t get, because those are the best ones to bring. Somebody different opens each week. The questions are there to start you off, so if you end up somewhere else, good.</p><div id="all"></div></section>
+<script src="/assets/circle/circle.js?v={v('assets/circle/circle.js')}"></script></body></html>
+"""
+    d = ROOT / 'circle'; d.mkdir(exist_ok=True); (d / 'index.html').write_text(doc, encoding='utf-8')
     return sum(len(t['weeks']) for t in TRACKS)
 
 

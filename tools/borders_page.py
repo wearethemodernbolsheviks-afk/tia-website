@@ -45,6 +45,7 @@ def build_borders(page, dm, ABOUT_CSS, _v):
     <p class="dk-kick" style="color: #F2C14E">{dm('#F2C14E')}Atlas · Borders{dm('#F2C14E')}</p>
     <h1 class="dk-h1">Borders through time</h1>
     <p class="dk-lede">How far each state reached, snapshot by snapshot from 1700 to 2010: Russia and the USSR, China, France from the Revolution, the socialist states, the United States, the British Empire and more. Its own land, its colonies, what it occupied, and what it won and lost each time.</p>
+    <p><a class="dk-btn" href="/atlas/#power-britain">See it on the globe</a></p>
   </section>
   <section class="dk-sec ab-wrap">
     <div class="bd-pols" id="bd-pols" role="group" aria-label="Choose a state"></div>

@@ -212,7 +212,18 @@ def build_page():
     tries = [('answer', 'Will AI take my job?'), ('answer', 'Why am I always broke?'), ('answer', 'What did Marx learn from the Paris Commune?'), ('compare', 'What is freedom?')]
     dv = hashlib.sha256(b''.join(x.read_bytes() for x in sorted(OUT.rglob('*')) if x.is_file())).hexdigest()[:10]
     cv = hashlib.sha256((ROOT / 'librarian' / 'canon.json').read_bytes()).hexdigest()[:10]
-    body = f"""<div class="dk-main pl" data-pluribus data-mode="qwen" data-v="{dv}" data-canon="{cv}">
+    # where else the same thing is said (tools/near). It only counts if it was made for these passages
+    f = ROOT / 'librarian' / 'near' / 'meta.json'; near = int(f.exists() and json.loads(f.read_text())['for'] == hashlib.sha256((OUT / 'works.json').read_bytes() + (OUT / 'meta.json').read_bytes()).hexdigest()[:12])
+    if not near: print('  the links between passages are out of date: run tools/near again')
+    # what we've put in plain words ourselves (content/plain), by the work's id
+    pl = []; (ROOT / 'librarian' / 'plain').mkdir(exist_ok=True)
+    for x in wl:
+        f = ROOT / 'content' / 'plain' / (x['path'].strip('/').split('/')[-1] + '.txt')
+        if f.exists():
+            t = json.dumps(dict(l.split('|', 1) for l in f.read_text(encoding='utf-8').splitlines() if l.strip()), ensure_ascii=False, separators=(',', ':'))
+            (ROOT / 'librarian' / 'plain' / f"{x['id']}.json").write_text(t, encoding='utf-8'); pl.append(x['id'] + ':' + hashlib.sha256(t.encode()).hexdigest()[:8])
+    body = f"""<div class="dk-main pl" data-pluribus data-mode="qwen" data-v="{dv}" data-canon="{cv}" data-plain="{' '.join(pl)}" data-near="{near}">
+  <section class="bs"></section>
   <section class="dk-hero" id="pl-top">
     <canvas class="pl-art" data-art aria-hidden="true"></canvas>
     <h1 class="dk-h1"><span class="pl-word">Pluribus</span> <span class="pl-ver">1.2</span></h1>
@@ -262,7 +273,7 @@ def build_page():
 </div>
 <script src="/assets/pluribus.js?v={v('assets/pluribus.js')}" defer></script>"""
     out = B.page('Pluribus 1.2 · Technical Invariance Authority', 'Ask the archive a question. Pluribus reads the passages that fit, links to every paragraph it used, and strikes out any quotation that isn’t in the text.',
-                 '/librarian/', body, script=False, active='Archive', head=f'<link rel="icon" type="image/svg+xml" href="/assets/pluribus.svg?v={v("assets/pluribus.svg")}"><link rel="stylesheet" href="/assets/pluribus.css?v={v("assets/pluribus.css")}">')
+                 '/librarian/', body, script=False, active='Archive', head=f'<script>if(/[?&]beside/.test(location.search)&&parent!==window){{document.documentElement.classList.add("beside");document.write(\'<link rel="stylesheet" href="/assets/beside.css?v={v("assets/beside.css")}">\')}}</script><link rel="icon" type="image/svg+xml" href="/assets/pluribus.svg?v={v("assets/pluribus.svg")}"><link rel="stylesheet" href="/assets/pluribus.css?v={v("assets/pluribus.css")}">')
     out = re.sub(r'<link rel="icon"(?![^>]*pluribus)[^>]*>', '', out)
     # on this page the thing to install is Pluribus, not the whole site
     out = out.replace('href="/manifest.webmanifest"', 'href="/librarian/app.webmanifest"').replace('name="apple-mobile-web-app-title" content="TIA"', 'name="apple-mobile-web-app-title" content="Pluribus"')

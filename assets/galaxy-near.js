@@ -26,7 +26,7 @@
       });
       var top = Object.keys(score).sort(function (a, b) { return score[b] - score[a]; }).slice(0, 4);
       if (!top.length) return;
-      box.innerHTML = '<p class="lb">Near this text in the galaxy</p><p class="rd-gx-n">Passages by other writers on the same subjects, found by the <a href="/archive/galaxy/">galaxy</a>.</p><ul>' + top.map(function (k) {
+      box.innerHTML = '<p class="lb">Near this text in the galaxy</p><p class="rd-gx-n">Passages by other writers on the same subjects, found by the <a href="/archive/galaxy/#' + path + '">galaxy</a>.</p><ul>' + top.map(function (k) {
         var t = M.texts[k], b = best[k];
         return '<li style="--c:' + t[3] + '"><a href="' + esc(t[2]) + '#p' + P[b[2]] + '"><b>' + esc(t[1]) + '</b> ' + esc(t[0]) + '</a><small>closest to <a href="#p' + P[b[1]] + '">this passage</a> in the text you just read</small></li>';
       }).join('') + '</ul>';

@@ -1,0 +1,55 @@
+# The best-known lines, and where the same thing is said or argued with, chosen by hand. "=" is the same writers, "!" is somebody on the other side.
+# work | words in the line, then writer :: words in the sentence. pack.py looks every one of them up and stops if it isn't there.
+communist-manifesto | The executive of the modern State
+= Friedrich Engels|Marx and Engels :: essentially a capitalist machine
+= Marx and Engels :: machine for the oppression of one class by another
+! Hegel :: The State is the self-conscious ethical
+! Smith :: defence of the rich against the poor
+! Stirner :: The State rests on the
+communist-manifesto | history of all hitherto existing societies
+= Marx and Engels :: first division of labor is that between man and woman
+= Marx and Engels|Karl Marx :: emancipation of the working classes must be conquered
+! Smith :: masters are always and everywhere
+communist-manifesto | All that is solid melts into air
+= Karl Marx :: Modern Industry never looks upon
+= Karl Marx|Marx and Engels :: social revolution of the nineteenth century
+communist-manifesto | He becomes an appendage of the machine
+= Karl Marx :: converts the labourer into a crippled monstrosity
+= Karl Marx :: dull compulsion of economic relations
+! Smith :: generally becomes as stupid and ignorant
+communist-manifesto | its own grave-diggers
+= Karl Marx :: knell of capitalist private property
+= Karl Marx :: always increasing in numbers, and disciplined
+communist-manifesto | epidemic of over-production
+= Marx and Engels :: The ultimate reason for all real crises
+= Friedrich Engels :: vicious circle
+communist-manifesto | Abolition of private property
+= Karl Marx :: individual property based on
+! Proudhon :: Property is robbery
+! Locke :: mixed his labour
+communist-manifesto | the present family, the bourgeois family, based
+= Marx and Engels|Friedrich Engels :: The modern individual family is founded
+communist-manifesto | The working men have no country
+= Karl Marx :: Labour cannot emancipate itself in the white skin
+communist-manifesto | ruling ideas of each age
+= Marx and Engels :: It is not the consciousness of men that determines their
+= Marx and Engels :: Life is not determined by consciousness
+communist-manifesto | free development of each
+= Karl Marx :: realm of freedom
+= Marx and Engels :: from each according to his ability
+= Friedrich Engels :: ascent of man from the kingdom of necessity
+! Stirner :: union of egoists
+! Bakunin :: liberty of man consists
+communist-manifesto | forcible overthrow of all existing
+= Karl Marx :: Force is the midwife
+= Marx and Engels :: a revolution is certainly the most authoritarian thing
+= Marx and Engels :: Communism is for us not a state of affairs
+communist-manifesto | Political power, properly so called
+= Marx and Engels :: machine for the oppression of one class by another
+= Friedrich Engels :: proletariat seizes political power
+the-state-and-revolution | product of society at a certain stage
+= V. I. Lenin :: an organ for the oppression of one class by another
+= V. I. Lenin :: special organization of force
+capital-volume-one | vampire-like, only lives by
+= Karl Marx :: The secret of the self-expansion of capital
+= Karl Marx :: not because he is a leader of industry

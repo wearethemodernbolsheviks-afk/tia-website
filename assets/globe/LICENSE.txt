@@ -1,0 +1,4 @@
+land.json: shapes from Natural Earth, public domain.
+The p-*.json files are derived from historical-basemaps by André Ourednik and contributors,
+https://github.com/aourednik/historical-basemaps, licensed under the GNU General Public License v3.0,
+and are released under the same licence. Full text: https://www.gnu.org/licenses/gpl-3.0.txt

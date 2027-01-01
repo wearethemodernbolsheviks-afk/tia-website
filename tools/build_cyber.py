@@ -120,6 +120,7 @@ CSS = """
 .cy-src { font: 13px/1.6 var(--serif); color: #A89C95; } .cy-src li, .cy-prose .cy-src li { margin-bottom: 0.4em; color: #CFC6BD; } .cy-src li b { color: #FFFFFF; }
 .cy-prose li { color: #DED6CD; }
 .cy-noscript { border: 1px solid #5A2A2A; padding: 14px; color: #FFB3AC; }
+@media (min-width: 1000px) { html .nt-has .cy-law { max-width: 51vw; grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 """
 
 
@@ -170,7 +171,7 @@ def page_engine(B):
     <p class="dk-kick">{dm()}Analysis · The cybernetic plan{dm()}</p>
     <h1 class="dk-h1">The cybernetic plan</h1>
     <p class="dk-lede">One engine for a planned economy, built law by law from the science of control. Labour is counted in hours and paid in vouchers that cannot circulate. The plan answers to what people actually take, through feedback rather than profit. The same structure nests from a workshop to the world, and the arithmetic stays light enough for billions of people and hundreds of millions of products.</p>
-    <p class="cy-sub" style="margin-top: 14px">The theory comes first, and it has <a href="/plan/theory/">its own page: cybernetics as one field of study</a>. Every part of the engine below is one of its laws, put to work.</p>
+    <p class="cy-sub" style="margin-top: 14px"><a href="/plan/">Run it for a year yourself</a>, or read on for how it works. The theory comes first, and it has <a href="/plan/theory/">its own page: cybernetics as one field of study</a>. Every part of the engine below is one of its laws, put to work.</p>
     <div class="cy-law">
       <div><b>Feedback</b>Prices in vouchers that clear the shelves tell the plan what to make more of, and less of.</div>
       <div><b>Requisite variety</b>No centre can see everything. Units handle their own trouble; only what they cannot absorb climbs.</div>
@@ -220,6 +221,7 @@ def page_engine(B):
     <h2>Honest about the model</h2>
     <div class="cy-prose">
       <p><b>The data.</b> The operations room runs on the US Bureau of Economic Analysis table for 2019 (71 industries) and its count of hours worked. Imports are taken out using each product's domestic share of supply, so the plan covers what the country made itself. Units are 2019 dollars' worth of each industry's output, because that is how the table counts; a real plan would count tonnes, kilowatt-hours and beds, and millions of products, not 71 industries.</p>
+      <p><b>The year you run.</b> <a href="/plan/">The year</a> uses this same engine and the same table. Each answer you give changes a number in it, and the whole year is worked out again from week one. Everything is compared with the same year left alone. “The money work” is nine tenths of banking, securities, insurance, funds, law firms, head offices and car dealers, along with whatever those needed from everybody else. The dry summer halves what farms can grow for twelve weeks. In the epidemic one hour in ten is lost and health care needs two fifths more. The new machines halve the labour in trucking, warehousing, wholesale and two kinds of shop. Dana, Yusuf, Tomás and Ada are made up, and what’s said about them follows the numbers.</p>
       <p><b>Who gets what.</b> Which final output goes to people's vouchers and which to common funds follows a rough rule: health, care and education are provided in common, as Marx's own list of deductions has it; government work is common needs and administration; capital goods are mostly investment; everything else is bought with vouchers.</p>
       <p><b>People.</b> Each simulated person has their own hours and their own tastes, which drift. Nobody saves to get rich: vouchers do not circulate, cannot be lent and earn nothing. Children, retired people and anyone unable to work draw an allowance from the common fund.</p>
       <p><b>What a real system needs that this does not have.</b> Physical units; choices between methods of production, not one fixed recipe per industry; new products and new techniques; foreign trade; the work of collecting honest data from millions of workplaces; and, above all, the democratic bodies that decide the policy settings you are moving with a slider. The model shows that the arithmetic and the control loops work. It does not show that the politics will.</p>
@@ -234,8 +236,9 @@ def page_engine(B):
                f'<script>window.CY_SCALE="/assets/cyber/scale.js?v={B._v("assets/cyber/scale.js")}";window.CY_CORE="/assets/cyber/core.js?v={B._v("assets/cyber/core.js")}";</script>\n'
                f'<script src="/assets/cyber/scaleui.js?v={B._v("assets/cyber/scaleui.js")}" defer></script>')
     out = B.page('The cybernetic plan · TIA', 'A planned economy built from cybernetics: labour vouchers, feedback from what people take, the viable system model, and arithmetic that scales to billions.',
-                 '/plan/', body, css=B.ABOUT_CSS + CSS, script=False, active='Analysis', scripts=scripts)
-    d = ROOT / 'plan'; d.mkdir(exist_ok=True); (d / 'index.html').write_text(out, encoding='utf-8')
+                 '/plan/engine/', body, css=B.ABOUT_CSS + CSS, script=False, active='Analysis', scripts=scripts)
+    d = ROOT / 'plan' / 'engine'; d.mkdir(parents=True, exist_ok=True); (d / 'index.html').write_text(out, encoding='utf-8')
+    import plan_page; plan_page.build()
 
 
 def build(B):

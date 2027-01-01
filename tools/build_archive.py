@@ -323,7 +323,7 @@ def tone(t):
     return re.sub(r' style="[^"]*"', lambda m: css(m.group(0)), t)
 
 
-ANCHORED = {'/safety/', '/safety/digital/', '/sovnet/', '/sovnet/os/', '/rooms/how/', '/circle/', '/plan/theory/', '/spectre/capital/', '/spectre/strikes/', '/atlas/infrastructure/', '/experiments/drone/'}
+ANCHORED = {'/safety/', '/safety/digital/', '/sovnet/', '/sovnet/os/', '/rooms/how/', '/circle/', '/plan/theory/', '/plan/engine/', '/spectre/capital/files/', '/spectre/strikes/', '/atlas/infrastructure/', '/experiments/drone/'}
 
 
 def anchored(body):
@@ -1153,7 +1153,8 @@ def build_reader(a, w, byslug, others):
              f'{rd_minutes(round(nwords / 160))} listening', f'{nnotes:,} notes' if nnotes else '', {'en': 'English', 'de': 'Deutsch', 'fr': 'Français'}.get(lang, lang)]
     de = (f'<a class="dk-btn alt" href="{WK_URL}{w["de"]}/">German original</a><a class="dk-btn alt" href="/archive/compare/{w["id"]}/">Compare with the German</a>') if w.get('de') else ''
     actions = (f'<a class="dk-btn" href="#p1" data-rd-start>Start reading</a><button type="button" class="dk-btn alt" data-rd-listen>▶ Listen</button>'
-               f'<a class="dk-btn alt" href="{epub}" download>EPUB</a><button type="button" class="dk-btn alt" data-rd-print>PDF</button>'
+               + ('<a class="dk-btn alt" href="/manifesto/">See it in motion</a>' if w.get('id') == 'marx-engels-1848-manifesto' else '')
+               + f'<a class="dk-btn alt" href="{epub}" download>EPUB</a><button type="button" class="dk-btn alt" data-rd-print>PDF</button>'
                f'<a class="dk-btn alt" href="{w["slug"]}.txt" download>Text file</a>{de}')
     bust = (f'<a class="rd-bust rd-cover" href="{a["url"]}" aria-label="{attr(a["display"])}"><img src="{cover_url(w["id"], w["title"], by, str(w["year"]).split("–")[0][:4], c, a.get("img", ""))}" alt="" width="480" height="720"></a>')
     body = reader_page(
@@ -1408,7 +1409,7 @@ def build_index(authors, byslug, works, cols, nm=None):
   <section class="dk-hero">
     <p class="dk-kick">{dm()}I · Archive{dm()}</p>
     <h1 class="dk-h1">Archive</h1>
-    <p class="dk-lede">Every writer's works listed by date, and the full text of 245 of them to read, hear and download.</p>
+    <p class="dk-lede">Every writer's works listed by date, and the full text of {nh} of them to read, hear and download.</p>
     <div style="margin: 18px 0 6px">{deco.thread(0)}</div>
     <div class="ar-tabs" role="tablist" aria-label="Search"><button type="button" role="tab" aria-selected="true" data-pane="find">Search</button><button type="button" role="tab" aria-selected="false" data-pane="trends">Word trends</button></div>
     <div class="ar-pane" data-pane="find">
@@ -1946,7 +1947,7 @@ def build_search_index(authors, works, nm=None):
     for r in json.loads((ROOT / 'assets' / 'atlas_regions.json').read_text(encoding='utf-8')):
         out.append({'t': r['n'], 's': f"{r['y0']}–{'today' if r['y1'] >= 2026 else r['y1']}", 'y': str(r['y0']), 'u': '/atlas/#t-' + r['id'], 'c': r['c'], 'g': 'Territories'})
     for t, u in [('Archive · Index of Marxists', '/archive/'), ('Atlas', '/atlas/'), ('Dispatches and films', '/dispatches/'), ('Films', '/dispatches/#video'), ('Analysis: capital now', '/analysis/'), ('The map of capital', '/spectre/capital/'), ('Chokepoints', '/spectre/chokepoints/'), ('Class struggle monitor: strikes worldwide', '/spectre/strikes/'), ('The cybernetic plan', '/plan/'), ('Cybernetics, as one science', '/plan/theory/'), ('The galaxy', '/archive/galaxy/'),
-                 ('Apps', '/apps/'), ('Petrograd: walk through one night in 1917', '/petrograd/'), ('Never Built: fly through the city Soviet architects drew', '/never-built/'), ('Secret ballot: a vote anybody can check', '/ballot/'), ('Mass: the public board', '/mass/'), ('Lenin, day by day', '/archive/lenin/day-by-day/'), ('Night shift: the missiles that weren’t there', '/night-shift/'), ('A plan for everybody: the whole world’s work, recalculated', '/plan/world/'), ('Carry the archive: keep it alive without the site', '/carry/'), ('Lights out: a game about the stars going missing', '/lights-out/'), ('Swarm: ring the sun with mirrors', '/swarm/'), ('Who’s watching: satellites over your city', '/watching/'), ('Council rooms: private group chat', '/rooms/'), ('How Council rooms work', '/rooms/how/'), ('Sovnet: our browser', '/sovnet/'), ('Sovnet OS: a computer on a USB stick that forgets', '/sovnet/os/'), ('About', '/about/'), ('The app', '/app/'), ('Word trends', '/archive/#trends'), ('How much of your day is unpaid? Calculator', '/calculators/#unpaid'), ('Labour-time pricer', '/calculators/#labour'), ('Strike fund calculator', '/calculators/#strike'), ('Protest safety', '/safety/'), ('Receive a text shared offline', '/share/'), ('Anatomy of an uprising', '/uprisings/'), ('The Paris Commune, day by day', '/uprisings/paris-commune-1871/'), ('October 1917, hour by hour', '/uprisings/october-1917/'), ('The German Revolution, 1918–19', '/uprisings/german-revolution-1918/'), ('The occupation of the factories, 1920', '/uprisings/turin-1920/'), ('The Hungarian Republic of Councils, 1919', '/uprisings/hungary-1919/'), ('The Shanghai uprising, 1927', '/uprisings/shanghai-1927/'), ('The May Days in Barcelona, 1937', '/uprisings/barcelona-1937/'), ('The Hungarian workers\' councils, 1956', '/uprisings/hungary-1956/'), ('The cybernetic plan: labour vouchers and a planned economy', '/plan/'), ('Build a drone: TIA-3 camera drone', '/experiments/drone/'), ('Cybersyn: a planning network for co-ops', '/experiments/cybersyn/'), ('Borders through time: the USSR, China, France and more', '/atlas/borders/'), ('Narrow places: Hormuz, Malacca, Suez, Panama and who controls them', '/atlas/narrows/'), ('Revolutions: 48 of them played out on the map, 1524 to 2008', '/atlas/revolutions/'), ('Capital in motion: chapter 10, the working day', '/capital/the-working-day/'), ('Capital in motion: chapter 1, the commodity', '/capital/the-commodity/'), ('Capital in motion: chapters 4 to 9, where profit comes from', '/capital/the-trick/'), ('Capital in motion: chapters 2 and 3, money', '/capital/money/'), ('Capital in motion: chapters 11 to 14, many hands', '/capital/many-hands/'), ('Capital in motion: chapters 16 to 22, wages', '/capital/wages/'), ('Capital in motion: chapters 23 and 24, accumulation', '/capital/accumulation/'), ('Capital in motion: chapter 15, machinery', '/capital/machinery/'), ('Capital in motion: chapter 25, the reserve army', '/capital/the-reserve-army/'), ('Capital in motion: chapters 26 to 33, blood and fire', '/capital/blood-and-fire/'), ('The map of capital: the 500 biggest US companies', '/spectre/capital/'), ('Chokepoints: where a strike ripples furthest', '/spectre/chokepoints/'), ('The class struggle monitor: strikes, unions, wages', '/spectre/strikes/'), ('Recursion: the world planned by its parts', '/plan/#world'), ('Translators\' choices: how Marx and Engels were put into English', '/archive/translation/'), ('Can a plan scale to billions? Test it', '/plan/#scale'), ('The galaxy: every paragraph by meaning', '/archive/galaxy/'), ('Posters', '/#posters'), ('The world revolution, imagined', '/atlas/#revolution'), ('German originals of Marx and Engels', WK_URL)]:
+                 ('Apps', '/apps/'), ('Petrograd: walk through one night in 1917', '/petrograd/'), ('Never Built: fly through the city Soviet architects drew', '/never-built/'), ('Secret ballot: a vote anybody can check', '/ballot/'), ('Mass: the public board', '/mass/'), ('Lenin, day by day', '/archive/lenin/day-by-day/'), ('Night shift: the missiles that weren’t there', '/night-shift/'), ('A plan for everybody: the whole world’s work, recalculated', '/plan/world/'), ('Carry the archive: keep it alive without the site', '/carry/'), ('Lights out: a game about the stars going missing', '/lights-out/'), ('Swarm: ring the sun with mirrors', '/swarm/'), ('Who’s watching: satellites over your city', '/watching/'), ('Council rooms: private group chat', '/rooms/'), ('How Council rooms work', '/rooms/how/'), ('Sovnet: our browser', '/sovnet/'), ('Sovnet OS: a computer on a USB stick that forgets', '/sovnet/os/'), ('About', '/about/'), ('The app', '/app/'), ('Word trends', '/archive/#trends'), ('How much of your day is unpaid? Calculator', '/calculators/#unpaid'), ('Labour-time pricer', '/calculators/#labour'), ('Strike fund calculator', '/calculators/#strike'), ('Protest safety', '/safety/'), ('Receive a text shared offline', '/share/'), ('Anatomy of an uprising', '/uprisings/'), ('The Paris Commune, day by day', '/uprisings/paris-commune-1871/'), ('October 1917, hour by hour', '/uprisings/october-1917/'), ('The German Revolution, 1918–19', '/uprisings/german-revolution-1918/'), ('The occupation of the factories, 1920', '/uprisings/turin-1920/'), ('The Hungarian Republic of Councils, 1919', '/uprisings/hungary-1919/'), ('The Shanghai uprising, 1927', '/uprisings/shanghai-1927/'), ('The May Days in Barcelona, 1937', '/uprisings/barcelona-1937/'), ('The Hungarian workers\' councils, 1956', '/uprisings/hungary-1956/'), ('The cybernetic plan: labour vouchers and a planned economy', '/plan/'), ('Build a drone: TIA-3 camera drone', '/experiments/drone/'), ('Cybersyn: a planning network for co-ops', '/experiments/cybersyn/'), ('Borders through time: the USSR, China, France and more', '/atlas/borders/'), ('Narrow places: Hormuz, Malacca, Suez, Panama and who controls them', '/atlas/narrows/'), ('Revolutions: 48 of them played out on the map, 1524 to 2008', '/atlas/revolutions/'), ('Capital in motion: chapter 10, the working day', '/capital/the-working-day/'), ('Capital in motion: chapter 1, the commodity', '/capital/the-commodity/'), ('Capital in motion: chapters 4 to 9, where profit comes from', '/capital/the-trick/'), ('Capital in motion: chapters 2 and 3, money', '/capital/money/'), ('Capital in motion: chapters 11 to 14, many hands', '/capital/many-hands/'), ('Capital in motion: chapters 16 to 22, wages', '/capital/wages/'), ('Capital in motion: chapters 23 and 24, accumulation', '/capital/accumulation/'), ('Capital in motion: chapter 15, machinery', '/capital/machinery/'), ('Capital in motion: chapter 25, the reserve army', '/capital/the-reserve-army/'), ('Capital in motion: chapters 26 to 33, blood and fire', '/capital/blood-and-fire/'), ('The map of capital: the 500 biggest US companies', '/spectre/capital/'), ('Chokepoints: where a strike ripples furthest', '/spectre/chokepoints/'), ('The class struggle monitor: strikes, unions, wages', '/spectre/strikes/'), ('Recursion: the world planned by its parts', '/plan/engine/#world'), ('Translators\' choices: how Marx and Engels were put into English', '/archive/translation/'), ('Can a plan scale to billions? Test it', '/plan/#scale'), ('Galaxy of texts: every passage by what it’s about', '/archive/galaxy/'), ('Posters', '/#posters'), ('The world revolution, imagined', '/atlas/#revolution'), ('German originals of Marx and Engels', WK_URL)]:
         out.append({'t': t, 's': '', 'y': '', 'u': u, 'c': RED, 'g': 'Pages'})
     for t, s, u in [('Invariance theme', 'Setting', '#do-theme-one'),
                     ('High contrast theme', 'Setting', '#do-theme-contrast'), ('Display and language', 'Setting', '#do-settings')] + \
@@ -1957,7 +1958,7 @@ def build_search_index(authors, works, nm=None):
 
 
 def build_sitemap(authors, works, cols, ws=(), nm=None):
-    urls = ['/', '/never-built/', '/petrograd/', '/sovnet/os/', '/carry/', '/plan/world/', '/lights-out/', '/night-shift/', '/swarm/', '/watching/', '/archive/lenin/day-by-day/', '/apps/', '/mass/', '/rooms/', '/ballot/', '/archive/translation/', '/archive/', '/capital/', '/capital/the-commodity/', '/capital/money/', '/capital/the-trick/', '/capital/the-working-day/', '/capital/many-hands/', '/capital/machinery/', '/capital/wages/', '/capital/accumulation/', '/capital/the-reserve-army/', '/capital/blood-and-fire/', '/capital/round-and-round/', '/capital/fast-and-slow/', '/capital/does-it-fit/', '/atlas/', '/atlas/revolutions/', '/atlas/narrows/', '/atlas/infrastructure/', '/dispatches/', '/analysis/', '/act/', '/about/', '/app/', '/calculators/', '/safety/', '/uprisings/', '/uprisings/paris-commune-1871/', '/uprisings/october-1917/', '/uprisings/german-revolution-1918/', '/uprisings/turin-1920/', '/uprisings/hungary-1919/', '/uprisings/shanghai-1927/', '/uprisings/barcelona-1937/', '/uprisings/hungary-1956/', '/plan/', '/archive/galaxy/', '/atlas/borders/', '/spectre/capital/', '/spectre/chokepoints/', '/spectre/strikes/']
+    urls = ['/', '/never-built/', '/petrograd/', '/sovnet/os/', '/carry/', '/plan/world/', '/lights-out/', '/night-shift/', '/swarm/', '/watching/', '/archive/lenin/day-by-day/', '/apps/', '/mass/', '/rooms/', '/ballot/', '/archive/translation/', '/archive/', '/capital/', '/capital/the-commodity/', '/capital/money/', '/capital/the-trick/', '/capital/the-working-day/', '/capital/many-hands/', '/capital/machinery/', '/capital/wages/', '/capital/accumulation/', '/capital/the-reserve-army/', '/capital/blood-and-fire/', '/capital/round-and-round/', '/capital/fast-and-slow/', '/capital/does-it-fit/', '/atlas/', '/atlas/revolutions/', '/atlas/narrows/', '/atlas/infrastructure/', '/dispatches/', '/analysis/', '/act/', '/about/', '/app/', '/calculators/', '/safety/', '/uprisings/', '/uprisings/paris-commune-1871/', '/uprisings/october-1917/', '/uprisings/german-revolution-1918/', '/uprisings/turin-1920/', '/uprisings/hungary-1919/', '/uprisings/shanghai-1927/', '/uprisings/barcelona-1937/', '/uprisings/hungary-1956/', '/plan/', '/plan/engine/', '/archive/galaxy/', '/atlas/borders/', '/spectre/capital/', '/spectre/capital/files/', '/spectre/chokepoints/', '/spectre/strikes/']
     urls += [a['url'] for a in authors]
     urls += [a['url'] + 'works/' for a in authors if a.get('bib')]
     urls += [w['path'] for w in sorted(works.values(), key=lambda w: w['id']) if w['kind'] == 'hosted']
@@ -3653,35 +3654,10 @@ SAFETY = [
 
 
 def build_safety():
-    secs = ''.join(f"""<section class="sg-s" style="--c: {c}"><h2>{esc(h)}</h2><ul>{''.join(f'<li>{esc(x)}</li>' for x in items)}</ul></section>""" for h, c, items in SAFETY)
-    body = f"""<div class="dk-main">
-  <section class="dk-hero ab-wrap">
-    <p class="dk-kick">{dm()}Protest safety{dm()}</p>
-    <h1 class="dk-h1">Going to a protest</h1>
-    <p class="dk-lede">How to look after yourself, your phone and the people around you. General guidance gathered from the Electronic Frontier Foundation and Amnesty International. It is not legal advice, and laws differ: check the rules where you live.</p>
-  </section>
-  <div class="ab-wrap sg">{secs}</div>
-  <section class="dk-sec ab-wrap"><div class="ab-prose">
-    <h2>Read more</h2>
-    <p><a href="https://ssd.eff.org/module/attending-protest" target="_blank" rel="noopener">Attending a protest ↗</a>, EFF Surveillance Self-Defense, with phone settings step by step. <a href="https://ssd.eff.org/module/attending-protests-international" target="_blank" rel="noopener">The international version ↗</a>.</p>
+    import card_page
+    card_page.build('protest', SAFETY, f"""<p><a href="https://ssd.eff.org/module/attending-protest" target="_blank" rel="noopener">Attending a protest ↗</a>, EFF Surveillance Self-Defense, with phone settings step by step. <a href="https://ssd.eff.org/module/attending-protests-international" target="_blank" rel="noopener">The international version ↗</a>.</p>
     <p><a href="https://www.amnesty.org.au/?p=669075" target="_blank" rel="noopener">How to stay safe at a protest ↗</a>, Amnesty International Australia.</p>
-    <p><a href="/calculators/#strike">Strike fund calculator</a> · <a href="{title_href('The Mass Strike (English translation)') or title_href('Massenstreik, Partei und Gewerkschaften')}">The Mass Strike</a>, by Rosa Luxemburg</p>
-    <p class="sg-print"><button type="button" class="dk-btn alt" onclick="window.print()">Print this page</button></p>
-  </div></section>
-</div>"""
-    css = ABOUT_CSS + """
-.sg { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
-.sg-s { padding: 20px 22px; border: 1px solid #262626; border-top: 4px solid var(--c); background: #0D0D0D; }
-.sg-s h2 { margin: 0 0 10px; font-size: 22px; color: #FFFFFF; }
-.sg-s ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; }
-.sg-s li { font-family: var(--serif); font-size: 16px; line-height: 1.55; color: #EDE6DC; }
-@media print { .dk-head, .dk-foot, .sg-print, .rd-mini { display: none !important; } body, .sg-s { background: #FFFFFF !important; color: #000000 !important; } .sg-s * { color: #000000 !important; } .sg-s { break-inside: avoid; border-color: #000000; } }
-"""
-    out = page('Going to a protest · TIA', 'Protest safety: how to look after yourself, your phone and the people around you. Gathered from EFF and Amnesty International.',
-               '/safety/', body, css=css, script=False, active=None)
-    p = ROOT / 'safety'
-    p.mkdir(exist_ok=True)
-    (p / 'index.html').write_text(out, encoding='utf-8')
+    <p><a href="/calculators/#strike">Strike fund calculator</a> · <a href="{title_href('The Mass Strike (English translation)') or title_href('Massenstreik, Partei und Gewerkschaften')}">The Mass Strike</a>, by Rosa Luxemburg</p>""")
 
 
 def build_press_share():
@@ -3928,80 +3904,9 @@ def build_uprisings():
 
 
 
-GALAXY_CSS = """
-.gx { display: grid; grid-template-columns: 1fr 360px; gap: 0; border: 1px solid #262626; background: #030203; }
-@media (max-width: 900px) { .gx { grid-template-columns: 1fr; } }
-.gx-stage { position: relative; height: min(78vh, 760px); min-height: 420px; touch-action: none; }
-.gx-stage canvas { display: block; cursor: grab; }
-#gx-load[hidden] { display: none; }
-#gx-load { position: absolute; inset: 0; display: grid; place-items: center; font: 13px var(--mono, ui-monospace, monospace); color: #A89C95; }
-#gx-tip { position: absolute; z-index: 2; max-width: 220px; padding: 6px 8px; background: rgba(0,0,0,.85); border: 1px solid #3A3A3A; font: 12px/1.35 var(--mono, ui-monospace, monospace); color: #EDE6DC; pointer-events: none; }
-#gx-tip b { display: block; color: #FFFFFF; font-weight: 400; }
-#gx-count { position: absolute; left: 12px; bottom: 10px; font: 11px var(--mono, ui-monospace, monospace); color: #8A7B75; pointer-events: none; }
-.gx-side-wrap { border-left: 1px solid #262626; padding: 16px; max-height: min(78vh, 760px); overflow-y: auto; }
-@media (max-width: 900px) { .gx-side-wrap { border-left: 0; border-top: 1px solid #262626; max-height: none; } }
-#gx-f { display: flex; gap: 6px; }
-#gx-q { flex: 1; min-width: 0; padding: 9px; background: #0D0D0D; color: #FFFFFF; border: 1px solid #3A3A3A; font: 15px var(--serif); }
-#gx-f button, .gx-clear, .gx-modes button, .gx-try button { padding: 8px 10px; border: 1px solid #3A3A3A; background: #0D0D0D; color: #EDE6DC; font: 12px var(--mono, ui-monospace, monospace); cursor: pointer; }
-.gx-modes button[aria-pressed=true] { border-color: #FF2A2A; color: #FFFFFF; }
-.gx-try { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0 12px; }
-.gx-try button { padding: 4px 7px; font-size: 11px; color: #A89C95; }
-.gx-modes { display: flex; gap: 6px; margin: 0 0 12px; }
-.gx-n { font: 12px var(--mono, ui-monospace, monospace); color: #8A7B75; }
-.gx-near { list-style: none; margin: 0 0 10px; padding: 0; }
-.gx-near button { width: 100%; text-align: left; padding: 6px 0; border: 0; border-bottom: 1px solid #1A1A1A; background: none; color: #CFC6BD; font: 14px/1.35 var(--serif); cursor: pointer; }
-.gx-near button:hover { color: #FFFFFF; }
-.gx-near b { font: 11px var(--mono, ui-monospace, monospace); font-weight: 400; margin-right: 4px; }
-#gx-side h2 { margin: 2px 0 4px; font-family: var(--head); font-weight: 400; font-size: 22px; line-height: 1.15; color: #FFFFFF; }
-#gx-side h3 { margin: 14px 0 4px; font: 11px var(--mono, ui-monospace, monospace); letter-spacing: 0.08em; text-transform: uppercase; color: #A89C95; }
-.gx-k { margin: 0; font: 12px var(--mono, ui-monospace, monospace); letter-spacing: 0.06em; text-transform: uppercase; }
-.gx-topic { margin: 0 0 8px; font: 11px var(--mono, ui-monospace, monospace); color: #8A7B75; }
-#gx-side blockquote { margin: 0 0 12px; padding: 0 0 0 12px; border-left: 2px solid #FF2A2A; font: 16px/1.55 var(--serif); color: #EDE6DC; max-height: 340px; overflow-y: auto; }
-#gx-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 14px; font: 12px/1.4 var(--mono, ui-monospace, monospace); color: #A89C95; }
-#gx-legend i { display: inline-block; width: 9px; height: 9px; margin-right: 6px; background: var(--c); }
-"""
-
-
-
 def build_galaxy_page():
-    try:
-        _gm = json.loads((ROOT / 'assets' / 'galaxy' / 'meta.json').read_text(encoding='utf-8'))
-        gn, gt = _gm['n'], len(_gm['texts'])
-    except Exception:
-        gn, gt = 30000, 231
-    gwords = {30000: 'Thirty thousand', 18000: 'Eighteen thousand'}.get(gn, f'{gn:,}')
-    tries = ['the working day and overtime', 'the soul and the body', 'what money is', 'war and the nation', 'the state withering away', 'women and the family']
-    body = f"""<div class="dk-main">
-  <section class="dk-hero ab-wrap">
-    <p class="dk-kick">{dm()}Every idea in the archive, as a star{dm()}</p>
-    <h1 class="dk-h1">The galaxy</h1>
-    <p class="dk-lede">{gwords} paragraphs from {gt} texts, placed in space by what they are about. Passages on the same subject cluster together, whoever wrote them and whenever. Drag to turn it, scroll or pinch to zoom, click a star to read it.</p>
-  </section>
-  <section class="dk-sec ab-wrap">
-    <div class="gx">
-      <div class="gx-stage"><canvas id="gx-cv" aria-label="A 3D map of paragraphs from the archive, grouped by subject"></canvas><div id="gx-load">Charting the galaxy…</div><div id="gx-tip" hidden></div><span id="gx-count"></span></div>
-      <div class="gx-side-wrap">
-        <form id="gx-f" role="search"><input id="gx-q" type="search" aria-label="Search by meaning" placeholder="Search by meaning" autocomplete="off"><button type="submit">Find</button></form>
-        <div class="gx-try">{''.join(f'<button type="button" data-q="{attr(t)}">{esc(t)}</button>' for t in tries)}</div>
-        <div id="gx-res"></div>
-        <div class="gx-modes" role="group" aria-label="Colour the stars by"><button type="button" data-mode="author" aria-pressed="true">Colour by writer</button><button type="button" data-mode="topic" aria-pressed="false">Colour by subject</button></div>
-        <div id="gx-side"><p class="gx-n">Click any star.</p></div>
-      </div>
-    </div>
-    <div id="gx-legend"></div>
-  </section>
-  <section class="dk-sec ab-wrap"><div class="ab-prose">
-    <h2>How the map was made</h2>
-    <p>Each paragraph is turned into a list of how strongly it uses each of 16,000 words, weighted so that rare, telling words count for more than common ones. A method called latent semantic analysis then squeezes those lists down to 64 underlying themes: words that tend to turn up together, like <i>wages</i>, <i>labour</i> and <i>hours</i>, end up pulling in the same direction. Paragraphs with similar mixtures of themes sit close together. A second method, t-SNE, lays the result out in three dimensions so that neighbours stay neighbours. The subjects labelled in the map are groups found by the computer, named by their most typical words; nobody sorted them by hand.</p>
-    <p>Search works the same way. Your words go through the same steps, and the paragraphs whose themes are closest light up, even when they don't use your exact words. It all runs on your device. The method only knows which words appear together, not grammar or argument, so it is a guide to where to look, not a judgement about what a passage says.</p>
-    <p>The archive takes in Aristotle and Kant as well as Marx and Lenin, so the map shows how far Marxism's subjects reach back into older philosophy, and where they are new.</p>
-  </div></section>
-</div>"""
-    out = page('The galaxy · TIA', gwords + ' paragraphs from the archive laid out in 3D by subject. Fly through it, or search it by meaning.',
-               '/archive/galaxy/', body, css=ABOUT_CSS + GALAXY_CSS, script=False, active='Archive', scripts='<script src="/assets/galaxy.js?v=' + _v('assets/galaxy.js') + '" defer></script>\n')
-    p = ROOT / 'archive' / 'galaxy'
-    p.mkdir(parents=True, exist_ok=True)
-    (p / 'index.html').write_text(out, encoding='utf-8')
+    import galaxy_page   # the full-screen galaxy, assets/galaxy/space.js
+    galaxy_page.build()
 
 
 # ---------------------------------------------------------------- German originals (Marx-Engels-Werke)
@@ -5025,7 +4930,7 @@ def build_spectre_pages():
 # The analysis tools and the texts that explain what they show. Used by /analysis/, by the "Read the theory" box
 # on each tool, and in reverse by the "See it now" line on each of those texts.
 THEORY = {
-    '/spectre/capital/': [('/archive/lenin/imperialism-the-highest-stage-of-capitalism/', 'Lenin, Imperialism, the Highest Stage of Capitalism', 'concentration, monopoly and finance capital'),
+    '/spectre/capital/files/': [('/archive/lenin/imperialism-the-highest-stage-of-capitalism/', 'Lenin, Imperialism, the Highest Stage of Capitalism', 'concentration, monopoly and finance capital'),
                           ('/archive/marx/capital-volume-three/', 'Marx, Capital, Volume III', 'how surplus value is shared out as profit, interest and rent')],
     '/spectre/chokepoints/': [('/archive/bukharin/imperialism-and-world-economy/', 'Bukharin, Imperialism and World Economy', 'one world economy, divided among rival states'),
                               ('/archive/lenin/imperialism-the-highest-stage-of-capitalism/', 'Lenin, Imperialism, the Highest Stage of Capitalism', 'the export of capital and the division of the world')],
@@ -5135,11 +5040,11 @@ def add_theory_boxes():
     """Put the "Read the theory" panel on each analysis tool, after its own content."""
     css = '<style>' + THEORY_CSS + '</style>'
     for url in THEORY:
-        f = ROOT / url.strip('/') / 'index.html'
+        f = ROOT / {'/spectre/capital/': 'spectre/capital/files', '/plan/': 'plan/engine'}.get(url, url.strip('/')) / 'index.html'   # two tools moved over when their page went full screen
         if not f.exists():
             continue
         t = f.read_text(encoding='utf-8')
-        if 'class="dk-sec ab-wrap th-box"' in t or '</main>' not in t:
+        if 'dk-main' not in t or 'class="dk-sec ab-wrap th-box"' in t or '</main>' not in t:
             continue
         i = t.rindex('</main>')
         j = t.rindex('</div>', 0, i)   # the end of .dk-main
@@ -5459,83 +5364,7 @@ def build_atlas_json(authors, byslug, nm):
 
 
 def build_atlas(items):
-    n = {k: sum(1 for i in items if i['k'] == k) for k in ('event', 'war', 'party', 'person')}
-    regs = json.loads((ROOT / 'assets' / 'atlas_regions.json').read_text(encoding='utf-8'))
-    n['terr'] = len(regs)
-    y0 = min(i['y'] for i in items if i['y'] and i['k'] != 'person')
-    ymin = max(y0, 1770)
-    ymax = 2026 + 44
-    fx = lambda y: (y - ymin) / (ymax - ymin)
-    fnow = fx(2026)
-    ticks = ''.join(f'<i class="{"mj" if y % 50 == 0 else "mn"}{" c" if y % 100 == 0 else ""}" style="--x: {fx(y):.4f}">' + (f'<em>{y}</em>' if y % 50 == 0 else '') + '</i>'
-                    for y in range((ymin + 9) // 10 * 10, 2026, 10))
-    ticks += f'<i class="now" style="--x: {fnow:.4f}"><em>Today</em></i><i class="yi" style="--x: 1"><em>Year I</em></i>'
-    fam = [('#9AD0EC', 'The bourgeois revolutions'), ('#F2C14E', 'USSR and Mongolia'), ('#FF9F43', 'Eastern Bloc'), ('#B48CFF', 'Yugoslavia and Albania'), ('#FF5FA2', 'East Asia'),
-           ('#4DA3FF', 'The Americas'), ('#34CFB0', 'Africa, Arabia and South Asia'), ('#F3EDE5', 'Short-lived soviet republics')]
-    body = f"""<div class="dk-main">
-  <section class="dk-hero">
-    <p class="dk-kick" style="color: #F2C14E">{dm('#F2C14E')}II · Atlas{dm('#F2C14E')}</p>
-    <h1 class="dk-h1">Atlas</h1>
-    <p class="dk-lede">The movement on a globe, from the revolutions of 1776 and 1789 to the states that ruled in its name. There are {n['event']} events on it, {n['party']} parties, {n['person']} people, {n['war']} wars and {n['terr']} territories.</p>
-    <p><a class="dk-btn alt" href="/atlas/borders/">Borders through time →</a> <a class="dk-btn alt" href="/atlas/narrows/">Narrow places →</a> <a class="dk-btn alt" href="/atlas/infrastructure/">Infrastructure in 3D →</a></p>
-    <p><a class="dk-btn" href="/atlas/revolutions/">New: watch 48 revolutions unfold →</a></p>
-  </section>
-  <section class="dk-sec" data-atlas>
-    <div class="at-tools">
-      <button type="button" class="chip on" data-k="event" aria-pressed="true" style="--k: #F2C14E"><i class="k ev" aria-hidden="true"></i>Events <span>{n['event']}</span></button>
-      <button type="button" class="chip on" data-k="war" aria-pressed="true" style="--k: #F3EDE5"><i class="k wa" aria-hidden="true"></i>Wars <span>{n['war']}</span></button>
-      <button type="button" class="chip on" data-k="party" aria-pressed="true" style="--k: #34CFB0"><i class="k pa" aria-hidden="true"></i>Parties <span>{n['party']}</span></button>
-      <button type="button" class="chip on" data-k="person" aria-pressed="true" style="--k: #FF2A2A"><i class="k pe" aria-hidden="true"></i>People <span>{n['person']}</span></button>
-      <button type="button" class="chip on" data-k="terr" aria-pressed="true" style="--k: #FF9F43"><i class="k te" aria-hidden="true"></i>Territories <span>{n['terr']}</span></button>
-      <button type="button" class="chip on" data-k="trav" aria-pressed="true" style="--k: #4DA3FF" title="The main places where fourteen of the writers lived (years approximate)"><i class="k jo" aria-hidden="true"></i>Journeys <span>14</span></button>
-      <div class="at-view" role="group" aria-label="View"><button type="button" data-view="globe" aria-pressed="true">Globe</button><button type="button" data-view="map" aria-pressed="false">Map</button></div>
-      <div class="at-search"><label for="at-q" class="sr">Search the atlas</label><input id="at-q" type="search" placeholder="Search the atlas" autocomplete="off" data-at-search aria-controls="at-res"><ul id="at-res" class="at-res" data-at-results hidden></ul></div>
-    </div>
-    <div class="at-tl at-year" style="--p: {fnow:.4f}; --f: {fnow:.4f}">
-      <button type="button" class="at-tl-play" data-play aria-pressed="false"><i aria-hidden="true">▶</i><span>Play the years</span></button>
-      <div class="at-tl-rail">
-        <div class="at-tl-bar" aria-hidden="true"><b class="past"></b><b class="fill"></b><b class="fut"></b></div>
-        <div class="at-tl-scale" aria-hidden="true">{ticks}</div>
-        <div class="at-tl-head" aria-hidden="true"></div>
-        <input type="range" min="{ymin}" max="{ymax}" value="2026" step="1" aria-label="Show the movement as it stood in this year, or play on past today">
-      </div>
-      <div class="at-tl-read"><small>Year</small><output>Today</output></div>
-    </div>
-    <ul class="at-fam" aria-label="Territory colours">{''.join(f'<li style="--c: {c}"><i aria-hidden="true"></i>{esc(t)}</li>' for c, t in fam)}</ul>
-    <div class="at-page">
-      <div class="at-globe">
-        <div class="at-zoom"><button type="button" data-zoom-in aria-label="Zoom in">+</button><span data-zoom-level aria-live="polite">1.0×</span><button type="button" data-zoom-out aria-label="Zoom out">−</button></div>
-        <div class="at-rev" hidden aria-live="polite">
-          <div class="at-rev-end">
-            <p class="at-rev-pre">Year one</p>
-            <h2>The International<br>Proletarian Republic</h2>
-            <p class="at-rev-sub">Workers of all countries, unite!</p>
-            <p class="at-rev-btns"><button type="button" class="dk-btn" data-rev-again>Watch again</button><button type="button" class="dk-btn alt" data-rev-close>Back to history</button></p>
-          </div>
-        </div>
-      </div>
-      <div class="at-side2">
-        <div class="at-tours" data-tours><p class="lb">Guided tours</p><ul></ul></div>
-        <div class="dk-panel at-panel" style="--c: #F2C14E" aria-live="polite"><p class="lb at-ph">Tap a mark or a territory</p><p>Or choose from the lists below. Drag the globe to turn it; scroll, pinch or use the buttons to zoom. Slide the year, or play it, to watch the territories rise and fall, and keep going past today.</p></div>
-      </div>
-    </div>
-    <div style="margin-top: 56px">
-      {sec_head('I', 'Territories', 'The bourgeois republics of 1776 and 1789, then the states and short-lived republics ruled in the movement\'s name. Choose one to see it.', '#FF9F43')}
-      <ul class="at-all" data-at-terr style="margin-top: 26px"></ul>
-    </div>
-    <div style="margin-top: 56px">
-      {sec_head('II', 'Events, wars and parties', 'In order of date. Choose one to find it on the globe.', '#F2C14E')}
-      <ul class="at-all" data-at-list style="margin-top: 26px"></ul>
-    </div>
-  </section>
-</div>"""
-    out = page('Atlas · Technical Invariance Authority',
-               'A turning globe of the movement on every continent: events, wars, parties, people and the territories of the revolutions, year by year from 1776, with an imagined world revolution at the end.',
-               '/atlas/', body, css=ATLAS_CSS, script=False, active='Atlas', og='/assets/og/atlas.png',
-               scripts='<script src="/assets/atlas.js?v=' + _v('assets/atlas.js') + '" defer></script>\\n')
-    d = ROOT / 'atlas'
-    d.mkdir(exist_ok=True)
-    (d / 'index.html').write_text(out, encoding='utf-8')
+    import globe_page; globe_page.build(items)
 
 
 ENTS = []     # (regex, name, url, kind, colour) for the "In this text" panel, set in main()
@@ -5736,6 +5565,8 @@ if __name__ == '__main__':
     build_circle.build()
     import build_privacy
     build_privacy.build(sys.modules['__main__'])
+    import manifesto_page   # the Manifesto in motion: needs its reader page
+    manifesto_page.build(sys.modules['__main__'])
     import build_cyber   # the cybernetic plan and its theory
     build_cyber.build(sys.modules['__main__'])
     import build_rooms   # Council rooms: how it works (the app itself is built by tools/rooms/build.mjs)
@@ -5745,7 +5576,7 @@ if __name__ == '__main__':
     import build_translations   # translators' choices: needs the English and German reader pages built above
     build_translations.build()
     build_translations.page(sys.modules['__main__'])
-    redirect_stub('/models/world-plan/', '/plan/#world', 'Planning the world economy')
+    redirect_stub('/models/world-plan/', '/plan/engine/#world', 'Planning the world economy')
     for old, new, title in [('/arcade/whose-line/', '/lab/', 'Whose line?'), ('/arcade/where-would-you-stand/', '/lab/', 'Where would you have stood?'),
                             ('/arcade/wither/', '/lab/', 'Wither'), ('/arcade/behind-jupiter/', '/lab/', 'Behind Jupiter'), ('/arcade/plan1/', '/plan/', 'Plan/1'),
                             ('/drift/', '/plates/', 'Drift'), ('/archive/fingerprints/', '/archive/galaxy/', 'Fingerprints'), ('/make/', '/lab/', 'Make history'),
@@ -5771,3 +5602,4 @@ if __name__ == '__main__':
     import build_librarian   # the librarian reads the finished reader pages, so it comes last
     build_librarian.main()
     build_librarian.build_page()
+    build_galaxy_page()   # again: its stars follow the passages just cut

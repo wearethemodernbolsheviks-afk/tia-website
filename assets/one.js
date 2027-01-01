@@ -220,5 +220,5 @@
     n = /^\/archive\/marx\//.test(P) ? '@marx' : pageOf(P) || MAIN[DOOR] || n;
     var w = $('.rd-top') && P.split('/')[2]; if (h.classList.contains('rd-top') && document.body.dataset.words) solo(box, 'read', '@face', [.8, .56, .86], ATP, '/assets/hexl/' + w + '.webp|' + w, h.classList.contains('rd-top') ? INK.read.g : NIGHT[DOOR]); else solo(box, DOOR === 'open' ? 'open' : DOOR, n, [.79, .57, .86, .5], ATP, '', h.classList.contains('rd-top') ? INK.read.g : NIGHT[DOOR]);
   }
-  try { var H1 = $('.nt-home'), K = $('.nt-hub'), C = $('.cd-index'); if (H1) home(H1); else if (C) cards(C); else if (K) hub(K); else hero(); } catch (e) { if (window.console) console.warn('One:', e); }
+  try { var H1 = $('.nt-home'), K = $('.nt-hub'), C = $('.cd-index'); if (H1) home(H1); else if (C) cards(C); else if (K) hub(K); else if ($('.mf')) ruler(); else hero(); } catch (e) { if (window.console) console.warn('One:', e); }
 })();

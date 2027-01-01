@@ -42,6 +42,19 @@ for (y, n) in FRENCH_FIX:
     a, b = FRENCH[n]; assert a <= y < b, (y, n)
     CORRECTIONS[(y, n)] = ('France', f'{n} was under French rule ({a}–{b}); the source shows it as independent in {y}.')
 CORRECTIONS[(1945, 'Benin')] = ('France', 'Benin (then Dahomey) was under French rule (1894–1960); the source shows it as independent in 1945.')
+# lands under British rule that the source leaves as independent: (first year, year it ended). The four big dominions count until the Statute of Westminster, 1931.
+BRITISH = {'Canada': (1763, 1931), 'Australia': (1788, 1931), 'New Zealand': (1840, 1931), 'Māori': (1840, 1931), 'South Africa': (1910, 1931), 'Union of South Africa': (1910, 1931), 'Cape Colony': (1806, 1910), 'Natal': (1843, 1910),
+           'Griqualand West': (1873, 1910), 'Zululand': (1887, 1910), 'Dominion of Newfoundland': (1713, 1949), "Rupert's Land": (1670, 1870), 'India': (1858, 1947), 'Pakistan': (1858, 1947), 'Bangladesh': (1858, 1947), 'Burma': (1886, 1948), 'Ceylon': (1815, 1948), 'Sri Lanka': (1815, 1948),
+           'Malaya': (1874, 1957), 'Malaysia': (1874, 1957), 'Brunei': (1888, 1984), 'Hong Kong': (1842, 1997), 'Fiji': (1874, 1970), 'Tonga': (1900, 1970), 'Malta': (1814, 1964), 'Cyprus': (1878, 1960), 'Israel': (1920, 1948), 'Jordan': (1920, 1946),
+           'Kuwait': (1899, 1961), 'Qatar': (1916, 1971), 'Trucial Oman': (1892, 1971), 'United Arab Emirates': (1892, 1971), 'Egypt': (1882, 1922), 'Sudan': (1899, 1956), 'Kenya': (1895, 1963), 'Uganda': (1894, 1962), 'Buganda': (1894, 1962),
+           'Bunyoro': (1896, 1962), 'Tanzania, United Republic of': (1919, 1961), 'Sultanate of Zanzibar': (1890, 1961), 'Malawi': (1891, 1964), 'Zambia': (1890, 1964), 'Barotse': (1890, 1964), 'Lozi': (1890, 1964), 'Zimbabwe': (1890, 1965), 'Shona': (1890, 1965),
+           'Ndebele': (1894, 1965), 'Botswana': (1885, 1966), 'Ngwato': (1885, 1966), 'Lesotho': (1868, 1966), 'Basutoland': (1868, 1966), 'Swaziland': (1903, 1968), 'Nigeria': (1900, 1960), 'Lagos': (1861, 1960), 'Calabar': (1884, 1960), 'Ibadan': (1893, 1960),
+           'Oyo': (1893, 1960), 'Ghana': (1874, 1957), 'Accra': (1874, 1957), 'Sierra Leone': (1808, 1961), 'Gambia': (1821, 1965), 'Gambia, The': (1821, 1965), 'Guyana': (1814, 1966), 'Belize': (1862, 1981), 'Jamaica': (1655, 1962), 'Trinidad': (1802, 1962),
+           'Bahamas': (1718, 1973), 'Barbados': (1627, 1966), 'Antigua and Barbuda': (1632, 1981), 'Dominica': (1763, 1978), 'Grenada': (1763, 1974), 'Saint Lucia': (1814, 1979), 'Saint Vincent and the Grenadines': (1763, 1979)}
+for n, (a, b) in BRITISH.items():
+    for y in YEARS:
+        if a <= y < b: CORRECTIONS.setdefault((y, n), ('United Kingdom', f'{n} was under British rule ({a}–{b}); the source shows it as independent in {y}.'))
+CORRECTIONS[(1945, 'Egypt')] = ('', 'Egypt was formally independent from 1922, though British troops stayed until 1956; the source shows it as British in 1945.')
 # names the source gets wrong: (year, NAME) -> (new NAME, new SUBJECTO, note or None)
 RENAMES = {
     (1930, 'White Russia'): ('USSR', 'USSR', 'The source labels the whole Soviet Union "White Russia" in 1930.'),
@@ -175,7 +188,7 @@ def load_year(src, y):
         if (y, n) in RENAMES:
             n, s, why = RENAMES[(y, n)]
             if why: notes.append(why)
-        if (y, n) in CORRECTIONS: s = CORRECTIONS[(y, n)][0]; notes.append(CORRECTIONS[(y, n)][1])
+        if (y, n) in CORRECTIONS and not (CORRECTIONS[(y, n)][0] == 'United Kingdom' and (s in UKS or s.startswith('British '))): s = CORRECTIONS[(y, n)][0]; notes.append(CORRECTIONS[(y, n)][1])
         if (y, n) in SPLITS:
             lat, north, south, why = SPLITS[(y, n)]; notes.append(why)
             for nm, kn in ((north, True), (south, False)):

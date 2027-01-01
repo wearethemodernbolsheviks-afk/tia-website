@@ -418,7 +418,7 @@ FIGX = {
                    '\u201cWell grubbed, old mole!\u201d Marx, The Eighteenth Brumaire, 1852. Revolution works out of sight for years, then breaks the surface.'),
     '/spectre/chokepoints/': ('pressure', 'A pressure wave',
                               'Shut one valve and the stoppage runs down every pipe that depends on it. That is what this map measures: how far the loss from one stopped industry spreads, and how fast.'),
-    '/spectre/capital/': ('gravity', 'Gravity',
+    '/spectre/capital/files/': ('gravity', 'Gravity',
                           'The heavy pull in the light until a few bodies hold most of the mass: the concentration and centralisation of capital, Capital, Volume I, chapter 25. The real share for the S&P 500 is beside it.'),
 }
 
@@ -478,7 +478,7 @@ def _facts_for(path):
     import json
     upd = ('Updated', TODAY, False)
     try:
-        if path == '/spectre/capital/':
+        if path == '/spectre/capital/files/':
             cap = json.loads((ROOT / 'assets' / 'spectre' / 'capital.json').read_text(encoding='utf-8'))
             import spectre_page as SP
             co = [p for p in (SP._money(dict(nd.get('facts', [])).get('Net profit')) for nd in cap['nodes'] if nd.get('t') == 'company') if p is not None]
@@ -526,7 +526,7 @@ def _facts_for(path):
     run = ('Runs', 'In your browser', False)
     fixed = {
         '/uprisings/': [('Section', 'Uprisings', True), ('Uprisings', str(len(UPR)), False), ('From', '1871 to 1920', False), upd],
-        '/archive/galaxy/': [('Section', 'Archive', True), ('Texts', '231', False), ('Arranged', 'By meaning', False), upd],
+        '/archive/galaxy/': [('Section', 'Archive', True), ('Texts', '408', False), ('Arranged', 'By meaning', False), upd],
         '/app/': [('Section', 'The app', True), ('Opens', 'Full screen', False), ('Saved texts', 'Work offline', False), upd],
         '/arcade/': [('Section', 'Lab', True), ('Shelf', 'Games', False), run, upd],
         '/arcade/all-power/': [('Section', 'Lab', True), ('Kind', 'Game', False), run, upd],
@@ -566,7 +566,7 @@ def _facts_for(path):
         '/share/': [('Section', 'Act', True), ('Needs', 'No connection', False), ('Uses', 'Screen and camera', False), upd],
         '/spectre/': [('Section', 'Analysis', True), ('Tools', '4', False), ('Data', 'SEC · BLS · WIOD', False), upd],
         '/timeline/': [('Section', 'Archive', True), ('Order', 'By year written', False), ('Beside', 'World events', False), upd],
-        '/plan/': [('Section', 'Analysis', True), ('Built on', 'Cybernetics', False), ('Counts', 'Hours of labour', False), upd],
+        '/plan/engine/': [('Section', 'Analysis', True), ('Built on', 'Cybernetics', False), ('Counts', 'Hours of labour', False), upd],
         '/analysis/': [('Readings', '3', True), ('Sources', 'SEC · BLS · WIOD', False), ('Tools', 'Calculators · Lab', False), upd],
         '/calculators/': [('Calculators', '3', True), ('Data', 'Your own numbers', False), ('Stored', 'Nowhere', False), upd],
         '/dispatches/': [('Writing', 'Substack', True), ('Films', 'YouTube', False), ('Order', 'Newest first', False), upd],
@@ -656,8 +656,8 @@ PLATE_FY = {'icarus': 0.45, 'dore-angel': 0.42, 'python-wrestler': 0.75, 'two-he
 
 # which plate opens which page (under the heading, after any moving figure)
 PLATES = {
-    '/analysis/': 'red-fog', '/spectre/capital/': 'capitalism-ascii', '/spectre/chokepoints/': 'dusk-train',
-    '/spectre/strikes/': 'drone-sickle', '/calculators/': 'flowers-towers', '/plan/': 'dam', '/atlas/': 'megastructure',
+    '/analysis/': 'red-fog', '/spectre/capital/files/': 'capitalism-ascii', '/spectre/chokepoints/': 'dusk-train',
+    '/spectre/strikes/': 'drone-sickle', '/calculators/': 'flowers-towers', '/plan/engine/': 'dam', '/atlas/': 'megastructure',
     '/timeline/': 'sack-of-rome', '/uprisings/': 'sylvestre-eclipse', '/dispatches/': 'window-neon', '/about/': 'grave-diggers',
     '/404': 'imagined-meeting', '/spectre/': 'eye-bomb',
     '/lab/': 'black-hole', '/experiments/cybersyn/': 'control-room', '/app/': 'window-earth', '/make/': 'self-made',

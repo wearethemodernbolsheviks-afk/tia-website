@@ -72,7 +72,6 @@ ESSAY = [
 
 def build(B):
     esc, page, dm = B.esc, B.page, B.dm
-    secs = ''.join(f'<section class="sg-s" style="--c: {c}"><h2>{esc(h)}</h2><ul>{"".join(f"<li>{esc(x)}</li>" for x in items)}</ul></section>' for h, c, items in GUIDE)
     css = B.ABOUT_CSS + """
 .sg { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
 .sg-s { padding: 20px 22px; border: 1px solid #262626; border-top: 4px solid var(--c); background: #0D0D0D; }
@@ -81,22 +80,9 @@ def build(B):
 .sg-s li { font-family: var(--serif); font-size: 16px; line-height: 1.55; color: #EDE6DC; }
 @media print { .dk-head, .dk-foot, .rd-mini, .tia-follow { display: none !important; } body, .sg-s { background: #FFFFFF !important; color: #000000 !important; } .sg-s * { color: #000000 !important; } }
 """
-    body = f"""<div class="dk-main">
-  <section class="dk-hero">
-    <p class="dk-kick">{dm()}Digital security{dm()}</p>
-    <h1 class="dk-h1">Keeping your group safe online</h1>
-    <p class="dk-lede">Who to hide from, what gives you away, and which tools fit which danger. Plain guidance drawn from the EFF's Surveillance Self-Defense and the projects named below. It is not legal advice, and in some countries the tools themselves are the risk.</p>
-  </section>
-  <div class="ab-wrap sg">{secs}</div>
-  <section class="dk-sec ab-wrap"><div class="ab-prose">
-    <h2>Read more</h2>
-    <p><a href="https://ssd.eff.org/" target="_blank" rel="noopener">Surveillance Self-Defense ↗</a>, EFF: guides for every device and situation. <a href="https://www.torproject.org/" target="_blank" rel="noopener">Tor Project ↗</a> · <a href="https://simplex.chat/" target="_blank" rel="noopener">SimpleX ↗</a> · <a href="https://briarproject.org/" target="_blank" rel="noopener">Briar ↗</a> · <a href="https://cwtch.im/" target="_blank" rel="noopener">Cwtch ↗</a> · <a href="https://tails.net/" target="_blank" rel="noopener">Tails ↗</a></p>
-    <p>Also: <a href="/safety/">Going to a protest</a> · <a href="/safety/photos/">Photo cleaner</a> · <a href="/rooms/">Council rooms</a> · <a href="/futures/a-network-without-owners/">A network without owners</a></p>
-  </div></section>
-</div>"""
-    out = page('Digital security · TIA', 'Keeping your group safe online: threat models, metadata, messaging, devices, browsing, and where the law is against you.',
-               '/safety/digital/', body, css=css, script=False, active=None)
-    d = ROOT / 'safety' / 'digital'; d.mkdir(parents=True, exist_ok=True); (d / 'index.html').write_text(out, encoding='utf-8')
+    import card_page
+    card_page.build('digital', GUIDE, """<p><a href="https://ssd.eff.org/" target="_blank" rel="noopener">Surveillance Self-Defense ↗</a>, EFF: guides for every device and situation. <a href="https://www.torproject.org/" target="_blank" rel="noopener">Tor Project ↗</a> · <a href="https://simplex.chat/" target="_blank" rel="noopener">SimpleX ↗</a> · <a href="https://briarproject.org/" target="_blank" rel="noopener">Briar ↗</a> · <a href="https://cwtch.im/" target="_blank" rel="noopener">Cwtch ↗</a> · <a href="https://tails.net/" target="_blank" rel="noopener">Tails ↗</a></p>
+    <p>Also: <a href="/safety/">Going to a protest</a> · <a href="/safety/photos/">Photo cleaner</a> · <a href="/rooms/">Council rooms</a> · <a href="/futures/a-network-without-owners/">A network without owners</a></p>""")
 
     prose = ''.join(f'<h2>{esc(h)}</h2>' + ''.join(f'<p>{esc(p)}</p>' for p in ps) for h, _, ps in ESSAY[1:])
     body = f"""<div class="dk-main">
@@ -180,7 +166,7 @@ def build_prints(B):
     <div id="fp-legend"></div>
     <canvas id="fp-wall" aria-label="Every text in the archive as a flower of its paragraphs. Click one to read it."></canvas>
     <div id="fp-tip" hidden></div>
-    <div class="ab-prose"><p>Built from the same 30,000 paragraphs as <a href="/archive/galaxy/">the galaxy of texts</a>: the subjects are its 22 clusters, and the distances are measured in its map of meaning. Click any flower to read the book.</p></div>
+    <div class="ab-prose"><p>Built from 30,000 paragraphs sorted by the words in them, the same idea as <a href="/archive/galaxy/">the galaxy of texts</a>: there are 22 subjects, found by the computer. Click any flower to read the book.</p></div>
   </section>
 </div>"""
     out = B.page('Fingerprints · TIA', 'Every book in the archive drawn as a flower of its paragraphs: colour for subject, length for how far each strays from the book\'s centre.',

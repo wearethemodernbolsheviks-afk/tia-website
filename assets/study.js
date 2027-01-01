@@ -103,6 +103,33 @@
   }
   function restyle(h) { $$('mark[data-hl="' + h.id + '"]').forEach(function (m) { m.className = 'hl hl-' + h.c + (h.n ? ' has-note' : ''); m.title = h.n || ''; }); }
 
+  /* ------------------------------------------------------------ asking about a line: Pluribus, in a panel next to the page.
+     The page and the panel are both on this device, and the line isn't sent anywhere */
+  var canAsk = !!(article && !/^de/.test(article.getAttribute('lang') || '') && !/^\/archive\/werke\//.test(location.pathname)), askBox = null, askUp = false, askNext = null;
+  function askAbout(c) {
+    if (!c) return; var spot = null;
+    var segs = c.segs, d = { text: c.text.slice(0, 1400), para: segs.map(function (s) { return document.getElementById(s.p).textContent; }).join(' ').slice(0, 3000), pids: segs.map(function (s) { return s.p; }), path: meta.url || location.pathname, by: meta.by || '', title: meta.title || '' };
+    if (window.CSS && CSS.highlights && window.Highlight) { try { var rs = segs.map(function (s) { var p = document.getElementById(s.p), r = document.createRange(), w = document.createTreeWalker(p, 4), n, at = 0, on = false; while ((n = w.nextNode())) { var l = n.nodeValue.length; if (!on && s.s <= at + l) { r.setStart(n, Math.max(0, s.s - at)); on = true; } if (on && s.e <= at + l) { r.setEnd(n, s.e - at); break; } at += l; } return r; }); spot = rs[0].getBoundingClientRect().top; CSS.highlights.set('asked', new (Function.prototype.bind.apply(Highlight, [null].concat(rs)))()); } catch (e) {} }
+    getSelection().removeAllRanges(); hideBar();
+    if (!askBox) {
+      askBox = document.createElement('aside'); askBox.className = 'st-ask'; askBox.setAttribute('aria-label', 'Ask about a line');
+      askBox.innerHTML = '<div class="st-ask-top"><b>Pluribus</b><button type="button">Close</button></div><iframe title="Pluribus, about the line you picked" src="/librarian/?beside"></iframe>'; document.body.appendChild(askBox);
+      $('button', askBox).addEventListener('click', askShut);
+      addEventListener('message', function (e) { var f = $('iframe', askBox); if (e.origin !== location.origin || e.source !== f.contentWindow || !e.data || e.data.pluribus !== 'ready') return; askUp = true; if (askNext) f.contentWindow.postMessage({ ask: askNext }, location.origin); askNext = null; });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !askBox.hidden) askShut(); });
+    }
+    askBox.hidden = false; document.documentElement.classList.add('st-asking');
+    if (askUp) $('iframe', askBox).contentWindow.postMessage({ ask: d }, location.origin); else askNext = d;
+    if (spot === null) spot = document.getElementById(segs[0].p).getBoundingClientRect().top; var phone = innerWidth < 1100; if (spot > innerHeight * (phone ? .26 : .8) || spot < 90) scrollTo({ top: scrollY + spot - (phone ? innerHeight * .13 : 200), behavior: 'smooth' });
+    store.set('tia-asked', 1);
+  }
+  function askShut() { askBox.hidden = true; document.documentElement.classList.remove('st-asking'); if (window.CSS && CSS.highlights) CSS.highlights.delete('asked'); }
+  function askHint() {
+    var at = $('.rd-act'); if (!canAsk || !at || !$('#p1')) return; var h = document.createElement('p'); h.className = 'st-hint'; h.innerHTML = 'Stuck on a line? Select it, and Pluribus will tell you what it means, where else he says it and who argued with him. <button type="button">Show me</button>';
+    if (!/^(Karl Marx|Friedrich Engels|V\. I\. Lenin|Karl Marx and Friedrich Engels|Amadeo Bordiga|Leon Trotsky|Joseph Stalin|Mao Zedong)$/.test(meta.by || '')) h.firstChild.nodeValue = 'Stuck on a line? Select it, and Pluribus will tell you what it means, where else it comes up and who argued with it. ';
+    at.after(h); $('button', h).addEventListener('click', function () { var ps = $$('p[id^="p"]', article).filter(function (p) { return p.textContent.split(/\s+/).length > 11; }), p = ps[0]; if (!p) return; var t = p.textContent, e = t.search(/[.!?][”"’)]?\s/); e = e > 40 ? e + 1 : t.length; p.scrollIntoView({ block: 'center', behavior: 'smooth' }); setTimeout(function () { askAbout({ text: t.slice(0, e).trim(), segs: [{ p: p.id, s: 0, e: e, x: t.slice(0, e) }] }); }, 500); });
+  }
+
   var bar = null, noteBox = null, current = null;
   function blockOf(node) {
     var el = node.nodeType === 1 ? node : node.parentNode;
@@ -112,7 +139,7 @@
   function makeBar() {
     bar = document.createElement('div');
     bar.className = 'st-bar'; bar.hidden = true; bar.setAttribute('role', 'toolbar'); bar.setAttribute('aria-label', 'Highlight');
-    bar.innerHTML = '<button type="button" data-c="r" aria-label="Highlight red"><i style="background: #FF2A2A"></i></button>' +
+    bar.innerHTML = (canAsk ? '<button type="button" data-do="ask" class="ask">Ask about this</button>' : '') + '<button type="button" data-c="r" aria-label="Highlight red"><i style="background: #FF2A2A"></i></button>' +
       '<button type="button" data-c="y" aria-label="Highlight yellow"><i style="background: #F2C14E"></i></button>' +
       '<button type="button" data-c="b" aria-label="Highlight blue"><i style="background: #4DA3FF"></i></button>' +
       '<button type="button" data-do="note">Note</button><button type="button" data-do="card">Quote card</button>' +
@@ -123,6 +150,7 @@
       var b = e.target.closest('button'); if (!b) return;
       if (b.dataset.c) return colour(b.dataset.c);
       var d = b.dataset.do;
+      if (d === 'ask') return askAbout(current);
       if (d === 'note') return note();
       if (d === 'card') return card(current && current.text);
       if (d === 'copy') return copy(current && current.text);
@@ -279,7 +307,7 @@
   }
 
   if (article) {
-    makeBar();
+    makeBar(); askHint();
     (store.get(HL, {})[TID] || []).slice().sort(function (a, b) { return a.p === b.p ? b.s - a.s : 0; }).forEach(function (h) {
       var p = document.getElementById(h.p);
       if (p && h.e <= p.textContent.length) wrap(p, h.s, h.e, h);
