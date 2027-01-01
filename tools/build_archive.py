@@ -323,7 +323,7 @@ def tone(t):
     return re.sub(r' style="[^"]*"', lambda m: css(m.group(0)), t)
 
 
-ANCHORED = {'/safety/', '/safety/digital/', '/sovnet/', '/sovnet/os/', '/rooms/how/', '/circle/', '/plan/theory/', '/plan/engine/', '/spectre/capital/files/', '/spectre/strikes/', '/atlas/infrastructure/', '/experiments/drone/'}
+ANCHORED = {'/safety/', '/safety/digital/', '/sovnet/', '/sovnet/os/', '/rooms/how/', '/circle/', '/plan/theory/', '/plan/engine/', '/spectre/capital/files/', '/spectre/strikes/figures/', '/spectre/chokepoints/figures/', '/atlas/infrastructure/', '/experiments/drone/'}
 
 
 def anchored(body):
@@ -1709,7 +1709,7 @@ ART_WALL = [   # the experimental posters (assets/art/), 4:5, each linking to a 
      ('03-plan', 'Produce for need, not for profit', '/plan/'), ('04-wedge', 'Escape velocity', '/futures/'),
      ('05-halftone', 'Wrestle the serpent', '/about/'), ('06-numbers', 'The rate of profit tends to fall: 15.2% in 1966, 4.7% in 2001', '/models/profit-rate/'),
      ('07-eye', 'The working men have no country. Workers of all countries, unite!', '/archive/marx/'), ('08-kaleido', 'Invariance', '/about/'),
-     ('09-ask', 'Work. Consume. Stop.', '/calculators/'), ('10-grid', 'The history of all hitherto existing society is the history of class struggles', '/archive/')],
+     ('09-ask', 'Work. Consume. Stop.', '/spectre/capital/'), ('10-grid', 'The history of all hitherto existing society is the history of class struggles', '/archive/')],
     [('11-strike', 'Strike. When we stop, it all stops', '/spectre/strikes/'), ('12-dead-labour', 'Dead labour. Capital is dead labour that only lives by sucking living labour', '/models/reproduction/'),
      ('13-warp', 'All that is solid melts', '/archive/marx/'), ('14-cybersyn', 'Planning is possible: Chile, 1971 to 1973', '/experiments/cybersyn/'),
      ('15-block', 'Build for people, not rent', '/plan/'), ('16-empires', 'Empires end. Paris, 18 March to 28 May 1871', '/uprisings/paris-commune-1871/'),
@@ -1947,7 +1947,7 @@ def build_search_index(authors, works, nm=None):
     for r in json.loads((ROOT / 'assets' / 'atlas_regions.json').read_text(encoding='utf-8')):
         out.append({'t': r['n'], 's': f"{r['y0']}–{'today' if r['y1'] >= 2026 else r['y1']}", 'y': str(r['y0']), 'u': '/atlas/#t-' + r['id'], 'c': r['c'], 'g': 'Territories'})
     for t, u in [('Archive · Index of Marxists', '/archive/'), ('Atlas', '/atlas/'), ('Dispatches and films', '/dispatches/'), ('Films', '/dispatches/#video'), ('Analysis: capital now', '/analysis/'), ('The map of capital', '/spectre/capital/'), ('Chokepoints', '/spectre/chokepoints/'), ('Class struggle monitor: strikes worldwide', '/spectre/strikes/'), ('The cybernetic plan', '/plan/'), ('Cybernetics, as one science', '/plan/theory/'), ('The galaxy', '/archive/galaxy/'),
-                 ('Apps', '/apps/'), ('Petrograd: walk through one night in 1917', '/petrograd/'), ('Never Built: fly through the city Soviet architects drew', '/never-built/'), ('Secret ballot: a vote anybody can check', '/ballot/'), ('Mass: the public board', '/mass/'), ('Lenin, day by day', '/archive/lenin/day-by-day/'), ('Night shift: the missiles that weren’t there', '/night-shift/'), ('A plan for everybody: the whole world’s work, recalculated', '/plan/world/'), ('Carry the archive: keep it alive without the site', '/carry/'), ('Lights out: a game about the stars going missing', '/lights-out/'), ('Swarm: ring the sun with mirrors', '/swarm/'), ('Who’s watching: satellites over your city', '/watching/'), ('Council rooms: private group chat', '/rooms/'), ('How Council rooms work', '/rooms/how/'), ('Sovnet: our browser', '/sovnet/'), ('Sovnet OS: a computer on a USB stick that forgets', '/sovnet/os/'), ('About', '/about/'), ('The app', '/app/'), ('Word trends', '/archive/#trends'), ('How much of your day is unpaid? Calculator', '/calculators/#unpaid'), ('Labour-time pricer', '/calculators/#labour'), ('Strike fund calculator', '/calculators/#strike'), ('Protest safety', '/safety/'), ('Receive a text shared offline', '/share/'), ('Anatomy of an uprising', '/uprisings/'), ('The Paris Commune, day by day', '/uprisings/paris-commune-1871/'), ('October 1917, hour by hour', '/uprisings/october-1917/'), ('The German Revolution, 1918–19', '/uprisings/german-revolution-1918/'), ('The occupation of the factories, 1920', '/uprisings/turin-1920/'), ('The Hungarian Republic of Councils, 1919', '/uprisings/hungary-1919/'), ('The Shanghai uprising, 1927', '/uprisings/shanghai-1927/'), ('The May Days in Barcelona, 1937', '/uprisings/barcelona-1937/'), ('The Hungarian workers\' councils, 1956', '/uprisings/hungary-1956/'), ('The cybernetic plan: labour vouchers and a planned economy', '/plan/'), ('Build a drone: TIA-3 camera drone', '/experiments/drone/'), ('Cybersyn: a planning network for co-ops', '/experiments/cybersyn/'), ('Borders through time: the USSR, China, France and more', '/atlas/borders/'), ('Narrow places: Hormuz, Malacca, Suez, Panama and who controls them', '/atlas/narrows/'), ('Revolutions: 48 of them played out on the map, 1524 to 2008', '/atlas/revolutions/'), ('Capital in motion: chapter 10, the working day', '/capital/the-working-day/'), ('Capital in motion: chapter 1, the commodity', '/capital/the-commodity/'), ('Capital in motion: chapters 4 to 9, where profit comes from', '/capital/the-trick/'), ('Capital in motion: chapters 2 and 3, money', '/capital/money/'), ('Capital in motion: chapters 11 to 14, many hands', '/capital/many-hands/'), ('Capital in motion: chapters 16 to 22, wages', '/capital/wages/'), ('Capital in motion: chapters 23 and 24, accumulation', '/capital/accumulation/'), ('Capital in motion: chapter 15, machinery', '/capital/machinery/'), ('Capital in motion: chapter 25, the reserve army', '/capital/the-reserve-army/'), ('Capital in motion: chapters 26 to 33, blood and fire', '/capital/blood-and-fire/'), ('The map of capital: the 500 biggest US companies', '/spectre/capital/'), ('Chokepoints: where a strike ripples furthest', '/spectre/chokepoints/'), ('The class struggle monitor: strikes, unions, wages', '/spectre/strikes/'), ('Recursion: the world planned by its parts', '/plan/engine/#world'), ('Translators\' choices: how Marx and Engels were put into English', '/archive/translation/'), ('Can a plan scale to billions? Test it', '/plan/#scale'), ('Galaxy of texts: every passage by what it’s about', '/archive/galaxy/'), ('Posters', '/#posters'), ('The world revolution, imagined', '/atlas/#revolution'), ('German originals of Marx and Engels', WK_URL)]:
+                 ('Apps', '/apps/'), ('Petrograd: walk through one night in 1917', '/petrograd/'), ('Never Built: fly through the city Soviet architects drew', '/never-built/'), ('Secret ballot: a vote anybody can check', '/ballot/'), ('Mass: the public board', '/mass/'), ('Lenin, day by day', '/archive/lenin/day-by-day/'), ('Night shift: the missiles that weren’t there', '/night-shift/'), ('A plan for everybody: the whole world’s work, recalculated', '/plan/world/'), ('Carry the archive: keep it alive without the site', '/carry/'), ('Lights out: a game about the stars going missing', '/lights-out/'), ('Swarm: ring the sun with mirrors', '/swarm/'), ('Who’s watching: satellites over your city', '/watching/'), ('Council rooms: private group chat', '/rooms/'), ('How Council rooms work', '/rooms/how/'), ('Sovnet: our browser', '/sovnet/'), ('Sovnet OS: a computer on a USB stick that forgets', '/sovnet/os/'), ('About', '/about/'), ('The app', '/app/'), ('Word trends', '/archive/#trends'), ('How much of your day is unpaid? Calculator', '/spectre/capital/#own'), ('Labour-time pricer', '/spectre/capital/#price'), ('Strike fund calculator', '/spectre/strikes/#fund'), ('Protest safety', '/safety/'), ('Receive a text shared offline', '/share/'), ('Anatomy of an uprising', '/uprisings/'), ('The Paris Commune, day by day', '/uprisings/paris-commune-1871/'), ('October 1917, hour by hour', '/uprisings/october-1917/'), ('The German Revolution, 1918–19', '/uprisings/german-revolution-1918/'), ('The occupation of the factories, 1920', '/uprisings/turin-1920/'), ('The Hungarian Republic of Councils, 1919', '/uprisings/hungary-1919/'), ('The Shanghai uprising, 1927', '/uprisings/shanghai-1927/'), ('The May Days in Barcelona, 1937', '/uprisings/barcelona-1937/'), ('The Hungarian workers\' councils, 1956', '/uprisings/hungary-1956/'), ('The cybernetic plan: labour vouchers and a planned economy', '/plan/'), ('Build a drone: TIA-3 camera drone', '/experiments/drone/'), ('Cybersyn: a planning network for co-ops', '/experiments/cybersyn/'), ('Borders through time: the USSR, China, France and more', '/atlas/borders/'), ('Narrow places: Hormuz, Malacca, Suez, Panama and who controls them', '/atlas/narrows/'), ('Revolutions: 48 of them played out on the map, 1524 to 2008', '/atlas/revolutions/'), ('Capital in motion: chapter 10, the working day', '/capital/the-working-day/'), ('Capital in motion: chapter 1, the commodity', '/capital/the-commodity/'), ('Capital in motion: chapters 4 to 9, where profit comes from', '/capital/the-trick/'), ('Capital in motion: chapters 2 and 3, money', '/capital/money/'), ('Capital in motion: chapters 11 to 14, many hands', '/capital/many-hands/'), ('Capital in motion: chapters 16 to 22, wages', '/capital/wages/'), ('Capital in motion: chapters 23 and 24, accumulation', '/capital/accumulation/'), ('Capital in motion: chapter 15, machinery', '/capital/machinery/'), ('Capital in motion: chapter 25, the reserve army', '/capital/the-reserve-army/'), ('Capital in motion: chapters 26 to 33, blood and fire', '/capital/blood-and-fire/'), ('The map of capital: the 500 biggest US companies', '/spectre/capital/'), ('Chokepoints: where a strike ripples furthest', '/spectre/chokepoints/'), ('The class struggle monitor: strikes, unions, wages', '/spectre/strikes/'), ('Recursion: the world planned by its parts', '/plan/engine/#world'), ('Translators\' choices: how Marx and Engels were put into English', '/archive/translation/'), ('Can a plan scale to billions? Test it', '/plan/#scale'), ('Galaxy of texts: every passage by what it’s about', '/archive/galaxy/'), ('Posters', '/#posters'), ('The world revolution, imagined', '/atlas/#revolution'), ('German originals of Marx and Engels', WK_URL)]:
         out.append({'t': t, 's': '', 'y': '', 'u': u, 'c': RED, 'g': 'Pages'})
     for t, s, u in [('Invariance theme', 'Setting', '#do-theme-one'),
                     ('High contrast theme', 'Setting', '#do-theme-contrast'), ('Display and language', 'Setting', '#do-settings')] + \
@@ -1958,7 +1958,7 @@ def build_search_index(authors, works, nm=None):
 
 
 def build_sitemap(authors, works, cols, ws=(), nm=None):
-    urls = ['/', '/never-built/', '/petrograd/', '/sovnet/os/', '/carry/', '/plan/world/', '/lights-out/', '/night-shift/', '/swarm/', '/watching/', '/archive/lenin/day-by-day/', '/apps/', '/mass/', '/rooms/', '/ballot/', '/archive/translation/', '/archive/', '/capital/', '/capital/the-commodity/', '/capital/money/', '/capital/the-trick/', '/capital/the-working-day/', '/capital/many-hands/', '/capital/machinery/', '/capital/wages/', '/capital/accumulation/', '/capital/the-reserve-army/', '/capital/blood-and-fire/', '/capital/round-and-round/', '/capital/fast-and-slow/', '/capital/does-it-fit/', '/atlas/', '/atlas/revolutions/', '/atlas/narrows/', '/atlas/infrastructure/', '/dispatches/', '/analysis/', '/act/', '/about/', '/app/', '/calculators/', '/safety/', '/uprisings/', '/uprisings/paris-commune-1871/', '/uprisings/october-1917/', '/uprisings/german-revolution-1918/', '/uprisings/turin-1920/', '/uprisings/hungary-1919/', '/uprisings/shanghai-1927/', '/uprisings/barcelona-1937/', '/uprisings/hungary-1956/', '/plan/', '/plan/engine/', '/archive/galaxy/', '/atlas/borders/', '/spectre/capital/', '/spectre/capital/files/', '/spectre/chokepoints/', '/spectre/strikes/']
+    urls = ['/', '/never-built/', '/petrograd/', '/sovnet/os/', '/carry/', '/plan/world/', '/lights-out/', '/night-shift/', '/swarm/', '/watching/', '/archive/lenin/day-by-day/', '/apps/', '/mass/', '/rooms/', '/ballot/', '/archive/translation/', '/archive/', '/capital/', '/capital/the-commodity/', '/capital/money/', '/capital/the-trick/', '/capital/the-working-day/', '/capital/many-hands/', '/capital/machinery/', '/capital/wages/', '/capital/accumulation/', '/capital/the-reserve-army/', '/capital/blood-and-fire/', '/capital/round-and-round/', '/capital/fast-and-slow/', '/capital/does-it-fit/', '/atlas/', '/atlas/revolutions/', '/atlas/narrows/', '/atlas/infrastructure/', '/dispatches/', '/analysis/', '/act/', '/about/', '/app/', '/safety/', '/uprisings/', '/uprisings/paris-commune-1871/', '/uprisings/october-1917/', '/uprisings/german-revolution-1918/', '/uprisings/turin-1920/', '/uprisings/hungary-1919/', '/uprisings/shanghai-1927/', '/uprisings/barcelona-1937/', '/uprisings/hungary-1956/', '/plan/', '/plan/engine/', '/archive/galaxy/', '/atlas/borders/', '/spectre/capital/', '/spectre/capital/files/', '/spectre/chokepoints/', '/spectre/chokepoints/figures/', '/spectre/strikes/', '/spectre/strikes/figures/']
     urls += [a['url'] for a in authors]
     urls += [a['url'] + 'works/' for a in authors if a.get('bib')]
     urls += [w['path'] for w in sorted(works.values(), key=lambda w: w['id']) if w['kind'] == 'hosted']
@@ -3581,40 +3581,13 @@ CALC_JS = """(function () {
 
 
 def build_calculators():
-    """Three small calculators on one page, one tab each: the unpaid part of the day, labour time in a price, and a strike fund."""
-    parts = [('unpaid', 'Unpaid hours', build_unpaid()), ('labour', 'Labour time', build_labour()), ('strike', 'Strike fund', build_strike())]
-    panels, tabs = [], []
-    for pid, label, body in parts:
-        h1 = re.search(r'<h1 class="dk-h1">(.*?)</h1>', body, re.S).group(1)
-        lede = re.search(r'<p class="dk-lede">(.*?)</p>', body, re.S).group(1)
-        rest = body[body.index('</section>') + len('</section>'):]
-        tail = ''
-        if '<script id=' in rest:
-            i = rest.index('<script id=')
-            rest, tail = rest[:i], rest[i:]
-        rest = rest.rstrip()
-        assert rest.endswith('</div>')
-        rest = rest[:-len('</div>')]
-        panels.append(f'<div class="cx-p" id="{pid}" role="tabpanel"><div class="cx-head ab-wrap"><h2>{h1}</h2><p class="dk-lede" style="font-size: 19px">{lede}</p></div>{rest}</div>{tail}')
-        tabs.append(f'<a href="#{pid}" role="tab" aria-controls="{pid}">{label}</a>')
-    body = f"""<div class="dk-main">
-  <section class="dk-hero ab-wrap">
-    <p class="dk-kick">{dm()}Analysis{dm()}</p>
-    <h1 class="dk-h1">Calculators</h1>
-    <p class="dk-lede">Three calculators that run on your own numbers. One shows how much of your working day you're actually paid for, one turns a price into hours of work, and one shows what a strike costs both sides. Nothing you type leaves your browser.</p>
-    <nav class="cx-tabs" role="tablist" aria-label="Calculators">{''.join(tabs)}</nav>
-  </section>
-  {''.join(panels)}
-</div>"""
-    (ROOT / 'assets' / 'calc.js').write_text(CALC_JS, encoding='utf-8')
-    js = ''.join(f'<script src="/assets/{n}.js?v={_v(f"assets/{n}.js")}" defer></script>\n' for n in ('unpaid', 'labour', 'strike', 'calc'))
-    out = page('Calculators · TIA', 'Three calculators: the unpaid part of your working day, the hours of work behind a price, and what a strike costs each side.',
-               '/calculators/', body, css=ABOUT_CSS + UNPAID_CSS + TOOL_CSS + CALC_CSS, script=False, active='Analysis', scripts=js)
-    p = ROOT / 'calculators'
-    p.mkdir(exist_ok=True)
-    (p / 'index.html').write_text(out, encoding='utf-8')
-    for pid, label, _ in parts:
-        redirect_stub(f'/{pid}/', f'/calculators/#{pid}', label)
+    """The three calculators moved into the pages they belong to: the unpaid day and the price in hours to the map of capital, the strike fund to Strike."""
+    (ROOT / 'assets/money/hours.json').write_text(json.dumps({'c': LABOUR_PROD, 'cpi': round(CPI_2024_OVER_2021, 4)}, separators=(',', ':')), encoding='utf-8')
+    redirect_stub('/calculators/', '/spectre/capital/#own', 'Calculators')
+    f = ROOT / 'calculators/index.html'; t = f.read_text(encoding='utf-8'); a = t.index('<script>') + 8
+    f.write_text(t[:a] + "location.replace({ '#labour': '/spectre/capital/#price', '#strike': '/spectre/strikes/#fund' }[location.hash] || '/spectre/capital/#own');" + t[t.index('</script>', a):], encoding='utf-8')
+    for pid, to, label in (('unpaid', '/spectre/capital/#own', 'Unpaid hours'), ('labour', '/spectre/capital/#price', 'Labour time'), ('strike', '/spectre/strikes/#fund', 'Strike fund')):
+        redirect_stub(f'/{pid}/', to, label)
 
 
 SAFETY = [
@@ -3657,7 +3630,7 @@ def build_safety():
     import card_page
     card_page.build('protest', SAFETY, f"""<p><a href="https://ssd.eff.org/module/attending-protest" target="_blank" rel="noopener">Attending a protest ↗</a>, EFF Surveillance Self-Defense, with phone settings step by step. <a href="https://ssd.eff.org/module/attending-protests-international" target="_blank" rel="noopener">The international version ↗</a>.</p>
     <p><a href="https://www.amnesty.org.au/?p=669075" target="_blank" rel="noopener">How to stay safe at a protest ↗</a>, Amnesty International Australia.</p>
-    <p><a href="/calculators/#strike">Strike fund calculator</a> · <a href="{title_href('The Mass Strike (English translation)') or title_href('Massenstreik, Partei und Gewerkschaften')}">The Mass Strike</a>, by Rosa Luxemburg</p>""")
+    <p><a href="/spectre/strikes/#fund">How long could your strike fund last?</a> · <a href="{title_href('The Mass Strike (English translation)') or title_href('Massenstreik, Partei und Gewerkschaften')}">The Mass Strike</a>, by Rosa Luxemburg</p>""")
 
 
 def build_press_share():
@@ -3684,7 +3657,8 @@ def build_press_share():
   </section>
 </div>"""
     css = ABOUT_CSS + TOOL_CSS + """
-.ps-ctl { max-width: 560px; margin-bottom: 26px; }
+.ps-ctl { max-width: min(560px, 100%); margin-bottom: 26px; } .ps-ctl select { max-width: 100%; min-width: 0; }
+.ab-wrap:has(> .ps-ctl), .ps-ctl, .ps-ctl > * { min-width: 0; }
 .ps-t { margin: 0 0 6px; font-family: var(--serif); font-size: 22px; color: #FFFFFF; }
 .ps-out { display: grid; gap: 22px; justify-items: center; }
 .ps-sheet { display: flex; background: #FFFFFF; box-shadow: 0 10px 30px #000000; }
@@ -4932,14 +4906,12 @@ def build_spectre_pages():
 THEORY = {
     '/spectre/capital/files/': [('/archive/lenin/imperialism-the-highest-stage-of-capitalism/', 'Lenin, Imperialism, the Highest Stage of Capitalism', 'concentration, monopoly and finance capital'),
                           ('/archive/marx/capital-volume-three/', 'Marx, Capital, Volume III', 'how surplus value is shared out as profit, interest and rent')],
-    '/spectre/chokepoints/': [('/archive/bukharin/imperialism-and-world-economy/', 'Bukharin, Imperialism and World Economy', 'one world economy, divided among rival states'),
+    '/spectre/chokepoints/figures/': [('/archive/bukharin/imperialism-and-world-economy/', 'Bukharin, Imperialism and World Economy', 'one world economy, divided among rival states'),
                               ('/archive/lenin/imperialism-the-highest-stage-of-capitalism/', 'Lenin, Imperialism, the Highest Stage of Capitalism', 'the export of capital and the division of the world')],
-    '/spectre/strikes/': [('/archive/luxemburg/massenstreik/', 'Luxemburg, The Mass Strike', 'why strike waves spread and what they teach'),
+    '/spectre/strikes/figures/': [('/archive/luxemburg/massenstreik/', 'Luxemburg, The Mass Strike', 'why strike waves spread and what they teach'),
                           ('/archive/engels/condition-of-the-working-class/', 'Engels, The Condition of the Working Class in England', 'the first unions and strikes, seen up close')],
     '/plan/': [('/archive/marx/critique-of-the-gotha-programme/', 'Marx, Critique of the Gotha Programme', 'labour time as the measure in the first phase of communism'),
                ('/archive/bukharin/the-politics-and-economics-of-the-transition-period/', 'Bukharin, The Politics and Economics of the Transition Period', 'planning after the revolution')],
-    '/calculators/': [('/archive/marx/capital-volume-one/', 'Marx, Capital, Volume I', 'value, wages and the unpaid part of the working day'),
-                      ('/archive/engels/socialism-utopian-and-scientific/', 'Engels, Socialism: Utopian and Scientific', 'the short version')],
     '/spectre/': [('/archive/', 'The archive', 'every writer and text the graph is built from')],
 }
 ANALYSIS = [
@@ -4947,8 +4919,7 @@ ANALYSIS = [
         ('/spectre/capital/', 'capital', '$', '#F2C14E', 'The map of capital', 'The 500 biggest US companies and what they earned in their last year. Ten of them took more than a third of the profit.', 'Map · S&P 500'),
         ('/spectre/chokepoints/', 'chokepoints', 'X', '#FF4FA3', 'Chokepoints', 'If one industry in one country stopped for a week, how much output would be lost down the line, and where? Worked out for 44 economies.', 'Model · 44 economies')]),
     ('The class struggle', 'Strikes, and what they cost.', '#FF2A2A', [
-        ('/spectre/strikes/', 'strikes', '!', '#FF2A2A', 'The class struggle monitor', 'Strike figures for 127 countries back to 1969, on a map you can play year by year, plus about two thousand labour protests and how governments responded.', 'Monitor · 127 countries'),
-        ('/calculators/', 'unpaid', '%', '#FF2A2A', 'Calculators', 'Work out how much of your day goes unpaid, how many hours of labour sit behind a price, and how long a strike can hold out.', 'Three calculators')]),
+        ('/spectre/strikes/', 'strikes', '!', '#FF2A2A', 'Strike', 'Everybody who walked out, from 1969 to now: a dot for every 10,000 people, on a map you can play. And how long your own strike fund would last.', 'Map · 127 countries')]),
     ('After capital', 'Production for use, tried on a real economy.', '#4CC96B', [
         ('/plan/', 'plan', 'P', '#4CC96B', 'The cybernetic plan', 'A planned economy running on the real US table: labour vouchers, feedback from what people take, Beer’s viable system model, and a test that scales it to billions.', 'Cybernetics · real data')]),
 ]
@@ -4957,7 +4928,7 @@ ANALYSIS = [
 def see_now(text_url):
     """On a text that one of the analysis tools rests on: where to see what it describes, today."""
     names = {u: n for _, _, _, items in ANALYSIS for u, _, _, _, n, _, _ in items}
-    tools = [(u, names.get(u, u)) for u, items in THEORY.items() if u in names and any(t[0] == text_url for t in items)]
+    tools = [(u, names.get(u, u)) for u, items in ((k.replace('figures/', '').replace('files/', ''), v) for k, v in THEORY.items()) if u in names and any(t[0] == text_url for t in items)]
     if not tools:
         return ''
     links = ' · '.join(f'<a href="{u}">{esc(n)}</a>' for u, n in tools)

@@ -9,3 +9,6 @@
 @font-face { font-family: 'Invariance Text'; src: url('/assets/fonts/InvarianceText-Italic-latin-ext.woff2?v=1') format('woff2'); font-style: italic; font-weight: 250 800; font-display: swap; unicode-range: U+0100-0130,U+0132-0151,U+0154-024F,U+1E00-1EFF,U+20BD; }
 @font-face { font-family: 'Invariance Text'; src: url('/assets/fonts/InvarianceText-Italic-cyrillic.woff2?v=1') format('woff2'); font-style: italic; font-weight: 250 800; font-display: swap; unicode-range: U+0400-045F,U+0490-0491; }
 @font-face { font-family: 'Invariance Text'; src: url('/assets/fonts/InvarianceText-Italic-greek.woff2?v=1') format('woff2'); font-style: italic; font-weight: 250 800; font-display: swap; unicode-range: U+0370-03FF; }
+
+/* iPhones zoom the whole page when you tap a box whose writing is smaller than this */
+@supports (-webkit-touch-callout: none) { input:not([type=checkbox], [type=radio], [type=range]), select, textarea { font-size: max(16px, 1em) !important; } }

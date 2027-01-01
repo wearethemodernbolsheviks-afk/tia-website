@@ -290,6 +290,13 @@ def build_capital_page(page, dm, ABOUT_CSS, _v, stats):
     <h2 class="dk-h2" style="margin-top: 28px">Where this comes from</h2>
     <p>The company list and financials are from the S&amp;P 500 datasets on GitHub (CC BY-SA 4.0), current as of November 2026; the financials themselves are each company's latest annual report to the SEC, and every file links to its filings. Sectors are the standard GICS ones. Headquarters are placed by city or, failing that, by state. Figures are one year of reported net profit, which companies have every reason to dress up or down, so read them as a floor for what's extracted, not a ceiling.</p>
     <p>On <a href="/spectre/capital/">what do they make off you?</a> we divide a company’s net profit by how many people work for it, and then by 1,654, the hours the average person in the US worked in 2019, full and part time together. Headcounts come from the companies’ own reports by way of public lists, from 2024 to 2026, so some are a year or two older than the profit. It doesn’t count people who work for the company through a contractor or a franchise, and it doesn’t count what went on interest, rent and tax, which your work paid for too.</p>
+    <h2 class="dk-h2" style="margin-top: 28px" id="how-much-of-your-day-is-unpaid">How much of your day is unpaid?</h2>
+    <p>If you’ve got the accounts, <a href="/spectre/capital/#own">put them in here</a>. Take what the place sells in a year, leave out what it spends on things it buys in, and what’s left is what the people who work there added. Divide that by the number of people and by 1,654 hours, and you’ve got what an hour of work adds. Your pay covers part of the hour, and the rest of it you work for nothing. Marx calls the unpaid part next to the paid part the rate of surplus value (chapter 9 of <a href="/archive/marx/capital-volume-one/">Capital, Volume I</a>).</p>
+    <p>It’s an illustration. Prices aren’t the same as Marx’s values, managers are in there with everybody else, and part of what’s left goes on tax, interest and rent as well as profit. Use your own currency, as long as it’s the same one all through.</p>
+    <h2 class="dk-h2" style="margin-top: 28px" id="what-does-it-cost-in-hours">What does it cost in hours?</h2>
+    <p><a href="/spectre/capital/#price">Turn a price into hours</a> takes what an average hour of work adds in each country: GDP for every hour worked, the International Labour Organization’s estimate for 2025, in 2021 dollars that have been adjusted for what they’ll buy. Today’s price is brought back to 2021 with US consumer prices first, and then divided by that.</p>
+    <p>What to look at is the gap. The same money stands for many times more hours in Nigeria or India than it does in Germany, and when goods get swapped at their prices across that gap, people who write about unequal exchange call it a transfer from poor countries to rich ones. These are averages for a whole country, so they can’t tell you the hours in one particular thing. For that you need input-output tables, which is how <a href="/plan/engine/">the plan</a> does it.</p>
+    <p class="sp-n">Sources: ILOSTAT, statistics on labour productivity; US Bureau of Labor Statistics, Consumer Price Index.</p>
     <p class="sp-n">No private individuals. Directors and executives, when they arrive, appear only in their public corporate roles.</p>
   </div>
 </div>"""
@@ -402,9 +409,9 @@ def build_chokepoints_page(page, dm, ABOUT_CSS, _v, data):
   </div>
 </div>"""
     out = page('Chokepoints · where a stoppage ripples furthest · TIA', 'Where world production can be stopped. For each industry in 44 economies, how much output goes missing down the line if it stops for a week, and in which countries.',
-               '/spectre/chokepoints/', body, css=ABOUT_CSS + SP_CSS + CK_CSS, script=False, active='Analysis',
+               '/spectre/chokepoints/figures/', body, css=ABOUT_CSS + SP_CSS + CK_CSS, script=False, active='Analysis',
                scripts=f'<script src="/assets/blobs.js?v={_v("assets/blobs.js")}" defer></script><script src="/assets/chokepoints.js?v={_v("assets/chokepoints.js")}" defer></script>\n')
-    d = ROOT / 'spectre' / 'chokepoints'; d.mkdir(parents=True, exist_ok=True)
+    d = ROOT / 'spectre' / 'chokepoints' / 'figures'; d.mkdir(parents=True, exist_ok=True)
     (d / 'index.html').write_text(out, encoding='utf-8')
 
 
@@ -622,6 +629,13 @@ def build_strikes_page(page, dm, ABOUT_CSS, _v, d, w):
     </section>
 
     <section class="cs-box">
+      <h2 class="dk-h2">The strike fund</h2>
+      <p><a href="/spectre/strikes/#fund">How long could you last?</a> is simple sums. Strike pay for a day is the number of you, times a day’s pay, times the share you’d pay out. Divide the fund by that and you’ve got the days it covers. What they lose in a day is the number of you times what each of you adds.</p>
+      <p>That last number’s the hard one. Take what the firm sells in a year, minus what it buys in, and divide by the number of people and then by the working days in a year, which is about 220 in a lot of places. It’ll be out if they’ve got stock to sell, or another site that can cover.</p>
+      <p>The rules on ballots, notice and strike pay are different in every country and every union. Check yours before you do anything. Then read Luxemburg on <a href="/archive/luxemburg/massenstreik/">the mass strike</a>.</p>
+    </section>
+
+    <section class="cs-box">
       <h2 class="dk-h2">Where the numbers come from, and what's missing</h2>
       <p>The world strike figures and union membership are from ILOSTAT, the International Labour Organization's database (CC BY 4.0): workers involved, days not worked and number of strikes, as each country reports them. Countries count differently, some stopped reporting, and a handful of figures that couldn't be right (more strikers than a third of the population) are left out. The labour protests are from the Mass Mobilization project (David Clark and Patrick Regan, Harvard Dataverse), which records protests aimed at governments, 1990 to 2020; we keep those with a labour or wage demand. It doesn't cover ordinary strikes against a private employer.</p>
       <p>The wage share is the Penn World Table's labour share of GDP (version 10.01, CC BY 4.0), which stops in 2019; each line starts where the real numbers do, not the flat early estimates. For the US: the Bureau of Labor Statistics' major work stoppages, the Federal Mediation and Conciliation Service's strike notices (put online by a public-records project), and union membership from the Current Population Survey.</p>
@@ -631,7 +645,8 @@ def build_strikes_page(page, dm, ABOUT_CSS, _v, d, w):
   </div>
 </div>"""
     out = page('The class struggle monitor · Spectre · TIA', 'Strike figures for 127 countries since 1969 on a map you can play year by year, with labour protests, union membership, the wage share and a closer look at the US.',
-               '/spectre/strikes/', body, css=ABOUT_CSS + SP_CSS + CK_CSS + CS_CSS, script=False, active='Analysis',
+               '/spectre/strikes/figures/', body, css=ABOUT_CSS + SP_CSS + CK_CSS + CS_CSS, script=False, active='Analysis',
                scripts=f'<script src="/assets/blobs.js?v={_v("assets/blobs.js")}" defer></script><script src="/assets/strikes.js?v={_v("assets/strikes.js")}" defer></script>\n')
-    dd = ROOT / 'spectre' / 'strikes'; dd.mkdir(parents=True, exist_ok=True)
+    dd = ROOT / 'spectre' / 'strikes' / 'figures'; dd.mkdir(parents=True, exist_ok=True)
     (dd / 'index.html').write_text(out, encoding='utf-8')
+    import stop_pages; stop_pages.build()   # the two full-screen pages above these

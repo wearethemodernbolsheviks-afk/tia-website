@@ -92,4 +92,4 @@ def about(link):
     return f"""<p>In German this is chapter 23. The English is the 1887 translation by Samuel Moore and Edward Aveling, and every quotation on this page is checked against it word for word when the page is made. Marx’s notes are in <a href="{link}">the archive’s copy</a>.</p>
     <p>Our copy of the English was damaged. We’ve put back about two hundred lost pound signs, accents and fractions, using the German edition and Marx’s own sums. Seven fractions in the passage about food are missing from the German too. They’re quarters of some kind, and you’ll find them marked in the text as [and ¼ or ¾].</p>
     <p>Where a step says the proportions are ours, they are. The figures for today were looked up in December 2026.</p>
-    <p>To go on: <a href="/capital/machinery/">chapter 15, machinery</a>, <a href="/capital/the-working-day/">chapter 10, the working day</a>, and <a href="/calculators/">the calculators</a>.</p>"""
+    <p>To go on: <a href="/capital/machinery/">chapter 15, machinery</a>, <a href="/capital/the-working-day/">chapter 10, the working day</a>, and <a href="/spectre/capital/">what they make off you</a>.</p>"""

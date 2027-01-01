@@ -174,7 +174,7 @@ def main(src):
     for m in mj:
         i = 'st:' + hashlib.md5((m['e'] + m['b']).encode()).hexdigest()[:10]
         y = int(m['b'][:4])
-        nodes[i] = {'i': i, 't': 'strike', 'n': f"{m['e']} strike", 'y': y, 'u': '/spectre/strikes/#majors', 'g': f"{m['w']:,} workers · {m['st']}",
+        nodes[i] = {'i': i, 't': 'strike', 'n': f"{m['e']} strike", 'y': y, 'u': '/spectre/strikes/figures/#majors', 'g': f"{m['w']:,} workers · {m['st']}",
                     'd': f"{m['w']:,} workers{' with ' + m['u'] if m['u'] else ''} stopped work at {m['e']} from {m['b']}{' to ' + m['end'] if m['end'] else ', still out when the record was taken'}.",
                     'facts': [['Workers', f"{m['w']:,}"], ['Began', m['b']], ['Ended', m['end'] or 'still going'], ['Days of work lost', f"{m['d']:,}"], ['Where', m['a'] or m['st']]]}
         st0 = (m['st'] or '').split(',')[0].strip()

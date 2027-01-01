@@ -91,7 +91,8 @@
 .tl2-how h2 { font-size: 22px; color: #FFFFFF; }
 @media (max-width: 860px) { .tl2 { grid-template-columns: 1fr; } .tl2-out { position: static; } .tl2-bars li { grid-template-columns: 96px minmax(0, 1fr) 70px; } }
 
-.ps-ctl { max-width: 560px; margin-bottom: 26px; }
+.ps-ctl { max-width: min(560px, 100%); margin-bottom: 26px; } .ps-ctl select { max-width: 100%; min-width: 0; }
+.ab-wrap:has(> .ps-ctl), .ps-ctl, .ps-ctl > * { min-width: 0; }
 .ps-t { margin: 0 0 6px; font-family: var(--serif); font-size: 22px; color: #FFFFFF; }
 .ps-out { display: grid; gap: 22px; justify-items: center; }
 .ps-sheet { display: flex; background: #FFFFFF; box-shadow: 0 10px 30px #000000; }
@@ -178,7 +179,7 @@
   </div>
 </footer>
 </div>
-<script src="/assets/one.js?v=3a0637e4" defer></script>
+<script src="/assets/one.js?v=8b7cbfa1" defer></script>
 <script src="/assets/deco.js?v=aa4e567d" defer></script>
 <script src="/assets/app.js?v=da62e346" defer></script>
 <script src="/assets/vendor/qrcodegen.js?v=1" defer></script>

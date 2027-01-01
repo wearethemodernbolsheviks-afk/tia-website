@@ -416,7 +416,7 @@ FIGX = {
                       'For part of the day you make the value of your wage; the sand that falls after that is unpaid, and it is where profit comes from. After Marx, Capital, Volume I, Part III. The glass follows your numbers in the calculator below.'),
     '/timeline/': ('mole', 'The old mole',
                    '\u201cWell grubbed, old mole!\u201d Marx, The Eighteenth Brumaire, 1852. Revolution works out of sight for years, then breaks the surface.'),
-    '/spectre/chokepoints/': ('pressure', 'A pressure wave',
+    '/spectre/chokepoints/figures/': ('pressure', 'A pressure wave',
                               'Shut one valve and the stoppage runs down every pipe that depends on it. That is what this map measures: how far the loss from one stopped industry spreads, and how fast.'),
     '/spectre/capital/files/': ('gravity', 'Gravity',
                           'The heavy pull in the light until a few bodies hold most of the mass: the concentration and centralisation of capital, Capital, Volume I, chapter 25. The real share for the S&P 500 is beside it.'),
@@ -485,12 +485,12 @@ def _facts_for(path):
             tot = sum(p for p in co if p > 0)
             return [('Firms', _num(len(co)), True), ('Net profit', SP._bn(tot).replace(' trillion', 'tn').replace(' billion', 'bn'), False),
                     ('Top ten hold', f'{capital_top10()}%', False), ('Source', 'SEC 10-K filings', False), upd, ('Sector groups', _num(sum(1 for nd in cap['nodes'] if nd.get('t') == 'sector')) or '–', False)]
-        if path == '/spectre/strikes/':
+        if path == '/spectre/strikes/figures/':
             st = json.loads((ROOT / 'assets' / 'strikes' / 'data.json').read_text(encoding='utf-8'))
             mj = st['majors']; yrs = sorted(m['end'][:4] for m in mj if m.get('end'))
             return [('Major strikes', _num(len(mj)), True), ('Workers', _num(sum(m.get('w', 0) for m in mj)), False),
                     ('Years', f'{yrs[0]}–{yrs[-1]}' if yrs else '–', False), ('Source', 'BLS · ILOSTAT', False), upd, ('States', _num(len({m.get("st") for m in mj if m.get("st")})), False)]
-        if path == '/spectre/chokepoints/':
+        if path == '/spectre/chokepoints/figures/':
             ck = json.loads((ROOT / 'assets' / 'chokepoints' / 'data.json').read_text(encoding='utf-8'))
             return [('Industry pairs', _num(len(ck['rows'])), True), ('Economies', _num(len(ck['countries'])), False), ('Industries', _num(len(ck['sectors'])), False),
                     ('Source', f'WIOD, {ck["year"]}', False), upd, ('Model', 'Input–output', False)]
@@ -656,8 +656,8 @@ PLATE_FY = {'icarus': 0.45, 'dore-angel': 0.42, 'python-wrestler': 0.75, 'two-he
 
 # which plate opens which page (under the heading, after any moving figure)
 PLATES = {
-    '/analysis/': 'red-fog', '/spectre/capital/files/': 'capitalism-ascii', '/spectre/chokepoints/': 'dusk-train',
-    '/spectre/strikes/': 'drone-sickle', '/calculators/': 'flowers-towers', '/plan/engine/': 'dam', '/atlas/': 'megastructure',
+    '/analysis/': 'red-fog', '/spectre/capital/files/': 'capitalism-ascii', '/spectre/chokepoints/figures/': 'dusk-train',
+    '/spectre/strikes/figures/': 'drone-sickle', '/calculators/': 'flowers-towers', '/plan/engine/': 'dam', '/atlas/': 'megastructure',
     '/timeline/': 'sack-of-rome', '/uprisings/': 'sylvestre-eclipse', '/dispatches/': 'window-neon', '/about/': 'grave-diggers',
     '/404': 'imagined-meeting', '/spectre/': 'eye-bomb',
     '/lab/': 'black-hole', '/experiments/cybersyn/': 'control-room', '/app/': 'window-earth', '/make/': 'self-made',

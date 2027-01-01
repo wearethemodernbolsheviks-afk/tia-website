@@ -86,7 +86,7 @@ def steps(x):
           {q('Whenever your “last hour” strikes in earnest, think of the Oxford Professor.')}<p class="n">One block for each half-hour. The ten-hour law came in, and the mills did fine.</p>"""),
         ('yours', [('For your pay', I), ('For somebody else', R), ('Off', D)], 'And your day?', """<p>Try it with your own job, nine to five. The second number’s the hard one, because nobody will tell you what it is. That’s worth noticing too.</p>
           <label>What you’re paid an hour <output data-o="pay">20</output><input type="range" id="wd-pay" min="5" max="100" step="1" value="20"></label><label>What an hour of your work adds <output data-o="add">50</output><input type="range" id="wd-add" min="10" max="150" step="1" value="50"></label><p class="wd-out" id="wd-yours" aria-live="polite" style="min-height: 4.8em"></p>
-          <p>If you’d like to do it properly, <a href="/calculators/#unpaid">there’s a calculator</a>.</p><p class="n">Leave the cost of materials out of the second number. Any currency will do.</p>"""),
+          <p>If you’d like to do it properly, <a href="/spectre/capital/">say where you work</a>.</p><p class="n">Leave the cost of materials out of the second number. Any currency will do.</p>"""),
     ]
 
 

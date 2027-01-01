@@ -14,7 +14,7 @@ def build():
 <link rel="stylesheet" href="/assets/fonts/fonts.css"><link rel="stylesheet" href="/assets/money/money.css?v={v('assets/money/money.css')}"></head>
 <body><canvas id="art" role="img" aria-label="500 clusters of dots, one for each company. Every dot is a billion dollars of profit."></canvas><div id="tip" hidden></div>
 <header class="bar"><a href="/" aria-label="Technical Invariance Authority"><span class="w">Technical Invariance Authority</span><span class="s">TIA</span></a><span class="gap"></span><a href="/spectre/capital/files/#how-concentrated-is-it">The figures</a><a href="/capital/the-trick/">How they do it</a></header>
-<main id="p" aria-live="polite"><noscript><h2>What do they make off you?</h2><p>This needs JavaScript. <a href="/spectre/capital/files/">The figures are written out here</a>.</p></noscript></main>
+<main id="p" aria-live="polite"><h2>What do they make off you?</h2><noscript><p>This needs JavaScript. <a href="/spectre/capital/files/">The figures are written out here</a>.</p></noscript></main>
 <script src="/assets/money/money.js?v={v('assets/money/money.js')}"></script></body></html>
 """
     d = ROOT / 'spectre/capital'; d.mkdir(parents=True, exist_ok=True); (d / 'index.html').write_text(doc, encoding='utf-8')

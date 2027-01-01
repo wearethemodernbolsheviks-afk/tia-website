@@ -75,7 +75,7 @@ def steps(x):
           {q('The exploitation of the labourer by capital is here effected through the exploitation of the labourer by the labourer.')}<p>In England, he says, they had a good name for it. They called it sweating.</p>"""),
         ('spindles', [('One person', I), ('Spindles they look after', M)], 'The dearest are the cheapest', f"""<p>English wages were the highest in Europe, and English owners complained about that a good deal. A factory inspector counted how many spindles one person was looking after.</p>
           {q('in England wages are virtually lower to the capitalist, though higher to the operative than on the Continent of Europe.')}<p>She’s paid more than the woman in France and she’s giving away more as well. So next time you hear that wages here are too high to compete, ask what an hour makes.</p>
-          <p>If you’d like to work out your own, <a href="/calculators/#unpaid">there’s a calculator</a>.</p>"""),
+          <p>If you’d like to work out your own, <a href="/spectre/capital/">say where you work</a>.</p>"""),
     ]
 
 

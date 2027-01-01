@@ -1,6 +1,6 @@
 """The passages a study circle reads aloud, one for each question in build_circle.TRACKS. Each is cut from the text itself: first words, last words.
 `python3 tools/circle_read.py` finds them in the librarian's passages and writes content/circle.json, which build_circle.py uses; it stops if any can't be found."""
-import gzip, json, re, sys
+import gzip, html, json, re, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CM, SU, K1, K2, K3 = 'marx/communist-manifesto', 'engels/socialism-utopian-and-scientific', 'marx/capital-volume-one', 'marx/capital-volume-two', 'marx/capital-volume-three'
@@ -36,7 +36,13 @@ R = {
   [(K3, 'This progressive tendency of the average rate', 'progressively increasing.'), (K3, 'the same causes, which produce a falling tendency', 'long periods.'), (K3, 'Capitalist production is continually engaged', 'capital itself.')]],
 }
 
+def paras(path):
+    t = (ROOT / path.strip('/') / 'index.html').read_text(encoding='utf-8'); a = t[t.index('<article'):]; a = a[:a.index('</article>')]
+    for m in re.finditer(r'<(?:h[1-4]|p|li|blockquote|div)\b[^>]*\bid="(p\d+)"[^>]*>(.*?)(?=<(?:h[1-4]|p|li|blockquote|div|section|ul|ol|table|figure)\b|$)', a, re.S):
+        s = re.sub(r'<(sup|a)\b[^>]*class="[^"]*(?:fn|note)[^"]*"[^>]*>.*?</\1>', '', m[2], flags=re.S); yield m[1], re.sub(r'\s*\[\d+\]', '', re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', s))).strip())
+
 def main():
+    notes = dict(l.rstrip('\n').split('|', 1) for l in open(ROOT / 'content/circle-plain.txt', encoding='utf-8') if '|' in l and l[0] != '#'); P = {}
     D = ROOT / 'librarian/data'; W = json.loads((D / 'works.json').read_text(encoding='utf-8')); n = json.loads((D / 'meta.json').read_text(encoding='utf-8'))['n']
     got = {}; C = lambda i: (got.setdefault(i >> 7, json.loads(gzip.decompress((D / f'c/{i >> 7:03d}.gz').read_bytes()))))[i & 127]
     at = {w['path']: (w['s'], W[k + 1]['s'] if k + 1 < len(W) else n) for k, w in enumerate(W)}; out, bad = {}, 0
@@ -44,7 +50,7 @@ def main():
         out[t] = []
         for wi, qs in enumerate(weeks):
             row = []
-            for slug, a, b in qs:
+            for qi, (slug, a, b) in enumerate(qs):
                 path = f'/archive/{slug}/'; s, e = at[path]; hit = None
                 for i in range(s, e):
                     x = C(i)[3]; k = x.find(a)
@@ -56,6 +62,12 @@ def main():
                     for i in range(s, e):
                         x = C(i)[3]; k = x.find(a)
                         if k >= 0: print('    starts:', x[k:k + 900])
+                if hit:   # the paragraph it really starts in (a librarian passage can cover several), and our plain words
+                    if path not in P: P[path] = list(paras(path))
+                    k = re.sub(r'\s*\[\d+\]', '', a)[:38]; pid = next((i for i, t in P[path] if k in t), None)
+                    if pid: hit[0] = path + '#' + pid
+                    else: print('no paragraph for', t, wi + 1, qi + 1)
+                    hit.append(notes[f'{t}{wi + 1}.{qi + 1}'])
                 row.append(hit)
             out[t].append(row)
     if '-v' in sys.argv: print('\n'.join(f'{t}{i + 1}.{j + 1} {len(q[1].split())}w {q[1]}' for t, w in out.items() for i, r in enumerate(w) for j, q in enumerate(r) if q))

@@ -90,4 +90,4 @@ def steps(x):
 def about(link):
     return f"""<p>In German this is chapter 13. The English is the 1887 translation by Samuel Moore and Edward Aveling. Every quotation on this page is checked against it word for word when the page is made. Marx’s notes, 245 of them, are in <a href="{link}">the archive’s copy</a>.</p>
     <p>The figures in the steps come from the chapter, apart from the family’s wages and the ten people at the end, which are ours. Some of his sources were partisan and he knew it. The walking distances come from a speech by Lord Ashley, who wanted shorter hours. The figures for today were looked up in December 2026.</p>
-    <p>To go on: <a href="/capital/the-working-day/">chapter 10, the working day</a>, <a href="/calculators/">the calculators</a>, and <a href="/spectre/strikes/">who’s on strike</a>.</p>"""
+    <p>To go on: <a href="/capital/the-working-day/">chapter 10, the working day</a>, <a href="/spectre/capital/">what they make off you</a>, and <a href="/spectre/strikes/">who’s on strike</a>.</p>"""

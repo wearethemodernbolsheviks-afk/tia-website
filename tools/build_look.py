@@ -34,7 +34,7 @@ DOORS = [
     ('about', 'About', '/about/', 'Who we are', [
         ('About', '/about/', 'Who we are and what we want'), ('Writing', '/dispatches/', 'Essays on the crisis and the war'), ('Films', '/dispatches/#video', 'Our videos'), ('Plates', '/plates/', 'The pictures on this site')]),
 ]
-MORE = {'/manifesto/': 'read', '/calculators/': 'analyse', '/sovnet/os/': 'talk', '/plan/world/': 'build', '/carry/': 'talk', '/press/': 'talk', '/samizdat/': 'talk', '/app/': 'talk', '/lights-out/': 'build', '/night-shift/': 'map', '/watching/': 'map', '/swarm/': 'build', '/spectre/': 'analyse', '/experiments/': 'build', '/models/': 'analyse', '/safety/': 'act', '/safety/photos/': 'talk', '/rooms/': 'talk', '/apps/': 'talk', '/mass/': 'talk', '/ballot/': 'talk', '/circle/': 'act', '/sovnet/': 'talk', '/archive/': 'read', '/share/': 'talk', '/tendencies/': 'read', '/uprisings/': 'map', '/atlas/narrows/': 'analyse', '/capital/': 'analyse'}
+MORE = {'/manifesto/': 'read', '/sovnet/os/': 'talk', '/plan/world/': 'build', '/carry/': 'talk', '/press/': 'talk', '/samizdat/': 'talk', '/app/': 'talk', '/lights-out/': 'build', '/night-shift/': 'map', '/watching/': 'map', '/swarm/': 'build', '/spectre/': 'analyse', '/experiments/': 'build', '/models/': 'analyse', '/safety/': 'act', '/safety/photos/': 'talk', '/rooms/': 'talk', '/apps/': 'talk', '/mass/': 'talk', '/ballot/': 'talk', '/circle/': 'act', '/sovnet/': 'talk', '/archive/': 'read', '/share/': 'talk', '/tendencies/': 'read', '/uprisings/': 'map', '/atlas/narrows/': 'analyse', '/capital/': 'analyse'}
 
 # Pages that are about one thing. The menu has the first; the rest hang from a line under it. (what they share, its line in the menu, [(name, address)])
 FAMILIES = [
@@ -43,9 +43,8 @@ FAMILIES = [
     ('The plan', '/plan/', [('Run it', '/plan/'), ('How it works', '/plan/engine/'), ('The whole world', '/plan/world/'), ('The science behind it', '/plan/theory/'), ('Cybersyn, for your own group', '/experiments/cybersyn/')]),
     ('Lenin', '/archive/', [('His page', '/archive/lenin/'), ('Day by day', '/archive/lenin/day-by-day/')]),
     ('Council rooms', '/rooms/', [('Open a room', '/rooms/'), ('How the rooms work', '/rooms/how/'), ('Secret ballot', '/ballot/')]),
-    ('The working day', '', [('In the book', '/capital/the-working-day/'), ('As a model', '/models/working-day/'), ('With your own hours', '/calculators/#unpaid')]),
+    ('The working day', '', [('In the book', '/capital/the-working-day/'), ('As a model', '/models/working-day/'), ('With your own hours', '/spectre/capital/')]),
     ('Departments I and II', '', [('In the book', '/capital/does-it-fit/'), ('As a model', '/models/reproduction/')]),
-    ('Models', '/models/', [('Models', '/models/'), ('Calculators', '/calculators/')]),
     ('Sovnet', '/sovnet/', [('The browser', '/sovnet/'), ('The USB computer', '/sovnet/os/')]),
     ('Samizdat', '/samizdat/', [('Print a booklet', '/press/'), ('Clean a photo', '/safety/photos/'), ('Pass a text on', '/share/'), ('Carry the archive', '/carry/')]),
 ]
@@ -217,10 +216,9 @@ HUBS = {
     'analyse': ('Capital', 'The book first, then the same ideas with numbers you can change, then the world they describe, from company filings and official statistics.', [
         ('Capital in motion', '/capital/', 'Volumes one and two, 54 chapters, in pictures you can move, with the text underneath.', '54 chapters', 'marx-monument'),
         ('Models', '/models/', 'The working day, value and price, reproduction, the falling rate of profit, booms and slumps.', 'Theory, running', 'orbit-sphere'),
-        ('Calculators', '/calculators/', 'How much of your day goes unpaid, what a price is made of, how long a strike can hold out.', 'Your own numbers', 'control-room'),
-        ('The map of capital', '/spectre/capital/', 'The 500 biggest US companies and what they earned. Ten of them took more than a third of the profit.', '500 companies', 'night-towers'),
+        ('The map of capital', '/spectre/capital/', 'Say where you work and see what they make off you, every hour you’re there. Or turn a price into hours of work.', '500 companies', 'night-towers'),
         ('What it runs on', '/atlas/infrastructure/', 'The ports, straits, mines and industries, and what’s lost down the line when one of them stops.', 'Three maps', 'dam'),
-        ('Strikes', '/spectre/strikes/', 'Strikes in 127 countries since 1969, on a map you can play year by year.', '127 countries', 'dusk-train')]),
+        ('Strikes', '/spectre/strikes/', 'Everybody who walked out since 1969, on a map you can play. And how long your own strike fund would last.', '127 countries', 'dusk-train')]),
     'build': ('Build', 'What production for use would take, tried on real numbers. Run it, break it, or build it yourself.', [
         ('The cybernetic plan', '/plan/', 'An economy planned in hours of labour, paid in vouchers and steered by feedback.', '71 industries', 'control-room'),
         ('A plan for everybody', '/plan/world/', 'The whole world’s work, from the 2024 trade tables. Share it out, change the tools, end coal and oil, and see how long a week we’d all work.', '83 countries, 50 kinds of work', 'orbit-sphere'),

@@ -1,0 +1,73 @@
+# What each passage in the study circles says, in plain words. Ours, not quotations. key|note. The keys follow tools/circle_read.py
+first1.1|There used to be lots of ranks and layers. Capitalism is boiling them down to two: the people who own, and the people who have to work for them.
+first1.2|Capitalists wrecked the old order, where you owed loyalty to a lord and he owed you something back. Now the only thing tying people together is money. Religion, honour and sentiment all got frozen out by sums.
+first1.3|Capitalism can’t sit still. It keeps tearing up how things are made, so nothing around you stays put either. The one good side is that people finally have to look at their lives without the old comforting stories.
+first2.1|The first socialists saw that society was wrong and tried to think up a better one. Then they’d persuade everybody, or build a little model of it to copy. The more detail they put in, the more of a daydream it got.
+first2.2|Thousands of people make a thing together now. But it still belongs to whoever owns the machines, as if he’d made it himself in his shed. That’s the mismatch.
+first2.3|Once there are no classes left to hold down, there’s less and less for a state to do. Running people turns into running things. Nobody has to abolish it on a particular day, because it runs out of work.
+first3.1|Pull a coat apart, weigh it, put it under a microscope, and you still won’t find its value in there. Value isn’t something the coat is made of.
+first3.2|If value came from hours, wouldn’t a lazy tailor’s coat be worth more? No. What counts is how long it normally takes, with the usual tools and the usual skill. Dawdling doesn’t make your coat worth more.
+first3.3|A table’s just a table until it’s for sale. Then it has a worth and a price, and it seems to deal with other goods on its own account. Marx is joking, a bit: he says it stands on its head and starts having ideas.
+first4.1|The boss bought your day, so he’s entitled to get as much out of it as he can. You sold it, so you’re entitled to still be in one piece tomorrow. By the rules of buying and selling they’re both right. So it comes down to who’s stronger.
+first4.2|Machines and money are work somebody did in the past. They only grow if living people are put to work on them, so capital’s always after more of your time. An hour you keep for yourself looks to the boss like an hour he’s been robbed of.
+first4.3|Ten extra minutes a day sounds like nothing. Across a whole factory, over a year, it’s a fortune, and this boss says so out loud.
+first5.1|Workers have caught a strange illness, Lafargue says: they love work. They love it until it’s worn out them and their children.
+first5.2|Forget the grand rights the lawyers wrote down. What people should demand is the right to be lazy. Three hours’ work a day, and the rest for lying about and big dinners.
+first5.3|Bosses don’t buy better machines out of kindness. They do it when people cost too much or won’t put up with the hours. So if you want the machines, make your own time expensive.
+first6.1|There’s a state because there are classes whose interests can’t be squared. If they could be, nobody would need one.
+first6.2|You can’t just vote yourself into the existing state and steer it somewhere better. Lenin reads Marx as saying it has to be broken up and replaced.
+first6.3|The pamphlet stops halfway because the October revolution started. Lenin says he doesn’t mind: being in one beats writing about one.
+first7.1|The people who own money and the people who run the works have come apart. In Lenin’s day that had gone so far that bankers, and people living off shares, sat on top of everything else.
+first7.2|Old capitalism sent cloth and pots abroad. The newer kind sends money, to build railways and mines there and collect the returns.
+first7.3|Lenin’s checklist for imperialism: giant monopolies, banks and industry joined up, money sent abroad and not only goods, big firms splitting the world’s markets between them, and the big powers having already divided all the land.
+first8.1|In ordinary times capitalism wears good clothes and talks about peace and culture. Luxemburg says the war took them off, and this is what was underneath.
+first8.2|There are two ways out of this. Either people get to socialism, or everything goes backwards into ruin. She’s writing in a prison cell during a world war, so she means it literally.
+first8.3|One week before the war, the party’s papers swore they weren’t puppets and would fight the whole system that leads to war. Keep that in mind when you get to how they voted.
+left1.1|No society can hand workers everything they make. Some has to go on replacing worn-out tools, some on building more, and some gets put by for accidents and bad harvests.
+left1.2|Later on, when nobody’s stuck in one job for life, work’s something you’d want to do anyway and there’s plenty of everything, you can stop counting. People put in what they can and take what they need.
+left1.3|You don’t get from capitalism to communism overnight. In between, the working class has to hold power itself and use it against the people who used to.
+left2.1|One workforce can’t win its factory on its own. It’s too small, and the police and the army still belong to the other side. First the whole class has to take power, and then the factories come with it.
+left2.2|Carrying on working without the bosses shows something new: these people aren’t against work, they’re against being ordered about and lived off. Bordiga thinks that’s worth a lot. He’s also worried about where it goes next.
+left2.3|Setting up a council in your factory doesn’t get rid of capitalism. He thinks it’s dangerous to believe it does.
+left3.1|Revolutions are made on the shop floor, by people who work next to each other. Unions are organised by trade and run from offices, so they’re slow. Gorter says they were only ever any good for small steps.
+left3.2|In Russia the poor peasants helped the workers win. In Western Europe they won’t, so the workers there have nobody but themselves. Copy the Russian tactics, Gorter says, and you’ll lose badly.
+left3.3|The Russian workers were few, so they had to manoeuvre, and they did it brilliantly. Workers in the West are many, so they can go straight at it.
+left4.1|A class only acts as a class when it knows what’s happening to it and what it wants. Bordiga says it’s the party that carries that, so without one there’s a lot of workers but no class.
+left4.2|Most people, most of the time, are thinking about their own job, village or country. So you can’t find out what the class needs by adding up opinions. Something has to hold the whole picture, and for him that’s the party.
+left4.3|What people think comes from how they live. Somebody who’s hungry and worn out won’t usually work out by themselves that the powerful can be beaten. Bordiga’s using that against elections: count heads on an ordinary day and the rich win.
+left5.1|Voting is a tool, like a pair of scales. It assumes more people means more right, and nothing makes that true in advance. So use it when it helps, but don’t worship it.
+left5.2|What a party can’t do without is unity: everybody pulling the same way, across the world and over the years. Bordiga wants to call that organic centralism, and leave the word “democracy” to the people who use it for show.
+left5.3|The party does count votes, because nothing better has turned up yet. That’s a practical arrangement, and it could be swapped for something else without giving up anything that matters.
+left6.1|Don’t call for a “workers’ government” as if it were a halfway house. There’s only one government of workers, and that’s the working class holding power on its own.
+left6.2|You can’t finish building socialism in one country. You can hold on to the parts you’ve got and make them grow, as long as you keep off the rich farmers and traders inside, and the big powers outside.
+left6.3|Some parties let you in because you’re a worker, and that’s all they ask. Bordiga thinks a party should be made of people who share its aims, whatever job they do.
+left7.1|If things are still made to be sold, it isn’t socialism. That’s the whole argument, in one line.
+left7.2|Stalin says you can have buying and selling and still plan it all safely. Bordiga thinks that’s like steering a small boat round a whirlpool. Sooner or later the market pulls you in.
+left7.3|In early socialism you’re handed your share and nobody’s selling it to you. You still get a note of the hours you’ve worked, but you can’t save it up or get rich on it. He gives a good example: in an epidemic, everybody in the area gets the medicine free, one tube each.
+left8.1|Take the party away, or swap it for something else, and you don’t get a purer working class. You get one that can’t fight, not even for bread.
+left8.2|Things should be made by society as a whole, for everybody. Splitting it up into separate firms that each run themselves only copies capitalism, even if workers are in charge of every one.
+left8.3|It isn’t poverty alone that makes people revolt. Nobody knows what’s coming, even when wages go up. The text says it ends in war or in revolution, and that the work now is to get the ideas straight and rebuild a party that doesn’t stop at borders.
+economy1.1|People deal with each other through the things they sell. So what’s really between people looks like something between things, as if prices were doing it all by themselves. Marx compares it to religion, where people make something up and then feel ruled by it.
+economy1.2|A serf knows exactly how many days he works for the lord, because he walks over to the lord’s field and does them. It’s unfair but there’s nothing mysterious about it. Under capitalism the same thing’s hidden inside prices.
+economy1.3|The fog clears when people who are free run production together, on purpose, to a plan they’ve agreed.
+economy2.1|You can sell to buy: bread for money, money for shoes, and you’re done, because now you’ve got shoes. Or you can buy to sell: money, goods, more money. That second one has no natural end, because the only point of it is more.
+economy2.2|Swap things that are worth the same and nobody gains. Cheat, and what you win the other person loses. Either way there’s no more value in the world than before, so profit has to come from somewhere else.
+economy2.3|What’s your ability to work worth? What it takes to make it again tomorrow: food, rent, clothes, bringing up children. It gets priced like anything else.
+economy3.1|Money spent on wages is different from money spent on cotton. The cotton only passes its value on. The people add new value, more than they’re paid, so that part of the money grows.
+economy3.2|To see what the work added, ignore the materials, since they came in from outside with their value already there. What’s left was made here, this week, by these people.
+economy3.3|Compare what workers make over and above their pay with the pay itself. That tells you how hard they’re being used.
+economy4.1|There are two ways to get more out of you. Make the day longer, or shrink the part of it that pays for your keep. The second works when the things you live on get cheaper to make.
+economy4.2|Machines get more out of each worker and need fewer of them. But only workers make new value. So the same move helps the owner and undercuts him.
+economy4.3|There are two ways to describe a factory. In one, people work together using a machine. In the other, the machine’s in charge, people are its moving parts, and they keep up with it.
+economy5.1|Capital always needs spare people it can pull in when business is good and drop when it isn’t. So unemployment isn’t a fault in the system. It gets used.
+economy5.2|The riches piling up at one end and the misery piling up at the other come from the same process. It’s one thing seen from two sides.
+economy5.3|The people with jobs do too much, which leaves others without any. And those others standing at the gate make the ones inside put up with it.
+economy6.1|Split the whole economy in two. One half makes the machines and materials, the other makes what people live on. In his example that comes to 6,000 and 3,000 for the year.
+economy6.2|The people in the first half make machines, and you can’t eat those. So they have to trade them for food and clothes from the second half, which needs machines. If the two amounts match, it all keeps turning.
+economy6.3|If nothing’s growing, what the two halves sell each other has to balance exactly. Once things grow, it depends how much each puts aside to expand, and nobody’s making sure that fits.
+economy7.1|Think of all the bosses as shareholders in one big company. Each gets paid by how much money they put in, and it doesn’t matter how many workers their own firm used up.
+economy7.2|A hundred pounds earns about the same wherever you put it, in a mill full of people or a plant full of machines. That’s odd, if profit only comes from people, and it’s the puzzle he’s solving here.
+economy7.3|Some firms charge above value and some below. Add them all up and it cancels out: all the profit there is still comes to all the unpaid work that was done.
+economy8.1|The rate of profit tends to fall because work gets more productive. There’s more and more machinery for each person, and it’s only the people who make profit.
+economy8.2|The same things that push the rate of profit down also push back against it. So don’t expect a straight line. You’d see it over a long stretch, and only in certain conditions.
+economy8.3|Every time capital gets past one of its own limits, it builds a bigger one further on. What’s stopping it is itself: it produces to make more capital, and doesn’t care what people need.

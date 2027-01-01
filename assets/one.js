@@ -187,11 +187,13 @@
   function film(f, H, cv) {
     var b = $('[data-hold]', H), slow = /2g|3g/.test(navigator.connection && navigator.connection.effectiveType || ''), v, ready = false, seen = -1, busy = false, off = false; try { off = localStorage.getItem('tia-film') === 'off'; } catch (e) {}
     if (still || lean || slow || !b) return function () {};
+    /* phones don't all say how good their connection is, so go by how fast this page itself came down: under about 250 KB a second, leave the film until somebody presses Play */
+    function crawl() { try { var n = 0, t = 0; performance.getEntriesByType('resource').forEach(function (r) { var z = r.encodedBodySize, d = r.responseEnd - r.responseStart; if (r.transferSize > 2e4 && z > 2e4 && d > 30) { n += z; t += d; } }); return t > 300 && n / t < 250; } catch (e) { return false; } }
     function label() { b.textContent = off ? 'Play' : 'Pause'; b.setAttribute('aria-label', off ? 'Play the film behind the title' : 'Pause the film behind the title'); }
     function run() { if (!v) return; if (off || busy || document.hidden || scrollY > innerHeight * 1.3) v.pause(); else { var p = v.play(); if (p) p.catch(function () {}); } }
     function get() { if (v) return; v = el('video'); v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; fetch('/assets/film/loop-' + (innerWidth < innerHeight ? 'tall' : 'wide') + '.mp4').then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (x) { v.src = URL.createObjectURL(x); run(); }).catch(function () { b.hidden = true; }); v.addEventListener('playing', function () { ready = true; f.wake(); }); }
     b.hidden = false; label(); b.addEventListener('click', function () { off = !off; try { localStorage.setItem('tia-film', off ? 'off' : 'on'); } catch (e) {} label(); if (!off) get(); run(); });
-    if (!off) { if (document.readyState === 'complete') setTimeout(get, 300); else addEventListener('load', function () { setTimeout(get, 300); }); }
+    function first() { if (crawl()) { off = true; label(); } else get(); } if (!off) { if (document.readyState === 'complete') setTimeout(first, 300); else addEventListener('load', function () { setTimeout(first, 300); }); }
     addEventListener('scroll', run, { passive: true }); document.addEventListener('visibilitychange', run); document.addEventListener('tia-film', function (e) { busy = e.detail; run(); });
     return function (dt) { if (ready && f.pt && f.pf && v.readyState > 1 && v.currentTime !== seen && f.ph > 0) { seen = v.currentTime; f.vd = Math.min(1, (f.vd || 0) + (dt || 16) / 700); f.frame(v); } var q = f.vd || 0; f.al = (small ? .8 : .92) * (1 - q * f.ph); };
   }

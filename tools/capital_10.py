@@ -99,4 +99,4 @@ def steps(x):
 def about(link):
     return f"""<p>In German this is chapter 8. The English edition of 1887 numbers the chapters differently. The translation is that one, by Samuel Moore and Edward Aveling, and every quotation on this page is checked against it word for word when the page is made. Marx’s own notes, more than 160 of them, are in <a href="{link}">the archive’s copy</a>.</p>
     <p>The hours come from the chapter. Where Marx doesn’t say when somebody started, the ring counts from zero and shows no clock. The figures for today come from the sources beside them and were looked up in December 2026.</p>
-    <p>To go on: <a href="/models/working-day/">the two ways to get more out of a day</a>, <a href="/calculators/">what your own day is worth</a>, and <a href="/spectre/strikes/">who’s on strike</a>.</p>"""
+    <p>To go on: <a href="/models/working-day/">the two ways to get more out of a day</a>, <a href="/spectre/capital/">what your own day is worth</a>, and <a href="/spectre/strikes/">who’s on strike</a>.</p>"""

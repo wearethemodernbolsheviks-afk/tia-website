@@ -172,7 +172,7 @@ def build():
 <link rel="stylesheet" href="/assets/fonts/fonts.css"><link rel="stylesheet" href="/assets/circle/circle.css?v={v('assets/circle/circle.css')}"></head>
 <body data-v="{v('assets/circle/tracks.json')}"><canvas id="cv" role="img" aria-label="A round table made of dots, with a seat for everybody. The dots go out as the time runs down."></canvas>
 <header class="bar"><a href="/" aria-label="Technical Invariance Authority"><span class="w">Technical Invariance Authority</span><span class="s">TIA</span></a><span class="gap"></span><button type="button" id="al">All the weeks, written out</button></header>
-<main id="p"><noscript><h1>Study circle</h1><p>This needs JavaScript. <a href="/archive/">The texts are all here</a>.</p></noscript></main><div id="c" hidden></div><div id="fl" role="status" hidden></div>
+<main id="p"><h1>Study circle</h1><noscript><p>This needs JavaScript. <a href="/archive/">The texts are all here</a>.</p></noscript></main><div id="c" hidden></div><div id="fl" role="status" hidden></div>
 <section id="list" hidden><div class="x"><button type="button" id="pr">Print</button><button type="button" id="lx">Close</button></div><h2>All the weeks</h2>
 <p>Four to ten people is about right. Everybody reads before the meeting and marks the bits they didn’t get, because those are the best ones to bring. Somebody different opens each week. The questions are there to start you off, so if you end up somewhere else, good.</p><div id="all"></div></section>
 <script src="/assets/circle/circle.js?v={v('assets/circle/circle.js')}"></script></body></html>

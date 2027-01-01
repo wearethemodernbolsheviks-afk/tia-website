@@ -32,7 +32,7 @@ def build():
 <link rel="stylesheet" href="/assets/fonts/fonts.css"><link rel="stylesheet" href="/assets/galaxy/galaxy.css?v={v('assets/galaxy/galaxy.css')}"></head>
 <body><canvas id="gl" role="img" aria-label="A cloud of {n:,} specks of ink, one for each passage in the archive. The ones about the same subject sit together."></canvas><canvas id="lab" aria-hidden="true"></canvas>
 <header class="bar"><a href="/" aria-label="Technical Invariance Authority"><span class="w">Technical Invariance Authority</span><span class="s">TIA</span></a><span class="gap"></span><button type="button" id="hw">How it was made</button><a href="/archive/all/">All texts</a></header>
-<main id="p" aria-live="polite"><noscript><h1>Galaxy</h1><p>This needs JavaScript. <a href="/archive/all/">The texts are listed here</a>.</p></noscript></main>
+<main id="p" aria-live="polite"><h1>Galaxy</h1><p class="js">Fetching {n:,} passages…</p><noscript><p>This needs JavaScript. <a href="/archive/all/">The texts are listed here</a>.</p></noscript></main>
 <aside id="read" aria-label="The text"><header><h2 id="ti"></h2><button type="button" id="shut">Close</button></header><div id="tx" tabindex="0"></div><div id="near"></div></aside>
 <section id="how" hidden><button type="button">Back to the galaxy</button><h2>How it was made</h2>
 <p>Every text in the archive was cut into passages of a paragraph or so. That’s {n:,} of them, the same ones Pluribus reads.</p>
