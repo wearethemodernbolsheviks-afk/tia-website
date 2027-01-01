@@ -10,5 +10,5 @@ self.addEventListener('fetch', (e) => {
   const q = e.request, u = new URL(q.url); if (q.method !== 'GET' || u.origin !== location.origin || u.pathname.startsWith('/api/') || q.headers.has('range')) return;
   if (u.pathname.startsWith('/librarian/data/')) { e.respondWith(caches.open(DATA).then((c) => c.match(u.pathname)).then((hit) => hit || fetch(q))); return; }
   if (q.mode === 'navigate') { e.respondWith(fetch(q).then((r) => put(SHELL, '/librarian/', r)).catch(() => caches.match('/librarian/', { cacheName: SHELL }))); return; }
-  if (/^\/assets\//.test(u.pathname)) { e.respondWith(caches.match(q).then((hit) => hit || fetch(q).then((r) => put(SEEN, q, r)))); }   // these carry a version in the address, so a kept copy is never an old one
+  if (/^\/assets\//.test(u.pathname) || u.pathname === '/librarian/canon.json') { e.respondWith(caches.match(q).then((hit) => hit || fetch(q).then((r) => put(SEEN, q, r)))); }   // these carry a version in the address, so a kept copy is never an old one
 });

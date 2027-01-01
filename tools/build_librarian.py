@@ -185,6 +185,10 @@ def main():
     (OUT / 'meta.json').write_text(json.dumps({'n': len(chunks), 'avg': round(avg, 2), 'group': GROUP, 'shards': SHARDS, 'lens': lens,
                                                'stop': sorted(STOP)}, separators=(',', ':')), encoding='utf-8')
     print(f'{tot / 1e6:.1f} MB written')
+    import pluribus_canon
+    canon, lost = pluribus_canon.resolve(wlist, chunks)   # the classic questions, answered by sentences found in the texts just now
+    (ROOT / 'librarian' / 'canon.json').write_text(json.dumps(canon, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    print(f'{sum(len(r) for _, r in canon)} classic answers' + (', not found: ' + '; '.join(lost) if lost else ''))
 
 
 def sun(n, width, size=600, r=112):
@@ -207,7 +211,8 @@ def build_page():
     (ROOT / 'assets' / 'pluribus.svg').write_text(icon, encoding='utf-8')
     tries = [('answer', 'Will AI take my job?'), ('answer', 'Why am I always broke?'), ('answer', 'What did Marx learn from the Paris Commune?'), ('compare', 'What is freedom?')]
     dv = hashlib.sha256(b''.join(x.read_bytes() for x in sorted(OUT.rglob('*')) if x.is_file())).hexdigest()[:10]
-    body = f"""<div class="dk-main pl" data-pluribus data-mode="qwen" data-v="{dv}">
+    cv = hashlib.sha256((ROOT / 'librarian' / 'canon.json').read_bytes()).hexdigest()[:10]
+    body = f"""<div class="dk-main pl" data-pluribus data-mode="qwen" data-v="{dv}" data-canon="{cv}">
   <section class="dk-hero" id="pl-top">
     <canvas class="pl-art" data-art aria-hidden="true"></canvas>
     <h1 class="dk-h1"><span class="pl-word">Pluribus</span> <span class="pl-ver">1.2</span></h1>
@@ -246,6 +251,7 @@ def build_page():
   <section class="pl-sec pl-notes">
     <h2>Before you trust it</h2>
     <p>Pluribus Pocket doesn’t write anything. It looks through the archive for the sentences that come closest to your question and shows them to you as they stand. One sentence on its own can be a writer repeating what an opponent said, so follow the link and read around it. The other three write an answer as well, and for that they have an open model called Qwen3 inside, with our search in front of it and a check behind it. Desk has the 1.7B size, Workshop 4B and Institute 8B. Alibaba made them and gives them away under the Apache 2.0 licence, and we use them unchanged. We haven’t trained it on the archive. A trained model would write more like Marx and remember him badly, and then you’d get sentences he never wrote. This one has to look things up.</p>
+    <p>If you don’t name a writer, it answers from Marx, Engels, Lenin and the communist left first. Stalin, Mao and the Soviet textbooks are in the archive too, and they come up when you ask for them or compare the writers.</p>
     <p>When it quotes somebody, the page looks for those words in what it read. If they’re there, they’re underlined in red. If they aren’t, they’re struck out. The check can’t tell whether a real quotation is being used to say something the writer didn’t mean, so follow the number and read the paragraph.</p>
     <p>The model comes to you through our own address, so our server can see that somebody downloaded it. If that doesn’t work, the page asks Hugging Face, where the file is kept. The question and the answer stay on your device.</p>
     <p>The ones that write can misread a passage. The bigger ones do it less.</p>
@@ -264,7 +270,7 @@ def build_page():
     (ROOT / 'librarian' / 'app.webmanifest').write_text(json.dumps({'name': 'Pluribus', 'short_name': 'Pluribus', 'id': '/librarian/', 'start_url': '/librarian/?source=app', 'scope': '/librarian/',
         'description': f"Ask the archive a question. {meta['n']:,} passages from {len(wl)} works, and it runs on your own device.", 'display': 'standalone', 'background_color': '#E6DCC6', 'theme_color': '#000000', 'lang': 'en', 'categories': ['books', 'education'],
         'icons': [{'src': f'/assets/app/pluribus-{n}.png', 'sizes': f'{n}x{n}', 'type': 'image/png', 'purpose': u} for n, u in ((192, 'any'), (512, 'any'), (512, 'maskable'))]}, ensure_ascii=False, indent=1), encoding='utf-8')
-    shell = ['/librarian/'] + list(dict.fromkeys(re.findall(r'<(?:link|script)[^>]*?(?:href|src)="(/assets/[^"]+\.(?:css|js|svg)(?:\?[^"]*)?)"', out))) + ['/assets/pluribus/wllama.js', '/librarian/app.webmanifest', '/assets/app/pluribus-192.png']
+    shell = ['/librarian/'] + list(dict.fromkeys(re.findall(r'<(?:link|script)[^>]*?(?:href|src)="(/assets/[^"]+\.(?:css|js|svg)(?:\?[^"]*)?)"', out))) + ['/assets/pluribus/wllama.js', '/librarian/app.webmanifest', '/librarian/canon.json?v=' + cv, '/assets/app/pluribus-192.png']
     sw = (ROOT / 'tools' / 'pluribus_sw.js').read_text(encoding='utf-8').replace('__SHELL__', json.dumps(shell)).replace('__DATA__', dv)
     (ROOT / 'librarian' / 'sw.js').write_text(sw.replace('__V__', hashlib.sha256((sw + out).encode()).hexdigest()[:10]), encoding='utf-8')
     (ROOT / 'librarian' / 'index.html').write_text(out, encoding='utf-8')
