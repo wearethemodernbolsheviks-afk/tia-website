@@ -28,7 +28,7 @@ DOORS = [
         ('Map of capital', '/spectre/capital/', 'Who made the profit'), ('What it runs on', '/atlas/infrastructure/', 'Ports, straits, oil and the industries everything waits for'), ('Strikes', '/spectre/strikes/', 'Who stopped work')]),
     ('build', 'Build', '/lab/', 'Planning, machines and futures', [
         ('The plan', '/plan/', 'An economy run on hours: for a country, the whole world, or your own co-op'),
-        ('Futures', '/futures/', 'What planning could build'), ('Lights out', '/lights-out/', 'The stars are going out, one at a time'), ('Swarm', '/swarm/', 'Ring the sun with mirrors, if the council lets you'), ('Build a drone', '/experiments/drone/', 'A camera drone, part by part')]),
+        ('Futures', '/futures/', 'What planning could build'), ('Games', '/lab/#games', 'Lights out, Swarm and the rest'), ('Build a drone', '/experiments/drone/', 'A camera drone, part by part')]),
     ('act', 'Act', '/act/', 'How to do it and stay safe', [
         ('Going to a protest', '/safety/', 'Before, during and after'), ('Digital security', '/safety/digital/', 'Phones, chats, accounts'), ('Study circles', '/circle/', 'A plan for reading together')]),
     ('about', 'About', '/about/', 'Who we are', [
@@ -85,8 +85,12 @@ FRONT = {'talk': 'orbit-sphere', 'read': 'marx-silhouette', 'map': 'lenin-moon',
 
 
 def board():
-    """every page on the site, by section"""
-    return ''.join(f'<section><h2><a href="{u}">{n}</a></h2><ul>' + ''.join(f'<li><a href="{h}">{esc(a)}</a></li>' for a, h, _ in s) + '</ul></section>' for k, n, u, _, s in DOORS)
+    """every page on the site, a card for each section. The pictures are stills of the ones on the front page"""
+    once, out = set(), ''
+    for k, n, u, _, s in DOORS:
+        rows = [(a, h) for a, h, _ in s if a not in once]; once |= {a for a, _ in rows}   # Pluribus is under Apps and doesn't need to be under Read as well
+        out += f'<section data-on="{k}"><img src="/assets/board/{k}.webp" alt="" loading="lazy" decoding="async"><h2><a href="{u}">{n}</a></h2><ul>' + ''.join(f'<li><a href="{h}">{esc(a)}</a></li>' for a, h in rows) + '</ul></section>'
+    return out
 
 
 def header(path, plate=''):
@@ -101,7 +105,7 @@ def header(path, plate=''):
     row = f'<nav class="nt-row" aria-label="Pages in this section">{row}</nav>' if row else ''
     if fam:
         row += f'<nav class="nt-row nt-fam" aria-label="{esc(fam[0])}"><span>{esc(fam[0])}</span>' + ''.join(f'<a href="{u}"{" aria-current=page" if u == fam[3] else ""}>{esc(n)}</a>' for n, u in fam[2]) + '</nav>'
-    return f"""<header class="nt nt-shell" data-pic="{plate}"><div class="nt-bar"><a class="nt-logo" href="/">Technical Invariance Authority</a><nav class="nt-nav" aria-label="Main">{nav}</nav>
+    return f"""<header class="nt nt-shell" data-pic="{plate}"><div class="nt-bar"><a class="nt-logo" href="/" aria-label="Technical Invariance Authority, front page"><i class="nt-mark"></i></a><nav class="nt-nav" aria-label="Main">{nav}</nav>
 <button type="button" class="nt-snd" data-snd aria-pressed="false" aria-label="Music" hidden><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Music</span></button><button type="button" data-find aria-haspopup="dialog">Search</button><button type="button" class="nt-menu" aria-expanded="false" aria-controls="nt-board">All pages</button></div>{row}</header>
 <div class="nt nt-board" id="nt-board" role="dialog" aria-modal="true" aria-label="Every page" hidden><button type="button" class="nt-close">Close</button><div class="nt-cols">{board()}</div>
 <p class="nt-util"><a href="#do-settings" data-settings>Display and language</a><a href="https://technicalinvariance.substack.com" rel="noopener">Newsletter ↗</a><a href="https://www.youtube.com/@Invariance_Tech" rel="noopener">YouTube ↗</a><a href="https://x.com/Invariance_Tech" rel="noopener">X ↗</a></p></div>"""

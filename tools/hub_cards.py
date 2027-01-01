@@ -94,7 +94,7 @@ def page(k, name, line, every=()):
         pic = f'<canvas data-art="{art}"></canvas>' if art else _tia() if cid == 'tia' else sheets()
         li = ''.join(f'<li><a href="{esc(r[1])}"{f' data-pic="{r[3]}"' if len(r) > 3 else ""}>{esc(r[0])}</a>{f" <i>{esc(r[2])}</i>" if r[2] else ""}</li>' for r in (items or SHEETS))
         name_ = f'<a href="{href}">{esc(title)}</a>' if href else esc(title)
-        out.append(f"""<article class="cd cd-{cid}{" two" if cols == 2 else ""}{" alone" if not href else ""}"><div class="cd-top"><span>No. {i + 1:02d}</span><span>{esc(kind)}</span></div>
+        out.append(f"""<article id="{cid}" class="cd cd-{cid}{" two" if cols == 2 else ""}{" alone" if not href else ""}"><div class="cd-top"><span>No. {i + 1:02d}</span><span>{esc(kind)}</span></div>
 <div class="cd-pic" aria-hidden="true">{pic}</div>
 <div class="cd-body"><div class="cd-say"><h2>{name_}</h2><p class="cd-yr">{esc(under)}</p><p class="cd-text">{esc(text)}</p>{_ask() if cid == "pluribus" else ""}</div><ul>{li}</ul><p class="cd-cnt"><b>{esc(n)}</b> · {esc(rest)}</p></div></article>""")
     return f'<div class="cd-index" data-hub="{k}"><header class="cd-head"><h1>{esc(name)}</h1><p>{esc(line)}</p></header><div class="cd-grid">' + chr(10).join(out) + '</div></div>\n<script src="/assets/cards.js?v=__CARDS__" defer></script>'

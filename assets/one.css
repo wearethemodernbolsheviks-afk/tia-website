@@ -122,8 +122,23 @@ html[data-one]:root .nt-bar {
   padding: 0 var(--pad);
 }
 html[data-one]:root .nt-logo {
+  display: block;
   margin-right: auto;
-  font-size: 17px;
+}
+html[data-one]:root .nt-mark {
+  display: block;
+  width: 68px;
+  aspect-ratio: 320 / 264;
+  background: var(--word, #FF1A12);
+  -webkit-mask: url(/assets/mark.webp) center / contain no-repeat;
+  mask: url(/assets/mark.webp) center / contain no-repeat;
+  transition: background .5s, scale .2s;
+}
+html[data-one]:root .nt-logo:hover .nt-mark {
+  scale: 1.08;
+}
+html[data-one]:root .nt-shell[data-on=cards] .nt-mark {
+  background: #FF1A12;
 }
 html[data-one]:root .nt-nav {
   display: contents;
@@ -223,15 +238,11 @@ html[data-one]:root .nt-board:not([hidden]) {
   flex-direction: column;
   padding: 26px var(--pad) 30px;
   overflow: auto;
-  background: #D9161E;
-  color: #120203;
-}
-html[data-one]:root .nt-board:not([hidden]) ::selection {
-  background: #000;
-  color: #FFF;
+  background: #0A0807;
+  color: #F1E7D2;
 }
 html[data-one]:root .nt-board:not([hidden]) :focus-visible {
-  outline-color: #000 !important;
+  outline-color: #FF2D33 !important;
 }
 html[data-one]:root.nt-open {
   overflow: hidden;
@@ -241,7 +252,7 @@ html[data-one]:root .nt-close {
   padding: 0;
   border: 0;
   background: none;
-  color: #120203;
+  color: #F1E7D2;
   font: 400 17px/1 var(--text);
   cursor: pointer;
 }
@@ -251,35 +262,97 @@ html[data-one]:root .nt-close:hover {
 html[data-one]:root .nt-cols {
   flex: 1;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 44px 40px;
-  align-content: center;
-  padding: 26px 0;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 12px;
+  padding: 18px 0 20px;
+}
+html[data-one]:root .nt-cols section {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--ground);
+  color: var(--on);
+  border: 1px solid #3B332C;
+  transition: translate .22s cubic-bezier(.2, .8, .2, 1);
+}
+@media (hover: hover) {
+  html[data-one]:root .nt-cols section:hover {
+    translate: 0 -5px;
+    border-color: #FF2D33;
+  }
+}
+html[data-one]:root .nt-cols img {
+  display: block;
+  flex: 1 1 150px;
+  width: 100%;
+  height: 0;
+  min-height: 150px;
+  max-height: 420px;
+  object-fit: cover;
+}
+html[data-one]:root .nt-cols :is([data-on=read], [data-on=about]) img {
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+html[data-one]:root .nt-cols [data-on=about] img {
+  box-sizing: border-box;
+  padding: 12px 12px 0;
+  object-position: 50% 50%;
 }
 html[data-one]:root .nt-cols h2 {
-  margin: 0 0 12px;
-  font: 400 clamp(26px, 3.1vw, 50px)/1 var(--head) !important;
+  margin: 14px 14px 10px;
+  font: 400 clamp(24px, 2.05vw, 42px)/1 var(--head) !important;
   text-transform: uppercase !important;
 }
 html[data-one]:root .nt-cols a {
-  color: #120203;
+  color: var(--on) !important;
   text-decoration: none;
 }
-html[data-one]:root .nt-cols a:hover {
-  color: #FFF;
+html[data-one]:root .nt-cols h2 a {
+  color: var(--word) !important;
+}
+html[data-one]:root .nt-cols h2 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
 }
 html[data-one]:root .nt-cols ul {
+  position: relative;
+  z-index: 1;
   list-style: none;
-  margin: 0;
-  padding: 0;
+  margin: 0 14px 14px;
+  padding: 8px 0 0;
+  border-top: 1px solid var(--hr);
 }
 html[data-one]:root .nt-cols li {
+  position: relative;
+  max-width: none;
   margin: 0;
-  padding: 0;
-  font: 400 17px/1.75 var(--text);
+  padding: 0 0 0 16px;
+  font: 400 17px/1.25 var(--text);
+}
+html[data-one]:root .nt-cols li a {
+  display: block;
+  padding: 6px 0;
+}
+html[data-one]:root .nt-cols li a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
 }
 html[data-one]:root .nt-cols li::before {
-  display: none !important;
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  left: 0;
+  top: 11px;
+  width: 7px;
+  height: 11px;
+  background: var(--word) !important;
+  clip-path: polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%);
+  transform: none;
 }
 html[data-one]:root .nt-util {
   display: flex;
@@ -289,10 +362,10 @@ html[data-one]:root .nt-util {
   font: 400 15px/1.4 var(--text);
 }
 html[data-one]:root .nt-util a {
-  color: #120203;
+  color: #F1E7D2;
 }
 html[data-one]:root .nt-util a:hover {
-  color: #FFF;
+  color: #FF2D33;
 }
 html[data-one]:root .nt-pic {
   position: absolute !important;
@@ -1187,8 +1260,24 @@ html[data-one]:root .dk-pal-r a:is([aria-selected=true], .on, :hover) > * {
   html[data-one]:root .nt-two {
     columns: 1;
   }
+}
+@media (max-width: 1240px) {
   html[data-one]:root .nt-cols {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-content: start;
+  }
+  html[data-one]:root .nt-cols section:first-child {
+    grid-column: span 2;
+  }
+  html[data-one]:root .nt-cols section:first-child ul {
+    columns: 2;
+  }
+  html[data-one]:root .nt-cols li {
+    break-inside: avoid;
+  }
+  html[data-one]:root .nt-cols img {
+    flex: none;
+    height: 190px;
   }
 }
 @media (max-width: 760px) {
@@ -1198,13 +1287,11 @@ html[data-one]:root .dk-pal-r a:is([aria-selected=true], .on, :hover) > * {
   html[data-one]:root .nt-shell {
     font-size: 15px;
   }
-  html[data-one]:root .nt-logo {
-    font-size: 14px;
-    max-width: 12em;
-    line-height: 1.2;
+  html[data-one]:root .nt-mark {
+    width: 58px;
   }
   html[data-one]:root .nt-bar {
-    gap: 18px;
+    gap: 14px;
   }
   html[data-one]:root .nt-bar button {
     padding: 14px 0;
@@ -1216,20 +1303,31 @@ html[data-one]:root .dk-pal-r a:is([aria-selected=true], .on, :hover) > * {
     gap: 20px;
   }
   html[data-one]:root .nt-cols {
-    align-content: start;
-    gap: 28px 18px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 14px 0;
+  }
+  html[data-one]:root .nt-cols img {
+    height: 120px;
+    min-height: 0;
   }
   html[data-one]:root .nt-cols h2 {
     font-size: 24px !important;
-    margin-bottom: 8px;
+    margin: 11px 10px 7px;
+  }
+  html[data-one]:root .nt-cols ul {
+    margin: 0 10px 8px;
+    padding-top: 4px;
   }
   html[data-one]:root .nt-cols li {
-    font-size: 14.5px;
-    line-height: 1.35;
+    font-size: 15.5px;
+    line-height: 1.25;
   }
   html[data-one]:root .nt-cols li a {
-    display: block;
-    padding: 7px 0;
+    padding: 8px 0;
+  }
+  html[data-one]:root .nt-cols li::before {
+    top: 12px;
   }
   html[data-one]:root .nt-scene {
     padding: calc(var(--bar) + 44px) var(--pad) 26px;
@@ -1612,20 +1710,6 @@ html[data-one]:root.nt-away body:has(.nt-home) .nt-shell {
   inset: 0;
   background: var(--ground);
   opacity: .985;
-}
-html[data-one]:root .nt-board:not([hidden]) {
-  background: #E6DCC6;
-}
-html[data-one]:root .nt-cols a:hover,
-html[data-one]:root .nt-close:hover,
-html[data-one]:root .nt-util a:hover {
-  color: #D3141C;
-}
-html[data-one]:root .nt-cols h2 a {
-  color: #D3141C;
-}
-html[data-one]:root .nt-cols h2 a:hover {
-  color: #17110C;
 }
 html[data-one]:root .nt-rule {
   position: fixed;
