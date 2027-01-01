@@ -187,7 +187,7 @@ def main():
     print(f'{tot / 1e6:.1f} MB written')
     import pluribus_canon
     canon, lost = pluribus_canon.resolve(wlist, chunks)   # the classic questions, answered by sentences found in the texts just now
-    (ROOT / 'librarian' / 'canon.json').write_text(json.dumps(canon, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    (ROOT / 'librarian' / 'canon.json').write_text(json.dumps({'canon': canon, 'quips': pluribus_canon.QUIPS, 'kind': pluribus_canon.KIND, 'plain': pluribus_canon.PLAIN, 'grief': pluribus_canon.GRIEF, 'never': pluribus_canon.NEVER}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     print(f'{sum(len(r) for _, r in canon)} classic answers' + (', not found: ' + '; '.join(lost) if lost else ''))
 
 
