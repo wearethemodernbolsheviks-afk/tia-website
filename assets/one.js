@@ -159,7 +159,14 @@
   function shown(e) { var io = new IntersectionObserver(function (l) { l.forEach(function (x) { if (x.isIntersecting) { $$('h1, h2', x.target).forEach(function (h) { h.classList.add('in'); }); io.unobserve(x.target); } }); }, { rootMargin: '0px 0px -12% 0px' }); e.forEach(function (x) { io.observe(x.parentNode); }); }
 
   /* ---------------------------------------------------------------- home */
+  /* the question on the front page goes along after a #, which a browser never sends to a server */
+  function asker(q) {
+    var i = $('input', q), L = ['why do I hate my job?', 'will AI take my job?', 'why am I always broke?', 'what is freedom?', 'why can’t I afford a house?'], n = 0;
+    q.addEventListener('submit', function (e) { e.preventDefault(); location.href = '/librarian/#ask=' + encodeURIComponent((i.value.trim() || L[n].charAt(0).toUpperCase() + L[n].slice(1)).slice(0, 400)); });
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(function () { if (!document.hidden && !i.value && document.activeElement !== i) { n = (n + 1) % L.length; i.placeholder = 'Ask Pluribus: ' + L[n]; } }, 3600);
+  }
   function home(H) {
+    var aq = $('[data-ask]', H); if (aq) asker(aq);
     var box = $('.nt-pic', H), cv = $('canvas', box), els = $$('.nt-scene', H), shell = $('.nt-shell'), f = new Field(cv);
     var S = [scene('open', 'red-corridor', [.5, .5, 1.2, 1.4], [.5, .5, 1]), scene('talk', 'orbit-sphere', [.71, .47, .98], [.5, .33, .52]), scene('read', '@marx', [.735, .46, .9], [.5, .33, .52]), scene('map', '@globe', [.7, .48, .98], [.5, .33, .5]), scene('analyse', '@rays', [.69, .47, .98], [.5, .33, .5]), scene('build', 'megastructure', [.63, .4, .84, .78], [.5, .3, .5]), scene('act', 'self-made', [.75, .5, 1.02], [.54, .33, .56]), scene('about', '@emblem', [.76, .46, .86], [.5, .33, .5])];
     els.forEach(function (e, i) { e.dataset.door = S[i].door; }); shown($$('h1, h2', H)); ruler(); leave('orbit-sphere');

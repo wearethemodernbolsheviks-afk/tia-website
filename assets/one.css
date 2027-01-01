@@ -1865,6 +1865,84 @@ html[data-one]:root .nt-first .nt-foot p.nt-row .nt-go {
   display: inline-flex;
   align-items: center;
 }
+html[data-one]:root .nt-first > .nt-ask {
+  position: absolute;
+  z-index: 3;
+  top: calc(var(--bar) + 16px);
+  right: var(--pad);
+  display: flex;
+  align-items: center;
+  width: min(400px, 40vw);
+  height: 46px;
+  margin: 0;
+  background: rgba(7, 1, 2, .5);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 233, 228, .7);
+  transition: border-color .25s, background .25s;
+}
+html[data-one]:root .nt-first > .nt-ask label {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin: 0 2px 0 14px;
+  border-radius: 50% !important;
+  background: repeating-linear-gradient(#FF2D33 0 2px, transparent 2px 3px);
+  font-size: 0;
+}
+html[data-one]:root .nt-first > .nt-ask input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 10px;
+  border: 0 !important;
+  background: none !important;
+  color: #FFE9E4 !important;
+  font: 400 16.5px/1 var(--text);
+  outline: 0;
+}
+html[data-one]:root .nt-first > .nt-ask input::placeholder {
+  color: #FFE9E4;
+  opacity: .8;
+}
+html[data-one]:root .nt-first > .nt-ask input:placeholder-shown {
+  text-overflow: ellipsis;
+}
+html[data-one]:root .nt-first > .nt-ask input:focus-visible {
+  outline: 0 !important;
+}
+html[data-one]:root .nt-first > .nt-ask button {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border: 0;
+  background: none;
+  color: #FFE9E4;
+  font: 400 20px/1 var(--text);
+  cursor: pointer;
+  transition: color .2s, translate .2s;
+}
+html[data-one]:root .nt-first > .nt-ask button:hover {
+  color: #FF2D33;
+  translate: 3px 0;
+}
+html[data-one]:root .nt-first > .nt-ask button:focus-visible {
+  outline: 2px solid #FFE9E4;
+  outline-offset: -4px;
+}
+html[data-one]:root .nt-first > .nt-ask:hover,
+html[data-one]:root .nt-first > .nt-ask:focus-within {
+  background: rgba(7, 1, 2, .82);
+  border-color: #FF2D33;
+}
+@media (max-width: 760px) {
+  html[data-one]:root .nt-first > .nt-ask {
+    left: var(--pad);
+    right: calc(var(--pad) + 8px);
+    width: auto;
+    top: calc(var(--bar) + 10px);
+  }
+}
 html[data-one]:root .nt-film::before {
   content: "";
   width: 0;
@@ -2276,5 +2354,3 @@ html[data-one]:root[data-read=paper] body:has(.rd-top) .rd-side :is(.t, small, .
     clip-path: inset(-20% -5% -30% -5%);
   }
 }
-.nt-badge { display: block; margin: 0 0 14px; } .nt-names .nt-badge { display: inline-block; margin: 0 9px 0 0; vertical-align: -5px; }
-.text .tb { overflow-x: auto; margin: 0 0 1.4em; -webkit-overflow-scrolling: touch; } .text .tb table { border-collapse: collapse; font-size: .82em; line-height: 1.4; } .text .tb :is(td, th) { padding: 6px 18px 6px 0; vertical-align: top; text-align: left; font-weight: 400; border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent); min-width: 4.5em; } .text .tb td:first-child, .text .tb th:first-child { min-width: 9em; } .text .tb th { vertical-align: bottom; font-size: .92em; opacity: .75; } .text .tb td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; } .text .tb tr:last-child > * { border-bottom: 1px solid color-mix(in srgb, currentColor 22%, transparent); } .text p.lb { font: inherit; font-size: .9em; letter-spacing: 0; text-transform: none; white-space: pre-line; color: inherit; }

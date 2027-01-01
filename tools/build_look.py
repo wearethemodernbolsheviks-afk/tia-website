@@ -13,6 +13,7 @@ esc = html.escape
 # id, name, first page, what it is, [(page, address, what it is)]
 DOORS = [
     ('talk', 'Apps', '/apps/', 'Things you can use today', [
+        ('Pluribus', '/librarian/', 'Ask it anything. It answers from the texts, and you can argue with it'),
         ('Mass', '/mass/', 'A public board. Votes push a post up or down, and nothing else does'), ('Council rooms', '/rooms/', 'Private and encrypted. The members vote on everything'),
         ('Secret ballot', '/ballot/', 'A vote where nobody can see who voted for what, and anybody can check the count'), ('Sovnet', '/sovnet/', 'Our browser, for computers and Android'), ('Sovnet OS', '/sovnet/os/', 'A whole computer on a USB stick that forgets everything'),
         ('Photo cleaner', '/safety/photos/', 'Strip a picture before posting'), ('Samizdat press', '/press/', 'Print a text as a booklet'), ('Read offline', '/app/', 'Take the archive with you')]),
@@ -73,8 +74,8 @@ def door_of(path):
 
 
 def look_of(path):
-    """the section whose colours a page wears. Capital in motion is in the Capital section and keeps the paper of the books"""
-    return 'read' if path.startswith('/capital/') else door_of(path)
+    """the section whose colours a page wears. Capital in motion and Pluribus are in other sections and keep the paper of the books"""
+    return 'read' if path.startswith(('/capital/', '/librarian/')) else door_of(path)
 
 
 # the picture behind each section: a plate
@@ -187,14 +188,16 @@ def home(f):
             'build': '71 industries, planned in hours of labour.', 'act': 'Free to use, copy and hand on.', 'about': 'An organization for world revolution.'}
     secs = ''.join(f'<section class="nt-scene" id="s-{k}" data-pic="{FRONT[k]}"><ol class="nt-list">' + ''.join(f'<li><a href="{h}"><b>{esc(a)}</b><span>{esc(d)}</span></a></li>' for a, h, d in s) + f'</ol><div class="nt-foot"><h2 {word(n)}><a href="{u}">{n}</a></h2><p>{esc(line[k])}</p></div><p class="nt-cap" aria-hidden="true">{MADE[k]}</p></section>' for k, n, u, _, s in DOORS)
     return f"""<div class="nt nt-home">{picture('red-corridor')}
-<section class="nt-scene nt-first" data-pic="red-corridor"><div class="nt-foot"><h1 {word('World revolution')}>World revolution</h1><p>Read the theory. Look at capital as it is. Organise.</p><p class="nt-row"><a class="nt-go" href="/archive/marx/communist-manifesto/">Start with the Manifesto →</a><a class="nt-go" href="/rooms/">Open a private room →</a><a class="nt-go" href="/mass/">Post something in public →</a><a class="nt-go nt-film" href="/assets/film/what-they-took.mp4" data-film>Watch the film, 1:06</a><button type="button" class="nt-hold" data-hold hidden>Pause</button></p></div></section>
+<section class="nt-scene nt-first" data-pic="red-corridor"><form class="nt-ask" data-ask action="/librarian/" role="search"><label for="nt-askq">Ask Pluribus</label><input id="nt-askq" type="text" maxlength="400" autocomplete="off" enterkeyhint="go" placeholder="Ask Pluribus: why do I hate my job?"><button aria-label="Ask">→</button></form><div class="nt-foot"><h1 {word('World revolution')}>World revolution</h1><p>Read the theory. Look at capital as it is. Organise.</p>
+<p class="nt-row"><a class="nt-go" href="/archive/marx/communist-manifesto/">Start with the Manifesto →</a><a class="nt-go" href="/rooms/">Open a private room →</a><a class="nt-go" href="/mass/">Post something in public →</a><a class="nt-go nt-film" href="/assets/film/what-they-took.mp4" data-film>Watch the film, 1:06</a><button type="button" class="nt-hold" data-hold hidden>Pause</button></p></div></section>
 {secs}</div>"""
 
 
 # ---------------------------------------------------------------- the pages the doors open on
 # a list, one word, and the picture of whatever is under the hand
 HUBS = {
-    'talk': ('Apps', 'Mass is a noticeboard on a busy street and Council rooms is a room with the door shut, so pick the right one. The rest you can use on your own.', [
+    'talk': ('Apps', 'Pluribus is for questions. Mass is a noticeboard on a busy street and Council rooms is a room with the door shut, so pick the right one. The rest you can use on your own.', [
+        ('Pluribus', '/librarian/', 'Ask it anything. It answers in the writers’ own words, links to the paragraph, and you can write back if you don’t agree.', 'On your own device', 'orbit-sketch'),
         ('Mass', '/mass/', 'A public board. Votes move a post up or down, both numbers are there to see, and everything a moderator does is on record.', 'Anybody can read it', 'black-hole'),
         ('Council rooms', '/rooms/', 'Encrypted group chat that nobody owns. The members vote on who comes in and who goes.', 'Only the members can read it', 'orbit-sphere'),
         ('Secret ballot', '/ballot/', 'Hold a vote where nobody can tell who voted for what, not even you, and where anybody can check the count.', 'For a branch, a house or a co-op', 'spiral-lines'),
@@ -223,7 +226,7 @@ HUBS = {
         ('Going to a protest', '/safety/', 'What to bring, what to leave at home, and what to do if somebody is arrested.', 'One sheet', 'red-rider'),
         ('Digital security', '/safety/digital/', 'Phones, chats and accounts, for people who organise.', 'Guide', 'eye-bomb'),
         ('Study circles', '/circle/', 'A reading plan for a group, week by week, with questions.', 'For two or more', 'imagined-meeting'),
-        ('The apps', '/apps/', 'A board, private rooms, a secret ballot and a browser, all free to use, copy and hand on.', 'Seven of them', 'window-neon')]),
+        ('The apps', '/apps/', 'Something to argue with, a public board, private rooms, a secret ballot and a browser, all free to use, copy and hand on.', 'Seven of them', 'window-neon')]),
 }
 HUB_PATH = {'/apps/': 'talk', '/analysis/': 'analyse', '/lab/': 'build', '/act/': 'act'}
 
