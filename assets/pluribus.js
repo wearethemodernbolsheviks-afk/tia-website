@@ -231,7 +231,7 @@
     if (!r.ok) throw new Error('The model on this computer answered with an error, ' + r.status + '. Check its name.'); const rd = r.body.getReader(), dec = new TextDecoder(); let buf = '', out = '';
     try { for (;;) { const x = await rd.read(); if (x.done) break; buf += dec.decode(x.value, { stream: true }); const l = buf.split('\n'); buf = l.pop(); for (const s of l) { const d = s.trim(); if (!d.startsWith('data:') || d.endsWith('[DONE]')) continue; try { const c = JSON.parse(d.slice(5)).choices[0].delta.content; if (c) { out += c; if (onText) onText(out); } } catch (e) {} } } } catch (e) { if (!halt.signal.aborted) throw e; } return out;
   }
-  const bare = (t) => t.replace(/<think>[\s\S]*?(<\/think>|$)/g, '').trim();
+  const bare = (t) => t.replace(/<think>[\s\S]*?(<\/think>|$)/g, '').replace(/\$([A-Za-z(][^$\n]{0,40}?)\$/g, (m, x) => (/\s$/.test(x) ? m : x)).replace(/\s*[[(](?:our )?background[\])]/gi, '').trim();
   async function plan(q) {
     const t = bare(await ask({ task: 'plan', q }, 70));
     return [...new Set(t.split('\n').map((l) => l.replace(/^[\s\d.)*•-]+/, '').replace(/["“”]/g, '').trim()).filter((l) => l && l.split(/\s+/).length <= 8 && words(l).some((w) => !stop.has(w))))].slice(0, 3);
