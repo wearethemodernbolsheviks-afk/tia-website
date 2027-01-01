@@ -304,3 +304,4 @@ html[data-read="paper"] .rd-hits button mark { color: #000000; }
 .rd-gx small a { color: inherit; text-decoration: underline; }
 .rd-nn .rd-auto { display: block; line-height: 1.4; }
 .rd-nn .rd-auto input { margin: 0 6px 0 0; vertical-align: -2px; }
+::target-text { background: #D3141C; color: #F6EFE0; }

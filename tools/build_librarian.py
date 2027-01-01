@@ -13,6 +13,7 @@ small enough to fetch a few shards per question. The browser decompresses with D
 Run after build_archive.py (it needs the reader pages):  python3 tools/build_librarian.py
 """
 import gzip
+import hashlib
 import html
 import json
 import re
@@ -204,15 +205,16 @@ def build_page():
     icon = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600"><rect width="600" height="600" fill="#E6DCC6"/><g transform="translate(300 300) scale(.88) translate(-300 -306)"><g fill="none" stroke="#17110C" stroke-linecap="round">'
             + sun(9, lambda i: 20, r=165).replace('<circle', '</g><circle fill="#D3141C"') + '</g></svg>')
     (ROOT / 'assets' / 'pluribus.svg').write_text(icon, encoding='utf-8')
-    tries = [('answer', 'What did Marx learn from the Paris Commune?'), ('answer', 'Why does the rate of profit fall?'), ('compare', 'What is the state for?'), ('compare', 'Can parliament be used by workers?')]
-    body = f"""<div class="dk-main pl" data-pluribus data-mode="qwen">
+    tries = [('answer', 'Will AI take my job?'), ('answer', 'Why am I always broke?'), ('answer', 'What did Marx learn from the Paris Commune?'), ('compare', 'What is freedom?')]
+    dv = hashlib.sha256(b''.join(x.read_bytes() for x in sorted(OUT.rglob('*')) if x.is_file())).hexdigest()[:10]
+    body = f"""<div class="dk-main pl" data-pluribus data-mode="qwen" data-v="{dv}">
   <section class="dk-hero" id="pl-top">
     <canvas class="pl-art" data-art aria-hidden="true"></canvas>
-    <h1 class="dk-h1"><span class="pl-word">Pluribus</span> <span class="pl-ver">1.1</span></h1>
+    <h1 class="dk-h1"><span class="pl-word">Pluribus</span> <span class="pl-ver">1.2</span></h1>
     <div class="pl-in">
-    <p class="dk-lede">Ask the archive something. Pluribus searches {meta['n']:,} passages from {len(wl)} works, reads the best of them, and answers with a link to every paragraph it used. It runs on your own device, so we never see the question.</p>
+    <p class="dk-lede">Ask the archive something. Pluribus searches {meta['n']:,} passages from {len(wl)} works, reads the best of them, and answers with their own words and a link to every paragraph it used. Reply if you don’t agree. It runs on your own device, so we never see the question, and you can <a href="#pl-take">download it</a> and use it with no connection.</p>
     <form class="pl-ask" data-form>
-      <div class="pl-box"><input data-q type="text" enterkeyhint="search" autocomplete="off" maxlength="400" aria-label="Your question" placeholder="What is surplus value?" required><button type="submit" data-go>Ask</button></div>
+      <div class="pl-box"><input data-q type="text" enterkeyhint="search" autocomplete="off" maxlength="400" aria-label="Your question" placeholder="Why do I hate my job?" required><button type="submit" data-go>Ask</button></div>
       <div class="pl-opts"><label><input type="radio" name="pl-way" value="answer" checked>Answer me</label><label><input type="radio" name="pl-way" value="compare">Compare the writers</label><select data-writer aria-label="Which writer"><option value="">All the writers</option></select><button type="button" class="pl-lk" data-again hidden>Start again</button></div>
       <div class="pl-try">{''.join(f'<button type="button" data-try="{k}">{B.esc(t)}</button>' for k, t in tries)}</div>
       <p data-status role="status"></p><div class="pl-bar"><i data-bar></i></div>
@@ -222,15 +224,19 @@ def build_page():
   </section>
   <p class="pl-cap">Every square is a passage and every tower a writer, oldest on the left. The biggest is the Collected Works of Marx and Engels. Ask something and you’ll see where the answer comes from, or click a square to read it.</p>
   <section data-thread hidden></section>
+  <section class="pl-sec" id="pl-take">
+    <h2>Choose your Pluribus</h2>
+    <div class="pl-levels" data-qwen></div>
+    <div class="pl-take"><button type="button" class="pl-b on" data-take>Download Pluribus</button><p data-told role="status"></p></div><div class="pl-bar"><i data-tbar></i></div>
+    <p class="pl-no" data-nogpu hidden>This browser can’t use the graphics chip. Pocket doesn’t need it. The others will run on the processor instead, and they’ll be slow.</p>
+    <p class="pl-cap">It brings all {meta['n']:,} passages with it. Once it’s on your phone or computer you can ask it things on a plane, or with the internet switched off. <button type="button" class="pl-lk" data-forget>Take the chosen one off this device</button></p>
+  </section>
   <section class="pl-sec">
-    <h2>Which model answers</h2>
+    <h2>Or bring your own</h2>
     <div class="pl-set">
-      <label><input type="radio" name="pl-mode" value="qwen" checked><span><b>One in this browser</b><small>Qwen3, an open model. It’s downloaded once and then runs on this device, on the graphics chip if the browser allows it and on the processor if not.</small></span></label>
-      <label><input type="radio" name="pl-mode" value="local"><span><b>One on this computer</b><small>If you already run Ollama, LM Studio or llamafile, Pluribus can use a bigger and better model.</small></span></label>
-      <label><input type="radio" name="pl-mode" value="search"><span><b>None</b><small>You get the passages and no answer. It’s instant and works anywhere.</small></span></label>
+      <label><input type="radio" name="pl-mode" value="qwen" checked><span><b>Pluribus</b><small>The one you chose above. It’s downloaded once and then runs on this device.</small></span></label>
+      <label><input type="radio" name="pl-mode" value="local"><span><b>A model of your own</b><small>If you already run Ollama, LM Studio or llamafile, Pluribus can search and check for that instead.</small></span></label>
     </div>
-    <p class="pl-no" data-nogpu hidden>This browser can’t use the graphics chip, so the model runs on the processor. It works, but it’s slow, so take the small one. Chrome or Edge on a newer computer is a lot faster.</p>
-    <div class="pl-more q"><div class="pl-set" data-qwen></div><button type="button" class="pl-lk" data-forget>Take the chosen size off this device</button></div>
     <div class="pl-more l"><div class="pl-set"><label class="t">Address<input data-base value="http://localhost:11434" spellcheck="false"></label><label class="t">Model<input data-model value="qwen3:8b" spellcheck="false"></label></div>
       <details><summary>How to set it up</summary><div class="pl-notes">
         <p>Ollama: install it from ollama.com and run <code>ollama pull qwen3:8b</code>. Then start it with <code>OLLAMA_ORIGINS=<span data-origin>https://invariancetech.info</span> ollama serve</code>, which lets this site talk to it. The address above is already right.</p>
@@ -239,19 +245,28 @@ def build_page():
   </section>
   <section class="pl-sec pl-notes">
     <h2>Before you trust it</h2>
-    <p>Pluribus is an ordinary open model, Qwen3, with our search in front of it and a check behind it. We haven’t trained it on the archive. A trained model would write more like Marx and remember him badly, and then you’d get sentences he never wrote. This one has to look things up.</p>
+    <p>Pluribus Pocket doesn’t write anything. It looks through the archive for the sentences that come closest to your question and shows them to you as they stand. One sentence on its own can be a writer repeating what an opponent said, so follow the link and read around it. The other three write an answer as well, and for that they have an open model called Qwen3 inside, with our search in front of it and a check behind it. Desk has the 1.7B size, Workshop 4B and Institute 8B. Alibaba made them and gives them away under the Apache 2.0 licence, and we use them unchanged. We haven’t trained it on the archive. A trained model would write more like Marx and remember him badly, and then you’d get sentences he never wrote. This one has to look things up.</p>
     <p>When it quotes somebody, the page looks for those words in what it read. If they’re there, they’re underlined in red. If they aren’t, they’re struck out. The check can’t tell whether a real quotation is being used to say something the writer didn’t mean, so follow the number and read the paragraph.</p>
     <p>The model comes to you through our own address, so our server can see that somebody downloaded it. If that doesn’t work, the page asks Hugging Face, where the file is kept. The question and the answer stay on your device.</p>
-    <p>Small models misread things. A bigger size makes fewer mistakes.</p>
+    <p>The ones that write can misread a passage. The bigger ones do it less.</p>
     <p>The Collected Works volumes hold Marx, Engels and their editors’ footnotes, and the search can’t always tell a footnote from the text. If a line sounds like a history book, it probably is one, so look at the page.</p>
-    <p>Qwen is made by Alibaba and repeats the Chinese government’s line on some history. Holding it to the passages helps. If that bothers you, run a different model on your own computer.</p>
+    <p>Qwen repeats the Chinese government’s line on some history. Holding it to the passages helps. If that bothers you, bring a different model of your own.</p>
     <p>The search covers the English texts. The German Werke aren’t in it yet.</p>
   </section>
 </div>
 <script src="/assets/pluribus.js?v={v('assets/pluribus.js')}" defer></script>"""
-    out = B.page('Pluribus 1.1 · Technical Invariance Authority', 'Ask the archive a question. Pluribus reads the passages that fit, links to every paragraph it used, and strikes out any quotation that isn’t in the text.',
+    out = B.page('Pluribus 1.2 · Technical Invariance Authority', 'Ask the archive a question. Pluribus reads the passages that fit, links to every paragraph it used, and strikes out any quotation that isn’t in the text.',
                  '/librarian/', body, script=False, active='Archive', head=f'<link rel="icon" type="image/svg+xml" href="/assets/pluribus.svg?v={v("assets/pluribus.svg")}"><link rel="stylesheet" href="/assets/pluribus.css?v={v("assets/pluribus.css")}">')
     out = re.sub(r'<link rel="icon"(?![^>]*pluribus)[^>]*>', '', out)
+    # on this page the thing to install is Pluribus, not the whole site
+    out = out.replace('href="/manifest.webmanifest"', 'href="/librarian/app.webmanifest"').replace('name="apple-mobile-web-app-title" content="TIA"', 'name="apple-mobile-web-app-title" content="Pluribus"')
+    out = re.sub(r'<link rel="apple-touch-icon"[^>]*>', '<link rel="apple-touch-icon" href="/assets/app/pluribus-180.png">', out)
+    (ROOT / 'librarian' / 'app.webmanifest').write_text(json.dumps({'name': 'Pluribus', 'short_name': 'Pluribus', 'id': '/librarian/', 'start_url': '/librarian/?source=app', 'scope': '/librarian/',
+        'description': f"Ask the archive a question. {meta['n']:,} passages from {len(wl)} works, and it runs on your own device.", 'display': 'standalone', 'background_color': '#E6DCC6', 'theme_color': '#000000', 'lang': 'en', 'categories': ['books', 'education'],
+        'icons': [{'src': f'/assets/app/pluribus-{n}.png', 'sizes': f'{n}x{n}', 'type': 'image/png', 'purpose': u} for n, u in ((192, 'any'), (512, 'any'), (512, 'maskable'))]}, ensure_ascii=False, indent=1), encoding='utf-8')
+    shell = ['/librarian/'] + list(dict.fromkeys(re.findall(r'<(?:link|script)[^>]*?(?:href|src)="(/assets/[^"]+\.(?:css|js|svg)(?:\?[^"]*)?)"', out))) + ['/assets/pluribus/wllama.js', '/librarian/app.webmanifest', '/assets/app/pluribus-192.png']
+    sw = (ROOT / 'tools' / 'pluribus_sw.js').read_text(encoding='utf-8').replace('__SHELL__', json.dumps(shell)).replace('__DATA__', dv)
+    (ROOT / 'librarian' / 'sw.js').write_text(sw.replace('__V__', hashlib.sha256((sw + out).encode()).hexdigest()[:10]), encoding='utf-8')
     (ROOT / 'librarian' / 'index.html').write_text(out, encoding='utf-8')
     B.redirect_stub('/pluribus/', '/librarian/', 'Pluribus', True)
 

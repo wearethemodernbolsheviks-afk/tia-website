@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pluribus 1.1 · Technical Invariance Authority</title>
+<title>Pluribus 1.2 · Technical Invariance Authority</title>
 <meta name="description" content="Ask the archive a question. Pluribus reads the passages that fit, links to every paragraph it used, and strikes out any quotation that isn’t in the text.">
 <link rel="canonical" href="https://invariancetech.info/librarian/">
 <link rel="preload" as="image" href="/assets/plates/graded/orbit-sketch.webp" fetchpriority="high">
@@ -11,16 +11,16 @@
 <script>try{var m=document.cookie.match(/(?:^|; )tia-ui=([^;]*)/),u=JSON.parse(localStorage.getItem('tia-ui')||(m?decodeURIComponent(m[1]):'{}')),qt=new URLSearchParams(location.search).get('theme');var ok=/^(one|contrast)$/;if(qt&&ok.test(qt)){u.theme=qt;localStorage.setItem('tia-ui',JSON.stringify(u))}var t=u.theme==='contrast'?'contrast':'one';if(t==='one'){document.documentElement.setAttribute('data-one','');t='palantir';if(!/tia-read/.test(Object.keys(localStorage).join()))document.documentElement.setAttribute('data-read','paper')}document.documentElement.setAttribute('data-theme',t);if(u.font==='plain')document.documentElement.setAttribute('data-font','plain')}catch(e){}try{var qx=new URLSearchParams(location.search).get('plx');if(qx==='1'){localStorage.setItem('tia-plx','1');localStorage.setItem('tia-plx-seen','1')}else if(qx==='0')localStorage.setItem('tia-plx','0');if(localStorage.getItem('tia-plx')!=='0')document.documentElement.setAttribute('data-plx','');var ck=sessionStorage.getItem('tia-cut');if(ck&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.removeItem('tia-cut');var cj=JSON.parse(ck);document.documentElement.setAttribute('data-cut','');document.documentElement.style.setProperty('--cut','url('+cj.u+')');document.documentElement.style.setProperty('--cut-l',JSON.stringify(cj.l||''))}}catch(e){}</script>
 
 
-<link rel="apple-touch-icon" href="/assets/favicon_180.png?v=3">
-<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/pluribus-180.png">
+<link rel="manifest" href="/librarian/app.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="TIA Archive: new texts" href="/feed.xml">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="TIA">
+<meta name="apple-mobile-web-app-title" content="Pluribus">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Technical Invariance Authority">
-<meta property="og:title" content="Pluribus 1.1 · Technical Invariance Authority">
+<meta property="og:title" content="Pluribus 1.2 · Technical Invariance Authority">
 <meta property="og:description" content="Ask the archive a question. Pluribus reads the passages that fit, links to every paragraph it used, and strikes out any quotation that isn’t in the text.">
 <meta property="og:url" content="https://invariancetech.info/librarian/">
 <meta property="og:image" content="https://invariancetech.info/assets/og_tia_v2.png">
@@ -33,7 +33,7 @@
 <link rel="stylesheet" href="/assets/deco.css?v=2fd9b7ca">
 <link rel="stylesheet" href="/assets/study.css?v=9c338dee">
 <link rel="stylesheet" href="/assets/plx.css?v=a0f1bbc5">
-<link rel="icon" type="image/svg+xml" href="/assets/pluribus.svg?v=ebe17f9c"><link rel="stylesheet" href="/assets/pluribus.css?v=48ba1b73"><style>html:not([data-one]) .nt{display:none!important}</style>
+<link rel="icon" type="image/svg+xml" href="/assets/pluribus.svg?v=ebe17f9c"><link rel="stylesheet" href="/assets/pluribus.css?v=710c26cd"><style>html:not([data-one]) .nt{display:none!important}</style>
 <script>if(document.documentElement.hasAttribute('data-one'))document.write('<link rel="stylesheet" href="/assets/one.css?v=38d81dd2">')</script>
 </head>
 <body data-door="read">
@@ -58,16 +58,16 @@
   <p class="dk-pal-f"><span>↑ ↓ to move · Enter to open</span><a data-full href="/archive/">Search inside the full texts →</a></p>
 </div></div>
 <main id="main">
-<div class="dk-main pl" data-pluribus data-mode="qwen">
+<div class="dk-main pl" data-pluribus data-mode="qwen" data-v="871a3c8c6a">
   <section class="dk-hero" id="pl-top"><i class="s-plx" aria-hidden="true" style="background-image:url(/assets/plates/graded/orbit-sketch.webp)" title="Plate 45: Orbits, sketched"><b>PL. 45 · Orbits, sketched</b></i>
     <canvas class="pl-art" data-art aria-hidden="true"></canvas>
-    <h1 class="dk-h1"><span class="pl-word">Pluribus</span> <span class="pl-ver">1.1</span></h1>
+    <h1 class="dk-h1"><span class="pl-word">Pluribus</span> <span class="pl-ver">1.2</span></h1>
     <div class="pl-in">
-    <p class="dk-lede">Ask the archive something. Pluribus searches 146,659 passages from 408 works, reads the best of them, and answers with a link to every paragraph it used. It runs on your own device, so we never see the question.</p>
+    <p class="dk-lede">Ask the archive something. Pluribus searches 146,659 passages from 408 works, reads the best of them, and answers with their own words and a link to every paragraph it used. Reply if you don’t agree. It runs on your own device, so we never see the question, and you can <a href="#pl-take">download it</a> and use it with no connection.</p>
     <form class="pl-ask" data-form>
-      <div class="pl-box"><input data-q type="text" enterkeyhint="search" autocomplete="off" maxlength="400" aria-label="Your question" placeholder="What is surplus value?" required><button type="submit" data-go>Ask</button></div>
+      <div class="pl-box"><input data-q type="text" enterkeyhint="search" autocomplete="off" maxlength="400" aria-label="Your question" placeholder="Why do I hate my job?" required><button type="submit" data-go>Ask</button></div>
       <div class="pl-opts"><label><input type="radio" name="pl-way" value="answer" checked>Answer me</label><label><input type="radio" name="pl-way" value="compare">Compare the writers</label><select data-writer aria-label="Which writer"><option value="">All the writers</option></select><button type="button" class="pl-lk" data-again hidden>Start again</button></div>
-      <div class="pl-try"><button type="button" data-try="answer">What did Marx learn from the Paris Commune?</button><button type="button" data-try="answer">Why does the rate of profit fall?</button><button type="button" data-try="compare">What is the state for?</button><button type="button" data-try="compare">Can parliament be used by workers?</button></div>
+      <div class="pl-try"><button type="button" data-try="answer">Will AI take my job?</button><button type="button" data-try="answer">Why am I always broke?</button><button type="button" data-try="answer">What did Marx learn from the Paris Commune?</button><button type="button" data-try="compare">What is freedom?</button></div>
       <p data-status role="status"></p><div class="pl-bar"><i data-bar></i></div>
     </form>
     </div>
@@ -75,15 +75,19 @@
   </section>
   <p class="pl-cap">Every square is a passage and every tower a writer, oldest on the left. The biggest is the Collected Works of Marx and Engels. Ask something and you’ll see where the answer comes from, or click a square to read it.</p>
   <section data-thread hidden></section>
+  <section class="pl-sec" id="pl-take">
+    <h2>Choose your Pluribus</h2>
+    <div class="pl-levels" data-qwen></div>
+    <div class="pl-take"><button type="button" class="pl-b on" data-take>Download Pluribus</button><p data-told role="status"></p></div><div class="pl-bar"><i data-tbar></i></div>
+    <p class="pl-no" data-nogpu hidden>This browser can’t use the graphics chip. Pocket doesn’t need it. The others will run on the processor instead, and they’ll be slow.</p>
+    <p class="pl-cap">It brings all 146,659 passages with it. Once it’s on your phone or computer you can ask it things on a plane, or with the internet switched off. <button type="button" class="pl-lk" data-forget>Take the chosen one off this device</button></p>
+  </section>
   <section class="pl-sec">
-    <h2>Which model answers</h2>
+    <h2>Or bring your own</h2>
     <div class="pl-set">
-      <label><input type="radio" name="pl-mode" value="qwen" checked><span><b>One in this browser</b><small>Qwen3, an open model. It’s downloaded once and then runs on this device, on the graphics chip if the browser allows it and on the processor if not.</small></span></label>
-      <label><input type="radio" name="pl-mode" value="local"><span><b>One on this computer</b><small>If you already run Ollama, LM Studio or llamafile, Pluribus can use a bigger and better model.</small></span></label>
-      <label><input type="radio" name="pl-mode" value="search"><span><b>None</b><small>You get the passages and no answer. It’s instant and works anywhere.</small></span></label>
+      <label><input type="radio" name="pl-mode" value="qwen" checked><span><b>Pluribus</b><small>The one you chose above. It’s downloaded once and then runs on this device.</small></span></label>
+      <label><input type="radio" name="pl-mode" value="local"><span><b>A model of your own</b><small>If you already run Ollama, LM Studio or llamafile, Pluribus can search and check for that instead.</small></span></label>
     </div>
-    <p class="pl-no" data-nogpu hidden>This browser can’t use the graphics chip, so the model runs on the processor. It works, but it’s slow, so take the small one. Chrome or Edge on a newer computer is a lot faster.</p>
-    <div class="pl-more q"><div class="pl-set" data-qwen></div><button type="button" class="pl-lk" data-forget>Take the chosen size off this device</button></div>
     <div class="pl-more l"><div class="pl-set"><label class="t">Address<input data-base value="http://localhost:11434" spellcheck="false"></label><label class="t">Model<input data-model value="qwen3:8b" spellcheck="false"></label></div>
       <details><summary>How to set it up</summary><div class="pl-notes">
         <p>Ollama: install it from ollama.com and run <code>ollama pull qwen3:8b</code>. Then start it with <code>OLLAMA_ORIGINS=<span data-origin>https://invariancetech.info</span> ollama serve</code>, which lets this site talk to it. The address above is already right.</p>
@@ -92,16 +96,16 @@
   </section>
   <section class="pl-sec pl-notes">
     <h2>Before you trust it</h2>
-    <p>Pluribus is an ordinary open model, Qwen3, with our search in front of it and a check behind it. We haven’t trained it on the archive. A trained model would write more like Marx and remember him badly, and then you’d get sentences he never wrote. This one has to look things up.</p>
+    <p>Pluribus Pocket doesn’t write anything. It looks through the archive for the sentences that come closest to your question and shows them to you as they stand. One sentence on its own can be a writer repeating what an opponent said, so follow the link and read around it. The other three write an answer as well, and for that they have an open model called Qwen3 inside, with our search in front of it and a check behind it. Desk has the 1.7B size, Workshop 4B and Institute 8B. Alibaba made them and gives them away under the Apache 2.0 licence, and we use them unchanged. We haven’t trained it on the archive. A trained model would write more like Marx and remember him badly, and then you’d get sentences he never wrote. This one has to look things up.</p>
     <p>When it quotes somebody, the page looks for those words in what it read. If they’re there, they’re underlined in red. If they aren’t, they’re struck out. The check can’t tell whether a real quotation is being used to say something the writer didn’t mean, so follow the number and read the paragraph.</p>
     <p>The model comes to you through our own address, so our server can see that somebody downloaded it. If that doesn’t work, the page asks Hugging Face, where the file is kept. The question and the answer stay on your device.</p>
-    <p>Small models misread things. A bigger size makes fewer mistakes.</p>
+    <p>The ones that write can misread a passage. The bigger ones do it less.</p>
     <p>The Collected Works volumes hold Marx, Engels and their editors’ footnotes, and the search can’t always tell a footnote from the text. If a line sounds like a history book, it probably is one, so look at the page.</p>
-    <p>Qwen is made by Alibaba and repeats the Chinese government’s line on some history. Holding it to the passages helps. If that bothers you, run a different model on your own computer.</p>
+    <p>Qwen repeats the Chinese government’s line on some history. Holding it to the passages helps. If that bothers you, bring a different model of your own.</p>
     <p>The search covers the English texts. The German Werke aren’t in it yet.</p>
   </section>
 </div>
-<script src="/assets/pluribus.js?v=92c5df15" defer></script>
+<script src="/assets/pluribus.js?v=338fc19c" defer></script>
 </main>
 <aside class="tia-follow" aria-label="Follow TIA"><div class="tia-follow-in"><p class="tia-follow-k">Follow TIA</p>
   <p class="tia-follow-t">New texts, models, maps and films, every week.</p>
