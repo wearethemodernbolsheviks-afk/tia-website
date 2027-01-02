@@ -144,6 +144,8 @@
   document.addEventListener('click', function (e) {
     var cp = e.target.closest('[data-copy]');
     if (cp) { var src = document.querySelector(cp.getAttribute('data-copy')); if (src && navigator.clipboard) navigator.clipboard.writeText(src.value || src.textContent).then(function () { var o = cp.textContent; cp.textContent = 'Copied'; setTimeout(function () { cp.textContent = o; }, 1800); }); return; }
+    var w = e.target.closest('[data-wrong]');   // a mistake: the board opens with the page already filled in. It's public, and says so there
+    if (w) { try { var had = JSON.parse(localStorage.getItem('mass-draft') || 'null'); if (!had || !(had.t || had.b)) localStorage.setItem('mass-draft', JSON.stringify({ t: ('Mistake on: ' + document.title.split(' · ')[0]).slice(0, 160), b: 'What it says:\n\nWhat it should say, and where that’s from:\n', l: location.href.split('#ask=')[0], k: '' })); } catch (x) {} return; }
     var s = e.target.closest('[data-settings]');
     if (s) { e.preventDefault(); open(); return; }
     var a = e.target.closest('a[href^="#do-"]');

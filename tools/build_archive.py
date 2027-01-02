@@ -4916,7 +4916,7 @@ THEORY = {
 }
 ANALYSIS = [
     ('Who owns, and where it breaks', 'Ownership, and the weak points in production.', '#F2C14E', [
-        ('/spectre/capital/', 'capital', '$', '#F2C14E', 'The map of capital', 'The 500 biggest US companies and what they earned in their last year. Ten of them took more than a third of the profit.', 'Map · S&P 500'),
+        ('/spectre/capital/', 'capital', '$', '#F2C14E', 'The map of capital', '500 of the biggest US companies and what they earned in their last year. Ten of them took more than a third of the profit.', 'Map · S&P 500'),
         ('/spectre/chokepoints/', 'chokepoints', 'X', '#FF4FA3', 'Chokepoints', 'If one industry in one country stopped for a week, how much output would be lost down the line, and where? Worked out for 44 economies.', 'Model · 44 economies')]),
     ('The class struggle', 'Strikes, and what they cost.', '#FF2A2A', [
         ('/spectre/strikes/', 'strikes', '!', '#FF2A2A', 'Strike', 'Everybody who walked out, from 1969 to now: a dot for every 10,000 people, on a map you can play. And how long your own strike fund would last.', 'Map · 127 countries')]),
@@ -5024,7 +5024,7 @@ def add_theory_boxes():
 
 def build_act():
     """Act and Talk: the tools, and the places to talk, each on one page. Invariance draws its own version from build_look.HUBS; high contrast gets this list."""
-    for k, title, desc in [('act', 'Act', 'Free tools for people who organise: a protest sheet, a security guide, a photo cleaner and booklets to print.'),
+    for k, title, desc in [('act', 'Join', 'Read with others, talk in public or in private, and know what to do before you go to a protest.'),
                            ('talk', 'Apps', 'Free apps: the whole site on your phone; Pluribus, which answers from the texts; Mass, a public board; Council rooms, encrypted group chat; Sovnet, a private browser; and Samizdat, to print and pass things on.'),
                            ('samizdat', 'Samizdat', 'Print a text as a booklet, take the place and the faces out of a photo, pass a book from phone to phone with no internet, or carry the whole archive.')]:
         _hub_page(k, title, desc, 'apps' if k == 'talk' else k)

@@ -126,7 +126,7 @@ def build_spectre_pages(page, dm, ABOUT_CSS, _v, layers):
       <div><b style="color: #F2C14E">The lines</b><p>Gold is influence, red is a polemic, teal is a partnership. Blue lines tie people to places and states. Thin grey lines are texts and who wrote them.</p></div>
       <div><b style="color: #B48CFF">The archive talks back</b><p>Open any file and ask what the archive says about it. Spectre searches every paragraph by meaning and brings back the closest passages, with a link straight to the page.</p></div>
       <div><b style="color: #FF6B3D">Connect the dots</b><p>Pin two files to your board and Spectre finds the shortest chain between them. It skips the big hubs, so you get a real path and not just "both used the word capital".</p></div>
-      <div><b style="color: #4DA3FF">Capital is in here too</b><p>The 500 biggest US companies, their sectors and headquarters, are wired into the same graph. See <a href="/spectre/capital/">the map of capital</a>.</p></div>
+      <div><b style="color: #4DA3FF">Capital is in here too</b><p>500 of the biggest US companies, their sectors and headquarters, are wired into the same graph. See <a href="/spectre/capital/">the map of capital</a>.</p></div>
       <div><b style="color: #FF2A2A">And the picket lines</b><p>The big US strikes of 2020 to 2023 and the unions that led them, tied to the companies they struck. More in <a href="/spectre/strikes/">the class struggle monitor</a>.</p></div>
       <div><b style="color: #FF4FA3">And the pressure points</b><p>Forty-four economies and their 120 biggest <a href="/spectre/chokepoints/">chokepoints</a>, linked to the countries that would feel a stoppage first.</p></div>
     </div>
@@ -300,7 +300,7 @@ def build_capital_page(page, dm, ABOUT_CSS, _v, stats):
     <p class="sp-n">No private individuals. Directors and executives, when they arrive, appear only in their public corporate roles.</p>
   </div>
 </div>"""
-    out = page('The map of capital · Spectre · TIA', 'The 500 biggest US companies, what they earned, and how much of the profit ends up with a handful of them.',
+    out = page('The map of capital · Spectre · TIA', '500 of the biggest US companies, what they earned, and how much of the profit ends up with a handful of them.',
                '/spectre/capital/files/', body, css=ABOUT_CSS + SP_CSS + CAP_CSS, script=False, active='Analysis', scripts=_script(_v))
     d = ROOT / 'spectre' / 'capital' / 'files'; d.mkdir(parents=True, exist_ok=True)
     (d / 'index.html').write_text(out, encoding='utf-8')

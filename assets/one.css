@@ -441,7 +441,7 @@ html[data-one]:root .nt-pic img.face {
   object-position: 100% 100%;
 }
 html[data-one]:root main > .nt-hub ~ *,
-html[data-one]:root body:has(.nt-home) main > :not(.nt-home) {
+html[data-one]:root body:has(.nt-home) main > :not(.nt-home, .nt-wall, link, script) {
   display: none !important;
 }
 html[data-one]:root main:has(> .nt) {
@@ -1605,6 +1605,14 @@ html[data-one]:root [data-on=read] {
   --word: #D3141C;
   --hr: rgba(23,17,12,.34);
 }
+html[data-one]:root [data-door=ask],
+html[data-one]:root [data-on=ask] {
+  --ground: #A9C4CF;
+  --on: #08151C;
+  --on2: #20353F;
+  --word: #08151C;
+  --hr: rgba(8,21,28,.36);
+}
 html[data-one]:root [data-door=map],
 html[data-one]:root [data-on=map] {
   --ground: #040607;
@@ -1733,6 +1741,7 @@ html[data-one]:root .nt-rule i {
 }
 html[data-one]:root[data-on=read] .nt-rule,
 html[data-one]:root[data-on=talk] .nt-rule,
+html[data-one]:root[data-on=ask] .nt-rule,
 html[data-one]:root[data-on=about] .nt-rule {
   color: #17110C;
 }
@@ -2058,6 +2067,113 @@ html[data-one]:root :is(#s-read, #s-about) .nt-foot h2,
 html[data-one]:root .nt-read h1 {
   mix-blend-mode: multiply;
 }
+html[data-one]:root .nt-five {
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+  padding: 10px var(--pad) 60px;
+  scroll-margin-top: 90px;
+}
+html[data-one]:root .nt-five h2 {
+  margin: 0 0 22px !important;
+  font: 400 clamp(30px, 3.4vw, 62px)/1 var(--head) !important;
+  text-transform: uppercase !important;
+  color: #D3141C !important;
+}
+html[data-one]:root .nt-five ol {
+  display: flex;
+  gap: clamp(12px, 1.5vw, 28px);
+  width: min(1060px, 64%);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+html[data-one]:root .nt-five li {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+}
+html[data-one]:root .nt-five li::before {
+  display: none !important;
+}
+html[data-one]:root .nt-five a {
+  display: block;
+  color: #17110C !important;
+  text-decoration: none;
+}
+html[data-one]:root .nt-five img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 0 12px;
+  box-shadow: 0 16px 26px -12px rgba(60, 30, 0, .6);
+  transition: translate .25s cubic-bezier(.2, .8, .2, 1);
+}
+html[data-one]:root .nt-five a:hover img {
+  translate: 0 -8px;
+}
+html[data-one]:root .nt-five b {
+  display: block;
+  font: 400 clamp(16px, 1.15vw, 19px)/1.2 var(--text);
+}
+html[data-one]:root .nt-five a:hover b {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+html[data-one]:root .nt-five span {
+  display: block;
+  margin-top: 5px;
+  font: 400 16px/1.3 var(--text);
+  color: #4A3F31;
+}
+html[data-one]:root #s-join {
+  padding-bottom: 270px;
+}
+html[data-one]:root .nt-big {
+  position: relative;
+  display: flex;
+  width: min(820px, 100%);
+  margin: 0 0 30px;
+  border-bottom: 6px solid #08151C;
+}
+html[data-one]:root .nt-big input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  height: 92px;
+  margin: 0;
+  padding: 0 12px 0 0;
+  border: 0 !important;
+  background: none !important;
+  color: #08151C !important;
+  font: 400 clamp(23px, 2.9vw, 46px)/1.1 var(--text) !important;
+  outline: 0 !important;
+}
+html[data-one]:root .nt-big input::placeholder {
+  color: #20353F;
+  opacity: 1;
+}
+html[data-one]:root .nt-big button {
+  flex: none;
+  height: 92px;
+  min-width: 130px;
+  padding: 0 34px 0 44px;
+  border: 0;
+  background: #08151C;
+  color: #F2F7F9;
+  font: 400 27px/1 var(--text);
+  cursor: pointer;
+  clip-path: polygon(24px 0, 100% 0, 100% 100%, 0 100%);
+}
+html[data-one]:root .nt-big button:hover {
+  background: #D3141C;
+}
+html[data-one]:root .nt-big:focus-within {
+  border-color: #D3141C;
+}
 html[data-one]:root .nt-hub > .nt-pic {
   height: 100%;
   min-height: 0;
@@ -2374,17 +2490,52 @@ html[data-one]:root[data-read=paper] body:has(.rd-top) .rd-side :is(.t, small, .
     padding-right: var(--pad);
     background: var(--ground);
   }
-  html[data-one]:root .nt-home #s-about {
+  html[data-one]:root .nt-five {
+    background: var(--ground);
+  }
+  html[data-one]:root .nt-five ol {
+    width: auto;
+    margin: 0 calc(var(--pad) * -1);
+    padding: 0 var(--pad) 10px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+  html[data-one]:root .nt-five li {
+    flex: 0 0 44vw;
+    scroll-snap-align: center;
+  }
+  html[data-one]:root .nt-big {
+    background: var(--ground);
+  }
+  html[data-one]:root .nt-big input,
+  html[data-one]:root .nt-big button {
+    height: 66px;
+  }
+  html[data-one]:root .nt-big button {
+    min-width: 86px;
+    padding: 0 18px 0 28px;
+    font-size: 20px;
+  }
+  html[data-one]:root .nt-home #s-ask .nt-big {
+    width: auto;
+    margin: 50svh calc(var(--pad) * -1) 0;
+    padding: 0 0 0 var(--pad);
+  }
+  html[data-one]:root .nt-home #s-ask .nt-list {
+    margin-top: 0;
+    padding-top: 18px;
+  }
+  html[data-one]:root .nt-home #s-join {
     display: flex;
     flex-direction: column;
-    padding-bottom: 0;
+    padding-bottom: 210px;
     min-height: 100svh;
   }
-  html[data-one]:root .nt-home #s-about .nt-foot {
+  html[data-one]:root .nt-home #s-join .nt-foot {
     flex: 1;
     position: relative;
   }
-  html[data-one]:root .nt-home #s-about .nt-foot::after {
+  html[data-one]:root .nt-home #s-join .nt-foot::after {
     content: "";
     position: absolute;
     left: 0;

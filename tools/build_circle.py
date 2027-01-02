@@ -48,7 +48,7 @@ TRACKS = [
             ('Imperialism, the Highest Stage of Capitalism', '/archive/lenin/imperialism-the-highest-stage-of-capitalism/', None, 'Chapters 1, 3, 4 and 7.',
              ['What does Lenin mean by finance capital, and how does it differ from capital in Marx’s time?',
               'Why does the export of capital matter more to him than the export of goods?',
-              'Look at the list of the five features in chapter 7. Which would you keep for today’s world, and what would you add?'], ('/spectre/capital/', 'The map of capital: the 500 biggest US companies')),
+              'Look at the list of the five features in chapter 7. Which would you keep for today’s world, and what would you add?'], ('/spectre/capital/', 'The map of capital: 500 of the biggest US companies')),
             ('The Crisis in the German Social-Democracy', '/archive/luxemburg/junius-pamphlet/', None, 'Chapters 1, 2 and 8.',
              ['Luxemburg wrote this in prison in 1915. What does she accuse the leaders of the German party of?',
               'What does she mean by the choice between socialism and barbarism?',

@@ -29,12 +29,35 @@ DOORS = [
     ('build', 'Build', '/lab/', 'Planning, machines and futures', [
         ('The plan', '/plan/', 'An economy run on hours: for a country, the whole world, or your own co-op'),
         ('Futures', '/futures/', 'What planning could build'), ('Games', '/lab/#games', 'Lights out, Swarm and the rest'), ('Build a drone', '/experiments/drone/', 'A camera drone, part by part')]),
-    ('act', 'Act', '/act/', 'How to do it and stay safe', [
-        ('Going to a protest', '/safety/', 'Before, during and after'), ('Digital security', '/safety/digital/', 'Phones, chats, accounts'), ('Study circles', '/circle/', 'A plan for reading together')]),
+    ('act', 'Join', '/act/', 'Read with others, and stay safe', [
+        ('Study circles', '/circle/', 'A plan for reading together'), ('Going to a protest', '/safety/', 'Before, during and after'), ('Digital security', '/safety/digital/', 'Phones, chats, accounts')]),
     ('about', 'About', '/about/', 'Who we are', [
         ('About', '/about/', 'Who we are and what we want'), ('Writing', '/dispatches/', 'Essays on the crisis and the war'), ('Films', '/dispatches/#video', 'Our videos'), ('Plates', '/plates/', 'The pictures on this site')]),
 ]
 MORE = {'/manifesto/': 'read', '/sovnet/os/': 'talk', '/plan/world/': 'build', '/carry/': 'talk', '/press/': 'talk', '/samizdat/': 'talk', '/app/': 'talk', '/lights-out/': 'build', '/technate/': 'build', '/night-shift/': 'map', '/watching/': 'map', '/swarm/': 'build', '/spectre/': 'analyse', '/experiments/': 'build', '/models/': 'analyse', '/safety/': 'act', '/safety/photos/': 'talk', '/rooms/': 'talk', '/apps/': 'talk', '/mass/': 'talk', '/ballot/': 'talk', '/circle/': 'act', '/sovnet/': 'talk', '/archive/': 'read', '/share/': 'talk', '/tendencies/': 'read', '/uprisings/': 'map', '/atlas/narrows/': 'analyse', '/capital/': 'analyse'}
+
+# The bar at the top has four words, and a row of pages under each. DOORS above is finer: it gives a page its colours, and All pages its seven cards.
+MENU = [
+    ('read', 'Read', '/archive/', 'The texts, and our own writing', [
+        ('All texts', '/archive/all/', ''), ('The Manifesto in motion', '/manifesto/', ''), ('Pluribus', '/librarian/', ''), ('Galaxy of texts', '/archive/galaxy/', ''), ('Translators’ choices', '/archive/translation/', ''), ('Writing', '/dispatches/', ''), ('Films', '/dispatches/#video', '')]),
+    ('analyse', 'Capital', '/analysis/', 'The book, the figures, the maps and the plan', [
+        ('In motion', '/capital/', ''), ('Models', '/models/', ''), ('Map of capital', '/spectre/capital/', ''), ('What it runs on', '/atlas/infrastructure/', ''), ('Strikes', '/spectre/strikes/', ''), ('The plan', '/plan/', ''), ('Futures', '/futures/', ''),
+        ('The atlas', '/atlas/', ''), ('Revolutions', '/atlas/revolutions/', ''), ('Borders', '/atlas/borders/', ''), ('Who’s watching', '/watching/', '')]),
+    ('talk', 'Apps', '/apps/', 'Things you can use today', [
+        ('TIA', '/app/', ''), ('Pluribus', '/librarian/', ''), ('Mass', '/mass/', ''), ('Council rooms', '/rooms/', ''), ('Sovnet', '/sovnet/', ''), ('Samizdat', '/samizdat/', ''), ('Games', '/lab/#games', ''), ('Build a drone', '/experiments/drone/', '')]),
+    ('act', 'Join', '/act/', 'Read with others, and stay safe', [
+        ('Study circles', '/circle/', ''), ('Going to a protest', '/safety/', ''), ('Digital security', '/safety/digital/', ''), ('Who we are', '/about/', ''), ('Plates', '/plates/', '')]),
+]
+GAMES = ('/petrograd/', '/technate/', '/never-built/', '/night-shift/', '/lights-out/', '/swarm/')
+TOP = {'read': 'read', 'map': 'analyse', 'analyse': 'analyse', 'build': 'analyse', 'talk': 'talk', 'act': 'act', 'about': 'act'}
+
+
+def top_of(path):
+    """which of the four words a page is under"""
+    if path.startswith(GAMES) or path.startswith('/experiments/drone/'): return 'talk'
+    if path.startswith(('/dispatches/', '/librarian/')): return 'read' if path.startswith('/dispatches/') else 'talk'
+    return TOP.get(door_of(path))
+
 
 # Pages that are about one thing. The menu has the first; the rest hang from a line under it. (what they share, its line in the menu, [(name, address)])
 FAMILIES = [
@@ -96,10 +119,10 @@ def header(path, plate=''):
     cur = door_of(path)
     own = max(((u, im) for _, _, its in HUBS.values() for _, u, _, _, im in its if path.startswith(u)), key=lambda x: len(x[0]), default=('', ''))[1]   # the picture its line on the section page has
     plate = own or plate or FRONT.get(cur, 'red-corridor')
-    subs = next((s for k, _, _, _, s in DOORS if k == cur), [])
+    top = top_of(path); subs = next((s for k, _, _, _, s in MENU if k == top), [])
     fam = family(path)
-    best = fam[1] if fam and fam[1] else max((u for _, u, _ in subs if path.startswith(u)), key=len, default='')
-    nav = ''.join(f'<a href="{u}"{" aria-current=true" if k == cur else ""}>{n}</a>' for k, n, u, _, _ in DOORS)
+    best = '/lab/#games' if path.startswith(GAMES) else fam[1] if fam and fam[1] else max((u for _, u, _ in subs if path.startswith(u)), key=len, default='')
+    nav = ''.join(f'<a href="{u}"{" aria-current=true" if k == top else ""}>{n}</a>' for k, n, u, _, _ in MENU)
     row = ''.join(f'<a href="{u}"{" aria-current=page" if u == best else ""}>{esc(n)}</a>' for n, u, _ in subs)
     row = f'<nav class="nt-row" aria-label="Pages in this section">{row}</nav>' if row else ''
     if fam:
@@ -182,15 +205,41 @@ def one_data(root=ROOT):
     return n, len(rows), sum(1 for _, x in rows if x)
 
 
+# every tool, game and map on one wall, each as its own picture: (name, address, the picture, how big). A picture is one assets/cards.js draws, or a still in assets/tiles
+WALL = [
+    ('Pluribus', '/librarian/', 'pluribus:threads', 2), ('Atlas', '/atlas/', 'atlas', 1), ('Mass', '/mass/', 'mass:planet', 1), ('Technate', '/technate/', 'technate', 1), ('Council rooms', '/rooms/', 'rooms:seats', 1),
+    ('Petrograd', '/petrograd/', 'petrograd', 1), ('Map of capital', '/spectre/capital/', 'profits:profits', 1), ('Sovnet', '/sovnet/', 'sovnet:wipe', 1), ('Galaxy', '/archive/galaxy/', 'galaxy', 1),
+    ('Never Built', '/never-built/', 'never-built', 2), ('Strikes', '/spectre/strikes/', 'strikes:strikes', 1), ('The plan', '/plan/', 'plan:matrix', 1), ('Night shift', '/night-shift/', 'night-shift', 1), ('Capital in motion', '/capital/', 'motion:circuit', 1),
+    ('Futures', '/futures/', 'futures:rail', 1), ('The Manifesto', '/manifesto/', 'manifesto', 1), ('Who’s watching', '/watching/', 'watching', 1), ('Your working day', '/models/', 'models:clock', 1),
+    ('Lights out', '/lights-out/', 'lights:lightsout', 1), ('What it runs on', '/atlas/infrastructure/', 'runs:strait', 1), ('Revolutions', '/atlas/revolutions/', 'revolutions', 1), ('Swarm', '/swarm/', 'swarm:mirrors', 1), ('Build a drone', '/experiments/drone/', 'drone:drone', 1), ('Everybody’s work', '/plan/world/', 'world:share', 1),
+]
+
+
+def wall():
+    import random
+    r = random.Random(1917); W, H, c = 72, 9, 20; on = [(x, y) for y in range(H) for x in range(W) if r.random() < ((y + 1) / (H + .5)) ** 1.5]   # the edge comes apart in squares, as it does between the sections above
+    edge = f'<svg class="nt-edge" aria-hidden="true" width="100%" height="{H * c}"><defs><pattern id="nt-eg" width="{W * c}" height="{H * c}" patternUnits="userSpaceOnUse"><path d="{"".join(f"M{x * c} {y * c}h{c}v{c}h-{c}z" for x, y in on)}"/></pattern></defs><rect width="100%" height="100%" fill="url(#nt-eg)"/></svg>'
+    def tile(n, u, p, big):
+        cid, _, art = p.partition(':'); pic = f'<canvas data-art="{art}" aria-hidden="true"></canvas>' if art else f'<img src="/assets/tiles/{p}.webp" alt="" width="480" height="480" loading="lazy" decoding="async">'
+        return f'<li class="tw cd-{cid}{" big" if big == 2 else ""}"><a href="{u}">{pic}<b>{esc(n)}</b></a></li>'
+    v = lambda f: hashlib.md5((ROOT / 'assets' / f).read_bytes()).hexdigest()[:8]
+    return f'<link rel="stylesheet" href="/assets/cards.css?v={v("cards.css")}"><section class="nt-wall" id="s-wall" aria-label="Everything else">{edge}<ul>{"".join(tile(*t) for t in WALL)}</ul></section><script src="/assets/cards.js?v={v("cards.js")}" defer></script>'
+
+
 def home(f):
-    """f: counts. One picture at a time, cut to the next as you scroll: the title, then each section with its pages, then every page."""
-    line = {'talk': 'Free, no account with anybody, nothing to buy.', 'read': f'{f["texts"]} complete texts by {f["writers"]} writers.', 'map': f'{f["events"]} uprisings, wars and turning points since 1776.', 'analyse': 'The book in moving pictures, and the figures for this year.',
-            'build': '71 industries, planned in hours of labour.', 'act': 'Free to use, copy and hand on.', 'about': 'An organization for world revolution.'}
-    secs = ''.join(f'<section class="nt-scene" id="s-{k}" data-pic="{FRONT[k]}"><ol class="nt-list">' + ''.join(f'<li><a href="{h}"><b>{esc(a)}</b><span>{esc(d)}</span></a></li>' for a, h, d in s) + f'</ol><div class="nt-foot"><h2 {word(n)}><a href="{u}">{n}</a></h2><p>{esc(line[k])}</p></div></section>' for k, n, u, _, s in DOORS)
+    """f: counts. The title, then three ways in, one picture at a time and cut to the next as you scroll, then a wall of everything there is."""
+    go = lambda l: '<ol class="nt-list">' + ''.join(f'<li><a href="{h}"><b>{esc(a)}</b></a></li>' for a, h in l) + '</ol>'
+    ask = '<form class="nt-big" data-ask action="/librarian/" role="search"><label class="sr" for="nt-bigq">Ask Pluribus</label><input id="nt-bigq" type="text" maxlength="400" autocomplete="off" enterkeyhint="go" placeholder="why do I hate my job?"><button>Ask</button></form>'
+    from urllib.parse import quote
+    q = [(x, '/librarian/#ask=' + quote(x)) for x in ('Will AI take my job?', 'Why are rents so high?', 'Was Russia communist?', 'What is a black hole?')]
+    secs = f"""<section class="nt-scene" id="s-read">{go([('The Communist Manifesto', '/archive/marx/communist-manifesto/'), ('Five to start with', '/archive/#start'), ('Every text', '/archive/all/'), ('Our own writing', '/dispatches/')])}<div class="nt-foot"><h2 {word('Read')}><a href="/archive/">Read</a></h2><p>{f["texts"]} complete texts by {f["writers"]} writers.</p></div></section>
+<section class="nt-scene" id="s-ask">{ask}{go(q)}<div class="nt-foot"><h2 {word('Ask')}><a href="/librarian/">Ask</a></h2><p>Pluribus answers from the texts, and you can argue with it.</p></div></section>
+<section class="nt-scene" id="s-join">{go([('Start a study circle', '/circle/'), ('Say something in public', '/mass/'), ('Open a private room', '/rooms/'), ('Before you go to a protest', '/safety/'), ('Who we are', '/about/')])}<div class="nt-foot"><h2 {word('Join')}><a href="/act/">Join</a></h2><p>Two people is enough to start.</p></div></section>"""
     return f"""<div class="nt nt-home">{picture('red-corridor')}
 <section class="nt-scene nt-first" data-pic="red-corridor"><form class="nt-ask" data-ask action="/librarian/" role="search"><label for="nt-askq">Ask Pluribus</label><input id="nt-askq" type="text" maxlength="400" autocomplete="off" enterkeyhint="go" placeholder="Ask Pluribus: why do I hate my job?"><button aria-label="Ask">→</button></form><div class="nt-foot"><h1 {word('World revolution')}>World revolution</h1><p>Read the theory. Look at capital as it is. Organise.</p>
-<p class="nt-row"><a class="nt-go" href="/manifesto/">Start with the Manifesto →</a><a class="nt-go" href="/rooms/">Open a private room →</a><a class="nt-go" href="/mass/">Post something in public →</a><a class="nt-go nt-film" href="/assets/film/what-they-took.mp4" data-film>Watch the film, 1:06</a><button type="button" class="nt-hold" data-hold hidden>Pause</button></p></div></section>
-{secs}</div>"""
+<p class="nt-row"><a class="nt-go nt-film" href="/assets/film/what-they-took.mp4" data-film>Watch the film, 1:06</a><button type="button" class="nt-hold" data-hold hidden>Pause</button></p></div></section>
+{secs}</div>
+{wall()}"""
 
 
 # ---------------------------------------------------------------- the pages the doors open on
@@ -227,7 +276,7 @@ HUBS = {
         ('Lights out', '/lights-out/', 'The stars are going out one by one, in a line that points at us. Nine people take twelve hundred years to find out why.', 'A game in nine chapters', 'sylvestre-eclipse'),
         ('Swarm', '/swarm/', 'Take Mercury apart and ring the sun with mirrors. It takes 300 years, and the people who build it can sack you.', 'A game, about 15 minutes', 'ship-sun'),
         ('Build a drone', '/experiments/drone/', 'A camera drone you can print and solder, part by part.', 'Plans and parts', 'drone-sickle')]),
-    'act': ('Act', 'What to do before you go out, how to keep a group safe, and how to start one.', [
+    'act': ('Join', 'Find people to read with and somewhere to talk, and know what to do before you go out.', [
         ('Going to a protest', '/safety/', 'What to bring, what to leave at home, and what to do if somebody is arrested.', 'One sheet', 'red-rider'),
         ('Digital security', '/safety/digital/', 'Phones, chats and accounts, for people who organise.', 'Guide', 'eye-bomb'),
         ('Study circles', '/circle/', 'A reading plan for a group, week by week, with questions.', 'For two or more', 'imagined-meeting'),
@@ -243,12 +292,22 @@ def hub(k):
     return hub_cards.page(k, HUBS[k][0], HUBS[k][1]).replace('__CARDS__', v('cards.js')).replace('<div class="cd-index"', f'<link rel="stylesheet" href="/assets/cards.css?v={v("cards.css")}">\n<div class="cd-index"', 1)
 
 
+FIVE = [('marx-engels-1848-manifesto', 'The Communist Manifesto', '/archive/marx/communist-manifesto/', 'What we want, in one evening'), ('engels-1880-socialism-utopian-scientific', 'Socialism: Utopian and Scientific', '/archive/engels/socialism-utopian-and-scientific/', 'Where it comes from'),
+        ('marx-1875-gotha', 'Critique of the Gotha Programme', '/archive/marx/critique-of-the-gotha-programme/', 'What it would be like'), ('lenin-1917-state-and-revolution', 'The State and Revolution', '/archive/lenin/the-state-and-revolution/', 'What’s in the way'), ('bordiga-1921-party-and-class', 'Party and Class', '/archive/bordiga/party-and-class/', 'Who does it')]
+
+
+def start_five():
+    """five to begin with, as books on a table, each with the question it answers"""
+    return '<section class="nt-five" id="start"><h2>Start with these five</h2><ol>' + ''.join(f'<li><a href="{u}"><img src="/assets/covers/{c}.webp" alt="" width="480" height="720" loading="lazy" decoding="async"><b>{esc(t)}</b><span>{esc(q)}</span></a></li>' for c, t, u, q in FIVE) + '</ol></section>'
+
+
 def read(groups, facts):
     """The writers by name. groups: [(name, [(name, address, years, texts, portrait, plate, words to search)])]"""
     out = ''.join(f'<section data-g id="{re.sub("[^a-z]+", "-", g.lower()).strip("-")}"><h2>{esc(g)}</h2><ul>' + ''.join(f'<li data-s="{esc(s)}"><a href="{u}" data-face="{im}" data-words="{own_words(im)}"><b>{badge(n, 26)}{esc(n)}</b><span>{esc(y.replace(' — ', '–').replace('TODAY', 'today'))}</span><em>{t or ""}</em></a></li>' for n, u, y, t, im, pl, s in ws) + '</ul></section>' for g, ws in groups)
     return f"""<div class="nt nt-hub nt-read">{picture(FRONT['read'])}<section class="nt-scene nt-short"><div class="nt-foot"><h1 {word('Read')}>Read</h1><p>{facts["texts"]} complete texts by {facts["writers"]} writers, {facts["words"]} words. Read them, listen to them or download them.</p></div>
 <form class="nt-q" role="search" action="/archive/all/"><label class="sr" for="ntq">Find a writer, or press Enter to search inside every text</label><input id="ntq" name="q" type="search" placeholder="A writer, or any phrase" autocomplete="off"><button>Search the texts</button></form>
 <p class="nt-quick"><a href="/manifesto/">Start with the Manifesto</a><a href="/archive/marx/capital-volume-one/">Capital, volume I</a><a href="#scientists">The scientists</a><a href="/archive/all/">Every text by date</a></p></section>
+{start_five()}
 <div class="nt-names">{out}<p class="nt-none" hidden>No writer by that name. Press Enter to search inside the texts.</p></div><div class="nt-face" aria-hidden="true"></div></div>"""
 
 

@@ -31,7 +31,7 @@ CARDS = {
             ('The commodity', '/capital/the-commodity/', 'chapter 1'), ('The trick', '/capital/the-trick/', 'chapters 4 to 9'), ('The working day', '/capital/the-working-day/', 'chapter 10'), ('Machinery', '/capital/machinery/', 'chapter 15'), ('The reserve army', '/capital/the-reserve-army/', 'chapter 25'), ('Round and round', '/capital/round-and-round/', 'volume two'), ('All of it', '/capital/', '54 chapters')]),
         ('models', 'clock', 'Models', '/models/', 'The theory, running. Change the numbers, or put your own in and see how much of your day goes unpaid.', [
             ('The working day', '/models/working-day/', 'volume I'), ('The reproduction schemes', '/models/reproduction/', 'volume II'), ('The falling rate of profit', '/models/profit-rate/', 'volume III'), ('Booms and slumps', '/models/goodwin/', 'US, since 1950'), ('Put your own job in', '/spectre/capital/', 'your hours')]),
-        ('profits', 'profits', 'Map of capital', '/spectre/capital/', 'Each disc is one of the 500 biggest US companies, as big as its profit. The ten in white took more than a third of the lot.', [
+        ('profits', 'profits', 'Map of capital', '/spectre/capital/', 'Each disc is one of 500 big US companies, the ones in the S&P 500, as big as its profit. The ten in white took more than a third of the lot.', [
             ('Say where you work', '/spectre/capital/', '500 companies'), ('From their accounts', '/spectre/capital/#own', 'any company'), ('A price, in hours', '/spectre/capital/#price', '26 countries'), ('How concentrated is it?', '/spectre/capital/files/#how-concentrated-is-it', ''), ('Where the profit sits', '/spectre/capital/files/#where-the-profit-sits', 'by industry'), ('The fifteen biggest earners', '/spectre/capital/files/#the-fifteen-biggest-earners', ''), ('Where the profit is booked', '/spectre/capital/files/#where-the-profit-is-booked', '')]),
         ('strikes', 'strikes', 'Strikes', '/spectre/strikes/', 'Everybody who walked out, from 1969 to now.', [
             ('Play the map', '/spectre/strikes/', '2 minutes'), ('How long could you last?', '/spectre/strikes/#fund', 'strike fund'), ('Waves, country by country', '/spectre/strikes/figures/#waves-country-by-country', ''), ('How states answer', '/spectre/strikes/figures/#how-states-answer', ''), ('Who’s organised', '/spectre/strikes/figures/#who-s-organised', 'unions'), ('The wage share', '/spectre/strikes/figures/#the-wage-share', ''), ('The United States, close up', '/spectre/strikes/figures/#close-up-the-united-states', '')]),
@@ -51,12 +51,14 @@ CARDS = {
             ('Technate', '/technate/', 'an hour and a half'), ('Lights out', '/lights-out/', 'nine chapters', 'lightsout'), ('Swarm', '/swarm/', '15 minutes', 'mirrors'), ('Night shift', '/night-shift/', 'you have eight minutes'), ('Petrograd, 1917', '/petrograd/', 'walk through it'), ('Never Built', '/never-built/', 'fly through it')]),
     ],
     'act': [
+        ('circle', 'circle', 'Study circles', '/circle/', 'Read a text a week and argue about it. Two people is enough to start.', [
+            ('New to Marxism', '/circle/#ci-first', '8 weeks'), ('The communist left', '/circle/#ci-left', '8 weeks'), ('Capital, all three volumes', '/circle/#ci-economy', '8 weeks'), ('Running a circle', '/circle/#running-a-circle', 'how to'), ('Open your circle’s link', '/circle/#ci-open', '')]),
+        ('talk', 'seats', 'Somewhere to talk', '/rooms/', 'In public on Mass, or behind a closed door in a Council room. Neither asks for your email or your phone number.', [
+            ('Open a private room', '/rooms/', 'only the members'), ('Say something in public', '/mass/?v=write', 'anybody can read it'), ('Read what’s there', '/mass/', ''), ('Hold a secret ballot', '/ballot/', 'for a branch or a co-op'), ('Get the newsletter', 'https://technicalinvariance.substack.com/subscribe', 'every week')]),
         ('protest', 'crowd', 'Going to a protest', '/safety/', 'One sheet, so you can print it and put it in your pocket.', [
             ('Before you go', '/safety/#before-you-go', ''), ('Your phone', '/safety/#your-phone', ''), ('What to bring and wear', '/safety/#what-to-bring-and-wear', ''), ('During', '/safety/#during', ''), ('If you’re stopped or detained', '/safety/#if-you-are-stopped-or-detained', ''), ('Clean your photos after', '/safety/photos/', 'in your browser')]),
         ('digital', 'signals', 'Digital security', '/safety/digital/', 'Your phone tells people where you are. How to make it stop, and how to keep a group’s chats to yourselves.', [
             ('Who are you hiding from?', '/safety/digital/#first-who-are-you-hiding-from', 'start here'), ('Messaging', '/safety/digital/#messaging', ''), ('Your phone and computer', '/safety/digital/#your-phone-and-computer', ''), ('Browsing and reading', '/safety/digital/#browsing-and-reading', ''), ('If a device is taken', '/safety/digital/#if-a-device-is-taken', ''), ('Where the law is against you', '/safety/digital/#where-the-law-is-against-you', '')]),
-        ('circle', 'circle', 'Study circles', '/circle/', 'Read a text a week and argue about it. Two people is enough to start.', [
-            ('New to Marxism', '/circle/#ci-first', '8 weeks'), ('The communist left', '/circle/#ci-left', '8 weeks'), ('Capital, all three volumes', '/circle/#ci-economy', '8 weeks'), ('Running a circle', '/circle/#running-a-circle', 'how to'), ('Open your circle’s link', '/circle/#ci-open', '')]),
     ],
 }
 
@@ -70,7 +72,7 @@ ABOUT = {
     'profits': ('Who owns it', 'One year’s profit', ('500 companies', '$2.4 trillion'), 1), 'strikes': ('Class struggle', '1969 to 2024', ('127 countries', 'year by year'), 2), 'runs': ('Infrastructure', 'Straits · ports · mines · industries', ('3 maps', '50 headquarters'), 2),
     'plan': ('Planning', 'An economy run on hours', ('71 industries', 'real figures from 2019'), 2), 'futures': ('What for', 'Mars · Europa · the Sahara', ('14 projects', 'worked out in full'), 1), 'drone': ('Hardware', 'Under 250 g, with GPS', ('$240–520', 'in parts'), 1),
     'world': ('Planning', 'The whole world’s work, 2024', ('83 countries', '50 kinds of work'), 2), 'games': ('Games', 'In your browser', ('5 to play', 'nothing to install'), 2),
-    'protest': ('Safety', 'Before, during and after', ('One sheet', 'fits in a pocket'), 2), 'digital': ('Safety', 'Phones · chats · accounts', ('7 parts', 'start with the first'), 1), 'circle': ('Learning', 'A text a week', ('3 tracks', '8 weeks each'), 1),
+    'protest': ('Safety', 'Before, during and after', ('One sheet', 'fits in a pocket'), 2), 'digital': ('Safety', 'Phones · chats · accounts', ('7 parts', 'start with the first'), 2), 'circle': ('Learning', 'A text a week', ('3 tracks', '8 weeks each'), 2), 'talk': ('Talking', 'Public or private', ('2 places', 'no email'), 2),
 }
 
 

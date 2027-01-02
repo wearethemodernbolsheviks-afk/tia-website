@@ -407,7 +407,7 @@ def archive_body(authors, hosted, tc, tname, n_texts, others=(), group_c=None):
 <section class="s-fig">{fig_head(2, 'Other sheets', 'The full index', '/archive/all/')}
   <table class="s-sch"><thead><tr><th>Ref.</th><th>Sheet</th><th></th></tr></thead><tbody>{mrows}</tbody></table></section>
 </div>
-<script>(function(){{var s=location.search,h=location.hash;if(document.documentElement.getAttribute('data-theme')==='palantir'&&(/[?&](q|w)=/.test(s)||(h.length>1&&!/^#(writers)?$/.test(h))))location.replace('/archive/all/'+s+h)}})()</script>"""
+<script>(function(){{var s=location.search,h=location.hash;if(document.documentElement.getAttribute('data-theme')==='palantir'&&(/[?&](q|w)=/.test(s)||(h.length>1&&!/^#(writers|start|scientists)?$/.test(h))))location.replace('/archive/all/'+s+h)}})()</script>"""
 
 
 # figures that move, one per section: a physical picture of the section's argument, under the page's heading

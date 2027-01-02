@@ -1,7 +1,7 @@
 /* The moving picture on every card on Apps, Capital, Build, Act and Samizdat (tools/hub_cards.py). One canvas each, drawn only while it can be seen. */
 (function () {
   'use strict';
-  var H = document.querySelector('.cd-index'); if (!H) return;
+  var H = document.querySelector('.cd-index, .nt-wall'); if (!H) return; var wall = H.classList.contains('nt-wall'), turn = 0;   // on the front page there are two dozen at once, so each is drawn a few times a second and the one under the pointer all the time
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches, TAU = Math.PI * 2, sin = Math.sin, cos = Math.cos, min = Math.min, max = Math.max;
   function rnd(i) { var x = sin(i * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); }
   function cl(x) { return x < 0 ? 0 : x > 1 ? 1 : x; } function ease(x) { x = cl(x); return x * x * (3 - 2 * x); }
@@ -139,11 +139,11 @@
   var all = [], mx = 0, my = 0, last = 0, going = false;
   function up(a) { var R = a.cv.getBoundingClientRect(), d = min(devicePixelRatio || 1, 2), w = a.cv.clientWidth, h = a.cv.clientHeight; if (!w || !h) return false; if (a.c.w !== w || a.c.h !== h || a.d !== d) { a.d = d; a.cv.width = Math.round(w * d); a.cv.height = Math.round(h * d); a.c.w = w; a.c.h = h; a.c.s.p = null; } a.c.top = h; return true; }
   function paint(a, t, dt) { if (!up(a)) return; var g = a.c.g; g.setTransform(a.d, 0, 0, a.d, 0, 0); g.clearRect(0, 0, a.c.w, a.c.h); a.c.mx += (mx - a.c.mx) * .08; a.c.my += (my - a.c.my) * .08; try { ART[a.art](a.c, t + a.at, dt); } catch (e) { a.off = true; if (window.console) console.warn('card', a.art, e); } }
-  function step(now) { var on = all.filter(function (a) { return a.see && !a.off; }); if (!on.length || document.hidden) { going = false; return; } requestAnimationFrame(step); if (now - last < 31) return; var dt = min(.1, (now - last) / 1000); last = now; on.forEach(function (a) { a.t += dt; paint(a, a.t, dt); }); }
+  function step(now) { var on = all.filter(function (a) { return a.see && !a.off; }); if (!on.length || document.hidden) { going = false; return; } requestAnimationFrame(step); if (now - last < 31) return; var dt = min(.1, (now - last) / 1000); last = now; turn++; if (wall) { var nth = Math.max(1, Math.ceil(on.length / 5)); on.forEach(function (a, i) { a.owe = (a.owe || 0) + dt; if (a.hot || (i + turn) % nth === 0) { a.t += a.owe; paint(a, a.t, Math.min(.2, a.owe)); a.owe = 0; } }); return; } on.forEach(function (a) { a.t += dt; paint(a, a.t, dt); }); }
   function go() { if (still) { all.forEach(function (a) { if (a.see) paint(a, 6.5, .03); }); return; } if (!going) { going = true; requestAnimationFrame(step); } }
   [].forEach.call(H.querySelectorAll('canvas[data-art]'), function (cv, i) {
-    if (!ART[cv.dataset.art]) return; var card = cv.closest('.cd'), cs = getComputedStyle(card); function v(n) { return cs.getPropertyValue(n).trim(); }
-    all.push({ cv: cv, art: cv.dataset.art, t: 0, at: 1.5, see: false, c: { g: cv.getContext('2d'), w: 0, h: 0, bg: v('--bg'), ink: v('--ink'), hot: v('--hot'), mx: 0, my: 0, s: {}, poke: function () { go(); } } });
+    if (!ART[cv.dataset.art]) return; var card = cv.closest('.cd, .tw'), cs = getComputedStyle(card); function v(n) { return cs.getPropertyValue(n).trim(); }
+    all.push({ cv: cv, art: cv.dataset.art, t: 0, at: 1.5, see: false, c: { g: cv.getContext('2d'), w: 0, h: 0, bg: v('--bg'), ink: v('--ink'), hot: v('--hot'), mx: 0, my: 0, s: {}, poke: function () { go(); } } }); if (wall) { var me = all[all.length - 1]; card.addEventListener('pointerenter', function () { me.hot = true; }); card.addEventListener('pointerleave', function () { me.hot = false; }); }
   });
   if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { es.forEach(function (e) { all.forEach(function (a) { if (a.cv === e.target) a.see = e.isIntersecting; }); }); go(); }, { rootMargin: '60px' }); all.forEach(function (a) { io.observe(a.cv); }); } else { all.forEach(function (a) { a.see = true; }); go(); }
   addEventListener('resize', go); document.addEventListener('visibilitychange', go); if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);

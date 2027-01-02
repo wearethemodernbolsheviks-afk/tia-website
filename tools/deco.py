@@ -40,7 +40,7 @@ NAV = [('I', 'Archive', '/archive/', RED), ('II', 'Atlas', '/atlas/', '#F2C14E')
 # every sheet on the site, by section: the index down the left under Communist Palantir, and the index on its home page.
 # Kept short on purpose: one link per kind of page. Single uprisings, futures and models are reached from their own index pages.
 # the same menu as the main look: build_look.DOORS is the only place it is written
-SECTIONS = [(n, u, d, [(a, h) for a, h, _ in s]) for _, n, u, d, s in build_look.DOORS]
+SECTIONS = [(n, u, d, [(a, h) for a, h, _ in s]) for _, n, u, d, s in build_look.MENU]
 
 
 def sheet_index():
@@ -206,7 +206,7 @@ def foot_cols():
     D = {k: (n, subs) for k, n, _, _, subs in build_look.DOORS}
     col = lambda t, items, c, more='': f'<div><b style="--hc: {c}">{t}</b>' + ''.join(f'<a href="{u}">{n}</a>' for n, u, _ in items) + more + '</div>'
     return (col('Apps', D['talk'][1], '#A9C4CF') + col('Read and look', D['read'][1] + D['map'][1], '#FF2A2A') + col('Capital and the plan', D['analyse'][1] + D['build'][1][:2], '#FF6B3D')
-            + col('Act and about', D['act'][1] + D['about'][1], '#34CFB0', '<a href="#do-settings" data-settings>Display and language</a><a href="https://technicalinvariance.substack.com" rel="noopener">Newsletter ↗</a>'))
+            + col('Join', D['act'][1] + D['about'][1], '#34CFB0', '<a href="#do-settings" data-settings>Display and language</a><a href="https://technicalinvariance.substack.com" rel="noopener">Newsletter ↗</a>'))
 
 
 def footer():
@@ -217,6 +217,7 @@ def footer():
   <div class="dk-foot-in">
     <p class="dk-foot-n"><img src="/assets/emblem_globe.webp" alt="" width="54" height="28"><span>Technical Invariance Authority</span></p>
     <p class="dk-foot-s">An archive of world Marxism, numbers on capitalism today, and our own writing and films.</p>
+    <p class="dk-foot-w"><a href="/mass/?v=write" data-wrong>Something wrong on this page? Tell us.</a></p>
     <nav aria-label="Site" class="dk-foot-nav dk-foot-cols">""" + foot_cols() + """</nav>
   </div>
 </footer>"""

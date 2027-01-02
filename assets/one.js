@@ -18,6 +18,7 @@
     open: { g: '#070102', c: '#ff5a50', a: '#ffe9e4', m: 3, s: 1.7 },
     talk: { g: '#a9c4cf', c: '#08151c', a: '#ffffff', m: 1, s: 2.1 },
     read: { g: '#e6dcc6', c: '#17110c', a: '#d3141c', m: 0, s: 7.6 },
+    ask: { g: '#a9c4cf', c: '#08151c', a: '#d3141c', m: 1, s: 2 },
     map: { g: '#040607', c: '#e6dcc6', a: '#ff2d33', m: 1, s: 1.9 },
     analyse: { g: '#0b0524', c: '#a78bff', a: '#ffffff', m: 1, s: 2 },
     build: { g: '#ea6c12', c: '#210b00', a: '#210b00', m: 2, s: 4.6 },
@@ -80,6 +81,12 @@
     for (var k = 0, acc = 0; k < M; k++) { acc += p[k][2] * p[k][2]; var e = Math.min(N, Math.round(acc / sum * N)), n = e - i, s = i; for (; i < e; i++) { var r = p[k][2] * .97 * Math.sqrt((i - s + .5) / n), a = (i - s) * 2.399963; out[i * 4] = p[k][0] + Math.cos(a) * r; out[i * 4 + 1] = p[k][1] + Math.sin(a) * r; out[i * 4 + 2] = (hash(k) - .5) * .16; out[i * 4 + 3] = k < 10 ? 200 : 0; } }
     for (; i < N; i++) out[i * 4 + 3] = -1; out.a = 1; return out;
   }
+  function sun() {   // a red sun in slices, held up by black threads: Pluribus. The threads are the texts it has read
+    var out = new Float32Array(N * 4), i = 0, A = Math.floor(N * .4), R = .27, cy = -.17, K = 26, T = small ? 110 : 190;
+    for (; i < A; i++) { var v = hash(i) * 2 - 1, k = Math.floor((v + 1) / 2 * K), m = (k + .5) / K * 2 - 1, q = (v - m) * K / 2, th = m < -.1 ? .98 : 1 - .66 * (m + .1); v = m + q * th * 2 / K; var w = Math.sqrt(Math.max(0, 1 - v * v)), sl = hash(k * 3.3) > .86 ? (hash(k) - .5) * .05 : 0; out[i * 4] = (hash(i + .5) * 2 - 1) * w * R + sl; out[i * 4 + 1] = cy + v * R; out[i * 4 + 2] = .03; out[i * 4 + 3] = 200; }
+    for (; i < N; i++) { var j = i % T, u = j / (T - 1) * 2 - 1, s = hash(i * 1.3), x0 = u * R * .95, y0 = cy + Math.sqrt(1 - u * u * .9) * R * .84, x2 = u * .98 + (hash(j) - .5) * .12, y2 = .62, x1 = u * R * 1.25 + (hash(j + 7) - .5) * .05, y1 = .2, o = i * 4; out[o] = (1 - s) * (1 - s) * x0 + 2 * s * (1 - s) * x1 + s * s * x2; out[o + 1] = (1 - s) * (1 - s) * y0 + 2 * s * (1 - s) * y1 + s * s * y2; out[o + 2] = (hash(j + 2) - .5) * .1; out[o + 3] = 0; }
+    out.a = 1.15; return out;
+  }
   function flat(im) { var k = ink(im, { lo: .3, hi: .5 }, false); return stipple(k); }
   var made = {};
   /* a picture by name: a plate, or one of the drawn ones */
@@ -89,6 +96,7 @@
     else if (n === '@face') p = Promise.all([image(extra.split('|')[0]), extra.split('|')[1].charAt(0) === '=' ? extra.split('|')[1].slice(1) : get('/assets/one/words/' + extra.split('|')[1] + '.txt')]).then(function (r) { return typed(ink(r[0], { lo: .06, hi: .62, g: .8, blur: 1.1 }), r[1]); });
     else if (n === '@globe') p = Promise.all([get('/assets/atlas_land.json', 1), get('/assets/one/events.json', 1)]).then(function (r) { return globe(r[0], r[1]); });
     else if (n === '@rays') p = get('/assets/one/profits.json', 1).then(discs);
+    else if (n === '@sun') p = Promise.resolve(sun());
     else if (n === '@emblem') p = image('/assets/emblem-hss.webp').then(flat);
     else p = image(src((PIC[n] || {}).from || n)).then(function (im) { return stipple(ink(im, PIC[n] || { lo: .1, hi: .85, g: 1.1 })); });
     return (made[key] = p.then(function (a) { a.name = n; return a; }));
@@ -155,7 +163,7 @@
   /* how far down the page: a ruler on the right edge */
   function ruler(marks) { var r = el('div', 'nt-rule'); r.setAttribute('aria-hidden', 'true'); var h = el('i'); r.append(h); document.body.append(r); function go() { var m = document.documentElement.scrollHeight - innerHeight; h.style.transform = 'translateY(' + (m > 0 ? Math.min(1, scrollY / m) : 0) * (innerHeight - 3) + 'px)'; } addEventListener('scroll', go, { passive: true }); addEventListener('resize', go); go(); return r; }
   function leave(n) { try { sessionStorage.setItem('nt-pts', n); } catch (e) {} }
-  function came() { try { var n = sessionStorage.getItem('nt-pts') || ''; return /^@(marx|globe|rays|emblem)$|^[a-z-]+$/.test(n) ? n : ''; } catch (e) { return ''; } }
+  function came() { try { var n = sessionStorage.getItem('nt-pts') || ''; return /^@(marx|globe|rays|sun|emblem)$|^[a-z-]+$/.test(n) ? n : ''; } catch (e) { return ''; } }
   function shown(e) { var io = new IntersectionObserver(function (l) { l.forEach(function (x) { if (x.isIntersecting) { $$('h1, h2', x.target).forEach(function (h) { h.classList.add('in'); }); io.unobserve(x.target); } }); }, { rootMargin: '0px 0px -12% 0px' }); e.forEach(function (x) { io.observe(x.parentNode); }); }
 
   /* ---------------------------------------------------------------- home */
@@ -163,21 +171,23 @@
   function asker(q) {
     var i = $('input', q), L = ['why do I hate my job?', 'will AI take my job?', 'why am I always broke?', 'what is freedom?', 'why can’t I afford a house?'], n = 0;
     q.addEventListener('submit', function (e) { e.preventDefault(); location.href = '/librarian/#ask=' + encodeURIComponent((i.value.trim() || L[n].charAt(0).toUpperCase() + L[n].slice(1)).slice(0, 400)); });
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(function () { if (!document.hidden && !i.value && document.activeElement !== i) { n = (n + 1) % L.length; i.placeholder = 'Ask Pluribus: ' + L[n]; } }, 3600);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(function () { if (!document.hidden && !i.value && document.activeElement !== i) { n = (n + 1) % L.length; i.placeholder = (q.classList.contains('nt-big') ? '' : 'Ask Pluribus: ') + L[n]; } }, 3600);
   }
   function home(H) {
-    var aq = $('[data-ask]', H); if (aq) asker(aq);
+    $$('[data-ask]', H).forEach(asker);
     var box = $('.nt-pic', H), cv = $('canvas', box), els = $$('.nt-scene', H), shell = $('.nt-shell'), f = new Field(cv);
-    var S = [scene('open', 'red-corridor', [.5, .5, 1.2, 1.4], [.5, .5, 1]), scene('talk', 'orbit-sphere', [.71, .47, .98], [.5, .33, .52]), scene('read', '@marx', [.735, .46, .9], [.5, .33, .52]), scene('map', '@globe', [.7, .48, .98], [.5, .33, .5]), scene('analyse', '@rays', [.69, .47, .98], [.5, .33, .5]), scene('build', 'megastructure', [.63, .4, .84, .78], [.5, .3, .5]), scene('act', 'self-made', [.75, .5, 1.02], [.54, .33, .56]), scene('about', '@emblem', [.76, .46, .86], [.5, .33, .5])];
-    els.forEach(function (e, i) { e.dataset.door = S[i].door; }); shown($$('h1, h2', H)); ruler(); leave('orbit-sphere');
+    var S = [scene('open', 'red-corridor', [.5, .5, 1.2, 1.4], [.5, .5, 1]), scene('read', '@marx', [.735, .46, .9], [.5, .33, .52]), scene('ask', '@sun', [.7, .5, 1], [.5, .31, .6]), scene('act', 'self-made', [.75, .5, 1.02], [.54, .33, .56])];
+    els.forEach(function (e, i) { e.dataset.door = S[i].door; }); shown($$('h1, h2', H)); ruler(); leave('@marx');
     if (!f.gl) { var plain = function () { var d = 'open'; els.forEach(function (e, i) { if (e.getBoundingClientRect().top < 34) d = S[i].door; }); shell.dataset.on = root.dataset.on = d; }; plain(); addEventListener('scroll', plain, { passive: true }); return; }
+    /* past the last picture the bar goes black with the wall of cards */
+    var W = $('.nt-wall'); function over() { var o = W && W.getBoundingClientRect().top < 120; if (o && shell.dataset.on !== 'cards') shell.dataset.on = root.dataset.on = 'cards'; return o; } addEventListener('scroll', over, { passive: true });
     var pos = 0, cur = -1;
     function where() { var h = f.h || innerHeight, top = box.getBoundingClientRect().top, i = 0; for (var j = 0; j < els.length; j++) if (els[j].getBoundingClientRect().top - top < h) i = j; var y = els[i].getBoundingClientRect().top - top; return { i: i, y: y, h: h }; }   // the lowest section on the screen, and where it starts
     function tell(now) {
       var w = where(), i = Math.max(1, w.i), p = w.i === 0 ? 0 : Math.max(0, Math.min(1, 1 - w.y / w.h)); pos += (i - 1 + p - pos) * (now || still ? 1 : .16); var want = i - 1 + p, a = Math.min(S.length - 2, Math.floor(pos + 1e-6)), k = pos - a;
       f.a = S[a]; f.b = S[a + 1]; f.k = still ? Math.round(k) : Math.max(0, Math.min(1, (k - .08) / .84)); f.yb = w.i === 0 ? 1e6 : w.y; f.g0 = S[i - 1].g; f.g1 = S[i].g; f.c0 = S[i - 1].C; f.c1 = S[i].C; f.a0 = S[i - 1].A; f.a1 = S[i].A; f.ph = i === 1 ? 1 - Math.max(0, Math.min(1, (p - .02) / .5)) : 0; f.busy = Math.abs(want - pos) > .001;
       [a - 1, a, a + 1, a + 2].forEach(function (n) { if (S[n]) load(S[n]).then(function () { f.dirty = true; }).catch(function () {}); }); if (!f.b.pts) f.k = 0;
-      var u = w.i === 0 || w.y > 34 ? S[Math.max(0, w.i - 1)] : S[w.i]; if (w.i === 0) u = S[0]; if (u.door !== shell.dataset.on) shell.dataset.on = root.dataset.on = u.door; root.classList.toggle('nt-away', scrollY > 60);
+      root.classList.toggle('nt-away', scrollY > 60); if (over()) return; var u = w.i === 0 || w.y > 34 ? S[Math.max(0, w.i - 1)] : S[w.i]; if (w.i === 0) u = S[0]; if (u.door !== shell.dataset.on) shell.dataset.on = root.dataset.on = u.door;
     }
     f.step = function (dt) { tell(); roll(dt); }; addEventListener('scroll', function () { f.wake(); }, { passive: true });
     var roll = film(f, H, cv);
